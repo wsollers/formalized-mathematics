@@ -2837,5 +2837,137 @@
       "P032L028.exercise_1_13",
       "P032L030.exercise_1_14"
     ]
+  },
+  "P032L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L034.exercise_1_16_locus",
+      "P032L034.exercise_1_16_none",
+      "P032L034.exercise_1_16_singleton",
+      "P032L034.exercise_1_16_infinite",
+      "P032L034.exercise_1_16_plane",
+      "P032L034.exercise_1_16_line"
+    ]
+  },
+  "P032L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L034.exercise_1_16_locus",
+      "P032L034.exercise_1_16_none",
+      "P032L034.exercise_1_16_singleton",
+      "P032L034.exercise_1_16_infinite",
+      "P032L034.exercise_1_16_plane",
+      "P032L034.exercise_1_16_line"
+    ]
+  },
+  "P032L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L034.exercise_1_16_locus",
+      "P032L034.exercise_1_16_none",
+      "P032L034.exercise_1_16_singleton",
+      "P032L034.exercise_1_16_infinite",
+      "P032L034.exercise_1_16_plane",
+      "P032L034.exercise_1_16_line"
+    ]
+  },
+  "P032L041": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L034.exercise_1_16_locus",
+      "P032L034.exercise_1_16_none",
+      "P032L034.exercise_1_16_singleton",
+      "P032L034.exercise_1_16_infinite",
+      "P032L034.exercise_1_16_plane",
+      "P032L034.exercise_1_16_line"
+    ]
+  },
+  "P032L043": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L034.exercise_1_16_locus",
+      "P032L034.exercise_1_16_none",
+      "P032L034.exercise_1_16_singleton",
+      "P032L034.exercise_1_16_infinite",
+      "P032L034.exercise_1_16_plane",
+      "P032L034.exercise_1_16_line",
+      "P032L044.exercise_1_17"
+    ]
+  },
+  "P032L046": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L044.exercise_1_17"
+    ]
+  },
+  "P032L048": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L044.exercise_1_17"
+    ]
+  },
+  "P032L050": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L044.exercise_1_17",
+      "P032L051.exercise_1_18",
+      "P032L051.exercise_1_18_line"
+    ]
+  },
+  "P032L053": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L051.exercise_1_18",
+      "P032L051.exercise_1_18_line",
+      "P032L054.exercise_1_19_center",
+      "P032L054.exercise_1_19_original"
+    ]
+  },
+  "P032L056": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L054.exercise_1_19_center",
+      "P032L059.exercise_1_20_weak_cut_predicate",
+      "P032L059.exercise_1_20_weak_cut",
+      "P032L059.exercise_1_20_order_total",
+      "P032L059.exercise_1_20_lub",
+      "P032L059.exercise_1_20_sum_set",
+      "P032L059.exercise_1_20_sum_closed",
+      "P032L059.exercise_1_20_add",
+      "P032L059.exercise_1_20_zero",
+      "P032L059.exercise_1_20_add_comm",
+      "P032L059.exercise_1_20_add_assoc",
+      "P032L059.exercise_1_20_add_zero",
+      "P032L059.exercise_1_20_no_inverse",
+      "P032L054.exercise_1_19_original"
+    ]
+  },
+  "P032L062": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+    "covered_by": [
+      "P032L059.exercise_1_20_weak_cut_predicate",
+      "P032L059.exercise_1_20_weak_cut",
+      "P032L059.exercise_1_20_order_total",
+      "P032L059.exercise_1_20_lub",
+      "P032L059.exercise_1_20_sum_set",
+      "P032L059.exercise_1_20_sum_closed",
+      "P032L059.exercise_1_20_add",
+      "P032L059.exercise_1_20_zero",
+      "P032L059.exercise_1_20_add_comm",
+      "P032L059.exercise_1_20_add_assoc",
+      "P032L059.exercise_1_20_add_zero",
+      "P032L059.exercise_1_20_no_inverse"
+    ]
   }
 }

@@ -4,7 +4,7 @@
     "status": "open",
     "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
     "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-    "reviewed_scope": "PDF 1–31 fully audited; PDF 32 partially audited through Exercise 15."
+    "reviewed_scope": "PDF 1–32 fully image-audited, including all Chapter 1 exercises. Three genuine source qualifications remain explicit."
   },
   {
     "id": "FULL-BOOK-INVENTORY",
@@ -25,5 +25,12 @@
     "reason": "PDF 20, printed 11, OCR lines 39-40: arbitrary infinite digit strings are called the decimal expansion of their supremum, following a greedy largest-digit construction. Repeating nines have value one but integer part zero, while the greedy integer part of one is one.",
     "resolution_required": "Distinguish general base-ten representations from greedy/canonical expansions. The general partial sums are bounded and have a supremum; the claim that all strings recover the greedy digits remains unverified. No exclusion of eventually-nine strings is silently inserted into the source statement.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_repeatingNines"
+  },
+  {
+    "id": "APOLLONIUS-EQUAL-CENTERS",
+    "status": "open",
+    "reason": "PDF 32 / printed 23, OCR lines 54–58: Exercise 19 demands r>0 for arbitrary centers a,b. The displayed radius 2 norm(b-a)/3 is zero for equal centers, whose locus is a singleton. The source image confirms the strict positivity.",
+    "resolution_required": "Keep the original unverified. Supporting proofs give the full nonnegative-radius statement, the positive-radius statement for distinct centers, and a counterexample on the real line. No distinct-center assumption is silently added.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_equal_centers_counterexample"
   }
 ]

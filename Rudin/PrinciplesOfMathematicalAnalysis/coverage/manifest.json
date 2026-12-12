@@ -309,7 +309,7 @@
       "printed_page": "23",
       "source_text_sha256": "256b7ecf0db083b6d5628f1d0437fcc74393203cf2b4255248df18f7a39e1485",
       "line_count": 63,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 33,
@@ -117012,25 +117012,6 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
     },
     {
-      "id": "P032L033",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 32,
-        "printed_page": "23",
-        "line_start": 33,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
       "id": "P032L033.exercise_1_15",
       "kind": "exercise",
       "chapter": 1,
@@ -117052,194 +117033,544 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
     },
     {
-      "id": "P032L037",
-      "kind": "source-candidate",
+      "id": "P032L034.exercise_1_16_infinite",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 37,
-        "line_end": 37
+        "line_start": 34,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "In dimension at least three, distinct centers at distance less than twice the positive radius have infinitely many equidistant points.",
+      "status": "verified",
+      "dependencies": [
+        "P032L034.exercise_1_16_locus",
+        "support.helper_equal_distance_coordinates",
+        "support.helper_positive_radius_sphere_infinite",
+        "support.helper_perpendicular_dimension"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_16_infinite",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EqualDistanceLocusInfiniteInDimensionAtLeastThree",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
     },
     {
-      "id": "P032L039",
-      "kind": "source-candidate",
+      "id": "P032L034.exercise_1_16_line",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 39,
-        "line_end": 39
+        "line_start": 34,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "In dimension one, distinct centers admit no equal-radius point unless the radius is half their separation; the equality case is already the singleton theorem.",
+      "status": "verified",
+      "dependencies": [
+        "P032L034.exercise_1_16_locus",
+        "support.helper_equal_distance_coordinates",
+        "support.helper_perpendicular_dimension"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_16_line",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EqualDistanceLocusOnLineOnlyAtHalfSeparation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
     },
     {
-      "id": "P032L041",
-      "kind": "source-candidate",
+      "id": "P032L034.exercise_1_16_locus",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 41,
-        "line_end": 41
+        "line_start": 34,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The equal-distance locus consists of vectors at distance r from both specified points.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_16_locus",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EqualDistanceLocus",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
     },
     {
-      "id": "P032L043",
-      "kind": "source-candidate",
+      "id": "P032L034.exercise_1_16_none",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 43,
-        "line_end": 44
+        "line_start": 34,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "If twice the radius is less than the distance between centers, the locus is empty.",
+      "status": "verified",
+      "dependencies": [
+        "P032L034.exercise_1_16_locus",
+        "support.helper_equal_distance_coordinates"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_16_none",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EqualDistanceLocusEmptyBelowHalfSeparation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
     },
     {
-      "id": "P032L046",
-      "kind": "source-candidate",
+      "id": "P032L034.exercise_1_16_plane",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 46,
-        "line_end": 46
+        "line_start": 34,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "In dimension two, the strict-overlap case has exactly two distinct points.",
+      "status": "verified",
+      "dependencies": [
+        "P032L034.exercise_1_16_locus",
+        "support.helper_equal_distance_coordinates",
+        "support.helper_perpendicular_dimension"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_16_plane",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EqualDistanceLocusHasTwoPointsInPlane",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
     },
     {
-      "id": "P032L048",
-      "kind": "source-candidate",
+      "id": "P032L034.exercise_1_16_singleton",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 48,
-        "line_end": 48
+        "line_start": 34,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "If twice the positive radius equals the center distance, the locus is exactly the midpoint.",
+      "status": "verified",
+      "dependencies": [
+        "P032L034.exercise_1_16_locus",
+        "support.helper_equal_distance_coordinates"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_16_singleton",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EqualDistanceLocusSingletonAtHalfSeparation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
     },
     {
-      "id": "P032L050",
-      "kind": "source-candidate",
+      "id": "P032L044.exercise_1_17",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 50,
-        "line_end": 51
+        "line_start": 44,
+        "line_end": 50
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The sum of squared diagonal lengths of a parallelogram is the sum of squared lengths of its four sides, expressed by the vector parallelogram identity.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_17",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EuclideanParallelogramIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
     },
     {
-      "id": "P032L053",
-      "kind": "source-candidate",
+      "id": "P032L051.exercise_1_18",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 53,
-        "line_end": 54
+        "line_start": 51,
+        "line_end": 53
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "In dimension at least two every vector has a nonzero orthogonal vector.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_18",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NonzeroPerpendicularVectorExists",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
     },
     {
-      "id": "P032L056",
-      "kind": "source-candidate",
+      "id": "P032L051.exercise_1_18_line",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 56,
-        "line_end": 60
+        "line_start": 51,
+        "line_end": 53
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "On a one-dimensional space a nonzero orthogonal vector exists exactly when the given vector is zero.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_18_line",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PerpendicularVectorOnLineExistsOnlyAtOrigin",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
     },
     {
-      "id": "P032L062",
-      "kind": "source-candidate",
+      "id": "P032L054.exercise_1_19_center",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 32,
         "printed_page": "23",
-        "line_start": 62,
+        "line_start": 54,
+        "line_end": 58
+      },
+      "original_identifier": "Exercise 1.19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The source center formula is (4b-a)/3. Its locus identity is proved as a supporting corrected statement because the original demands a positive radius even for equal centers.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_19_center",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ApolloniusSphereCenter",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+    },
+    {
+      "id": "P032L054.exercise_1_19_original",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 54,
+        "line_end": 58
+      },
+      "original_identifier": "Exercise 1.19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "inventoried",
+      "summary": "The source requests a sphere with positive radius for the locus norm(x-a)=2 norm(x-b) for arbitrary a,b. This fails when a=b.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_19_original",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.OriginalPositiveApolloniusRadiusClaim",
+      "lean_file": null,
+      "statement_validity": "false-as-stated",
+      "issue_id": "APOLLONIUS-EQUAL-CENTERS"
+    },
+    {
+      "id": "P032L059.exercise_1_20_add",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
         "line_end": 63
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Package the weakened-cut sum as a weakened cut.",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut",
+        "P032L059.exercise_1_20_sum_set",
+        "P032L059.exercise_1_20_sum_closed"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_add",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_add_assoc",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Weak-cut addition satisfies associativity (A3).",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut",
+        "P032L059.exercise_1_20_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_add_assoc",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutAdditionAssociative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_add_comm",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Weak-cut addition satisfies commutativity (A2).",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut",
+        "P032L059.exercise_1_20_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_add_comm",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutAdditionCommutative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_add_zero",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The closed zero ray is the additive identity (A4).",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut",
+        "P032L059.exercise_1_20_add",
+        "P032L059.exercise_1_20_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_add_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutAdditionIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_lub",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The weakened cuts retain the least-upper-bound property by bounded union.",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut_predicate",
+        "P032L059.exercise_1_20_weak_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_lub",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutsHaveLeastUpperBounds",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_no_inverse",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The open zero ray has no additive inverse relative to the closed zero identity; A5 fails.",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut",
+        "P032L059.exercise_1_20_add",
+        "P032L059.exercise_1_20_zero",
+        "support.helper_weak_open_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_no_inverse",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutsFailAdditiveInverseAxiom",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_order_total",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The inherited inclusion order on weakened cuts is total.",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut",
+        "support.helper_weak_member_lt_nonmember"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_order_total",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutsAreTotallyOrdered",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_sum_closed",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Addition of weakened cuts is closed (A1).",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut_predicate",
+        "P032L059.exercise_1_20_weak_cut",
+        "P032L059.exercise_1_20_sum_set",
+        "support.helper_weak_member_lt_nonmember"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_sum_closed",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutAdditionClosure",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_sum_set",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Retain the source rational-sum definition of cut addition.",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_sum_set",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutSumSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_weak_cut",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The weakened cut carrier consists of rational sets satisfying conditions I and II.",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut_predicate"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_weak_cut",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakRationalCut",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_weak_cut_predicate",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Retain nonemptiness, properness and downward closure, omitting the no-greatest-member condition.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_weak_cut_predicate",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.CutConditionsWithoutNoGreatestMember",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "P032L059.exercise_1_20_zero",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 32,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 63
+      },
+      "original_identifier": "Exercise 1.20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For weakened cuts the additive identity is the closed rational lower ray at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.exercise_1_20_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutAdditiveIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
     },
     {
       "id": "P033L001",
@@ -219964,6 +220295,138 @@
         "P032L028.exercise_1_13",
         "P032L030.exercise_1_14"
       ]
+    },
+    "P032L033": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L034.exercise_1_16_locus",
+        "P032L034.exercise_1_16_none",
+        "P032L034.exercise_1_16_singleton",
+        "P032L034.exercise_1_16_infinite",
+        "P032L034.exercise_1_16_plane",
+        "P032L034.exercise_1_16_line"
+      ]
+    },
+    "P032L037": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L034.exercise_1_16_locus",
+        "P032L034.exercise_1_16_none",
+        "P032L034.exercise_1_16_singleton",
+        "P032L034.exercise_1_16_infinite",
+        "P032L034.exercise_1_16_plane",
+        "P032L034.exercise_1_16_line"
+      ]
+    },
+    "P032L039": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L034.exercise_1_16_locus",
+        "P032L034.exercise_1_16_none",
+        "P032L034.exercise_1_16_singleton",
+        "P032L034.exercise_1_16_infinite",
+        "P032L034.exercise_1_16_plane",
+        "P032L034.exercise_1_16_line"
+      ]
+    },
+    "P032L041": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L034.exercise_1_16_locus",
+        "P032L034.exercise_1_16_none",
+        "P032L034.exercise_1_16_singleton",
+        "P032L034.exercise_1_16_infinite",
+        "P032L034.exercise_1_16_plane",
+        "P032L034.exercise_1_16_line"
+      ]
+    },
+    "P032L043": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L034.exercise_1_16_locus",
+        "P032L034.exercise_1_16_none",
+        "P032L034.exercise_1_16_singleton",
+        "P032L034.exercise_1_16_infinite",
+        "P032L034.exercise_1_16_plane",
+        "P032L034.exercise_1_16_line",
+        "P032L044.exercise_1_17"
+      ]
+    },
+    "P032L046": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L044.exercise_1_17"
+      ]
+    },
+    "P032L048": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L044.exercise_1_17"
+      ]
+    },
+    "P032L050": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L044.exercise_1_17",
+        "P032L051.exercise_1_18",
+        "P032L051.exercise_1_18_line"
+      ]
+    },
+    "P032L053": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L051.exercise_1_18",
+        "P032L051.exercise_1_18_line",
+        "P032L054.exercise_1_19_center",
+        "P032L054.exercise_1_19_original"
+      ]
+    },
+    "P032L056": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L054.exercise_1_19_center",
+        "P032L059.exercise_1_20_weak_cut_predicate",
+        "P032L059.exercise_1_20_weak_cut",
+        "P032L059.exercise_1_20_order_total",
+        "P032L059.exercise_1_20_lub",
+        "P032L059.exercise_1_20_sum_set",
+        "P032L059.exercise_1_20_sum_closed",
+        "P032L059.exercise_1_20_add",
+        "P032L059.exercise_1_20_zero",
+        "P032L059.exercise_1_20_add_comm",
+        "P032L059.exercise_1_20_add_assoc",
+        "P032L059.exercise_1_20_add_zero",
+        "P032L059.exercise_1_20_no_inverse",
+        "P032L054.exercise_1_19_original"
+      ]
+    },
+    "P032L062": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed exercise split into its dimension cases, geometric identity, or individual weakened-cut axioms. The invalid positive-radius assertion is retained separately.",
+      "covered_by": [
+        "P032L059.exercise_1_20_weak_cut_predicate",
+        "P032L059.exercise_1_20_weak_cut",
+        "P032L059.exercise_1_20_order_total",
+        "P032L059.exercise_1_20_lub",
+        "P032L059.exercise_1_20_sum_set",
+        "P032L059.exercise_1_20_sum_closed",
+        "P032L059.exercise_1_20_add",
+        "P032L059.exercise_1_20_zero",
+        "P032L059.exercise_1_20_add_comm",
+        "P032L059.exercise_1_20_add_assoc",
+        "P032L059.exercise_1_20_add_zero",
+        "P032L059.exercise_1_20_no_inverse"
+      ]
     }
   },
   "page_audits": {
@@ -220927,10 +221390,70 @@
       ]
     },
     "32": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "256b7ecf0db083b6d5628f1d0437fcc74393203cf2b4255248df18f7a39e1485",
-      "scope_note": "Exercise 10 continuation through Exercise 15 (OCR line 33) formalized. Exercises 16\u201320 pending; OCR numbering displaced and checked visually."
+      "scope_note": "Full page and every Exercise 10\u201320 subpart reviewed. OCR numbering is displaced; use printed exercise labels. Exercise 19 original remains explicitly false-as-stated.",
+      "item_ids": [
+        "P032L020.exercise_1_10_signs",
+        "P032L020.exercise_1_10_two_roots",
+        "P032L023.exercise_1_11",
+        "P032L023.exercise_1_11_unique_radius",
+        "P032L023.exercise_1_11_unique_unit",
+        "P032L023.exercise_1_11_zero_nonunique",
+        "P032L025.exercise_1_12",
+        "P032L028.exercise_1_13",
+        "P032L030.exercise_1_14",
+        "P032L033.exercise_1_15",
+        "P032L034.exercise_1_16_locus",
+        "P032L034.exercise_1_16_none",
+        "P032L034.exercise_1_16_singleton",
+        "P032L034.exercise_1_16_infinite",
+        "P032L034.exercise_1_16_plane",
+        "P032L034.exercise_1_16_line",
+        "P032L044.exercise_1_17",
+        "P032L051.exercise_1_18",
+        "P032L051.exercise_1_18_line",
+        "P032L054.exercise_1_19_center",
+        "P032L059.exercise_1_20_weak_cut_predicate",
+        "P032L059.exercise_1_20_weak_cut",
+        "P032L059.exercise_1_20_order_total",
+        "P032L059.exercise_1_20_lub",
+        "P032L059.exercise_1_20_sum_set",
+        "P032L059.exercise_1_20_sum_closed",
+        "P032L059.exercise_1_20_add",
+        "P032L059.exercise_1_20_zero",
+        "P032L059.exercise_1_20_add_comm",
+        "P032L059.exercise_1_20_add_assoc",
+        "P032L059.exercise_1_20_add_zero",
+        "P032L059.exercise_1_20_no_inverse",
+        "P032L054.exercise_1_19_original"
+      ],
+      "excluded_ids": [
+        "P032L001",
+        "P032L003",
+        "P032L005",
+        "P032L007",
+        "P032L009",
+        "P032L012",
+        "P032L014",
+        "P032L016",
+        "P032L018",
+        "P032L020",
+        "P032L023",
+        "P032L027",
+        "P032L033",
+        "P032L037",
+        "P032L039",
+        "P032L041",
+        "P032L043",
+        "P032L046",
+        "P032L048",
+        "P032L050",
+        "P032L053",
+        "P032L056",
+        "P032L062"
+      ]
     }
   },
   "supporting_declarations": [
@@ -221565,6 +222088,111 @@
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_square_root_coordinates",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexRootCoordinateIdentities",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+    },
+    {
+      "id": "support.helper_equal_distance_coordinates",
+      "kind": "supporting-lemma",
+      "purpose": "Express the equal-distance locus as a sphere in the subspace orthogonal to the center difference, translated by the midpoint.",
+      "status": "verified",
+      "dependencies": [
+        "P032L034.exercise_1_16_locus"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_equal_distance_coordinates",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EqualDistanceLocusCenteredCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+    },
+    {
+      "id": "support.helper_positive_radius_sphere_infinite",
+      "kind": "supporting-lemma",
+      "purpose": "A positive-radius sphere in real dimension above one is infinite: connectedness and distinct antipodes prove this standard-library route.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_radius_sphere_infinite",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveRadiusSphereInfiniteAboveDimensionOne",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+    },
+    {
+      "id": "support.helper_perpendicular_dimension",
+      "kind": "supporting-lemma",
+      "purpose": "The perpendicular complement of a nonzero center difference has codimension one.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_perpendicular_dimension",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PerpendicularBisectorDimension",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+    },
+    {
+      "id": "support.helper_apollonius_squared_identity",
+      "kind": "supporting-lemma",
+      "purpose": "Expand squared norms to verify the exact Apollonius identity.",
+      "status": "verified",
+      "dependencies": [
+        "P032L054.exercise_1_19_center"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_apollonius_squared_identity",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ApolloniusSquaredDistanceIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+    },
+    {
+      "id": "support.helper_exercise_1_19_nonnegative_radius",
+      "kind": "supporting-lemma",
+      "purpose": "Corrected Exercise 19: the locus formula holds for all centers with the explicitly nonnegative radius 2 norm(b-a)/3.",
+      "status": "verified",
+      "dependencies": [
+        "P032L054.exercise_1_19_center",
+        "support.helper_apollonius_squared_identity"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_nonnegative_radius",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ApolloniusLocusWithNonnegativeRadius",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+    },
+    {
+      "id": "support.helper_exercise_1_19_distinct_centers",
+      "kind": "supporting-lemma",
+      "purpose": "Restricted valid Exercise 19: distinct centers give a positive radius and the source center/radius equations.",
+      "status": "verified",
+      "dependencies": [
+        "P032L054.exercise_1_19_center",
+        "support.helper_exercise_1_19_nonnegative_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_distinct_centers",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ApolloniusSphereForDistinctCenters",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+    },
+    {
+      "id": "support.helper_exercise_1_19_equal_centers_counterexample",
+      "kind": "supporting-lemma",
+      "purpose": "For equal zero centers on the real line, the locus is a singleton and cannot be a sphere of positive radius.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_equal_centers_counterexample",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveApolloniusRadiusFailsForEqualCenters",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+    },
+    {
+      "id": "support.helper_weak_member_lt_nonmember",
+      "kind": "supporting-lemma",
+      "purpose": "A member of a weakened cut lies strictly below every nonmember.",
+      "status": "verified",
+      "dependencies": [
+        "P032L059.exercise_1_20_weak_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_weak_member_lt_nonmember",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutMemberBelowNonmember",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+    },
+    {
+      "id": "support.helper_weak_open_zero",
+      "kind": "supporting-lemma",
+      "purpose": "The open zero ray, viewed as a weakened cut, witnesses failure of additive inverses.",
+      "status": "verified",
+      "dependencies": [
+        "support.helper_rational_lower_ray_cut",
+        "P032L059.exercise_1_20_weak_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_weak_open_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.OpenZeroAsWeakCut",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
     }
   ],
   "source_issues": [
@@ -221573,7 +222201,7 @@
       "status": "open",
       "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
       "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-      "reviewed_scope": "PDF 1\u201331 fully audited; PDF 32 partially audited through Exercise 15."
+      "reviewed_scope": "PDF 1\u201332 fully image-audited, including all Chapter 1 exercises. Three genuine source qualifications remain explicit."
     },
     {
       "id": "FULL-BOOK-INVENTORY",
@@ -221594,6 +222222,13 @@
       "reason": "PDF 20, printed 11, OCR lines 39-40: arbitrary infinite digit strings are called the decimal expansion of their supremum, following a greedy largest-digit construction. Repeating nines have value one but integer part zero, while the greedy integer part of one is one.",
       "resolution_required": "Distinguish general base-ten representations from greedy/canonical expansions. The general partial sums are bounded and have a supremum; the claim that all strings recover the greedy digits remains unverified. No exclusion of eventually-nine strings is silently inserted into the source statement.",
       "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_repeatingNines"
+    },
+    {
+      "id": "APOLLONIUS-EQUAL-CENTERS",
+      "status": "open",
+      "reason": "PDF 32 / printed 23, OCR lines 54\u201358: Exercise 19 demands r>0 for arbitrary centers a,b. The displayed radius 2 norm(b-a)/3 is zero for equal centers, whose locus is a singleton. The source image confirms the strict positivity.",
+      "resolution_required": "Keep the original unverified. Supporting proofs give the full nonnegative-radius statement, the positive-radius statement for distinct centers, and a counterexample on the real line. No distinct-center assumption is silently added.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_equal_centers_counterexample"
     }
   ]
 }

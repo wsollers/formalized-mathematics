@@ -630,5 +630,110 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_square_root_coordinates",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexRootCoordinateIdentities",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/Exercises02.lean"
+  },
+  {
+    "id": "support.helper_equal_distance_coordinates",
+    "kind": "supporting-lemma",
+    "purpose": "Express the equal-distance locus as a sphere in the subspace orthogonal to the center difference, translated by the midpoint.",
+    "status": "verified",
+    "dependencies": [
+      "P032L034.exercise_1_16_locus"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_equal_distance_coordinates",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.EqualDistanceLocusCenteredCoordinates",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+  },
+  {
+    "id": "support.helper_positive_radius_sphere_infinite",
+    "kind": "supporting-lemma",
+    "purpose": "A positive-radius sphere in real dimension above one is infinite: connectedness and distinct antipodes prove this standard-library route.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_radius_sphere_infinite",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveRadiusSphereInfiniteAboveDimensionOne",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+  },
+  {
+    "id": "support.helper_perpendicular_dimension",
+    "kind": "supporting-lemma",
+    "purpose": "The perpendicular complement of a nonzero center difference has codimension one.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_perpendicular_dimension",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PerpendicularBisectorDimension",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+  },
+  {
+    "id": "support.helper_apollonius_squared_identity",
+    "kind": "supporting-lemma",
+    "purpose": "Expand squared norms to verify the exact Apollonius identity.",
+    "status": "verified",
+    "dependencies": [
+      "P032L054.exercise_1_19_center"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_apollonius_squared_identity",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ApolloniusSquaredDistanceIdentity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+  },
+  {
+    "id": "support.helper_exercise_1_19_nonnegative_radius",
+    "kind": "supporting-lemma",
+    "purpose": "Corrected Exercise 19: the locus formula holds for all centers with the explicitly nonnegative radius 2 norm(b-a)/3.",
+    "status": "verified",
+    "dependencies": [
+      "P032L054.exercise_1_19_center",
+      "support.helper_apollonius_squared_identity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_nonnegative_radius",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ApolloniusLocusWithNonnegativeRadius",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+  },
+  {
+    "id": "support.helper_exercise_1_19_distinct_centers",
+    "kind": "supporting-lemma",
+    "purpose": "Restricted valid Exercise 19: distinct centers give a positive radius and the source center/radius equations.",
+    "status": "verified",
+    "dependencies": [
+      "P032L054.exercise_1_19_center",
+      "support.helper_exercise_1_19_nonnegative_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_distinct_centers",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ApolloniusSphereForDistinctCenters",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+  },
+  {
+    "id": "support.helper_exercise_1_19_equal_centers_counterexample",
+    "kind": "supporting-lemma",
+    "purpose": "For equal zero centers on the real line, the locus is a singleton and cannot be a sphere of positive radius.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_equal_centers_counterexample",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveApolloniusRadiusFailsForEqualCenters",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ExercisesGeometry.lean"
+  },
+  {
+    "id": "support.helper_weak_member_lt_nonmember",
+    "kind": "supporting-lemma",
+    "purpose": "A member of a weakened cut lies strictly below every nonmember.",
+    "status": "verified",
+    "dependencies": [
+      "P032L059.exercise_1_20_weak_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_weak_member_lt_nonmember",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.WeakCutMemberBelowNonmember",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+  },
+  {
+    "id": "support.helper_weak_open_zero",
+    "kind": "supporting-lemma",
+    "purpose": "The open zero ray, viewed as a weakened cut, witnesses failure of additive inverses.",
+    "status": "verified",
+    "dependencies": [
+      "support.helper_rational_lower_ray_cut",
+      "P032L059.exercise_1_20_weak_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_weak_open_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.OpenZeroAsWeakCut",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
   }
 ]

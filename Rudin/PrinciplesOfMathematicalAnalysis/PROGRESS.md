@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-11. Source-ordered work reaches the end of **Chapter 1 Exercise 15**,
-with **301 verified source declarations**, **47 verified supporting lemmas**,
-and their **348 verified direct aliases**. Two disputed source passages remain
+Updated 2026-12-11. Source-ordered work reaches the end of **Chapter 1 Exercise 20**,
+with **323 verified source declarations**, **56 verified supporting lemmas**,
+and their **379 verified direct aliases**. Three disputed source passages remain
 inventoried and unverified. No full-book inventory or proof-completion claim
 is made.
 
@@ -17,20 +17,20 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 31 (PDF 1–31) |
-| Partially audited page | PDF 32 |
-| Verified source declarations | 301 |
-| Inventoried disputed source statements | 2 |
-| Direct aliases checked | 348 |
-| Verified supporting declarations counted separately | 47 |
-| Remaining unreviewed OCR paragraph candidates | 5,268 |
-| Reviewed candidate dispositions | 384 |
+| Fully image-audited pages | 32 (PDF 1–32) |
+| Partially audited page | None at this checkpoint |
+| Verified source declarations | 323 |
+| Inventoried disputed source statements | 3 |
+| Direct aliases checked | 379 |
+| Verified supporting declarations counted separately | 56 |
+| Remaining unreviewed OCR paragraph candidates | 5,257 |
+| Reviewed candidate dispositions | 395 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-301 verified entries include definitions, examples, identities, claims,
+323 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -123,6 +123,15 @@ Completed mathematics, in book order:
   unit-factor decomposition and uniqueness cases, norm inequalities, the unit
   parallelogram calculation, and the full equality criterion in Schwarz.
 
+- Exercises 16–18: all equal-distance locus cases and dimensions, the
+  parallelogram identity, and existence of perpendicular vectors with the
+  exceptional one-dimensional criterion.
+- Exercise 19: center definition, corrected nonnegative-radius locus,
+  distinct-center positive-radius result, and equal-center counterexample.
+  The original assertion remains inventoried rather than verified.
+- Exercise 20: weakened cuts retain total order, least upper bounds and
+  additive axioms A1–A4 with the closed zero ray, but fail A5.
+
 ## Disputed source statements
 
 - **Power estimate in 1.21**, PDF 19 / printed page 10, OCR lines 30–33:
@@ -136,6 +145,11 @@ Completed mathematics, in book order:
   Boundedness is verified; the convention-dependent converse remains
   `inventoried`. No extra digit restriction was silently added.
 
+- **Positive radius in Exercise 19**, PDF 32 / printed page 23, OCR lines
+  54–58: equal centers produce a singleton and require radius zero. The source
+  demands strict positivity without excluding that case. The original remains
+  inventoried, with explicit corrected statements and a counterexample.
+
 See `coverage/issues.json` and `REPRESENTATION.md` for exact scope and the
 separation between original statements, corrected helpers, and counterexamples.
 The checker now rejects promotion of these disputed entries to verified status.
@@ -144,7 +158,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-348 declarations, 696 constants including aliases. All 17 acceptance regression
+379 declarations, 758 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -156,18 +170,13 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Chapter 1 Exercise 16**, printed page 23 / PDF 32,
-OCR lines 34–43: equal-distance loci in Euclidean spaces, including the
-one- and two-dimensional cases. The current user scope extends through the
-end of Chapter 2, including its exercises; that scope is not yet complete.
-Exercises 16–20 and all of Chapter 2 remain to be formalized and audited.
+Continue at **Chapter 2, Definition 2.1**, printed page 24 / PDF 33.
+The current user scope extends through the end of Chapter 2, including its
+exercises; that scope is not yet complete. Opening Chapter 2 source pages
+have been inspected and implementation is in progress, outside this verified
+checkpoint. No Chapter 2 source statement is yet counted as verified.
 
-Preliminary image review also found that Exercise 19 requests a positive
-radius without excluding equal centers. For equal centers the locus is a
-singleton and the displayed radius is zero. This must be registered as a
-source issue with explicit corrected and counterexample results when reached.
-
-There is no source-access blocker for Rudin. The two disputed statements,
+There is no source-access blocker for Rudin. The three disputed statements,
 OCR provenance/quality issue, and full-book audit remain open in
 `coverage/issues.json`. Other authors' content and checks, the pinned
 dependencies, and the empty root README are preserved.

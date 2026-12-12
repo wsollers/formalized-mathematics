@@ -248,3 +248,24 @@ bound is non-strict, as confirmed visually. Lexicographic complex order is a
 separate relation and never becomes an ordered-field instance. Exercise 15
 uses the complex Euclidean inner product, with an explicit bridge to the
 source finite sums and a criterion covering zero vectors.
+
+## Remaining Chapter 1 exercises
+
+Exercise 16 uses the source Euclidean norm and an exact midpoint/perpendicular
+subspace characterization. Dimension and connected-sphere library theorems
+provide the infinite case; this is a different complete proof, not a claim
+that the source uses topology before Chapter 2. The plane has exactly two
+points in the overlap case; the line has no such points. The midpoint and
+empty cases are dimension independent. Exercise 17's vector identity also
+states its parallelogram interpretation (diagonals x+y and x-y; opposite
+sides have lengths norm x and norm y).
+
+Exercise 19's original positive-radius statement is false for equal centers.
+It is never replaced silently: the all-center statement with radius at least
+zero and the distinct-center statement with positive radius are supporting
+results; a real-line counterexample is checked separately.
+
+Exercise 20 has a distinct carrier retaining only cut conditions I and II.
+It is not identified with the real field. Its inclusion order and bounded-union
+suprema survive; exact sum addition has the closed zero ray as identity.
+The open zero ray has no inverse, proving failure of A5 directly.
