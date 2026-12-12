@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-11. Source-ordered work reaches the end of **Chapter 1 appendix, Step 5**,
-with **230 verified source declarations**, **18 verified supporting lemmas**,
-and their **248 verified direct aliases**. Two disputed source passages remain
+Updated 2026-12-11. Source-ordered work reaches the end of **Chapter 1 appendix, Step 6**,
+with **243 verified source declarations**, **28 verified supporting lemmas**,
+and their **271 verified direct aliases**. Two disputed source passages remain
 inventoried and unverified. No full-book inventory or proof-completion claim
 is made.
 
@@ -17,20 +17,20 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 27 (PDF 1–27) |
-| Partially audited page | PDF 28 |
-| Verified source declarations | 230 |
+| Fully image-audited pages | 28 (PDF 1–28) |
+| Partially audited page | PDF 29 |
+| Verified source declarations | 243 |
 | Inventoried disputed source statements | 2 |
-| Direct aliases checked | 248 |
-| Verified supporting declarations counted separately | 18 |
-| Remaining unreviewed OCR paragraph candidates | 5,337 |
-| Reviewed candidate dispositions | 315 |
+| Direct aliases checked | 271 |
+| Verified supporting declarations counted separately | 28 |
+| Remaining unreviewed OCR paragraph candidates | 5,329 |
+| Reviewed candidate dispositions | 323 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-230 verified entries include definitions, examples, identities, claims,
+243 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -91,7 +91,7 @@ Completed mathematics, in book order:
   least-upper-bound property, proved by constructing the union cut. These
   proofs do not use completeness of Mathlib's real numbers. Rational lower
   rays and agreement with subtype order are separately counted helpers.
-  Cut multiplication and field structure remain unimplemented.
+  The full cut-field structure remains unimplemented.
 
 - Chapter 1 appendix, Step 4: addition as rational sums, the zero cut,
   commutativity, associativity, and the zero identity. The negative-cut
@@ -105,6 +105,13 @@ Completed mathematics, in book order:
   inclusion preservation, strict-order compatibility, and the equivalence
   between positivity of a cut and negativity of its opposite. Two helpers
   derive the left-zero and left-inverse identities from the established laws.
+
+- Chapter 1 appendix, Step 6: positive-cut carrier, product with the printed
+  non-strict bound p≤rs, unit cut, product positivity, and every multiplicative
+  axiom M1–M5 and distributivity. Complete proofs fill in the source's omitted
+  arguments. The explicit inverse construction and restricted positive addition
+  are counted as supporting infrastructure. No multiplication on zero or
+  negative cuts or full cut-field structure is claimed yet.
 
 ## Disputed source statements
 
@@ -127,7 +134,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-248 declarations, 496 constants including aliases. All 17 acceptance regression
+271 declarations, 542 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -139,12 +146,11 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at the **Chapter 1 appendix, Step 6**, printed page 19 / PDF 28,
-OCR line 49: positive cuts, multiplication, and the unit cut. The product
-formula must be checked from the image because OCR corrupts its inequality.
-The existing real-field witness for 1.19 does not stand in for the unfinished
-cut-field construction; multiplication and field structure still require
-explicit source-based proofs.
+Continue at the **Chapter 1 appendix, Step 7**, printed page 20 / PDF 29,
+OCR line 13: extend multiplication to zero and negative cuts, prove the
+multiplicative axioms and distributivity in all sign cases, and establish the
+ordered field. The existing real-field witness for 1.19 does not replace this
+unfinished construction. Step 8 then identifies the embedded rationals.
 Exercise subparts and substantive unnumbered claims throughout the remainder
 of all eleven chapters still need image review and formalization.
 

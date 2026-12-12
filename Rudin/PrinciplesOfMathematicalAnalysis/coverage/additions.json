@@ -5383,5 +5383,339 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_positive_iff_neg_negative",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindPositiveIffNegativeOpposite",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+  },
+  {
+    "id": "P028L049.appendix_positive_cut",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 49,
+      "line_end": 51
+    },
+    "original_identifier": "Appendix Step 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The positive cut carrier consists of cuts strictly above the zero cut.",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P027L035.appendix_cut_zero"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_cut",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindCut",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P028L053.appendix_cut_product_set",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 53,
+      "line_end": 54
+    },
+    "original_identifier": "Appendix Step 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The positive product set consists of rational p with p≤rs for positive r and s belonging to the two cuts. The source image confirms the non-strict inequality, corrupted to < in OCR.",
+    "dependencies": [
+      "P026L027.appendix_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_product_set",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveCutProductSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P029L003.appendix_positive_product_is_cut",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 3,
+      "line_end": 5
+    },
+    "original_identifier": "Appendix Step 6 (M1)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The product set of two positive cuts satisfies the cut conditions.",
+    "dependencies": [
+      "P026L027.appendix_cut_predicate",
+      "P026L032.appendix_cut_no_largest",
+      "P026L040.appendix_cut_member_lt_nonmember",
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_cut_product_set",
+      "support.helper_cut_positive_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_product_is_cut",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveCutProductIsCut",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P029L009.appendix_positive_product_positive",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 9,
+      "line_end": 11
+    },
+    "original_identifier": "Appendix Step 6 positivity",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The cut product of two positive cuts is strictly above zero.",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P027L035.appendix_cut_zero",
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_cut_product_set",
+      "P029L003.appendix_positive_product_is_cut",
+      "support.helper_cut_positive_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_product_positive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ProductOfPositiveCutsIsPositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P028L053.appendix_positive_mul",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 53,
+      "line_end": 54
+    },
+    "original_identifier": "Appendix Step 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Multiplication packages the product set as a positive cut, with cut and positivity proofs.",
+    "dependencies": [
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_cut_product_set",
+      "P029L003.appendix_positive_product_is_cut",
+      "P029L009.appendix_positive_product_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_mul",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindMultiplication",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P028L056.appendix_cut_one",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 56,
+      "line_end": 56
+    },
+    "original_identifier": "Appendix Step 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The unit cut consists of rationals strictly less than one.",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "support.helper_rational_lower_ray_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_one",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindUnitCut",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P029L003.appendix_cut_one_positive",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 3,
+      "line_end": 5
+    },
+    "original_identifier": "Appendix Step 6 unit",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The specified unit cut belongs to the positive-cut carrier.",
+    "dependencies": [
+      "P027L035.appendix_cut_zero",
+      "P028L056.appendix_cut_one",
+      "support.helper_cut_positive_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_one_positive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindUnitCutPositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P028L056.appendix_positive_one",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 28,
+      "printed_page": "19",
+      "line_start": 56,
+      "line_end": 56
+    },
+    "original_identifier": "Appendix Step 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The specified unit cut is packaged as a positive cut.",
+    "dependencies": [
+      "P028L049.appendix_positive_cut",
+      "P028L056.appendix_cut_one",
+      "P029L003.appendix_cut_one_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_one",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindUnit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P029L003.appendix_positive_mul_comm",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 3,
+      "line_end": 5
+    },
+    "original_identifier": "Appendix Step 6 (M2)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Positive cut multiplication is commutative.",
+    "dependencies": [
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_positive_mul"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_mul_comm",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindMultiplicationCommutative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P029L003.appendix_positive_mul_assoc",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 3,
+      "line_end": 5
+    },
+    "original_identifier": "Appendix Step 6 (M3)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Positive cut multiplication is associative.",
+    "dependencies": [
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_positive_mul"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_mul_assoc",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindMultiplicationAssociative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P029L003.appendix_positive_unit_axiom",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 3,
+      "line_end": 5
+    },
+    "original_identifier": "Appendix Step 6 (M4)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The unit cut is not zero and multiplying a positive cut on the left by the unit leaves it unchanged.",
+    "dependencies": [
+      "P027L035.appendix_cut_zero",
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_positive_mul",
+      "P028L056.appendix_cut_one",
+      "P029L003.appendix_cut_one_positive",
+      "P028L056.appendix_positive_one",
+      "P029L003.appendix_positive_mul_comm",
+      "support.helper_positive_mul_one"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_unit_axiom",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindUnitAxiom",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P029L003.appendix_positive_inverse_exists",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 3,
+      "line_end": 5
+    },
+    "original_identifier": "Appendix Step 6 (M5)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Every positive cut has a positive multiplicative inverse with product equal to the unit cut.",
+    "dependencies": [
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_positive_mul",
+      "P028L056.appendix_positive_one",
+      "support.helper_positive_inverse",
+      "support.helper_positive_mul_inverse"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_inverse_exists",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindMultiplicativeInverseExists",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "P029L003.appendix_positive_distrib",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 29,
+      "printed_page": "20",
+      "line_start": 3,
+      "line_end": 5
+    },
+    "original_identifier": "Appendix Step 6 (D)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Multiplication distributes over addition for positive cuts.",
+    "dependencies": [
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_positive_mul",
+      "support.helper_positive_member_above",
+      "support.helper_positive_add"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_positive_distrib",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindDistributiveLaw",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
   }
 ]

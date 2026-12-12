@@ -770,9 +770,58 @@
     ]
   },
   "28": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "2b6a7cb9d424c7dd568780e73cfc71c494f8d78d99c9b434d2e0e22ec0cfec05",
-    "scope_note": "Step 4 and Step 5 reviewed through OCR line 47, including all four consequences of Proposition 1.14, inclusion preservation, strict order compatibility, and the sign relation. Step 6 multiplication begins at line 49 and remains pending."
+    "scope_note": "Full page reviewed: Steps 4 and 5, then Step 6 positive carrier, product definition with p≤rs, and unit cut.",
+    "item_ids": [
+      "P027L054.appendix_cut_add_zero",
+      "P028L005.appendix_cut_neg_set",
+      "P028L009.appendix_cut_neg_membership",
+      "P028L014.appendix_cut_neg_is_cut",
+      "P028L035.appendix_cut_neg",
+      "P028L024.appendix_cut_add_neg_subset",
+      "P028L027.appendix_cut_archimedean_boundary",
+      "P028L027.appendix_cut_zero_subset_add_neg",
+      "P028L034.appendix_cut_add_neg",
+      "P028L037.appendix_cut_add_cancel",
+      "P028L037.appendix_cut_zero_unique",
+      "P028L037.appendix_cut_neg_unique",
+      "P028L037.appendix_cut_neg_neg",
+      "P028L043.appendix_cut_add_mono",
+      "P028L041.appendix_cut_add_strict_mono",
+      "P028L047.appendix_cut_positive_iff_neg_negative",
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_cut_product_set",
+      "P028L053.appendix_positive_mul",
+      "P028L056.appendix_cut_one",
+      "P028L056.appendix_positive_one"
+    ],
+    "excluded_ids": [
+      "P028L001",
+      "P028L003",
+      "P028L007",
+      "P028L009",
+      "P028L012",
+      "P028L014",
+      "P028L017",
+      "P028L022",
+      "P028L024",
+      "P028L027",
+      "P028L032",
+      "P028L037",
+      "P028L041",
+      "P028L043",
+      "P028L047",
+      "P028L049",
+      "P028L053",
+      "P028L056"
+    ]
+  },
+  "29": {
+    "status": "in-progress",
+    "method": "image-reviewed",
+    "source_text_sha256": "0d898c7877df5a7525eccad98966258368623e5a4bee9c78c8578080c1ba47aa",
+    "scope_note": "Step 6 reviewed through OCR line 11. Each axiom M1-M5 and D is separately formalized despite omitted source proofs; product positivity is separately registered. Step 7 begins at line 13 and remains pending."
   }
 }

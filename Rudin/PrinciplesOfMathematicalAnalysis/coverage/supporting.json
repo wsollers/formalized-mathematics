@@ -222,5 +222,157 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_neg_add",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegativeAddition",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutOrder.lean"
+  },
+  {
+    "id": "support.helper_cut_positive_iff",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Characterize positive cuts by existence of a positive rational member.",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P026L031.appendix_cut_lower",
+      "P026L032.appendix_cut_no_largest",
+      "P027L035.appendix_cut_zero"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_cut_positive_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveCutContainsPositiveRational",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "support.helper_positive_member_above",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Choose a positive member strictly above any specified member of a positive cut.",
+    "dependencies": [
+      "P026L032.appendix_cut_no_largest",
+      "P028L049.appendix_positive_cut",
+      "support.helper_cut_positive_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_member_above",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveCutMemberHasPositiveLargerMember",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "support.helper_positive_mul_one",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Prove the right unit identity using rational density; derive the source left unit law by commutativity.",
+    "dependencies": [
+      "P026L031.appendix_cut_lower",
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_positive_mul",
+      "P028L056.appendix_positive_one",
+      "support.helper_positive_member_above"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_mul_one",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindMultiplicationUnit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "support.helper_positive_inverse_set",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Supply a concrete inverse construction for the proof omitted in Step 6: p lies below the reciprocal of some positive rational outside the original cut.",
+    "dependencies": [
+      "P028L049.appendix_positive_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_inverse_set",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveCutInverseWitnessSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "support.helper_positive_inverse_is_cut",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Prove all cut conditions for the chosen inverse witness set.",
+    "dependencies": [
+      "P026L027.appendix_cut_predicate",
+      "P026L040.appendix_cut_member_lt_nonmember",
+      "P028L049.appendix_positive_cut",
+      "support.helper_cut_positive_iff",
+      "support.helper_positive_inverse_set"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_inverse_is_cut",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveCutInverseWitnessIsCut",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "support.helper_positive_inverse_positive",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Prove the chosen inverse cut is positive.",
+    "dependencies": [
+      "P026L027.appendix_cut",
+      "P027L035.appendix_cut_zero",
+      "P028L049.appendix_positive_cut",
+      "support.helper_cut_positive_iff",
+      "support.helper_positive_inverse_set",
+      "support.helper_positive_inverse_is_cut"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_inverse_positive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveCutInverseWitnessPositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "support.helper_positive_inverse",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Package the chosen inverse witness as a positive cut; the source does not prescribe an inverse formula in Step 6.",
+    "dependencies": [
+      "P028L049.appendix_positive_cut",
+      "support.helper_positive_inverse_set",
+      "support.helper_positive_inverse_is_cut",
+      "support.helper_positive_inverse_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindInverseWitness",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "support.helper_positive_mul_inverse",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Verify the inverse witness product equals the unit, using the Step 4 Archimedean boundary lemma.",
+    "dependencies": [
+      "P026L040.appendix_cut_member_lt_nonmember",
+      "P028L027.appendix_cut_archimedean_boundary",
+      "P028L049.appendix_positive_cut",
+      "P028L053.appendix_positive_mul",
+      "P028L056.appendix_positive_one",
+      "support.helper_cut_positive_iff",
+      "support.helper_positive_inverse"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_mul_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveCutInverseWitnessProduct",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "support.helper_positive_add_positive",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Prove addition of two positive cuts remains positive, as needed to state distributivity on that carrier.",
+    "dependencies": [
+      "P027L033.appendix_cut_add",
+      "P027L035.appendix_cut_zero",
+      "P028L049.appendix_positive_cut",
+      "support.helper_cut_positive_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_add_positive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveCutSumPositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
+  },
+  {
+    "id": "support.helper_positive_add",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Restrict the already defined cut addition to the positive-cut subtype.",
+    "dependencies": [
+      "P027L033.appendix_cut_add",
+      "P028L049.appendix_positive_cut",
+      "support.helper_positive_add_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_positive_add",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.PositiveDedekindAddition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutMultiplication.lean"
   }
 ]

@@ -2326,5 +2326,73 @@
     "covered_by": [
       "P028L047.appendix_cut_positive_iff_neg_negative"
     ]
+  },
+  "P028L049": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 6 content split into curated definitions and individual multiplicative axioms, preserving the printed product inequality.",
+    "covered_by": [
+      "P028L049.appendix_positive_cut"
+    ]
+  },
+  "P028L053": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 6 content split into curated definitions and individual multiplicative axioms, preserving the printed product inequality.",
+    "covered_by": [
+      "P028L053.appendix_cut_product_set",
+      "P028L053.appendix_positive_mul"
+    ]
+  },
+  "P028L056": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 6 content split into curated definitions and individual multiplicative axioms, preserving the printed product inequality.",
+    "covered_by": [
+      "P028L056.appendix_cut_one",
+      "P028L056.appendix_positive_one"
+    ]
+  },
+  "P029L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page header without a mathematical assertion.",
+    "covered_by": []
+  },
+  "P029L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 6 content split into curated definitions and individual multiplicative axioms, preserving the printed product inequality.",
+    "covered_by": [
+      "P029L003.appendix_positive_product_is_cut",
+      "P029L003.appendix_cut_one_positive",
+      "P029L003.appendix_positive_mul_comm",
+      "P029L003.appendix_positive_mul_assoc",
+      "P029L003.appendix_positive_unit_axiom",
+      "P029L003.appendix_positive_inverse_exists",
+      "P029L003.appendix_positive_distrib"
+    ]
+  },
+  "P029L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 6 content split into curated definitions and individual multiplicative axioms, preserving the printed product inequality.",
+    "covered_by": [
+      "P029L003.appendix_positive_product_is_cut",
+      "P029L003.appendix_cut_one_positive",
+      "P029L003.appendix_positive_mul_comm",
+      "P029L003.appendix_positive_mul_assoc",
+      "P029L003.appendix_positive_unit_axiom",
+      "P029L003.appendix_positive_inverse_exists",
+      "P029L003.appendix_positive_distrib"
+    ]
+  },
+  "P029L008": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 6 content split into curated definitions and individual multiplicative axioms, preserving the printed product inequality.",
+    "covered_by": [
+      "P029L009.appendix_positive_product_positive"
+    ]
+  },
+  "P029L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 6 content split into curated definitions and individual multiplicative axioms, preserving the printed product inequality.",
+    "covered_by": [
+      "P029L009.appendix_positive_product_positive"
+    ]
   }
 }

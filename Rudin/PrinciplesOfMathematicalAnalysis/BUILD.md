@@ -16,7 +16,7 @@ The root build includes Rudin automatically. `lake build Rudin` also builds
 the author library. Add `-DryRun` or `--dry-run` to preview cascading commands.
 
 The Chapter 1 cascade builds `Introduction`, `OrderedSets`, `Bounds`, `Fields`,
-`RealField`, `Decimals`, `ExtendedReals`, `ComplexNumbers`, `Schwarz`, `EuclideanSpaces`, `DedekindCuts`, `CutAddition`, and `CutOrder`,
+`RealField`, `Decimals`, `ExtendedReals`, `ComplexNumbers`, `Schwarz`, `EuclideanSpaces`, `DedekindCuts`, `CutAddition`, `CutOrder`, and `CutMultiplication`,
 then the chapter aggregate.
 Book and author aggregates follow.
 

@@ -9,7 +9,7 @@ Definitions are counted separately from propositions; the verified item count
 is not a theorem count. Source axioms describing a field are properties of
 Mathlib structures, not new Lean axioms. No proof placeholders are admitted.
 
-The implementation follows source order through the Chapter 1 appendix, Step 5,
+The implementation follows source order through the Chapter 1 appendix, Step 6,
 retaining two disputed passages as inventoried rather than verified.
 The entire body has a paragraph-candidate register, but its full mathematical
 inventory is unfinished. Only image-reviewed items are eligible for proofs or
@@ -185,9 +185,26 @@ verification. Unreviewed paragraphs are never promoted by successful compilation
   and deduce the source sign equivalence by translating inequalities. No
   pre-existing ordered-group instance or real-number interpretation is used.
 
-The remainder of the cut appendix, beginning with multiplication in Step 6,
-still requires source review and formalization. Cut multiplication,
-field structure, and identification with Mathlib's reals are not yet claimed.
+- **Appendix Step 6:** Use a subtype of cuts strictly above zero. The product
+  set uses the printed non-strict bound p≤rs with strictly positive rational
+  witnesses in the two cuts (OCR incorrectly reads a strict sign). Prove the
+  cut conditions and positivity before packaging multiplication on this subtype.
+  The unit is the rational lower ray at one. Establish M1–M5 and distributivity
+  separately; the source omits their proofs. Multiplication is not extended
+  to zero or negative cuts here.
+  Supporting lemmas characterize positivity and supply larger positive members.
+  For the inverse, use the set of p strictly below 1/t for some positive t
+  outside the original cut. This explicit formula is our proof infrastructure,
+  not text attributed to Rudin. Prove it is a positive cut and its product is
+  the unit; the difficult inclusion uses Step 4's Archimedean boundary lemma.
+  Positive addition is the restriction of the existing cut sum. Distributivity
+  is proved by rational witness manipulations, enlarging witnesses within cuts
+  when necessary. No real-number interpretation or completeness is used.
+
+The remainder of the cut appendix, beginning with signed multiplication in
+Step 7, still requires source review and formalization. Multiplication on all
+cuts, the full field structure, and identification with Mathlib's reals are
+not yet claimed.
 The existing real-field witness for 1.19 does not replace those steps.
 Topology and integration likewise remain pending.
 
