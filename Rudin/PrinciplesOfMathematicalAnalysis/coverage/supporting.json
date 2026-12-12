@@ -118,5 +118,19 @@
       "P020L039.definition_P020L039",
       "support.helper_allNinesPartialSum"
     ]
+  },
+  {
+    "id": "support.complex_absolute_value_eq_norm",
+    "kind": "supporting-lemma",
+    "status": "verified",
+    "purpose": "Identify the source square-root definition with the standard complex norm used in the following theorems.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L033.definition_1_32",
+      "P023L028.theorem_1_31d"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_absolute_value_eq_norm",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValueIsNorm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
   }
 ]

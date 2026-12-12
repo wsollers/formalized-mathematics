@@ -232,28 +232,28 @@
       "printed_page": "12",
       "source_text_sha256": "783ff3a31b6cd7c77aa51886f16d68ab51685b9710912596f8f5889412439ea1",
       "line_count": 47,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 22,
       "printed_page": "13",
       "source_text_sha256": "241a41f3016aaa8f56ac676343ad14496d11f79640b33a822dc2346ac7510dbd",
       "line_count": 53,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 23,
       "printed_page": "14",
       "source_text_sha256": "700c94af372e104bebc917abc5b6d3bbfce0a4393e8eca35e5225ebe76aeda89",
       "line_count": 51,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 24,
       "printed_page": "15",
       "source_text_sha256": "7b7ccb243a295c9868cda5cb2d0fdbd33cf0edb5b6963347bbb78e289cc70bd4",
       "line_count": 45,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 25,
@@ -112779,27 +112779,8 @@
       "dependencies": []
     },
     {
-      "id": "P021L025",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 21,
-        "printed_page": "12",
-        "line_start": 25,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P021L027",
-      "kind": "source-candidate",
+      "id": "P021L027.complex_pair_order",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112808,17 +112789,42 @@
         "line_start": 27,
         "line_end": 28
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Interchanging distinct real coordinates changes the pair.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_order",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexPairOrderMatters",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P021L030",
-      "kind": "source-candidate",
+      "id": "P021L027.definition_1_24",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 21,
+        "printed_page": "12",
+        "line_start": 27,
+        "line_end": 28
+      },
+      "original_identifier": "1.24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Complex numbers are ordered pairs of real coordinates.",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_24",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexOrderedPair",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+    },
+    {
+      "id": "P021L030.complex_pair_equality",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112827,17 +112833,21 @@
         "line_start": 30,
         "line_end": 33
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Equality of complex pairs is equality of both coordinates.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_equality",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexPairEquality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P021L035",
-      "kind": "source-candidate",
+      "id": "P021L035.complex_pair_add",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112846,17 +112856,21 @@
         "line_start": 35,
         "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Addition is coordinatewise addition.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_add",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexCoordinateAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P021L037",
-      "kind": "source-candidate",
+      "id": "P021L037.complex_pair_mul",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112865,17 +112879,21 @@
         "line_start": 37,
         "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Multiplication has coordinates ac-bd and ad+bc.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_mul",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexCoordinateMultiplication",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P021L039",
-      "kind": "source-candidate",
+      "id": "P021L039.complex_field_identities",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -112884,188 +112902,141 @@
         "line_start": 39,
         "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Zero and one have coordinates (0,0) and (1,0).",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_field_identities",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexFieldIdentities",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P021L042",
-      "kind": "source-candidate",
+      "id": "P021L039.theorem_1_25",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 21,
         "printed_page": "12",
-        "line_start": 42,
-        "line_end": 43
+        "line_start": 39,
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The specified complex operations form a field.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P021L035.complex_pair_add",
+        "P021L037.complex_pair_mul"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_25",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexNumbersFormAField",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P021L045",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 21,
-        "printed_page": "12",
-        "line_start": 45,
-        "line_end": 47
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P022L001",
-      "kind": "source-candidate",
+      "id": "P022L009.complex_pair_neg",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 22,
         "printed_page": "13",
-        "line_start": 1,
-        "line_end": 1
+        "line_start": 9,
+        "line_end": 9
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.25 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The additive inverse negates both coordinates.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_neg",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexCoordinateNegation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P022L003",
-      "kind": "source-candidate",
+      "id": "P022L016.complex_inverse_denominator",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 22,
         "printed_page": "13",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P022L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 22,
-        "printed_page": "13",
-        "line_start": 5,
+        "line_start": 16,
         "line_end": 18
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.25 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "For a nonzero complex number the sum of coordinate squares is positive.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_inverse_denominator",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexInverseDenominatorPositive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P022L020",
-      "kind": "source-candidate",
+      "id": "P022L020.complex_inverse_product",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 22,
         "printed_page": "13",
         "line_start": 20,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P022L029",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 22,
-        "printed_page": "13",
-        "line_start": 29,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P022L031",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 22,
-        "printed_page": "13",
-        "line_start": 31,
         "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.25 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Multiplication by the reciprocal gives one for a nonzero complex number.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P021L039.theorem_1_25",
+        "P022L020.complex_pair_inverse",
+        "P022L016.complex_inverse_denominator"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_inverse_product",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexInverseProduct",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P022L033",
-      "kind": "source-candidate",
+      "id": "P022L020.complex_pair_inverse",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 22,
         "printed_page": "13",
-        "line_start": 33,
-        "line_end": 33
+        "line_start": 20,
+        "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.25 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The inverse has coordinates a/(a\u00b2+b\u00b2) and -b/(a\u00b2+b\u00b2); the Mathlib identity also holds at zero.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_inverse",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexCoordinateInverse",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P022L035",
-      "kind": "source-candidate",
+      "id": "P022L035.theorem_1_26",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113074,131 +113045,92 @@
         "line_start": 35,
         "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Real-coordinate complex pairs add and multiply as real numbers do.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_26",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealPairArithmetic",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P022L038",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 22,
-        "printed_page": "13",
-        "line_start": 38,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P022L040",
-      "kind": "source-candidate",
+      "id": "P022L040.real_complex_embedding",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 22,
         "printed_page": "13",
         "line_start": 40,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P022L042",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 22,
-        "printed_page": "13",
-        "line_start": 42,
         "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.26 consequence",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The inclusion of real numbers into complex numbers is a field homomorphism.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.real_complex_embedding",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealComplexFieldEmbedding",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P022L046",
-      "kind": "source-candidate",
+      "id": "P022L040.real_complex_embedding_injective",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 22,
         "printed_page": "13",
-        "line_start": 46,
-        "line_end": 46
+        "line_start": 40,
+        "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.26 consequence",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The real inclusion is injective, identifying the real field with a subfield.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P022L040.real_complex_embedding",
+        "P022L035.theorem_1_26"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.real_complex_embedding_injective",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealComplexEmbeddingInjective",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P022L048",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 22,
-        "printed_page": "13",
-        "line_start": 48,
-        "line_end": 49
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P022L051",
-      "kind": "source-candidate",
+      "id": "P022L051.definition_1_27",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 22,
         "printed_page": "13",
         "line_start": 51,
-        "line_end": 51
+        "line_end": 53
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The imaginary unit is the complex pair (0,1).",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_27",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ImaginaryUnit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P022L053",
-      "kind": "source-candidate",
+      "id": "P022L053.imaginary_unit_pair",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113207,36 +113139,21 @@
         "line_start": 53,
         "line_end": 53
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The chosen imaginary unit has real coordinate zero and imaginary coordinate one.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.imaginary_unit_pair",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ImaginaryUnitCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 23,
-        "printed_page": "14",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P023L003",
-      "kind": "source-candidate",
+      "id": "P023L003.theorem_1_28",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113245,131 +113162,137 @@
         "line_start": 3,
         "line_end": 4
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.28",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The square of the imaginary unit is negative one.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P022L051.definition_1_27"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_28",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ImaginaryUnitSquared",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L006",
-      "kind": "source-candidate",
+      "id": "P023L006.theorem_1_29",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 23,
         "printed_page": "14",
         "line_start": 6,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P023L008",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 23,
-        "printed_page": "14",
-        "line_start": 8,
         "line_end": 10
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.29",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The pair (a,b) equals a+bi.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_29",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexPairCartesianForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L012",
-      "kind": "source-candidate",
+      "id": "P023L012.complex_conjugate_coordinates",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 23,
         "printed_page": "14",
         "line_start": 12,
-        "line_end": 13
+        "line_end": 15
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.30",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The conjugate of the pair (a,b) equals a-bi.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_conjugate_coordinates",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexConjugateCartesianForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L015",
-      "kind": "source-candidate",
+      "id": "P023L012.complex_imaginary_part",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 23,
         "printed_page": "14",
-        "line_start": 15,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P023L018",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 23,
-        "printed_page": "14",
-        "line_start": 18,
+        "line_start": 12,
         "line_end": 18
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.30",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The imaginary part is the second real coordinate.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_imaginary_part",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexImaginaryPart",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L020",
-      "kind": "source-candidate",
+      "id": "P023L012.complex_real_part",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 23,
         "printed_page": "14",
-        "line_start": 20,
-        "line_end": 20
+        "line_start": 12,
+        "line_end": 18
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.30",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The real part is the first real coordinate.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_real_part",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexRealPart",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L022",
-      "kind": "source-candidate",
+      "id": "P023L012.definition_1_30",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 23,
+        "printed_page": "14",
+        "line_start": 12,
+        "line_end": 15
+      },
+      "original_identifier": "1.30",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Complex conjugation negates the imaginary part.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_30",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexConjugate",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+    },
+    {
+      "id": "P023L022.theorem_1_31a",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113378,17 +113301,22 @@
         "line_start": 22,
         "line_end": 22
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.31(a)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Conjugation preserves addition.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L012.definition_1_30"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_31a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugateOfSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L024",
-      "kind": "source-candidate",
+      "id": "P023L024.theorem_1_31b",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113397,17 +113325,22 @@
         "line_start": 24,
         "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.31(b)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Conjugation preserves multiplication.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L012.definition_1_30"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_31b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugateOfProduct",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L026",
-      "kind": "source-candidate",
+      "id": "P023L026.theorem_1_31c",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113416,36 +113349,46 @@
         "line_start": 26,
         "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.31(c)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The sum and difference with the conjugate recover twice the real part and twice i times the imaginary part.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L012.definition_1_30"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_31c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugateSumAndDifference",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L028",
-      "kind": "source-candidate",
+      "id": "P023L028.theorem_1_31d",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 23,
         "printed_page": "14",
         "line_start": 28,
-        "line_end": 28
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.31(d)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The product with the conjugate is real, and strictly positive exactly when the number is nonzero.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L012.definition_1_30"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_31d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugateProductRealAndPositive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L030",
-      "kind": "source-candidate",
+      "id": "P023L030.complex_conjugate_product",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113454,17 +113397,22 @@
         "line_start": 30,
         "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.31 proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The product with the conjugate equals the real sum of the coordinate squares.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L012.definition_1_30"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_conjugate_product",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugateProductCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L033",
-      "kind": "source-candidate",
+      "id": "P023L033.definition_1_32",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113473,17 +113421,21 @@
         "line_start": 33,
         "line_end": 34
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.32",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Absolute value is the nonnegative square root of the real product with the conjugate.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_32",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValue",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L036",
-      "kind": "source-candidate",
+      "id": "P023L036.complex_absolute_value_unique",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113492,17 +113444,23 @@
         "line_start": 36,
         "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.32 consequence",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "There exists exactly one nonnegative real whose square is the product with the conjugate.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L033.definition_1_32",
+        "P023L028.theorem_1_31d"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_absolute_value_unique",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValueExistsUnique",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L039",
-      "kind": "source-candidate",
+      "id": "P023L039.real_complex_absolute_value",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113511,55 +113469,96 @@
         "line_start": 39,
         "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.32 remark",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "For real x the complex absolute value is sqrt(x\u00b2), equal to x for x\u22650 and to -x for x<0.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L033.definition_1_32",
+        "support.complex_absolute_value_eq_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.real_complex_absolute_value",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValueOfReal",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L042",
-      "kind": "source-candidate",
+      "id": "P023L039.real_conjugate",
+      "kind": "identity",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 23,
         "printed_page": "14",
-        "line_start": 42,
-        "line_end": 42
+        "line_start": 39,
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.32 remark",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "A real number equals its complex conjugate.",
+      "dependencies": [
+        "P021L027.definition_1_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.real_conjugate",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealNumbersEqualTheirConjugates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L044",
-      "kind": "source-candidate",
+      "id": "P023L044.theorem_1_33a",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 23,
         "printed_page": "14",
         "line_start": 44,
-        "line_end": 45
+        "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.33(a)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Absolute value is positive exactly away from zero, and zero has absolute value zero.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L033.definition_1_32",
+        "support.complex_absolute_value_eq_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValuePositive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L047",
-      "kind": "source-candidate",
+      "id": "P023L045.theorem_1_33b",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 23,
+        "printed_page": "14",
+        "line_start": 45,
+        "line_end": 45
+      },
+      "original_identifier": "1.33(b)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Conjugation preserves absolute value.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L033.definition_1_32",
+        "support.complex_absolute_value_eq_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugationPreservesAbsoluteValue",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+    },
+    {
+      "id": "P023L047.theorem_1_33c",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113568,17 +113567,23 @@
         "line_start": 47,
         "line_end": 47
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.33(c)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Absolute value is multiplicative.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L033.definition_1_32",
+        "support.complex_absolute_value_eq_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValueMultiplicative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L049",
-      "kind": "source-candidate",
+      "id": "P023L049.theorem_1_33d",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113587,17 +113592,23 @@
         "line_start": 49,
         "line_end": 49
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.33(d)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The absolute value of the real part is at most the complex absolute value.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L033.definition_1_32",
+        "support.complex_absolute_value_eq_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealPartAbsoluteValueBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
-      "id": "P023L051",
-      "kind": "source-candidate",
+      "id": "P023L051.theorem_1_33e",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -113606,127 +113617,19 @@
         "line_start": 51,
         "line_end": 51
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 3,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L007",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L009",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 9,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L012",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 12,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P024L020",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 24,
-        "printed_page": "15",
-        "line_start": 20,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "1.33(e)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Complex absolute value satisfies the triangle inequality.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L033.definition_1_32",
+        "support.complex_absolute_value_eq_norm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33e",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexTriangleInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     },
     {
       "id": "P024L022",
@@ -217918,6 +217821,373 @@
       "covered_by": [
         "P021L021.definition_P021L021"
       ]
+    },
+    "P021L025": {
+      "source_review": "image-reviewed",
+      "reason": "Page header, section heading, or expository proof transition with no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P021L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P021L027.definition_1_24",
+        "P021L027.complex_pair_order"
+      ]
+    },
+    "P021L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P021L030.complex_pair_equality"
+      ]
+    },
+    "P021L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P021L035.complex_pair_add"
+      ]
+    },
+    "P021L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P021L037.complex_pair_mul"
+      ]
+    },
+    "P021L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P021L039.theorem_1_25",
+        "P021L039.complex_field_identities"
+      ]
+    },
+    "P021L042": {
+      "source_review": "image-reviewed",
+      "reason": "Internal field-axiom verification for 1.25, covered by the field structure and existing generic field laws; coordinate inverse details are separately registered.",
+      "covered_by": [
+        "P021L039.theorem_1_25"
+      ]
+    },
+    "P021L045": {
+      "source_review": "image-reviewed",
+      "reason": "Internal field-axiom verification for 1.25, covered by the field structure and existing generic field laws; coordinate inverse details are separately registered.",
+      "covered_by": [
+        "P021L039.theorem_1_25"
+      ]
+    },
+    "P022L001": {
+      "source_review": "image-reviewed",
+      "reason": "OCR displaced theorem number; image places 1.26 with the statement at lines 35-36.",
+      "covered_by": [
+        "P022L035.theorem_1_26"
+      ]
+    },
+    "P022L003": {
+      "source_review": "image-reviewed",
+      "reason": "Page header, section heading, or expository proof transition with no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P022L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P022L009.complex_pair_neg",
+        "P022L016.complex_inverse_denominator"
+      ]
+    },
+    "P022L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P022L020.complex_pair_inverse",
+        "P022L020.complex_inverse_product"
+      ]
+    },
+    "P022L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P022L020.complex_inverse_product"
+      ]
+    },
+    "P022L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P022L020.complex_inverse_product"
+      ]
+    },
+    "P022L033": {
+      "source_review": "image-reviewed",
+      "reason": "Internal field-axiom verification for 1.25, covered by the field structure and existing generic field laws; coordinate inverse details are separately registered.",
+      "covered_by": [
+        "P021L039.theorem_1_25"
+      ]
+    },
+    "P022L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P022L035.theorem_1_26"
+      ]
+    },
+    "P022L038": {
+      "source_review": "image-reviewed",
+      "reason": "Page header, section heading, or expository proof transition with no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P022L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P022L040.real_complex_embedding",
+        "P022L040.real_complex_embedding_injective"
+      ]
+    },
+    "P022L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P022L040.real_complex_embedding",
+        "P022L040.real_complex_embedding_injective"
+      ]
+    },
+    "P022L046": {
+      "source_review": "image-reviewed",
+      "reason": "Expository transition announcing the Cartesian-form identity proved in 1.29.",
+      "covered_by": [
+        "P023L006.theorem_1_29"
+      ]
+    },
+    "P022L048": {
+      "source_review": "image-reviewed",
+      "reason": "Expository transition announcing the Cartesian-form identity proved in 1.29.",
+      "covered_by": [
+        "P023L006.theorem_1_29"
+      ]
+    },
+    "P022L051": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P022L051.definition_1_27"
+      ]
+    },
+    "P022L053": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P022L051.definition_1_27",
+        "P022L053.imaginary_unit_pair"
+      ]
+    },
+    "P023L001": {
+      "source_review": "image-reviewed",
+      "reason": "Page header, section heading, or expository proof transition with no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P023L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L003.theorem_1_28"
+      ]
+    },
+    "P023L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L006.theorem_1_29"
+      ]
+    },
+    "P023L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L006.theorem_1_29"
+      ]
+    },
+    "P023L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L012.definition_1_30",
+        "P023L012.complex_conjugate_coordinates",
+        "P023L012.complex_real_part",
+        "P023L012.complex_imaginary_part"
+      ]
+    },
+    "P023L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L012.definition_1_30",
+        "P023L012.complex_conjugate_coordinates",
+        "P023L012.complex_real_part",
+        "P023L012.complex_imaginary_part"
+      ]
+    },
+    "P023L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L012.complex_real_part",
+        "P023L012.complex_imaginary_part"
+      ]
+    },
+    "P023L020": {
+      "source_review": "image-reviewed",
+      "reason": "Theorem heading; its mathematical subparts are separately registered.",
+      "covered_by": [
+        "P023L022.theorem_1_31a"
+      ]
+    },
+    "P023L022": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L022.theorem_1_31a"
+      ]
+    },
+    "P023L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L024.theorem_1_31b"
+      ]
+    },
+    "P023L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L026.theorem_1_31c"
+      ]
+    },
+    "P023L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L028.theorem_1_31d"
+      ]
+    },
+    "P023L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L030.complex_conjugate_product",
+        "P023L028.theorem_1_31d"
+      ]
+    },
+    "P023L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L033.definition_1_32"
+      ]
+    },
+    "P023L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L036.complex_absolute_value_unique"
+      ]
+    },
+    "P023L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L039.real_conjugate",
+        "P023L039.real_complex_absolute_value"
+      ]
+    },
+    "P023L042": {
+      "source_review": "image-reviewed",
+      "reason": "Theorem heading; its mathematical subparts are separately registered.",
+      "covered_by": [
+        "P023L044.theorem_1_33a"
+      ]
+    },
+    "P023L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L044.theorem_1_33a",
+        "P023L045.theorem_1_33b"
+      ]
+    },
+    "P023L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L047.theorem_1_33c"
+      ]
+    },
+    "P023L049": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L049.theorem_1_33d"
+      ]
+    },
+    "P023L051": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+      "covered_by": [
+        "P023L051.theorem_1_33e"
+      ]
+    },
+    "P024L001": {
+      "source_review": "image-reviewed",
+      "reason": "Page header, section heading, or expository proof transition with no additional mathematical assertion.",
+      "covered_by": []
+    },
+    "P024L003": {
+      "source_review": "image-reviewed",
+      "reason": "Internal proof computations for 1.33(c-e); these are covered by the enclosing proved results, not claimed as a separate transcription of the printed proof.",
+      "covered_by": [
+        "P023L047.theorem_1_33c",
+        "P023L049.theorem_1_33d",
+        "P023L051.theorem_1_33e"
+      ]
+    },
+    "P024L007": {
+      "source_review": "image-reviewed",
+      "reason": "Internal proof computations for 1.33(c-e); these are covered by the enclosing proved results, not claimed as a separate transcription of the printed proof.",
+      "covered_by": [
+        "P023L047.theorem_1_33c",
+        "P023L049.theorem_1_33d",
+        "P023L051.theorem_1_33e"
+      ]
+    },
+    "P024L009": {
+      "source_review": "image-reviewed",
+      "reason": "Internal proof computations for 1.33(c-e); these are covered by the enclosing proved results, not claimed as a separate transcription of the printed proof.",
+      "covered_by": [
+        "P023L047.theorem_1_33c",
+        "P023L049.theorem_1_33d",
+        "P023L051.theorem_1_33e"
+      ]
+    },
+    "P024L012": {
+      "source_review": "image-reviewed",
+      "reason": "Internal proof computations for 1.33(c-e); these are covered by the enclosing proved results, not claimed as a separate transcription of the printed proof.",
+      "covered_by": [
+        "P023L047.theorem_1_33c",
+        "P023L049.theorem_1_33d",
+        "P023L051.theorem_1_33e"
+      ]
+    },
+    "P024L020": {
+      "source_review": "image-reviewed",
+      "reason": "Internal proof computations for 1.33(c-e); these are covered by the enclosing proved results, not claimed as a separate transcription of the printed proof.",
+      "covered_by": [
+        "P023L047.theorem_1_33c",
+        "P023L049.theorem_1_33d",
+        "P023L051.theorem_1_33e"
+      ]
     }
   },
   "page_audits": {
@@ -218406,10 +218676,138 @@
       ]
     },
     "21": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "783ff3a31b6cd7c77aa51886f16d68ab51685b9710912596f8f5889412439ea1",
-      "scope_note": "All extended-real material continuing 1.23 through the finite-real terminology is reviewed and implemented. The complex field section beginning at 1.24 remains pending."
+      "scope_note": "All source statements reviewed through Theorem 1.33; field proof steps linked to the enclosing theorem and coordinate identities.",
+      "item_ids": [
+        "P021L003.claim_P021L003",
+        "P021L004.claim_P021L004",
+        "P021L005.claim_P021L005",
+        "P021L008.claim_P021L008_bounds",
+        "P021L008.claim_P021L008_infimum",
+        "P021L008.claim_P021L008_unbounded",
+        "P021L010.claim_P021L010",
+        "P021L013.convention_1_23a",
+        "P021L018.convention_1_23b",
+        "P021L019.convention_1_23c",
+        "P021L021.definition_P021L021",
+        "P021L027.definition_1_24",
+        "P021L030.complex_pair_equality",
+        "P021L027.complex_pair_order",
+        "P021L035.complex_pair_add",
+        "P021L037.complex_pair_mul",
+        "P021L039.theorem_1_25",
+        "P021L039.complex_field_identities"
+      ],
+      "excluded_ids": [
+        "P021L001",
+        "P021L003",
+        "P021L008",
+        "P021L010",
+        "P021L013",
+        "P021L015",
+        "P021L021",
+        "P021L025",
+        "P021L027",
+        "P021L030",
+        "P021L035",
+        "P021L037",
+        "P021L039",
+        "P021L042",
+        "P021L045"
+      ]
+    },
+    "22": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "241a41f3016aaa8f56ac676343ad14496d11f79640b33a822dc2346ac7510dbd",
+      "scope_note": "All source statements reviewed through Theorem 1.33; field proof steps linked to the enclosing theorem and coordinate identities.",
+      "item_ids": [
+        "P022L009.complex_pair_neg",
+        "P022L016.complex_inverse_denominator",
+        "P022L020.complex_pair_inverse",
+        "P022L020.complex_inverse_product",
+        "P022L035.theorem_1_26",
+        "P022L040.real_complex_embedding",
+        "P022L040.real_complex_embedding_injective",
+        "P022L051.definition_1_27",
+        "P022L053.imaginary_unit_pair"
+      ],
+      "excluded_ids": [
+        "P022L001",
+        "P022L003",
+        "P022L005",
+        "P022L020",
+        "P022L029",
+        "P022L031",
+        "P022L033",
+        "P022L035",
+        "P022L038",
+        "P022L040",
+        "P022L042",
+        "P022L046",
+        "P022L048",
+        "P022L051",
+        "P022L053"
+      ]
+    },
+    "23": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "700c94af372e104bebc917abc5b6d3bbfce0a4393e8eca35e5225ebe76aeda89",
+      "scope_note": "All source statements reviewed through Theorem 1.33; field proof steps linked to the enclosing theorem and coordinate identities.",
+      "item_ids": [
+        "P023L003.theorem_1_28",
+        "P023L006.theorem_1_29",
+        "P023L012.definition_1_30",
+        "P023L012.complex_conjugate_coordinates",
+        "P023L012.complex_real_part",
+        "P023L012.complex_imaginary_part",
+        "P023L022.theorem_1_31a",
+        "P023L024.theorem_1_31b",
+        "P023L026.theorem_1_31c",
+        "P023L030.complex_conjugate_product",
+        "P023L028.theorem_1_31d",
+        "P023L033.definition_1_32",
+        "P023L036.complex_absolute_value_unique",
+        "P023L039.real_conjugate",
+        "P023L039.real_complex_absolute_value",
+        "P023L044.theorem_1_33a",
+        "P023L045.theorem_1_33b",
+        "P023L047.theorem_1_33c",
+        "P023L049.theorem_1_33d",
+        "P023L051.theorem_1_33e"
+      ],
+      "excluded_ids": [
+        "P023L001",
+        "P023L003",
+        "P023L006",
+        "P023L008",
+        "P023L012",
+        "P023L015",
+        "P023L018",
+        "P023L020",
+        "P023L022",
+        "P023L024",
+        "P023L026",
+        "P023L028",
+        "P023L030",
+        "P023L033",
+        "P023L036",
+        "P023L039",
+        "P023L042",
+        "P023L044",
+        "P023L047",
+        "P023L049",
+        "P023L051"
+      ]
+    },
+    "24": {
+      "status": "in-progress",
+      "method": "image-reviewed",
+      "source_text_sha256": "7b7ccb243a295c9868cda5cb2d0fdbd33cf0edb5b6963347bbb78e289cc70bd4",
+      "scope_note": "Proof of 1.33 image-reviewed through line 20. Continue at Notation 1.34, line 22; 1.35 is not yet inventoried or formalized."
     }
   },
   "supporting_declarations": [
@@ -218532,6 +218930,20 @@
         "P020L039.definition_P020L039",
         "support.helper_allNinesPartialSum"
       ]
+    },
+    {
+      "id": "support.complex_absolute_value_eq_norm",
+      "kind": "supporting-lemma",
+      "status": "verified",
+      "purpose": "Identify the source square-root definition with the standard complex norm used in the following theorems.",
+      "dependencies": [
+        "P021L027.definition_1_24",
+        "P023L033.definition_1_32",
+        "P023L028.theorem_1_31d"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_absolute_value_eq_norm",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValueIsNorm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
     }
   ],
   "source_issues": [
@@ -218540,7 +218952,7 @@
       "status": "open",
       "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
       "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-      "reviewed_scope": "PDF 1-20 fully audited; PDF 21 partially audited through the end of 1.23. No library repair or alternate edition substitution performed."
+      "reviewed_scope": "PDF 1-23 fully audited; PDF 24 partially audited through the proof of 1.33, OCR line 20. No library repair or alternate edition substitution performed."
     },
     {
       "id": "FULL-BOOK-INVENTORY",

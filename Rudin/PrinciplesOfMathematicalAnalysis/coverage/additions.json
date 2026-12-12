@@ -2840,5 +2840,858 @@
     "lean_file": null,
     "issue_id": "DECIMAL-CONVERSE-CONVENTION",
     "statement_validity": "ambiguous"
+  },
+  {
+    "id": "P021L027.definition_1_24",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 21,
+      "printed_page": "12",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "original_identifier": "1.24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Complex numbers are ordered pairs of real coordinates.",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_24",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexOrderedPair",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P021L030.complex_pair_equality",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 21,
+      "printed_page": "12",
+      "line_start": 30,
+      "line_end": 33
+    },
+    "original_identifier": "1.24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Equality of complex pairs is equality of both coordinates.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_equality",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexPairEquality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P021L027.complex_pair_order",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 21,
+      "printed_page": "12",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "original_identifier": "1.24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Interchanging distinct real coordinates changes the pair.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_order",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexPairOrderMatters",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P021L035.complex_pair_add",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 21,
+      "printed_page": "12",
+      "line_start": 35,
+      "line_end": 35
+    },
+    "original_identifier": "1.24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Addition is coordinatewise addition.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_add",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexCoordinateAddition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P021L037.complex_pair_mul",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 21,
+      "printed_page": "12",
+      "line_start": 37,
+      "line_end": 37
+    },
+    "original_identifier": "1.24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Multiplication has coordinates ac-bd and ad+bc.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_mul",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexCoordinateMultiplication",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P021L039.theorem_1_25",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 21,
+      "printed_page": "12",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "original_identifier": "1.25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The specified complex operations form a field.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P021L035.complex_pair_add",
+      "P021L037.complex_pair_mul"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_25",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexNumbersFormAField",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P021L039.complex_field_identities",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 21,
+      "printed_page": "12",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "original_identifier": "1.25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Zero and one have coordinates (0,0) and (1,0).",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_field_identities",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexFieldIdentities",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P022L009.complex_pair_neg",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 22,
+      "printed_page": "13",
+      "line_start": 9,
+      "line_end": 9
+    },
+    "original_identifier": "1.25 proof",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The additive inverse negates both coordinates.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_neg",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexCoordinateNegation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P022L016.complex_inverse_denominator",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 22,
+      "printed_page": "13",
+      "line_start": 16,
+      "line_end": 18
+    },
+    "original_identifier": "1.25 proof",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "For a nonzero complex number the sum of coordinate squares is positive.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_inverse_denominator",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexInverseDenominatorPositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P022L020.complex_pair_inverse",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 22,
+      "printed_page": "13",
+      "line_start": 20,
+      "line_end": 24
+    },
+    "original_identifier": "1.25 proof",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The inverse has coordinates a/(a²+b²) and -b/(a²+b²); the Mathlib identity also holds at zero.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_pair_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexCoordinateInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P022L020.complex_inverse_product",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 22,
+      "printed_page": "13",
+      "line_start": 20,
+      "line_end": 31
+    },
+    "original_identifier": "1.25 proof",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Multiplication by the reciprocal gives one for a nonzero complex number.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P021L039.theorem_1_25",
+      "P022L020.complex_pair_inverse",
+      "P022L016.complex_inverse_denominator"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_inverse_product",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexInverseProduct",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P022L035.theorem_1_26",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 22,
+      "printed_page": "13",
+      "line_start": 35,
+      "line_end": 36
+    },
+    "original_identifier": "1.26",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Real-coordinate complex pairs add and multiply as real numbers do.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_26",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealPairArithmetic",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P022L040.real_complex_embedding",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 22,
+      "printed_page": "13",
+      "line_start": 40,
+      "line_end": 44
+    },
+    "original_identifier": "1.26 consequence",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The inclusion of real numbers into complex numbers is a field homomorphism.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.real_complex_embedding",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealComplexFieldEmbedding",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P022L040.real_complex_embedding_injective",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 22,
+      "printed_page": "13",
+      "line_start": 40,
+      "line_end": 44
+    },
+    "original_identifier": "1.26 consequence",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The real inclusion is injective, identifying the real field with a subfield.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P022L040.real_complex_embedding",
+      "P022L035.theorem_1_26"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.real_complex_embedding_injective",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealComplexEmbeddingInjective",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P022L051.definition_1_27",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 22,
+      "printed_page": "13",
+      "line_start": 51,
+      "line_end": 53
+    },
+    "original_identifier": "1.27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The imaginary unit is the complex pair (0,1).",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_27",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ImaginaryUnit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P022L053.imaginary_unit_pair",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 22,
+      "printed_page": "13",
+      "line_start": 53,
+      "line_end": 53
+    },
+    "original_identifier": "1.27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The chosen imaginary unit has real coordinate zero and imaginary coordinate one.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.imaginary_unit_pair",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ImaginaryUnitCoordinates",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L003.theorem_1_28",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 3,
+      "line_end": 4
+    },
+    "original_identifier": "1.28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The square of the imaginary unit is negative one.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P022L051.definition_1_27"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_28",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ImaginaryUnitSquared",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L006.theorem_1_29",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 6,
+      "line_end": 10
+    },
+    "original_identifier": "1.29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The pair (a,b) equals a+bi.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_29",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexPairCartesianForm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L012.definition_1_30",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 12,
+      "line_end": 15
+    },
+    "original_identifier": "1.30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Complex conjugation negates the imaginary part.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_30",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexConjugate",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L012.complex_conjugate_coordinates",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 12,
+      "line_end": 15
+    },
+    "original_identifier": "1.30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The conjugate of the pair (a,b) equals a-bi.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_conjugate_coordinates",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexConjugateCartesianForm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L012.complex_real_part",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 12,
+      "line_end": 18
+    },
+    "original_identifier": "1.30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The real part is the first real coordinate.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_real_part",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexRealPart",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L012.complex_imaginary_part",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 12,
+      "line_end": 18
+    },
+    "original_identifier": "1.30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The imaginary part is the second real coordinate.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_imaginary_part",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexImaginaryPart",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L022.theorem_1_31a",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 22,
+      "line_end": 22
+    },
+    "original_identifier": "1.31(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Conjugation preserves addition.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L012.definition_1_30"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_31a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugateOfSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L024.theorem_1_31b",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 24,
+      "line_end": 24
+    },
+    "original_identifier": "1.31(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Conjugation preserves multiplication.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L012.definition_1_30"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_31b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugateOfProduct",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L026.theorem_1_31c",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 26,
+      "line_end": 26
+    },
+    "original_identifier": "1.31(c)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The sum and difference with the conjugate recover twice the real part and twice i times the imaginary part.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L012.definition_1_30"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_31c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugateSumAndDifference",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L030.complex_conjugate_product",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 30,
+      "line_end": 31
+    },
+    "original_identifier": "1.31 proof",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The product with the conjugate equals the real sum of the coordinate squares.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L012.definition_1_30"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_conjugate_product",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugateProductCoordinates",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L028.theorem_1_31d",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 28,
+      "line_end": 31
+    },
+    "original_identifier": "1.31(d)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The product with the conjugate is real, and strictly positive exactly when the number is nonzero.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L012.definition_1_30"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_31d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugateProductRealAndPositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L033.definition_1_32",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "original_identifier": "1.32",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Absolute value is the nonnegative square root of the real product with the conjugate.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.definition_1_32",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValue",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L036.complex_absolute_value_unique",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 36,
+      "line_end": 37
+    },
+    "original_identifier": "1.32 consequence",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "There exists exactly one nonnegative real whose square is the product with the conjugate.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L033.definition_1_32",
+      "P023L028.theorem_1_31d"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.complex_absolute_value_unique",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValueExistsUnique",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L039.real_conjugate",
+    "kind": "identity",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "original_identifier": "1.32 remark",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "A real number equals its complex conjugate.",
+    "dependencies": [
+      "P021L027.definition_1_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.real_conjugate",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealNumbersEqualTheirConjugates",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L039.real_complex_absolute_value",
+    "kind": "claim",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "original_identifier": "1.32 remark",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "For real x the complex absolute value is sqrt(x²), equal to x for x≥0 and to -x for x<0.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L033.definition_1_32",
+      "support.complex_absolute_value_eq_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.real_complex_absolute_value",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValueOfReal",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L044.theorem_1_33a",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 44,
+      "line_end": 44
+    },
+    "original_identifier": "1.33(a)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Absolute value is positive exactly away from zero, and zero has absolute value zero.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L033.definition_1_32",
+      "support.complex_absolute_value_eq_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValuePositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L045.theorem_1_33b",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 45,
+      "line_end": 45
+    },
+    "original_identifier": "1.33(b)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Conjugation preserves absolute value.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L033.definition_1_32",
+      "support.complex_absolute_value_eq_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ConjugationPreservesAbsoluteValue",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L047.theorem_1_33c",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 47,
+      "line_end": 47
+    },
+    "original_identifier": "1.33(c)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Absolute value is multiplicative.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L033.definition_1_32",
+      "support.complex_absolute_value_eq_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexAbsoluteValueMultiplicative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L049.theorem_1_33d",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 49,
+      "line_end": 49
+    },
+    "original_identifier": "1.33(d)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "The absolute value of the real part is at most the complex absolute value.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L033.definition_1_32",
+      "support.complex_absolute_value_eq_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.RealPartAbsoluteValueBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
+  },
+  {
+    "id": "P023L051.theorem_1_33e",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 23,
+      "printed_page": "14",
+      "line_start": 51,
+      "line_end": 51
+    },
+    "original_identifier": "1.33(e)",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "status": "verified",
+    "summary": "Complex absolute value satisfies the triangle inequality.",
+    "dependencies": [
+      "P021L027.definition_1_24",
+      "P023L033.definition_1_32",
+      "support.complex_absolute_value_eq_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.theorem_1_33e",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ComplexTriangleInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/ComplexNumbers.lean"
   }
 ]

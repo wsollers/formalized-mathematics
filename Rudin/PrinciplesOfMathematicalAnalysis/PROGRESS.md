@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-11. Source-ordered work reaches the end of **Definition 1.23**,
-with **124 verified source declarations**, **10 verified supporting lemmas**,
-and their **134 verified direct aliases**. Two disputed source passages remain
+Updated 2026-12-11. Source-ordered work reaches the end of **Theorem 1.33**,
+with **160 verified source declarations**, **11 verified supporting lemmas**,
+and their **171 verified direct aliases**. Two disputed source passages remain
 inventoried and unverified. No full-book inventory or proof-completion claim
 is made.
 
@@ -17,23 +17,23 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 20 (PDF 1–20) |
-| Partially audited page | PDF 21 |
-| Verified source declarations | 124 |
+| Fully image-audited pages | 23 (PDF 1–23) |
+| Partially audited page | PDF 24 |
+| Verified source declarations | 160 |
 | Inventoried disputed source statements | 2 |
-| Direct aliases checked | 134 |
-| Verified supporting declarations counted separately | 10 |
-| Remaining unreviewed OCR paragraph candidates | 5,458 |
-| Reviewed candidate dispositions | 194 |
+| Direct aliases checked | 171 |
+| Verified supporting declarations counted separately | 11 |
+| Remaining unreviewed OCR paragraph candidates | 5,408 |
+| Reviewed candidate dispositions | 244 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-124 verified entries comprise 39 definitions, 15 examples, 4 identities,
-28 claims, 5 theorems, 11 field laws, 1 notation entry, 17 proposition parts,
-1 corollary and 3 arithmetic conventions. Supporting lemmas and disputed
-statements are excluded from this source-verification count.
+160 verified entries include definitions, examples, identities, claims,
+theorem parts, field laws, notation, proposition parts, a corollary, and
+arithmetic conventions. Supporting lemmas and disputed statements are excluded
+from this source-verification count.
 
 Completed mathematics, in book order:
 
@@ -61,6 +61,15 @@ Completed mathematics, in book order:
   unbounded real subsets, failure of field cancellation for the specified
   addition, finite-real arithmetic with infinities, and finite terminology.
 
+- Definitions 1.24–1.27 and Theorems 1.25–1.29: ordered complex pairs,
+  coordinate operations, field structure, explicit inverses and positivity of
+  their denominators, the real-field embedding, and the imaginary unit.
+- Definitions 1.30–1.32 and Theorems 1.31–1.33: conjugation and its identities,
+  real and imaginary parts, absolute value as a unique nonnegative square
+  root, real absolute-value cases, multiplicativity, real-part bound, and
+  triangle inequality. A separate helper identifies this absolute value with
+  Mathlib's complex norm.
+
 ## Disputed source statements
 
 - **Power estimate in 1.21**, PDF 19 / printed page 10, OCR lines 30–33:
@@ -82,7 +91,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-134 declarations, 268 constants including aliases. All 17 acceptance regression
+171 declarations, 342 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -94,11 +103,11 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Definition 1.24**, printed page 12 / PDF 21, OCR line 27: ordered
-pairs of reals and complex-field arithmetic. Theorem 1.25 begins on the same
-page and its proof continues on PDF 22. Keep the separate Dedekind-cut
-construction in the Chapter 1 appendix in the inventory; the Mathlib witness
-used for 1.19 does not stand in for that construction.
+Continue at **Notation 1.34**, printed page 15 / PDF 24, OCR line 22:
+finite complex sums. Theorem 1.35 (Schwarz's inequality) follows, with its
+proof continuing on PDF 25. Keep the separate Dedekind-cut construction in
+the Chapter 1 appendix in the inventory; the Mathlib witness used for 1.19
+does not stand in for that construction.
 Exercise subparts and substantive unnumbered claims throughout the remainder
 of all eleven chapters still need image review and formalization.
 

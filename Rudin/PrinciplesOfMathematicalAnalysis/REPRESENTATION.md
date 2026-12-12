@@ -9,7 +9,7 @@ Definitions are counted separately from propositions; the verified item count
 is not a theorem count. Source axioms describing a field are properties of
 Mathlib structures, not new Lean axioms. No proof placeholders are admitted.
 
-The implementation follows source order through the end of Definition 1.23,
+The implementation follows source order through Theorem 1.33,
 retaining two disputed passages as inventoried rather than verified.
 The entire body has a paragraph-candidate register, but its full mathematical
 inventory is unfinished. Only image-reviewed items are eligible for proofs or
@@ -97,8 +97,26 @@ verification. Unreviewed paragraphs are never promoted by successful compilation
   not by the false assertion that the underlying carrier could support no
   alternative field structure.
 
-Complex numbers, Euclidean spaces, topology and integration still require
-subsequent source review and representation decisions.
+- **1.24–1.29:** Reuse `Complex`, whose two real coordinates are precisely
+  Rudin's ordered pair. Coordinate equality, addition, multiplication, negation,
+  zero, one, and inverse are checked explicitly. The `Field ℂ` witness uses
+  those operations; generic field laws already registered under 1.12 apply.
+  Reusing this instance does not claim a line-by-line reproduction of Rudin's
+  field-axiom proof. An injective real ring homomorphism expresses the real
+  subfield, and `Complex.I` has the required pair coordinates.
+- **1.30–1.33:** Use `starRingEnd ℂ` for conjugation and real coordinate
+  projections for Re and Im. The source absolute value is defined as the real
+  square root of the real part of the product with the conjugate. A separately
+  counted supporting lemma identifies it with Mathlib's complex norm. The
+  source claims include existence and uniqueness of the nonnegative root,
+  the real-number cases, and every part of 1.31 and 1.33. Positivity of a
+  real-valued complex product is expressed on its real coordinate, together
+  with a proof that its imaginary coordinate is zero; no order on ℂ is imposed.
+  Internal proof computations for 1.33 are linked to the enclosing results;
+  the source's square-root proof is not claimed as a separate formal derivation.
+
+Finite complex sums, Schwarz's inequality, Euclidean spaces, topology and
+integration still require subsequent source review and representation decisions.
 
 ## Compiler checks and foundational assumptions
 

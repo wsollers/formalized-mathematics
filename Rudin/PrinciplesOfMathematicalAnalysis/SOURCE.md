@@ -62,8 +62,8 @@ and `issues.json` records unfinished review. The generator preserves these
 registers and never converts retrieval into review or compilation into source
 coverage. No extracted source paragraphs are stored in Git.
 
-PDF 1–20 are fully accounted for; PDF 21 is partially reviewed through
-the end of Definition 1.23. The rest of the book, including exercise subparts and the
+PDF 1–23 are fully accounted for; PDF 24 is partially reviewed through
+the proof of Theorem 1.33 (OCR line 20). The rest of the book, including exercise subparts and the
 Chapter 1 appendix, still requires review. Both the numbered-heading and
 full-source-inventory completion flags remain false. Implementation proceeds
 only on reviewed entries in source order; no exhaustive inventory or full-book

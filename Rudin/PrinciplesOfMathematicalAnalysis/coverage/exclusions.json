@@ -1435,5 +1435,372 @@
     "covered_by": [
       "P021L021.definition_P021L021"
     ]
+  },
+  "P021L025": {
+    "source_review": "image-reviewed",
+    "reason": "Page header, section heading, or expository proof transition with no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P021L027": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P021L027.definition_1_24",
+      "P021L027.complex_pair_order"
+    ]
+  },
+  "P021L030": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P021L030.complex_pair_equality"
+    ]
+  },
+  "P021L035": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P021L035.complex_pair_add"
+    ]
+  },
+  "P021L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P021L037.complex_pair_mul"
+    ]
+  },
+  "P021L039": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P021L039.theorem_1_25",
+      "P021L039.complex_field_identities"
+    ]
+  },
+  "P021L042": {
+    "source_review": "image-reviewed",
+    "reason": "Internal field-axiom verification for 1.25, covered by the field structure and existing generic field laws; coordinate inverse details are separately registered.",
+    "covered_by": [
+      "P021L039.theorem_1_25"
+    ]
+  },
+  "P021L045": {
+    "source_review": "image-reviewed",
+    "reason": "Internal field-axiom verification for 1.25, covered by the field structure and existing generic field laws; coordinate inverse details are separately registered.",
+    "covered_by": [
+      "P021L039.theorem_1_25"
+    ]
+  },
+  "P022L001": {
+    "source_review": "image-reviewed",
+    "reason": "OCR displaced theorem number; image places 1.26 with the statement at lines 35-36.",
+    "covered_by": [
+      "P022L035.theorem_1_26"
+    ]
+  },
+  "P022L003": {
+    "source_review": "image-reviewed",
+    "reason": "Page header, section heading, or expository proof transition with no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P022L005": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P022L009.complex_pair_neg",
+      "P022L016.complex_inverse_denominator"
+    ]
+  },
+  "P022L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P022L020.complex_pair_inverse",
+      "P022L020.complex_inverse_product"
+    ]
+  },
+  "P022L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P022L020.complex_inverse_product"
+    ]
+  },
+  "P022L031": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P022L020.complex_inverse_product"
+    ]
+  },
+  "P022L033": {
+    "source_review": "image-reviewed",
+    "reason": "Internal field-axiom verification for 1.25, covered by the field structure and existing generic field laws; coordinate inverse details are separately registered.",
+    "covered_by": [
+      "P021L039.theorem_1_25"
+    ]
+  },
+  "P022L035": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P022L035.theorem_1_26"
+    ]
+  },
+  "P022L038": {
+    "source_review": "image-reviewed",
+    "reason": "Page header, section heading, or expository proof transition with no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P022L040": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P022L040.real_complex_embedding",
+      "P022L040.real_complex_embedding_injective"
+    ]
+  },
+  "P022L042": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P022L040.real_complex_embedding",
+      "P022L040.real_complex_embedding_injective"
+    ]
+  },
+  "P022L046": {
+    "source_review": "image-reviewed",
+    "reason": "Expository transition announcing the Cartesian-form identity proved in 1.29.",
+    "covered_by": [
+      "P023L006.theorem_1_29"
+    ]
+  },
+  "P022L048": {
+    "source_review": "image-reviewed",
+    "reason": "Expository transition announcing the Cartesian-form identity proved in 1.29.",
+    "covered_by": [
+      "P023L006.theorem_1_29"
+    ]
+  },
+  "P022L051": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P022L051.definition_1_27"
+    ]
+  },
+  "P022L053": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P022L051.definition_1_27",
+      "P022L053.imaginary_unit_pair"
+    ]
+  },
+  "P023L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page header, section heading, or expository proof transition with no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P023L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L003.theorem_1_28"
+    ]
+  },
+  "P023L006": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L006.theorem_1_29"
+    ]
+  },
+  "P023L008": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L006.theorem_1_29"
+    ]
+  },
+  "P023L012": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L012.definition_1_30",
+      "P023L012.complex_conjugate_coordinates",
+      "P023L012.complex_real_part",
+      "P023L012.complex_imaginary_part"
+    ]
+  },
+  "P023L015": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L012.definition_1_30",
+      "P023L012.complex_conjugate_coordinates",
+      "P023L012.complex_real_part",
+      "P023L012.complex_imaginary_part"
+    ]
+  },
+  "P023L018": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L012.complex_real_part",
+      "P023L012.complex_imaginary_part"
+    ]
+  },
+  "P023L020": {
+    "source_review": "image-reviewed",
+    "reason": "Theorem heading; its mathematical subparts are separately registered.",
+    "covered_by": [
+      "P023L022.theorem_1_31a"
+    ]
+  },
+  "P023L022": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L022.theorem_1_31a"
+    ]
+  },
+  "P023L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L024.theorem_1_31b"
+    ]
+  },
+  "P023L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L026.theorem_1_31c"
+    ]
+  },
+  "P023L028": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L028.theorem_1_31d"
+    ]
+  },
+  "P023L030": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L030.complex_conjugate_product",
+      "P023L028.theorem_1_31d"
+    ]
+  },
+  "P023L033": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L033.definition_1_32"
+    ]
+  },
+  "P023L036": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L036.complex_absolute_value_unique"
+    ]
+  },
+  "P023L039": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L039.real_conjugate",
+      "P023L039.real_complex_absolute_value"
+    ]
+  },
+  "P023L042": {
+    "source_review": "image-reviewed",
+    "reason": "Theorem heading; its mathematical subparts are separately registered.",
+    "covered_by": [
+      "P023L044.theorem_1_33a"
+    ]
+  },
+  "P023L044": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L044.theorem_1_33a",
+      "P023L045.theorem_1_33b"
+    ]
+  },
+  "P023L047": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L047.theorem_1_33c"
+    ]
+  },
+  "P023L049": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L049.theorem_1_33d"
+    ]
+  },
+  "P023L051": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement split into curated entries; OCR symbols checked against page image.",
+    "covered_by": [
+      "P023L051.theorem_1_33e"
+    ]
+  },
+  "P024L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page header, section heading, or expository proof transition with no additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P024L003": {
+    "source_review": "image-reviewed",
+    "reason": "Internal proof computations for 1.33(c-e); these are covered by the enclosing proved results, not claimed as a separate transcription of the printed proof.",
+    "covered_by": [
+      "P023L047.theorem_1_33c",
+      "P023L049.theorem_1_33d",
+      "P023L051.theorem_1_33e"
+    ]
+  },
+  "P024L007": {
+    "source_review": "image-reviewed",
+    "reason": "Internal proof computations for 1.33(c-e); these are covered by the enclosing proved results, not claimed as a separate transcription of the printed proof.",
+    "covered_by": [
+      "P023L047.theorem_1_33c",
+      "P023L049.theorem_1_33d",
+      "P023L051.theorem_1_33e"
+    ]
+  },
+  "P024L009": {
+    "source_review": "image-reviewed",
+    "reason": "Internal proof computations for 1.33(c-e); these are covered by the enclosing proved results, not claimed as a separate transcription of the printed proof.",
+    "covered_by": [
+      "P023L047.theorem_1_33c",
+      "P023L049.theorem_1_33d",
+      "P023L051.theorem_1_33e"
+    ]
+  },
+  "P024L012": {
+    "source_review": "image-reviewed",
+    "reason": "Internal proof computations for 1.33(c-e); these are covered by the enclosing proved results, not claimed as a separate transcription of the printed proof.",
+    "covered_by": [
+      "P023L047.theorem_1_33c",
+      "P023L049.theorem_1_33d",
+      "P023L051.theorem_1_33e"
+    ]
+  },
+  "P024L020": {
+    "source_review": "image-reviewed",
+    "reason": "Internal proof computations for 1.33(c-e); these are covered by the enclosing proved results, not claimed as a separate transcription of the printed proof.",
+    "covered_by": [
+      "P023L047.theorem_1_33c",
+      "P023L049.theorem_1_33d",
+      "P023L051.theorem_1_33e"
+    ]
   }
 }
