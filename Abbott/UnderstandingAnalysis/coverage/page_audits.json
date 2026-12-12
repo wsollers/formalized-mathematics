@@ -1904,15 +1904,19 @@
     ]
   },
   "74": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "scope_note": "Reviewed section 2.5 and all exercises. Subsequence indices are strictly increasing positive naturals. The main BW theorem uses Mathlib compactness; the peak-term proof is explicit. Exercise 2.5.4 constructs midpoint intervals and uses both named assumptions. Page 78 begins section 2.6, which remains pending.",
     "source_text_sha256": "830f92bdf7d04b397ed5b2d5581ee9d8848d5f686c54172a68666273905767a3",
     "item_ids": [
       "C02.exercise.2.4.10.a.i",
       "C02.exercise.2.4.10.a.ii",
       "C02.exercise.2.4.10.b",
-      "C02.theorem.P074L027"
+      "C02.theorem.P074L027",
+      "C02.definition.2.5.1",
+      "C02.theorem.P074L068",
+      "C02.theorem.P074L084",
+      "C02.theorem.P074L104"
     ],
     "excluded_ids": [
       "P074L001",
@@ -1921,7 +1925,111 @@
       "P074L009",
       "P074L011",
       "P074L013",
-      "P074L015"
+      "P074L015",
+      "P074L039",
+      "P074L041",
+      "P074L044",
+      "P074L059",
+      "P074L066",
+      "P074L072",
+      "P074L076",
+      "P074L087",
+      "P074L092"
+    ]
+  },
+  "75": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.5 and all exercises. Subsequence indices are strictly increasing positive naturals. The main BW theorem uses Mathlib compactness; the peak-term proof is explicit. Exercise 2.5.4 constructs midpoint intervals and uses both named assumptions. Page 78 begins section 2.6, which remains pending.",
+    "source_text_sha256": "aca9c4a64b61e6bf389a177dd38eb645dcf817f85b7dffb782fa76af0ad282ea",
+    "item_ids": [
+      "C02.theorem.2.5.2",
+      "C02.theorem.P075L010",
+      "C02.example.2.5.3",
+      "C02.example.2.5.4",
+      "C02.theorem.P075L049"
+    ],
+    "excluded_ids": [
+      "P075L001",
+      "P075L003",
+      "P075L005",
+      "P075L029",
+      "P075L035",
+      "P075L041",
+      "P075L044"
+    ]
+  },
+  "76": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.5 and all exercises. Subsequence indices are strictly increasing positive naturals. The main BW theorem uses Mathlib compactness; the peak-term proof is explicit. Exercise 2.5.4 constructs midpoint intervals and uses both named assumptions. Page 78 begins section 2.6, which remains pending.",
+    "source_text_sha256": "a7aeab12092107f284e1cb0e12389e3639230569451714080d7bf3c1b1d2a5b2",
+    "item_ids": [
+      "C02.theorem.2.5.5"
+    ],
+    "excluded_ids": [
+      "P076L001",
+      "P076L003",
+      "P076L005",
+      "P076L020",
+      "P076L022",
+      "P076L024",
+      "P076L026",
+      "P076L034",
+      "P076L041",
+      "P076L043",
+      "P076L045",
+      "P076L047",
+      "P076L049",
+      "P076L051",
+      "P076L053",
+      "P076L057"
+    ]
+  },
+  "77": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.5 and all exercises. Subsequence indices are strictly increasing positive naturals. The main BW theorem uses Mathlib compactness; the peak-term proof is explicit. Exercise 2.5.4 constructs midpoint intervals and uses both named assumptions. Page 78 begins section 2.6, which remains pending.",
+    "source_text_sha256": "3473a9a02ca3bc8f53bd4106d70c4bedb0e495b67b9b056f2273658c2838cfc7",
+    "item_ids": [
+      "C02.exercise.2.5.1.a",
+      "C02.exercise.2.5.1.b",
+      "C02.exercise.2.5.1.c",
+      "C02.exercise.2.5.1.d",
+      "C02.exercise.2.5.2.a",
+      "C02.exercise.2.5.2.b",
+      "C02.exercise.2.5.2.c",
+      "C02.exercise.2.5.2.d",
+      "C02.exercise.2.5.3.a",
+      "C02.exercise.2.5.3.b",
+      "C02.exercise.2.5.4"
+    ],
+    "excluded_ids": [
+      "P077L001",
+      "P077L003",
+      "P077L005"
+    ]
+  },
+  "78": {
+    "status": "in-progress",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.5 and all exercises. Subsequence indices are strictly increasing positive naturals. The main BW theorem uses Mathlib compactness; the peak-term proof is explicit. Exercise 2.5.4 constructs midpoint intervals and uses both named assumptions. Page 78 begins section 2.6, which remains pending.",
+    "source_text_sha256": "53dd70eedb3468c9b3fb9e9edaac9f999c722ea44c01559c109a6918448ef582",
+    "item_ids": [
+      "C02.exercise.2.5.5",
+      "C02.exercise.2.5.6",
+      "C02.exercise.2.5.7",
+      "C02.definition.P078L017",
+      "C02.exercise.2.5.8.a.i",
+      "C02.exercise.2.5.8.a.ii",
+      "C02.exercise.2.5.8.b.i",
+      "C02.exercise.2.5.8.b.ii",
+      "C02.exercise.2.5.9"
+    ],
+    "excluded_ids": [
+      "P078L001",
+      "P078L003",
+      "P078L005"
     ]
   }
 }

@@ -1,7 +1,7 @@
 # Stephen Abbott: Understanding Analysis
 
 Active request: complete through the end of Chapter 2. This request remains
-in progress. Sections 2.1–2.4 and all their exercises are verified. Section 2.5 is underway.
+in progress. Sections 2.1–2.5 and all their exercises are verified. Section 2.6 is underway.
 
 Chapter 1 contains 360 verified source items and 61 supporting declarations.
 All Chapter 1 exercises are verified. All 37 source pages (PDF 14-50) have
@@ -17,7 +17,7 @@ Neither report is assumed as an axiom or counted as verified. See coverage/issue
 | Chapter | Verified items | Inventoried/unproved | Pending text blocks | Complete page audits |
 |---|---:|---:|---:|---:|
 | 1 | 360 | 2 | 0 | 37 |
-| 2 | 167 | 0 | 311 | 23 |
+| 2 | 197 | 0 | 273 | 27 |
 | 3 | 0 | 0 | 250 | 0 |
 | 4 | 0 | 0 | 276 | 0 |
 | 5 | 0 | 0 | 277 | 0 |
@@ -25,7 +25,7 @@ Neither report is assumed as an axiom or counted as verified. See coverage/issue
 | 7 | 0 | 0 | 521 | 0 |
 | 8 | 0 | 0 | 691 | 0 |
 
-The scoped build and declaration/alias axiom audit pass for 720 declarations.
+The scoped build and declaration/alias axiom audit pass for 773 declarations.
 The full repository build passed (3611 jobs), and all 19 checker regression
 tests passed at the sections 2.1–2.2 checkpoint.
 Remaining text blocks are review units, not mathematical item counts.
@@ -36,7 +36,7 @@ examples, an explicit uncountable antichain, cardinal hierarchy, and the halting
 problem theorem using Mathlib's existing computation model. The continuum
 hypothesis is defined but not assumed.
 
-Next: complete sections 2.5–2.8 and their exercises in book order.
+Next: complete sections 2.6–2.8 and their exercises in book order.
 Images for all of Chapter 2 (PDF 51-96) are in the external source cache; pages
-51–80 have been inspected so far; completed audits cover 51–73, with 74
-in progress because it begins section 2.5.
+51–83 have been inspected so far; completed audits cover 51–77, with 78
+in progress because it begins section 2.6.

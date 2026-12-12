@@ -142,3 +142,12 @@ AGM sequences preserve the source paired recurrence. Tail extrema converge to
 Mathlib limsup/liminf. Infinite products use finite partial products; exponential
 bounds prove equivalence to nonnegative series convergence. The strict harmonic
 power bound is restricted to k>=2, with a global weak bound and divergence proof.
+
+Section 2.5: subsequences use strictly increasing positive-natural index maps.
+A bridge identifies subsequential limits with Mathlib MapClusterPt. The primary
+Bolzano–Weierstrass theorem uses compact real intervals. The peak-term exercise
+constructs a monotone subsequence directly and gives the alternate MCT proof.
+Regrouping uses actual finite consecutive blocks with telescoping partial sums.
+Exercise 2.5.4 constructs midpoint intervals with non-upper-bound left endpoints
+and upper-bound right endpoints; its named NIP and geometric-decay assumptions
+produce the least upper bound, without using a supremum existence theorem.

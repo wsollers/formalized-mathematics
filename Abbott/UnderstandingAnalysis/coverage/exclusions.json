@@ -5200,5 +5200,272 @@
       "C02.exercise.2.4.10.b",
       "C02.theorem.P074L027"
     ]
+  },
+  "P074L039": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P074L041": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P074L044": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.2.5.1"
+    ]
+  },
+  "P074L059": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P074L068"
+    ]
+  },
+  "P074L066": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P074L068"
+    ]
+  },
+  "P074L072": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P074L076": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P074L084"
+    ]
+  },
+  "P074L087": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P074L084",
+      "C02.theorem.P074L104"
+    ]
+  },
+  "P074L092": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P074L104"
+    ]
+  },
+  "P075L001": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P075L003": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P075L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.2",
+      "C02.theorem.P075L010",
+      "C02.example.2.5.3",
+      "C02.example.2.5.4"
+    ]
+  },
+  "P075L029": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.5.4"
+    ]
+  },
+  "P075L035": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.5.4"
+    ]
+  },
+  "P075L041": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.5.4"
+    ]
+  },
+  "P075L044": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.5.4",
+      "C02.theorem.P075L049"
+    ]
+  },
+  "P076L001": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P076L003": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P076L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L020": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L022": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L024": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L026": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L034": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L041": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L043": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L045": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L047": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L049": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L051": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L053": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P076L057": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.5.5"
+    ]
+  },
+  "P077L001": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P077L003": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P077L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.5.1.a",
+      "C02.exercise.2.5.1.b",
+      "C02.exercise.2.5.1.c",
+      "C02.exercise.2.5.1.d",
+      "C02.exercise.2.5.2.a",
+      "C02.exercise.2.5.2.b",
+      "C02.exercise.2.5.2.c",
+      "C02.exercise.2.5.2.d",
+      "C02.exercise.2.5.3.a",
+      "C02.exercise.2.5.3.b",
+      "C02.exercise.2.5.4"
+    ]
+  },
+  "P078L001": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P078L003": {
+    "reason": "Running header, section heading, motivational prose, or proof/diagram of an inventoried theorem without a separate source item.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P078L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.5.5",
+      "C02.exercise.2.5.6",
+      "C02.exercise.2.5.7",
+      "C02.definition.P078L017",
+      "C02.exercise.2.5.8.a.i",
+      "C02.exercise.2.5.8.a.ii",
+      "C02.exercise.2.5.8.b.i",
+      "C02.exercise.2.5.8.b.ii",
+      "C02.exercise.2.5.9"
+    ]
   }
 }

@@ -59,3 +59,8 @@ import Abbott.UnderstandingAnalysis.Chapter02.ArithmeticGeometricMean
 import Abbott.UnderstandingAnalysis.Chapter02.SuperiorInferiorLimits
 import Abbott.UnderstandingAnalysis.Chapter02.ExplicitSeries
 import Abbott.UnderstandingAnalysis.Chapter02.InfiniteProducts
+import Abbott.UnderstandingAnalysis.Chapter02.Subsequences
+import Abbott.UnderstandingAnalysis.Chapter02.SubsequenceExamples
+import Abbott.UnderstandingAnalysis.Chapter02.RegroupedSeries
+import Abbott.UnderstandingAnalysis.Chapter02.PeakTerms
+import Abbott.UnderstandingAnalysis.Chapter02.NestedIntervalCompleteness

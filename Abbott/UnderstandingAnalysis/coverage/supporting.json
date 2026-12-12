@@ -2072,5 +2072,251 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.SubsequentialLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SubsequentialLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Subsequential Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveStrictMonoTendsto",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveStrictMonoTendsto",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Positive Strict Mono Tendsto.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.LiftSubsequenceIndex",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.LiftSubsequenceIndex",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Lift Subsequence Index.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.LiftSubsequenceStrictMono",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.LiftSubsequenceStrictMono",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Lift Subsequence Strict Mono.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.LiftSubsequenceIndex"
+    ]
+  },
+  {
+    "id": "bridge.LiftSubsequenceLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.LiftSubsequenceLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Lift Subsequence Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.LiftSubsequenceIndex"
+    ]
+  },
+  {
+    "id": "bridge.SubsequenceLimitIffCluster",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SubsequenceLimitIffCluster",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Subsequence Limit Iff Cluster.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.LiftSubsequenceIndex",
+      "bridge.LiftSubsequenceLimit",
+      "bridge.LiftSubsequenceStrictMono",
+      "bridge.PositiveStrictMonoTendsto",
+      "bridge.SubsequentialLimit"
+    ]
+  },
+  {
+    "id": "bridge.SubsequenceLimitCompose",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SubsequenceLimitCompose",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Subsequence Limit Compose.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SubsequentialLimit"
+    ]
+  },
+  {
+    "id": "bridge.MonotoneSubsequenceLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.MonotoneSubsequenceLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Monotone Subsequence Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "bridge.PositiveStrictMonoTendsto",
+      "bridge.SubsequentialLimit"
+    ]
+  },
+  {
+    "id": "bridge.FrequentStrictLowerBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FrequentStrictLowerBounds",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Frequent Strict Lower Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ZeroOneApproach",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ZeroOneApproach",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Zero One Approach.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SubsequenceExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ShuffledSequence"
+    ]
+  },
+  {
+    "id": "bridge.RepeatedReciprocals",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RepeatedReciprocals",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Repeated Reciprocals.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SubsequenceExamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ConsecutiveBlockSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ConsecutiveBlockSum",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Consecutive Block Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RegroupedSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RegroupedPartialSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RegroupedPartialSum",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Regrouped Partial Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RegroupedSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ConsecutiveBlockSum"
+    ]
+  },
+  {
+    "id": "bridge.GrandiPartialSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GrandiPartialSum",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Grandi Partial Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RegroupedSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingFiniteSumFormula",
+      "bridge.AlternatingSigns",
+      "bridge.PositivePartialSum"
+    ]
+  },
+  {
+    "id": "bridge.FinitePeaks",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FinitePeaks",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Finite Peaks.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/PeakTerms.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.FinitePeaksCharacterization",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FinitePeaksCharacterization",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Finite Peaks Characterization.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/PeakTerms.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P078L017",
+      "bridge.FinitePeaks"
+    ]
+  },
+  {
+    "id": "bridge.NatMonotoneSubsequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NatMonotoneSubsequence",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Nat Monotone Subsequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/PeakTerms.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NestedIntervalPrinciple",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NestedIntervalPrinciple",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Nested Interval Principle.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NestedIntervalCompleteness.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.UpperBoundBisectionStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.UpperBoundBisectionStep",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Upper Bound Bisection Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NestedIntervalCompleteness.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.UpperBoundBisection",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.UpperBoundBisection",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Upper Bound Bisection.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NestedIntervalCompleteness.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.UpperBoundBisectionStep"
+    ]
+  },
+  {
+    "id": "bridge.BisectionStepProperties",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.BisectionStepProperties",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Bisection Step Properties.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NestedIntervalCompleteness.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.UpperBoundBisectionStep"
+    ]
+  },
+  {
+    "id": "bridge.BisectionBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.BisectionBounds",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Bisection Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NestedIntervalCompleteness.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.BisectionStepProperties",
+      "bridge.UpperBoundBisection"
+    ]
+  },
+  {
+    "id": "bridge.BisectionWidth",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.BisectionWidth",
+    "readable_alias": null,
+    "purpose": "Section 2.5 supporting construction or proof: Bisection Width.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/NestedIntervalCompleteness.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.BisectionBounds",
+      "bridge.BisectionStepProperties",
+      "bridge.UpperBoundBisection",
+      "bridge.UpperBoundBisectionStep"
+    ]
   }
 ]
