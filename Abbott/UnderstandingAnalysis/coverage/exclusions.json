@@ -1,0 +1,37 @@
+{
+  "P014L001": {
+    "reason": "Page title/heading, historical or motivational discussion, proof introduction, or publication footer; the substantive mathematical assertions are separately registered with precise source spans.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P014L003": {
+    "reason": "Page title/heading, historical or motivational discussion, proof introduction, or publication footer; the substantive mathematical assertions are separately registered with precise source spans.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P014L006": {
+    "reason": "Page title/heading, historical or motivational discussion, proof introduction, or publication footer; the substantive mathematical assertions are separately registered with precise source spans.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P014L008": {
+    "reason": "Page title/heading, historical or motivational discussion, proof introduction, or publication footer; the substantive mathematical assertions are separately registered with precise source spans.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P014L011": {
+    "reason": "Page title/heading, historical or motivational discussion, proof introduction, or publication footer; the substantive mathematical assertions are separately registered with precise source spans.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.theorem.P014L021",
+      "C01.theorem.P014L024",
+      "C01.theorem.1.1.1",
+      "C01.definition.P014L031"
+    ]
+  },
+  "P014L042": {
+    "reason": "Page title/heading, historical or motivational discussion, proof introduction, or publication footer; the substantive mathematical assertions are separately registered with precise source spans.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  }
+}

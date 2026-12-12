@@ -1,0 +1,92 @@
+[
+  {
+    "id": "C01.theorem.P014L021",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 14,
+      "printed_page": "1",
+      "line_start": 21,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "There are infinitely many prime natural numbers.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P014L021",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.InfinitelyManyPrimes",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Opening.lean",
+    "mathlib_reference": "Nat.infinite_setOf_prime",
+    "representation_note": "Ordinary Lean theorem about Mathlib natural, rational, or real numbers."
+  },
+  {
+    "id": "C01.theorem.P014L024",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 14,
+      "printed_page": "1",
+      "line_start": 22,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The real square root of two is irrational.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P014L024",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareRootTwoIsIrrational",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Opening.lean",
+    "mathlib_reference": "irrational_sqrt_two",
+    "representation_note": "Ordinary Lean theorem about Mathlib natural, rational, or real numbers."
+  },
+  {
+    "id": "C01.theorem.1.1.1",
+    "kind": "theorem",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 14,
+      "printed_page": "1",
+      "line_start": 30,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 1.1.1",
+    "summary": "No rational number has square equal to two.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_1_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NoRationalSquareIsTwo",
+    "dependencies": [
+      "C01.theorem.P014L024"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Opening.lean",
+    "mathlib_reference": "irrational_sqrt_ratCast_iff_of_nonneg; irrational_sqrt_two",
+    "representation_note": "Ordinary Lean theorem about Mathlib natural, rational, or real numbers."
+  },
+  {
+    "id": "C01.definition.P014L031",
+    "kind": "definition",
+    "chapter": 1,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 14,
+      "printed_page": "1",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Every rational number can be expressed as an integer divided by a nonzero integer.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P014L031",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalAsIntegerFraction",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Opening.lean",
+    "mathlib_reference": "Rat.exists",
+    "representation_note": "Ordinary Lean theorem using Mathlib objects; source rational-number definition is an equivalence bridge via the integer-fraction representation, with nonzero denominator explicit."
+  }
+]

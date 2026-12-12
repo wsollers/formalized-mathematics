@@ -1,0 +1,31 @@
+# Representation
+
+Use ordinary Lean theorems and Mathlib definitions for real analysis. Prefer
+Mathlib's real and rational numbers, typed sets, functions, sequences, filters,
+topological and metric notions, derivatives and integrals. Import specific
+Mathlib modules. Do not recreate first-order logic or encode these mathematical
+proofs as data. These results are in Lean's foundations, not assertions of
+derivability from a restricted collection of source axioms.
+
+Preserve the book's domains, hypotheses and conclusions. When its vocabulary
+differs from Mathlib, prove an equivalence or representation bridge once and
+record the choice. Abbott's natural numbers start at 1: use positive naturals
+or explicit positive-index hypotheses where that distinction matters. Do not
+silently use sequences starting at zero as if they had the same indexing.
+Use Mathlib's rationals; the source fraction description has a nonzero denominator.
+
+Keep original identifiers, stable page/line IDs for unnumbered items, and direct
+PascalCase aliases. Record precise source spans, summaries, dependencies,
+Mathlib references and source-review evidence. A result is verified only after
+the Abbott build and declaration/alias axiom audit pass. The permitted compiler
+axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+Do not use proof placeholders, new axioms, `native_decide`, unsafe code,
+implementation overrides or saved proof-search tactics. Record false or
+ambiguous source statements in the issue register; do not silently strengthen
+hypotheses, weaken conclusions or count a disputed statement as verified.
+
+Work in book order. Maintain chapter entry points and cascading build scripts.
+Scope implementation and checker changes to Abbott; preserve other authors,
+the pinned Lean/Mathlib versions, and the empty root README. Source materials
+remain outside Git. Keep coverage claims distinct from successful compilation.

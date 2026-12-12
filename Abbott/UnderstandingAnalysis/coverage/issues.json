@@ -1,0 +1,8 @@
+[
+  {
+    "id": "source-page-map",
+    "status": "resolved",
+    "issue": "The PDF omits blank printed pages 38, 110, 168, 214 and 304; a constant offset would give incorrect locators. The Librarian label for PDF 313 is 304 although the printed bibliography begins at 305.",
+    "resolution": "Use the piecewise printed_page mapping in inventory_abbott.py, based on PDF text and chapter/contents locations. Full image review of later pages remains pending."
+  }
+]

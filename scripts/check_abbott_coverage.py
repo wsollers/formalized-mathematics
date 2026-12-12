@@ -1,0 +1,220 @@
+"""Check Abbott's incremental coverage; strict acceptance rejects pending review."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import sys
+
+import check_coverage as shared
+from inventory_abbott import DEST, SOURCE_ID, SOURCE_SHA, PREFIX, CHAPTERS, printed_page, chapter_at, generate
+
+MANIFEST = DEST / "manifest.json"
+STATES = {"located", "inventoried", "implemented", "verified"}
+
+
+def validate_manifest(m):
+    errors = []
+    if m.get("source_id") != SOURCE_ID or m.get("source_sha256") != SOURCE_SHA:
+        errors.append("Wrong Abbott source identity")
+    pages = m["pages"]
+    if m.get("pdf_pages") != 320 or [p["pdf_page"] for p in pages] != list(range(1, 321)):
+        errors.append("Incomplete PDF page accounting")
+    expected_chapters = [{"number": n, "title": t, "printed_page": s, "pdf_page": e} for n, s, e, t in CHAPTERS]
+    if m.get("chapters") != expected_chapters:
+        errors.append("Chapter contents mismatch")
+    page_map = {p["pdf_page"]: p for p in pages}
+    items, helpers = m["items"], m.get("supporting_declarations", [])
+    issue_ids = {issue["id"] for issue in m.get("source_issues", [])}
+    ids = [r["id"] for r in items + helpers]
+    if len(ids) != len(set(ids)):
+        errors.append("Duplicate item/helper IDs")
+    candidates = m["candidate_register"]
+    candidate_ids = {c["id"] for c in candidates}
+    if len(candidate_ids) != len(candidates):
+        errors.append("Duplicate candidate IDs")
+    excluded = m["excluded_candidates"]
+    if set(excluded) & set(ids) or set(excluded) - candidate_ids:
+        errors.append("Overlapping or orphaned exclusions")
+    if candidate_ids - set(ids) - set(excluded):
+        errors.append("Source candidate silently dropped")
+
+    def location_errors(r):
+        src = r.get("source", {})
+        pdf = src.get("pdf_page", 0)
+        end_pdf = src.get("pdf_page_end", pdf)
+        start, end = src.get("line_start", 0), src.get("line_end", 0)
+        if (src.get("source_id") != SOURCE_ID or not 14 <= pdf <= end_pdf <= 312
+                or pdf not in page_map or end_pdf not in page_map
+                or not 1 <= start <= page_map.get(pdf, {}).get("line_count", 0)
+                or not 1 <= end <= page_map.get(end_pdf, {}).get("line_count", 0)
+                or (pdf == end_pdf and end < start)
+                or src.get("printed_page") != printed_page(pdf)):
+            errors.append(f"{r['id']}: invalid source span")
+        elif r.get("chapter") != chapter_at(pdf):
+            errors.append(f"{r['id']}: wrong chapter")
+
+    names = []
+    for row in candidates:
+        location_errors(row)
+        if row["id"] != f"P{row['source']['pdf_page']:03}L{row['source']['line_start']:03}":
+            errors.append(f"{row['id']}: unstable candidate ID")
+    for row in items + helpers:
+        key = row["id"]
+        if row.get("issue_id") and row["issue_id"] not in issue_ids:
+            errors.append(f"{key}: unknown source issue")
+        if row.get("statement_validity") in {"false-as-stated", "ambiguous"}:
+            if row.get("status") != "inventoried" or not row.get("issue_id"):
+                errors.append(f"{key}: disputed source statement cannot be promoted to verified mathematics")
+        if row.get("status") not in STATES:
+            errors.append(f"{key}: invalid status")
+        for field in ("lean_declaration", "readable_alias"):
+            name = row.get(field)
+            if name:
+                names.append(name)
+                if not name.startswith(PREFIX + "."):
+                    errors.append(f"{key}: wrong declaration namespace")
+        if row.get("readable_alias") and not re.fullmatch(r"[A-Z][A-Za-z0-9]*", row["readable_alias"].rsplit(".", 1)[-1]):
+            errors.append(f"{key}: alias must be PascalCase")
+        if row in helpers:
+            if not row.get("purpose") or row.get("status") not in {"implemented", "verified"}:
+                errors.append(f"{key}: invalid helper")
+        else:
+            location_errors(row)
+            if row.get("status") != "located":
+                if row.get("source_review") != "image-reviewed":
+                    errors.append(f"{key}: image review required for this extracted source")
+                if not row.get("summary") or row.get("dependencies") is None:
+                    errors.append(f"{key}: missing statement/dependency review")
+                if row.get("kind") == "source-candidate":
+                    errors.append(f"{key}: unclassified candidate promoted")
+                if not row.get("lean_declaration") or not row.get("readable_alias"):
+                    errors.append(f"{key}: missing planned declaration/alias")
+        if row.get("status") in {"implemented", "verified"}:
+            path = row.get("lean_file")
+            if not isinstance(path, str) or not path.startswith("Abbott/") or ".." in path.split("/"):
+                errors.append(f"{key}: invalid Lean file")
+        for dep in row.get("dependencies") or []:
+            if dep not in ids:
+                errors.append(f"{key}: unknown dependency {dep}")
+    if len(names) != len(set(names)):
+        errors.append("Duplicate declarations or aliases")
+    graph = {r["id"]: r.get("dependencies") or [] for r in items + helpers}
+    active, done = set(), set()
+    def visit(key):
+        if key in active:
+            errors.append(f"Dependency cycle: {key}")
+            return
+        if key in done or key not in graph:
+            return
+        active.add(key)
+        for dep in graph[key]:
+            visit(dep)
+        active.remove(key)
+        done.add(key)
+    for key in graph:
+        visit(key)
+    for key, ex in excluded.items():
+        if not ex.get("reason") or ex.get("source_review") != "image-reviewed":
+            errors.append(f"{key}: exclusion lacks reviewed rationale")
+        for target in ex.get("covered_by", []):
+            if target not in ids:
+                errors.append(f"{key}: exclusion references unknown item")
+    candidate_map = {c["id"]: c for c in candidates}
+    for page in pages:
+        pdf = page["pdf_page"]
+        if page.get("printed_page") != printed_page(pdf):
+            errors.append(f"PDF {pdf}: printed-page mismatch")
+        if not re.fullmatch(r"[0-9a-f]{64}", page.get("source_text_sha256", "")):
+            errors.append(f"PDF {pdf}: missing source fingerprint")
+        state = page.get("unnumbered_review")
+        if state not in {"pending", "in-progress", "complete"}:
+            errors.append(f"PDF {pdf}: invalid review status")
+        if state != "complete":
+            continue
+        audit = m["page_audits"].get(str(pdf), {})
+        if (audit.get("status") != "complete" or audit.get("method") != "image-reviewed"
+                or not audit.get("scope_note")
+                or audit.get("source_text_sha256") != page["source_text_sha256"]):
+            errors.append(f"PDF {pdf}: missing matching image-audit evidence")
+        actual = {r["id"] for r in items if r["source"]["pdf_page"] <= pdf <= r["source"].get("pdf_page_end", r["source"]["pdf_page"])}
+        if set(audit.get("item_ids", [])) != actual:
+            errors.append(f"PDF {pdf}: audited item spans mismatch")
+        if any(r["status"] == "located" or r["kind"] == "source-candidate" for r in items if r["id"] in actual):
+            errors.append(f"PDF {pdf}: unresolved candidate on completed page")
+        actual_ex = {key for key in excluded if key in candidate_map and candidate_map[key]["source"]["pdf_page"] == pdf}
+        if set(audit.get("excluded_ids", [])) != actual_ex:
+            errors.append(f"PDF {pdf}: excluded candidate accounting mismatch")
+    if m.get("full_source_inventory_complete"):
+        if inventory_errors(m):
+            errors.append("Unsupported full inventory claim")
+    return errors
+
+
+def inventory_errors(m):
+    errors = []
+    if not m.get("numbered_heading_inventory_complete"):
+        errors.append("Numbered headings and exercise subparts are not fully audited")
+    if any(p["unnumbered_review"] != "complete" for p in m["pages"]):
+        errors.append("Page-by-page source audit is incomplete")
+    if any(i["status"] == "located" or i["kind"] == "source-candidate" for i in m["items"]):
+        errors.append("Unreviewed source candidates remain")
+    if any(i["status"] != "resolved" for i in m.get("source_issues", [])):
+        errors.append("Unresolved source-review issues remain")
+    return errors
+
+
+def completion_errors(m):
+    errors = inventory_errors(m)
+    if not m.get("full_source_inventory_complete"):
+        errors.append("Full source inventory is incomplete")
+    if any(i["status"] != "verified" for i in m["items"] + m.get("supporting_declarations", [])):
+        errors.append("Unverified source items or helpers remain")
+    return errors
+
+
+def policy_errors(root):
+    errors = []
+    for path in [root / "Abbott.lean", *sorted((root / "Abbott").rglob("*.lean"))]:
+        code = shared.lean_code(path.read_text(encoding="utf-8"))
+        if re.search(r"\bnative_decide\b|\b(?:exact|apply|simp|aesop)\?", code):
+            errors.append(f"{path}: forbidden tactic")
+        if re.search(r"^\s*(?:public\s+)?import\s+Mathlib\s*$", code, re.M):
+            errors.append(f"{path}: use specific Mathlib imports")
+    if (root / "README.md").read_bytes():
+        errors.append("Root README must stay empty")
+    if (root / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.32.1":
+        errors.append("Unexpected toolchain")
+    manifest = json.loads((root / "lake-manifest.json").read_text())
+    if not any(p["name"] == "mathlib" and p["rev"] == "520045ab14e26149ee970e2e617ca04b09bde5d6" for p in manifest["packages"]):
+        errors.append("Unexpected Mathlib pin")
+    return errors
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build", action="store_true")
+    parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument("--source", type=Path)
+    args = parser.parse_args()
+    m = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    rows = m["items"] + m.get("supporting_declarations", [])
+    errors = validate_manifest(m) + shared.check_sources(shared.ROOT, rows, {"Abbott", "Abbott.lean"}) + policy_errors(shared.ROOT)
+    if args.source and generate(json.loads(args.source.read_text(encoding="utf-8"))) != m:
+        errors.append("Manifest does not match source cache and curated registers")
+    if args.require_complete:
+        errors += completion_errors(m)
+        if not args.build or not args.source:
+            errors.append("Complete acceptance requires --build and --source")
+    print("Recorded statuses:", dict(Counter(i["status"] for i in m["items"])))
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 1
+    checked = shared.verify(rows, module="Abbott", directory="abbott-coverage") if args.build else None
+    print("Declarations verified in this invocation:", checked if checked is not None else "not checked")
+    print("Full book complete: NO" if completion_errors(m) else "Full book complete: YES" if args.build else "Full book complete: not checked")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

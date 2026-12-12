@@ -1,0 +1,55 @@
+{
+  "toolchain": "leanprover/lean4:v4.32.1",
+  "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
+  "checked_declarations": 4,
+  "checked_constants_including_aliases": 8,
+  "axiom_dependencies": {
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P014L021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.InfinitelyManyPrimes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_P014L024": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.SquareRootTwoIsIrrational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_1_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.NoRationalSquareIsTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P014L031": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.RationalAsIntegerFraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lean_source_sha256": {
+    "Abbott/UnderstandingAnalysis/Chapter01/Opening.lean": "9104baee7599c0475e3bc2630bd9eb138a9b650a91438e4e758550dbda5cf588",
+    "Abbott/UnderstandingAnalysis.lean": "a7850ef62075a53a852bf9d0d99e7ea393e16136f266d7afd57036d2dd605d9d",
+    "Abbott.lean": "87635522c8b1cd5ddd213cbaccdb9065e640b3ba7fd604aaa2667fedf36987ff"
+  },
+  "scope": "Incremental audit of the four opening-page items only; the book inventory and remaining page reviews are incomplete.",
+  "manifest_sha256": "f8e7404a86b4d84fd5cb10b115fbe2631e272d345393d4bd8eb8a431f3c0ee8f"
+}

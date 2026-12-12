@@ -1,0 +1,22 @@
+{
+  "14": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed PDF 14 (printed 1), including numbered Theorem 1.1.1, the prime and irrationality assertions in the introductory prose, and the integer-fraction description. Historical narrative, proof-method exposition and headers/footers excluded. The proof continues on PDF 15, which remains pending for separate inventory review.",
+    "source_text_sha256": "a90d2f57db01867a16633c8194cda166e86d3572210d812d6e5115137a7c66e0",
+    "item_ids": [
+      "C01.theorem.P014L021",
+      "C01.theorem.P014L024",
+      "C01.theorem.1.1.1",
+      "C01.definition.P014L031"
+    ],
+    "excluded_ids": [
+      "P014L001",
+      "P014L003",
+      "P014L006",
+      "P014L008",
+      "P014L011",
+      "P014L042"
+    ]
+  }
+}

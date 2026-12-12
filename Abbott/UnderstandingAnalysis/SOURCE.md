@@ -1,0 +1,37 @@
+# Source identity and locators
+
+Stephen Abbott, *Understanding Analysis*, second edition, Springer 2015,
+corrected at the second printing in 2016 (copyright page, PDF 5).
+ISBN 978-1-4939-2711-1; eBook ISBN 978-1-4939-2712-8.
+Catalog identifier: SRC-000367. The selected PDF has 320 pages.
+
+SHA256: `ec20efdbd674604d64e3b0e9671ea6086108c2fb0f0699afe8daab2751ecb45d`
+
+Original: `D:/Readings/Sources/Analysis/Real Analysis/Understanding Analysis - Abbott.pdf`.
+The hash was checked against the PDF bytes and the read-only Librarian catalog.
+The reader uses Librarian's existing text layer, not a new OCR extraction.
+Text, PDF files and rendered page images stay outside Git.
+
+External page cache:
+`C:/Users/wsoll/.codex/visualizations/2026/12/11/01a26283-98a2-78c0-a976-9727ef4c8a7c/source-cache/SRC-000367.json`.
+
+All 320 pages are retrieved and fingerprinted. Body text occupies PDF 14–312;
+contents are PDF 12–13 and bibliography/index follow the body. Blank printed
+pages 38, 110, 168, 214 and 304 are absent from this PDF. Use the piecewise
+mapping in `scripts/inventory_abbott.py`, not a fixed offset. Librarian's label
+for PDF 313 is 304; the PDF itself labels that bibliography page 305.
+PDF page numbers are one-based. Line locators refer to the numbered lines in
+the external Librarian cache; removing their display prefixes preserves those
+line numbers. Page fingerprints hash the complete returned text, including prefixes.
+
+The candidate register accounts for every nonblank text block in the body.
+Candidates are locators for subsequent review, not an exhaustive mathematical
+inventory. Images must be inspected before a candidate is classified, split,
+merged, or excluded. Preserve printed numbering for numbered items, and use
+page/line IDs for unnumbered assertions. Do not count historical discussion or
+proof-method exposition as independent results. Review substantive mathematical
+claims in prose and exercises, including subparts, rather than only headings.
+
+The first reviewed page is PDF 14 (printed 1); its proof continuation on PDF 15
+was also inspected. The remaining page audits are pending. No full inventory
+or completion claim is supported at this checkpoint.
