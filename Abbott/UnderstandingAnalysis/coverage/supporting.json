@@ -2643,5 +2643,1715 @@
       "C02.theorem.2.4.2",
       "bridge.NestedIntervalPrinciple"
     ]
+  },
+  {
+    "id": "bridge.ConvergentSeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeries",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Convergent Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.3"
+    ]
+  },
+  {
+    "id": "bridge.PartialSumDifference",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PartialSumDifference",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Partial Sum Difference.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositivePartialSum"
+    ]
+  },
+  {
+    "id": "bridge.HasSumOrderedSeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HasSumOrderedSeries",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Has Sum Ordered Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "bridge.PositiveValTendsto"
+    ]
+  },
+  {
+    "id": "bridge.SummableConvergentSeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SummableConvergentSeries",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Summable Convergent Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ConvergentSeries",
+      "bridge.HasSumOrderedSeries"
+    ]
+  },
+  {
+    "id": "bridge.AbsoluteConvergenceIffSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteConvergenceIffSummable",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Absolute Convergence Iff Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "bridge.ConvergentSeries",
+      "bridge.NonnegativeSeriesSummable"
+    ]
+  },
+  {
+    "id": "bridge.GeometricTerm",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GeometricTerm",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Geometric Term.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GeometricSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.GeometricSeriesHasSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GeometricSeriesHasSum",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Geometric Series Has Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GeometricSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GeometricTerm"
+    ]
+  },
+  {
+    "id": "bridge.GeometricTermsTendstoZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GeometricTermsTendstoZero",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Geometric Terms Tendsto Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GeometricSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GeometricTerm"
+    ]
+  },
+  {
+    "id": "bridge.ZeroGeometricSeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ZeroGeometricSeries",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Zero Geometric Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GeometricSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "bridge.GeometricTerm",
+      "bridge.PositivePartialSum"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingTerm",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingTerm",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Term.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AlternatingSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSum",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AlternatingSumPositiveBridge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSumPositiveBridge",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Sum Positive Bridge.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSum",
+      "bridge.AlternatingTerm",
+      "bridge.PositivePartialSum"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingEvenMonotone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingEvenMonotone",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Even Monotone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSum"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingOddAntitone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingOddAntitone",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Odd Antitone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSum"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingOddEvenDifference",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingOddEvenDifference",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Odd Even Difference.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSum"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingLimitFromBrackets",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingLimitFromBrackets",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Limit From Brackets.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "bridge.AlternatingOddEvenDifference",
+      "bridge.AlternatingSum",
+      "bridge.PositiveCountTendstoIffNat",
+      "bridge.PositiveValTendsto",
+      "bridge.TendstoFromResidueClasses"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingTermAbs",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingTermAbs",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Term Abs.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AbsoluteSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingTerm"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalPowersTwoSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalPowersTwoSummable",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Reciprocal Powers Two Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AbsoluteSeries.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SummableOrderedSumIffHasSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SummableOrderedSumIffHasSum",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Summable Ordered Sum Iff Has Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AbsoluteSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "bridge.HasSumOrderedSeries"
+    ]
+  },
+  {
+    "id": "bridge.ConvergentSeriesScale",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesScale",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Convergent Series Scale.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAlgebra.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.theorem.2.7.1.i",
+      "bridge.ConvergentSeries"
+    ]
+  },
+  {
+    "id": "bridge.ConvergentSeriesScaleIff",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesScaleIff",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Convergent Series Scale Iff.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAlgebra.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ConvergentSeries",
+      "bridge.ConvergentSeriesScale"
+    ]
+  },
+  {
+    "id": "bridge.ConvergentSeriesAdd",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesAdd",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Convergent Series Add.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAlgebra.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.theorem.2.7.1.ii",
+      "bridge.ConvergentSeries"
+    ]
+  },
+  {
+    "id": "bridge.ConvergentSeriesSub",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesSub",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Convergent Series Sub.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAlgebra.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ConvergentSeries",
+      "bridge.ConvergentSeriesAdd",
+      "bridge.ConvergentSeriesScale"
+    ]
+  },
+  {
+    "id": "bridge.ScaledHarmonicDivergent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ScaledHarmonicDivergent",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Scaled Harmonic Divergent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAlgebra.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.example.2.4.5",
+      "bridge.ConvergentSeries",
+      "bridge.ConvergentSeriesScaleIff"
+    ]
+  },
+  {
+    "id": "bridge.AbsoluteSeriesTimesBounded",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteSeriesTimesBounded",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Absolute Series Times Bounded.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAlgebra.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "C02.definition.2.7.8.i",
+      "C02.theorem.2.7.4.i",
+      "bridge.BoundedSequence",
+      "bridge.ConvergentSeriesScale"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingSignSquare",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSignSquare",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Sign Square.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.EvenReciprocalTerms",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.EvenReciprocalTerms",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Even Reciprocal Terms.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSigns"
+    ]
+  },
+  {
+    "id": "bridge.EvenReciprocalBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.EvenReciprocalBounds",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Even Reciprocal Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSigns",
+      "bridge.EvenReciprocalTerms"
+    ]
+  },
+  {
+    "id": "bridge.EvenReciprocalDivergent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.EvenReciprocalDivergent",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Even Reciprocal Divergent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.theorem.P086L087",
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingTerm",
+      "bridge.ConvergentSeries",
+      "bridge.ConvergentSeriesAdd",
+      "bridge.ConvergentSeriesScale",
+      "bridge.EvenReciprocalTerms",
+      "bridge.ScaledHarmonicDivergent"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingRootReciprocalConverges",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingRootReciprocalConverges",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Root Reciprocal Converges.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.example.2.2.5",
+      "C02.theorem.2.7.7",
+      "bridge.AlternatingTerm",
+      "bridge.ConvergentSeries"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingRootReciprocalSquare",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingRootReciprocalSquare",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Root Reciprocal Square.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSignSquare",
+      "bridge.AlternatingTerm"
+    ]
+  },
+  {
+    "id": "bridge.TwoPlusOneNegative",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.TwoPlusOneNegative",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Two Plus One Negative.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesExamples27.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ThreeTermBlockFormula",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ThreeTermBlockFormula",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Three Term Block Formula.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesExamples27.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ConsecutiveBlockSum",
+      "bridge.TwoPlusOneNegative"
+    ]
+  },
+  {
+    "id": "bridge.OddHarmonicEvenSquares",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OddHarmonicEvenSquares",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Odd Harmonic Even Squares.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesExamples27.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.MixedPairBlockFormula",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.MixedPairBlockFormula",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Mixed Pair Block Formula.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesExamples27.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ConsecutiveBlockSum",
+      "bridge.OddHarmonicEvenSquares"
+    ]
+  },
+  {
+    "id": "bridge.ShuffledPartialSumEven",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ShuffledPartialSumEven",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Shuffled Partial Sum Even.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SubvergentSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveOddIndex",
+      "bridge.ShuffledEven",
+      "bridge.ShuffledOdd",
+      "bridge.ShuffledSequence"
+    ]
+  },
+  {
+    "id": "bridge.GrowingCancelingPairs",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GrowingCancelingPairs",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Growing Canceling Pairs.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SubvergentSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ShuffledSequence"
+    ]
+  },
+  {
+    "id": "bridge.GrowingCancelingPairsAbs",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GrowingCancelingPairsAbs",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Growing Canceling Pairs Abs.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SubvergentSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GrowingCancelingPairs",
+      "bridge.ShuffledSequence"
+    ]
+  },
+  {
+    "id": "bridge.WeightedSquareBoundAbsolute",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.WeightedSquareBoundAbsolute",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Weighted Square Bound Absolute.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAsymptotics.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "C02.definition.2.7.8.i",
+      "C02.example.2.4.4",
+      "C02.theorem.2.7.4.i",
+      "bridge.BoundedSequence",
+      "bridge.ConvergentSeriesScale"
+    ]
+  },
+  {
+    "id": "bridge.OddEvenRatioNonnegative",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OddEvenRatioNonnegative",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Odd Even Ratio Nonnegative.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MoreInfiniteProducts.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OddEvenProductExponentialBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OddEvenProductExponentialBound",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Odd Even Product Exponential Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MoreInfiniteProducts.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P073L075",
+      "bridge.OddEvenRatioNonnegative",
+      "bridge.PositivePartialSum"
+    ]
+  },
+  {
+    "id": "bridge.WallisCorrectionBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.WallisCorrectionBounds",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Wallis Correction Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MoreInfiniteProducts.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NatPartialSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NatPartialSum",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Nat Partial Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SummationByPartsPrefix",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SummationByPartsPrefix",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Summation By Parts Prefix.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.NatPartialSum"
+    ]
+  },
+  {
+    "id": "bridge.AntitoneNonnegativeConverges",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AntitoneNonnegativeConverges",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Antitone Nonnegative Converges.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "C02.theorem.2.4.2"
+    ]
+  },
+  {
+    "id": "bridge.AntitoneDifferencesSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AntitoneDifferencesSummable",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Antitone Differences Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AntitoneNonnegativeConverges",
+      "bridge.ConvergentSeries",
+      "bridge.PositiveIndexTendsto",
+      "bridge.PositivePartialSum"
+    ]
+  },
+  {
+    "id": "bridge.SummationCorrectionAbsolute",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SummationCorrectionAbsolute",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Summation Correction Absolute.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "C02.theorem.P087L006",
+      "bridge.AbsoluteSeriesTimesBounded",
+      "bridge.AntitoneDifferencesSummable",
+      "bridge.BoundedSequence"
+    ]
+  },
+  {
+    "id": "bridge.OddReciprocalTerms",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OddReciprocalTerms",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Odd Reciprocal Terms.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesMinimum.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.EvenReciprocalTerms"
+    ]
+  },
+  {
+    "id": "bridge.OddReciprocalDivergent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OddReciprocalDivergent",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Odd Reciprocal Divergent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesMinimum.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.theorem.P086L087",
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingTerm",
+      "bridge.ConvergentSeries",
+      "bridge.ConvergentSeriesScale",
+      "bridge.ConvergentSeriesSub",
+      "bridge.EvenReciprocalTerms",
+      "bridge.OddReciprocalTerms",
+      "bridge.ScaledHarmonicDivergent"
+    ]
+  },
+  {
+    "id": "bridge.EvenOddReciprocalMinimum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.EvenOddReciprocalMinimum",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Even Odd Reciprocal Minimum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesMinimum.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSigns",
+      "bridge.EvenReciprocalTerms",
+      "bridge.OddReciprocalTerms"
+    ]
+  },
+  {
+    "id": "bridge.RearrangementRange",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RearrangementRange",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Rearrangement Range.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InvalidRearrangements.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.7.9"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingHarmonicOmitsPositiveHalf",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingHarmonicOmitsPositiveHalf",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Alternating Harmonic Omits Positive Half.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InvalidRearrangements.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingTerm",
+      "bridge.AlternatingTermAbs"
+    ]
+  },
+  {
+    "id": "bridge.OmittedNegativeTerms",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OmittedNegativeTerms",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Omitted Negative Terms.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InvalidRearrangements.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.OmittedNegativeTermsMissHalf",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OmittedNegativeTermsMissHalf",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Omitted Negative Terms Miss Half.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InvalidRearrangements.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.OmittedNegativeTerms"
+    ]
+  },
+  {
+    "id": "bridge.IteratedAbsoluteIffSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.IteratedAbsoluteIffSummable",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Iterated Absolute Iff Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSummation.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P092L026",
+      "bridge.HasSumOrderedSeries",
+      "bridge.NonnegativeSeriesHasSum",
+      "bridge.NonnegativeSeriesSummable",
+      "bridge.SummableConvergentSeries"
+    ]
+  },
+  {
+    "id": "bridge.SummableNatGrid",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SummableNatGrid",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Summable Nat Grid.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSummation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RectangularSumsTendsto",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RectangularSumsTendsto",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Rectangular Sums Tendsto.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSummation.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "bridge.SummableNatGrid"
+    ]
+  },
+  {
+    "id": "bridge.SquareSumsTendsto",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SquareSumsTendsto",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Square Sums Tendsto.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSummation.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "bridge.PositiveValTendsto",
+      "bridge.RectangularSumsTendsto"
+    ]
+  },
+  {
+    "id": "bridge.SquareGridFiniteSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SquareGridFiniteSum",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Square Grid Finite Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumEstimates.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P053L009",
+      "C02.definition.P091L090",
+      "bridge.DoubleGridColumnFiniteSum",
+      "bridge.DoubleSeriesGridZero"
+    ]
+  },
+  {
+    "id": "bridge.FiniteSumAbsoluteDifference",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FiniteSumAbsoluteDifference",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Finite Sum Absolute Difference.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumEstimates.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SquareAbsoluteDifference",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SquareAbsoluteDifference",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Square Absolute Difference.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumEstimates.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "bridge.FiniteSumAbsoluteDifference"
+    ]
+  },
+  {
+    "id": "bridge.AbsoluteRectangleBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteRectangleBound",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Absolute Rectangle Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumEstimates.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "C02.definition.P092L026",
+      "bridge.IteratedAbsoluteIffSummable",
+      "bridge.SummableNatGrid"
+    ]
+  },
+  {
+    "id": "bridge.AbsoluteRectangleSupremum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteRectangleSupremum",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Absolute Rectangle Supremum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumEstimates.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "C02.definition.P092L026",
+      "bridge.AbsoluteRectangleBound",
+      "bridge.IteratedAbsoluteIffSummable",
+      "bridge.RectangularSumsTendsto"
+    ]
+  },
+  {
+    "id": "bridge.FiniteRowsTendsto",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FiniteRowsTendsto",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Finite Rows Tendsto.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumRows.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "C02.definition.P092L026",
+      "bridge.IteratedAbsoluteIffSummable"
+    ]
+  },
+  {
+    "id": "bridge.RectangleBoundPassesToRows",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RectangleBoundPassesToRows",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Rectangle Bound Passes To Rows.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumRows.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "C02.definition.P092L026",
+      "bridge.FiniteRowsTendsto"
+    ]
+  },
+  {
+    "id": "bridge.DiagonalHasSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DiagonalHasSum",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Diagonal Has Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DiagonalSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P094L013",
+      "bridge.SummableNatGrid"
+    ]
+  },
+  {
+    "id": "bridge.ProductSquareIdentity",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ProductSquareIdentity",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Product Square Identity.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DiagonalSeries.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "bridge.PositivePartialSum"
+    ]
+  },
+  {
+    "id": "bridge.OrderedSumNatBridge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OrderedSumNatBridge",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Ordered Sum Nat Bridge.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MertensProduct.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "bridge.PositiveCountTendstoIffNat"
+    ]
+  },
+  {
+    "id": "bridge.RealCauchyIsCauSeq",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RealCauchyIsCauSeq",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Real Cauchy Is Cau Seq.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MertensProduct.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CauchyProductTermFormula",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.CauchyProductTermFormula",
+    "readable_alias": null,
+    "purpose": "Sections 2.7–2.9 supporting construction or proof: Cauchy Product Term Formula.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MertensProduct.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P094L056"
+    ]
+  },
+  {
+    "id": "bridge.CauchyProductPowerSeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.CauchyProductPowerSeries",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Cauchy Product Power Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyProductLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "C02.definition.P094L056",
+      "bridge.OrderedSumNatBridge"
+    ]
+  },
+  {
+    "id": "bridge.HyperrealOrderUniformity",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HyperrealOrderUniformity",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Hyperreal Order Uniformity.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessCountermodels.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.HyperrealCauchyEpsilon",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HyperrealCauchyEpsilon",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Hyperreal Cauchy Epsilon.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessCountermodels.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.HyperrealCauchyEventuallyConstant",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HyperrealCauchyEventuallyConstant",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Hyperreal Cauchy Eventually Constant.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessCountermodels.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.HyperrealCauchyEpsilon",
+      "bridge.HyperrealCountablePositiveLowerBound"
+    ]
+  },
+  {
+    "id": "bridge.NonnegativeDivergentSeriesAtTop",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NonnegativeDivergentSeriesAtTop",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Nonnegative Divergent Series At Top.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalParts.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ConvergentSeries",
+      "bridge.PositivePartialSum",
+      "bridge.PositiveValTendsto",
+      "bridge.SummableConvergentSeries"
+    ]
+  },
+  {
+    "id": "bridge.ConditionalPositivePartDivergent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ConditionalPositivePartDivergent",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Conditional Positive Part Divergent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalParts.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.7.8.ii",
+      "bridge.ConvergentSeries",
+      "bridge.ConvergentSeriesScale",
+      "bridge.ConvergentSeriesSub"
+    ]
+  },
+  {
+    "id": "bridge.NegatedConditionalSeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NegatedConditionalSeries",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Negated Conditional Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalParts.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "C02.definition.2.7.8.ii",
+      "bridge.ConvergentSeriesScale"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingRootSeriesConditional",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingRootSeriesConditional",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Alternating Root Series Conditional.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalProducts.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.7.8.ii",
+      "C02.example.2.4.5",
+      "C02.exercise.2.7.8.a",
+      "C02.theorem.2.7.6",
+      "bridge.AlternatingRootReciprocalConverges",
+      "bridge.AlternatingRootReciprocalSquare",
+      "bridge.AlternatingTerm"
+    ]
+  },
+  {
+    "id": "bridge.RootAlternatingTerm",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RootAlternatingTerm",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Root Alternating Term.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalProducts.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RootAlternatingConditional",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RootAlternatingConditional",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Root Alternating Conditional.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalProducts.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.7.8.ii",
+      "bridge.AlternatingRootSeriesConditional",
+      "bridge.AlternatingTerm",
+      "bridge.NegatedConditionalSeries",
+      "bridge.RootAlternatingTerm"
+    ]
+  },
+  {
+    "id": "bridge.RootProductTermFormula",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RootProductTermFormula",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Root Product Term Formula.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalProducts.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P094L056",
+      "bridge.CauchyProductTermFormula",
+      "bridge.RootAlternatingTerm"
+    ]
+  },
+  {
+    "id": "bridge.RootProductTermMagnitude",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RootProductTermMagnitude",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Root Product Term Magnitude.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalProducts.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P094L056",
+      "bridge.RootAlternatingTerm",
+      "bridge.RootProductTermFormula"
+    ]
+  },
+  {
+    "id": "bridge.SparseCutoff",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseCutoff",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Cutoff.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SparseCutoffPositive",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseCutoffPositive",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Cutoff Positive.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseCutoff"
+    ]
+  },
+  {
+    "id": "bridge.SparseCutoffStrictMono",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseCutoffStrictMono",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Cutoff Strict Mono.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseCutoff",
+      "bridge.SparseCutoffPositive"
+    ]
+  },
+  {
+    "id": "bridge.SparseCutoffGeometricLower",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseCutoffGeometricLower",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Cutoff Geometric Lower.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseCutoff"
+    ]
+  },
+  {
+    "id": "bridge.SparseStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseStep",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseCutoff"
+    ]
+  },
+  {
+    "id": "bridge.SparseStepNonnegative",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseStepNonnegative",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Step Nonnegative.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseStep"
+    ]
+  },
+  {
+    "id": "bridge.SparseStepAntitone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseStepAntitone",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Step Antitone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseStep"
+    ]
+  },
+  {
+    "id": "bridge.FiniteConstantHasSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FiniteConstantHasSum",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Finite Constant Has Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SparseStepHasSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseStepHasSum",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Step Has Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.FiniteConstantHasSum",
+      "bridge.SparseCutoff",
+      "bridge.SparseCutoffPositive",
+      "bridge.SparseStep"
+    ]
+  },
+  {
+    "id": "bridge.SparseWeightsSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseWeightsSummable",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Weights Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseCutoff",
+      "bridge.SparseCutoffGeometricLower"
+    ]
+  },
+  {
+    "id": "bridge.SparseStepsSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseStepsSummable",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Steps Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseStep",
+      "bridge.SparseStepNonnegative",
+      "bridge.SparseWeightsSummable"
+    ]
+  },
+  {
+    "id": "bridge.SparseParitySeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseParitySeries",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Parity Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseStep"
+    ]
+  },
+  {
+    "id": "bridge.SparseParitySummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseParitySummable",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Parity Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseStep",
+      "bridge.SparseStepsSummable"
+    ]
+  },
+  {
+    "id": "bridge.SparseParityAntitone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseParityAntitone",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Parity Antitone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseParitySeries",
+      "bridge.SparseParitySummable",
+      "bridge.SparseStepAntitone"
+    ]
+  },
+  {
+    "id": "bridge.SparseParityPositive",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseParityPositive",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Parity Positive.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseCutoff",
+      "bridge.SparseCutoffPositive",
+      "bridge.SparseCutoffStrictMono",
+      "bridge.SparseParitySeries",
+      "bridge.SparseParitySummable",
+      "bridge.SparseStep",
+      "bridge.SparseStepNonnegative"
+    ]
+  },
+  {
+    "id": "bridge.SparseParityNotSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseParityNotSummable",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Parity Not Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseParitySeries",
+      "bridge.SparseParitySummable",
+      "bridge.SparseStep",
+      "bridge.SparseStepHasSum",
+      "bridge.SparseStepNonnegative"
+    ]
+  },
+  {
+    "id": "bridge.SparseOverlap",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseOverlap",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Overlap.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseCutoff"
+    ]
+  },
+  {
+    "id": "bridge.SparseOverlapNonnegative",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseOverlapNonnegative",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Overlap Nonnegative.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseOverlap"
+    ]
+  },
+  {
+    "id": "bridge.SparseOverlapHasSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseOverlapHasSum",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Overlap Has Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.FiniteConstantHasSum",
+      "bridge.SparseCutoff",
+      "bridge.SparseOverlap"
+    ]
+  },
+  {
+    "id": "bridge.SparseCutoffRatioBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseCutoffRatioBound",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Cutoff Ratio Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseCutoff",
+      "bridge.SparseCutoffPositive",
+      "bridge.SparseCutoffStrictMono"
+    ]
+  },
+  {
+    "id": "bridge.SparseOverlapTotalsSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseOverlapTotalsSummable",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Overlap Totals Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseCutoff",
+      "bridge.SparseCutoffRatioBound"
+    ]
+  },
+  {
+    "id": "bridge.SparseOverlapJointSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseOverlapJointSummable",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Overlap Joint Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseOverlap",
+      "bridge.SparseOverlapHasSum",
+      "bridge.SparseOverlapNonnegative",
+      "bridge.SparseOverlapTotalsSummable"
+    ]
+  },
+  {
+    "id": "bridge.SparseMinimumBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseMinimumBound",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Minimum Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseCutoff",
+      "bridge.SparseCutoffStrictMono",
+      "bridge.SparseOverlap",
+      "bridge.SparseOverlapJointSummable",
+      "bridge.SparseOverlapNonnegative",
+      "bridge.SparseParitySeries",
+      "bridge.SparseParitySummable",
+      "bridge.SparseStep"
+    ]
+  },
+  {
+    "id": "bridge.SparseMinimumSummable",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SparseMinimumSummable",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Sparse Minimum Summable.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.SparseMinimumBound",
+      "bridge.SparseOverlap",
+      "bridge.SparseOverlapJointSummable",
+      "bridge.SparseParityPositive",
+      "bridge.SparseParitySeries"
+    ]
+  },
+  {
+    "id": "bridge.GreedyValueTendsto",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyValueTendsto",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Value Tendsto.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedyMergeConvergence.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyCountsCofinal",
+      "bridge.GreedyCrossesAbove",
+      "bridge.GreedyCrossesBelow",
+      "bridge.GreedyValue",
+      "bridge.GreedyValueStep",
+      "bridge.NatSeriesPartial"
+    ]
+  },
+  {
+    "id": "bridge.GreedyTagInjective",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyTagInjective",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Tag Injective.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedyMergeConvergence.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCountsStep",
+      "bridge.GreedyFirstMonotone",
+      "bridge.GreedySecondMonotone",
+      "bridge.GreedyTag",
+      "bridge.GreedyValue"
+    ]
+  },
+  {
+    "id": "bridge.GreedyTagSurjective",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyTagSurjective",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Tag Surjective.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedyMergeConvergence.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyCountsCofinal",
+      "bridge.GreedyCountsIncrements",
+      "bridge.GreedyCountsStep",
+      "bridge.GreedyTag",
+      "bridge.GreedyValue",
+      "bridge.NatSeriesPartial",
+      "bridge.UnitCountHitsEveryStep"
+    ]
+  },
+  {
+    "id": "bridge.GreedyMergeEquivalence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyMergeEquivalence",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Merge Equivalence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedyMergeConvergence.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyPartialSums",
+      "bridge.GreedyTag",
+      "bridge.GreedyTagInjective",
+      "bridge.GreedyTagSurjective",
+      "bridge.GreedyValueTendsto",
+      "bridge.NatSeriesPartial"
+    ]
+  },
+  {
+    "id": "bridge.NatSeriesPartial",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NatSeriesPartial",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Nat Series Partial.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.GreedyCounts",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyCounts",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Counts.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.NatSeriesPartial"
+    ]
+  },
+  {
+    "id": "bridge.GreedyValue",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyValue",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Value.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.NatSeriesPartial"
+    ]
+  },
+  {
+    "id": "bridge.GreedyTag",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyTag",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Tag.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyValue"
+    ]
+  },
+  {
+    "id": "bridge.GreedyCountsStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyCountsStep",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Counts Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyValue"
+    ]
+  },
+  {
+    "id": "bridge.GreedyCountsTotal",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyCountsTotal",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Counts Total.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyCountsStep"
+    ]
+  },
+  {
+    "id": "bridge.GreedyCountsIncrements",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyCountsIncrements",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Counts Increments.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyCountsStep"
+    ]
+  },
+  {
+    "id": "bridge.GreedyFirstMonotone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyFirstMonotone",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy First Monotone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyCountsIncrements"
+    ]
+  },
+  {
+    "id": "bridge.GreedySecondMonotone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedySecondMonotone",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Second Monotone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyCountsIncrements"
+    ]
+  },
+  {
+    "id": "bridge.NatMonotoneNotCofinalConstant",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.NatMonotoneNotCofinalConstant",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Nat Monotone Not Cofinal Constant.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.GreedyCountsCofinal",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyCountsCofinal",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Counts Cofinal.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyCountsStep",
+      "bridge.GreedyCountsTotal",
+      "bridge.GreedyFirstMonotone",
+      "bridge.GreedySecondMonotone",
+      "bridge.GreedyValue",
+      "bridge.NatMonotoneNotCofinalConstant",
+      "bridge.NatSeriesPartial"
+    ]
+  },
+  {
+    "id": "bridge.UnitCountHitsEveryStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.UnitCountHitsEveryStep",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Unit Count Hits Every Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.GreedyValueStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyValueStep",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Value Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyCountsStep",
+      "bridge.GreedyValue",
+      "bridge.NatSeriesPartial"
+    ]
+  },
+  {
+    "id": "bridge.GreedyCrossesBelow",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyCrossesBelow",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Crosses Below.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyCountsIncrements",
+      "bridge.GreedyCountsStep",
+      "bridge.GreedyFirstMonotone",
+      "bridge.GreedyValue",
+      "bridge.UnitCountHitsEveryStep"
+    ]
+  },
+  {
+    "id": "bridge.GreedyCrossesAbove",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyCrossesAbove",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Crosses Above.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyCountsIncrements",
+      "bridge.GreedyCountsStep",
+      "bridge.GreedySecondMonotone",
+      "bridge.GreedyValue",
+      "bridge.UnitCountHitsEveryStep"
+    ]
+  },
+  {
+    "id": "bridge.GreedyPartialSums",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.GreedyPartialSums",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Greedy Partial Sums.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.GreedyCounts",
+      "bridge.GreedyTag",
+      "bridge.GreedyValue",
+      "bridge.GreedyValueStep",
+      "bridge.NatSeriesPartial"
+    ]
+  },
+  {
+    "id": "bridge.HarmonicPartial",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPartial",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Harmonic Partial.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HarmonicProduct.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.HarmonicPartialNonnegative",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPartialNonnegative",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Harmonic Partial Nonnegative.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HarmonicProduct.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.HarmonicPartial"
+    ]
+  },
+  {
+    "id": "bridge.HarmonicPartialAtLeastOne",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPartialAtLeastOne",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Harmonic Partial At Least One.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HarmonicProduct.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.HarmonicPartial"
+    ]
+  },
+  {
+    "id": "bridge.HarmonicProductMagnitude",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicProductMagnitude",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Harmonic Product Magnitude.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HarmonicProduct.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.HarmonicPartial"
+    ]
+  },
+  {
+    "id": "bridge.HarmonicProductMagnitudeAntitone",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicProductMagnitudeAntitone",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Harmonic Product Magnitude Antitone.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HarmonicProduct.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.HarmonicPartial",
+      "bridge.HarmonicPartialAtLeastOne",
+      "bridge.HarmonicProductMagnitude",
+      "bridge.PositiveAntitoneOfSucc"
+    ]
+  },
+  {
+    "id": "bridge.HarmonicProductMagnitudeZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicProductMagnitudeZero",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Harmonic Product Magnitude Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HarmonicProduct.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.HarmonicPartial",
+      "bridge.HarmonicPartialNonnegative",
+      "bridge.HarmonicProductMagnitude",
+      "bridge.PositiveReciprocalTendstoZero",
+      "bridge.PositiveSuccTendsto",
+      "bridge.PositiveValTendsto"
+    ]
+  },
+  {
+    "id": "bridge.HarmonicConvolutionMagnitude",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HarmonicConvolutionMagnitude",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Harmonic Convolution Magnitude.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HarmonicProduct.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.HarmonicPartial"
+    ]
+  },
+  {
+    "id": "bridge.AlternatingHarmonicProductFormula",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingHarmonicProductFormula",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Alternating Harmonic Product Formula.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HarmonicProduct.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P094L056",
+      "bridge.AlternatingTerm",
+      "bridge.CauchyProductTermFormula",
+      "bridge.HarmonicConvolutionMagnitude",
+      "bridge.HarmonicPartial"
+    ]
+  },
+  {
+    "id": "bridge.HyperfilterCountableChoice",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HyperfilterCountableChoice",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Hyperfilter Countable Choice.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HyperrealSaturation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.HyperrealNestedIntervals",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HyperrealNestedIntervals",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Hyperreal Nested Intervals.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HyperrealSaturation.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.HyperfilterCountableChoice"
+    ]
+  },
+  {
+    "id": "bridge.FinitePositiveLowerBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.FinitePositiveLowerBound",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Finite Positive Lower Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HyperrealSaturation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.HyperrealCountablePositiveLowerBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HyperrealCountablePositiveLowerBound",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Hyperreal Countable Positive Lower Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HyperrealSaturation.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.FinitePositiveLowerBound",
+      "bridge.HyperfilterCountableChoice"
+    ]
+  },
+  {
+    "id": "bridge.HyperrealNotArchimedean",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.HyperrealNotArchimedean",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Hyperreal Not Archimedean.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HyperrealSaturation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositivePartSupportInfinite",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositivePartSupportInfinite",
+    "readable_alias": null,
+    "purpose": "Chapter 2 supporting construction: Positive Part Support Infinite.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RiemannRearrangement.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

@@ -111,7 +111,7 @@ The informal CH-independence and incompleteness reports are recorded unproved
 with missing metatheoretic hypotheses; they are not replaced by axioms. The
 halting assertion uses Mathlib Nat.Partrec.Code and ComputablePred.
 
-Sections 2.1–2.2: conditionally convergent series use limits of ordered partial
+Sections 2.1â€“2.2: conditionally convergent series use limits of ordered partial
 sums. The actual two-positive/one-negative permutation is proved, with
 R(3n)=A(4n)+A(2n)/2 and convergence of every residue class. Geometric sums
 use HasSum. Decimal approximations mean explicit rounding-error bounds.
@@ -126,7 +126,7 @@ Section 2.3: boundedness is Mathlib Bornology.IsBounded of the sequence range,
 with the positive absolute-value bound equivalence. Shuffled sequences have
 explicit odd/even index identities. Cesaro means count exactly the first n
 positive-indexed terms. Joint double limits use Tendsto on the product order,
-proved equivalent to the book’s common-threshold definition. Joint and iterated
+proved equivalent to the bookâ€™s common-threshold definition. Joint and iterated
 limits are distinguished, including the oscillatory counterexample with no
 inner limits. Rational approximants are explicit chosen rational points in
 shrinking intervals; their convergence supplies the irrational-limit example.
@@ -145,7 +145,7 @@ power bound is restricted to k>=2, with a global weak bound and divergence proof
 
 Section 2.5: subsequences use strictly increasing positive-natural index maps.
 A bridge identifies subsequential limits with Mathlib MapClusterPt. The primary
-Bolzano–Weierstrass theorem uses compact real intervals. The peak-term exercise
+Bolzanoâ€“Weierstrass theorem uses compact real intervals. The peak-term exercise
 constructs a monotone subsequence directly and gives the alternate MCT proof.
 Regrouping uses actual finite consecutive blocks with telescoping partial sums.
 Exercise 2.5.4 constructs midpoint intervals with non-upper-bound left endpoints
@@ -159,6 +159,35 @@ The Cauchy-subsequence construction bisects intervals containing infinitely
 many terms and selects increasing indices; geometric decay is an explicit
 assumption, and the Cauchy criterion is applied only after that construction.
 Completeness equivalences in CompletenessRelationships concern Mathlib reals,
-not relative derivability over an unspecified field theory. The source claims
-about non-Archimedean NIP and Cauchy-complete countermodels remain inventoried
-and unproved, separately from the verified real analysis and exercises.
+not relative derivability over an unspecified field theory. The non-Archimedean countermodels use Mathlib Hyperreal. A direct countable
+saturation argument proves nested interval intersection and a positive lower
+bound for every positive sequence. With the order uniformity, CauchySeq implies
+eventual constancy and hence convergence. This is sequential Cauchy completeness,
+as in the source, rather than an assertion about arbitrary Cauchy filters.
+
+Sections 2.7–2.8: conditional convergence remains convergence of ordered partial
+sums; it is never replaced by Mathlib Summable. Absolute convergence is proved
+equivalent to Summable before using unconditional sum and permutation lemmas.
+The geometric-series iff assumes a nonzero coefficient, with the zero exception
+proved separately. Alternating-series exercises include Cauchy, nested-interval,
+and monotone-even/odd arguments. Summation by parts yields Abel and Dirichlet.
+Double sums use finite rectangles, explicit Nat/PNat bridges, and finite
+antidiagonals; diagonal index k is the book's k+2. The rectangle Cauchy proof
+bounds signed differences by absolute differences. Row-limit error bounds are
+passed through finite sums. The epilogue's one-absolute-factor product theorem
+uses Mathlib's cauchy_product estimate and ordered convergence of both factors.
+
+Exercise 2.7.11 constructs positive antitone sequences as sums of finite constant
+blocks with geometrically separated cutoffs. Each parity has divergent total
+mass, while overlap estimates make the pointwise minimum summable.
+
+Section 2.9: the Riemann rearrangement theorem enumerates the nonnegative and
+negative supports and greedily merges them across the target. Cofinality of both
+counts proves that every term is used exactly once; shrinking terms and crossing
+estimates prove ordered convergence. Zero terms are included in the nonnegative
+support. Cauchy-product counterexamples use explicit alternating root-reciprocal
+and harmonic coefficients. Abel limits show that whenever both factors and
+their Cauchy product converge in order, the product limit is the product of the
+factor limits. Formal power series use Mathlib PowerSeries and its coefficient
+convolution identity. No conditional series is treated as unconditionally
+summable.

@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 827,
-  "checked_constants_including_aliases": 1411,
+  "checked_declarations": 1062,
+  "checked_constants_including_aliases": 1741,
   "axiom_dependencies": {
     "Abbott.UnderstandingAnalysis.Chapter01.theorem_P014L021": [
       "propext",
@@ -5252,12 +5252,32 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P081L030": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NestedIntervalsDoNotForceAnArchimedeanField": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Abbott.UnderstandingAnalysis.Chapter02.theorem_P081L036": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
     "Abbott.UnderstandingAnalysis.Chapter02.RealCompletenessPrinciplesAreEquivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P081L050": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.CauchyCompletenessDoesNotForceAnArchimedeanField": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -5468,6 +5488,936 @@
       "Quot.sound"
     ],
     "Abbott.UnderstandingAnalysis.Chapter02.ArchimedeanRationalsAreNotComplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ScaleConvergentSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_1_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AddConvergentSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.CauchyCriterionForSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.TermsOfConvergentSeriesTendToZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P084L045": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NullTermsDoNotEnsureSeriesConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_4_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ComparisonTestForConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_4_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ComparisonTestForDivergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P085L010": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.FiniteInitialChangesPreserveSeriesConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P085L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.EventualComparisonTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.example_2_7_5_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GeometricSeriesSumFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.example_2_7_5_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NonzeroGeometricSeriesConvergenceCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P085L032": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NonzeroConstantSeriesDiverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P085L040": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.FiniteGeometricPartialSumFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteConvergenceTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSeriesTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P086L047": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.DecreasingNullSequenceIsNonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.definition_2_7_8_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsolutelyConvergentSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.definition_2_7_8_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConditionallyConvergentSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P086L087": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingHarmonicSeriesIsConditionallyConvergent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P086L115_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingReciprocalSquaresConvergeAbsolutely": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P086L115_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GeometricHalvesConvergeAbsolutely": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P086L115_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingGeometricHalvesConvergeAbsolutely": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P087L006": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.EventuallyNonnegativeConvergentSeriesConvergesAbsolutely": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P087L020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.InfinitelyManyPermutationsOfSeriesIndices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P087L029": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ChangingSignsIsNotARearrangement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P087L039": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OmittingNegativeTermsIsNotARearrangement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.definition_2_7_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.IsSeriesRearrangement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteConvergenceMakesRearrangementsPreserveTheSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSeriesTestViaCauchyCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSeriesTestViaNestedIntervals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSeriesTestViaMonotoneEvenAndOddPartialSums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ExponentialPlusLinearDenominatorSeriesConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SineOverSquaresSeriesConvergesAbsolutely": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingTermsWithNonzeroAmplitudeDivergeAsASeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.TwoPositiveOneNegativeHarmonicPatternDiverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OddHarmonicWithEvenReciprocalSquaresDiverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ComparisonTestViaCauchyCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ComparisonTestViaMonotoneConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.DivergentSeriesCanHaveConvergentTermwiseProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.BoundedMultiplierCanDestroySeriesConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesAndConvergentSumForceOtherSeriesConvergent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_4_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ReciprocallyBoundedTermsNeedMonotonicityForAlternatingTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalPowerSeriesConvergenceCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.definition_P089L052": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SubvergentSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.BoundedTermsDoNotEnsureSubvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesAreSubvergent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_6_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteSubvergenceForcesSubvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_6_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SubvergentSeriesCanHaveNoConvergentSubsequenceOfTerms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NonzeroLimitOfIndexTimesPositiveTermsForcesDivergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.FiniteLimitOfSquaredIndexTimesTermsEnsuresConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_8_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsolutelyConvergentSeriesHasAbsolutelyConvergentSquares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_8_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.EvenNullMultipliersCanDestroyConditionalSeriesConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_8_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SquaredIndexWeightDestroysConditionalSeriesConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_9_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RatioLimitGivesEventualGeometricBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_9_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RatioComparisonGeometricSeriesConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_9_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RatioTestGivesAbsoluteConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_10_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ProductOfOnePlusGeometricHalvesConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_10_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ProductOfOddOverEvenRatiosConvergesToZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_10_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.WallisProductConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P090L070": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.WallisProductHasLimitPiOverTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_11_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.TwoDivergentNonnegativeSeriesCanHaveConvergentMinimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_11_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.PositiveDecreasingDivergentSeriesWithSummableMinimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SummationByPartsOnAnInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_13_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbelsTestWithAbsoluteSummationCorrection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_13_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SummationByPartsForSeriesPartialSums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_14_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.DirichletsTestViaSummationByParts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_14_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSeriesTestAsDirichletSpecialCase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.definition_P091L090": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RectangularPartialSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OpeningGridSquareSumAgreesWithColumnsButNotRows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.definition_P092L026": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.IteratedAbsoluteConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteIteratedConvergenceImpliesIteratedConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsolutelyConvergentDoubleSumsAgreeInBothOrdersAndSquares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteSquarePartialSumsConverge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.CauchyAbsoluteSquaresForceSignedSquareConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteRectanglesApproachTheirSupremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SignedRectanglesConvergeUniformlyBeyondASquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RowLimitsPreserveTheRectangularErrorBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ColumnsConvergeAbsolutelyAndGiveTheSameDoubleSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.definition_P094L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.DiagonalTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.DiagonalSeriesConvergesAbsolutely": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.DiagonalSeriesHasTheSquareSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.definition_P094L056": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.CauchyProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ProductArrayIsAbsolutelySummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteCauchyProductAndBothIteratedSumsEqualProductOfSums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P095L041": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConditionalSeriesCanBeRearrangedToAnyReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P095L061": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NegativeHarmonicTermsDivergeToNegativeInfinity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P095L063": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.PositiveOddHarmonicTermsDivergeToInfinity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P095L065": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConditionalSeriesPositiveAndNegativePartsAreUnbounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P095L087": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OneAbsoluteFactorSufficesForTheCauchyProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P096L015": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConditionalRootReciprocalSquareProductDiverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P096L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.TwoConditionalSeriesCanHaveConvergentCauchyProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P096L020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConvergentCauchyProductHasTheProductOfLimits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.theorem_P096L039": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.FormalPowerSeriesMultiplicationUsesConvolution": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -6643,6 +7593,704 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.PartialSumDifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HasSumOrderedSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SummableConvergentSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteConvergenceIffSummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GeometricTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GeometricSeriesHasSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GeometricTermsTendstoZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ZeroGeometricSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSumPositiveBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingEvenMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingOddAntitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingOddEvenDifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingLimitFromBrackets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingTermAbs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalPowersTwoSummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SummableOrderedSumIffHasSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesScaleIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesAdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesSub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ScaledHarmonicDivergent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteSeriesTimesBounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSignSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.EvenReciprocalTerms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.EvenReciprocalBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.EvenReciprocalDivergent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingRootReciprocalConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingRootReciprocalSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.TwoPlusOneNegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ThreeTermBlockFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OddHarmonicEvenSquares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.MixedPairBlockFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ShuffledPartialSumEven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GrowingCancelingPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GrowingCancelingPairsAbs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.WeightedSquareBoundAbsolute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OddEvenRatioNonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OddEvenProductExponentialBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.WallisCorrectionBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NatPartialSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SummationByPartsPrefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AntitoneNonnegativeConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AntitoneDifferencesSummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SummationCorrectionAbsolute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OddReciprocalTerms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OddReciprocalDivergent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.EvenOddReciprocalMinimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RearrangementRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingHarmonicOmitsPositiveHalf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OmittedNegativeTerms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OmittedNegativeTermsMissHalf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.IteratedAbsoluteIffSummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SummableNatGrid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RectangularSumsTendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SquareSumsTendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SquareGridFiniteSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.FiniteSumAbsoluteDifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SquareAbsoluteDifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteRectangleBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteRectangleSupremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.FiniteRowsTendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RectangleBoundPassesToRows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.DiagonalHasSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ProductSquareIdentity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.OrderedSumNatBridge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RealCauchyIsCauSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.CauchyProductTermFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.CauchyProductPowerSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HyperrealOrderUniformity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HyperrealCauchyEpsilon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HyperrealCauchyEventuallyConstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NonnegativeDivergentSeriesAtTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.ConditionalPositivePartDivergent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NegatedConditionalSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingRootSeriesConditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RootAlternatingTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RootAlternatingConditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RootProductTermFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.RootProductTermMagnitude": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseCutoff": [
+      "propext"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseCutoffPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseCutoffStrictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseCutoffGeometricLower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseStepNonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseStepAntitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.FiniteConstantHasSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseStepHasSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseWeightsSummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseStepsSummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseParitySeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseParitySummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseParityAntitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseParityPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseParityNotSummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseOverlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseOverlapNonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseOverlapHasSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseCutoffRatioBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseOverlapTotalsSummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseOverlapJointSummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseMinimumBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.SparseMinimumSummable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyValueTendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyTagInjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyTagSurjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyMergeEquivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NatSeriesPartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyCounts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyTag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyCountsStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyCountsTotal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyCountsIncrements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyFirstMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedySecondMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.NatMonotoneNotCofinalConstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyCountsCofinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.UnitCountHitsEveryStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyValueStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyCrossesBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyCrossesAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.GreedyPartialSums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPartialNonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HarmonicPartialAtLeastOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HarmonicProductMagnitude": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HarmonicProductMagnitudeAntitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HarmonicProductMagnitudeZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HarmonicConvolutionMagnitude": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.AlternatingHarmonicProductFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HyperfilterCountableChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HyperrealNestedIntervals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.FinitePositiveLowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HyperrealCountablePositiveLowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.HyperrealNotArchimedean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter02.PositivePartSupportInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Abbott.UnderstandingAnalysis.Chapter01.notation_P015L048": [],
     "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalNumbers": [],
     "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L032": [],
@@ -6738,26 +8386,45 @@
     "Abbott/UnderstandingAnalysis/Chapter01/SchroederBernstein.lean": "2782d69b2c233c25473c39d0a36ad063e7f3119aa4942a5c373a93833274404c",
     "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean": "9d21be9b0c403ccdd267e5b5af3ccba4c9d6565ba39e6a6e6584cded41bbd343",
     "Abbott/UnderstandingAnalysis/Chapter01/UncountableTails.lean": "eac623c376a20a3c0693e84c3476831f97279fe8a756560aa305bcaa67df2f26",
+    "Abbott/UnderstandingAnalysis/Chapter02/AbsoluteSeries.lean": "2d40058402bc6c631a7d73328f83a4b97bf4d1ada4badd3254ba0ad3ddf2e359",
+    "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean": "bd24617ac90d1a64fba1fd967640129acbef0d9c0f71e2759bb9b73345431eb8",
     "Abbott/UnderstandingAnalysis/Chapter02/ArithmeticGeometricMean.lean": "347dac463ae24ca9b2ce601bba754b840a77a748fac3b3d993defc15497d9b93",
     "Abbott/UnderstandingAnalysis/Chapter02/CauchyExamples.lean": "02dc7bde5b0b85cb26f253f00e3a9ca0d71dda33377a3363a37339bfb535b7fe",
+    "Abbott/UnderstandingAnalysis/Chapter02/CauchyProductLimits.lean": "8c93db3e53b89aed0e35ce2dc6491bdef8d5c0694d183a6fba43e1a2fe409766",
     "Abbott/UnderstandingAnalysis/Chapter02/CauchySequences.lean": "6da7484280ddc1603fe4416a5660b6bee918bc92f2c7d5341ac80b7c112abe48",
     "Abbott/UnderstandingAnalysis/Chapter02/CauchySubsequences.lean": "1b47ae7a6655a5a0d17383ab3d1bc4df046fd356ab083e0bf39b949b30bb7567",
     "Abbott/UnderstandingAnalysis/Chapter02/CesaroMeans.lean": "f94f1e13dbf905d70f671cf23d353123d6abfe8ac14f8350e9a2ab75e7b0ac0f",
+    "Abbott/UnderstandingAnalysis/Chapter02/CompletenessCountermodels.lean": "886355f018440f15dcb6e50c6c7686aedf53ea9bd2aa24463677e35f7a8ab735",
     "Abbott/UnderstandingAnalysis/Chapter02/CompletenessRelationships.lean": "c567708c2aa2607ece31d70db3df56505f90ad9d2d2a57e8a0efa3e973e291f3",
+    "Abbott/UnderstandingAnalysis/Chapter02/ConditionalParts.lean": "bbfb1fe1dc61e071e016b7778c1da5baf38421847501e2a2e17ea25033ba6d2b",
+    "Abbott/UnderstandingAnalysis/Chapter02/ConditionalProducts.lean": "b20f8d6b033fe918c99ac0af5bcd507e5646dd31c9aaa8299fb69d3431512e4f",
+    "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean": "e99a8306d125a07dce91c3deaacd0646f55d99792ff3f81c9bec94d04856c37c",
+    "Abbott/UnderstandingAnalysis/Chapter02/DiagonalSeries.lean": "dfa87d06376330caec7e48249b325653dafc42cc5cb020e61c34fdc8535a52f6",
     "Abbott/UnderstandingAnalysis/Chapter02/DoubleLimitExamples.lean": "4fa80e4f688c81c9371a5715b3c5125e70dcde03a1e2f262798b3da2839c7e1b",
     "Abbott/UnderstandingAnalysis/Chapter02/DoubleSeries.lean": "c51d2c7ff610c43cfc91792eb74308c82f4c640545760b9bdd06fea9192302ee",
+    "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumEstimates.lean": "a1fc34f1a4838d1618949e6dad998711d33bd6dfda5a1fb74d7054cf9b3aced8",
+    "Abbott/UnderstandingAnalysis/Chapter02/DoubleSummation.lean": "ffa0bd8cbdac697d38a3bdc6a5d82e9c7ad70576a41242c10cd73cb7519906e7",
+    "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumRows.lean": "9c84aaa401d01b9878210cdf3d84c373f4f7bc1e7b28ec8dcdc01a9026dd2069",
     "Abbott/UnderstandingAnalysis/Chapter02/Exercises22A.lean": "eb1a13cd179d1be745ae7ab5b7bd107345a54a7def1eb78eba83fbf5eed8f55a",
     "Abbott/UnderstandingAnalysis/Chapter02/Exercises22B.lean": "b09c4af93bd992bf85ba890085862a692df01a4b2cc198e6e334ca89d843ed7f",
     "Abbott/UnderstandingAnalysis/Chapter02/Exercises23A.lean": "ce1d0294aae25d97b5b42822bf446e823b08a0a438247d65ce9004bbfc75acaa",
     "Abbott/UnderstandingAnalysis/Chapter02/ExplicitSeries.lean": "f9db70016f7180bb5aed8428cc24e8d0b561681a0ef768b05e1661ddd47d763a",
     "Abbott/UnderstandingAnalysis/Chapter02/FirstSeries.lean": "da2dd6737cb9431181a27046676cb661bd5dbac817a21652ef6b28c6f723ffa1",
     "Abbott/UnderstandingAnalysis/Chapter02/Frequency.lean": "bc912880e84d8f91f2d91aca1e29b93fadc3d68c235019b503622562782c323f",
+    "Abbott/UnderstandingAnalysis/Chapter02/GeometricSeries.lean": "c7f00632468503156376422317d2c5abfd7972b12d3cbfe8771c82ce7113fc83",
+    "Abbott/UnderstandingAnalysis/Chapter02/GreedyMergeConvergence.lean": "26a1c8ab07ddf2e32626af43e6e45261fed4cb7babef01c90a4f7b692e072eb7",
+    "Abbott/UnderstandingAnalysis/Chapter02/GreedySeriesMerge.lean": "8658c1b636d58e1582c9ce8b571250ef7715962b22045f1c76bfa6f62c2c0578",
+    "Abbott/UnderstandingAnalysis/Chapter02/HarmonicProduct.lean": "3b69ae90efe9ab7780cd820efef0211bbaf0b9255707b01e6f865c2f644bc4b8",
+    "Abbott/UnderstandingAnalysis/Chapter02/HyperrealSaturation.lean": "b355a6e19f385a55f11ed899b7dbc0ca2b3872ddecf64b6f453cf3ada5a2abc1",
     "Abbott/UnderstandingAnalysis/Chapter02/InfiniteProducts.lean": "27a5afeaea8e672cbcc0de6912a8c8fab373a3e5dcbc5e56864d384a6e205a2f",
+    "Abbott/UnderstandingAnalysis/Chapter02/InvalidRearrangements.lean": "64e0a941a5a7d504162c92febfee1e4a77b4c3d2eb81aa9e4180ca28c27bfc17",
     "Abbott/UnderstandingAnalysis/Chapter02/IteratedLimits.lean": "41497b52791910d76f19bd7f89bf013f45753d8e424ce2f087d95ec0537a9be9",
     "Abbott/UnderstandingAnalysis/Chapter02/LimitAlgebra.lean": "1d41a4c56b01c7de593a7471cb80298dc8f1e1738f728b45fbdd7beab82ab0d7",
     "Abbott/UnderstandingAnalysis/Chapter02/LimitCounterexamples.lean": "2d2d15274d6b6b4ad535568af8eb7b6a78c308182932b7a1b32e4a1af912d209",
+    "Abbott/UnderstandingAnalysis/Chapter02/MertensProduct.lean": "784a71009a5c6ca2a3e9cc36badeda92fb9a1f783a57ea18cafde0e0594803af",
     "Abbott/UnderstandingAnalysis/Chapter02/MonotoneAndSeries.lean": "bfedaa9f92b58297b0bd069b4a7d093c4bb2049d57e5ed2e314e72c7d69de758",
     "Abbott/UnderstandingAnalysis/Chapter02/MonotoneConsequences.lean": "343b56be2efb198afdb8c9274593cc40594bcddbfd1d28a34391704e099202ff",
+    "Abbott/UnderstandingAnalysis/Chapter02/MoreInfiniteProducts.lean": "8b74b06a711436a75c2c6028d23877447f3d85ff5ebd6e64aa71d31ff9192ff4",
     "Abbott/UnderstandingAnalysis/Chapter02/NestedIntervalCompleteness.lean": "22ded9fb2fe855e9b7d6da11dc76cad12dec550b5d63a6f39955d03752bd8183",
     "Abbott/UnderstandingAnalysis/Chapter02/NewtonSquareRoots.lean": "c8135a6f7c3461b6421201d0a72021f2d7bfcb83f148091cdea6ed028536d96b",
     "Abbott/UnderstandingAnalysis/Chapter02/OpeningSeries.lean": "bd122b0189f0b52be2205df38b36b6c425ff07f49dadeba6ac4617391bd25b1a",
@@ -6769,16 +8436,26 @@
     "Abbott/UnderstandingAnalysis/Chapter02/RecursiveExamples.lean": "b299ffd90ab15f90106557a4bd392c554964602f3cd72352fb9e3d14344e3cc5",
     "Abbott/UnderstandingAnalysis/Chapter02/RecursiveLimits.lean": "5ce831deb22cbff390457ae41d512969aadfe37d0230f96e39d5f56e21bf01d9",
     "Abbott/UnderstandingAnalysis/Chapter02/RegroupedSeries.lean": "5c733d93cf090edc00d4e7f5553b83f9546347cccd27644c0e39462fb2df5b64",
+    "Abbott/UnderstandingAnalysis/Chapter02/RiemannRearrangement.lean": "6b78a84b5144b4333786a68b9d29fcba87b076e322c837fe7de6b1f145ef456c",
     "Abbott/UnderstandingAnalysis/Chapter02/SequenceExamples.lean": "8d6ef236e583b01323f9188b25fbdd4d92858eb0e2b341bfe99cdc7a71ecf894",
     "Abbott/UnderstandingAnalysis/Chapter02/SequenceLimits.lean": "e451333f2ef126a99f91e866b3ac17c53cab8cc74912e10e814dbd55b32a70f2",
+    "Abbott/UnderstandingAnalysis/Chapter02/SeriesAlgebra.lean": "e6ffa206ab4492caf68f41fc350f218295f4d54f1a3e72117ef80d4545276b58",
+    "Abbott/UnderstandingAnalysis/Chapter02/SeriesAsymptotics.lean": "25fe8797b6968e46ffae0f6dd3a834c83603c03747a4f10b5e7e5e5ff0c37f19",
+    "Abbott/UnderstandingAnalysis/Chapter02/SeriesComparison.lean": "77c88526faba3bb20d168190dddb048548bfea9c22e002092575453dbdca3d94",
+    "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean": "6e047d8c33bbe48b06b904045004342dbb47c2b2b520c8849a8194df81c6a21c",
+    "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean": "c8257f075d66a077e50a2909f6325ac0d93ece4ee14a1fd3d6ee903a8bcd620c",
+    "Abbott/UnderstandingAnalysis/Chapter02/SeriesExamples27.lean": "6f55b839d14240c821d70660074caa845956ffbbf582d26f405601bd53bc933c",
+    "Abbott/UnderstandingAnalysis/Chapter02/SeriesMinimum.lean": "f0a75318df58854ea922ba542e9576ae45c34d0cabaec066c4b28a2297fe8edc",
     "Abbott/UnderstandingAnalysis/Chapter02/ShuffledSequences.lean": "f301b7300c81d4fc5e147eed4d6be02fa864c751abf8408a7c2ebbc99132ede0",
     "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean": "d96ee1171d5bf189c1824acbf2d32b61004d3c7043d5047c952beb8b5f44146a",
     "Abbott/UnderstandingAnalysis/Chapter02/SubsequenceExamples.lean": "f89d0dd45bebad46b5c794cbe81ae2028b901209bb95462e3937d520ba346ca3",
     "Abbott/UnderstandingAnalysis/Chapter02/Subsequences.lean": "d57ca05695ce9f64b5f8d43b308c37081396f148318d26e4d074c4f6ad10c776",
+    "Abbott/UnderstandingAnalysis/Chapter02/SubvergentSeries.lean": "1b254b43c4aaa7b82cc7c07c0f7622088854d44c334c292f680fdde55bececa0",
+    "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean": "5a6fae9f238e1713b55197bfffb9164baa57c209dc946321cb1ed699c1d24ef9",
     "Abbott/UnderstandingAnalysis/Chapter02/SuperiorInferiorLimits.lean": "a5d36605bcdc2cb772d2a8f140b3f61bb098a59719796d63755523e5d39e1a9a",
-    "Abbott/UnderstandingAnalysis.lean": "c896fcd8957c45ffed6814a4e1f0b2364ca751add74ba1fff148c308beb42d41",
+    "Abbott/UnderstandingAnalysis.lean": "e6fc2a7289bcada557136ffcc1783af2550f3f791af9420f30ea07bca9dcd391",
     "Abbott.lean": "87635522c8b1cd5ddd213cbaccdb9065e640b3ba7fd604aaa2667fedf36987ff"
   },
-  "scope": "Chapter 1 analysis/cardinality and all exercises, plus Sections 2.1–2.6 analytic results and all exercises. Two Chapter 1 metatheory reports and two Chapter 2 non-Archimedean countermodel claims remain unproved. Sections 2.7–2.8 remain in progress.",
-  "manifest_sha256": "1f8a220dd2fdaa8a7a6f118091a4e20c0267a246623f8b4f454d021a700a27f5"
+  "scope": "All 319 Chapter 2 source items and all supporting declarations; 360 Chapter 1 source items. Two explicitly inventoried Chapter 1 metatheory reports remain unproved. Chapters 3–8 are not claimed complete.",
+  "manifest_sha256": "f08ab4e4d90c44693536349a792b2e1dbdb6e60e61e523ba6c466be11db60310"
 }

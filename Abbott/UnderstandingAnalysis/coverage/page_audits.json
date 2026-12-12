@@ -1153,7 +1153,7 @@
   "51": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all source assertions, displayed series and exercise subparts. Rearrangement and iterated-sum calculations are proved; sequence limits preserve positive indices. Rhetorical requests about later topics are contextual, not asserted general identities.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "1ede11c763b903745cae018901993f2ecf24ab55ea5dce19fa2b4d6b1893819c",
     "item_ids": [
       "C02.definition.P051L009",
@@ -1194,7 +1194,7 @@
   "52": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all source assertions, displayed series and exercise subparts. Rearrangement and iterated-sum calculations are proved; sequence limits preserve positive indices. Rhetorical requests about later topics are contextual, not asserted general identities.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "d8955a3174dfef0525ab784ba0cf91208a12d3d22fa4e9c7da01442c4a7b4029",
     "item_ids": [
       "C02.theorem.P052L008",
@@ -1235,7 +1235,7 @@
   "53": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all source assertions, displayed series and exercise subparts. Rearrangement and iterated-sum calculations are proved; sequence limits preserve positive indices. Rhetorical requests about later topics are contextual, not asserted general identities.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "c6e77cfe6927652ea83d17eaafaef9be32c27a252c6e738d4f219d8747f75b8c",
     "item_ids": [
       "C02.theorem.P053L005",
@@ -1304,7 +1304,7 @@
   "54": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all source assertions, displayed series and exercise subparts. Rearrangement and iterated-sum calculations are proved; sequence limits preserve positive indices. Rhetorical requests about later topics are contextual, not asserted general identities.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "40cb94a77bc88ea7492291bf9fc203f843b6e3d2dfb02212a955311ff273b03d",
     "item_ids": [
       "C02.theorem.P054L015",
@@ -1330,7 +1330,7 @@
   "55": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all source assertions, displayed series and exercise subparts. Rearrangement and iterated-sum calculations are proved; sequence limits preserve positive indices. Rhetorical requests about later topics are contextual, not asserted general identities.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "4903686ecdd5d25fadf2e2ef77449d83f337cfc82921fc26fe16708bcdedf6ca",
     "item_ids": [
       "C02.definition.2.2.3",
@@ -1365,7 +1365,7 @@
   "56": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all source assertions, displayed series and exercise subparts. Rearrangement and iterated-sum calculations are proved; sequence limits preserve positive indices. Rhetorical requests about later topics are contextual, not asserted general identities.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "97f6edc13eb7d68c12e6a24a6e5d9df71c17bdf968381f3ddfeb3e13d802a2e6",
     "item_ids": [
       "C02.example.2.2.5",
@@ -1394,7 +1394,7 @@
   "57": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all source assertions, displayed series and exercise subparts. Rearrangement and iterated-sum calculations are proved; sequence limits preserve positive indices. Rhetorical requests about later topics are contextual, not asserted general identities.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "139f2ef95b923d620eff89b263744f5374f6f6f6ac276ff868ee5938f1e8192a",
     "item_ids": [
       "C02.example.2.2.6"
@@ -1419,7 +1419,7 @@
   "58": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all source assertions, displayed series and exercise subparts. Rearrangement and iterated-sum calculations are proved; sequence limits preserve positive indices. Rhetorical requests about later topics are contextual, not asserted general identities.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "a65e955a18b8d212f5399b78682939197d5e71fa4ac259753beaaeaddc354823",
     "item_ids": [
       "C02.theorem.P058L006",
@@ -1445,7 +1445,7 @@
   "59": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all source assertions, displayed series and exercise subparts. Rearrangement and iterated-sum calculations are proved; sequence limits preserve positive indices. Rhetorical requests about later topics are contextual, not asserted general identities.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "a22b86639078ddf270716ffd34316609dc2e611755c48e59e46e74fe49809589",
     "item_ids": [
       "C02.theorem.P059L005",
@@ -1475,7 +1475,7 @@
   "60": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed all source assertions, displayed series and exercise subparts. Rearrangement and iterated-sum calculations are proved; sequence limits preserve positive indices. Rhetorical requests about later topics are contextual, not asserted general identities.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "61f8ab2e9c7c14eb818b42d91a4ccb6bc1607c15b041e5b818d8943c98a6743b",
     "item_ids": [
       "C02.exercise.2.2.4.b",
@@ -1507,7 +1507,7 @@
   "61": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "755ee388c4ccb42e4266c89cd1c8c924eb8a48442bcf1e54b30b3b79ae4373ec",
     "item_ids": [
       "C02.theorem.P061L011",
@@ -1544,7 +1544,7 @@
   "62": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "1d5d593157aa78113a995d2bf0ddf3bb4fb2e63a753a86de497d077d71e2320a",
     "item_ids": [
       "C02.theorem.2.3.3.i",
@@ -1565,7 +1565,7 @@
   "63": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "330e8b128b5fe1c0cdbe622c35016ccf1a669f14ef6ebf9384e1e0fa4f636a07",
     "item_ids": [],
     "excluded_ids": [
@@ -1590,7 +1590,7 @@
   "64": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "dffcb0dd9df4efd279a02fc4f36499eee051493183386ba1f42a7e4423daf5ca",
     "item_ids": [
       "C02.theorem.P064L068"
@@ -1620,7 +1620,7 @@
   "65": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "fdc651805349474076109fd9c9479a64e8e85ebf291736dcd7569e5ae78f31e8",
     "item_ids": [
       "C02.theorem.2.3.4.i",
@@ -1642,7 +1642,7 @@
   "66": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "0e757e58360e9dbc031fbeca62c91ef95b7843e7d1d67df362566e19ccf7d1d8",
     "item_ids": [
       "C02.theorem.P066L007",
@@ -1677,7 +1677,7 @@
   "67": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "ab7835cd6ac695eb2759ece26269880675fd1e04d6f56fd57a0c3824f5cef58d",
     "item_ids": [
       "C02.exercise.2.3.7.c",
@@ -1707,7 +1707,7 @@
   "68": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "695d7cbdcfbfed507f56bd8c156715141edf287d755dcfceabae3e854f0241e4",
     "item_ids": [
       "C02.exercise.2.3.12.b",
@@ -1742,7 +1742,7 @@
   "69": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "f48b004d3459b6abc91c5875bd7e98d7642abb044d1a255c8306170ae1eb96c9",
     "item_ids": [
       "C02.definition.2.4.3",
@@ -1775,7 +1775,7 @@
   "70": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "21e4ec8a65695c9d151415db8cd11343071544e6b155f2b8847f37eb368f0b6b",
     "item_ids": [
       "C02.theorem.P070L063",
@@ -1805,7 +1805,7 @@
   "71": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "dea3eb3daafbc40b3c5c8999bcc9de18a1c15bf560e34fc9602c9ccfa08c2e46",
     "item_ids": [
       "C02.theorem.2.4.6",
@@ -1837,7 +1837,7 @@
   "72": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "9c761f25a5e0571b8d747e8fec58357e6679fb943207e4c7aa793ece4d0670e4",
     "item_ids": [
       "C02.exercise.2.4.1.b",
@@ -1868,7 +1868,7 @@
   "73": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.4 assertions, formulas and all exercise subparts. Source recursions retain initial terms and successor laws. Ordered series have a nonnegative HasSum bridge. Monotone convergence is an explicit hypothesis in Exercise 2.4.4. Page 74 also begins section 2.5, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "9100fa2880dd8f8a9aa1230472e848f6da5820805e743fc8a15d82de6482537e",
     "item_ids": [
       "C02.exercise.2.4.5.b",
@@ -1906,7 +1906,7 @@
   "74": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.5 and all exercises. Subsequence indices are strictly increasing positive naturals. The main BW theorem uses Mathlib compactness; the peak-term proof is explicit. Exercise 2.5.4 constructs midpoint intervals and uses both named assumptions. Page 78 begins section 2.6, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "830f92bdf7d04b397ed5b2d5581ee9d8848d5f686c54172a68666273905767a3",
     "item_ids": [
       "C02.exercise.2.4.10.a.i",
@@ -1940,7 +1940,7 @@
   "75": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.5 and all exercises. Subsequence indices are strictly increasing positive naturals. The main BW theorem uses Mathlib compactness; the peak-term proof is explicit. Exercise 2.5.4 constructs midpoint intervals and uses both named assumptions. Page 78 begins section 2.6, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "aca9c4a64b61e6bf389a177dd38eb645dcf817f85b7dffb782fa76af0ad282ea",
     "item_ids": [
       "C02.theorem.2.5.2",
@@ -1962,7 +1962,7 @@
   "76": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.5 and all exercises. Subsequence indices are strictly increasing positive naturals. The main BW theorem uses Mathlib compactness; the peak-term proof is explicit. Exercise 2.5.4 constructs midpoint intervals and uses both named assumptions. Page 78 begins section 2.6, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "a7aeab12092107f284e1cb0e12389e3639230569451714080d7bf3c1b1d2a5b2",
     "item_ids": [
       "C02.theorem.2.5.5"
@@ -1989,7 +1989,7 @@
   "77": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.5 and all exercises. Subsequence indices are strictly increasing positive naturals. The main BW theorem uses Mathlib compactness; the peak-term proof is explicit. Exercise 2.5.4 constructs midpoint intervals and uses both named assumptions. Page 78 begins section 2.6, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "3473a9a02ca3bc8f53bd4106d70c4bedb0e495b67b9b056f2273658c2838cfc7",
     "item_ids": [
       "C02.exercise.2.5.1.a",
@@ -2013,7 +2013,7 @@
   "78": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "53dd70eedb3468c9b3fb9e9edaac9f999c722ea44c01559c109a6918448ef582",
     "item_ids": [
       "C02.exercise.2.5.5",
@@ -2039,7 +2039,7 @@
   "79": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "28af50f21504d505d154e3d1ba8e4e3acd9bf8370e2b4dac92b752902cc76234",
     "item_ids": [
       "C02.theorem.2.6.2",
@@ -2055,7 +2055,7 @@
   "80": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "7ebd8b8ba30183bf4e1b1d8c3cba10f7c0b45dbd63c414c1588a5168aaf5bb2e",
     "item_ids": [],
     "excluded_ids": [
@@ -2075,7 +2075,7 @@
   "81": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "6f02ca2b05a0751b02148a98830eab05c7f5644e9dfbecb454facc013945bb18",
     "item_ids": [
       "C02.theorem.P081L023",
@@ -2094,7 +2094,7 @@
   "82": {
     "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "455da9278a6fc34d3f9bff4f0e4f64f1a5d52980cccbd1482d844493c2dcc6cf",
     "item_ids": [
       "C02.exercise.2.6.1",
@@ -2120,21 +2120,490 @@
     ]
   },
   "83": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed section 2.6 and all exercises. Cauchy definitions use Mathlib CauchySeq. Direct sum/product epsilon proofs and explicit shrinking-interval Cauchy-subsequence construction are included. Real completeness equivalences do not assert relative derivability for arbitrary fields; the two non-Archimedean countermodel claims remain separately inventoried. Page 83 begins section 2.7, which remains pending.",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
     "source_text_sha256": "5be7a6ba5fa6c37f22f5c744f86006ab6330b4d42885986a59149f5197fa579b",
     "item_ids": [
       "C02.exercise.2.6.6.b",
       "C02.exercise.2.6.6.c",
       "C02.exercise.2.6.7.a",
       "C02.exercise.2.6.7.b",
-      "C02.exercise.2.6.7.c"
+      "C02.exercise.2.6.7.c",
+      "C02.theorem.2.7.1.i",
+      "C02.theorem.2.7.1.ii"
     ],
     "excluded_ids": [
       "P083L001",
       "P083L003",
-      "P083L005"
+      "P083L005",
+      "P083L023",
+      "P083L025",
+      "P083L027",
+      "P083L030",
+      "P083L032",
+      "P083L034",
+      "P083L036",
+      "P083L044",
+      "P083L046",
+      "P083L048",
+      "P083L050",
+      "P083L052"
+    ]
+  },
+  "84": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "6fe41daf4b7008f122e8ff3d94189427d7f398bf8059249d05495cf39a0773f3",
+    "item_ids": [
+      "C02.theorem.2.7.2",
+      "C02.theorem.2.7.3",
+      "C02.theorem.P084L045",
+      "C02.theorem.2.7.4.i",
+      "C02.theorem.2.7.4.ii"
+    ],
+    "excluded_ids": [
+      "P084L001",
+      "P084L003",
+      "P084L005",
+      "P084L008",
+      "P084L010",
+      "P084L012",
+      "P084L014",
+      "P084L028",
+      "P084L040",
+      "P084L042"
+    ]
+  },
+  "85": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "03c3820d588907213983f24b6565bd4b9c5e968b3148be525296cc18cedd6394",
+    "item_ids": [
+      "C02.theorem.P085L010",
+      "C02.theorem.P085L014",
+      "C02.example.2.7.5.i",
+      "C02.example.2.7.5.ii",
+      "C02.theorem.P085L032",
+      "C02.theorem.P085L040",
+      "C02.theorem.2.7.6"
+    ],
+    "excluded_ids": [
+      "P085L001",
+      "P085L003",
+      "P085L005",
+      "P085L029",
+      "P085L032",
+      "P085L038",
+      "P085L042",
+      "P085L046",
+      "P085L051",
+      "P085L053"
+    ]
+  },
+  "86": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "a3f29beb5937ce61cf001115926a811f267b8017876a335ceeab81ac0338f36d",
+    "item_ids": [
+      "C02.theorem.2.7.7",
+      "C02.theorem.P086L047",
+      "C02.definition.2.7.8.i",
+      "C02.definition.2.7.8.ii",
+      "C02.theorem.P086L087",
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ],
+    "excluded_ids": [
+      "P086L001",
+      "P086L003",
+      "P086L005",
+      "P086L026",
+      "P086L030",
+      "P086L041",
+      "P086L043",
+      "P086L047",
+      "P086L053",
+      "P086L081",
+      "P086L083",
+      "P086L085",
+      "P086L087",
+      "P086L090",
+      "P086L092",
+      "P086L094",
+      "P086L096",
+      "P086L098",
+      "P086L100",
+      "P086L102",
+      "P086L104",
+      "P086L106",
+      "P086L108",
+      "P086L110",
+      "P086L112",
+      "P086L114"
+    ]
+  },
+  "87": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "5e0afbb16893877e5d991a3808368f34b867fbbf6ee9ee489e4af487335e18eb",
+    "item_ids": [
+      "C02.theorem.P087L006",
+      "C02.theorem.P087L020",
+      "C02.theorem.P087L029",
+      "C02.theorem.P087L039",
+      "C02.definition.2.7.9",
+      "C02.theorem.2.7.10"
+    ],
+    "excluded_ids": [
+      "P087L001",
+      "P087L003",
+      "P087L005",
+      "P087L011",
+      "P087L024",
+      "P087L026",
+      "P087L030",
+      "P087L032",
+      "P087L047",
+      "P087L059",
+      "P087L062",
+      "P087L064",
+      "P087L066",
+      "P087L069",
+      "P087L072",
+      "P087L074"
+    ]
+  },
+  "88": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "e459fbf46c1818e1a7f1eadeb20c7cdac2ca1a78f196f465935814113f486d4c",
+    "item_ids": [
+      "C02.exercise.2.7.1.a",
+      "C02.exercise.2.7.1.b",
+      "C02.exercise.2.7.1.c"
+    ],
+    "excluded_ids": [
+      "P088L001",
+      "P088L003",
+      "P088L005",
+      "P088L010",
+      "P088L013",
+      "P088L017",
+      "P088L019",
+      "P088L021",
+      "P088L024",
+      "P088L039",
+      "P088L046",
+      "P088L048"
+    ]
+  },
+  "89": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "2b03116151c174b1bdf46bc381b5bffefb2045eff098cbf7be38d81f873a966f",
+    "item_ids": [
+      "C02.exercise.2.7.2.a",
+      "C02.exercise.2.7.2.b",
+      "C02.exercise.2.7.2.c",
+      "C02.exercise.2.7.2.d",
+      "C02.exercise.2.7.2.e",
+      "C02.exercise.2.7.3.a",
+      "C02.exercise.2.7.3.b",
+      "C02.exercise.2.7.4.a",
+      "C02.exercise.2.7.4.b",
+      "C02.exercise.2.7.4.c",
+      "C02.exercise.2.7.4.d",
+      "C02.exercise.2.7.5",
+      "C02.definition.P089L052",
+      "C02.exercise.2.7.6.a",
+      "C02.exercise.2.7.6.b",
+      "C02.exercise.2.7.6.c",
+      "C02.exercise.2.7.6.d",
+      "C02.exercise.2.7.7.a",
+      "C02.exercise.2.7.7.b"
+    ],
+    "excluded_ids": [
+      "P089L001",
+      "P089L003",
+      "P089L005",
+      "P089L020",
+      "P089L030",
+      "P089L033",
+      "P089L039",
+      "P089L045",
+      "P089L049",
+      "P089L054",
+      "P089L059",
+      "P089L063",
+      "P089L066",
+      "P089L070",
+      "P089L073"
+    ]
+  },
+  "90": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "8ccf4f95e306b8a311ed2ad01b2832e2735a8dff6be171e72f8ffcaa220e15c7",
+    "item_ids": [
+      "C02.exercise.2.7.8.a",
+      "C02.exercise.2.7.8.b",
+      "C02.exercise.2.7.8.c",
+      "C02.exercise.2.7.9.a",
+      "C02.exercise.2.7.9.b",
+      "C02.exercise.2.7.9.c",
+      "C02.exercise.2.7.10.a",
+      "C02.exercise.2.7.10.b",
+      "C02.exercise.2.7.10.c",
+      "C02.theorem.P090L070",
+      "C02.exercise.2.7.11.i",
+      "C02.exercise.2.7.12",
+      "C02.exercise.2.7.11.ii"
+    ],
+    "excluded_ids": [
+      "P090L001",
+      "P090L003",
+      "P090L005",
+      "P090L009",
+      "P090L013",
+      "P090L022",
+      "P090L030",
+      "P090L032",
+      "P090L034",
+      "P090L037",
+      "P090L040",
+      "P090L044",
+      "P090L054",
+      "P090L060",
+      "P090L075",
+      "P090L088",
+      "P090L090",
+      "P090L092",
+      "P090L095",
+      "P090L097"
+    ]
+  },
+  "91": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "5319e15acf2849856e6ef19217c356a02243609281a1bed3e8f588b3da8859a4",
+    "item_ids": [
+      "C02.exercise.2.7.13.a",
+      "C02.exercise.2.7.13.b",
+      "C02.exercise.2.7.14.a",
+      "C02.exercise.2.7.14.b",
+      "C02.definition.P091L090"
+    ],
+    "excluded_ids": [
+      "P091L001",
+      "P091L003",
+      "P091L005",
+      "P091L010",
+      "P091L012",
+      "P091L014",
+      "P091L016",
+      "P091L020",
+      "P091L022",
+      "P091L024",
+      "P091L027",
+      "P091L029",
+      "P091L031",
+      "P091L033",
+      "P091L047",
+      "P091L050",
+      "P091L052",
+      "P091L055",
+      "P091L070",
+      "P091L074",
+      "P091L077",
+      "P091L083",
+      "P091L085",
+      "P091L088",
+      "P091L090"
+    ]
+  },
+  "92": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "e0b09014b2b0bf1b729c0e52c3135218a7ccabc70602570ecfc19faffcaf70dc",
+    "item_ids": [
+      "C02.definition.P092L026",
+      "C02.exercise.2.8.2",
+      "C02.exercise.2.8.1",
+      "C02.theorem.2.8.1"
+    ],
+    "excluded_ids": [
+      "P092L001",
+      "P092L003",
+      "P092L005",
+      "P092L012",
+      "P092L015",
+      "P092L017",
+      "P092L029",
+      "P092L032",
+      "P092L040",
+      "P092L043",
+      "P092L045",
+      "P092L050",
+      "P092L053",
+      "P092L056",
+      "P092L059",
+      "P092L061",
+      "P092L063",
+      "P092L065",
+      "P092L067",
+      "P092L069",
+      "P092L071",
+      "P092L073",
+      "P092L075",
+      "P092L077",
+      "P092L081",
+      "P092L084",
+      "P092L086",
+      "P092L088",
+      "P092L090",
+      "P092L094",
+      "P092L096",
+      "P092L098",
+      "P092L100",
+      "P092L105"
+    ]
+  },
+  "93": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "681dd27e2693b1b655dd3cce88b9d6218d145c09e590aedc786ce205187d6187",
+    "item_ids": [
+      "C02.exercise.2.8.3.a",
+      "C02.exercise.2.8.3.b",
+      "C02.exercise.2.8.4.a",
+      "C02.exercise.2.8.4.b",
+      "C02.exercise.2.8.5.a",
+      "C02.exercise.2.8.5.b"
+    ],
+    "excluded_ids": [
+      "P093L001",
+      "P093L003",
+      "P093L006",
+      "P093L008",
+      "P093L014",
+      "P093L018",
+      "P093L022",
+      "P093L024",
+      "P093L026",
+      "P093L036",
+      "P093L038",
+      "P093L040",
+      "P093L042",
+      "P093L044",
+      "P093L046",
+      "P093L048",
+      "P093L051",
+      "P093L053",
+      "P093L055",
+      "P093L059",
+      "P093L061",
+      "P093L063",
+      "P093L065",
+      "P093L068",
+      "P093L070",
+      "P093L073",
+      "P093L075"
+    ]
+  },
+  "94": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "08805d1ffcd3dd224e6d61919e463a4e0b60bcdb7c05be63e328a2aea6da9733",
+    "item_ids": [
+      "C02.definition.P094L013",
+      "C02.exercise.2.8.6.a",
+      "C02.exercise.2.8.6.b",
+      "C02.definition.P094L056"
+    ],
+    "excluded_ids": [
+      "P094L001",
+      "P094L003",
+      "P094L005",
+      "P094L010",
+      "P094L012",
+      "P094L014",
+      "P094L017",
+      "P094L027",
+      "P094L032",
+      "P094L034",
+      "P094L036",
+      "P094L040",
+      "P094L044",
+      "P094L046",
+      "P094L048",
+      "P094L052",
+      "P094L055"
+    ]
+  },
+  "95": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "a3c0995bc7126adbc67d38dc72f045c00fc31c0bcd416441f1fd523cd9e4be0a",
+    "item_ids": [
+      "C02.exercise.2.8.7.a",
+      "C02.exercise.2.8.7.b",
+      "C02.theorem.P095L087",
+      "C02.theorem.P095L041",
+      "C02.theorem.P095L061",
+      "C02.theorem.P095L063",
+      "C02.theorem.P095L065"
+    ],
+    "excluded_ids": [
+      "P095L001",
+      "P095L003",
+      "P095L005",
+      "P095L019",
+      "P095L024",
+      "P095L026",
+      "P095L028",
+      "P095L030",
+      "P095L032",
+      "P095L034",
+      "P095L045",
+      "P095L047",
+      "P095L049",
+      "P095L051",
+      "P095L053",
+      "P095L057",
+      "P095L082"
+    ]
+  },
+  "96": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "All source statements and exercise subparts inventoried after image inspection. Chapter 2 proofs are implemented using Mathlib definitions, with ordered partial sums for conditional series and genuine hyperreal countermodels.",
+    "source_text_sha256": "4f87945f789df27f598b8846fc5ed9698954d0cc6a8271ba6745c8a6997cce45",
+    "item_ids": [
+      "C02.theorem.P096L015",
+      "C02.theorem.P096L019",
+      "C02.theorem.P096L020",
+      "C02.theorem.P096L039"
+    ],
+    "excluded_ids": [
+      "P096L001",
+      "P096L003",
+      "P096L007",
+      "P096L029",
+      "P096L032"
     ]
   }
 }

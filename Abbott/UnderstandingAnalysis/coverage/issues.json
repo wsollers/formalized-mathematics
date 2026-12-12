@@ -127,8 +127,20 @@
   },
   {
     "id": "completeness-nonarchimedean-countermodels",
-    "status": "open",
+    "status": "resolved",
     "issue": "The source asserts that NIP and Cauchy completeness individually do not force the Archimedean property.",
-    "resolution": "The real-valued analytic results and explicit implication exercises are proved; separate non-Archimedean ordered-field countermodels remain to be constructed. These two reports are inventoried but unproved."
+    "resolution": "Mathlib Hyperreal is non-Archimedean. A countable saturation construction proves nested interval intersection and a positive lower bound for every positive sequence. For the order uniformity every Cauchy sequence is eventually constant, hence convergent."
+  },
+  {
+    "id": "remaining-conditional-series-constructions",
+    "status": "resolved",
+    "issue": "The stronger minimum-series example and remaining epilogue conditional-series claims still need proofs.",
+    "resolution": "Proved the positive antitone divergent series with summable minimum by sparse geometric blocks; Riemann rearrangement by a bijective greedy merge; conditional Cauchy products by explicit coefficient estimates and Abel limits. All source claims have Lean proofs."
+  },
+  {
+    "id": "zero-geometric-series-exception",
+    "status": "resolved",
+    "issue": "The geometric-series convergence iff |r|<1 needs a nonzero coefficient; the zero series converges for every ratio.",
+    "resolution": "The iff theorem explicitly assumes a != 0. The sum formula holds for all a when |r|<1; ZeroGeometricSeries proves the degenerate exception for every r."
   }
 ]

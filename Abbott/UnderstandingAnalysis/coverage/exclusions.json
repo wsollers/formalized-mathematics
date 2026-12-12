@@ -5654,5 +5654,1680 @@
       "C02.exercise.2.6.7.b",
       "C02.exercise.2.6.7.c"
     ]
+  },
+  "P083L023": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L025": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L027": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L030": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L032": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L034": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L036": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L044": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L046": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L048": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L050": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P083L052": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.1.i",
+      "C02.theorem.2.7.1.ii"
+    ]
+  },
+  "P084L001": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.1.i",
+      "C02.theorem.2.7.1.ii"
+    ]
+  },
+  "P084L003": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.1.i",
+      "C02.theorem.2.7.1.ii"
+    ]
+  },
+  "P084L005": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.1.i",
+      "C02.theorem.2.7.1.ii"
+    ]
+  },
+  "P084L008": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.1.i",
+      "C02.theorem.2.7.1.ii"
+    ]
+  },
+  "P084L010": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.1.i",
+      "C02.theorem.2.7.1.ii"
+    ]
+  },
+  "P084L012": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.1.i",
+      "C02.theorem.2.7.1.ii"
+    ]
+  },
+  "P084L014": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P084L028": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.2",
+      "C02.theorem.2.7.3"
+    ]
+  },
+  "P084L040": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.3"
+    ]
+  },
+  "P084L042": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P084L045",
+      "C02.theorem.2.7.4.i",
+      "C02.theorem.2.7.4.ii"
+    ]
+  },
+  "P085L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P085L003": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P085L005": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P085L010",
+      "C02.theorem.P085L014",
+      "C02.example.2.7.5.i",
+      "C02.example.2.7.5.ii"
+    ]
+  },
+  "P085L029": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.7.5.i",
+      "C02.example.2.7.5.ii"
+    ]
+  },
+  "P085L032": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.7.5.i",
+      "C02.example.2.7.5.ii",
+      "C02.theorem.P085L032",
+      "C02.theorem.P085L040"
+    ]
+  },
+  "P085L038": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.7.5.i",
+      "C02.example.2.7.5.ii",
+      "C02.theorem.P085L040"
+    ]
+  },
+  "P085L042": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.7.5.i",
+      "C02.example.2.7.5.ii"
+    ]
+  },
+  "P085L046": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.7.5.i",
+      "C02.example.2.7.5.ii"
+    ]
+  },
+  "P085L051": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.example.2.7.5.i",
+      "C02.example.2.7.5.ii"
+    ]
+  },
+  "P085L053": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.6"
+    ]
+  },
+  "P086L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P086L003": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P086L005": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P086L026": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P086L030": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.7"
+    ]
+  },
+  "P086L041": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.7"
+    ]
+  },
+  "P086L043": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.7"
+    ]
+  },
+  "P086L047": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L047",
+      "C02.definition.2.7.8.i",
+      "C02.definition.2.7.8.ii"
+    ]
+  },
+  "P086L053": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.2.7.8.i",
+      "C02.definition.2.7.8.ii",
+      "C02.theorem.P086L087"
+    ]
+  },
+  "P086L081": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L087"
+    ]
+  },
+  "P086L083": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L087"
+    ]
+  },
+  "P086L085": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L087"
+    ]
+  },
+  "P086L087": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L087",
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L090": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L092": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L094": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L096": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L098": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L100": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L102": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L104": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L106": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L108": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L110": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L112": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P086L114": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P086L115.i",
+      "C02.theorem.P086L115.ii",
+      "C02.theorem.P086L115.iii"
+    ]
+  },
+  "P087L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P087L003": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P087L005": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P087L006"
+    ]
+  },
+  "P087L011": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P087L020",
+      "C02.theorem.P087L029"
+    ]
+  },
+  "P087L024": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P087L029"
+    ]
+  },
+  "P087L026": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P087L029"
+    ]
+  },
+  "P087L030": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P087L039"
+    ]
+  },
+  "P087L032": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P087L039",
+      "C02.definition.2.7.9"
+    ]
+  },
+  "P087L047": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P087L059": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P087L062": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P087L064": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P087L066": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P087L069": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P087L072": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P087L074": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P088L001": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L003": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L005": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L010": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L013": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L017": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L019": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L021": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L024": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L039": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L046": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.7.10"
+    ]
+  },
+  "P088L048": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.1.a",
+      "C02.exercise.2.7.1.b",
+      "C02.exercise.2.7.1.c"
+    ]
+  },
+  "P089L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P089L003": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P089L005": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.2.a",
+      "C02.exercise.2.7.2.b",
+      "C02.exercise.2.7.2.c"
+    ]
+  },
+  "P089L020": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.2.d",
+      "C02.exercise.2.7.2.e",
+      "C02.exercise.2.7.3.a",
+      "C02.exercise.2.7.3.b",
+      "C02.exercise.2.7.4.a"
+    ]
+  },
+  "P089L030": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.4.a"
+    ]
+  },
+  "P089L033": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.4.b"
+    ]
+  },
+  "P089L039": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.4.c"
+    ]
+  },
+  "P089L045": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.4.d",
+      "C02.exercise.2.7.5"
+    ]
+  },
+  "P089L049": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P089L052"
+    ]
+  },
+  "P089L054": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.6.a",
+      "C02.exercise.2.7.6.b"
+    ]
+  },
+  "P089L059": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.6.c"
+    ]
+  },
+  "P089L063": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.6.d"
+    ]
+  },
+  "P089L066": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.7.a"
+    ]
+  },
+  "P089L070": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.7.b"
+    ]
+  },
+  "P089L073": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P090L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P090L003": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P090L005": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.8.a"
+    ]
+  },
+  "P090L009": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.8.a",
+      "C02.exercise.2.7.8.b"
+    ]
+  },
+  "P090L013": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.8.a",
+      "C02.exercise.2.7.8.c",
+      "C02.exercise.2.7.9.a"
+    ]
+  },
+  "P090L022": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.8.a",
+      "C02.exercise.2.7.9.a"
+    ]
+  },
+  "P090L030": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.8.a",
+      "C02.exercise.2.7.9.a"
+    ]
+  },
+  "P090L032": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.9.a"
+    ]
+  },
+  "P090L034": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.9.a"
+    ]
+  },
+  "P090L037": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.9.b"
+    ]
+  },
+  "P090L040": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.9.c"
+    ]
+  },
+  "P090L044": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.10.a",
+      "C02.exercise.2.7.10.b"
+    ]
+  },
+  "P090L054": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.10.c",
+      "C02.theorem.P090L070"
+    ]
+  },
+  "P090L060": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.10.c",
+      "C02.theorem.P090L070"
+    ]
+  },
+  "P090L075": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.11.i",
+      "C02.exercise.2.7.12",
+      "C02.exercise.2.7.11.ii"
+    ]
+  },
+  "P090L088": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.12"
+    ]
+  },
+  "P090L090": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.12"
+    ]
+  },
+  "P090L092": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.12"
+    ]
+  },
+  "P090L095": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.12"
+    ]
+  },
+  "P090L097": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.12"
+    ]
+  },
+  "P091L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P091L003": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P091L005": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L010": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L012": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L014": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L016": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.a",
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L020": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.a",
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L022": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.a",
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L024": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.a",
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L027": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.a",
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L029": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.a",
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L031": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.a",
+      "C02.exercise.2.7.13.b"
+    ]
+  },
+  "P091L033": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.13.b",
+      "C02.exercise.2.7.14.a"
+    ]
+  },
+  "P091L047": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.7.14.b"
+    ]
+  },
+  "P091L050": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P091L052": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P091L055": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P053L183"
+    ]
+  },
+  "P091L070": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P053L183"
+    ]
+  },
+  "P091L074": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P053L183"
+    ]
+  },
+  "P091L077": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P091L090"
+    ]
+  },
+  "P091L083": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P091L090"
+    ]
+  },
+  "P091L085": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P091L090"
+    ]
+  },
+  "P091L088": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P091L090"
+    ]
+  },
+  "P091L090": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P091L090"
+    ]
+  },
+  "P092L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P092L003": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P092L005": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P092L012": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P092L015": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P092L017": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P092L026",
+      "C02.exercise.2.8.2",
+      "C02.exercise.2.8.1"
+    ]
+  },
+  "P092L029": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P092L026",
+      "C02.exercise.2.8.2"
+    ]
+  },
+  "P092L032": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P092L026",
+      "C02.exercise.2.8.2"
+    ]
+  },
+  "P092L040": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P092L026",
+      "C02.exercise.2.8.2"
+    ]
+  },
+  "P092L043": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P092L026",
+      "C02.exercise.2.8.2"
+    ]
+  },
+  "P092L045": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L050": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L053": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L056": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L059": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L061": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L063": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L065": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L067": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L069": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L071": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L073": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L075": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L077": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L081": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L084": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L086": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L088": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L090": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L094": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L096": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L098": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.8.1"
+    ]
+  },
+  "P092L100": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P092L105": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L003": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.3.a"
+    ]
+  },
+  "P093L006": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.3.a"
+    ]
+  },
+  "P093L008": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.3.b"
+    ]
+  },
+  "P093L014": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L018": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L022": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L024": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L026": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.4.a",
+      "C02.exercise.2.8.4.b"
+    ]
+  },
+  "P093L036": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L038": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L040": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L042": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L044": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L046": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L048": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L051": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L053": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L055": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L059": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L061": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L063": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P093L065": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.5.a"
+    ]
+  },
+  "P093L068": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.5.a"
+    ]
+  },
+  "P093L070": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.5.a"
+    ]
+  },
+  "P093L073": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.5.a"
+    ]
+  },
+  "P093L075": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.5.b"
+    ]
+  },
+  "P094L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P094L003": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P094L005": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L013"
+    ]
+  },
+  "P094L010": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L013"
+    ]
+  },
+  "P094L012": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L013"
+    ]
+  },
+  "P094L014": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L013"
+    ]
+  },
+  "P094L017": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L013",
+      "C02.exercise.2.8.6.a",
+      "C02.exercise.2.8.6.b"
+    ]
+  },
+  "P094L027": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L056"
+    ]
+  },
+  "P094L032": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L056"
+    ]
+  },
+  "P094L034": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L056"
+    ]
+  },
+  "P094L036": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L056"
+    ]
+  },
+  "P094L040": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L056"
+    ]
+  },
+  "P094L044": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L056"
+    ]
+  },
+  "P094L046": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L056"
+    ]
+  },
+  "P094L048": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L056"
+    ]
+  },
+  "P094L052": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L056"
+    ]
+  },
+  "P094L055": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P094L056"
+    ]
+  },
+  "P095L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P095L003": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P095L005": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.7.a",
+      "C02.exercise.2.8.7.b"
+    ]
+  },
+  "P095L019": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.7.b"
+    ]
+  },
+  "P095L024": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.7.b"
+    ]
+  },
+  "P095L026": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.7.b"
+    ]
+  },
+  "P095L028": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.8.7.b"
+    ]
+  },
+  "P095L030": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P095L032": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P095L034": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P095L041"
+    ]
+  },
+  "P095L045": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P095L047": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P095L049": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P095L051": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P095L053": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P095L057": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P095L087",
+      "C02.theorem.P095L061",
+      "C02.theorem.P095L063",
+      "C02.theorem.P095L065"
+    ]
+  },
+  "P095L082": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P095L087"
+    ]
+  },
+  "P096L001": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P096L003": {
+    "reason": "Image-reviewed heading, connective prose, or proof discussion supporting the section results; no additional independently stated mathematical claim.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P096L007": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P096L015",
+      "C02.theorem.P096L019",
+      "C02.theorem.P096L020",
+      "C02.theorem.P096L039"
+    ]
+  },
+  "P096L029": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P096L039"
+    ]
+  },
+  "P096L032": {
+    "reason": "Image-reviewed block decomposed into the referenced source statements and exercise subparts, with proof calculations covered by their theorem.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P096L039"
+    ]
   }
 }

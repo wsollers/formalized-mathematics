@@ -14010,16 +14010,19 @@
       "line_start": 24,
       "line_end": 33
     },
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_identifier": null,
     "summary": "Nested interval property does not force the Archimedean property.",
     "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P081L030",
-    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NonArchimedeanNestedIntervalCountermodel",
-    "dependencies": [],
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NestedIntervalsDoNotForceAnArchimedeanField",
+    "dependencies": [
+      "bridge.HyperrealNestedIntervals",
+      "bridge.HyperrealNotArchimedean"
+    ],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessCountermodels.lean",
     "mathlib_reference": null,
-    "representation_note": "A non-Archimedean ordered-field countermodel with the stated completeness property remains to be formalized. Not asserted for Mathlib reals, which are Archimedean, and not counted verified.",
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
     "issue_id": "completeness-nonarchimedean-countermodels"
   },
   {
@@ -14033,16 +14036,2558 @@
       "line_start": 44,
       "line_end": 50
     },
-    "status": "inventoried",
+    "status": "verified",
     "source_review": "image-reviewed",
     "original_identifier": null,
     "summary": "Cauchy completeness does not force the Archimedean property.",
     "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P081L050",
-    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NonArchimedeanCauchyCompleteCountermodel",
-    "dependencies": [],
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CauchyCompletenessDoesNotForceAnArchimedeanField",
+    "dependencies": [
+      "bridge.HyperrealCauchyEventuallyConstant",
+      "bridge.HyperrealNotArchimedean"
+    ],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CompletenessCountermodels.lean",
     "mathlib_reference": null,
-    "representation_note": "A non-Archimedean ordered-field countermodel with the stated completeness property remains to be formalized. Not asserted for Mathlib reals, which are Archimedean, and not counted verified.",
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
     "issue_id": "completeness-nonarchimedean-countermodels"
+  },
+  {
+    "id": "C02.theorem.2.7.1.i",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "line_start": 55,
+      "line_end": 63
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.7.1",
+    "summary": "Scale Convergent Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_1_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ScaleConvergentSeries",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "bridge.PositivePartialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.2.7.1.ii",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "line_start": 55,
+      "line_end": 63
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.7.1",
+    "summary": "Add Convergent Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_1_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AddConvergentSeries",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "bridge.PositivePartialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.2.7.2",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 84,
+      "printed_page": "72",
+      "line_start": 28,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.7.2",
+    "summary": "Cauchy Criterion For Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CauchyCriterionForSeries",
+    "dependencies": [
+      "C02.definition.2.6.1",
+      "C02.theorem.2.6.4",
+      "bridge.ConvergentSeries",
+      "bridge.PartialSumDifference",
+      "bridge.PositivePartialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.2.7.3",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 84,
+      "printed_page": "72",
+      "line_start": 38,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.7.3",
+    "summary": "Terms Of Convergent Series Tend To Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.TermsOfConvergentSeriesTendToZero",
+    "dependencies": [
+      "bridge.ConvergentSeries",
+      "bridge.PositiveCountTendstoIffNat"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P084L045",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 84,
+      "printed_page": "72",
+      "line_start": 42,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Null Terms Do Not Ensure Series Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P084L045",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NullTermsDoNotEnsureSeriesConvergence",
+    "dependencies": [
+      "C02.example.2.4.5",
+      "bridge.ConvergentSeries",
+      "bridge.PositiveReciprocalTendstoZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesComparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.2.7.4.i",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 84,
+      "printed_page": "72",
+      "line_start": 46,
+      "line_end": 53
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.7.4",
+    "summary": "Comparison Test For Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_4_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ComparisonTestForConvergence",
+    "dependencies": [
+      "C02.theorem.2.7.2",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.2.7.4.ii",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 84,
+      "printed_page": "72",
+      "line_start": 46,
+      "line_end": 53
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.7.4",
+    "summary": "Comparison Test For Divergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_4_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ComparisonTestForDivergence",
+    "dependencies": [
+      "C02.theorem.2.7.4.i",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P085L010",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 85,
+      "printed_page": "73",
+      "line_start": 10,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Finite Initial Changes Preserve Series Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P085L010",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.FiniteInitialChangesPreserveSeriesConvergence",
+    "dependencies": [
+      "C02.theorem.2.7.2",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesComparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P085L014",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 85,
+      "printed_page": "73",
+      "line_start": 10,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Eventual Comparison Test.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P085L014",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EventualComparisonTest",
+    "dependencies": [
+      "C02.theorem.2.7.4.i",
+      "C02.theorem.P085L010",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesComparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.example.2.7.5.i",
+    "kind": "example",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 85,
+      "printed_page": "73",
+      "line_start": 25,
+      "line_end": 51
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 2.7.5",
+    "summary": "Geometric Series Sum Formula.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_7_5_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.GeometricSeriesSumFormula",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "bridge.GeometricSeriesHasSum",
+      "bridge.GeometricTerm",
+      "bridge.HasSumOrderedSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GeometricSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.example.2.7.5.ii",
+    "kind": "example",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 85,
+      "printed_page": "73",
+      "line_start": 25,
+      "line_end": 51
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 2.7.5",
+    "summary": "Nonzero Geometric Series Convergence Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.example_2_7_5_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NonzeroGeometricSeriesConvergenceCriterion",
+    "dependencies": [
+      "C02.example.2.7.5.i",
+      "C02.theorem.2.7.3",
+      "bridge.ConvergentSeries",
+      "bridge.GeometricTerm",
+      "bridge.GeometricTermsTendstoZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GeometricSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P085L032",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 85,
+      "printed_page": "73",
+      "line_start": 32,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Nonzero Constant Series Diverges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P085L032",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NonzeroConstantSeriesDiverges",
+    "dependencies": [
+      "C02.example.2.7.5.ii",
+      "bridge.ConvergentSeries",
+      "bridge.GeometricTerm"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GeometricSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P085L040",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 85,
+      "printed_page": "73",
+      "line_start": 34,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Finite Geometric Partial Sum Formula.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P085L040",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.FiniteGeometricPartialSumFormula",
+    "dependencies": [
+      "bridge.GeometricTerm",
+      "bridge.PositivePartialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/GeometricSeries.lean",
+    "mathlib_reference": "Nat.natPred_succPNat",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.2.7.6",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 85,
+      "printed_page": "73",
+      "line_start": 56,
+      "line_end": 57
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.7.6",
+    "summary": "Absolute Convergence Test.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteConvergenceTest",
+    "dependencies": [
+      "C02.theorem.2.7.2",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.2.7.7",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 86,
+      "printed_page": "74",
+      "line_start": 36,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.7.7",
+    "summary": "Alternating Series Test.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSeriesTest",
+    "dependencies": [
+      "C02.exercise.2.7.1.a",
+      "C02.theorem.2.6.4",
+      "bridge.AlternatingTerm",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P086L047",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 86,
+      "printed_page": "74",
+      "line_start": 47,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Decreasing Null Sequence Is Nonnegative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P086L047",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DecreasingNullSequenceIsNonnegative",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.definition.2.7.8.i",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 86,
+      "printed_page": "74",
+      "line_start": 50,
+      "line_end": 77
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 2.7.8",
+    "summary": "Absolutely Convergent Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_7_8_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsolutelyConvergentSeries",
+    "dependencies": [
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.definition.2.7.8.ii",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 86,
+      "printed_page": "74",
+      "line_start": 50,
+      "line_end": 77
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 2.7.8",
+    "summary": "Conditionally Convergent Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_7_8_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ConditionallyConvergentSeries",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCriteria.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P086L087",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 86,
+      "printed_page": "74",
+      "line_start": 78,
+      "line_end": 87
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Alternating Harmonic Series Is Conditionally Convergent.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P086L087",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingHarmonicSeriesIsConditionallyConvergent",
+    "dependencies": [
+      "C02.definition.2.7.8.ii",
+      "C02.example.2.4.5",
+      "C02.theorem.2.7.7",
+      "bridge.AlternatingTerm",
+      "bridge.AlternatingTermAbs",
+      "bridge.ConvergentSeries",
+      "bridge.PositiveReciprocalTendstoZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AbsoluteSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P086L115.i",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 86,
+      "printed_page": "74",
+      "line_start": 88,
+      "line_end": 115
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Alternating Reciprocal Squares Converge Absolutely.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P086L115_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingReciprocalSquaresConvergeAbsolutely",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "C02.example.2.4.4",
+      "bridge.AlternatingTerm",
+      "bridge.AlternatingTermAbs",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AbsoluteSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P086L115.ii",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 86,
+      "printed_page": "74",
+      "line_start": 88,
+      "line_end": 115
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Geometric Halves Converge Absolutely.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P086L115_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.GeometricHalvesConvergeAbsolutely",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "bridge.AbsoluteConvergenceIffSummable",
+      "bridge.ReciprocalPowersTwoSummable"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AbsoluteSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P086L115.iii",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 86,
+      "printed_page": "74",
+      "line_start": 88,
+      "line_end": 115
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Alternating Geometric Halves Converge Absolutely.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P086L115_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingGeometricHalvesConvergeAbsolutely",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "bridge.AlternatingTerm",
+      "bridge.AlternatingTermAbs",
+      "bridge.ConvergentSeries",
+      "bridge.ReciprocalPowersTwoSummable",
+      "bridge.SummableConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AbsoluteSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P087L006",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 87,
+      "printed_page": "75",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Eventually Nonnegative Convergent Series Converges Absolutely.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P087L006",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EventuallyNonnegativeConvergentSeriesConvergesAbsolutely",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "C02.theorem.P085L010",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesComparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P087L020",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 87,
+      "printed_page": "75",
+      "line_start": 20,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Infinitely Many Permutations Of Series Indices.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P087L020",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.InfinitelyManyPermutationsOfSeriesIndices",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InvalidRearrangements.lean",
+    "mathlib_reference": "Equiv.swap; Set.Infinite; Set.infinite_univ; Set.univ",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P087L029",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 87,
+      "printed_page": "75",
+      "line_start": 20,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Changing Signs Is Not ARearrangement.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P087L029",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ChangingSignsIsNotARearrangement",
+    "dependencies": [
+      "C02.definition.2.7.9",
+      "bridge.AlternatingHarmonicOmitsPositiveHalf",
+      "bridge.AlternatingTerm",
+      "bridge.RearrangementRange",
+      "bridge.TwoPlusOneNegative"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InvalidRearrangements.lean",
+    "mathlib_reference": "Set.range",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P087L039",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 87,
+      "printed_page": "75",
+      "line_start": 30,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Omitting Negative Terms Is Not ARearrangement.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P087L039",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.OmittingNegativeTermsIsNotARearrangement",
+    "dependencies": [
+      "C02.definition.2.7.9",
+      "bridge.AlternatingTerm",
+      "bridge.OmittedNegativeTerms",
+      "bridge.OmittedNegativeTermsMissHalf",
+      "bridge.RearrangementRange"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/InvalidRearrangements.lean",
+    "mathlib_reference": "Set.range",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.definition.2.7.9",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 87,
+      "printed_page": "75",
+      "line_start": 42,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 2.7.9",
+    "summary": "Is Series Rearrangement.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_2_7_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.IsSeriesRearrangement",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AbsoluteSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.2.7.10",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 87,
+      "printed_page": "75",
+      "line_start": 51,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.7.10",
+    "summary": "Absolute Convergence Makes Rearrangements Preserve The Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_7_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteConvergenceMakesRearrangementsPreserveTheSum",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "C02.definition.2.7.8.i",
+      "C02.definition.2.7.9",
+      "bridge.AbsoluteConvergenceIffSummable",
+      "bridge.HasSumOrderedSeries",
+      "bridge.SummableOrderedSumIffHasSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AbsoluteSeries.lean",
+    "mathlib_reference": "Equiv.hasSum_iff",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.1.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 88,
+      "printed_page": "76",
+      "line_start": 49,
+      "line_end": 55
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.1",
+    "summary": "Alternating Series Test Via Cauchy Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSeriesTestViaCauchyCriterion",
+    "dependencies": [
+      "bridge.AlternatingSum",
+      "bridge.AlternatingSumPositiveBridge",
+      "bridge.AlternatingTerm",
+      "bridge.PositivePartialSum",
+      "bridge.PositiveValTendsto"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.1.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 88,
+      "printed_page": "76",
+      "line_start": 56,
+      "line_end": 57
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.1",
+    "summary": "Alternating Series Test Via Nested Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSeriesTestViaNestedIntervals",
+    "dependencies": [
+      "C02.theorem.P086L047",
+      "bridge.AlternatingEvenMonotone",
+      "bridge.AlternatingLimitFromBrackets",
+      "bridge.AlternatingOddAntitone",
+      "bridge.AlternatingOddEvenDifference",
+      "bridge.AlternatingSum",
+      "bridge.AlternatingSumPositiveBridge",
+      "bridge.AlternatingTerm",
+      "bridge.ConvergentSeries",
+      "bridge.NestedIntervalPrinciple",
+      "bridge.PositivePartialSum",
+      "bridge.PositiveValTendsto"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.1.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 88,
+      "printed_page": "76",
+      "line_start": 58,
+      "line_end": 60
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.1",
+    "summary": "Alternating Series Test Via Monotone Even And Odd Partial Sums.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_1_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSeriesTestViaMonotoneEvenAndOddPartialSums",
+    "dependencies": [
+      "C02.exercise.2.4.4.b",
+      "C02.exercise.2.7.1.b",
+      "bridge.AlternatingEvenMonotone",
+      "bridge.AlternatingOddAntitone",
+      "bridge.AlternatingSum",
+      "bridge.AlternatingTerm",
+      "bridge.ConvergentSeries",
+      "bridge.MonotoneConvergencePrinciple"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/AlternatingSeries.lean",
+    "mathlib_reference": "Set.mem_iInter",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.2.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 5,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.2",
+    "summary": "Exponential Plus Linear Denominator Series Converges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ExponentialPlusLinearDenominatorSeriesConverges",
+    "dependencies": [
+      "C02.theorem.2.7.4.i",
+      "bridge.ConvergentSeries",
+      "bridge.ReciprocalPowersTwoSummable",
+      "bridge.SummableConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesExamples27.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.2.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 5,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.2",
+    "summary": "Sine Over Squares Series Converges Absolutely.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SineOverSquaresSeriesConvergesAbsolutely",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "C02.example.2.4.4",
+      "C02.theorem.2.7.4.i"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesExamples27.lean",
+    "mathlib_reference": "Real.abs_sin_le_one; Real.sin",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.2.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 14,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.2",
+    "summary": "Alternating Terms With Nonzero Amplitude Diverge As ASeries.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingTermsWithNonzeroAmplitudeDivergeAsASeries",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "C02.theorem.2.7.3",
+      "bridge.AlternatingTerm",
+      "bridge.AlternatingTermAbs",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesExamples27.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.2.d",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 20,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.2",
+    "summary": "Two Positive One Negative Harmonic Pattern Diverges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_2_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.TwoPositiveOneNegativeHarmonicPatternDiverges",
+    "dependencies": [
+      "C02.exercise.2.5.3.a",
+      "C02.theorem.2.7.4.i",
+      "bridge.ConsecutiveBlockSum",
+      "bridge.ConvergentSeries",
+      "bridge.ScaledHarmonicDivergent",
+      "bridge.ThreeTermBlockFormula",
+      "bridge.TwoPlusOneNegative"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesExamples27.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.2.e",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 21,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.2",
+    "summary": "Odd Harmonic With Even Reciprocal Squares Diverges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_2_e",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.OddHarmonicWithEvenReciprocalSquaresDiverges",
+    "dependencies": [
+      "C02.exercise.2.5.3.a",
+      "C02.theorem.2.7.4.i",
+      "bridge.ConsecutiveBlockSum",
+      "bridge.ConvergentSeries",
+      "bridge.MixedPairBlockFormula",
+      "bridge.OddHarmonicEvenSquares",
+      "bridge.ScaledHarmonicDivergent"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesExamples27.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.3.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 22,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.3",
+    "summary": "Comparison Test Via Cauchy Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ComparisonTestViaCauchyCriterion",
+    "dependencies": [
+      "C02.theorem.2.7.4.i",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesComparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.3.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 25,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.3",
+    "summary": "Comparison Test Via Monotone Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ComparisonTestViaMonotoneConvergence",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "C02.theorem.2.3.2",
+      "C02.theorem.2.4.2",
+      "bridge.ConvergentSeries",
+      "bridge.PositivePartialSum",
+      "bridge.PositivePartialSumMonotone"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesComparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.4.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 26,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.4",
+    "summary": "Divergent Series Can Have Convergent Termwise Product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DivergentSeriesCanHaveConvergentTermwiseProduct",
+    "dependencies": [
+      "C02.example.2.4.4",
+      "C02.example.2.4.5",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.4.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 33,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.4",
+    "summary": "Bounded Multiplier Can Destroy Series Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.BoundedMultiplierCanDestroySeriesConvergence",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "C02.example.2.4.5",
+      "C02.theorem.P086L087",
+      "bridge.AlternatingSignSquare",
+      "bridge.AlternatingTerm",
+      "bridge.BoundedSequence",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.4.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 39,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.4",
+    "summary": "Convergent Series And Convergent Sum Force Other Series Convergent.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_4_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesAndConvergentSumForceOtherSeriesConvergent",
+    "dependencies": [
+      "bridge.ConvergentSeries",
+      "bridge.ConvergentSeriesSub"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAlgebra.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.4.d",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 45,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.4",
+    "summary": "Reciprocally Bounded Terms Need Monotonicity For Alternating Test.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_4_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocallyBoundedTermsNeedMonotonicityForAlternatingTest",
+    "dependencies": [
+      "bridge.AlternatingSigns",
+      "bridge.ConvergentSeries",
+      "bridge.EvenReciprocalBounds",
+      "bridge.EvenReciprocalDivergent",
+      "bridge.EvenReciprocalTerms"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.5",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 46,
+      "line_end": 47
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.5",
+    "summary": "Reciprocal Power Series Convergence Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalPowerSeriesConvergenceCriterion",
+    "dependencies": [
+      "C02.corollary.2.4.7",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAsymptotics.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.definition.P089L052",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 49,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Subvergent Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P089L052",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SubvergentSeries",
+    "dependencies": [
+      "bridge.PositivePartialSum",
+      "bridge.SubsequentialLimit"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SubvergentSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.6.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 54,
+      "line_end": 55
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.6",
+    "summary": "Bounded Terms Do Not Ensure Subvergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.BoundedTermsDoNotEnsureSubvergence",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "C02.definition.P089L052",
+      "C02.exercise.2.5.2.d",
+      "bridge.BoundedSequence",
+      "bridge.PositiveNaturalsDivergent",
+      "bridge.PositivePartialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SubvergentSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.6.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 56,
+      "line_end": 58
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.6",
+    "summary": "Convergent Series Are Subvergent.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ConvergentSeriesAreSubvergent",
+    "dependencies": [
+      "C02.definition.P089L052",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SubvergentSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.6.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 59,
+      "line_end": 62
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.6",
+    "summary": "Absolute Subvergence Forces Subvergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteSubvergenceForcesSubvergence",
+    "dependencies": [
+      "C02.definition.P089L052",
+      "C02.exercise.2.5.2.d",
+      "C02.exercise.2.7.6.b",
+      "C02.theorem.2.7.6",
+      "bridge.ConvergentSeries",
+      "bridge.PositivePartialSumMonotone"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SubvergentSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.6.d",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 63,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.6",
+    "summary": "Subvergent Series Can Have No Convergent Subsequence Of Terms.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_6_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SubvergentSeriesCanHaveNoConvergentSubsequenceOfTerms",
+    "dependencies": [
+      "C01.theorem.1.4.2.i",
+      "C02.definition.2.3.1",
+      "C02.definition.P089L052",
+      "C02.theorem.2.3.2",
+      "C02.theorem.P075L010",
+      "bridge.GrowingCancelingPairs",
+      "bridge.GrowingCancelingPairsAbs",
+      "bridge.PositivePartialSum",
+      "bridge.ShuffledPartialSumEven",
+      "bridge.ShuffledSequence",
+      "bridge.SubsequentialLimit"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SubvergentSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.7.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 66,
+      "line_end": 68
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.7",
+    "summary": "Nonzero Limit Of Index Times Positive Terms Forces Divergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NonzeroLimitOfIndexTimesPositiveTermsForcesDivergence",
+    "dependencies": [
+      "C02.theorem.P085L014",
+      "bridge.ConvergentSeries",
+      "bridge.ScaledHarmonicDivergent"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAsymptotics.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.7.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 89,
+      "printed_page": "77",
+      "line_start": 70,
+      "line_end": 71
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.7",
+    "summary": "Finite Limit Of Squared Index Times Terms Ensures Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.FiniteLimitOfSquaredIndexTimesTermsEnsuresConvergence",
+    "dependencies": [
+      "C02.theorem.2.3.2",
+      "C02.theorem.2.7.6",
+      "bridge.ConvergentSeries",
+      "bridge.WeightedSquareBoundAbsolute"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAsymptotics.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.8.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 5,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.8",
+    "summary": "Absolutely Convergent Series Has Absolutely Convergent Squares.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsolutelyConvergentSeriesHasAbsolutelyConvergentSquares",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "C02.theorem.2.3.2",
+      "C02.theorem.2.7.3",
+      "C02.theorem.2.7.6",
+      "bridge.AbsoluteSeriesTimesBounded"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAlgebra.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.8.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 9,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.8",
+    "summary": "Even Null Multipliers Can Destroy Conditional Series Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.EvenNullMultipliersCanDestroyConditionalSeriesConvergence",
+    "dependencies": [
+      "C02.example.2.4.5",
+      "C02.theorem.2.7.3",
+      "bridge.AlternatingRootReciprocalConverges",
+      "bridge.AlternatingRootReciprocalSquare",
+      "bridge.AlternatingTerm",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesCounterexamples.lean",
+    "mathlib_reference": "Real.sqrt",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.8.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.8",
+    "summary": "Squared Index Weight Destroys Conditional Series Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_8_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SquaredIndexWeightDestroysConditionalSeriesConvergence",
+    "dependencies": [
+      "C02.definition.2.7.8.ii",
+      "C02.theorem.2.3.2",
+      "C02.theorem.2.7.3",
+      "bridge.ConvergentSeries",
+      "bridge.WeightedSquareBoundAbsolute"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAsymptotics.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.9.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 18,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.9",
+    "summary": "Ratio Limit Gives Eventual Geometric Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RatioLimitGivesEventualGeometricBound",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAsymptotics.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.9.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 37,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.9",
+    "summary": "Ratio Comparison Geometric Series Converges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RatioComparisonGeometricSeriesConverges",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAsymptotics.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.9.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 40,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.9",
+    "summary": "Ratio Test Gives Absolute Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_9_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RatioTestGivesAbsoluteConvergence",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "bridge.AbsoluteConvergenceIffSummable",
+      "bridge.ConvergentSeries",
+      "bridge.SummableConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesAsymptotics.lean",
+    "mathlib_reference": "Equiv.pnatEquivNat; Equiv.summable_iff; Real.norm_eq_abs",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.10.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 44,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.10",
+    "summary": "Product Of One Plus Geometric Halves Converges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_10_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ProductOfOnePlusGeometricHalvesConverges",
+    "dependencies": [
+      "C02.definition.P073L075",
+      "C02.example.2.7.5.i",
+      "C02.exercise.2.4.10.b",
+      "bridge.GeometricTerm"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MoreInfiniteProducts.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.10.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 49,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.10",
+    "summary": "Product Of Odd Over Even Ratios Converges To Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_10_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ProductOfOddOverEvenRatiosConvergesToZero",
+    "dependencies": [
+      "C02.definition.P073L075",
+      "C02.theorem.P070L182",
+      "bridge.OddEvenProductExponentialBound",
+      "bridge.OddEvenRatioNonnegative",
+      "bridge.PositivePartialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MoreInfiniteProducts.lean",
+    "mathlib_reference": "Real.exp; Real.tendsto_exp_neg_atTop_nhds_zero",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.10.c",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 54,
+      "line_end": 72
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.10",
+    "summary": "Wallis Product Converges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_10_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.WallisProductConverges",
+    "dependencies": [
+      "C02.definition.P073L075",
+      "C02.example.2.4.4",
+      "C02.exercise.2.4.10.b",
+      "C02.theorem.2.7.4.i",
+      "bridge.ConvergentSeries",
+      "bridge.WallisCorrectionBounds"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MoreInfiniteProducts.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P090L070",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 54,
+      "line_end": 72
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Wallis Product Has Limit Pi Over Two.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P090L070",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.WallisProductHasLimitPiOverTwo",
+    "dependencies": [
+      "C02.definition.P073L075",
+      "bridge.PositiveValTendsto"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MoreInfiniteProducts.lean",
+    "mathlib_reference": "Nat.cast_succ; Nat.succPNat_coe; Real.Wallis; Real.pi",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.11.i",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 75,
+      "line_end": 81
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.11",
+    "summary": "Two Divergent Nonnegative Series Can Have Convergent Minimum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_11_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.TwoDivergentNonnegativeSeriesCanHaveConvergentMinimum",
+    "dependencies": [
+      "bridge.ConvergentSeries",
+      "bridge.EvenOddReciprocalMinimum",
+      "bridge.EvenReciprocalBounds",
+      "bridge.EvenReciprocalDivergent",
+      "bridge.EvenReciprocalTerms",
+      "bridge.OddReciprocalDivergent",
+      "bridge.OddReciprocalTerms",
+      "bridge.SummableConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SeriesMinimum.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.12",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 82,
+      "line_end": 97
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.12",
+    "summary": "Summation By Parts On An Interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_12",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SummationByPartsOnAnInterval",
+    "dependencies": [
+      "bridge.NatPartialSum",
+      "bridge.SummationByPartsPrefix"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.13.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 91,
+      "printed_page": "79",
+      "line_start": 16,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.13",
+    "summary": "Summation By Parts For Series Partial Sums.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_13_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SummationByPartsForSeriesPartialSums",
+    "dependencies": [
+      "bridge.NatPartialSum",
+      "bridge.PositivePartialSum",
+      "bridge.SummationByPartsPrefix"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean",
+    "mathlib_reference": "Nat.succPNat_coe",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.13.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 91,
+      "printed_page": "79",
+      "line_start": 5,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.13",
+    "summary": "Abels Test With Absolute Summation Correction.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_13_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbelsTestWithAbsoluteSummationCorrection",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "C02.exercise.2.7.13.a",
+      "C02.theorem.2.3.2",
+      "C02.theorem.2.7.6",
+      "bridge.AntitoneNonnegativeConverges",
+      "bridge.ConvergentSeries",
+      "bridge.PositiveIndexTendsto",
+      "bridge.PositivePartialSum",
+      "bridge.SummationCorrectionAbsolute"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.14.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 91,
+      "printed_page": "79",
+      "line_start": 37,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.14",
+    "summary": "Dirichlets Test Via Summation By Parts.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_14_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DirichletsTestViaSummationByParts",
+    "dependencies": [
+      "C02.exercise.2.3.9.a",
+      "C02.exercise.2.7.13.a",
+      "C02.theorem.2.7.6",
+      "bridge.BoundedSequence",
+      "bridge.ConvergentSeries",
+      "bridge.PositiveIndexTendsto",
+      "bridge.PositivePartialSum",
+      "bridge.SummationCorrectionAbsolute"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.14.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 91,
+      "printed_page": "79",
+      "line_start": 47,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.14",
+    "summary": "Alternating Series Test As Dirichlet Special Case.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_14_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingSeriesTestAsDirichletSpecialCase",
+    "dependencies": [
+      "C02.definition.2.3.1",
+      "C02.exercise.2.7.14.a",
+      "C02.theorem.P086L047",
+      "bridge.AlternatingTerm",
+      "bridge.ConvergentSeries",
+      "bridge.PositivePartialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SummationByParts.lean",
+    "mathlib_reference": "Nat.succPNat_coe; Real.norm_eq_abs",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.definition.P091L090",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 91,
+      "printed_page": "79",
+      "line_start": 77,
+      "line_end": 90
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Rectangular Partial Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P091L090",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RectangularPartialSum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSummation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.definition.P092L026",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 92,
+      "printed_page": "80",
+      "line_start": 25,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Iterated Absolute Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P092L026",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.IteratedAbsoluteConvergence",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "bridge.ConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSummation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.2",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 92,
+      "printed_page": "80",
+      "line_start": 25,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.2",
+    "summary": "Absolute Iterated Convergence Implies Iterated Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteIteratedConvergenceImpliesIteratedConvergence",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "C02.definition.P092L026",
+      "bridge.ConvergentSeries",
+      "bridge.HasSumOrderedSeries",
+      "bridge.IteratedAbsoluteIffSummable",
+      "bridge.SummableConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSummation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.1",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 92,
+      "printed_page": "80",
+      "line_start": 17,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.1",
+    "summary": "Opening Grid Square Sum Agrees With Columns But Not Rows.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.OpeningGridSquareSumAgreesWithColumnsButNotRows",
+    "dependencies": [
+      "C02.definition.P053L009",
+      "C02.definition.P091L090",
+      "C02.theorem.P052L008",
+      "C02.theorem.P053L129",
+      "C02.theorem.P053L174",
+      "bridge.PositiveValTendsto",
+      "bridge.SquareGridFiniteSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumEstimates.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.2.8.1",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 92,
+      "printed_page": "80",
+      "line_start": 45,
+      "line_end": 98
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 2.8.1",
+    "summary": "Absolutely Convergent Double Sums Agree In Both Orders And Squares.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_2_8_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsolutelyConvergentDoubleSumsAgreeInBothOrdersAndSquares",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "C02.definition.P091L090",
+      "C02.definition.P092L026",
+      "bridge.HasSumOrderedSeries",
+      "bridge.IteratedAbsoluteIffSummable",
+      "bridge.SquareSumsTendsto"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSummation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.3.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 93,
+      "printed_page": "81",
+      "line_start": 4,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.3",
+    "summary": "Absolute Square Partial Sums Converge.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteSquarePartialSumsConverge",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "C02.definition.P092L026",
+      "bridge.IteratedAbsoluteIffSummable",
+      "bridge.SquareSumsTendsto"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSummation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.3.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 93,
+      "printed_page": "81",
+      "line_start": 8,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.3",
+    "summary": "Cauchy Absolute Squares Force Signed Square Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CauchyAbsoluteSquaresForceSignedSquareConvergence",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "bridge.SquareAbsoluteDifference"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumEstimates.lean",
+    "mathlib_reference": "Real.dist_eq",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.4.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 93,
+      "printed_page": "81",
+      "line_start": 26,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.4",
+    "summary": "Absolute Rectangles Approach Their Supremum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteRectanglesApproachTheirSupremum",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "C02.definition.P092L026",
+      "bridge.AbsoluteRectangleBound",
+      "bridge.IteratedAbsoluteIffSummable",
+      "bridge.RectangularSumsTendsto"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumEstimates.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.4.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 93,
+      "printed_page": "81",
+      "line_start": 30,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.4",
+    "summary": "Signed Rectangles Converge Uniformly Beyond ASquare.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.SignedRectanglesConvergeUniformlyBeyondASquare",
+    "dependencies": [
+      "C02.definition.P091L090",
+      "C02.definition.P092L026",
+      "bridge.IteratedAbsoluteIffSummable",
+      "bridge.RectangularSumsTendsto"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumEstimates.lean",
+    "mathlib_reference": "Real.dist_eq",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.5.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 93,
+      "printed_page": "81",
+      "line_start": 65,
+      "line_end": 73
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.5",
+    "summary": "Row Limits Preserve The Rectangular Error Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.RowLimitsPreserveTheRectangularErrorBound",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "C02.definition.P092L026",
+      "C02.exercise.2.8.4.b",
+      "bridge.HasSumOrderedSeries",
+      "bridge.IteratedAbsoluteIffSummable",
+      "bridge.RectangleBoundPassesToRows"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumRows.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.5.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 93,
+      "printed_page": "81",
+      "line_start": 75,
+      "line_end": 80
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.5",
+    "summary": "Columns Converge Absolutely And Give The Same Double Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ColumnsConvergeAbsolutelyAndGiveTheSameDoubleSum",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "C02.definition.2.7.8.i",
+      "C02.definition.P092L026",
+      "bridge.AbsoluteConvergenceIffSummable",
+      "bridge.HasSumOrderedSeries",
+      "bridge.IteratedAbsoluteIffSummable"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleSumRows.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.definition.P094L013",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 94,
+      "printed_page": "82",
+      "line_start": 5,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Diagonal Term.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P094L013",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DiagonalTerm",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DiagonalSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.6.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 94,
+      "printed_page": "82",
+      "line_start": 20,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.6",
+    "summary": "Diagonal Series Converges Absolutely.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DiagonalSeriesConvergesAbsolutely",
+    "dependencies": [
+      "C02.definition.P092L026",
+      "C02.definition.P094L013",
+      "bridge.DiagonalHasSum",
+      "bridge.IteratedAbsoluteIffSummable"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DiagonalSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.6.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 94,
+      "printed_page": "82",
+      "line_start": 23,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.6",
+    "summary": "Diagonal Series Has The Square Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.DiagonalSeriesHasTheSquareSum",
+    "dependencies": [
+      "C02.definition.P092L026",
+      "C02.definition.P094L013",
+      "bridge.DiagonalHasSum",
+      "bridge.IteratedAbsoluteIffSummable"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DiagonalSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.definition.P094L056",
+    "kind": "definition",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 94,
+      "printed_page": "82",
+      "line_start": 28,
+      "line_end": 63
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cauchy Product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.definition_P094L056",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.CauchyProduct",
+    "dependencies": [
+      "C02.definition.P094L013"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DiagonalSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.7.a",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 95,
+      "printed_page": "83",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.7",
+    "summary": "Product Array Is Absolutely Summable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ProductArrayIsAbsolutelySummable",
+    "dependencies": [
+      "C02.definition.2.7.8.i",
+      "C02.definition.P092L026",
+      "bridge.AbsoluteConvergenceIffSummable",
+      "bridge.IteratedAbsoluteIffSummable"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DiagonalSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.8.7.b",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 95,
+      "printed_page": "83",
+      "line_start": 8,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.8.7",
+    "summary": "Absolute Cauchy Product And Both Iterated Sums Equal Product Of Sums.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_8_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.AbsoluteCauchyProductAndBothIteratedSumsEqualProductOfSums",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "C02.definition.2.7.8.i",
+      "C02.definition.P091L090",
+      "C02.definition.P094L056",
+      "C02.exercise.2.8.7.a",
+      "bridge.AbsoluteConvergenceIffSummable",
+      "bridge.DiagonalHasSum",
+      "bridge.HasSumOrderedSeries",
+      "bridge.IteratedAbsoluteIffSummable",
+      "bridge.ProductSquareIdentity",
+      "bridge.SummableOrderedSumIffHasSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DiagonalSeries.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.theorem.P095L087",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 95,
+      "printed_page": "83",
+      "line_start": 74,
+      "line_end": 87
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "One Absolute Factor Suffices For The Cauchy Product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P095L087",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.OneAbsoluteFactorSufficesForTheCauchyProduct",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "C02.definition.2.7.8.i",
+      "C02.definition.P094L056",
+      "bridge.CauchyProductTermFormula",
+      "bridge.OrderedSumNatBridge",
+      "bridge.RealCauchyIsCauSeq"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/MertensProduct.lean",
+    "mathlib_reference": "Real.dist_eq",
+    "representation_note": "Ordinary Mathlib real sequences and finite sums. Conditional convergence means convergence of ordered partial sums; Summable is used only after absolute convergence is established. Nat diagonal index k represents book index k+2. Source exercises are decomposed into independently checked subparts."
+  },
+  {
+    "id": "C02.exercise.2.7.11.ii",
+    "kind": "exercise",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 90,
+      "printed_page": "78",
+      "line_start": 75,
+      "line_end": 81
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 2.7.11",
+    "summary": "Construct strictly positive decreasing divergent series whose pointwise minimum converges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.exercise_2_7_11_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.PositiveDecreasingDivergentSeriesWithSummableMinimum",
+    "dependencies": [
+      "bridge.ConvergentSeries",
+      "bridge.NonnegativeSeriesSummable",
+      "bridge.SparseMinimumSummable",
+      "bridge.SparseParityAntitone",
+      "bridge.SparseParityNotSummable",
+      "bridge.SparseParityPositive",
+      "bridge.SparseParitySeries",
+      "bridge.SummableConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DecreasingMinimumConstruction.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
+    "issue_id": "remaining-conditional-series-constructions"
+  },
+  {
+    "id": "C02.theorem.P095L041",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 95,
+      "printed_page": "83",
+      "line_start": 34,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Every conditionally convergent real series has a rearrangement converging to any prescribed real value.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P095L041",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ConditionalSeriesCanBeRearrangedToAnyReal",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "C02.definition.2.7.8.ii",
+      "C02.definition.2.7.9",
+      "C02.theorem.2.7.3",
+      "bridge.ConditionalPositivePartDivergent",
+      "bridge.GreedyMergeEquivalence",
+      "bridge.NatSeriesPartial",
+      "bridge.NegatedConditionalSeries",
+      "bridge.PositiveCountTendstoIffNat",
+      "bridge.PositivePartSupportInfinite",
+      "bridge.PositiveSuccTendsto",
+      "bridge.SummableConvergentSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RiemannRearrangement.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
+    "issue_id": "remaining-conditional-series-constructions"
+  },
+  {
+    "id": "C02.theorem.P095L061",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 95,
+      "printed_page": "83",
+      "line_start": 58,
+      "line_end": 61
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Partial sums of -1/(2n) tend to negative infinity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P095L061",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.NegativeHarmonicTermsDivergeToNegativeInfinity",
+    "dependencies": [
+      "C02.theorem.P070L182",
+      "bridge.PositivePartialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalParts.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
+    "issue_id": "remaining-conditional-series-constructions"
+  },
+  {
+    "id": "C02.theorem.P095L063",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 95,
+      "printed_page": "83",
+      "line_start": 61,
+      "line_end": 63
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Partial sums of 1/(2n-1) tend to positive infinity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P095L063",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.PositiveOddHarmonicTermsDivergeToInfinity",
+    "dependencies": [
+      "C02.theorem.2.7.4.ii",
+      "bridge.NonnegativeDivergentSeriesAtTop",
+      "bridge.PositivePartialSum",
+      "bridge.ScaledHarmonicDivergent"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalParts.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
+    "issue_id": "remaining-conditional-series-constructions"
+  },
+  {
+    "id": "C02.theorem.P095L065",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 95,
+      "printed_page": "83",
+      "line_start": 64,
+      "line_end": 73
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Positive and negative parts of every conditional series diverge to the corresponding infinities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P095L065",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ConditionalSeriesPositiveAndNegativePartsAreUnbounded",
+    "dependencies": [
+      "C02.definition.2.7.8.ii",
+      "bridge.ConditionalPositivePartDivergent",
+      "bridge.NegatedConditionalSeries",
+      "bridge.NonnegativeDivergentSeriesAtTop",
+      "bridge.PositivePartialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalParts.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
+    "issue_id": "remaining-conditional-series-constructions"
+  },
+  {
+    "id": "C02.theorem.P096L015",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 96,
+      "printed_page": "84",
+      "line_start": 7,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Squaring the alternating reciprocal-square-root series gives a divergent Cauchy product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P096L015",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ConditionalRootReciprocalSquareProductDiverges",
+    "dependencies": [
+      "C02.definition.2.7.8.ii",
+      "C02.definition.P094L056",
+      "bridge.RootAlternatingConditional",
+      "bridge.RootAlternatingTerm",
+      "bridge.RootProductTermMagnitude"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ConditionalProducts.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
+    "issue_id": "remaining-conditional-series-constructions"
+  },
+  {
+    "id": "C02.theorem.P096L019",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 96,
+      "printed_page": "84",
+      "line_start": 16,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "There exist two conditional series with a convergent Cauchy product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P096L019",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.TwoConditionalSeriesCanHaveConvergentCauchyProduct",
+    "dependencies": [
+      "C02.definition.2.7.8.ii",
+      "C02.definition.P094L056",
+      "C02.theorem.2.7.7",
+      "C02.theorem.P086L087",
+      "bridge.AlternatingHarmonicProductFormula",
+      "bridge.AlternatingTerm",
+      "bridge.HarmonicProductMagnitude",
+      "bridge.HarmonicProductMagnitudeAntitone",
+      "bridge.HarmonicProductMagnitudeZero",
+      "bridge.OrderedSumNatBridge"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/HarmonicProduct.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
+    "issue_id": "remaining-conditional-series-constructions"
+  },
+  {
+    "id": "C02.theorem.P096L020",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 96,
+      "printed_page": "84",
+      "line_start": 20,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "If two series and their Cauchy product converge, the product series converges to the product of their sums.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P096L020",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.ConvergentCauchyProductHasTheProductOfLimits",
+    "dependencies": [
+      "C02.definition.2.4.3",
+      "C02.definition.P094L056",
+      "bridge.CauchyProductPowerSeries",
+      "bridge.OrderedSumNatBridge"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyProductLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
+    "issue_id": "remaining-conditional-series-constructions"
+  },
+  {
+    "id": "C02.theorem.P096L039",
+    "kind": "theorem",
+    "chapter": 2,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 96,
+      "printed_page": "84",
+      "line_start": 23,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The coefficients of the formal product of power series are their finite convolution sums.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.theorem_P096L039",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter02.FormalPowerSeriesMultiplicationUsesConvolution",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CauchyProductLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Ordinary Mathlib definitions and proved constructions. Conditional series use ordered partial sums; non-Archimedean countermodels use Mathlib Hyperreal with the order uniformity. No source claim is assumed as an axiom.",
+    "issue_id": "remaining-conditional-series-constructions"
   }
 ]
