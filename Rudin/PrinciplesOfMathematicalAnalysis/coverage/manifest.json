@@ -274,14 +274,14 @@
       "printed_page": "18",
       "source_text_sha256": "2dcd64324cffebf417671ff3ff4d32781ab44ef5494a2092e4b1db23bca49d98",
       "line_count": 55,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 28,
       "printed_page": "19",
       "source_text_sha256": "2b6a7cb9d424c7dd568780e73cfc71c494f8d78d99c9b434d2e0e22ec0cfec05",
       "line_count": 56,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "in-progress"
     },
     {
       "pdf_page": 29,
@@ -114789,46 +114789,103 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DedekindCuts.lean"
     },
     {
-      "id": "P027L033",
-      "kind": "source-candidate",
+      "id": "P027L033.appendix_cut_add",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 27,
         "printed_page": "18",
         "line_start": 33,
-        "line_end": 41
+        "line_end": 34
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Cut addition packages the rational sum set with its proof of the cut conditions.",
+      "dependencies": [
+        "P027L038.appendix_cut_sum_is_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P027L043",
-      "kind": "source-candidate",
+      "id": "P027L033.appendix_cut_sum_set",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 27,
         "printed_page": "18",
-        "line_start": 43,
-        "line_end": 46
+        "line_start": 33,
+        "line_end": 34
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The sum set consists of all rational sums of one member from each cut.",
+      "dependencies": [
+        "P026L027.appendix_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_sum_set",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutSumSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P027L048",
-      "kind": "source-candidate",
+      "id": "P027L035.appendix_cut_zero",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 27,
+        "printed_page": "18",
+        "line_start": 35,
+        "line_end": 37
+      },
+      "original_identifier": "Appendix Step 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The zero cut is the set of negative rationals, which satisfies the cut conditions.",
+      "dependencies": [
+        "support.helper_rational_lower_ray_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindZeroCut",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
+    },
+    {
+      "id": "P027L038.appendix_cut_sum_is_cut",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 27,
+        "printed_page": "18",
+        "line_start": 38,
+        "line_end": 46
+      },
+      "original_identifier": "Appendix Step 4 (A1)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The sum set is nonempty and proper, downward closed, and has no greatest member, hence is a cut.",
+      "dependencies": [
+        "P027L033.appendix_cut_sum_set",
+        "P026L040.appendix_cut_member_lt_nonmember",
+        "P026L031.appendix_cut_lower",
+        "P026L032.appendix_cut_no_largest"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_sum_is_cut",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.SumOfDedekindCutsIsCut",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
+    },
+    {
+      "id": "P027L048.appendix_cut_add_comm",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114837,17 +114894,21 @@
         "line_start": 48,
         "line_end": 50
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4 (A2)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Cut addition is commutative, by commutativity of rational addition.",
+      "dependencies": [
+        "P027L033.appendix_cut_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_comm",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditionCommutative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P027L052",
-      "kind": "source-candidate",
+      "id": "P027L052.appendix_cut_add_assoc",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114856,93 +114917,71 @@
         "line_start": 52,
         "line_end": 52
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4 (A3)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Cut addition is associative, by associativity of rational addition.",
+      "dependencies": [
+        "P027L033.appendix_cut_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_assoc",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditionAssociative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P027L054",
-      "kind": "source-candidate",
+      "id": "P027L054.appendix_cut_add_zero",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 27,
         "printed_page": "18",
         "line_start": 54,
-        "line_end": 55
+        "line_end": 4,
+        "pdf_page_end": 28
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4 (A4)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Adding the zero cut leaves a cut unchanged.",
+      "dependencies": [
+        "P027L033.appendix_cut_add",
+        "P027L035.appendix_cut_zero",
+        "P026L031.appendix_cut_lower",
+        "P026L032.appendix_cut_no_largest"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditionZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P028L001",
-      "kind": "source-candidate",
+      "id": "P028L005.appendix_cut_neg_set",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 28,
         "printed_page": "19",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P028L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 28,
-        "printed_page": "19",
-        "line_start": 3,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P028L007",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 28,
-        "printed_page": "19",
-        "line_start": 7,
+        "line_start": 5,
         "line_end": 7
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4 (A5) construction",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The negative-cut set contains p exactly when -p-r is outside the original cut for some positive rational r.",
+      "dependencies": [
+        "P026L027.appendix_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_neg_set",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegativeCutSet",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P028L009",
-      "kind": "source-candidate",
+      "id": "P028L009.appendix_cut_neg_membership",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -114951,93 +114990,46 @@
         "line_start": 9,
         "line_end": 10
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4 (A5) construction",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Equivalently, some rational smaller than -p lies outside the original cut.",
+      "dependencies": [
+        "P028L005.appendix_cut_neg_set"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_neg_membership",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindNegativeCutMembership",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P028L012",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 28,
-        "printed_page": "19",
-        "line_start": 12,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P028L014",
-      "kind": "source-candidate",
+      "id": "P028L014.appendix_cut_neg_is_cut",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 28,
         "printed_page": "19",
         "line_start": 14,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P028L017",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 28,
-        "printed_page": "19",
-        "line_start": 17,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P028L022",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 28,
-        "printed_page": "19",
-        "line_start": 22,
         "line_end": 22
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4 (A5) proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The proposed negative-cut set satisfies all three cut conditions.",
+      "dependencies": [
+        "P028L005.appendix_cut_neg_set",
+        "P026L031.appendix_cut_lower",
+        "P026L041.appendix_cut_complement_upper"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_neg_is_cut",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.NegativeOfDedekindCutIsCut",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P028L024",
-      "kind": "source-candidate",
+      "id": "P028L024.appendix_cut_add_neg_subset",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
@@ -115046,51 +115038,118 @@
         "line_start": 24,
         "line_end": 25
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4 (A5) proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Every member of the sum of a cut and its negative is strictly negative, so the sum is included in the zero cut.",
+      "dependencies": [
+        "P027L033.appendix_cut_add",
+        "P028L035.appendix_cut_neg",
+        "P027L035.appendix_cut_zero",
+        "P026L040.appendix_cut_member_lt_nonmember"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_neg_subset",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutPlusNegativeSubsetZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P028L027",
-      "kind": "source-candidate",
+      "id": "P028L027.appendix_cut_archimedean_boundary",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 28,
         "printed_page": "19",
         "line_start": 27,
-        "line_end": 30
+        "line_end": 29
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4 (A5) proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "For each positive rational w there is an integer n such that nw belongs to the cut and (n+1)w does not; this uses the Archimedean property of the rationals.",
+      "dependencies": [
+        "P026L031.appendix_cut_lower",
+        "P026L040.appendix_cut_member_lt_nonmember",
+        "P026L030.appendix_cut_nonempty_proper"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_archimedean_boundary",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutArchimedeanBoundary",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
-      "id": "P028L032",
-      "kind": "source-candidate",
+      "id": "P028L027.appendix_cut_zero_subset_add_neg",
+      "kind": "claim",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 28,
         "printed_page": "19",
-        "line_start": 32,
+        "line_start": 27,
+        "line_end": 33
+      },
+      "original_identifier": "Appendix Step 4 (A5) proof",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "Every negative rational v belongs to the sum, using w=-v/2 and the consecutive-multiples boundary.",
+      "dependencies": [
+        "P028L027.appendix_cut_archimedean_boundary",
+        "P027L033.appendix_cut_add",
+        "P028L035.appendix_cut_neg",
+        "P027L035.appendix_cut_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_zero_subset_add_neg",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.ZeroCutSubsetDedekindCutPlusNegative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
+    },
+    {
+      "id": "P028L034.appendix_cut_add_neg",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 28,
+        "printed_page": "19",
+        "line_start": 34,
+        "line_end": 34
+      },
+      "original_identifier": "Appendix Step 4 (A5)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The sum of a cut and its negative is the zero cut.",
+      "dependencies": [
+        "P028L024.appendix_cut_add_neg_subset",
+        "P028L027.appendix_cut_zero_subset_add_neg"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_add_neg",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindAdditionInverse",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
+    },
+    {
+      "id": "P028L035.appendix_cut_neg",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 28,
+        "printed_page": "19",
+        "line_start": 35,
         "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "Appendix Step 4 (A5) notation",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "status": "verified",
+      "summary": "The negative cut is the proposed set equipped with its cut proof.",
+      "dependencies": [
+        "P028L014.appendix_cut_neg_is_cut"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.appendix_cut_neg",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DedekindCutNegation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/CutAddition.lean"
     },
     {
       "id": "P028L037",
@@ -218749,6 +218808,126 @@
       "covered_by": [
         "P027L031.appendix_union_is_lub"
       ]
+    },
+    "P027L033": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P027L033.appendix_cut_sum_set",
+        "P027L038.appendix_cut_sum_is_cut",
+        "P027L033.appendix_cut_add",
+        "P027L035.appendix_cut_zero"
+      ]
+    },
+    "P027L043": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P027L038.appendix_cut_sum_is_cut"
+      ]
+    },
+    "P027L048": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P027L048.appendix_cut_add_comm"
+      ]
+    },
+    "P027L052": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P027L052.appendix_cut_add_assoc"
+      ]
+    },
+    "P027L054": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P027L054.appendix_cut_add_zero"
+      ]
+    },
+    "P028L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P027L054.appendix_cut_add_zero"
+      ]
+    },
+    "P028L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P027L054.appendix_cut_add_zero",
+        "P028L005.appendix_cut_neg_set"
+      ]
+    },
+    "P028L007": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P028L005.appendix_cut_neg_set"
+      ]
+    },
+    "P028L009": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P028L009.appendix_cut_neg_membership"
+      ]
+    },
+    "P028L012": {
+      "source_review": "image-reviewed",
+      "reason": "Proof announcement; cut validity and additive inverse identity are separately registered.",
+      "covered_by": [
+        "P028L014.appendix_cut_neg_is_cut",
+        "P028L034.appendix_cut_add_neg"
+      ]
+    },
+    "P028L014": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P028L014.appendix_cut_neg_is_cut"
+      ]
+    },
+    "P028L017": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P028L014.appendix_cut_neg_is_cut"
+      ]
+    },
+    "P028L022": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P028L014.appendix_cut_neg_is_cut"
+      ]
+    },
+    "P028L024": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P028L024.appendix_cut_add_neg_subset"
+      ]
+    },
+    "P028L027": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P028L027.appendix_cut_archimedean_boundary",
+        "P028L027.appendix_cut_zero_subset_add_neg"
+      ]
+    },
+    "P028L032": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+      "covered_by": [
+        "P028L035.appendix_cut_neg",
+        "P028L027.appendix_cut_zero_subset_add_neg",
+        "P028L034.appendix_cut_add_neg"
+      ]
     }
   },
   "page_audits": {
@@ -219480,10 +219659,53 @@
       ]
     },
     "27": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "2dcd64324cffebf417671ff3ff4d32781ab44ef5494a2092e4b1db23bca49d98",
-      "scope_note": "Steps 2 and 3 reviewed through OCR line 31. Step 4, cut addition and additive field axioms, begins at line 33 and remains pending."
+      "scope_note": "Full page reviewed: Steps 2 and 3, Step 4 addition and zero definitions, and axioms A1-A4 through the page break.",
+      "item_ids": [
+        "P026L048.appendix_cut_order_exclusive",
+        "P027L003.appendix_cut_reverse_subset",
+        "P027L003.appendix_cut_trichotomy",
+        "P027L008.appendix_step_2",
+        "P027L012.appendix_cut_union",
+        "P027L017.appendix_cut_union_is_cut",
+        "P027L012.appendix_union_cut",
+        "P027L026.appendix_union_upper_bound",
+        "P027L028.appendix_below_union_not_upper",
+        "P027L031.appendix_union_is_lub",
+        "P027L010.appendix_step_3",
+        "P027L033.appendix_cut_sum_set",
+        "P027L038.appendix_cut_sum_is_cut",
+        "P027L033.appendix_cut_add",
+        "P027L035.appendix_cut_zero",
+        "P027L048.appendix_cut_add_comm",
+        "P027L052.appendix_cut_add_assoc",
+        "P027L054.appendix_cut_add_zero"
+      ],
+      "excluded_ids": [
+        "P027L001",
+        "P027L003",
+        "P027L008",
+        "P027L010",
+        "P027L012",
+        "P027L017",
+        "P027L024",
+        "P027L026",
+        "P027L028",
+        "P027L031",
+        "P027L033",
+        "P027L043",
+        "P027L048",
+        "P027L052",
+        "P027L054"
+      ]
+    },
+    "28": {
+      "status": "in-progress",
+      "method": "image-reviewed",
+      "source_text_sha256": "2b6a7cb9d424c7dd568780e73cfc71c494f8d78d99c9b434d2e0e22ec0cfec05",
+      "scope_note": "Step 4 reviewed through line 35: completion of A4, negative-cut definition, all cut conditions, both inverse inclusions, and the Archimedean consecutive-multiples claim. Step 5 begins at line 37 and remains pending."
     }
   },
   "supporting_declarations": [
@@ -219692,7 +219914,7 @@
       "status": "open",
       "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
       "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-      "reviewed_scope": "PDF 1-26 fully audited; PDF 27 partially audited through appendix Step 3, OCR line 31. No library repair or alternate edition substitution performed."
+      "reviewed_scope": "PDF 1-27 fully audited; PDF 28 partially audited through appendix Step 4, OCR line 35. No library repair or alternate edition substitution performed."
     },
     {
       "id": "FULL-BOOK-INVENTORY",

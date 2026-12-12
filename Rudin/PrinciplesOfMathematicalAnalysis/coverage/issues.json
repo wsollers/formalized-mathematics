@@ -4,7 +4,7 @@
     "status": "open",
     "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
     "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-    "reviewed_scope": "PDF 1-26 fully audited; PDF 27 partially audited through appendix Step 3, OCR line 31. No library repair or alternate edition substitution performed."
+    "reviewed_scope": "PDF 1-27 fully audited; PDF 28 partially audited through appendix Step 4, OCR line 35. No library repair or alternate edition substitution performed."
   },
   {
     "id": "FULL-BOOK-INVENTORY",

@@ -2175,5 +2175,125 @@
     "covered_by": [
       "P027L031.appendix_union_is_lub"
     ]
+  },
+  "P027L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P027L033.appendix_cut_sum_set",
+      "P027L038.appendix_cut_sum_is_cut",
+      "P027L033.appendix_cut_add",
+      "P027L035.appendix_cut_zero"
+    ]
+  },
+  "P027L043": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P027L038.appendix_cut_sum_is_cut"
+    ]
+  },
+  "P027L048": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P027L048.appendix_cut_add_comm"
+    ]
+  },
+  "P027L052": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P027L052.appendix_cut_add_assoc"
+    ]
+  },
+  "P027L054": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P027L054.appendix_cut_add_zero"
+    ]
+  },
+  "P028L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P027L054.appendix_cut_add_zero"
+    ]
+  },
+  "P028L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P027L054.appendix_cut_add_zero",
+      "P028L005.appendix_cut_neg_set"
+    ]
+  },
+  "P028L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P028L005.appendix_cut_neg_set"
+    ]
+  },
+  "P028L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P028L009.appendix_cut_neg_membership"
+    ]
+  },
+  "P028L012": {
+    "source_review": "image-reviewed",
+    "reason": "Proof announcement; cut validity and additive inverse identity are separately registered.",
+    "covered_by": [
+      "P028L014.appendix_cut_neg_is_cut",
+      "P028L034.appendix_cut_add_neg"
+    ]
+  },
+  "P028L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P028L014.appendix_cut_neg_is_cut"
+    ]
+  },
+  "P028L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P028L014.appendix_cut_neg_is_cut"
+    ]
+  },
+  "P028L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P028L014.appendix_cut_neg_is_cut"
+    ]
+  },
+  "P028L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P028L024.appendix_cut_add_neg_subset"
+    ]
+  },
+  "P028L027": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P028L027.appendix_cut_archimedean_boundary",
+      "P028L027.appendix_cut_zero_subset_add_neg"
+    ]
+  },
+  "P028L032": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed Step 4 content is split into the linked curated entries; OCR signs and formulas are checked against the PDF image.",
+    "covered_by": [
+      "P028L035.appendix_cut_neg",
+      "P028L027.appendix_cut_zero_subset_add_neg",
+      "P028L034.appendix_cut_add_neg"
+    ]
   }
 }

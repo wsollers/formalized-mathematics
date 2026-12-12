@@ -9,7 +9,7 @@ Definitions are counted separately from propositions; the verified item count
 is not a theorem count. Source axioms describing a field are properties of
 Mathlib structures, not new Lean axioms. No proof placeholders are admitted.
 
-The implementation follows source order through the Chapter 1 appendix, Step 3,
+The implementation follows source order through the Chapter 1 appendix, Step 4,
 retaining two disputed passages as inventoried rather than verified.
 The entire body has a paragraph-candidate register, but its full mathematical
 inventory is unfinished. Only image-reviewed items are eligible for proofs or
@@ -159,9 +159,26 @@ verification. Unreviewed paragraphs are never promoted by successful compilation
   completeness of the ordered cut carrier without an assumed cut field.
   A supporting rational-lower-ray lemma supplies concrete examples of cuts.
 
-The remainder of the cut appendix, beginning with addition in Step 4, still
-requires source review and formalization. No cut addition, multiplication,
-field structure, or identification with Mathlib's reals is yet claimed.
+- **Appendix Step 4:** Addition is the set of exact rational sums r+s with
+  r and s in the two cuts. Prove this set satisfies all cut conditions before
+  packaging it as a cut. The zero cut is the strict rational lower ray at zero.
+  Commutativity, associativity, and the zero identity are proved by set
+  extensionality and rational arithmetic. The negative cut uses precisely the
+  source condition: there exists positive rational r with -p-r outside the
+  original cut. Prove its equivalent membership formulation and all three
+  cut conditions, then prove both inclusions giving the additive inverse law.
+  The nontrivial inclusion follows Rudin's Archimedean argument. For any
+  positive rational w, Archimedean integer bounds and
+  `Int.exists_greatest_of_bdd` give an integer n with nw inside and (n+1)w
+  outside the cut. With w=-v/2 this constructs the required representation of
+  each negative rational v as a sum. The consecutive-multiples assertion is
+  a separately registered source claim, not an assumed lemma.
+  The source's five additive axioms are proved for the explicitly named cut
+  operations. No global additive-group instance is introduced at this stage.
+
+The remainder of the cut appendix, beginning with order compatibility in
+Step 5, still requires source review and formalization. Cut multiplication,
+field structure, and identification with Mathlib's reals are not yet claimed.
 The existing real-field witness for 1.19 does not replace those steps.
 Topology and integration likewise remain pending.
 

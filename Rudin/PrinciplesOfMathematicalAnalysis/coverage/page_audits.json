@@ -727,9 +727,52 @@
     ]
   },
   "27": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "2dcd64324cffebf417671ff3ff4d32781ab44ef5494a2092e4b1db23bca49d98",
-    "scope_note": "Steps 2 and 3 reviewed through OCR line 31. Step 4, cut addition and additive field axioms, begins at line 33 and remains pending."
+    "scope_note": "Full page reviewed: Steps 2 and 3, Step 4 addition and zero definitions, and axioms A1-A4 through the page break.",
+    "item_ids": [
+      "P026L048.appendix_cut_order_exclusive",
+      "P027L003.appendix_cut_reverse_subset",
+      "P027L003.appendix_cut_trichotomy",
+      "P027L008.appendix_step_2",
+      "P027L012.appendix_cut_union",
+      "P027L017.appendix_cut_union_is_cut",
+      "P027L012.appendix_union_cut",
+      "P027L026.appendix_union_upper_bound",
+      "P027L028.appendix_below_union_not_upper",
+      "P027L031.appendix_union_is_lub",
+      "P027L010.appendix_step_3",
+      "P027L033.appendix_cut_sum_set",
+      "P027L038.appendix_cut_sum_is_cut",
+      "P027L033.appendix_cut_add",
+      "P027L035.appendix_cut_zero",
+      "P027L048.appendix_cut_add_comm",
+      "P027L052.appendix_cut_add_assoc",
+      "P027L054.appendix_cut_add_zero"
+    ],
+    "excluded_ids": [
+      "P027L001",
+      "P027L003",
+      "P027L008",
+      "P027L010",
+      "P027L012",
+      "P027L017",
+      "P027L024",
+      "P027L026",
+      "P027L028",
+      "P027L031",
+      "P027L033",
+      "P027L043",
+      "P027L048",
+      "P027L052",
+      "P027L054"
+    ]
+  },
+  "28": {
+    "status": "in-progress",
+    "method": "image-reviewed",
+    "source_text_sha256": "2b6a7cb9d424c7dd568780e73cfc71c494f8d78d99c9b434d2e0e22ec0cfec05",
+    "scope_note": "Step 4 reviewed through line 35: completion of A4, negative-cut definition, all cut conditions, both inverse inclusions, and the Archimedean consecutive-multiples claim. Step 5 begins at line 37 and remains pending."
   }
 }
