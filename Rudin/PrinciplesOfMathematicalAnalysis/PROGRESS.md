@@ -1,10 +1,10 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Verified source work includes **Theorem 3.51**; Remark 3.46 remains
+Updated 2026-12-12. Verified source work includes **Example 3.53** and preliminary lemmas for Theorem 3.54; Remark 3.46 remains
 open for its forward references to rearrangement theorems.
-There are **782 verified source declarations**, **186 verified supporting
-declarations**, and **968 verified direct aliases**. Chapter 3 contributes
-183 source and 67 supporting declarations so far. All Chapter 3 pages have been
+There are **804 verified source declarations**, **191 verified supporting
+declarations**, and **995 verified direct aliases**. Chapter 3 contributes
+205 source and 72 supporting declarations so far. All Chapter 3 pages have been
 image reviewed and its numbered items, exercise subparts and substantive claims
 inventoried at parent/claim level; finer formal splits retain those source IDs.
 The request through Chapter 3's end is still in progress. Eleven printed originals
@@ -23,11 +23,11 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 91 (PDF 1–91) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 782 |
+| Verified source declarations | 804 |
 | Inventoried disputed source statements | 11 |
-| Total inventoried unverified source entries | 41 |
-| Direct aliases checked | 968 |
-| Verified supporting declarations counted separately | 186 |
+| Total inventoried unverified source entries | 39 |
+| Direct aliases checked | 995 |
+| Verified supporting declarations counted separately | 191 |
 | Remaining unreviewed OCR paragraph candidates | 4,214 |
 | Reviewed candidate dispositions | 1,438 |
 | Full source inventory complete | No |
@@ -35,7 +35,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-782 verified entries include definitions, examples, identities, claims,
+804 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -176,7 +176,7 @@ Chapter 2, through Exercise 30:
   compactness, condensation kernels, perfect/countable decompositions, corrected
   real open-component decomposition, and both forms of Baire's theorem.
 
-Chapter 3, including Theorem 3.51:
+Chapter 3, through Example 3.53 and the initial lemmas of Theorem 3.54:
 
 - Metric convergence and divergence, boundedness, all five source examples,
   neighborhood criteria, uniqueness, limit-point approximation, complex limit
@@ -259,11 +259,19 @@ Cauchy square, Mertens with one absolute factor, and Abel for convergent product
 Remark 3.46 has verified definition/example splits but its parent remains pending
 until its forward rearrangement assertions are accounted for.
 
+Example 3.53 now has an explicit permutation with a proved inverse, increasing
+every-third partial sums, a finite partial-sum identity, convergence to three
+halves the original sum, and strict separation across 5/6. For Theorem 3.54,
+positive/negative decomposition, divergence and vanishing of part terms,
+first-crossing overshoot bounds, increasing exhaustive sign enumerations, and
+divergence after deleting zero terms are verified. The full rearrangement
+construction and its extended-real lower/upper limits are not yet proved.
+
 ## Validation
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-968 declarations, 1,936 constants including aliases. All 17 acceptance regression
+995 declarations, 1,990 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -275,10 +283,13 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Definition 3.52**, printed page 75 / PDF 84, then the remaining
+Continue within **Theorem 3.54**, printed pages 76–77 / PDF 85–86, then the remaining
 series sections and all 25 Chapter 3 exercises. The later entries retain image-reviewed source
 locators and explicit pending statuses. They are not verified by inventory alone.
-The user request through the chapter's end is not yet complete.
+The full Theorem 3.54, Theorem 3.55, Remark 3.46's remaining forward references,
+and all 25 Chapter 3 exercises remain unfinished. There is no source-access
+blocker: these are outstanding proof tasks. The user request through the
+chapter's end is not yet complete.
 
 No source-access blocker exists. Chapter 4 onward remains unreviewed. Source
 PDFs and OCR stay outside Git. Unrelated authors, dependency pins, and the

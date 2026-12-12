@@ -129185,11 +129185,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A rearrangement is composition with a permutation of positive integers.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.definition_3_52",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SeriesRearrangementByPermutation",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RearrangementByPermutation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "def definition_3_52 {E : Type*} (a : \u2115 \u2192 E) (e : Equiv.Perm \u2115) : \u2115 \u2192 E := a \u2218 e"
     },
     {
       "id": "P085L009.example_3_53",
@@ -129206,11 +129207,263 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P084L040.definition_3_52",
+        "P081L012.remarks_3_46_alternating_harmonic",
+        "P085L009.example_3_53_permutation",
+        "P085L009.example_3_53_convergence",
+        "P085L009.example_3_53_sum_separation",
+        "support.ch03.helper_harmonic_signed"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AlternatingHarmonicRearrangementChangesSum",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConditionalHarmonicRearrangementHasDifferentSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "theorem example_3_53 : \u2203 s t : \u211d, definition_3_21 helper_harmonic_signed s \u2227 definition_3_21 (definition_3_52 helper_harmonic_signed example_3_53_permutation) t \u2227 s < 5/6 \u2227 5/6 < t"
+    },
+    {
+      "id": "P085L009.example_3_53_block_positive",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 9,
+        "line_end": 34
+      },
+      "original_identifier": "example 3 53",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53_block_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RearrangedHarmonicTripleIsPositive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "theorem example_3_53_block_positive (n : \u2115) : 0 < (1:\u211d)/(4*n+1)+1/(4*n+3)-1/(2*n+2)"
+    },
+    {
+      "id": "P085L009.example_3_53_convergence",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 9,
+        "line_end": 34
+      },
+      "original_identifier": "example 3 53",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P084L040.definition_3_52",
+        "P069L007.theorem_3_23_terms",
+        "P085L009.example_3_53_index",
+        "P085L009.example_3_53_permutation",
+        "P085L009.example_3_53_partial_identity",
+        "support.ch03.helper_limit_iff",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_harmonic_signed",
+        "support.ch03.helper_series_three_blocks"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53_convergence",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RearrangedHarmonicConvergesToThreeHalvesOriginal",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "theorem example_3_53_convergence (s : \u211d) (hs : definition_3_21 helper_harmonic_signed s) : definition_3_21 (definition_3_52 helper_harmonic_signed example_3_53_permutation) (s+(1/2:\u211d)*s)"
+    },
+    {
+      "id": "P085L009.example_3_53_index",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 9,
+        "line_end": 34
+      },
+      "original_identifier": "example 3 53",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53_index",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.TwoPositiveOneNegativeIndex",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "def example_3_53_index (n : \u2115) : \u2115"
+    },
+    {
+      "id": "P085L009.example_3_53_original_bound",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 9,
+        "line_end": 34
+      },
+      "original_identifier": "example 3 53",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_harmonic_signed"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53_original_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.OriginalAlternatingHarmonicSumBelowFiveSixths",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "theorem example_3_53_original_bound (s : \u211d) (hs : definition_3_21 helper_harmonic_signed s) : s < 5/6"
+    },
+    {
+      "id": "P085L009.example_3_53_partial_identity",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 9,
+        "line_end": 34
+      },
+      "original_identifier": "example 3 53",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P084L040.definition_3_52",
+        "P085L009.example_3_53_permutation",
+        "P085L009.example_3_53_triple",
+        "support.ch03.helper_harmonic_signed",
+        "support.ch03.helper_harmonic_block_identity"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53_partial_identity",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RearrangedThirdPartialsAsOriginalPartialSums",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "theorem example_3_53_partial_identity (n : \u2115) : (\u2211 i \u2208 Finset.range (3*n), definition_3_52 helper_harmonic_signed example_3_53_permutation i) = (\u2211 i \u2208 Finset.range (4*n), helper_harmonic_signed i) + (1/2:\u211d)*(\u2211 i \u2208 Finset.range (2*n), helper_harmonic_signed i)"
+    },
+    {
+      "id": "P085L009.example_3_53_permutation",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 9,
+        "line_end": 34
+      },
+      "original_identifier": "example 3 53",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P085L009.example_3_53_index",
+        "support.ch03.helper_rearrangement_inverse"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53_permutation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.TwoPositiveOneNegativePermutation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "def example_3_53_permutation : Equiv.Perm \u2115 where toFun := example_3_53_index invFun := helper_rearrangement_inverse left_inv"
+    },
+    {
+      "id": "P085L009.example_3_53_sum_separation",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 9,
+        "line_end": 34
+      },
+      "original_identifier": "example 3 53",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P084L040.definition_3_52",
+        "P085L009.example_3_53_permutation",
+        "P085L009.example_3_53_original_bound",
+        "P085L009.example_3_53_triple",
+        "P085L009.example_3_53_third_partials_strict",
+        "P085L009.example_3_53_convergence",
+        "support.ch03.helper_series_limit_iff",
+        "support.ch03.helper_harmonic_signed"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53_sum_separation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.HarmonicRearrangementChangesTheSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "theorem example_3_53_sum_separation (s : \u211d) (hs : definition_3_21 helper_harmonic_signed s) : s < 5/6 \u2227 5/6 < s+(1/2:\u211d)*s"
+    },
+    {
+      "id": "P085L009.example_3_53_third_partials_strict",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 9,
+        "line_end": 34
+      },
+      "original_identifier": "example 3 53",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P084L040.definition_3_52",
+        "P085L009.example_3_53_permutation",
+        "P085L009.example_3_53_block_positive",
+        "P085L009.example_3_53_triple",
+        "support.ch03.helper_harmonic_signed"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53_third_partials_strict",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.EveryThirdRearrangedPartialSumStrictlyIncreases",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "theorem example_3_53_third_partials_strict : StrictMono (fun n => \u2211 i \u2208 Finset.range (3*n), definition_3_52 helper_harmonic_signed example_3_53_permutation i)"
+    },
+    {
+      "id": "P085L009.example_3_53_triple",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 9,
+        "line_end": 34
+      },
+      "original_identifier": "example 3 53",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The two-positive-one-negative rearrangement converges to a different value: original sum is below 5/6; every-third rearranged partial sums increase from 5/6, giving a different limit. Include positivity of each block and convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P084L040.definition_3_52",
+        "P085L009.example_3_53_index",
+        "P085L009.example_3_53_permutation",
+        "support.ch03.helper_harmonic_signed"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.example_3_53_triple",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RearrangedHarmonicTripleFormula",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "formal_statement": "theorem example_3_53_triple (n : \u2115) : (\u2211 i \u2208 Finset.range 3, definition_3_52 helper_harmonic_signed example_3_53_permutation (3*n+i)) = (1:\u211d)/(4*n+1)+1/(4*n+3)-1/(2*n+2)"
     },
     {
       "id": "P085L036.theorem_3_54",
@@ -129233,6 +129486,305 @@
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RiemannRearrangementWithPrescribedUpperAndLowerLimits",
       "lean_file": null
+    },
+    {
+      "id": "P085L036.theorem_3_54_enumerated_unbounded",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P081L012.remarks_3_46_conditional",
+        "P085L036.theorem_3_54_positive",
+        "P085L036.theorem_3_54_negative",
+        "P085L036.theorem_3_54_parts",
+        "P085L036.theorem_3_54_parts_diverge",
+        "P085L036.theorem_3_54_sign_sets_infinite",
+        "P085L036.theorem_3_54_positive_index",
+        "P085L036.theorem_3_54_negative_index",
+        "P085L036.theorem_3_54_index_properties",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_enumerated_unbounded",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.DeletingZeroTermsPreservesPositiveAndNegativeDivergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEnumeration.lean",
+      "formal_statement": "theorem theorem_3_54_enumerated_unbounded (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) : Tendsto (fun n => \u2211 i \u2208 Finset.range n, a (theorem_3_54_positive_index a i)) atTop atTop \u2227 Tendsto (fun n => \u2211 i \u2208 Finset.range n, -a (theorem_3_54_negative_index a i)) atTop atTop"
+    },
+    {
+      "id": "P085L036.theorem_3_54_index_properties",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P081L012.remarks_3_46_conditional",
+        "P085L036.theorem_3_54_sign_sets_infinite",
+        "P085L036.theorem_3_54_positive_index",
+        "P085L036.theorem_3_54_negative_index"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_index_properties",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveNegativeEnumerationIsIncreasingAndExhaustive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEnumeration.lean",
+      "formal_statement": "theorem theorem_3_54_index_properties (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) : StrictMono (theorem_3_54_positive_index a) \u2227 StrictMono (theorem_3_54_negative_index a) \u2227 Set.range (theorem_3_54_positive_index a)={n | 0 \u2264 a n} \u2227 Set.range (theorem_3_54_negative_index a)={n | a n<0}"
+    },
+    {
+      "id": "P085L036.theorem_3_54_negative",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_negative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NegativePartMagnitudes",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannParts.lean",
+      "formal_statement": "def theorem_3_54_negative (a : \u2115 \u2192 \u211d) (n : \u2115) : \u211d := (|a n|-a n)/2"
+    },
+    {
+      "id": "P085L036.theorem_3_54_negative_index",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_negative_index",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NegativeTermIndicesInSourceOrder",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEnumeration.lean",
+      "formal_statement": "def theorem_3_54_negative_index (a : \u2115 \u2192 \u211d) : \u2115 \u2192 \u2115 := Nat.nth (fun n => a n<0)"
+    },
+    {
+      "id": "P085L036.theorem_3_54_parts",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P085L036.theorem_3_54_positive",
+        "P085L036.theorem_3_54_negative"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_parts",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveNegativePartsIdentities",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannParts.lean",
+      "formal_statement": "theorem theorem_3_54_parts (a : \u2115 \u2192 \u211d) (n : \u2115) : 0 \u2264 theorem_3_54_positive a n \u2227 0 \u2264 theorem_3_54_negative a n \u2227 theorem_3_54_positive a n-theorem_3_54_negative a n=a n \u2227 theorem_3_54_positive a n+theorem_3_54_negative a n=|a n|"
+    },
+    {
+      "id": "P085L036.theorem_3_54_parts_diverge",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21_diverges",
+        "P081L012.remarks_3_46_conditional",
+        "P085L036.theorem_3_54_positive",
+        "P085L036.theorem_3_54_negative",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_parts_diverge",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConditionalSeriesHasDivergentPositiveAndNegativeParts",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannParts.lean",
+      "formal_statement": "theorem theorem_3_54_parts_diverge (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) : definition_3_21_diverges (theorem_3_54_positive a) \u2227 definition_3_21_diverges (theorem_3_54_negative a)"
+    },
+    {
+      "id": "P085L036.theorem_3_54_parts_unbounded",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P081L012.remarks_3_46_conditional",
+        "P085L036.theorem_3_54_positive",
+        "P085L036.theorem_3_54_negative",
+        "P085L036.theorem_3_54_parts",
+        "P085L036.theorem_3_54_parts_diverge",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_parts_unbounded",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConditionalPositiveAndNegativePartialSumsGrowWithoutBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannParts.lean",
+      "formal_statement": "theorem theorem_3_54_parts_unbounded (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) : Tendsto (fun n => \u2211 i \u2208 Finset.range n, theorem_3_54_positive a i) atTop atTop \u2227 Tendsto (fun n => \u2211 i \u2208 Finset.range n, theorem_3_54_negative a i) atTop atTop"
+    },
+    {
+      "id": "P085L036.theorem_3_54_parts_vanish",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P056L012.definition_3_1",
+        "P068L003.definition_3_21_converges",
+        "P069L007.theorem_3_23_terms",
+        "P085L036.theorem_3_54_positive",
+        "P085L036.theorem_3_54_negative",
+        "support.ch03.helper_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_parts_vanish",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositiveAndNegativePartTermsVanish",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannParts.lean",
+      "formal_statement": "theorem theorem_3_54_parts_vanish (a : \u2115 \u2192 \u211d) (ha : definition_3_21_converges a) : definition_3_1 (theorem_3_54_positive a) 0 \u2227 definition_3_1 (theorem_3_54_negative a) 0"
+    },
+    {
+      "id": "P085L036.theorem_3_54_positive",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PositivePartTerms",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannParts.lean",
+      "formal_statement": "def theorem_3_54_positive (a : \u2115 \u2192 \u211d) (n : \u2115) : \u211d := (|a n|+a n)/2"
+    },
+    {
+      "id": "P085L036.theorem_3_54_positive_index",
+      "kind": "definition",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_positive_index",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.NonnegativeTermIndicesInSourceOrder",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEnumeration.lean",
+      "formal_statement": "def theorem_3_54_positive_index (a : \u2115 \u2192 \u211d) : \u2115 \u2192 \u2115 := Nat.nth (fun n => 0 \u2264 a n)"
+    },
+    {
+      "id": "P085L036.theorem_3_54_sign_sets_infinite",
+      "kind": "claim",
+      "chapter": 3,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 85,
+        "printed_page": "76",
+        "line_start": 36,
+        "line_end": 54,
+        "pdf_page_end": 86
+      },
+      "original_identifier": "theorem 3 54",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For a conditionally convergent real series and any extended alpha<=beta, there is a permutation whose ordered partial sums have lower limit alpha and upper limit beta. Include positive/negative part divergence and endpoint-crossing estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P081L012.remarks_3_46_conditional",
+        "P085L036.theorem_3_54_positive",
+        "P085L036.theorem_3_54_negative",
+        "P085L036.theorem_3_54_parts",
+        "P085L036.theorem_3_54_parts_diverge",
+        "support.ch03.helper_nonnegative_series_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.theorem_3_54_sign_sets_infinite",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.InfinitelyManyNonnegativeAndNegativeTerms",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannEnumeration.lean",
+      "formal_statement": "theorem theorem_3_54_sign_sets_infinite (a : \u2115 \u2192 \u211d) (ha : remarks_3_46_conditional a) : {n | 0 \u2264 a n}.Infinite \u2227 {n | a n<0}.Infinite"
     },
     {
       "id": "P087L003.theorem_3_55",
@@ -222915,7 +223467,27 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P085L009.example_3_53",
-        "P085L036.theorem_3_54"
+        "P085L036.theorem_3_54",
+        "P085L009.example_3_53_index",
+        "P085L009.example_3_53_permutation",
+        "P085L009.example_3_53_block_positive",
+        "P085L009.example_3_53_original_bound",
+        "P085L009.example_3_53_triple",
+        "P085L009.example_3_53_third_partials_strict",
+        "P085L009.example_3_53_partial_identity",
+        "P085L009.example_3_53_convergence",
+        "P085L009.example_3_53_sum_separation",
+        "P085L036.theorem_3_54_positive",
+        "P085L036.theorem_3_54_negative",
+        "P085L036.theorem_3_54_parts",
+        "P085L036.theorem_3_54_parts_diverge",
+        "P085L036.theorem_3_54_parts_unbounded",
+        "P085L036.theorem_3_54_parts_vanish",
+        "P085L036.theorem_3_54_sign_sets_infinite",
+        "P085L036.theorem_3_54_positive_index",
+        "P085L036.theorem_3_54_negative_index",
+        "P085L036.theorem_3_54_index_properties",
+        "P085L036.theorem_3_54_enumerated_unbounded"
       ],
       "excluded_ids": [
         "P085L001",
@@ -222944,7 +223516,18 @@
       "source_text_sha256": "77b2374a3caf24758272e634fd1a6d2c2239dd3e102131ae897dd3b502d7510d",
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
-        "P085L036.theorem_3_54"
+        "P085L036.theorem_3_54",
+        "P085L036.theorem_3_54_positive",
+        "P085L036.theorem_3_54_negative",
+        "P085L036.theorem_3_54_parts",
+        "P085L036.theorem_3_54_parts_diverge",
+        "P085L036.theorem_3_54_parts_unbounded",
+        "P085L036.theorem_3_54_parts_vanish",
+        "P085L036.theorem_3_54_sign_sets_infinite",
+        "P085L036.theorem_3_54_positive_index",
+        "P085L036.theorem_3_54_negative_index",
+        "P085L036.theorem_3_54_index_properties",
+        "P085L036.theorem_3_54_enumerated_unbounded"
       ],
       "excluded_ids": [
         "P086L001",
@@ -225487,6 +226070,61 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbelProduct.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerWeightedCauchyProductIdentity",
       "purpose": "Power Weighted Cauchy Product Identity. Formal statement: theorem helper_power_cauchy_identity (a b : \u2115 \u2192 \u2102) (z : \u2102) (n : \u2115) : definition_3_48 (fun k => a k*z^k) (fun k => b k*z^k) n = definition_3_48 a b n*z^n"
+    },
+    {
+      "id": "support.ch03.helper_rearrangement_inverse",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_rearrangement_inverse",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.TwoPositiveOneNegativeInverseIndex",
+      "purpose": "Two Positive One Negative Inverse Index. Formal statement: def helper_rearrangement_inverse (n : \u2115) : \u2115"
+    },
+    {
+      "id": "support.ch03.helper_harmonic_signed",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_harmonic_signed",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SignedHarmonicTerm",
+      "purpose": "Signed Harmonic Term. Formal statement: def helper_harmonic_signed (n : \u2115) : \u211d := (-1)^n/(n+1)"
+    },
+    {
+      "id": "support.ch03.helper_harmonic_block_identity",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch03.helper_harmonic_signed"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_harmonic_block_identity",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.HarmonicFourAndTwoBlockIdentity",
+      "purpose": "Harmonic Four And Two Block Identity. Formal statement: theorem helper_harmonic_block_identity (n : \u2115) : (\u2211 i \u2208 Finset.range 4, helper_harmonic_signed (4*n+i)) + (1/2:\u211d)*(\u2211 i \u2208 Finset.range 2, helper_harmonic_signed (2*n+i)) = (1:\u211d)/(4*n+1)+1/(4*n+3)-1/(2*n+2)"
+    },
+    {
+      "id": "support.ch03.helper_series_three_blocks",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "support.ch03.helper_series_limit_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_series_three_blocks",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ThreeTermGroupingWithVanishingTerms",
+      "purpose": "Three Term Grouping With Vanishing Terms. Formal statement: theorem helper_series_three_blocks (a : \u2115 \u2192 \u211d) (s : \u211d) (ha : Tendsto a atTop (\ud835\udcdd 0)) (hs : Tendsto (fun n => \u2211 i \u2208 Finset.range (3*n), a i) atTop (\ud835\udcdd s)) : definition_3_21 a s"
+    },
+    {
+      "id": "support.ch03.helper_first_crossing",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_first_crossing",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannParts.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FirstThresholdCrossingOvershootBound",
+      "purpose": "First Threshold Crossing Overshoot Bound. Formal statement: theorem helper_first_crossing (p : \u2115 \u2192 \u211d) (hp : Tendsto (fun n => \u2211 i \u2208 Finset.range n,p i) atTop atTop) (c \u03b2 : \u211d) (hc : c \u2264 \u03b2) : \u2203 m : \u2115, 0<m \u2227 \u03b2 < c+(\u2211 i \u2208 Finset.range m,p i) \u2227 |c+(\u2211 i \u2208 Finset.range m,p i)-\u03b2| \u2264 p (m-1)"
     }
   ],
   "source_issues": [

@@ -19,3 +19,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SeriesOperations
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ConditionalProduct
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.Mertens
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.AbelProduct
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.Rearrangements
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RiemannParts
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.RiemannEnumeration

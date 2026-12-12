@@ -2976,7 +2976,27 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P085L009.example_3_53",
-      "P085L036.theorem_3_54"
+      "P085L036.theorem_3_54",
+      "P085L009.example_3_53_index",
+      "P085L009.example_3_53_permutation",
+      "P085L009.example_3_53_block_positive",
+      "P085L009.example_3_53_original_bound",
+      "P085L009.example_3_53_triple",
+      "P085L009.example_3_53_third_partials_strict",
+      "P085L009.example_3_53_partial_identity",
+      "P085L009.example_3_53_convergence",
+      "P085L009.example_3_53_sum_separation",
+      "P085L036.theorem_3_54_positive",
+      "P085L036.theorem_3_54_negative",
+      "P085L036.theorem_3_54_parts",
+      "P085L036.theorem_3_54_parts_diverge",
+      "P085L036.theorem_3_54_parts_unbounded",
+      "P085L036.theorem_3_54_parts_vanish",
+      "P085L036.theorem_3_54_sign_sets_infinite",
+      "P085L036.theorem_3_54_positive_index",
+      "P085L036.theorem_3_54_negative_index",
+      "P085L036.theorem_3_54_index_properties",
+      "P085L036.theorem_3_54_enumerated_unbounded"
     ],
     "excluded_ids": [
       "P085L001",
@@ -3005,7 +3025,18 @@
     "source_text_sha256": "77b2374a3caf24758272e634fd1a6d2c2239dd3e102131ae897dd3b502d7510d",
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
-      "P085L036.theorem_3_54"
+      "P085L036.theorem_3_54",
+      "P085L036.theorem_3_54_positive",
+      "P085L036.theorem_3_54_negative",
+      "P085L036.theorem_3_54_parts",
+      "P085L036.theorem_3_54_parts_diverge",
+      "P085L036.theorem_3_54_parts_unbounded",
+      "P085L036.theorem_3_54_parts_vanish",
+      "P085L036.theorem_3_54_sign_sets_infinite",
+      "P085L036.theorem_3_54_positive_index",
+      "P085L036.theorem_3_54_negative_index",
+      "P085L036.theorem_3_54_index_properties",
+      "P085L036.theorem_3_54_enumerated_unbounded"
     ],
     "excluded_ids": [
       "P086L001",

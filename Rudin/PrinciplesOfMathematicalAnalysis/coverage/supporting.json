@@ -2337,5 +2337,60 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/AbelProduct.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PowerWeightedCauchyProductIdentity",
     "purpose": "Power Weighted Cauchy Product Identity. Formal statement: theorem helper_power_cauchy_identity (a b : ℕ → ℂ) (z : ℂ) (n : ℕ) : definition_3_48 (fun k => a k*z^k) (fun k => b k*z^k) n = definition_3_48 a b n*z^n"
+  },
+  {
+    "id": "support.ch03.helper_rearrangement_inverse",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_rearrangement_inverse",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.TwoPositiveOneNegativeInverseIndex",
+    "purpose": "Two Positive One Negative Inverse Index. Formal statement: def helper_rearrangement_inverse (n : ℕ) : ℕ"
+  },
+  {
+    "id": "support.ch03.helper_harmonic_signed",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_harmonic_signed",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.SignedHarmonicTerm",
+    "purpose": "Signed Harmonic Term. Formal statement: def helper_harmonic_signed (n : ℕ) : ℝ := (-1)^n/(n+1)"
+  },
+  {
+    "id": "support.ch03.helper_harmonic_block_identity",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch03.helper_harmonic_signed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_harmonic_block_identity",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.HarmonicFourAndTwoBlockIdentity",
+    "purpose": "Harmonic Four And Two Block Identity. Formal statement: theorem helper_harmonic_block_identity (n : ℕ) : (∑ i ∈ Finset.range 4, helper_harmonic_signed (4*n+i)) + (1/2:ℝ)*(∑ i ∈ Finset.range 2, helper_harmonic_signed (2*n+i)) = (1:ℝ)/(4*n+1)+1/(4*n+3)-1/(2*n+2)"
+  },
+  {
+    "id": "support.ch03.helper_series_three_blocks",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P068L003.definition_3_21",
+      "support.ch03.helper_series_limit_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_series_three_blocks",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/Rearrangements.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.ThreeTermGroupingWithVanishingTerms",
+    "purpose": "Three Term Grouping With Vanishing Terms. Formal statement: theorem helper_series_three_blocks (a : ℕ → ℝ) (s : ℝ) (ha : Tendsto a atTop (𝓝 0)) (hs : Tendsto (fun n => ∑ i ∈ Finset.range (3*n), a i) atTop (𝓝 s)) : definition_3_21 a s"
+  },
+  {
+    "id": "support.ch03.helper_first_crossing",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_first_crossing",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/RiemannParts.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.FirstThresholdCrossingOvershootBound",
+    "purpose": "First Threshold Crossing Overshoot Bound. Formal statement: theorem helper_first_crossing (p : ℕ → ℝ) (hp : Tendsto (fun n => ∑ i ∈ Finset.range n,p i) atTop atTop) (c β : ℝ) (hc : c ≤ β) : ∃ m : ℕ, 0<m ∧ β < c+(∑ i ∈ Finset.range m,p i) ∧ |c+(∑ i ∈ Finset.range m,p i)-β| ≤ p (m-1)"
   }
 ]

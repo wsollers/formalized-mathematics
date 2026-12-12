@@ -434,3 +434,17 @@ convolutions, with a summable majorant from bounded partial sums of the other
 factor. Abel's product theorem uses the pinned complex Abel limit theorem and
 absolute products inside the unit disk, then uniqueness of the boundary limit.
 Remark 3.46 remains pending for its forward references to rearrangements.
+
+
+Rearrangements are compositions with actual natural-number permutations.
+Example 3.53 supplies both the index map and its inverse, proves the finite
+three/four/two block identity, and establishes convergence of all partial sums
+from convergence of every third partial sum plus vanishing terms. Its sum is
+three halves the original sum, strictly above 5/6 while the original is below.
+
+For Riemann's theorem, nonnegative and negative terms are enumerated by Nat.nth
+in their original order. Infinite sign sets, strict monotonicity, exhaustiveness,
+and divergence of both enumerated magnitude sums are proved. Zero terms remain
+in the nonnegative enumeration. The first-threshold-crossing lemma uses a least
+natural index and proves its overshoot bound. These are only preliminary steps: 
+the full permutation and the prescribed extended-real liminf/limsup are pending.
