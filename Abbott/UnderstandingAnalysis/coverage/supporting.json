@@ -68,5 +68,117 @@
     "dependencies": [
       "C01.definition.P026L024"
     ]
+  },
+  {
+    "id": "bridge.SupremumUnionFamily",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SupremumUnionFamily",
+    "readable_alias": null,
+    "purpose": "The supremum of a bounded union of nonempty sets equals the supremum of their suprema.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NegativeScalingNeedsLowerBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.NegativeScalingNeedsLowerBound",
+    "readable_alias": null,
+    "purpose": "The set of nonpositive reals witnesses failure of upper boundedness after negative scaling.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+    "status": "verified",
+    "dependencies": [
+      "C01.definition.P032L019"
+    ]
+  },
+  {
+    "id": "bridge.RatiosBelowOne",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.RatiosBelowOne",
+    "readable_alias": null,
+    "purpose": "Explicit source set used in Exercise 1.3.8(a).",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SignedReciprocals",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SignedReciprocals",
+    "readable_alias": null,
+    "purpose": "Explicit source set used in Exercise 1.3.8(b).",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ThirdRatioSequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.ThirdRatioSequence",
+    "readable_alias": null,
+    "purpose": "Explicit source set used in Exercise 1.3.8(c).",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositivePairRatios",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositivePairRatios",
+    "readable_alias": null,
+    "purpose": "Explicit source set used in Exercise 1.3.8(d).",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RatioApproachesOne",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.RatioApproachesOne",
+    "readable_alias": null,
+    "purpose": "Positive-natural ratios n/(n+1) approach one from below.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.CutImpliesCompleteness",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.CutImpliesCompleteness",
+    "readable_alias": null,
+    "purpose": "Derive completeness from a cut separator in a densely ordered type without a minimum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+    "status": "verified",
+    "dependencies": [
+      "C01.definition.1.3.10"
+    ]
+  },
+  {
+    "id": "bridge.PositiveAntitoneOfSucc",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositiveAntitoneOfSucc",
+    "readable_alias": null,
+    "purpose": "Bridge from positive-index successive inclusions to antitonicity.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DenseSliceSupremum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.DenseSliceSupremum",
+    "readable_alias": null,
+    "purpose": "A dense real set restricted to (0,1) has supremum one.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.SymmetricReciprocalIntervals",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SymmetricReciprocalIntervals",
+    "readable_alias": null,
+    "purpose": "The explicit interval family in Exercise 1.4.8(b).",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.NaturalClosedRays",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.NaturalClosedRays",
+    "readable_alias": null,
+    "purpose": "The explicit interval family in Exercise 1.4.8(c).",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]

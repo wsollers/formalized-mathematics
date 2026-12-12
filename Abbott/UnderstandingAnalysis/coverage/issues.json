@@ -58,5 +58,35 @@
     "status": "resolved",
     "issue": "The preceding checkpoint said section 1.2 was complete but had not separately inventoried Exercise 1.2.13(c), which continues on PDF 27.",
     "resolution": "Image-reviewed the continuation and added its own source item and direct Lean theorem. The identity had already been included in the answer to (b); the source accounting is now corrected."
+  },
+  {
+    "id": "negative-scaling-boundedness",
+    "status": "resolved",
+    "issue": "Exercise 1.3.5 introduces a nonempty bounded-above set, then asks for a negative-scaling analogue. A real infimum and upper bound for the scaled set require the original set to be bounded below.",
+    "resolution": "State the correct analogous formula for nonempty bounded-below sets, and prove in NegativeScalingNeedsLowerBound that A = (-infinity,0] becomes unbounded above under multiplication by -1. Do not claim the original upper-bounded hypothesis suffices."
+  },
+  {
+    "id": "section13-implicit-supremum-existence",
+    "status": "resolved",
+    "issue": "Some exercise statements compare suprema/infima without restating their existence hypotheses; Lean sSup/sInf are total even on unbounded sets.",
+    "resolution": "Preserve the intended existing-bound reading with explicit boundedness hypotheses or IsLUB/IsGLB predicates. Exercise 1.3.4 separately shows that infinite unions can lack real suprema."
+  },
+  {
+    "id": "square-perturbation-index",
+    "status": "resolved",
+    "issue": "The strict estimate in the square-root proof uses 1/n^2 < 1/n, which fails at n=1.",
+    "resolution": "Make n>1 explicit for this estimate, consistent with choosing the perturbation index sufficiently large."
+  },
+  {
+    "id": "nested-interval-nonempty-convention",
+    "status": "resolved",
+    "issue": "The source nested interval theorem writes [a_n,b_n] without separately stating a_n <= b_n. Lean Icc may be empty when endpoints are reversed.",
+    "resolution": "Preserve the nonempty closed-interval convention with explicit a_n <= b_n hypotheses and provide the successor-inclusion form as well as the antitone form."
+  },
+  {
+    "id": "section14-extraction-glyphs",
+    "status": "resolved",
+    "issue": "Extraction drops the nonzero condition in Exercise 1.4.1(b) and nonempty finite intersections in Exercise 1.4.8(d).",
+    "resolution": "Read PDF 37 image: a is nonzero; every finite initial intersection is nonempty. Prove the infinite-intersection counterexample request impossible for closed bounded intervals."
   }
 ]

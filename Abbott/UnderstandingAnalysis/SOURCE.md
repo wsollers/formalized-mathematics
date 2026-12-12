@@ -58,3 +58,8 @@ Definition 1.3.4 and later material, which remains pending.
 Definition 1.3.4 and Example 1.3.5 (PDF 29, lines 38-54) are now inventoried
 from the rendered page. Its final rational-incompleteness assertion will be
 accounted for with Example 1.3.6, so the page audit remains in progress.
+
+Sections 1.3 and 1.4 are now fully inventoried, including exercises, through
+PDF 37 (printed 24). Page audits 14-37 are complete. Earlier partial-review
+notes above describe prior checkpoints; the coverage register is authoritative.
+The section 1.4 images restore nonzero and nonempty-intersection glyphs.

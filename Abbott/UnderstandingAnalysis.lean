@@ -8,5 +8,13 @@ import Abbott.UnderstandingAnalysis.Chapter01.Exercises12C
 import Abbott.UnderstandingAnalysis.Chapter01.Completeness
 import Abbott.UnderstandingAnalysis.Chapter01.ReciprocalBounds
 import Abbott.UnderstandingAnalysis.Chapter01.Extrema
+import Abbott.UnderstandingAnalysis.Chapter01.RationalGap
+import Abbott.UnderstandingAnalysis.Chapter01.Exercises13A
+import Abbott.UnderstandingAnalysis.Chapter01.Exercises13B
+import Abbott.UnderstandingAnalysis.Chapter01.Exercises13C
+import Abbott.UnderstandingAnalysis.Chapter01.Exercises13D
+import Abbott.UnderstandingAnalysis.Chapter01.Consequences
+import Abbott.UnderstandingAnalysis.Chapter01.Exercises14A
+import Abbott.UnderstandingAnalysis.Chapter01.Exercises14B
 
 /-! Stephen Abbott, Understanding Analysis: source-reviewed formalization in book order. -/

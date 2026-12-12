@@ -78,3 +78,12 @@ an extremum belongs to the set. Example 1.3.5 uses the real intervals Ioo 0 2
 and Icc 0 2. The least-upper-bound predicates and supremum equalities are
 proved for both intervals, and the open interval gives an explicit nonempty
 bounded set with no maximum.
+
+Remaining section 1.3 and section 1.4: the rational square cut uses a rational
+set and its cast image in the reals. Cut-property completeness is derived from
+an explicit hypothesis, not assumed from the real instance in that direction.
+Finite unions preserve positive indices. Infinite unions need an upper bound
+for a real supremum; negative scaling needs boundedness below. Nonempty closed
+intervals are explicit in the nested-interval theorem, including a bridge from
+successive inclusions. Hyperreal.omega witnesses the prose assertion about an
+ordered field with an infinite element. Root existence uses Mathlib real powers.

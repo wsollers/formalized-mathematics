@@ -259,63 +259,63 @@
       "printed_page": "16",
       "source_text_sha256": "1d4d3daf9c0c066a597d8405c6732e07919eaf142590894520a9845abd448971",
       "line_count": 59,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 30,
       "printed_page": "17",
       "source_text_sha256": "0be07e7a64cf3c2efee596df5361959b77fec7bf28f5b84d209a5c6fcee4d397",
       "line_count": 46,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 31,
       "printed_page": "18",
       "source_text_sha256": "cc2ddb2376cbcedc6cfe334fce64736bfd5d9aa2b5ec1d1a3918a6c0f10baa9e",
       "line_count": 44,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 32,
       "printed_page": "19",
       "source_text_sha256": "e77004b6d2c1065317eda9cddf6d4bfaa486518cac8d5f432898b6e34c01eddf",
       "line_count": 48,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 33,
       "printed_page": "20",
       "source_text_sha256": "caf705643ea5aa842c70bb43f39907e6649585c51a1e16358f36e684d3e5e680",
       "line_count": 76,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 34,
       "printed_page": "21",
       "source_text_sha256": "8ec728bf54a5577cf924c0b4b9aa21563834dc45850fc3215376657d7c0990b2",
       "line_count": 49,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 35,
       "printed_page": "22",
       "source_text_sha256": "22be495aa9f6402f6eb403b849e10c92350f028c223ecadebe5c4951c7aad397",
       "line_count": 85,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 36,
       "printed_page": "23",
       "source_text_sha256": "1db0a4dcb63be791c1e57f68d687e79dd38dbd2ca7e13af59458b4f5a741bb85",
       "line_count": 84,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 37,
       "printed_page": "24",
       "source_text_sha256": "a3af7b66c1928eb5dff2037b27463588a6bbf1b10775a0ee36d324a4cff09f5c",
       "line_count": 55,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 38,
@@ -75976,25 +75976,6 @@
       "representation_note": "Use the range of n \u21a6 1/n over positive naturals, excluding zero. Both IsLUB/IsGLB and sSup/sInf equalities are proved. The source defers the infimum proof to later Archimedean results; the proof here reuses the existing positive-reciprocal-small lemma, which is proved using Mathlib."
     },
     {
-      "id": "P029L025",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 29,
-        "printed_page": "16",
-        "line_start": 25,
-        "line_end": 58
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
       "id": "C01.example.P029L027",
       "kind": "example",
       "chapter": 1,
@@ -76353,1353 +76334,1943 @@
       "representation_note": "Maxima and minima use Mathlib IsGreatest and IsLeast, including membership. The source intervals use Set.Ioo and Set.Icc. Supremum equalities are justified by least-upper-bound proofs and nonempty witnesses; no totalized sSup behavior is used outside its source domain."
     },
     {
-      "id": "P030L001",
-      "kind": "source-candidate",
+      "id": "C01.theorem.P029L058",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 30,
-        "printed_page": "17",
-        "line_start": 1,
-        "line_end": 1
+        "pdf_page": 29,
+        "printed_page": "16",
+        "line_start": 57,
+        "line_end": 58
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "A nonempty bounded-above rational set need not have a rational least upper bound.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P029L058",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalsFailLeastUpperBoundCompleteness",
+      "dependencies": [
+        "C01.example.1.3.6",
+        "C01.example.P030L008",
+        "C01.example.P030L014"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P030L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 30,
-        "printed_page": "17",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P030L005",
-      "kind": "source-candidate",
+      "id": "C01.example.1.3.6",
+      "kind": "example",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 30,
         "printed_page": "17",
         "line_start": 5,
-        "line_end": 45
+        "line_end": 7
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Example 1.3.6",
+      "summary": "Define the rational square cut q squared less than two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_3_6",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalSquareCut",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P031L001",
-      "kind": "source-candidate",
+      "id": "C01.example.P030L008",
+      "kind": "example",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 31,
-        "printed_page": "18",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P031L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 31,
-        "printed_page": "18",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P031L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 31,
-        "printed_page": "18",
-        "line_start": 5,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P031L029",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 31,
-        "printed_page": "18",
-        "line_start": 29,
-        "line_end": 43
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 32,
-        "printed_page": "19",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 32,
-        "printed_page": "19",
-        "line_start": 3,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P032L008",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 32,
-        "printed_page": "19",
+        "pdf_page": 30,
+        "printed_page": "17",
         "line_start": 8,
-        "line_end": 9
+        "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Two and three halves are rational upper bounds of the square cut.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P030L008",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalSquareCutUpperBounds",
+      "dependencies": [
+        "C01.example.1.3.6"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P032L011",
-      "kind": "source-candidate",
+      "id": "C01.example.P030L010",
+      "kind": "example",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 32,
-        "printed_page": "19",
+        "pdf_page": 30,
+        "printed_page": "17",
+        "line_start": 9,
+        "line_end": 10
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The decimal expansion of the square root of two begins 1.4142.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P030L010",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareRootTwoDecimalPrefix",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt; Real.sqrt_nonneg",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.example.P030L011",
+      "kind": "example",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 30,
+        "printed_page": "17",
         "line_start": 11,
         "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "The upper bound 1415/1000 is smaller than the upper bound 142/100.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P030L011",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SmallerRationalUpperBoundExamples",
+      "dependencies": [
+        "C01.example.1.3.6"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P032L014",
-      "kind": "source-candidate",
+      "id": "C01.example.P030L014",
+      "kind": "example",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 32,
-        "printed_page": "19",
+        "pdf_page": 30,
+        "printed_page": "17",
         "line_start": 14,
-        "line_end": 14
+        "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "The rational square cut has no rational least upper bound.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P030L014",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalSquareCutHasNoRationalSupremum",
+      "dependencies": [
+        "C01.example.1.3.6",
+        "C01.example.P030L020"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P032L016",
-      "kind": "source-candidate",
+      "id": "C01.example.P030L015",
+      "kind": "example",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 32,
-        "printed_page": "19",
-        "line_start": 16,
+        "pdf_page": 30,
+        "printed_page": "17",
+        "line_start": 14,
         "line_end": 16
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "The rational square cut embedded in the reals has least upper bound square root of two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P030L015",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalSquareCutRealLeastUpperBound",
+      "dependencies": [
+        "C01.example.1.3.6"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt; Real.sqrt_pos",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P032L018",
-      "kind": "source-candidate",
+      "id": "C01.example.P030L017",
+      "kind": "example",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 30,
+        "printed_page": "17",
+        "line_start": 16,
+        "line_end": 19
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The real supremum squares to two and is irrational.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P030L017",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalSquareCutSupremumIsIrrational",
+      "dependencies": [
+        "C01.example.1.3.6",
+        "C01.example.P030L015"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.example.P030L020",
+      "kind": "example",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 30,
+        "printed_page": "17",
+        "line_start": 20,
+        "line_end": 21
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Every rational upper bound of the cut admits a smaller rational upper bound.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P030L020",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EveryRationalUpperBoundCanBeLowered",
+      "dependencies": [
+        "C01.example.1.3.6",
+        "C01.example.P030L015"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": "Real.sqrt",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.example.1.3.7",
+      "kind": "example",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 30,
+        "printed_page": "17",
+        "line_start": 26,
+        "line_end": 28
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Example 1.3.7",
+      "summary": "Define translation of a real set by a constant.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_1_3_7",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.TranslateSet",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.example.P030L029",
+      "kind": "example",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 30,
+        "printed_page": "17",
+        "line_start": 29,
+        "line_end": 37
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Translation adds the same constant to the supremum of a nonempty bounded-above set.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.example_P030L029",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumOfTranslate",
+      "dependencies": [
+        "C01.example.1.3.7"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.lemma.1.3.8",
+      "kind": "lemma",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 30,
+        "printed_page": "17",
+        "line_start": 43,
+        "line_end": 45
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Lemma 1.3.8",
+      "summary": "An upper bound is least exactly when every positive epsilon admits a set element above s minus epsilon.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.lemma_1_3_8",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumApproximationCriterion",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": null,
+      "representation_note": "Use IsLUB for the source phrase s = sup A, rather than an unguarded totalized sSup equality. This keeps the criterion valid even when A is empty."
+    },
+    {
+      "id": "C01.theorem.P031L005",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 31,
+        "printed_page": "18",
+        "line_start": 5,
+        "line_end": 20
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "An upper bound is least exactly when no smaller number is an upper bound.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P031L005",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.LeastUpperBoundHasNoSmallerUpperBound",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.theorem.P031L023",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 31,
+        "printed_page": "18",
+        "line_start": 21,
+        "line_end": 27
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Every nonempty bounded-below real set has a greatest lower bound.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P031L023",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RealGreatestLowerBoundCompleteness",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/RationalGap.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.1.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 31,
+        "printed_page": "18",
+        "line_start": 30,
+        "line_end": 31
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.1",
+      "summary": "State the two defining conditions of a greatest lower bound.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_1_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.InfimumDefinitionExercise",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.1.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 31,
+        "printed_page": "18",
+        "line_start": 32,
+        "line_end": 32
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.1",
+      "summary": "Prove the epsilon characterization of a greatest lower bound.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_1_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.InfimumApproximationCriterion",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.2.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 31,
+        "printed_page": "18",
+        "line_start": 35,
+        "line_end": 35
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.2",
+      "summary": "A singleton has infimum greater than or equal to its supremum, by equality.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_2_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SingletonInfimumAtLeastSupremum",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.2.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 31,
+        "printed_page": "18",
+        "line_start": 36,
+        "line_end": 36
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.2",
+      "summary": "A finite set containing its infimum cannot omit its supremum.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_2_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FiniteSetCannotOmitOnlyItsSupremum",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.2.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 31,
+        "printed_page": "18",
+        "line_start": 37,
+        "line_end": 37
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.2",
+      "summary": "The positive-natural reciprocal set is a bounded rational subset attaining only its supremum.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_2_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalSubsetAttainingOnlySupremum",
+      "dependencies": [
+        "C01.example.1.3.3",
+        "C01.example.P029L025",
+        "C01.example.P029L034"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": "Rat.cast_div; Rat.cast_natCast; Rat.cast_one; Set.range",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.3.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 31,
+        "printed_page": "18",
+        "line_start": 38,
+        "line_end": 39
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.3",
+      "summary": "The supremum of all lower bounds equals the infimum.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_3_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumOfLowerBounds",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.3.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 31,
+        "printed_page": "18",
+        "line_start": 40,
+        "line_end": 41
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.3",
+      "summary": "Derive greatest-lower-bound existence from an explicit least-upper-bound completeness hypothesis.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_3_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.InfimumExistenceFromSupremumCompleteness",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.4.a.finite",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 4,
+        "line_end": 14
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.4",
+      "summary": "For a finite positive-index family, the union supremum is the attained maximum of the member suprema.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_4_a_finite",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumOfFiniteUnionIsMaximumOfSuprema",
+      "dependencies": [
+        "bridge.SupremumUnionFamily"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": "Nat.lt_succ_of_le; Set.finite_range; Set.mem_iUnion; Set.mem_range_self; Set.range; Set.range_nonempty",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.4.a.pair",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 4,
+        "line_end": 4
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.4",
+      "summary": "The supremum of the union of two nonempty bounded-above sets is the maximum of their suprema.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_4_a_pair",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumOfTwoSets",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.4.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 5,
+        "line_end": 16
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.4",
+      "summary": "The infinite union of bounded singletons can be unbounded, so the real-supremum formula does not extend unconditionally.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_4_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.InfiniteUnionMayHaveNoRealSupremum",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": "Set.mem_iUnion; Set.singleton_nonempty",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.P032L016",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 5,
+        "line_end": 16
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "For a bounded infinite union, its supremum equals the supremum of the member suprema.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_P032L016",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumOfBoundedInfiniteUnion",
+      "dependencies": [
+        "bridge.SupremumUnionFamily"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "mathlib_reference": "Set.range",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.definition.P032L019",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 32,
         "printed_page": "19",
         "line_start": 18,
-        "line_end": 47
+        "line_end": 19
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Define scalar multiplication of a set as its image under multiplication.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P032L019",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ScaleSet",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P033L001",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.5.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 1,
-        "line_end": 1
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 20,
+        "line_end": 20
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.5",
+      "summary": "Nonnegative scaling multiplies the supremum by the scalar.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_5_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumOfNonnegativeScaling",
+      "dependencies": [
+        "C01.definition.P032L019"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+      "mathlib_reference": "Set.mem_image; Set.mem_singleton_iff",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P033L003",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.5.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P033L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 5,
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 21,
         "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.5",
+      "summary": "Negative scaling exchanges infimum and supremum, when the original nonempty set is bounded below.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_5_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumOfNegativeScaling",
+      "dependencies": [
+        "C01.definition.P032L019"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+      "mathlib_reference": null,
+      "representation_note": "The requested analogous statement uses a greatest lower bound; boundedness below is necessary. The original upper-bounded hypothesis alone does not ensure this. NegativeScalingNeedsLowerBound proves an explicit counterexample, and the issue register records the distinction.",
+      "issue_id": "negative-scaling-boundedness"
     },
     {
-      "id": "P033L023",
-      "kind": "source-candidate",
+      "id": "C01.definition.P032L022",
+      "kind": "definition",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 23,
-        "line_end": 23
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 22,
+        "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Define the sum set of two real sets.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P032L022",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SumSet",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+      "mathlib_reference": "Set.image2",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P033L025",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.6.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
+        "pdf_page": 32,
+        "printed_page": "19",
         "line_start": 25,
         "line_end": 25
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.6",
+      "summary": "The sum of the suprema is an upper bound of the sum set.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_6_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SumOfSupremaIsUpperBound",
+      "dependencies": [
+        "C01.definition.P032L022"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P033L027",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.6.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 27,
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 26,
+        "line_end": 27
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.6",
+      "summary": "A sum-set upper bound minus a fixed first-set element bounds the second supremum.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_6_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SumUpperBoundControlsSecondSupremum",
+      "dependencies": [
+        "C01.definition.P032L022"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.6.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 28,
+        "line_end": 28
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.6",
+      "summary": "The supremum of the sum set is the sum of the suprema, by the least-upper-bound argument.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_6_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumOfSumSet",
+      "dependencies": [
+        "C01.definition.P032L022",
+        "C01.exercise.1.3.6.a",
+        "C01.exercise.1.3.6.b"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.6.d",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 29,
+        "line_end": 29
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.6",
+      "summary": "Prove the same sum formula by epsilon approximation of both suprema.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_6_d",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumOfSumSetByEpsilon",
+      "dependencies": [
+        "C01.definition.P032L022",
+        "C01.exercise.1.3.6.a",
+        "C01.lemma.1.3.8"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.7",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 30,
+        "line_end": 31
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.7",
+      "summary": "An upper bound that belongs to the set equals its supremum.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_7",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.UpperBoundInSetEqualsSupremum",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.8.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 34,
+        "line_end": 34
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.8",
+      "summary": "Proper positive-natural ratios have infimum zero and supremum one.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_8_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ProperPositiveRatiosInfimumAndSupremum",
+      "dependencies": [
+        "C01.exercise.1.3.1.b",
+        "C01.lemma.1.3.8",
+        "bridge.PositiveReciprocalSmall",
+        "bridge.RatioApproachesOne",
+        "bridge.RatiosBelowOne"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.8.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 35,
+        "line_end": 35
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.8",
+      "summary": "Signed positive-natural reciprocals have infimum minus one and supremum one.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_8_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SignedReciprocalsInfimumAndSupremum",
+      "dependencies": [
+        "C01.example.P029L028",
+        "bridge.SignedReciprocals"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+      "mathlib_reference": "Nat.even_or_odd",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.8.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 36,
         "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.8",
+      "summary": "The ratios n/(3n+1) have infimum one quarter and supremum one third.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_8_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ThirdRatioInfimumAndSupremum",
+      "dependencies": [
+        "C01.lemma.1.3.8",
+        "bridge.PositiveReciprocalSmall",
+        "bridge.ThirdRatioSequence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+      "mathlib_reference": "Set.mem_range_self",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P033L038",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.8.d",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 37,
+        "line_end": 37
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.8",
+      "summary": "The positive-natural ratios m/(m+n) have infimum zero and supremum one.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_8_d",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositivePairRatiosInfimumAndSupremum",
+      "dependencies": [
+        "C01.exercise.1.3.1.b",
+        "C01.lemma.1.3.8",
+        "bridge.PositivePairRatios",
+        "bridge.PositiveReciprocalSmall",
+        "bridge.RatioApproachesOne"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.9.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
         "line_start": 38,
         "line_end": 39
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.9",
+      "summary": "Strict inequality of existing suprema gives an element of the second set that bounds the first.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_9_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.StrictSupremumOrderGivesUpperBoundInLargerSet",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P033L041",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.9.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 41,
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 40,
+        "line_end": 41
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.9",
+      "summary": "An open interval compared with itself refutes the claim for equal suprema.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_9_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.EqualSupremaNeedNotGiveAnAttainedUpperBound",
+      "dependencies": [
+        "C01.example.P029L048"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "mathlib_reference": "Set.Ioo",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.definition.1.3.10",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 42,
+        "line_end": 46
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Definition 1.3.10",
+      "summary": "Define the cut property for two nonempty disjoint ordered parts covering the ambient ordered type.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_1_3_10",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CutProperty",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "mathlib_reference": "Set.univ",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
+    },
+    {
+      "id": "C01.exercise.1.3.10.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 32,
+        "printed_page": "19",
+        "line_start": 47,
         "line_end": 47
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.10",
+      "summary": "Derive the real cut property from an explicit completeness hypothesis.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_10_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CompletenessImpliesCutProperty",
+      "dependencies": [
+        "C01.definition.1.3.10"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P033L049",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.10.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 33,
         "printed_page": "20",
-        "line_start": 49,
-        "line_end": 50
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P033L052",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 52,
-        "line_end": 53
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P033L055",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 55,
-        "line_end": 56
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P033L062",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 62,
-        "line_end": 63
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P033L065",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 65,
-        "line_end": 66
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P033L068",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 68,
-        "line_end": 69
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P033L071",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 71,
-        "line_end": 72
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P033L074",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 33,
-        "printed_page": "20",
-        "line_start": 74,
-        "line_end": 75
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P034L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 34,
-        "printed_page": "21",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P034L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 34,
-        "printed_page": "21",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P034L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 34,
-        "printed_page": "21",
         "line_start": 5,
-        "line_end": 13
+        "line_end": 7
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.10",
+      "summary": "Derive least-upper-bound existence from the cut property.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_10_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.CutPropertyImpliesCompleteness",
+      "dependencies": [
+        "C01.definition.1.3.10",
+        "bridge.CutImpliesCompleteness"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P034L015",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.10.c",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 34,
-        "printed_page": "21",
-        "line_start": 15,
-        "line_end": 20
+        "pdf_page": 33,
+        "printed_page": "20",
+        "line_start": 8,
+        "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.10",
+      "summary": "The rational numbers fail the cut property.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_10_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalsFailCutProperty",
+      "dependencies": [
+        "C01.definition.1.3.10",
+        "C01.theorem.P029L058",
+        "bridge.CutImpliesCompleteness"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P034L022",
-      "kind": "source-candidate",
+      "id": "C01.exercise.P033L011",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 34,
-        "printed_page": "21",
-        "line_start": 22,
-        "line_end": 48
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 5,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L011",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
+        "pdf_page": 33,
+        "printed_page": "20",
         "line_start": 11,
-        "line_end": 11
+        "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Give a concrete rational cut from the rational square cut and its upper bounds, with no rational separator.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_P033L011",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ConcreteRationalCutWithoutSeparator",
+      "dependencies": [
+        "C01.example.1.3.6",
+        "C01.example.P030L008",
+        "C01.example.P030L014"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "mathlib_reference": "Set.disjoint_left; Set.eq_univ_of_forall; Set.univ",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P035L013",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.11.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 13,
-        "line_end": 15
+        "pdf_page": 33,
+        "printed_page": "20",
+        "line_start": 16,
+        "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.11",
+      "summary": "Inclusion implies non-strict order of existing suprema.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_11_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumMonotoneUnderInclusion",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P035L017",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.11.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 17,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L022",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 22,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L025",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 25,
-        "line_end": 26
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L028",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 28,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L031",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 31,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L033",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 33,
-        "line_end": 34
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L036",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 36,
-        "line_end": 37
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L039",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 39,
-        "line_end": 39
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L041",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 41,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L044",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 44,
-        "line_end": 48
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L050",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 50,
-        "line_end": 50
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L052",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 52,
-        "line_end": 55
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L057",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 57,
-        "line_end": 57
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L059",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 59,
-        "line_end": 63
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L065",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 65,
-        "line_end": 67
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L069",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 69,
-        "line_end": 69
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L072",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 72,
-        "line_end": 76
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P035L078",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 35,
-        "printed_page": "22",
-        "line_start": 78,
-        "line_end": 84
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P036L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 36,
-        "printed_page": "23",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P036L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 36,
-        "printed_page": "23",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P036L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 36,
-        "printed_page": "23",
-        "line_start": 5,
+        "pdf_page": 33,
+        "printed_page": "20",
+        "line_start": 18,
         "line_end": 19
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.11",
+      "summary": "A strict gap between supremum and infimum gives a strictly separating real.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_11_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.StrictBoundGapGivesSeparatingPoint",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P036L021",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.3.11.c",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 36,
-        "printed_page": "23",
-        "line_start": 21,
-        "line_end": 50
+        "pdf_page": 33,
+        "printed_page": "20",
+        "line_start": 20,
+        "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.3.11",
+      "summary": "The adjacent open intervals (-1,0) and (0,1) refute the converse strict-gap assertion.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_3_11_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SeparatingPointNeedNotGiveStrictBoundGap",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "mathlib_reference": "Set.Ioo",
+      "representation_note": "Ordinary Mathlib real/rational sets and bound predicates; positive-natural indices. Counterexamples answer false proposed claims. Existing real suprema/infima are represented with explicit boundedness or IsLUB/IsGLB hypotheses."
     },
     {
-      "id": "P036L052",
-      "kind": "source-candidate",
+      "id": "C01.theorem.1.4.1",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 36,
-        "printed_page": "23",
+        "pdf_page": 33,
+        "printed_page": "20",
+        "line_start": 30,
+        "line_end": 39
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Theorem 1.4.1",
+      "summary": "Nested nonempty closed bounded intervals have nonempty intersection.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_4_1",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NestedIntervalProperty",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Set.Icc",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P033L032",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 33,
+        "printed_page": "20",
+        "line_start": 31,
+        "line_end": 39
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Successive interval inclusions imply the nested-interval conclusion.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P033L032",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NestedIntervalPropertyFromSuccessiveInclusions",
+      "dependencies": [
+        "C01.theorem.1.4.1",
+        "bridge.PositiveAntitoneOfSucc"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Set.Icc",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P034L005",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 34,
+        "printed_page": "21",
+        "line_start": 5,
+        "line_end": 6
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Every right endpoint bounds all left endpoints of the nested intervals.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P034L005",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RightEndpointsBoundAllLeftEndpoints",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Set.Icc; Set.range",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P034L007",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 34,
+        "printed_page": "21",
+        "line_start": 7,
+        "line_end": 13
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The supremum of the left endpoints belongs to every nested interval.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P034L007",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumOfLeftEndpointsInEveryInterval",
+      "dependencies": [
+        "C01.theorem.P034L005"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Set.Icc; Set.mem_iInter; Set.mem_range_self; Set.range; Set.range_nonempty",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.1.4.2.i",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 34,
+        "printed_page": "21",
+        "line_start": 18,
+        "line_end": 19
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Theorem 1.4.2",
+      "summary": "Every real is smaller than some positive natural.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_4_2_i",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalArchimedeanProperty",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.1.4.2.ii",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 34,
+        "printed_page": "21",
+        "line_start": 20,
+        "line_end": 20
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Theorem 1.4.2",
+      "summary": "Every positive real exceeds some positive-natural reciprocal.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_4_2_ii",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveReciprocalArchimedeanProperty",
+      "dependencies": [
+        "bridge.PositiveReciprocalSmall"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P034L022",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 34,
+        "printed_page": "21",
+        "line_start": 22,
+        "line_end": 37
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Positive naturals are unbounded above in the reals.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P034L022",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsUnboundedInReals",
+      "dependencies": [
+        "C01.theorem.1.4.2.i"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Set.mem_range_self; Set.range",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P034L033",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 34,
+        "printed_page": "21",
+        "line_start": 32,
+        "line_end": 34
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "An ordered field extension can have an element larger than every natural number.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P034L033",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.OrderedFieldWithInfiniteElement",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Hyperreal.coe_add; Hyperreal.coe_lt_omega; Hyperreal.omega; Nat.cast_add",
+      "representation_note": "Use Mathlib Hyperreal, an ordered field containing the reals and hence rationals, and its omega element. The proof remains in Lean foundations with no new axiom."
+    },
+    {
+      "id": "C01.theorem.1.4.3",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 35,
+        "printed_page": "22",
+        "line_start": 5,
+        "line_end": 6
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Theorem 1.4.3",
+      "summary": "A rational number lies strictly between any ordered pair of distinct reals.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_4_3",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalDensity",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P035L054",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 35,
+        "printed_page": "22",
         "line_start": 52,
         "line_end": 59
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "For any real x there is an integer m with m-1 at most x and x less than m.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P035L054",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntegerImmediatelyAboveReal",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Int.floor; Int.floor_le; Int.lt_floor_add_one",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
     },
     {
-      "id": "P036L061",
-      "kind": "source-candidate",
+      "id": "C01.corollary.1.4.4",
+      "kind": "corollary",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 35,
+        "printed_page": "22",
+        "line_start": 79,
+        "line_end": 84
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Corollary 1.4.4",
+      "summary": "An irrational number lies strictly between any ordered pair of distinct reals.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.corollary_1_4_4",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IrrationalDensity",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.1.4.5",
+      "kind": "theorem",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 36,
         "printed_page": "23",
-        "line_start": 61,
+        "line_start": 8,
+        "line_end": 8
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Theorem 1.4.5",
+      "summary": "A real square root of two exists.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_1_4_5",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareRootTwoExists",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.definition.P036L010",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 36,
+        "printed_page": "23",
+        "line_start": 9,
+        "line_end": 10
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Define the real square cut t squared less than two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P036L010",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RealSquareCut",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P036L011",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 36,
+        "printed_page": "23",
+        "line_start": 11,
+        "line_end": 16
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The real square cut has least upper bound and supremum square root of two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P036L011",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RealSquareCutSupremum",
+      "dependencies": [
+        "C01.definition.P036L010",
+        "C01.example.P030L015"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt; Real.sqrt_nonneg",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P036L019",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 36,
+        "printed_page": "23",
+        "line_start": 17,
+        "line_end": 40
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The upper perturbation square expansion has a strict upper estimate when n is greater than one.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P036L019",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareRootProofUpperPerturbation",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": null,
+      "representation_note": "The strict estimate 1/n^2 < 1/n needs n>1. The source chooses n sufficiently large; this implicit restriction is explicit here. At n=1 the strict estimate is false.",
+      "issue_id": "square-perturbation-index"
+    },
+    {
+      "id": "C01.theorem.P036L058",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 36,
+        "printed_page": "23",
+        "line_start": 41,
+        "line_end": 58
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The square of the square-cut supremum cannot be less than two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P036L058",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareCutSupremumSquareNotBelowTwo",
+      "dependencies": [
+        "C01.definition.P036L010",
+        "C01.theorem.P036L011"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Real.sq_sqrt",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P036L061",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 36,
+        "printed_page": "23",
+        "line_start": 59,
+        "line_end": 75
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The lower perturbation square expansion is strictly above its linear truncation.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P036L061",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareRootProofLowerPerturbation",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P036L077",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 36,
+        "printed_page": "23",
+        "line_start": 76,
+        "line_end": 79
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Every nonnegative real has a nonnegative square root.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P036L077",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NonnegativeRealSquareRootExists",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt; Real.sqrt_nonneg",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.theorem.P036L082",
+      "kind": "theorem",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 36,
+        "printed_page": "23",
+        "line_start": 79,
         "line_end": 83
       },
-      "status": "located",
-      "source_review": "pending",
+      "status": "verified",
+      "source_review": "image-reviewed",
       "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "summary": "Every nonnegative real has a nonnegative root of every positive natural degree.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.theorem_P036L082",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NonnegativeRealPositiveDegreeRootExists",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "mathlib_reference": "Real.rpow_inv_natCast_pow; Real.rpow_nonneg",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
     },
     {
-      "id": "P037L001",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.4.1.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 37,
         "printed_page": "24",
-        "line_start": 1,
-        "line_end": 1
+        "line_start": 7,
+        "line_end": 7
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.1",
+      "summary": "Rational numbers are closed under addition and multiplication.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_1_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalArithmeticClosed",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": "Rat.cast_add; Rat.cast_mul; Set.range",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
     },
     {
-      "id": "P037L003",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.4.1.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 37,
         "printed_page": "24",
-        "line_start": 3,
-        "line_end": 3
+        "line_start": 8,
+        "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.1",
+      "summary": "Adding a rational to an irrational, or multiplying by a nonzero rational, gives an irrational.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_1_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalPlusAndTimesIrrational",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
     },
     {
-      "id": "P037L005",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.4.1.c",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 37,
         "printed_page": "24",
-        "line_start": 5,
-        "line_end": 15
+        "line_start": 9,
+        "line_end": 11
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.1",
+      "summary": "Sums and products of two irrationals may be either rational or irrational; give examples of all four outcomes.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_1_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IrrationalSumsAndProductsMayBeRationalOrIrrational",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": "Real.sq_sqrt; Real.sqrt; Real.sqrt_mul",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
     },
     {
-      "id": "P037L017",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.4.2",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 37,
         "printed_page": "24",
-        "line_start": 17,
+        "line_start": 12,
+        "line_end": 14
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.2",
+      "summary": "Reciprocal upper-bound tests characterize a set supremum.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_2",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SupremumFromReciprocalBounds",
+      "dependencies": [
+        "bridge.PositiveReciprocalSmall"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.exercise.1.4.3",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 37,
+        "printed_page": "24",
+        "line_start": 15,
+        "line_end": 18
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.3",
+      "summary": "The open intervals (0,1/n) have empty total intersection.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_3",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ShrinkingOpenIntervalsHaveEmptyIntersection",
+      "dependencies": [
+        "bridge.PositiveReciprocalSmall"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": "Set.Ioo; Set.eq_empty_iff_forall_notMem; Set.mem_iInter",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.exercise.1.4.4",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 37,
+        "printed_page": "24",
+        "line_start": 19,
+        "line_end": 20
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.4",
+      "summary": "Rationals in a nondegenerate closed interval have supremum its right endpoint.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_4",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalClosedIntervalSupremum",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": "Set.Icc; Set.range",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.exercise.1.4.5",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 37,
+        "printed_page": "24",
+        "line_start": 21,
+        "line_end": 24
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.5",
+      "summary": "Prove irrational density by translating rational density by square root of two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_5",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IrrationalDensityBySquareRootTranslation",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": "Real.sqrt",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.definition.P037L025",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 37,
+        "printed_page": "24",
+        "line_start": 25,
+        "line_end": 27
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Density means every open interval between distinct reals contains a set element.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P037L025",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DensityBetweenAnyTwoReals",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.exercise.1.4.6.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 37,
+        "printed_page": "24",
+        "line_start": 28,
         "line_end": 28
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.6",
+      "summary": "Rationals with denominator at most ten miss the interval (0,1/10) and are not dense.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_6_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.BoundedDenominatorRationalsNotDense",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
     },
     {
-      "id": "P037L030",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.4.6.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 37,
         "printed_page": "24",
         "line_start": 30,
-        "line_end": 42
+        "line_end": 30
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.6",
+      "summary": "Rationals with denominator a power of two are dense.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_6_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DyadicRationalsDense",
+      "dependencies": [
+        "C01.theorem.P035L054"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
     },
     {
-      "id": "P037L044",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.4.6.c",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 37,
         "printed_page": "24",
-        "line_start": 44,
-        "line_end": 45
+        "line_start": 31,
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.6",
+      "summary": "Rationals with ten times absolute numerator at least denominator miss (0,1/10) and are not dense.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_6_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RationalsAwayFromZeroNotDense",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
     },
     {
-      "id": "P037L047",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.4.7",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 37,
+        "printed_page": "24",
+        "line_start": 32,
+        "line_end": 33
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.7",
+      "summary": "The square of the real square-cut supremum cannot exceed two.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_7",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareCutSupremumSquareNotAboveTwo",
+      "dependencies": [
+        "C01.definition.P036L010",
+        "C01.theorem.P036L011"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14A.lean",
+      "mathlib_reference": "Real.sq_sqrt",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.exercise.1.4.8.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 37,
+        "printed_page": "24",
+        "line_start": 37,
+        "line_end": 40
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.8",
+      "summary": "Rational and irrational slices of (0,1) are disjoint and have the same unattained supremum.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_8_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DisjointSetsWithSameUnattainedSupremum",
+      "dependencies": [
+        "bridge.DenseSliceSupremum"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
+      "mathlib_reference": "Set.Ioo; Set.eq_empty_iff_forall_notMem; Set.range",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.exercise.1.4.8.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 37,
+        "printed_page": "24",
+        "line_start": 41,
+        "line_end": 45
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.8",
+      "summary": "Nested symmetric reciprocal open intervals intersect in exactly the singleton zero.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_8_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NestedOpenIntervalsCanIntersectInSingleton",
+      "dependencies": [
+        "bridge.PositiveReciprocalSmall",
+        "bridge.SymmetricReciprocalIntervals"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
+      "mathlib_reference": "Set.mem_iInter; Set.mem_singleton_iff",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.exercise.1.4.8.c",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 37,
         "printed_page": "24",
         "line_start": 47,
+        "line_end": 50
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.8",
+      "summary": "The nested closed rays beginning at positive naturals are unbounded and have empty intersection.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_8_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NestedUnboundedClosedIntervalsCanHaveEmptyIntersection",
+      "dependencies": [
+        "C01.theorem.1.4.2.i",
+        "bridge.NaturalClosedRays"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
+      "mathlib_reference": "Set.eq_empty_iff_forall_notMem; Set.mem_iInter",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
+    },
+    {
+      "id": "C01.exercise.1.4.8.d",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 37,
+        "printed_page": "24",
+        "line_start": 51,
         "line_end": 54
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.4.8",
+      "summary": "Closed bounded intervals with every finite initial intersection nonempty must have nonempty total intersection; the requested counterexample is impossible.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_4_8_d",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FiniteIntersectionsOfClosedBoundedIntervalsForceInfiniteIntersection",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
+      "mathlib_reference": "Set.Icc; Set.inter_subset_right; Set.mem_iInter",
+      "representation_note": "Mathlib real numbers and positive-natural indexing. Closed intervals in the nested interval theorem are explicitly nonempty, matching the source interval convention. Density and root assertions use ordinary Lean propositions; false exercise requests are answered by counterexamples or impossibility proofs."
     },
     {
       "id": "P038L001",
@@ -145019,6 +145590,516 @@
       "covered_by": [
         "C01.example.1.3.3"
       ]
+    },
+    "P029L025": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.example.P029L025",
+        "C01.example.P029L026",
+        "C01.example.P029L028",
+        "C01.example.P029L030",
+        "C01.example.P029L027",
+        "C01.example.P029L033",
+        "C01.example.P029L034",
+        "C01.definition.1.3.4.maximum",
+        "C01.definition.1.3.4.minimum",
+        "C01.example.1.3.5.open",
+        "C01.example.1.3.5.closed",
+        "C01.example.P029L045",
+        "C01.example.P029L046",
+        "C01.example.P029L047",
+        "C01.example.P029L048",
+        "C01.theorem.P029L049",
+        "C01.theorem.P029L052",
+        "C01.theorem.P029L058"
+      ]
+    },
+    "P030L001": {
+      "reason": "Running header, page number, section heading or exercise instructions without an additional mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P030L003": {
+      "reason": "Running header, page number, section heading or exercise instructions without an additional mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P030L005": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.example.1.3.6",
+        "C01.example.P030L008",
+        "C01.example.P030L010",
+        "C01.example.P030L011",
+        "C01.example.P030L015",
+        "C01.example.P030L017",
+        "C01.example.P030L020",
+        "C01.example.P030L014",
+        "C01.example.1.3.7",
+        "C01.example.P030L029",
+        "C01.lemma.1.3.8"
+      ]
+    },
+    "P031L001": {
+      "reason": "Running header, page number, section heading or exercise instructions without an additional mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P031L003": {
+      "reason": "Running header, page number, section heading or exercise instructions without an additional mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P031L005": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P031L005",
+        "C01.theorem.P031L023"
+      ]
+    },
+    "P031L029": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.3.1.a",
+        "C01.exercise.1.3.1.b",
+        "C01.exercise.1.3.2.a",
+        "C01.exercise.1.3.2.b",
+        "C01.exercise.1.3.2.c",
+        "C01.exercise.1.3.3.a",
+        "C01.exercise.1.3.3.b"
+      ]
+    },
+    "P032L001": {
+      "reason": "Running header, page number, section heading or exercise instructions without an additional mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P032L003": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.3.4.a.pair",
+        "C01.exercise.1.3.4.a.finite",
+        "C01.exercise.1.3.4.b",
+        "C01.exercise.P032L016"
+      ]
+    },
+    "P032L008": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.3.4.a.finite",
+        "C01.exercise.1.3.4.b",
+        "C01.exercise.P032L016"
+      ]
+    },
+    "P032L011": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.3.4.a.finite",
+        "C01.exercise.1.3.4.b",
+        "C01.exercise.P032L016"
+      ]
+    },
+    "P032L014": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.3.4.a.finite",
+        "C01.exercise.1.3.4.b",
+        "C01.exercise.P032L016"
+      ]
+    },
+    "P032L016": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.3.4.b",
+        "C01.exercise.P032L016"
+      ]
+    },
+    "P032L018": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.definition.P032L019",
+        "C01.exercise.1.3.5.a",
+        "C01.exercise.1.3.5.b",
+        "C01.definition.P032L022",
+        "C01.exercise.1.3.6.a",
+        "C01.exercise.1.3.6.b",
+        "C01.exercise.1.3.6.c",
+        "C01.exercise.1.3.6.d",
+        "C01.exercise.1.3.7",
+        "C01.exercise.1.3.8.a",
+        "C01.exercise.1.3.8.b",
+        "C01.exercise.1.3.8.c",
+        "C01.exercise.1.3.8.d",
+        "C01.exercise.1.3.9.a",
+        "C01.exercise.1.3.9.b",
+        "C01.definition.1.3.10",
+        "C01.exercise.1.3.10.a"
+      ]
+    },
+    "P033L001": {
+      "reason": "Running header, page number, section heading or exercise instructions without an additional mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L003": {
+      "reason": "Running header, page number, section heading or exercise instructions without an additional mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L005": {
+      "reason": "Reviewed block decomposed into definitions, mathematical assertions and all exercise subparts; repeated proof details and explanatory prose covered by these records.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.3.10.b",
+        "C01.exercise.1.3.10.c",
+        "C01.exercise.P033L011",
+        "C01.exercise.1.3.11.a",
+        "C01.exercise.1.3.11.b",
+        "C01.exercise.1.3.11.c"
+      ]
+    },
+    "P033L023": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L025": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L027": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.1.4.1",
+        "C01.theorem.P033L032"
+      ]
+    },
+    "P033L038": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.1.4.1",
+        "C01.theorem.P033L032"
+      ]
+    },
+    "P033L041": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L049": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L052": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L055": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L062": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L065": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L068": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L071": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P033L074": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P034L001": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P034L003": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P034L005": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P034L005",
+        "C01.theorem.P034L007"
+      ]
+    },
+    "P034L015": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.1.4.2.i",
+        "C01.theorem.1.4.2.ii"
+      ]
+    },
+    "P034L022": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P034L022",
+        "C01.theorem.P034L033"
+      ]
+    },
+    "P035L001": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L003": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L005": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.1.4.3"
+      ]
+    },
+    "P035L011": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L013": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L017": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L022": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L025": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L028": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L031": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L033": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L036": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L039": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L041": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L044": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L050": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L052": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P035L054"
+      ]
+    },
+    "P035L057": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P035L054"
+      ]
+    },
+    "P035L059": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P035L054"
+      ]
+    },
+    "P035L065": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L069": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L072": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P035L078": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.corollary.1.4.4"
+      ]
+    },
+    "P036L001": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P036L003": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P036L005": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.1.4.5",
+        "C01.definition.P036L010",
+        "C01.theorem.P036L011",
+        "C01.theorem.P036L019"
+      ]
+    },
+    "P036L021": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P036L019",
+        "C01.theorem.P036L058"
+      ]
+    },
+    "P036L052": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P036L058",
+        "C01.theorem.P036L061"
+      ]
+    },
+    "P036L061": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.theorem.P036L061",
+        "C01.theorem.P036L077",
+        "C01.theorem.P036L082"
+      ]
+    },
+    "P037L001": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P037L003": {
+      "reason": "Running header, page number, figure fragment, proof layout or motivational prose without a separate assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P037L005": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.4.1.a",
+        "C01.exercise.1.4.1.b",
+        "C01.exercise.1.4.1.c",
+        "C01.exercise.1.4.2",
+        "C01.exercise.1.4.3"
+      ]
+    },
+    "P037L017": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.4.3",
+        "C01.exercise.1.4.4",
+        "C01.exercise.1.4.5",
+        "C01.definition.P037L025",
+        "C01.exercise.1.4.6.a"
+      ]
+    },
+    "P037L030": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.4.6.b",
+        "C01.exercise.1.4.6.c",
+        "C01.exercise.1.4.7",
+        "C01.exercise.1.4.8.a",
+        "C01.exercise.1.4.8.b"
+      ]
+    },
+    "P037L044": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.4.8.b"
+      ]
+    },
+    "P037L047": {
+      "reason": "Image-reviewed block decomposed into mathematical statements or exercise subparts; repeated proof calculations and explanatory diagrams support the referenced items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.4.8.c",
+        "C01.exercise.1.4.8.d"
+      ]
     }
   },
   "page_audits": {
@@ -145443,10 +146524,273 @@
       ]
     },
     "29": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
+      "scope_note": "Reviewed the full rendered page, including exercise subparts, proof continuations, decimal and inequality formulas. Statements use their source domains; all false requests and necessary boundedness distinctions are recorded.",
       "source_text_sha256": "1d4d3daf9c0c066a597d8405c6732e07919eaf142590894520a9845abd448971",
-      "scope_note": "Image-reviewed PDF 29. Example 1.3.3, Definition 1.3.4, Example 1.3.5 and the distinction between maximum and supremum (lines 5-54) are inventoried. The closing claim that completeness fails for the rationals (lines 57-58) will be accounted for with Example 1.3.6 on the following page. Candidate P029L025 remains located until that continuation is handled."
+      "item_ids": [
+        "C01.example.1.3.3",
+        "C01.example.P029L025",
+        "C01.example.P029L026",
+        "C01.example.P029L028",
+        "C01.example.P029L030",
+        "C01.example.P029L027",
+        "C01.example.P029L033",
+        "C01.example.P029L034",
+        "C01.definition.1.3.4.maximum",
+        "C01.definition.1.3.4.minimum",
+        "C01.example.1.3.5.open",
+        "C01.example.1.3.5.closed",
+        "C01.example.P029L045",
+        "C01.example.P029L046",
+        "C01.example.P029L047",
+        "C01.example.P029L048",
+        "C01.theorem.P029L049",
+        "C01.theorem.P029L052",
+        "C01.theorem.P029L058"
+      ],
+      "excluded_ids": [
+        "P029L001",
+        "P029L003",
+        "P029L005",
+        "P029L010",
+        "P029L016",
+        "P029L021",
+        "P029L025"
+      ]
+    },
+    "30": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed the full rendered page, including exercise subparts, proof continuations, decimal and inequality formulas. Statements use their source domains; all false requests and necessary boundedness distinctions are recorded.",
+      "source_text_sha256": "0be07e7a64cf3c2efee596df5361959b77fec7bf28f5b84d209a5c6fcee4d397",
+      "item_ids": [
+        "C01.example.1.3.6",
+        "C01.example.P030L008",
+        "C01.example.P030L010",
+        "C01.example.P030L011",
+        "C01.example.P030L015",
+        "C01.example.P030L017",
+        "C01.example.P030L020",
+        "C01.example.P030L014",
+        "C01.example.1.3.7",
+        "C01.example.P030L029",
+        "C01.lemma.1.3.8"
+      ],
+      "excluded_ids": [
+        "P030L001",
+        "P030L003",
+        "P030L005"
+      ]
+    },
+    "31": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed the full rendered page, including exercise subparts, proof continuations, decimal and inequality formulas. Statements use their source domains; all false requests and necessary boundedness distinctions are recorded.",
+      "source_text_sha256": "cc2ddb2376cbcedc6cfe334fce64736bfd5d9aa2b5ec1d1a3918a6c0f10baa9e",
+      "item_ids": [
+        "C01.theorem.P031L005",
+        "C01.theorem.P031L023",
+        "C01.exercise.1.3.1.a",
+        "C01.exercise.1.3.1.b",
+        "C01.exercise.1.3.2.a",
+        "C01.exercise.1.3.2.b",
+        "C01.exercise.1.3.2.c",
+        "C01.exercise.1.3.3.a",
+        "C01.exercise.1.3.3.b"
+      ],
+      "excluded_ids": [
+        "P031L001",
+        "P031L003",
+        "P031L005",
+        "P031L029"
+      ]
+    },
+    "32": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed the full rendered page, including exercise subparts, proof continuations, decimal and inequality formulas. Statements use their source domains; all false requests and necessary boundedness distinctions are recorded.",
+      "source_text_sha256": "e77004b6d2c1065317eda9cddf6d4bfaa486518cac8d5f432898b6e34c01eddf",
+      "item_ids": [
+        "C01.exercise.1.3.4.a.pair",
+        "C01.exercise.1.3.4.a.finite",
+        "C01.exercise.1.3.4.b",
+        "C01.exercise.P032L016",
+        "C01.definition.P032L019",
+        "C01.exercise.1.3.5.a",
+        "C01.exercise.1.3.5.b",
+        "C01.definition.P032L022",
+        "C01.exercise.1.3.6.a",
+        "C01.exercise.1.3.6.b",
+        "C01.exercise.1.3.6.c",
+        "C01.exercise.1.3.6.d",
+        "C01.exercise.1.3.7",
+        "C01.exercise.1.3.8.a",
+        "C01.exercise.1.3.8.b",
+        "C01.exercise.1.3.8.c",
+        "C01.exercise.1.3.8.d",
+        "C01.exercise.1.3.9.a",
+        "C01.exercise.1.3.9.b",
+        "C01.definition.1.3.10",
+        "C01.exercise.1.3.10.a"
+      ],
+      "excluded_ids": [
+        "P032L001",
+        "P032L003",
+        "P032L008",
+        "P032L011",
+        "P032L014",
+        "P032L016",
+        "P032L018"
+      ]
+    },
+    "33": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed all rendered source text, diagrams and exercise subparts. Restored nonzero and nonempty-intersection glyphs, and recorded the nonempty-interval and sufficiently-large-index conventions explicitly.",
+      "source_text_sha256": "caf705643ea5aa842c70bb43f39907e6649585c51a1e16358f36e684d3e5e680",
+      "item_ids": [
+        "C01.exercise.1.3.10.b",
+        "C01.exercise.1.3.10.c",
+        "C01.exercise.P033L011",
+        "C01.exercise.1.3.11.a",
+        "C01.exercise.1.3.11.b",
+        "C01.exercise.1.3.11.c",
+        "C01.theorem.1.4.1",
+        "C01.theorem.P033L032"
+      ],
+      "excluded_ids": [
+        "P033L001",
+        "P033L003",
+        "P033L005",
+        "P033L023",
+        "P033L025",
+        "P033L027",
+        "P033L038",
+        "P033L041",
+        "P033L049",
+        "P033L052",
+        "P033L055",
+        "P033L062",
+        "P033L065",
+        "P033L068",
+        "P033L071",
+        "P033L074"
+      ]
+    },
+    "34": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed all rendered source text, diagrams and exercise subparts. Restored nonzero and nonempty-intersection glyphs, and recorded the nonempty-interval and sufficiently-large-index conventions explicitly.",
+      "source_text_sha256": "8ec728bf54a5577cf924c0b4b9aa21563834dc45850fc3215376657d7c0990b2",
+      "item_ids": [
+        "C01.theorem.P034L005",
+        "C01.theorem.P034L007",
+        "C01.theorem.1.4.2.i",
+        "C01.theorem.1.4.2.ii",
+        "C01.theorem.P034L022",
+        "C01.theorem.P034L033"
+      ],
+      "excluded_ids": [
+        "P034L001",
+        "P034L003",
+        "P034L005",
+        "P034L015",
+        "P034L022"
+      ]
+    },
+    "35": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed all rendered source text, diagrams and exercise subparts. Restored nonzero and nonempty-intersection glyphs, and recorded the nonempty-interval and sufficiently-large-index conventions explicitly.",
+      "source_text_sha256": "22be495aa9f6402f6eb403b849e10c92350f028c223ecadebe5c4951c7aad397",
+      "item_ids": [
+        "C01.theorem.1.4.3",
+        "C01.theorem.P035L054",
+        "C01.corollary.1.4.4"
+      ],
+      "excluded_ids": [
+        "P035L001",
+        "P035L003",
+        "P035L005",
+        "P035L011",
+        "P035L013",
+        "P035L017",
+        "P035L022",
+        "P035L025",
+        "P035L028",
+        "P035L031",
+        "P035L033",
+        "P035L036",
+        "P035L039",
+        "P035L041",
+        "P035L044",
+        "P035L050",
+        "P035L052",
+        "P035L057",
+        "P035L059",
+        "P035L065",
+        "P035L069",
+        "P035L072",
+        "P035L078"
+      ]
+    },
+    "36": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed all rendered source text, diagrams and exercise subparts. Restored nonzero and nonempty-intersection glyphs, and recorded the nonempty-interval and sufficiently-large-index conventions explicitly.",
+      "source_text_sha256": "1db0a4dcb63be791c1e57f68d687e79dd38dbd2ca7e13af59458b4f5a741bb85",
+      "item_ids": [
+        "C01.theorem.1.4.5",
+        "C01.definition.P036L010",
+        "C01.theorem.P036L011",
+        "C01.theorem.P036L019",
+        "C01.theorem.P036L058",
+        "C01.theorem.P036L061",
+        "C01.theorem.P036L077",
+        "C01.theorem.P036L082"
+      ],
+      "excluded_ids": [
+        "P036L001",
+        "P036L003",
+        "P036L005",
+        "P036L021",
+        "P036L052",
+        "P036L061"
+      ]
+    },
+    "37": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed all rendered source text, diagrams and exercise subparts. Restored nonzero and nonempty-intersection glyphs, and recorded the nonempty-interval and sufficiently-large-index conventions explicitly.",
+      "source_text_sha256": "a3af7b66c1928eb5dff2037b27463588a6bbf1b10775a0ee36d324a4cff09f5c",
+      "item_ids": [
+        "C01.exercise.1.4.1.a",
+        "C01.exercise.1.4.1.b",
+        "C01.exercise.1.4.1.c",
+        "C01.exercise.1.4.2",
+        "C01.exercise.1.4.3",
+        "C01.exercise.1.4.4",
+        "C01.exercise.1.4.5",
+        "C01.definition.P037L025",
+        "C01.exercise.1.4.6.a",
+        "C01.exercise.1.4.6.b",
+        "C01.exercise.1.4.6.c",
+        "C01.exercise.1.4.7",
+        "C01.exercise.1.4.8.a",
+        "C01.exercise.1.4.8.b",
+        "C01.exercise.1.4.8.c",
+        "C01.exercise.1.4.8.d"
+      ],
+      "excluded_ids": [
+        "P037L001",
+        "P037L003",
+        "P037L005",
+        "P037L017",
+        "P037L030",
+        "P037L044",
+        "P037L047"
+      ]
     }
   },
   "supporting_declarations": [
@@ -145519,6 +146863,118 @@
       "dependencies": [
         "C01.definition.P026L024"
       ]
+    },
+    {
+      "id": "bridge.SupremumUnionFamily",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SupremumUnionFamily",
+      "readable_alias": null,
+      "purpose": "The supremum of a bounded union of nonempty sets equals the supremum of their suprema.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13A.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.NegativeScalingNeedsLowerBound",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.NegativeScalingNeedsLowerBound",
+      "readable_alias": null,
+      "purpose": "The set of nonpositive reals witnesses failure of upper boundedness after negative scaling.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13B.lean",
+      "status": "verified",
+      "dependencies": [
+        "C01.definition.P032L019"
+      ]
+    },
+    {
+      "id": "bridge.RatiosBelowOne",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.RatiosBelowOne",
+      "readable_alias": null,
+      "purpose": "Explicit source set used in Exercise 1.3.8(a).",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SignedReciprocals",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SignedReciprocals",
+      "readable_alias": null,
+      "purpose": "Explicit source set used in Exercise 1.3.8(b).",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ThirdRatioSequence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.ThirdRatioSequence",
+      "readable_alias": null,
+      "purpose": "Explicit source set used in Exercise 1.3.8(c).",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PositivePairRatios",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositivePairRatios",
+      "readable_alias": null,
+      "purpose": "Explicit source set used in Exercise 1.3.8(d).",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.RatioApproachesOne",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.RatioApproachesOne",
+      "readable_alias": null,
+      "purpose": "Positive-natural ratios n/(n+1) approach one from below.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13C.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.CutImpliesCompleteness",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.CutImpliesCompleteness",
+      "readable_alias": null,
+      "purpose": "Derive completeness from a cut separator in a densely ordered type without a minimum.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises13D.lean",
+      "status": "verified",
+      "dependencies": [
+        "C01.definition.1.3.10"
+      ]
+    },
+    {
+      "id": "bridge.PositiveAntitoneOfSucc",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositiveAntitoneOfSucc",
+      "readable_alias": null,
+      "purpose": "Bridge from positive-index successive inclusions to antitonicity.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Consequences.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.DenseSliceSupremum",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.DenseSliceSupremum",
+      "readable_alias": null,
+      "purpose": "A dense real set restricted to (0,1) has supremum one.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.SymmetricReciprocalIntervals",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SymmetricReciprocalIntervals",
+      "readable_alias": null,
+      "purpose": "The explicit interval family in Exercise 1.4.8(b).",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.NaturalClosedRays",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.NaturalClosedRays",
+      "readable_alias": null,
+      "purpose": "The explicit interval family in Exercise 1.4.8(c).",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises14B.lean",
+      "status": "verified",
+      "dependencies": []
     }
   ],
   "source_issues": [
@@ -145581,6 +147037,36 @@
       "status": "resolved",
       "issue": "The preceding checkpoint said section 1.2 was complete but had not separately inventoried Exercise 1.2.13(c), which continues on PDF 27.",
       "resolution": "Image-reviewed the continuation and added its own source item and direct Lean theorem. The identity had already been included in the answer to (b); the source accounting is now corrected."
+    },
+    {
+      "id": "negative-scaling-boundedness",
+      "status": "resolved",
+      "issue": "Exercise 1.3.5 introduces a nonempty bounded-above set, then asks for a negative-scaling analogue. A real infimum and upper bound for the scaled set require the original set to be bounded below.",
+      "resolution": "State the correct analogous formula for nonempty bounded-below sets, and prove in NegativeScalingNeedsLowerBound that A = (-infinity,0] becomes unbounded above under multiplication by -1. Do not claim the original upper-bounded hypothesis suffices."
+    },
+    {
+      "id": "section13-implicit-supremum-existence",
+      "status": "resolved",
+      "issue": "Some exercise statements compare suprema/infima without restating their existence hypotheses; Lean sSup/sInf are total even on unbounded sets.",
+      "resolution": "Preserve the intended existing-bound reading with explicit boundedness hypotheses or IsLUB/IsGLB predicates. Exercise 1.3.4 separately shows that infinite unions can lack real suprema."
+    },
+    {
+      "id": "square-perturbation-index",
+      "status": "resolved",
+      "issue": "The strict estimate in the square-root proof uses 1/n^2 < 1/n, which fails at n=1.",
+      "resolution": "Make n>1 explicit for this estimate, consistent with choosing the perturbation index sufficiently large."
+    },
+    {
+      "id": "nested-interval-nonempty-convention",
+      "status": "resolved",
+      "issue": "The source nested interval theorem writes [a_n,b_n] without separately stating a_n <= b_n. Lean Icc may be empty when endpoints are reversed.",
+      "resolution": "Preserve the nonempty closed-interval convention with explicit a_n <= b_n hypotheses and provide the successor-inclusion form as well as the antitone form."
+    },
+    {
+      "id": "section14-extraction-glyphs",
+      "status": "resolved",
+      "issue": "Extraction drops the nonzero condition in Exercise 1.4.1(b) and nonempty finite intersections in Exercise 1.4.8(d).",
+      "resolution": "Read PDF 37 image: a is nonzero; every finite initial intersection is nonempty. Prove the infinite-intersection counterexample request impossible for closed bounded intervals."
     }
   ]
 }

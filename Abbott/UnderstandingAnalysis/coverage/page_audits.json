@@ -420,9 +420,272 @@
     ]
   },
   "29": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
+    "scope_note": "Reviewed the full rendered page, including exercise subparts, proof continuations, decimal and inequality formulas. Statements use their source domains; all false requests and necessary boundedness distinctions are recorded.",
     "source_text_sha256": "1d4d3daf9c0c066a597d8405c6732e07919eaf142590894520a9845abd448971",
-    "scope_note": "Image-reviewed PDF 29. Example 1.3.3, Definition 1.3.4, Example 1.3.5 and the distinction between maximum and supremum (lines 5-54) are inventoried. The closing claim that completeness fails for the rationals (lines 57-58) will be accounted for with Example 1.3.6 on the following page. Candidate P029L025 remains located until that continuation is handled."
+    "item_ids": [
+      "C01.example.1.3.3",
+      "C01.example.P029L025",
+      "C01.example.P029L026",
+      "C01.example.P029L028",
+      "C01.example.P029L030",
+      "C01.example.P029L027",
+      "C01.example.P029L033",
+      "C01.example.P029L034",
+      "C01.definition.1.3.4.maximum",
+      "C01.definition.1.3.4.minimum",
+      "C01.example.1.3.5.open",
+      "C01.example.1.3.5.closed",
+      "C01.example.P029L045",
+      "C01.example.P029L046",
+      "C01.example.P029L047",
+      "C01.example.P029L048",
+      "C01.theorem.P029L049",
+      "C01.theorem.P029L052",
+      "C01.theorem.P029L058"
+    ],
+    "excluded_ids": [
+      "P029L001",
+      "P029L003",
+      "P029L005",
+      "P029L010",
+      "P029L016",
+      "P029L021",
+      "P029L025"
+    ]
+  },
+  "30": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the full rendered page, including exercise subparts, proof continuations, decimal and inequality formulas. Statements use their source domains; all false requests and necessary boundedness distinctions are recorded.",
+    "source_text_sha256": "0be07e7a64cf3c2efee596df5361959b77fec7bf28f5b84d209a5c6fcee4d397",
+    "item_ids": [
+      "C01.example.1.3.6",
+      "C01.example.P030L008",
+      "C01.example.P030L010",
+      "C01.example.P030L011",
+      "C01.example.P030L015",
+      "C01.example.P030L017",
+      "C01.example.P030L020",
+      "C01.example.P030L014",
+      "C01.example.1.3.7",
+      "C01.example.P030L029",
+      "C01.lemma.1.3.8"
+    ],
+    "excluded_ids": [
+      "P030L001",
+      "P030L003",
+      "P030L005"
+    ]
+  },
+  "31": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the full rendered page, including exercise subparts, proof continuations, decimal and inequality formulas. Statements use their source domains; all false requests and necessary boundedness distinctions are recorded.",
+    "source_text_sha256": "cc2ddb2376cbcedc6cfe334fce64736bfd5d9aa2b5ec1d1a3918a6c0f10baa9e",
+    "item_ids": [
+      "C01.theorem.P031L005",
+      "C01.theorem.P031L023",
+      "C01.exercise.1.3.1.a",
+      "C01.exercise.1.3.1.b",
+      "C01.exercise.1.3.2.a",
+      "C01.exercise.1.3.2.b",
+      "C01.exercise.1.3.2.c",
+      "C01.exercise.1.3.3.a",
+      "C01.exercise.1.3.3.b"
+    ],
+    "excluded_ids": [
+      "P031L001",
+      "P031L003",
+      "P031L005",
+      "P031L029"
+    ]
+  },
+  "32": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the full rendered page, including exercise subparts, proof continuations, decimal and inequality formulas. Statements use their source domains; all false requests and necessary boundedness distinctions are recorded.",
+    "source_text_sha256": "e77004b6d2c1065317eda9cddf6d4bfaa486518cac8d5f432898b6e34c01eddf",
+    "item_ids": [
+      "C01.exercise.1.3.4.a.pair",
+      "C01.exercise.1.3.4.a.finite",
+      "C01.exercise.1.3.4.b",
+      "C01.exercise.P032L016",
+      "C01.definition.P032L019",
+      "C01.exercise.1.3.5.a",
+      "C01.exercise.1.3.5.b",
+      "C01.definition.P032L022",
+      "C01.exercise.1.3.6.a",
+      "C01.exercise.1.3.6.b",
+      "C01.exercise.1.3.6.c",
+      "C01.exercise.1.3.6.d",
+      "C01.exercise.1.3.7",
+      "C01.exercise.1.3.8.a",
+      "C01.exercise.1.3.8.b",
+      "C01.exercise.1.3.8.c",
+      "C01.exercise.1.3.8.d",
+      "C01.exercise.1.3.9.a",
+      "C01.exercise.1.3.9.b",
+      "C01.definition.1.3.10",
+      "C01.exercise.1.3.10.a"
+    ],
+    "excluded_ids": [
+      "P032L001",
+      "P032L003",
+      "P032L008",
+      "P032L011",
+      "P032L014",
+      "P032L016",
+      "P032L018"
+    ]
+  },
+  "33": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed all rendered source text, diagrams and exercise subparts. Restored nonzero and nonempty-intersection glyphs, and recorded the nonempty-interval and sufficiently-large-index conventions explicitly.",
+    "source_text_sha256": "caf705643ea5aa842c70bb43f39907e6649585c51a1e16358f36e684d3e5e680",
+    "item_ids": [
+      "C01.exercise.1.3.10.b",
+      "C01.exercise.1.3.10.c",
+      "C01.exercise.P033L011",
+      "C01.exercise.1.3.11.a",
+      "C01.exercise.1.3.11.b",
+      "C01.exercise.1.3.11.c",
+      "C01.theorem.1.4.1",
+      "C01.theorem.P033L032"
+    ],
+    "excluded_ids": [
+      "P033L001",
+      "P033L003",
+      "P033L005",
+      "P033L023",
+      "P033L025",
+      "P033L027",
+      "P033L038",
+      "P033L041",
+      "P033L049",
+      "P033L052",
+      "P033L055",
+      "P033L062",
+      "P033L065",
+      "P033L068",
+      "P033L071",
+      "P033L074"
+    ]
+  },
+  "34": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed all rendered source text, diagrams and exercise subparts. Restored nonzero and nonempty-intersection glyphs, and recorded the nonempty-interval and sufficiently-large-index conventions explicitly.",
+    "source_text_sha256": "8ec728bf54a5577cf924c0b4b9aa21563834dc45850fc3215376657d7c0990b2",
+    "item_ids": [
+      "C01.theorem.P034L005",
+      "C01.theorem.P034L007",
+      "C01.theorem.1.4.2.i",
+      "C01.theorem.1.4.2.ii",
+      "C01.theorem.P034L022",
+      "C01.theorem.P034L033"
+    ],
+    "excluded_ids": [
+      "P034L001",
+      "P034L003",
+      "P034L005",
+      "P034L015",
+      "P034L022"
+    ]
+  },
+  "35": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed all rendered source text, diagrams and exercise subparts. Restored nonzero and nonempty-intersection glyphs, and recorded the nonempty-interval and sufficiently-large-index conventions explicitly.",
+    "source_text_sha256": "22be495aa9f6402f6eb403b849e10c92350f028c223ecadebe5c4951c7aad397",
+    "item_ids": [
+      "C01.theorem.1.4.3",
+      "C01.theorem.P035L054",
+      "C01.corollary.1.4.4"
+    ],
+    "excluded_ids": [
+      "P035L001",
+      "P035L003",
+      "P035L005",
+      "P035L011",
+      "P035L013",
+      "P035L017",
+      "P035L022",
+      "P035L025",
+      "P035L028",
+      "P035L031",
+      "P035L033",
+      "P035L036",
+      "P035L039",
+      "P035L041",
+      "P035L044",
+      "P035L050",
+      "P035L052",
+      "P035L057",
+      "P035L059",
+      "P035L065",
+      "P035L069",
+      "P035L072",
+      "P035L078"
+    ]
+  },
+  "36": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed all rendered source text, diagrams and exercise subparts. Restored nonzero and nonempty-intersection glyphs, and recorded the nonempty-interval and sufficiently-large-index conventions explicitly.",
+    "source_text_sha256": "1db0a4dcb63be791c1e57f68d687e79dd38dbd2ca7e13af59458b4f5a741bb85",
+    "item_ids": [
+      "C01.theorem.1.4.5",
+      "C01.definition.P036L010",
+      "C01.theorem.P036L011",
+      "C01.theorem.P036L019",
+      "C01.theorem.P036L058",
+      "C01.theorem.P036L061",
+      "C01.theorem.P036L077",
+      "C01.theorem.P036L082"
+    ],
+    "excluded_ids": [
+      "P036L001",
+      "P036L003",
+      "P036L005",
+      "P036L021",
+      "P036L052",
+      "P036L061"
+    ]
+  },
+  "37": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed all rendered source text, diagrams and exercise subparts. Restored nonzero and nonempty-intersection glyphs, and recorded the nonempty-interval and sufficiently-large-index conventions explicitly.",
+    "source_text_sha256": "a3af7b66c1928eb5dff2037b27463588a6bbf1b10775a0ee36d324a4cff09f5c",
+    "item_ids": [
+      "C01.exercise.1.4.1.a",
+      "C01.exercise.1.4.1.b",
+      "C01.exercise.1.4.1.c",
+      "C01.exercise.1.4.2",
+      "C01.exercise.1.4.3",
+      "C01.exercise.1.4.4",
+      "C01.exercise.1.4.5",
+      "C01.definition.P037L025",
+      "C01.exercise.1.4.6.a",
+      "C01.exercise.1.4.6.b",
+      "C01.exercise.1.4.6.c",
+      "C01.exercise.1.4.7",
+      "C01.exercise.1.4.8.a",
+      "C01.exercise.1.4.8.b",
+      "C01.exercise.1.4.8.c",
+      "C01.exercise.1.4.8.d"
+    ],
+    "excluded_ids": [
+      "P037L001",
+      "P037L003",
+      "P037L005",
+      "P037L017",
+      "P037L030",
+      "P037L044",
+      "P037L047"
+    ]
   }
 }
