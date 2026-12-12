@@ -47,3 +47,15 @@ Dirichlet's function is the indicator of the rational cast range. Absolute value
 and real distance reuse Mathlib. The discussion of contradiction, contrapositive
 proofs and equivalence is expressed directly in Prop, without syntax or proof
 objects. Example 1.2.7 uses PNat.recOn, preserving the initial index 1.
+
+Exercises 1.2.1-1.2.13: false proposed assertions are answered with explicit
+counterexamples, not asserted as theorems. The finite nested-set result uses
+Mathlib's compactness theorem for finite closed subsets of the reals. The
+infinite partition is given by fibers of a positive-natural pairing equivalence.
+The integer bijection composes standard Mathlib equivalences; its actual maps
+are available through that equivalence. Images and preimages use Set.image and
+Set.preimage. Negations are proved equivalent to formulas with reversed
+quantifiers and inequalities. The recursive sequence starts at one. Finite
+unions/intersections are indexed by positive naturals bounded by n; infinite
+De Morgan is proved separately, and positive-natural tails demonstrate that
+nonempty finite intersections do not imply a nonempty infinite intersection.

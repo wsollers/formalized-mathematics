@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 98,
-  "checked_constants_including_aliases": 195,
+  "checked_declarations": 144,
+  "checked_constants_including_aliases": 281,
   "axiom_dependencies": {
     "Abbott.UnderstandingAnalysis.Chapter01.theorem_P014L021": [
       "propext",
@@ -768,8 +768,388 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.SquareRootsThreeAndSixIrrational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.SquareRootFourCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.NoRationalPowerOfTwoEqualsThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.InfiniteNestedSetsCanHaveEmptyIntersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.FiniteNestedNonemptySetsHaveNonemptyIntersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.IncorrectDistributionCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_3_d": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.IntersectionAssociativity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_3_e": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.IntersectionDistributesOverUnion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.InfinitePartitionOfPositiveNaturals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.DeMorganIntersectionForward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.DeMorganIntersectionReverseAndEquality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.DeMorganUnionBothInclusions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.TriangleEqualityForSameSign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.TriangleInequalityBySquaring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_6_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.TriangleInequalityThroughTwoPoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_6_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.ReverseTriangleInequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.SquareImagesOfIntervals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.ImageIntersectionCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_7_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.ImageIntersectionInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_7_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.ImageUnionEquality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P025L026": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.InjectiveMeansDistinctImages": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_8_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.InjectiveNonsurjectivePositiveSuccessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_8_b": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.SurjectiveNoninjectivePositivePredecessor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_8_c": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsIntegersBijection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_9_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.SquarePreimagesOfIntervals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_10_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.StrictToleranceEquivalenceCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_10_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.StrictToleranceImplicationCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_10_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.NonStrictOrderByPositiveTolerances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_11_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.NegationAndTruthOfReciprocalSeparation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_11_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.NegationAndFalsityOfPositiveInfinitesimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_11_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.NegationAndTruthOfRationalDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P026L024": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.ExerciseRecursiveSequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_12_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.RecursiveSequenceLowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_12_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.RecursiveSequenceStrictlyDecreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_13_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.FiniteDeMorganLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_13_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.InfiniteDeMorganAndFiniteInductionCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Abbott.UnderstandingAnalysis.Chapter01.EvenNaturalsSubset": [
       "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.NaturalTailInfinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.SquareImageIcc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.PositivePredecessor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsIntegerEquivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.PositiveReciprocalSmall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter01.ExerciseSequenceRecurrence": [
+      "propext",
+      "Classical.choice",
       "Quot.sound"
     ],
     "Abbott.UnderstandingAnalysis.Chapter01.notation_P015L048": [],
@@ -801,16 +1181,27 @@
     "Abbott.UnderstandingAnalysis.Chapter01.theorem_P020L023": [],
     "Abbott.UnderstandingAnalysis.Chapter01.FunctionValueUnique": [],
     "Abbott.UnderstandingAnalysis.Chapter01.definition_P022L027": [],
-    "Abbott.UnderstandingAnalysis.Chapter01.IffMeansBothImplications": []
+    "Abbott.UnderstandingAnalysis.Chapter01.IffMeansBothImplications": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P025L016": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.ImageOfSet": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P025L027": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.SurjectiveMeansEveryValueAttained": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.definition_P025L035": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.PreimageOfSet": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_9_b": [],
+    "Abbott.UnderstandingAnalysis.Chapter01.PreimagePreservesIntersectionAndUnion": []
   },
   "lean_source_sha256": {
+    "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean": "272473bfc3b6e0f666d965113e0e000fe8796f3289dd7c0cb471be6b9f27b64c",
+    "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean": "ae7924ee24d9fadb78dc4a391788afb5f730a93f278a6b5a0144dca5f84e0562",
+    "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean": "645022c138c7782e1756407036fa6f3f63b58a014e372af3ef542bc597d81690",
     "Abbott/UnderstandingAnalysis/Chapter01/FunctionsAndLogic.lean": "b0826282e466201a0ce0110c5691eaffafd8b971f9b753ce11d118f54a773390",
     "Abbott/UnderstandingAnalysis/Chapter01/NumberSystems.lean": "88ee022f5bd5cf5d9daf92be216b5f622803853222eabdcb32a67b2fa0a78599",
     "Abbott/UnderstandingAnalysis/Chapter01/Opening.lean": "9104baee7599c0475e3bc2630bd9eb138a9b650a91438e4e758550dbda5cf588",
     "Abbott/UnderstandingAnalysis/Chapter01/Sets.lean": "9d21be9b0c403ccdd267e5b5af3ccba4c9d6565ba39e6a6e6584cded41bbd343",
-    "Abbott/UnderstandingAnalysis.lean": "1edcb7ebcd5b8847c572b450c29e220056be0eff646ab1f5a04931a96986d0fe",
+    "Abbott/UnderstandingAnalysis.lean": "41f7ef4dbcf8b1772e788b0e466984ec3a5e755f86cf97cea284cec7320af08b",
     "Abbott.lean": "87635522c8b1cd5ddd213cbaccdb9065e640b3ba7fd604aaa2667fedf36987ff"
   },
-  "scope": "Section 1.1 and section 1.2 exposition through Example 1.2.7: 97 verified source items plus one supporting bridge. Section 1.2 exercises and later material remain incomplete.",
-  "manifest_sha256": "5c8accb167251635efbc430db79742aa77a16b0a4b438acc27685c8ec300185c"
+  "scope": "Sections 1.1 and 1.2 including exercises 1.2.1-1.2.13: 137 verified source items and seven supporting declarations. Section 1.3 and later material remain incomplete.",
+  "manifest_sha256": "16820cf73aa04b579ce1970135f276b55cdcb23d79da4311b08b231120eccfab"
 }

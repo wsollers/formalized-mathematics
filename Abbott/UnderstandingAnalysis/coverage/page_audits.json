@@ -282,9 +282,92 @@
     ]
   },
   "24": {
-    "status": "in-progress",
+    "status": "complete",
     "method": "image-reviewed",
-    "scope_note": "Reviewed the continuation of Example 1.2.7 and pre-exercise discussion. Exercises starting at line 20 remain to be inventoried and formalized; this page is not complete.",
-    "source_text_sha256": "65aeda6a2d725b4a756713e6b18b13eeb0b505309b71fb1a56e5a86412ed9c28"
+    "scope_note": "Reviewed the entire rendered page, all exercise subparts, definitions, displayed formulas, and the distinction between finite induction and an infinite intersection. Restored exponent and not-equal glyphs from the image.",
+    "source_text_sha256": "65aeda6a2d725b4a756713e6b18b13eeb0b505309b71fb1a56e5a86412ed9c28",
+    "item_ids": [
+      "C01.exercise.1.2.1.a",
+      "C01.exercise.1.2.1.b",
+      "C01.exercise.1.2.2",
+      "C01.exercise.1.2.3.a",
+      "C01.exercise.1.2.3.b",
+      "C01.exercise.1.2.3.c",
+      "C01.exercise.1.2.3.d",
+      "C01.exercise.1.2.3.e",
+      "C01.exercise.1.2.4",
+      "C01.exercise.1.2.5.a"
+    ],
+    "excluded_ids": [
+      "P024L001",
+      "P024L003",
+      "P024L005",
+      "P024L018"
+    ]
+  },
+  "25": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the entire rendered page, all exercise subparts, definitions, displayed formulas, and the distinction between finite induction and an infinite intersection. Restored exponent and not-equal glyphs from the image.",
+    "source_text_sha256": "00a16a6ab2c1e25edf15d09563a27dec2a8cd5445988352ae6691e2ff5d58e10",
+    "item_ids": [
+      "C01.exercise.1.2.5.b",
+      "C01.exercise.1.2.5.c",
+      "C01.exercise.1.2.6.a",
+      "C01.exercise.1.2.6.b",
+      "C01.exercise.1.2.6.c",
+      "C01.exercise.1.2.6.d",
+      "C01.definition.P025L016",
+      "C01.exercise.1.2.7.a",
+      "C01.exercise.1.2.7.b",
+      "C01.exercise.1.2.7.c",
+      "C01.exercise.1.2.7.d",
+      "C01.definition.P025L026",
+      "C01.definition.P025L027",
+      "C01.exercise.1.2.8.a",
+      "C01.exercise.1.2.8.b",
+      "C01.exercise.1.2.8.c",
+      "C01.definition.P025L035",
+      "C01.exercise.1.2.9.a"
+    ],
+    "excluded_ids": [
+      "P025L001",
+      "P025L003",
+      "P025L005"
+    ]
+  },
+  "26": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the entire rendered page, all exercise subparts, definitions, displayed formulas, and the distinction between finite induction and an infinite intersection. Restored exponent and not-equal glyphs from the image.",
+    "source_text_sha256": "316fa1158deb1f2f8983f277301fd4c05a52ae5c60152ff523a635d6fc61c1d6",
+    "item_ids": [
+      "C01.exercise.1.2.9.b",
+      "C01.exercise.1.2.10.a",
+      "C01.exercise.1.2.10.b",
+      "C01.exercise.1.2.10.c",
+      "C01.exercise.1.2.11.a",
+      "C01.exercise.1.2.11.b",
+      "C01.exercise.1.2.11.c",
+      "C01.definition.P026L024",
+      "C01.exercise.1.2.12.a",
+      "C01.exercise.1.2.12.b",
+      "C01.exercise.1.2.13.a",
+      "C01.exercise.1.2.13.b"
+    ],
+    "excluded_ids": [
+      "P026L001",
+      "P026L003",
+      "P026L005",
+      "P026L033",
+      "P026L039",
+      "P026L041",
+      "P026L043",
+      "P026L045",
+      "P026L047",
+      "P026L050",
+      "P026L052",
+      "P026L054"
+    ]
   }
 }

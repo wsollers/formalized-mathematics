@@ -224,21 +224,21 @@
       "printed_page": "11",
       "source_text_sha256": "65aeda6a2d725b4a756713e6b18b13eeb0b505309b71fb1a56e5a86412ed9c28",
       "line_count": 45,
-      "unnumbered_review": "in-progress"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 25,
       "printed_page": "12",
       "source_text_sha256": "00a16a6ab2c1e25edf15d09563a27dec2a8cd5445988352ae6691e2ff5d58e10",
       "line_count": 39,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 26,
       "printed_page": "13",
       "source_text_sha256": "316fa1158deb1f2f8983f277301fd4c05a52ae5c60152ff523a635d6fc61c1d6",
       "line_count": 61,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 27,
@@ -74648,308 +74648,908 @@
       "representation_note": "Use PNat.recOn with x_1=1; no index shift to zero. Real division and the sequence are noncomputable definitions, with kernel-checked recurrence and induction proofs."
     },
     {
-      "id": "P024L018",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.1.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 24,
         "printed_page": "11",
-        "line_start": 18,
-        "line_end": 44
+        "line_start": 20,
+        "line_end": 22
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.1.a",
+      "summary": "The square roots of three and six are irrational.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_1_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareRootsThreeAndSixIrrational",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P025L001",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.1.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 25,
-        "printed_page": "12",
-        "line_start": 1,
-        "line_end": 1
+        "pdf_page": 24,
+        "printed_page": "11",
+        "line_start": 23,
+        "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.1.b",
+      "summary": "The square root of four is two; the reduced pair (2,1) solves the square equation without an even denominator.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_1_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareRootFourCounterexample",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P025L003",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.2",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 25,
-        "printed_page": "12",
-        "line_start": 3,
-        "line_end": 3
+        "pdf_page": 24,
+        "printed_page": "11",
+        "line_start": 25,
+        "line_end": 25
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.2",
+      "summary": "No rational exponent r satisfies 2 raised to r equals 3.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_2",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NoRationalPowerOfTwoEqualsThree",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P025L005",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.3.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 25,
-        "printed_page": "12",
-        "line_start": 5,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P026L001",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 26,
-        "printed_page": "13",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P026L003",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 26,
-        "printed_page": "13",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P026L005",
-      "kind": "source-candidate",
-      "chapter": 1,
-      "source": {
-        "source_id": "SRC-000367",
-        "pdf_page": 26,
-        "printed_page": "13",
-        "line_start": 5,
+        "pdf_page": 24,
+        "printed_page": "11",
+        "line_start": 29,
         "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.3.a",
+      "summary": "Infinite decreasing sets may have empty intersection: positive-natural tails give a counterexample.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_3_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.InfiniteNestedSetsCanHaveEmptyIntersection",
+      "dependencies": [
+        "bridge.NaturalTailInfinite",
+        "C01.example.P019L024",
+        "C01.example.P019L058"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P026L033",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.3.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 26,
-        "printed_page": "13",
-        "line_start": 33,
+        "pdf_page": 24,
+        "printed_page": "11",
+        "line_start": 32,
+        "line_end": 34
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.3.b",
+      "summary": "A decreasing sequence of finite nonempty sets of reals has finite nonempty intersection.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_3_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FiniteNestedNonemptySetsHaveNonemptyIntersection",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.3.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 24,
+        "printed_page": "11",
+        "line_start": 35,
+        "line_end": 35
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.3.c",
+      "summary": "The proposed intersection/union identity is false, as shown by two empty sets and a singleton.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_3_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IncorrectDistributionCounterexample",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.3.d",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 24,
+        "printed_page": "11",
+        "line_start": 36,
         "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.3.d",
+      "summary": "Intersection is associative.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_3_d",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntersectionAssociativity",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P026L039",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.3.e",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 26,
-        "printed_page": "13",
-        "line_start": 39,
-        "line_end": 39
+        "pdf_page": 24,
+        "printed_page": "11",
+        "line_start": 37,
+        "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.3.e",
+      "summary": "Intersection distributes over union.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_3_e",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.IntersectionDistributesOverUnion",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P026L041",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.4",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 26,
-        "printed_page": "13",
-        "line_start": 41,
+        "pdf_page": 24,
+        "printed_page": "11",
+        "line_start": 38,
         "line_end": 41
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.4",
+      "summary": "There is a positive-natural indexed partition of the positive naturals into infinite pairwise disjoint sets.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_4",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.InfinitePartitionOfPositiveNaturals",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P026L043",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.5.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
-        "pdf_page": 26,
-        "printed_page": "13",
+        "pdf_page": 24,
+        "printed_page": "11",
         "line_start": 43,
-        "line_end": 43
+        "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.5.a",
+      "summary": "The complement of an intersection is contained in the union of complements.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_5_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DeMorganIntersectionForward",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P026L045",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.5.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 5,
+        "line_end": 6
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.5.b",
+      "summary": "The reverse inclusion gives the complement-of-intersection equality.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_5_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DeMorganIntersectionReverseAndEquality",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.5.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 7,
+        "line_end": 7
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.5.c",
+      "summary": "Both inclusions give the complement-of-union equality.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_5_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.DeMorganUnionBothInclusions",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.6.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 8,
+        "line_end": 9
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.6.a",
+      "summary": "The triangle inequality is equality when the two reals have the same sign.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_6_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.TriangleEqualityForSameSign",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.6.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 10,
+        "line_end": 11
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.6.b",
+      "summary": "The squared triangle inequality implies the triangle inequality for arbitrary real numbers.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_6_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.TriangleInequalityBySquaring",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.6.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 12,
+        "line_end": 12
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.6.c",
+      "summary": "The absolute difference is bounded by a path through two intermediate real points.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_6_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.TriangleInequalityThroughTwoPoints",
+      "dependencies": [
+        "C01.theorem.P021L032"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.6.d",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 13,
+        "line_end": 14
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.6.d",
+      "summary": "The reverse triangle inequality holds for reals.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_6_d",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ReverseTriangleInequality",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.definition.P025L016",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 15,
+        "line_end": 16
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The image of a set under a function consists of its attained values.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P025L016",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ImageOfSet",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.7.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 17,
+        "line_end": 19
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.7.a",
+      "summary": "Squaring maps [0,2] to [0,4] and [1,4] to [1,16], and preserves their intersection and union.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_7_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquareImagesOfIntervals",
+      "dependencies": [
+        "bridge.SquareImageIcc"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.7.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 20,
+        "line_end": 20
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.7.b",
+      "summary": "The singletons {-1} and {1} show that images need not preserve intersection.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_7_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ImageIntersectionCounterexample",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.7.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 21,
+        "line_end": 22
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.7.c",
+      "summary": "The image of an intersection is contained in the intersection of images.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_7_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ImageIntersectionInclusion",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.7.d",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 23,
+        "line_end": 24
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.7.d",
+      "summary": "Images preserve unions.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_7_d",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ImageUnionEquality",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.definition.P025L026",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 25,
+        "line_end": 27
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Injectivity is equivalent to distinct inputs having distinct outputs.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P025L026",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.InjectiveMeansDistinctImages",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.definition.P025L027",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 27,
+        "line_end": 28
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Surjectivity means each codomain value is attained.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P025L027",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SurjectiveMeansEveryValueAttained",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.8.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 30,
+        "line_end": 30
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.8.a",
+      "summary": "Successor on the positive naturals is injective but not surjective.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_8_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.InjectiveNonsurjectivePositiveSuccessor",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.8.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 31,
+        "line_end": 31
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.8.b",
+      "summary": "Predecessor clamped at one is surjective but not injective on the positive naturals.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_8_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SurjectiveNoninjectivePositivePredecessor",
+      "dependencies": [
+        "bridge.PositivePredecessor"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.8.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 32,
+        "line_end": 32
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.8.c",
+      "summary": "The positive naturals admit a bijection with the integers.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_8_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsIntegersBijection",
+      "dependencies": [
+        "bridge.PositiveNaturalsIntegerEquivalence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.definition.P025L035",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 33,
+        "line_end": 35
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "The preimage consists of inputs whose values belong to the given set.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P025L035",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PreimageOfSet",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.9.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 25,
+        "printed_page": "12",
+        "line_start": 36,
+        "line_end": 38
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.9.a",
+      "summary": "The square preimages of [0,4] and [-1,1] are [-2,2] and [-1,1], and preimages preserve their intersection and union.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_9_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.SquarePreimagesOfIntervals",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.9.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 26,
         "printed_page": "13",
-        "line_start": 45,
-        "line_end": 45
+        "line_start": 5,
+        "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.9.b",
+      "summary": "Arbitrary preimages preserve intersections and unions.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_9_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.PreimagePreservesIntersectionAndUnion",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P026L047",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.10.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 26,
         "printed_page": "13",
-        "line_start": 47,
-        "line_end": 47
+        "line_start": 12,
+        "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.10.a",
+      "summary": "Equal real numbers refute the proposed strict-order equivalence with positive tolerances.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_10_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.StrictToleranceEquivalenceCounterexample",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P026L050",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.10.b",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 26,
         "printed_page": "13",
-        "line_start": 50,
-        "line_end": 50
+        "line_start": 13,
+        "line_end": 13
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.10.b",
+      "summary": "Equal real numbers refute the proposed implication from positive tolerances to strict order.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_10_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.StrictToleranceImplicationCounterexample",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P026L052",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.10.c",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 26,
         "printed_page": "13",
-        "line_start": 52,
-        "line_end": 52
+        "line_start": 14,
+        "line_end": 14
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.10.c",
+      "summary": "Non-strict real order is equivalent to strict order after every positive tolerance.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_10_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NonStrictOrderByPositiveTolerances",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
-      "id": "P026L054",
-      "kind": "source-candidate",
+      "id": "C01.exercise.1.2.11.a",
+      "kind": "exercise",
       "chapter": 1,
       "source": {
         "source_id": "SRC-000367",
         "pdf_page": 26,
         "printed_page": "13",
-        "line_start": 54,
+        "line_start": 20,
+        "line_end": 21
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.11.a",
+      "summary": "Negate reciprocal separation by reversing the quantifiers and inequality, and prove the original statement.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_11_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NegationAndTruthOfReciprocalSeparation",
+      "dependencies": [
+        "bridge.PositiveReciprocalSmall"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.11.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 26,
+        "printed_page": "13",
+        "line_start": 22,
+        "line_end": 22
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.11.b",
+      "summary": "Negate the existence of a positive real below every positive-natural reciprocal, and prove that negation.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_11_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NegationAndFalsityOfPositiveInfinitesimal",
+      "dependencies": [
+        "bridge.PositiveReciprocalSmall"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.11.c",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 26,
+        "printed_page": "13",
+        "line_start": 23,
+        "line_end": 23
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.11.c",
+      "summary": "Negate rational density using a disjunction of non-strict inequalities, and prove rational density.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_11_c",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.NegationAndTruthOfRationalDensity",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.definition.P026L024",
+      "kind": "definition",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 26,
+        "printed_page": "13",
+        "line_start": 24,
+        "line_end": 24
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": null,
+      "summary": "Define the positive-index sequence with y_1=6 and y_(n+1)=(2*y_n-6)/3.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.definition_P026L024",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.ExerciseRecursiveSequence",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.12.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 26,
+        "printed_page": "13",
+        "line_start": 25,
+        "line_end": 25
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.12.a",
+      "summary": "Every term of the recursive sequence is greater than -6.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_12_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RecursiveSequenceLowerBound",
+      "dependencies": [
+        "C01.definition.P026L024",
+        "bridge.ExerciseSequenceRecurrence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.12.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 26,
+        "printed_page": "13",
+        "line_start": 26,
+        "line_end": 27
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.12.b",
+      "summary": "The recursive sequence is strictly decreasing.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_12_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.RecursiveSequenceStrictlyDecreasing",
+      "dependencies": [
+        "C01.exercise.1.2.12.a",
+        "bridge.ExerciseSequenceRecurrence"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.13.a",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 26,
+        "printed_page": "13",
+        "line_start": 30,
+        "line_end": 34
+      },
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.13.a",
+      "summary": "The complement of a finite union is the intersection of the complements.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_13_a",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.FiniteDeMorganLaw",
+      "dependencies": [],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
+    },
+    {
+      "id": "C01.exercise.1.2.13.b",
+      "kind": "exercise",
+      "chapter": 1,
+      "source": {
+        "source_id": "SRC-000367",
+        "pdf_page": 26,
+        "printed_page": "13",
+        "line_start": 35,
         "line_end": 60
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "status": "verified",
+      "source_review": "image-reviewed",
+      "original_identifier": "Exercise 1.2.13.b",
+      "summary": "Infinite De Morgan holds, but positive-natural tails show why nonempty finite initial intersections do not imply nonempty infinite intersection.",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.exercise_1_2_13_b",
+      "readable_alias": "Abbott.UnderstandingAnalysis.Chapter01.InfiniteDeMorganAndFiniteInductionCounterexample",
+      "dependencies": [
+        "C01.example.P019L058"
+      ],
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "mathlib_reference": null,
+      "representation_note": "Ordinary Lean/Mathlib statement. Natural indices start at one. False proposed assertions are answered by explicit counterexamples; quantified negations use Lean logic directly. Generic set identities specialize to the source real domain."
     },
     {
       "id": "P027L001",
@@ -143730,6 +144330,147 @@
       "covered_by": [
         "C01.example.P023L035"
       ]
+    },
+    "P024L018": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.1.a",
+        "C01.exercise.1.2.1.b",
+        "C01.exercise.1.2.2",
+        "C01.exercise.1.2.3.a",
+        "C01.exercise.1.2.3.b",
+        "C01.exercise.1.2.3.c",
+        "C01.exercise.1.2.3.d",
+        "C01.exercise.1.2.3.e",
+        "C01.exercise.1.2.4",
+        "C01.exercise.1.2.5.a"
+      ]
+    },
+    "P025L001": {
+      "reason": "Running header, page number, or exercise instructions without an independent mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P025L003": {
+      "reason": "Running header, page number, or exercise instructions without an independent mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P025L005": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.5.b",
+        "C01.exercise.1.2.5.c",
+        "C01.exercise.1.2.6.a",
+        "C01.exercise.1.2.6.b",
+        "C01.exercise.1.2.6.c",
+        "C01.exercise.1.2.6.d",
+        "C01.definition.P025L016",
+        "C01.exercise.1.2.7.a",
+        "C01.exercise.1.2.7.b",
+        "C01.exercise.1.2.7.c",
+        "C01.exercise.1.2.7.d",
+        "C01.definition.P025L026",
+        "C01.definition.P025L027",
+        "C01.exercise.1.2.8.a",
+        "C01.exercise.1.2.8.b",
+        "C01.exercise.1.2.8.c",
+        "C01.definition.P025L035",
+        "C01.exercise.1.2.9.a"
+      ]
+    },
+    "P026L001": {
+      "reason": "Running header, page number, or exercise instructions without an independent mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P026L003": {
+      "reason": "Running header, page number, or exercise instructions without an independent mathematical assertion.",
+      "source_review": "image-reviewed",
+      "covered_by": []
+    },
+    "P026L005": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.9.b",
+        "C01.exercise.1.2.10.a",
+        "C01.exercise.1.2.10.b",
+        "C01.exercise.1.2.10.c",
+        "C01.exercise.1.2.11.a",
+        "C01.exercise.1.2.11.b",
+        "C01.exercise.1.2.11.c",
+        "C01.definition.P026L024",
+        "C01.exercise.1.2.12.a",
+        "C01.exercise.1.2.12.b",
+        "C01.exercise.1.2.13.a"
+      ]
+    },
+    "P026L033": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.13.a",
+        "C01.exercise.1.2.13.b"
+      ]
+    },
+    "P026L039": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.13.b"
+      ]
+    },
+    "P026L041": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.13.b"
+      ]
+    },
+    "P026L043": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.13.b"
+      ]
+    },
+    "P026L045": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.13.b"
+      ]
+    },
+    "P026L047": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.13.b"
+      ]
+    },
+    "P026L050": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.13.b"
+      ]
+    },
+    "P026L052": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.13.b"
+      ]
+    },
+    "P026L054": {
+      "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+      "source_review": "image-reviewed",
+      "covered_by": [
+        "C01.exercise.1.2.13.b"
+      ]
     }
   },
   "page_audits": {
@@ -144016,10 +144757,93 @@
       ]
     },
     "24": {
-      "status": "in-progress",
+      "status": "complete",
       "method": "image-reviewed",
-      "scope_note": "Reviewed the continuation of Example 1.2.7 and pre-exercise discussion. Exercises starting at line 20 remain to be inventoried and formalized; this page is not complete.",
-      "source_text_sha256": "65aeda6a2d725b4a756713e6b18b13eeb0b505309b71fb1a56e5a86412ed9c28"
+      "scope_note": "Reviewed the entire rendered page, all exercise subparts, definitions, displayed formulas, and the distinction between finite induction and an infinite intersection. Restored exponent and not-equal glyphs from the image.",
+      "source_text_sha256": "65aeda6a2d725b4a756713e6b18b13eeb0b505309b71fb1a56e5a86412ed9c28",
+      "item_ids": [
+        "C01.exercise.1.2.1.a",
+        "C01.exercise.1.2.1.b",
+        "C01.exercise.1.2.2",
+        "C01.exercise.1.2.3.a",
+        "C01.exercise.1.2.3.b",
+        "C01.exercise.1.2.3.c",
+        "C01.exercise.1.2.3.d",
+        "C01.exercise.1.2.3.e",
+        "C01.exercise.1.2.4",
+        "C01.exercise.1.2.5.a"
+      ],
+      "excluded_ids": [
+        "P024L001",
+        "P024L003",
+        "P024L005",
+        "P024L018"
+      ]
+    },
+    "25": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed the entire rendered page, all exercise subparts, definitions, displayed formulas, and the distinction between finite induction and an infinite intersection. Restored exponent and not-equal glyphs from the image.",
+      "source_text_sha256": "00a16a6ab2c1e25edf15d09563a27dec2a8cd5445988352ae6691e2ff5d58e10",
+      "item_ids": [
+        "C01.exercise.1.2.5.b",
+        "C01.exercise.1.2.5.c",
+        "C01.exercise.1.2.6.a",
+        "C01.exercise.1.2.6.b",
+        "C01.exercise.1.2.6.c",
+        "C01.exercise.1.2.6.d",
+        "C01.definition.P025L016",
+        "C01.exercise.1.2.7.a",
+        "C01.exercise.1.2.7.b",
+        "C01.exercise.1.2.7.c",
+        "C01.exercise.1.2.7.d",
+        "C01.definition.P025L026",
+        "C01.definition.P025L027",
+        "C01.exercise.1.2.8.a",
+        "C01.exercise.1.2.8.b",
+        "C01.exercise.1.2.8.c",
+        "C01.definition.P025L035",
+        "C01.exercise.1.2.9.a"
+      ],
+      "excluded_ids": [
+        "P025L001",
+        "P025L003",
+        "P025L005"
+      ]
+    },
+    "26": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "scope_note": "Reviewed the entire rendered page, all exercise subparts, definitions, displayed formulas, and the distinction between finite induction and an infinite intersection. Restored exponent and not-equal glyphs from the image.",
+      "source_text_sha256": "316fa1158deb1f2f8983f277301fd4c05a52ae5c60152ff523a635d6fc61c1d6",
+      "item_ids": [
+        "C01.exercise.1.2.9.b",
+        "C01.exercise.1.2.10.a",
+        "C01.exercise.1.2.10.b",
+        "C01.exercise.1.2.10.c",
+        "C01.exercise.1.2.11.a",
+        "C01.exercise.1.2.11.b",
+        "C01.exercise.1.2.11.c",
+        "C01.definition.P026L024",
+        "C01.exercise.1.2.12.a",
+        "C01.exercise.1.2.12.b",
+        "C01.exercise.1.2.13.a",
+        "C01.exercise.1.2.13.b"
+      ],
+      "excluded_ids": [
+        "P026L001",
+        "P026L003",
+        "P026L005",
+        "P026L033",
+        "P026L039",
+        "P026L041",
+        "P026L043",
+        "P026L045",
+        "P026L047",
+        "P026L050",
+        "P026L052",
+        "P026L054"
+      ]
     }
   },
   "supporting_declarations": [
@@ -144033,6 +144857,64 @@
       "dependencies": [
         "C01.example.1.2.1.i",
         "C01.example.1.2.1.ii"
+      ]
+    },
+    {
+      "id": "bridge.NaturalTailInfinite",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.NaturalTailInfinite",
+      "readable_alias": null,
+      "purpose": "Every positive-natural tail contains an injective range of positive naturals.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+      "status": "verified",
+      "dependencies": [
+        "C01.example.1.2.2"
+      ]
+    },
+    {
+      "id": "bridge.SquareImageIcc",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SquareImageIcc",
+      "readable_alias": null,
+      "purpose": "Squaring maps a nonnegative closed interval to the interval of squared endpoints.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PositivePredecessor",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositivePredecessor",
+      "readable_alias": null,
+      "purpose": "Explicit positive-natural predecessor with its value clamped at one.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PositiveNaturalsIntegerEquivalence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsIntegerEquivalence",
+      "readable_alias": null,
+      "purpose": "Compose the standard positive-natural/natural and integer/natural equivalences.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.PositiveReciprocalSmall",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositiveReciprocalSmall",
+      "readable_alias": null,
+      "purpose": "A positive-natural reciprocal is smaller than any given positive real.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "status": "verified",
+      "dependencies": []
+    },
+    {
+      "id": "bridge.ExerciseSequenceRecurrence",
+      "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.ExerciseSequenceRecurrence",
+      "readable_alias": null,
+      "purpose": "The recursive definition has the stated successor equation.",
+      "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+      "status": "verified",
+      "dependencies": [
+        "C01.definition.P026L024"
       ]
     }
   ],
@@ -144078,6 +144960,18 @@
       "status": "resolved",
       "issue": "The prose introduces multiplication and division, but the displayed second absolute-value property is the triangle inequality for addition.",
       "resolution": "Formalize both displayed properties faithfully: multiplicativity and the triangle inequality. Do not replace the second formula with a quotient formula."
+    },
+    {
+      "id": "section12-exercise-extraction",
+      "status": "resolved",
+      "issue": "Extraction loses the exponent in 2^r=3 and not-equal marks in pairwise disjointness, image intersections, injectivity and the finite-intersection example.",
+      "resolution": "Read rendered PDF pages 24-26. Preserve the rational exponent, distinctness hypotheses, unequal images, and nonempty finite intersections."
+    },
+    {
+      "id": "section12-false-exercise-proposals",
+      "status": "resolved",
+      "issue": "Exercises 1.2.3 and 1.2.10 ask readers to assess proposed assertions, some of which are false.",
+      "resolution": "Formalize true counterexample statements for 1.2.3(a,c) and 1.2.10(a,b); do not assert the false proposals. Infinite tails have empty intersection; equal reals refute strict-order conclusions."
     }
   ]
 }

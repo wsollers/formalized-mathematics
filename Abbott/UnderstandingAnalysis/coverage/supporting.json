@@ -10,5 +10,63 @@
       "C01.example.1.2.1.i",
       "C01.example.1.2.1.ii"
     ]
+  },
+  {
+    "id": "bridge.NaturalTailInfinite",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.NaturalTailInfinite",
+    "readable_alias": null,
+    "purpose": "Every positive-natural tail contains an injective range of positive naturals.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12A.lean",
+    "status": "verified",
+    "dependencies": [
+      "C01.example.1.2.2"
+    ]
+  },
+  {
+    "id": "bridge.SquareImageIcc",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.SquareImageIcc",
+    "readable_alias": null,
+    "purpose": "Squaring maps a nonnegative closed interval to the interval of squared endpoints.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositivePredecessor",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositivePredecessor",
+    "readable_alias": null,
+    "purpose": "Explicit positive-natural predecessor with its value clamped at one.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveNaturalsIntegerEquivalence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalsIntegerEquivalence",
+    "readable_alias": null,
+    "purpose": "Compose the standard positive-natural/natural and integer/natural equivalences.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12B.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveReciprocalSmall",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.PositiveReciprocalSmall",
+    "readable_alias": null,
+    "purpose": "A positive-natural reciprocal is smaller than any given positive real.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ExerciseSequenceRecurrence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter01.ExerciseSequenceRecurrence",
+    "readable_alias": null,
+    "purpose": "The recursive definition has the stated successor equation.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter01/Exercises12C.lean",
+    "status": "verified",
+    "dependencies": [
+      "C01.definition.P026L024"
+    ]
   }
 ]

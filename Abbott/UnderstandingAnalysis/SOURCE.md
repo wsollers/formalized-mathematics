@@ -37,8 +37,10 @@ page audits are complete, including the proof continuation, figures, examples
 and unnumbered assertions. Further review is tracked below. No full-book
 inventory or completion claim is supported at this checkpoint.
 
-The section 1.2 exposition on PDF 18-23 (printed 5-10) is now image-reviewed
-in full. The pre-exercise continuation on PDF 24 (printed 11) is reviewed,
-but that page remains in progress because the exercises have not been classified.
+Section 1.2, including every exercise subpart, is image-reviewed on PDF 18-26
+(printed 5-13). All of these page audits are complete. Exercises 1.2.1-1.2.13
+include four set/function definitions and the recursive-sequence definition.
 Text extraction loses not-equal and nonmembership glyphs in several places;
 the formal statements follow the rendered source pages.
+The exercise images also restore the exponent in 2^r=3 and the nonempty
+finite-intersection condition at the end of Exercise 1.2.13.

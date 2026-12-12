@@ -604,5 +604,146 @@
     "covered_by": [
       "C01.example.P023L035"
     ]
+  },
+  "P024L018": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.1.a",
+      "C01.exercise.1.2.1.b",
+      "C01.exercise.1.2.2",
+      "C01.exercise.1.2.3.a",
+      "C01.exercise.1.2.3.b",
+      "C01.exercise.1.2.3.c",
+      "C01.exercise.1.2.3.d",
+      "C01.exercise.1.2.3.e",
+      "C01.exercise.1.2.4",
+      "C01.exercise.1.2.5.a"
+    ]
+  },
+  "P025L001": {
+    "reason": "Running header, page number, or exercise instructions without an independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P025L003": {
+    "reason": "Running header, page number, or exercise instructions without an independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P025L005": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.5.b",
+      "C01.exercise.1.2.5.c",
+      "C01.exercise.1.2.6.a",
+      "C01.exercise.1.2.6.b",
+      "C01.exercise.1.2.6.c",
+      "C01.exercise.1.2.6.d",
+      "C01.definition.P025L016",
+      "C01.exercise.1.2.7.a",
+      "C01.exercise.1.2.7.b",
+      "C01.exercise.1.2.7.c",
+      "C01.exercise.1.2.7.d",
+      "C01.definition.P025L026",
+      "C01.definition.P025L027",
+      "C01.exercise.1.2.8.a",
+      "C01.exercise.1.2.8.b",
+      "C01.exercise.1.2.8.c",
+      "C01.definition.P025L035",
+      "C01.exercise.1.2.9.a"
+    ]
+  },
+  "P026L001": {
+    "reason": "Running header, page number, or exercise instructions without an independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P026L003": {
+    "reason": "Running header, page number, or exercise instructions without an independent mathematical assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P026L005": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.9.b",
+      "C01.exercise.1.2.10.a",
+      "C01.exercise.1.2.10.b",
+      "C01.exercise.1.2.10.c",
+      "C01.exercise.1.2.11.a",
+      "C01.exercise.1.2.11.b",
+      "C01.exercise.1.2.11.c",
+      "C01.definition.P026L024",
+      "C01.exercise.1.2.12.a",
+      "C01.exercise.1.2.12.b",
+      "C01.exercise.1.2.13.a"
+    ]
+  },
+  "P026L033": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.13.a",
+      "C01.exercise.1.2.13.b"
+    ]
+  },
+  "P026L039": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.13.b"
+    ]
+  },
+  "P026L041": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.13.b"
+    ]
+  },
+  "P026L043": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.13.b"
+    ]
+  },
+  "P026L045": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.13.b"
+    ]
+  },
+  "P026L047": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.13.b"
+    ]
+  },
+  "P026L050": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.13.b"
+    ]
+  },
+  "P026L052": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.13.b"
+    ]
+  },
+  "P026L054": {
+    "reason": "Exercise block decomposed into source-reviewed definitions and all requested subparts; instructions and explanatory proof-method prose are accounted for by those items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C01.exercise.1.2.13.b"
+    ]
   }
 }

@@ -40,5 +40,17 @@
     "status": "resolved",
     "issue": "The prose introduces multiplication and division, but the displayed second absolute-value property is the triangle inequality for addition.",
     "resolution": "Formalize both displayed properties faithfully: multiplicativity and the triangle inequality. Do not replace the second formula with a quotient formula."
+  },
+  {
+    "id": "section12-exercise-extraction",
+    "status": "resolved",
+    "issue": "Extraction loses the exponent in 2^r=3 and not-equal marks in pairwise disjointness, image intersections, injectivity and the finite-intersection example.",
+    "resolution": "Read rendered PDF pages 24-26. Preserve the rational exponent, distinctness hypotheses, unequal images, and nonempty finite intersections."
+  },
+  {
+    "id": "section12-false-exercise-proposals",
+    "status": "resolved",
+    "issue": "Exercises 1.2.3 and 1.2.10 ask readers to assess proposed assertions, some of which are false.",
+    "resolution": "Formalize true counterexample statements for 1.2.3(a,c) and 1.2.10(a,b); do not assert the false proposals. Infinite tails have empty intersection; equal reals refute strict-order conclusions."
   }
 ]
