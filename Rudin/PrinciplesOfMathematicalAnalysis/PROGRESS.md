@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-11. Source-ordered work reaches the end of **Chapter 1 Exercise 20**,
-with **323 verified source declarations**, **56 verified supporting lemmas**,
-and their **379 verified direct aliases**. Three disputed source passages remain
+Updated 2026-12-12. Source-ordered work reaches **Chapter 2 Theorem 2.35**,
+with **469 verified source declarations**, **75 verified supporting lemmas**,
+and their **544 verified direct aliases**. Three disputed source passages remain
 inventoried and unverified. No full-book inventory or proof-completion claim
 is made.
 
@@ -17,20 +17,20 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 32 (PDF 1–32) |
+| Fully image-audited pages | 46 (PDF 1–46) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 323 |
+| Verified source declarations | 469 |
 | Inventoried disputed source statements | 3 |
-| Direct aliases checked | 379 |
-| Verified supporting declarations counted separately | 56 |
-| Remaining unreviewed OCR paragraph candidates | 5,257 |
-| Reviewed candidate dispositions | 395 |
+| Direct aliases checked | 544 |
+| Verified supporting declarations counted separately | 75 |
+| Remaining unreviewed OCR paragraph candidates | 5,013 |
+| Reviewed candidate dispositions | 639 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-323 verified entries include definitions, examples, identities, claims,
+469 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -91,7 +91,7 @@ Completed mathematics, in book order:
   least-upper-bound property, proved by constructing the union cut. These
   proofs do not use completeness of Mathlib's real numbers. Rational lower
   rays and agreement with subtype order are separately counted helpers.
-  The full cut-field structure remains unimplemented.
+  The cut-field structure is completed in Steps 7–9 below.
 
 - Chapter 1 appendix, Step 4: addition as rational sums, the zero cut,
   commutativity, associativity, and the zero identity. The negative-cut
@@ -132,6 +132,20 @@ Completed mathematics, in book order:
 - Exercise 20: weakened cuts retain total order, least upper bounds and
   additive axioms A1–A4 with the closed zero ray, but fail A5.
 
+Chapter 2, through Theorem 2.35:
+
+- Functions, equivalence and cardinality, explicit integer enumeration,
+  infinite subsets, sequences, countable unions/products, algebraic numbers,
+  and the diagonal uncountability argument.
+- Metric axioms, Euclidean and subspace metrics, intervals, cells and balls,
+  convexity, all ten topological definitions, open neighborhoods, and the
+  infinitude of neighborhoods of limit points.
+- Every property-table entry in Example 2.21, including reciprocal isolation
+  and the segment's ambient-space distinction; set operations, closure,
+  infinite-union/intersection counterexamples and the supremum limit claim.
+- Relative topology, open covers, finite-subcover compactness, its independence
+  of ambient subspace, compact sets being closed, and closed subsets being compact.
+
 ## Disputed source statements
 
 - **Power estimate in 1.21**, PDF 19 / printed page 10, OCR lines 30–33:
@@ -158,7 +172,7 @@ The checker now rejects promotion of these disputed entries to verified status.
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-379 declarations, 758 constants including aliases. All 17 acceptance regression
+544 declarations, 1,088 constants including aliases. All 17 acceptance regression
 tests passed. Strict `--require-complete` returned exit code 1, correctly
 rejecting unfinished page review, inventory and proofs.
 
@@ -170,11 +184,9 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-Continue at **Chapter 2, Definition 2.1**, printed page 24 / PDF 33.
-The current user scope extends through the end of Chapter 2, including its
-exercises; that scope is not yet complete. Opening Chapter 2 source pages
-have been inspected and implementation is in progress, outside this verified
-checkpoint. No Chapter 2 source statement is yet counted as verified.
+Continue with **the corollary to Theorem 2.35**, printed page 38 / PDF 47.
+The user scope extends through the end of Chapter 2, including exercises;
+that scope is not yet complete.
 
 There is no source-access blocker for Rudin. The three disputed statements,
 OCR provenance/quality issue, and full-book audit remain open in

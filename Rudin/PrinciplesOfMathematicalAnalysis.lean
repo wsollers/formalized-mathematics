@@ -1,4 +1,5 @@
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter01
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter02
 
 /-!
 # Principles of Mathematical Analysis — Walter Rudin

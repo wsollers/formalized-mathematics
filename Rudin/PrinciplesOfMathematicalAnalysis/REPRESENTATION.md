@@ -269,3 +269,28 @@ Exercise 20 has a distinct carrier retaining only cut conditions I and II.
 It is not identified with the real field. Its inclusion order and bounded-union
 suprema survive; exact sum addition has the closed zero ray as identity.
 The open zero ray has no inverse, proving failure of A5 directly.
+
+## Chapter 2: cardinality, metric topology and compactness
+
+Source countability means countably infinite: a bijection with positive natural
+numbers. At-most-countability is finite or countably infinite. Both have proved
+bridges to Mathlib's `Countable`, which includes finite types. Initial segments
+use positive integers up to n; n=0 supplies the empty finite set. The integer
+enumeration is the source parity formula. Products in 2.13 have positive length.
+
+Metric spaces use Mathlib distance structures, with a constructor from the source
+axioms and explicit bridges for each topological definition. Source boundedness
+requires an ambient center; the bornological bridge assumes a nonempty ambient
+space. Cells extend the strict endpoint convention to arbitrary endpoints, with
+required endpoint hypotheses stated in each theorem. Ambient spaces stay explicit.
+
+Function-space examples use bounded continuous complex functions with the
+supremum metric and L2 equivalence classes modulo almost-everywhere equality.
+Supplemental image review of 7.14 and 11.34/11.37 confirms those references;
+it does not constitute completion of those chapters. Raw measurable functions
+would only give a pseudometric.
+
+Every Example 2.21 table row records all four properties. Reciprocal points are
+isolated, but zero is an external limit point. A real segment is open in the
+line but not the plane. Compactness is a finite-open-subcover predicate with
+a proved IsCompact equivalence; relative compactness uses the subtype metric.

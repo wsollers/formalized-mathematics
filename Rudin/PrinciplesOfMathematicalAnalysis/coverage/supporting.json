@@ -735,5 +735,232 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_weak_open_zero",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.OpenZeroAsWeakCut",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/WeakCuts.lean"
+  },
+  {
+    "id": "support.ch02.helper_countable_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Rudin Countable Means Countable And Infinite. Reviewed formal statement: theorem helper_countable_iff (A : Type*) : definition_2_4_countable A ↔ Countable A ∧ Infinite A",
+    "status": "verified",
+    "dependencies": [
+      "P034L031.definition_2_4_countable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_countable_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.RudinCountableMeansCountableAndInfinite",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Countability.lean"
+  },
+  {
+    "id": "support.ch02.helper_at_most_countable_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Rudin At Most Countable Agrees With Mathlib. Reviewed formal statement: theorem helper_at_most_countable_iff (A : Type*) : definition_2_4_at_most_countable A ↔ Countable A",
+    "status": "verified",
+    "dependencies": [
+      "P034L035.definition_2_4_at_most_countable",
+      "support.ch02.helper_countable_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_at_most_countable_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.RudinAtMostCountableAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Countability.lean"
+  },
+  {
+    "id": "support.ch02.helper_integer_enumeration_inverse",
+    "kind": "supporting-lemma",
+    "purpose": "Explicit Integer Enumeration Inverse. Reviewed formal statement: def helper_integer_enumeration_inverse (z : ℤ) : ℕ+",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_integer_enumeration_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ExplicitIntegerEnumerationInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Countability.lean"
+  },
+  {
+    "id": "support.ch02.helper_infinite_self_embedding",
+    "kind": "supporting-lemma",
+    "purpose": "Infinite Set Admits Proper Self Embedding. Reviewed formal statement: theorem helper_infinite_self_embedding (A : Type*) [Infinite A] : ∃ f : A → A, Function.Injective f ∧ ¬Function.Surjective f",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_infinite_self_embedding",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.InfiniteSetAdmitsProperSelfEmbedding",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Countability.lean"
+  },
+  {
+    "id": "support.ch02.helper_initial_segment_equiv",
+    "kind": "supporting-lemma",
+    "purpose": "Zero Based Finite Indices Match Source Indices. Reviewed formal statement: def helper_initial_segment_equiv (n : ℕ) : Fin n ≃ definition_2_4_initial_segment n",
+    "status": "verified",
+    "dependencies": [
+      "P034L022.definition_2_4_initial_segment"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_initial_segment_equiv",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ZeroBasedFiniteIndicesMatchSourceIndices",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Countability.lean"
+  },
+  {
+    "id": "support.ch02.helper_convex_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Convexity Agrees With Mathlib. Reviewed formal statement: theorem helper_convex_iff {k : ℕ} (E : Set (EuclideanSpace ℝ (Fin k))) : definition_2_17_convex E ↔ Convex ℝ E",
+    "status": "verified",
+    "dependencies": [
+      "P040L039.definition_2_17_convex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_convex_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceConvexityAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricSpaces.lean"
+  },
+  {
+    "id": "support.ch02.helper_limit_point_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Limit Point Agrees With Accumulation Point. Reviewed formal statement: theorem helper_limit_point_iff {X : Type*} [MetricSpace X] (E : Set X) (p : X) : definition_2_18b E p ↔ AccPt p (𝓟 E)",
+    "status": "verified",
+    "dependencies": [
+      "P041L013.definition_2_18b"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_limit_point_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceLimitPointAgreesWithAccumulationPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricSpaces.lean"
+  },
+  {
+    "id": "support.ch02.helper_closed_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Closedness Agrees With Mathlib. Reviewed formal statement: theorem helper_closed_iff {X : Type*} [MetricSpace X] (E : Set X) : definition_2_18d E ↔ IsClosed E",
+    "status": "verified",
+    "dependencies": [
+      "P041L019.definition_2_18d",
+      "support.ch02.helper_limit_point_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_closed_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceClosednessAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricSpaces.lean"
+  },
+  {
+    "id": "support.ch02.helper_open_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Openness Agrees With Mathlib. Reviewed formal statement: theorem helper_open_iff {X : Type*} [MetricSpace X] (E : Set X) : definition_2_18f E ↔ IsOpen E",
+    "status": "verified",
+    "dependencies": [
+      "P041L024.definition_2_18f"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_open_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceOpennessAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricSpaces.lean"
+  },
+  {
+    "id": "support.ch02.helper_interior_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Interior Point Agrees With Mathlib. Reviewed formal statement: theorem helper_interior_iff {X : Type*} [MetricSpace X] (E : Set X) (p : X) : definition_2_18e E p ↔ p ∈ interior E",
+    "status": "verified",
+    "dependencies": [
+      "P041L021.definition_2_18e"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_interior_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceInteriorPointAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricSpaces.lean"
+  },
+  {
+    "id": "support.ch02.helper_perfect_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Perfectness Agrees With Mathlib. Reviewed formal statement: theorem helper_perfect_iff {X : Type*} [MetricSpace X] (E : Set X) : definition_2_18h E ↔ Perfect E",
+    "status": "verified",
+    "dependencies": [
+      "P041L029.definition_2_18h",
+      "support.ch02.helper_limit_point_iff",
+      "support.ch02.helper_closed_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_perfect_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourcePerfectnessAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricSpaces.lean"
+  },
+  {
+    "id": "support.ch02.helper_bounded_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Boundedness Agrees In Nonempty Ambient Space. Reviewed formal statement: theorem helper_bounded_iff {X : Type*} [MetricSpace X] [Nonempty X] (E : Set X) : definition_2_18i E ↔ Bornology.IsBounded E",
+    "status": "verified",
+    "dependencies": [
+      "P041L032.definition_2_18i"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_bounded_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceBoundednessAgreesInNonemptyAmbientSpace",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricSpaces.lean"
+  },
+  {
+    "id": "support.ch02.helper_dense_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Density Agrees With Mathlib. Reviewed formal statement: theorem helper_dense_iff {X : Type*} [MetricSpace X] (E : Set X) : definition_2_18j E ↔ Dense E",
+    "status": "verified",
+    "dependencies": [
+      "P041L037.definition_2_18j",
+      "support.ch02.helper_limit_point_iff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_dense_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceDensityAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricSpaces.lean"
+  },
+  {
+    "id": "support.ch02.helper_discrete_no_member_limit",
+    "kind": "supporting-lemma",
+    "purpose": "Discrete Set Members Are Not Accumulation Points. Reviewed formal statement: theorem helper_discrete_no_member_limit {X : Type*} [TopologicalSpace X] (E : Set X) (hE : IsDiscrete E) {p : X} (hp : p ∈ E) : ¬AccPt p (𝓟 E)",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_discrete_no_member_limit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.DiscreteSetMembersAreNotAccumulationPoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricExamples.lean"
+  },
+  {
+    "id": "support.ch02.helper_integer_points_discrete",
+    "kind": "supporting-lemma",
+    "purpose": "Integer Points Are Discrete. Reviewed formal statement: theorem helper_integer_points_discrete : IsDiscrete example_2_21d",
+    "status": "verified",
+    "dependencies": [
+      "P042L021.example_2_21d"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_integer_points_discrete",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.IntegerPointsAreDiscrete",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricExamples.lean"
+  },
+  {
+    "id": "support.ch02.helper_real_axis_subset_not_open",
+    "kind": "supporting-lemma",
+    "purpose": "Nonempty Real Axis Subset Is Not Plane Open. Reviewed formal statement: theorem helper_real_axis_subset_not_open (E : Set ℂ) (hne : E.Nonempty) (haxis : E ⊆ Set.range Complex.ofReal) : ¬IsOpen E",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_real_axis_subset_not_open",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.NonemptyRealAxisSubsetIsNotPlaneOpen",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/MetricExamples.lean"
+  },
+  {
+    "id": "support.ch02.helper_closure_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Closure Agrees With Mathlib. Reviewed formal statement: theorem helper_closure_iff {X : Type*} [MetricSpace X] (E : Set X) : definition_2_26 E = closure E",
+    "status": "verified",
+    "dependencies": [
+      "support.ch02.helper_limit_point_iff",
+      "P044L014.definition_2_26_derived",
+      "P044L014.definition_2_26"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_closure_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceClosureAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Closure.lean"
+  },
+  {
+    "id": "support.ch02.helper_relative_open_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Relative Openness Is Subtype Openness. Reviewed formal statement: theorem helper_relative_open_iff {X : Type*} [MetricSpace X] (Y E : Set X) (hEY : E ⊆ Y) : definition_2_29 Y E ↔ IsOpen ((Subtype.val : Y → X) ⁻¹' E)",
+    "status": "verified",
+    "dependencies": [
+      "P044L045.definition_2_29"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_relative_open_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.RelativeOpennessIsSubtypeOpenness",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Compactness.lean"
+  },
+  {
+    "id": "support.ch02.helper_compact_iff",
+    "kind": "supporting-lemma",
+    "purpose": "Source Compactness Agrees With Mathlib. Reviewed formal statement: theorem helper_compact_iff {X : Type u} [MetricSpace X] (K : Set X) : definition_2_32 K ↔ IsCompact K",
+    "status": "verified",
+    "dependencies": [
+      "P045L030.definition_2_32"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_compact_iff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.SourceCompactnessAgreesWithMathlib",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/Compactness.lean"
   }
 ]

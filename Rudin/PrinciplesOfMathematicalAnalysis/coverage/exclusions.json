@@ -2969,5 +2969,1735 @@
       "P032L059.exercise_1_20_add_zero",
       "P032L059.exercise_1_20_no_inverse"
     ]
+  },
+  "P033L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P033L003": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P033L005": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P033L007": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P033L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P033L009.definition_2_1",
+      "P033L009.function_range"
+    ]
+  },
+  "P033L016": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P033L016.definition_2_2_image",
+      "P033L016.definition_2_2_onto",
+      "P033L016.image_domain_is_range",
+      "P033L016.range_subset_codomain",
+      "P033L016.onto_iff_range_eq_codomain"
+    ]
+  },
+  "P033L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P033L022.definition_2_2_inverse_image",
+      "P033L022.definition_2_2_fiber"
+    ]
+  },
+  "P034L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P034L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L003.definition_2_2_one_to_one",
+      "P034L003.one_to_one_iff_fibers_subsingleton",
+      "P034L003.one_to_one_iff_distinct_images"
+    ]
+  },
+  "P034L008": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P034L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L011.definition_2_3",
+      "P034L011.same_cardinality_iff_bijection"
+    ]
+  },
+  "P034L016": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L016.cardinal_equivalence_reflexive",
+      "P034L017.cardinal_equivalence_symmetric",
+      "P034L018.cardinal_equivalence_transitive"
+    ]
+  },
+  "P034L020": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L020.equivalence_relation"
+    ]
+  },
+  "P034L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L022.definition_2_4_initial_segment"
+    ]
+  },
+  "P034L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L026.definition_2_4_finite",
+      "P034L026.finite_iff_equivalent_initial_segment"
+    ]
+  },
+  "P034L029": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L029.definition_2_4_infinite"
+    ]
+  },
+  "P034L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L031.definition_2_4_countable"
+    ]
+  },
+  "P034L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L033.definition_2_4_uncountable"
+    ]
+  },
+  "P034L035": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L035.definition_2_4_at_most_countable"
+    ]
+  },
+  "P034L037": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P034L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L039.finite_cardinality_criterion"
+    ]
+  },
+  "P034L044": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P034L044.example_2_5"
+    ]
+  },
+  "P035L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P035L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L003.example_2_5_enumeration",
+      "P035L003.example_2_5_enumeration_bijective"
+    ]
+  },
+  "P035L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L003.example_2_5_enumeration",
+      "P035L003.example_2_5_enumeration_bijective"
+    ]
+  },
+  "P035L008": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L003.example_2_5_enumeration",
+      "P035L003.example_2_5_enumeration_bijective"
+    ]
+  },
+  "P035L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L003.example_2_5_enumeration",
+      "P035L003.example_2_5_enumeration_bijective"
+    ]
+  },
+  "P035L012": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L003.example_2_5_enumeration",
+      "P035L003.example_2_5_enumeration_bijective"
+    ]
+  },
+  "P035L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L014.remark_2_6_finite"
+    ]
+  },
+  "P035L018": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L018.remark_2_6_infinite_iff"
+    ]
+  },
+  "P035L021": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L021.definition_2_7"
+    ]
+  },
+  "P035L027": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L027.sequence_terms_need_not_be_distinct"
+    ]
+  },
+  "P035L029": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L029.countable_has_distinct_enumeration"
+    ]
+  },
+  "P035L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L034.sequence_zero_based_equivalence"
+    ]
+  },
+  "P035L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L037.theorem_2_8"
+    ]
+  },
+  "P035L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L039.theorem_2_8_index_construction"
+    ]
+  },
+  "P035L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L039.theorem_2_8_index_construction"
+    ]
+  },
+  "P035L046": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L039.theorem_2_8_index_construction"
+    ]
+  },
+  "P035L049": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L049.no_uncountable_subset_of_countable"
+    ]
+  },
+  "P035L053": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P035L053.definition_2_9_family"
+    ]
+  },
+  "P036L001": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the indexed-family definition on PDF 35.",
+    "covered_by": [
+      "P035L053.definition_2_9_family"
+    ]
+  },
+  "P036L003": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the indexed-family definition on PDF 35.",
+    "covered_by": [
+      "P035L053.definition_2_9_family"
+    ]
+  },
+  "P036L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P036L007.definition_2_9_union",
+      "P036L007.union_membership"
+    ]
+  },
+  "P036L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P036L007.definition_2_9_union",
+      "P036L007.union_membership"
+    ]
+  },
+  "P036L022": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P036L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P036L026.definition_2_9_intersection",
+      "P036L026.intersection_membership"
+    ]
+  },
+  "P036L029": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P036L026.definition_2_9_intersection",
+      "P036L026.intersection_membership"
+    ]
+  },
+  "P036L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P036L037.definition_2_9_intersect",
+      "P036L037.definition_2_9_disjoint"
+    ]
+  },
+  "P036L040": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P036L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P036L042.example_2_10a"
+    ]
+  },
+  "P037L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P037L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L003.example_2_10b_index",
+      "P037L003.example_2_10b_family"
+    ]
+  },
+  "P037L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L006.example_2_10b_nested",
+      "P037L007.example_2_10b_union"
+    ]
+  },
+  "P037L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L007.example_2_10b_union",
+      "P037L010.example_2_10b_intersection"
+    ]
+  },
+  "P037L012": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L010.example_2_10b_intersection"
+    ]
+  },
+  "P037L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L010.example_2_10b_intersection"
+    ]
+  },
+  "P037L017": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P037L021": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P037L023": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P037L025": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L025.remark_2_11_comm",
+      "P037L026.remark_2_11_assoc"
+    ]
+  },
+  "P037L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L029.remark_2_11_distrib"
+    ]
+  },
+  "P037L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L029.remark_2_11_distrib"
+    ]
+  },
+  "P037L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L029.remark_2_11_distrib"
+    ]
+  },
+  "P037L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L029.remark_2_11_distrib"
+    ]
+  },
+  "P037L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L029.remark_2_11_distrib"
+    ]
+  },
+  "P037L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L029.remark_2_11_distrib"
+    ]
+  },
+  "P037L044": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P037L046": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L046.remark_2_11_inclusions"
+    ]
+  },
+  "P037L049": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L049.remark_2_11_empty"
+    ]
+  },
+  "P037L051": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L049.remark_2_11_empty",
+      "P037L052.remark_2_11_nested"
+    ]
+  },
+  "P037L054": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P037L052.remark_2_11_nested"
+    ]
+  },
+  "P038L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P038L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L003.theorem_2_12"
+    ]
+  },
+  "P038L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L003.theorem_2_12"
+    ]
+  },
+  "P038L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L003.theorem_2_12"
+    ]
+  },
+  "P038L012": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L003.theorem_2_12"
+    ]
+  },
+  "P038L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L003.theorem_2_12"
+    ]
+  },
+  "P038L018": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L003.theorem_2_12"
+    ]
+  },
+  "P038L020": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L003.theorem_2_12"
+    ]
+  },
+  "P038L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L026.corollary_2_12"
+    ]
+  },
+  "P038L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L026.corollary_2_12"
+    ]
+  },
+  "P038L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L026.corollary_2_12"
+    ]
+  },
+  "P038L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L026.corollary_2_12"
+    ]
+  },
+  "P038L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L036.theorem_2_13"
+    ]
+  },
+  "P038L040": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L036.theorem_2_13"
+    ]
+  },
+  "P038L043": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L036.theorem_2_13"
+    ]
+  },
+  "P038L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L036.theorem_2_13"
+    ]
+  },
+  "P038L049": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P038L036.theorem_2_13"
+    ]
+  },
+  "P039L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P039L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L003.corollary_2_13"
+    ]
+  },
+  "P039L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L003.corollary_2_13"
+    ]
+  },
+  "P039L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L009.algebraic_numbers_countable"
+    ]
+  },
+  "P039L012": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P039L015": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L015.theorem_2_14"
+    ]
+  },
+  "P039L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L019.theorem_2_14_diagonal",
+      "P039L019.theorem_2_14_not_in_range",
+      "P039L015.theorem_2_14"
+    ]
+  },
+  "P039L025": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L015.theorem_2_14"
+    ]
+  },
+  "P039L029": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P039L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L034.real_numbers_uncountable"
+    ]
+  },
+  "P039L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L034.real_numbers_uncountable"
+    ]
+  },
+  "P039L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L034.real_numbers_uncountable"
+    ]
+  },
+  "P039L041": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P039L043": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L043.definition_2_15",
+      "P039L043.metric_distance_axioms",
+      "P039L043.metric_space_from_source_axioms"
+    ]
+  },
+  "P039L047": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L043.definition_2_15",
+      "P039L043.metric_distance_axioms",
+      "P039L043.metric_space_from_source_axioms"
+    ]
+  },
+  "P039L049": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L043.definition_2_15",
+      "P039L043.metric_distance_axioms",
+      "P039L043.metric_space_from_source_axioms"
+    ]
+  },
+  "P039L051": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L043.definition_2_15",
+      "P039L043.metric_distance_axioms",
+      "P039L043.metric_space_from_source_axioms"
+    ]
+  },
+  "P039L053": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P039L043.definition_2_15",
+      "P039L043.metric_distance_axioms",
+      "P039L043.metric_space_from_source_axioms"
+    ]
+  },
+  "P040L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P040L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L003.example_2_16_euclidean"
+    ]
+  },
+  "P040L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L003.example_2_16_euclidean"
+    ]
+  },
+  "P040L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L003.example_2_16_euclidean"
+    ]
+  },
+  "P040L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L011.example_2_16_subspace",
+      "P040L011.subspace_distance"
+    ]
+  },
+  "P040L016": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L011.example_2_16_subspace",
+      "P040L011.subspace_distance",
+      "P040L016.example_2_16_continuous_functions",
+      "P040L016.example_2_16_square_integrable"
+    ]
+  },
+  "P040L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L016.example_2_16_continuous_functions",
+      "P040L016.example_2_16_square_integrable"
+    ]
+  },
+  "P040L021": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L021.definition_2_17_segment"
+    ]
+  },
+  "P040L023": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L021.definition_2_17_segment",
+      "P040L024.definition_2_17_interval"
+    ]
+  },
+  "P040L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L024.definition_2_17_interval",
+      "P040L027.definition_2_17_half_open_right",
+      "P040L027.definition_2_17_half_open_left"
+    ]
+  },
+  "P040L030": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L027.definition_2_17_half_open_right",
+      "P040L027.definition_2_17_half_open_left"
+    ]
+  },
+  "P040L032": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L032.definition_2_17_cell"
+    ]
+  },
+  "P040L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L036.definition_2_17_open_ball",
+      "P040L036.definition_2_17_closed_ball"
+    ]
+  },
+  "P040L038": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L036.definition_2_17_open_ball",
+      "P040L036.definition_2_17_closed_ball",
+      "P040L039.definition_2_17_convex"
+    ]
+  },
+  "P040L041": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L039.definition_2_17_convex"
+    ]
+  },
+  "P040L043": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L039.definition_2_17_convex",
+      "P040L044.open_balls_convex"
+    ]
+  },
+  "P040L046": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L044.open_balls_convex"
+    ]
+  },
+  "P040L051": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P040L051.closed_balls_convex",
+      "P040L051.cells_convex"
+    ]
+  },
+  "P041L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P041L003": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P041L006": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P041L009": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading, displaced OCR label, terminology synonym, or historical/explanatory prose without an additional mathematical assertion.",
+    "covered_by": []
+  },
+  "P041L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L011.definition_2_18a",
+      "P041L013.definition_2_18b"
+    ]
+  },
+  "P041L016": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L016.definition_2_18c"
+    ]
+  },
+  "P041L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L019.definition_2_18d"
+    ]
+  },
+  "P041L021": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L021.definition_2_18e"
+    ]
+  },
+  "P041L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L024.definition_2_18f"
+    ]
+  },
+  "P041L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L026.definition_2_18g"
+    ]
+  },
+  "P041L029": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L029.definition_2_18h"
+    ]
+  },
+  "P041L032": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L032.definition_2_18i"
+    ]
+  },
+  "P041L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L032.definition_2_18i"
+    ]
+  },
+  "P041L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L032.definition_2_18i",
+      "P041L037.definition_2_18j"
+    ]
+  },
+  "P041L040": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L040.real_neighborhood_is_segment",
+      "P041L040.complex_neighborhood_is_disk"
+    ]
+  },
+  "P041L043": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L043.theorem_2_19"
+    ]
+  },
+  "P041L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L045.theorem_2_19_radius"
+    ]
+  },
+  "P041L048": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L045.theorem_2_19_radius"
+    ]
+  },
+  "P041L050": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L045.theorem_2_19_radius"
+    ]
+  },
+  "P041L052": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L045.theorem_2_19_radius"
+    ]
+  },
+  "P041L054": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L045.theorem_2_19_radius"
+    ]
+  },
+  "P041L056": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P041L056.theorem_2_20"
+    ]
+  },
+  "P041L059": {
+    "source_review": "image-reviewed",
+    "reason": "Finite-neighborhood contradiction in the proof of 2.20; the theorem and positive finite minimum are separately proved.",
+    "covered_by": [
+      "P041L056.theorem_2_20",
+      "P042L003.finite_positive_minimum"
+    ]
+  },
+  "P041L063": {
+    "source_review": "image-reviewed",
+    "reason": "Finite-neighborhood contradiction in the proof of 2.20; the theorem and positive finite minimum are separately proved.",
+    "covered_by": [
+      "P041L056.theorem_2_20",
+      "P042L003.finite_positive_minimum"
+    ]
+  },
+  "P041L065": {
+    "source_review": "image-reviewed",
+    "reason": "Finite-neighborhood contradiction in the proof of 2.20; the theorem and positive finite minimum are separately proved.",
+    "covered_by": [
+      "P041L056.theorem_2_20",
+      "P042L003.finite_positive_minimum"
+    ]
+  },
+  "P042L001": {
+    "source_review": "image-reviewed",
+    "reason": "Finite-neighborhood contradiction in the proof of 2.20; the theorem and positive finite minimum are separately proved.",
+    "covered_by": [
+      "P041L056.theorem_2_20",
+      "P042L003.finite_positive_minimum"
+    ]
+  },
+  "P042L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L003.finite_positive_minimum"
+    ]
+  },
+  "P042L007": {
+    "source_review": "image-reviewed",
+    "reason": "Finite-neighborhood contradiction in the proof of 2.20; the theorem and positive finite minimum are separately proved.",
+    "covered_by": [
+      "P041L056.theorem_2_20",
+      "P042L003.finite_positive_minimum"
+    ]
+  },
+  "P042L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L011.corollary_2_20"
+    ]
+  },
+  "P042L013": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": []
+  },
+  "P042L015": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L015.example_2_21a"
+    ]
+  },
+  "P042L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L017.example_2_21b"
+    ]
+  },
+  "P042L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L019.example_2_21c_properties"
+    ]
+  },
+  "P042L021": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L021.example_2_21d",
+      "P042L021.example_2_21d_properties"
+    ]
+  },
+  "P042L023": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L023.example_2_21e",
+      "P042L023.example_2_21e_zero_limit",
+      "P042L023.example_2_21e_no_member_limit",
+      "P042L023.example_2_21e_properties"
+    ]
+  },
+  "P042L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L028.example_2_21f_properties"
+    ]
+  },
+  "P042L030": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L030.example_2_21g"
+    ]
+  },
+  "P042L032": {
+    "source_review": "image-reviewed",
+    "reason": "Property table: every row has all four properties checked, with the ambient distinction for the segment separately included.",
+    "covered_by": [
+      "P042L035.example_2_21a_properties",
+      "P042L035.example_2_21b_properties",
+      "P042L019.example_2_21c_properties",
+      "P042L021.example_2_21d_properties",
+      "P042L023.example_2_21e_properties",
+      "P042L028.example_2_21f_properties",
+      "P042L043.example_2_21g_properties"
+    ]
+  },
+  "P042L035": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L035.example_2_21a_properties",
+      "P042L035.example_2_21b_properties"
+    ]
+  },
+  "P042L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L035.example_2_21a_properties",
+      "P042L035.example_2_21b_properties",
+      "P042L043.example_2_21g_properties"
+    ]
+  },
+  "P042L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L043.example_2_21g_properties"
+    ]
+  },
+  "P042L048": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L048.theorem_2_22"
+    ]
+  },
+  "P042L051": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P042L048.theorem_2_22"
+    ]
+  },
+  "P043L001": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the De Morgan proof from PDF42.",
+    "covered_by": [
+      "P042L048.theorem_2_22"
+    ]
+  },
+  "P043L003": {
+    "source_review": "image-reviewed",
+    "reason": "Continuation of the De Morgan proof from PDF42.",
+    "covered_by": [
+      "P042L048.theorem_2_22"
+    ]
+  },
+  "P043L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P043L007.theorem_2_23"
+    ]
+  },
+  "P043L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P043L007.theorem_2_23"
+    ]
+  },
+  "P043L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P043L007.theorem_2_23"
+    ]
+  },
+  "P043L018": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P043L018.corollary_2_23"
+    ]
+  },
+  "P043L020": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P043L018.corollary_2_23"
+    ]
+  },
+  "P043L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P043L018.corollary_2_23"
+    ]
+  },
+  "P043L024": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P043L024.theorem_2_24a"
+    ]
+  },
+  "P043L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P043L026.theorem_2_24b"
+    ]
+  },
+  "P043L028": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P043L028.theorem_2_24c",
+      "P043L029.theorem_2_24d"
+    ]
+  },
+  "P043L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P043L029.theorem_2_24d"
+    ]
+  },
+  "P043L035": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P043L035.complement_intersection"
+    ]
+  },
+  "P043L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P043L035.complement_intersection"
+    ]
+  },
+  "P043L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P043L035.complement_intersection"
+    ]
+  },
+  "P043L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P043L035.complement_intersection"
+    ]
+  },
+  "P043L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P043L035.complement_intersection"
+    ]
+  },
+  "P043L050": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P043L035.complement_intersection"
+    ]
+  },
+  "P043L052": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P043L035.complement_intersection"
+    ]
+  },
+  "P044L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or expository motivation.",
+    "covered_by": []
+  },
+  "P044L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P044L003.example_2_25_intervals",
+      "P044L003.example_2_25_intersection",
+      "P044L003.example_2_25_open_counterexample"
+    ]
+  },
+  "P044L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P044L003.example_2_25_intervals",
+      "P044L003.example_2_25_intersection",
+      "P044L003.example_2_25_open_counterexample"
+    ]
+  },
+  "P044L008": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P044L003.example_2_25_intervals",
+      "P044L003.example_2_25_intersection",
+      "P044L003.example_2_25_open_counterexample"
+    ]
+  },
+  "P044L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P044L011.example_2_25_closed_counterexample"
+    ]
+  },
+  "P044L014": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P044L014.definition_2_26_derived",
+      "P044L014.definition_2_26"
+    ]
+  },
+  "P044L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P044L014.definition_2_26_derived",
+      "P044L014.definition_2_26"
+    ]
+  },
+  "P044L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P044L019.theorem_2_27a",
+      "P044L020.theorem_2_27b",
+      "P044L021.theorem_2_27c"
+    ]
+  },
+  "P044L023": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P044L023.closure_is_smallest_closed_superset"
+    ]
+  },
+  "P044L025": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P044L023.closure_is_smallest_closed_superset"
+    ]
+  },
+  "P044L027": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P044L023.closure_is_smallest_closed_superset"
+    ]
+  },
+  "P044L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P044L023.closure_is_smallest_closed_superset"
+    ]
+  },
+  "P044L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P044L023.closure_is_smallest_closed_superset"
+    ]
+  },
+  "P044L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P044L036.theorem_2_28"
+    ]
+  },
+  "P044L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P044L036.theorem_2_28"
+    ]
+  },
+  "P044L041": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P044L041.theorem_2_28_approximation"
+    ]
+  },
+  "P044L045": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P044L045.definition_2_29"
+    ]
+  },
+  "P045L001": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or expository motivation.",
+    "covered_by": []
+  },
+  "P045L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": []
+  },
+  "P045L006": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L006.theorem_2_30"
+    ]
+  },
+  "P045L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L006.theorem_2_30"
+    ]
+  },
+  "P045L015": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L006.theorem_2_30"
+    ]
+  },
+  "P045L017": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L006.theorem_2_30"
+    ]
+  },
+  "P045L019": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L006.theorem_2_30"
+    ]
+  },
+  "P045L022": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L006.theorem_2_30"
+    ]
+  },
+  "P045L025": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or expository motivation.",
+    "covered_by": []
+  },
+  "P045L027": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L027.definition_2_31"
+    ]
+  },
+  "P045L030": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L030.definition_2_32"
+    ]
+  },
+  "P045L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L030.definition_2_32"
+    ]
+  },
+  "P045L036": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L030.definition_2_32"
+    ]
+  },
+  "P045L038": {
+    "source_review": "image-reviewed",
+    "reason": "Page/section heading or expository motivation.",
+    "covered_by": []
+  },
+  "P045L041": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P045L041.finite_sets_compact"
+    ]
+  },
+  "P045L044": {
+    "source_review": "image-reviewed",
+    "reason": "Ambient-space comparison: relative openness, self-closedness and a nonclosed open disk supply the distinctions; compactness is ambient independent.",
+    "covered_by": [
+      "P045L006.theorem_2_30",
+      "P046L005.theorem_2_33",
+      "P046L009.metric_space_open_and_closed_in_itself",
+      "P042L035.example_2_21a_properties"
+    ]
+  },
+  "P045L049": {
+    "source_review": "image-reviewed",
+    "reason": "Ambient-space comparison: relative openness, self-closedness and a nonclosed open disk supply the distinctions; compactness is ambient independent.",
+    "covered_by": [
+      "P045L006.theorem_2_30",
+      "P046L005.theorem_2_33",
+      "P046L009.metric_space_open_and_closed_in_itself",
+      "P042L035.example_2_21a_properties"
+    ]
+  },
+  "P046L001": {
+    "source_review": "image-reviewed",
+    "reason": "OCR-displaced theorem or equation label, accounted for with the source-numbered statements.",
+    "covered_by": []
+  },
+  "P046L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": []
+  },
+  "P046L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L005.theorem_2_33"
+    ]
+  },
+  "P046L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L005.theorem_2_33"
+    ]
+  },
+  "P046L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L009.metric_space_open_and_closed_in_itself"
+    ]
+  },
+  "P046L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L009.metric_space_open_and_closed_in_itself"
+    ]
+  },
+  "P046L016": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L009.metric_space_open_and_closed_in_itself"
+    ]
+  },
+  "P046L018": {
+    "source_review": "image-reviewed",
+    "reason": "OCR-displaced theorem or equation label, accounted for with the source-numbered statements.",
+    "covered_by": []
+  },
+  "P046L020": {
+    "source_review": "image-reviewed",
+    "reason": "OCR-displaced theorem or equation label, accounted for with the source-numbered statements.",
+    "covered_by": []
+  },
+  "P046L022": {
+    "source_review": "image-reviewed",
+    "reason": "OCR-displaced theorem or equation label, accounted for with the source-numbered statements.",
+    "covered_by": []
+  },
+  "P046L024": {
+    "source_review": "image-reviewed",
+    "reason": "OCR-displaced theorem or equation label, accounted for with the source-numbered statements.",
+    "covered_by": []
+  },
+  "P046L026": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P046L009.metric_space_open_and_closed_in_itself"
+    ]
+  },
+  "P046L031": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P046L009.metric_space_open_and_closed_in_itself"
+    ]
+  },
+  "P046L033": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P046L009.metric_space_open_and_closed_in_itself"
+    ]
+  },
+  "P046L037": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P046L009.metric_space_open_and_closed_in_itself"
+    ]
+  },
+  "P046L039": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P046L009.metric_space_open_and_closed_in_itself"
+    ]
+  },
+  "P046L044": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed proof/explanation of the preceding curated result; source conclusions are represented by its full formal statement.",
+    "covered_by": [
+      "P046L009.metric_space_open_and_closed_in_itself"
+    ]
+  },
+  "P046L046": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L046.theorem_2_34",
+      "P046L046.theorem_2_34_separating_balls"
+    ]
+  },
+  "P046L048": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L046.theorem_2_34",
+      "P046L046.theorem_2_34_separating_balls"
+    ]
+  },
+  "P046L052": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L046.theorem_2_34",
+      "P046L046.theorem_2_34_separating_balls"
+    ]
+  },
+  "P046L055": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L046.theorem_2_34",
+      "P046L046.theorem_2_34_separating_balls"
+    ]
+  },
+  "P046L057": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L046.theorem_2_34",
+      "P046L046.theorem_2_34_separating_balls"
+    ]
+  },
+  "P046L061": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L061.theorem_2_35"
+    ]
+  },
+  "P046L063": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed definitions, statements or proof content accounted for by the listed curated entries; OCR inequalities repaired only from the image.",
+    "covered_by": [
+      "P046L061.theorem_2_35"
+    ]
   }
 }
