@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "phase": "source-blocked",
+  "requested_author": "Dag Prawitz",
+  "requested_title": "Natural Deduction",
+  "source_id": null,
+  "source_sha256": null,
+  "edition": null,
+  "pdf_page_count": null,
+  "full_source_inventory_complete": false,
+  "pages": [],
+  "items": [],
+  "supporting_declarations": [],
+  "page_audits": {},
+  "excluded_candidates": [],
+  "source_issues": [
+    {
+      "id": "SOURCE-ACCESS",
+      "status": "blocked",
+      "reason": "No identifiable source copy found in the read-only Librarian catalog, source manifest or searched local filenames. Edition, source identity and all page/item counts remain unknown.",
+      "evidence": "Prawitz/NaturalDeduction/SOURCE.md",
+      "resolution_required": "Locate a readable complete PDF or Librarian source ID and inspect its edition pages before inventory or formalization."
+    }
+  ]
+}
