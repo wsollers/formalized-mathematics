@@ -121,3 +121,12 @@ Filter eventual/frequent predicates. Epsilon-N definitions are equivalent
 to these. Exercises requesting definition-based proofs use explicit thresholds.
 The sparse square-indexed zeros give arbitrarily long runs of ones and
 unbounded gaps between zeros. Verconvergence is equivalent to boundedness.
+
+Section 2.3: boundedness is Mathlib Bornology.IsBounded of the sequence range,
+with the positive absolute-value bound equivalence. Shuffled sequences have
+explicit odd/even index identities. Cesaro means count exactly the first n
+positive-indexed terms. Joint double limits use Tendsto on the product order,
+proved equivalent to the book’s common-threshold definition. Joint and iterated
+limits are distinguished, including the oscillatory counterexample with no
+inner limits. Rational approximants are explicit chosen rational points in
+shrinking intervals; their convergence supplies the irrational-limit example.

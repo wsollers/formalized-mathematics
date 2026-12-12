@@ -1503,5 +1503,232 @@
       "P060L022",
       "P060L039"
     ]
+  },
+  "61": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "source_text_sha256": "755ee388c4ccb42e4266c89cd1c8c924eb8a48442bcf1e54b30b3b79ae4373ec",
+    "item_ids": [
+      "C02.theorem.P061L011",
+      "C02.definition.2.3.1",
+      "C02.theorem.P061L024",
+      "C02.theorem.P061L031",
+      "C02.theorem.2.3.2"
+    ],
+    "excluded_ids": [
+      "P061L001",
+      "P061L003",
+      "P061L005",
+      "P061L007",
+      "P061L010",
+      "P061L035",
+      "P061L037",
+      "P061L039",
+      "P061L041",
+      "P061L044",
+      "P061L046",
+      "P061L048",
+      "P061L051",
+      "P061L053",
+      "P061L056",
+      "P061L058",
+      "P061L060",
+      "P061L062",
+      "P061L064",
+      "P061L066",
+      "P061L069",
+      "P061L071"
+    ]
+  },
+  "62": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "source_text_sha256": "1d5d593157aa78113a995d2bf0ddf3bb4fb2e63a753a86de497d077d71e2320a",
+    "item_ids": [
+      "C02.theorem.2.3.3.i",
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iii",
+      "C02.theorem.2.3.3.iv"
+    ],
+    "excluded_ids": [
+      "P062L001",
+      "P062L003",
+      "P062L005",
+      "P062L025",
+      "P062L028",
+      "P062L031",
+      "P062L035"
+    ]
+  },
+  "63": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "source_text_sha256": "330e8b128b5fe1c0cdbe622c35016ccf1a669f14ef6ebf9384e1e0fa4f636a07",
+    "item_ids": [],
+    "excluded_ids": [
+      "P063L001",
+      "P063L003",
+      "P063L007",
+      "P063L016",
+      "P063L019",
+      "P063L021",
+      "P063L023",
+      "P063L035",
+      "P063L041",
+      "P063L045",
+      "P063L048",
+      "P063L050",
+      "P063L053",
+      "P063L062",
+      "P063L064",
+      "P063L066"
+    ]
+  },
+  "64": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "source_text_sha256": "dffcb0dd9df4efd279a02fc4f36499eee051493183386ba1f42a7e4423daf5ca",
+    "item_ids": [
+      "C02.theorem.P064L068"
+    ],
+    "excluded_ids": [
+      "P064L001",
+      "P064L003",
+      "P064L005",
+      "P064L014",
+      "P064L017",
+      "P064L019",
+      "P064L021",
+      "P064L028",
+      "P064L031",
+      "P064L034",
+      "P064L042",
+      "P064L044",
+      "P064L053",
+      "P064L055",
+      "P064L060",
+      "P064L072",
+      "P064L076",
+      "P064L079",
+      "P064L081"
+    ]
+  },
+  "65": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "source_text_sha256": "fdc651805349474076109fd9c9479a64e8e85ebf291736dcd7569e5ae78f31e8",
+    "item_ids": [
+      "C02.theorem.2.3.4.i",
+      "C02.theorem.2.3.4.ii",
+      "C02.theorem.2.3.4.iii",
+      "C02.theorem.P065L041"
+    ],
+    "excluded_ids": [
+      "P065L001",
+      "P065L003",
+      "P065L005",
+      "P065L025",
+      "P065L028",
+      "P065L032",
+      "P065L034",
+      "P065L036"
+    ]
+  },
+  "66": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "source_text_sha256": "0e757e58360e9dbc031fbeca62c91ef95b7843e7d1d67df362566e19ccf7d1d8",
+    "item_ids": [
+      "C02.theorem.P066L007",
+      "C02.exercise.2.3.1.a",
+      "C02.exercise.2.3.1.b",
+      "C02.exercise.2.3.2.a",
+      "C02.exercise.2.3.2.b",
+      "C02.exercise.2.3.3",
+      "C02.exercise.2.3.4.a",
+      "C02.exercise.2.3.4.b",
+      "C02.exercise.2.3.4.c",
+      "C02.exercise.2.3.5",
+      "C02.exercise.2.3.6",
+      "C02.exercise.2.3.7.a",
+      "C02.exercise.2.3.7.b"
+    ],
+    "excluded_ids": [
+      "P066L001",
+      "P066L003",
+      "P066L005",
+      "P066L011",
+      "P066L020",
+      "P066L023",
+      "P066L029",
+      "P066L035",
+      "P066L040",
+      "P066L043",
+      "P066L051",
+      "P066L053"
+    ]
+  },
+  "67": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "source_text_sha256": "ab7835cd6ac695eb2759ece26269880675fd1e04d6f56fd57a0c3824f5cef58d",
+    "item_ids": [
+      "C02.exercise.2.3.7.c",
+      "C02.exercise.2.3.7.d",
+      "C02.exercise.2.3.7.e",
+      "C02.exercise.2.3.8.a",
+      "C02.exercise.2.3.8.b",
+      "C02.exercise.2.3.9.a",
+      "C02.exercise.2.3.9.b",
+      "C02.exercise.2.3.9.c",
+      "C02.exercise.2.3.10.a",
+      "C02.exercise.2.3.10.b",
+      "C02.exercise.2.3.10.c",
+      "C02.exercise.2.3.10.d",
+      "C02.exercise.2.3.11.a",
+      "C02.exercise.2.3.11.b",
+      "C02.exercise.2.3.12.a"
+    ],
+    "excluded_ids": [
+      "P067L001",
+      "P067L003",
+      "P067L005",
+      "P067L030",
+      "P067L033"
+    ]
+  },
+  "68": {
+    "status": "in-progress",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed section 2.3 assertions, proof estimates, displayed expressions and all exercise subparts. Polynomial, square-root and absolute-value continuity use Mathlib; exercise 2.3.2 is proved directly from epsilon-N. Page 68 also starts section 2.4, which remains pending.",
+    "source_text_sha256": "695d7cbdcfbfed507f56bd8c156715141edf287d755dcfceabae3e854f0241e4",
+    "item_ids": [
+      "C02.exercise.2.3.12.b",
+      "C02.exercise.2.3.12.c",
+      "C02.exercise.2.3.13.a",
+      "C02.definition.P068L028",
+      "C02.exercise.2.3.13.b.i",
+      "C02.exercise.2.3.13.b.ii",
+      "C02.exercise.2.3.13.c",
+      "C02.exercise.2.3.13.d",
+      "C02.exercise.2.3.13.e"
+    ],
+    "excluded_ids": [
+      "P068L001",
+      "P068L003",
+      "P068L005",
+      "P068L015",
+      "P068L022",
+      "P068L024",
+      "P068L026",
+      "P068L028"
+    ]
   }
 }

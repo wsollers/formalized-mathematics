@@ -3842,5 +3842,749 @@
       "C02.exercise.2.2.8.c",
       "C02.exercise.2.2.8.d"
     ]
+  },
+  "P061L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P061L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P061L005": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P061L007": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P061L010": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P061L011",
+      "C02.definition.2.3.1",
+      "C02.theorem.P061L024",
+      "C02.theorem.P061L031",
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L035": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L037": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L039": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L041": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L044": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L046": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L048": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L051": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L053": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L056": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L058": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L060": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L062": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L064": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L066": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L069": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P061L071": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.2"
+    ]
+  },
+  "P062L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P062L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P062L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.i",
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iii",
+      "C02.theorem.2.3.3.iv"
+    ]
+  },
+  "P062L025": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P062L028": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P062L031": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P062L035": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P063L001": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L003": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L007": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L016": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L019": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L021": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L023": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L035": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L041": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L045": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L048": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L050": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L053": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L062": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L064": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P063L066": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L001": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L003": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L005": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L014": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L017": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L019": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L021": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L028": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L031": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L034": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L042": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L044": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L053": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L055": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L060": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.P064L068",
+      "C02.theorem.2.3.3.iii",
+      "C02.theorem.2.3.3.iv"
+    ]
+  },
+  "P064L072": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L076": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L079": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P064L081": {
+    "reason": "Image-reviewed proof of the algebraic limit theorem: triangle inequalities, epsilon allocation, and bounds on products and reciprocals.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.3.ii",
+      "C02.theorem.2.3.3.iv",
+      "C02.theorem.2.3.3.iii"
+    ]
+  },
+  "P065L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P065L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P065L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.2.3.4.i",
+      "C02.theorem.2.3.4.ii",
+      "C02.theorem.2.3.4.iii"
+    ]
+  },
+  "P065L025": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P065L028": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P065L032": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P065L034": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P065L036": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P065L041"
+    ]
+  },
+  "P066L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P066L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P066L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.theorem.P066L007"
+    ]
+  },
+  "P066L011": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.1.a",
+      "C02.exercise.2.3.1.b",
+      "C02.exercise.2.3.2.a"
+    ]
+  },
+  "P066L020": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.2.a",
+      "C02.exercise.2.3.2.b"
+    ]
+  },
+  "P066L023": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.2.b",
+      "C02.exercise.2.3.3",
+      "C02.exercise.2.3.4.a"
+    ]
+  },
+  "P066L029": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.4.a"
+    ]
+  },
+  "P066L035": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.4.b"
+    ]
+  },
+  "P066L040": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.4.b"
+    ]
+  },
+  "P066L043": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.4.c"
+    ]
+  },
+  "P066L051": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.4.c"
+    ]
+  },
+  "P066L053": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.5",
+      "C02.exercise.2.3.6",
+      "C02.exercise.2.3.7.a",
+      "C02.exercise.2.3.7.b"
+    ]
+  },
+  "P067L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P067L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P067L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.7.c",
+      "C02.exercise.2.3.7.d",
+      "C02.exercise.2.3.7.e",
+      "C02.exercise.2.3.8.a",
+      "C02.exercise.2.3.8.b",
+      "C02.exercise.2.3.9.a",
+      "C02.exercise.2.3.9.b",
+      "C02.exercise.2.3.9.c",
+      "C02.exercise.2.3.10.a",
+      "C02.exercise.2.3.10.b",
+      "C02.exercise.2.3.10.c",
+      "C02.exercise.2.3.10.d",
+      "C02.exercise.2.3.11.a"
+    ]
+  },
+  "P067L030": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.11.a"
+    ]
+  },
+  "P067L033": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.11.a",
+      "C02.exercise.2.3.11.b",
+      "C02.exercise.2.3.12.a"
+    ]
+  },
+  "P068L001": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P068L003": {
+    "reason": "Running header, historical or motivational prose, finite-cardinality analogy, or repeated diagram labels without a separate assertion.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P068L005": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.12.b",
+      "C02.exercise.2.3.12.c",
+      "C02.exercise.2.3.13.a"
+    ]
+  },
+  "P068L015": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.13.a"
+    ]
+  },
+  "P068L022": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.13.a"
+    ]
+  },
+  "P068L024": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.13.a"
+    ]
+  },
+  "P068L026": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.exercise.2.3.13.a"
+    ]
+  },
+  "P068L028": {
+    "reason": "Image-reviewed block decomposed into source assertions and exercise subparts; displayed diagrams and proof calculations support the referenced items.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C02.definition.P068L028",
+      "C02.exercise.2.3.13.b.i",
+      "C02.exercise.2.3.13.b.ii",
+      "C02.exercise.2.3.13.c",
+      "C02.exercise.2.3.13.d",
+      "C02.exercise.2.3.13.e"
+    ]
   }
 }

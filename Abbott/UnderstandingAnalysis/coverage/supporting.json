@@ -1103,5 +1103,332 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/SparseZeros.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveNaturalsUnbounded",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveNaturalsUnbounded",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Positive Naturals Unbounded.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/LimitCounterexamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C01.theorem.1.4.2.i",
+      "C02.definition.2.3.1"
+    ]
+  },
+  {
+    "id": "bridge.PositiveNaturalsDivergent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveNaturalsDivergent",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Positive Naturals Divergent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/LimitCounterexamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.9",
+      "C02.theorem.2.3.2",
+      "bridge.PositiveNaturalsUnbounded"
+    ]
+  },
+  {
+    "id": "bridge.SingletonJump",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SingletonJump",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Singleton Jump.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/LimitCounterexamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveIndexTendsto",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveIndexTendsto",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Positive Index Tendsto.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ShuffledSequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveValTendsto",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveValTendsto",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Positive Val Tendsto.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ShuffledSequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveSuccTendsto",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveSuccTendsto",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Positive Succ Tendsto.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ShuffledSequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ShuffledSequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ShuffledSequence",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Shuffled Sequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ShuffledSequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.PositiveOddIndex",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.PositiveOddIndex",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Positive Odd Index.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ShuffledSequences.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.ShuffledOdd",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ShuffledOdd",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Shuffled Odd.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ShuffledSequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveOddIndex",
+      "bridge.ShuffledSequence"
+    ]
+  },
+  {
+    "id": "bridge.ShuffledEven",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ShuffledEven",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Shuffled Even.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ShuffledSequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ShuffledSequence"
+    ]
+  },
+  {
+    "id": "bridge.ShuffleConvergesIff",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ShuffleConvergesIff",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Shuffle Converges Iff.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/ShuffledSequences.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "bridge.PositiveIndexTendsto",
+      "bridge.PositiveOddIndex",
+      "bridge.ShuffledEven",
+      "bridge.ShuffledOdd",
+      "bridge.ShuffledSequence"
+    ]
+  },
+  {
+    "id": "bridge.RadicalDifferenceIdentity",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RadicalDifferenceIdentity",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Radical Difference Identity.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RadicalAndRationalLimits.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RationalApproximant",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RationalApproximant",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Rational Approximant.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RadicalAndRationalLimits.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.RationalApproximantError",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RationalApproximantError",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Rational Approximant Error.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RadicalAndRationalLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.RationalApproximant"
+    ]
+  },
+  {
+    "id": "bridge.RationalApproximantsConverge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RationalApproximantsConverge",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Rational Approximants Converge.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/RadicalAndRationalLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "bridge.PositiveReciprocalTendstoZero",
+      "bridge.RationalApproximant",
+      "bridge.RationalApproximantError"
+    ]
+  },
+  {
+    "id": "bridge.CesaroMean",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.CesaroMean",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Cesaro Mean.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CesaroMeans.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AlternatingFiniteSumFormula",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingFiniteSumFormula",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Alternating Finite Sum Formula.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CesaroMeans.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.AlternatingFiniteSumBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.AlternatingFiniteSumBound",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Alternating Finite Sum Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/CesaroMeans.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingFiniteSumFormula"
+    ]
+  },
+  {
+    "id": "bridge.DoubleLimitAlong",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DoubleLimitAlong",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Double Limit Along.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/IteratedLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "C02.definition.P068L028"
+    ]
+  },
+  {
+    "id": "bridge.DoubleLimitSwap",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DoubleLimitSwap",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Double Limit Swap.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/IteratedLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P068L028"
+    ]
+  },
+  {
+    "id": "bridge.ReciprocalSumLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.ReciprocalSumLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Reciprocal Sum Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/IteratedLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveReciprocalTendstoZero"
+    ]
+  },
+  {
+    "id": "bridge.RatioNumeratorFixedLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RatioNumeratorFixedLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Ratio Numerator Fixed Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/IteratedLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.ReciprocalSumLimit"
+    ]
+  },
+  {
+    "id": "bridge.RatioDenominatorFixedLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.RatioDenominatorFixedLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Ratio Denominator Fixed Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/IteratedLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.RatioNumeratorFixedLimit"
+    ]
+  },
+  {
+    "id": "bridge.SquaredRatioRowLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SquaredRatioRowLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Squared Ratio Row Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleLimitExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.PositiveReciprocalTendstoZero"
+    ]
+  },
+  {
+    "id": "bridge.SquaredRatioNoJointLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.SquaredRatioNoJointLimit",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Squared Ratio No Joint Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleLimitExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.P068L028"
+    ]
+  },
+  {
+    "id": "bridge.OscillatingDoubleArray",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OscillatingDoubleArray",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Oscillating Double Array.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleLimitExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.AlternatingSigns"
+    ]
+  },
+  {
+    "id": "bridge.OscillatingArrayJointZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OscillatingArrayJointZero",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Oscillating Array Joint Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleLimitExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.3",
+      "C02.definition.P068L028",
+      "bridge.AlternatingSigns",
+      "bridge.OscillatingDoubleArray",
+      "bridge.PositiveReciprocalTendstoZero"
+    ]
+  },
+  {
+    "id": "bridge.OscillatingArrayRowsDiverge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.OscillatingArrayRowsDiverge",
+    "readable_alias": null,
+    "purpose": "Section 2.3 supporting construction or proof: Oscillating Array Rows Diverge.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/DoubleLimitExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C02.definition.2.2.9",
+      "bridge.AlternatingSigns",
+      "bridge.AlternatingSignsDivergent",
+      "bridge.OscillatingDoubleArray",
+      "bridge.PositiveReciprocalTendstoZero"
+    ]
+  },
+  {
+    "id": "bridge.BoundedSequence",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.BoundedSequence",
+    "readable_alias": null,
+    "purpose": "Mathlib Bornology.IsBounded applied to the range of a positive-indexed sequence.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/LimitAlgebra.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.DoubleLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter02.DoubleLimit",
+    "readable_alias": null,
+    "purpose": "Mathlib Tendsto on the product of positive-natural indices with the product order.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter02/IteratedLimits.lean",
+    "status": "verified",
+    "dependencies": []
   }
 ]
