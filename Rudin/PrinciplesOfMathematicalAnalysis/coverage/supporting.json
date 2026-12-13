@@ -4244,5 +4244,392 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Composition.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.GloballyContinuousTransform",
     "purpose": "Globally Continuous Transform. Formal statement: theorem helper_continuous_transform (H : RSIntegrable f α a b) (C : Continuous g) : RSIntegrable (g ∘ f) α a b"
+  },
+  {
+    "id": "support.ch06.helper_bracket",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P133L003.theorem_6_5",
+      "P133L017.theorem_6_6_sandwich",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "P131L003.definition_6_2_upperIntegral",
+      "P131L003.definition_6_2_lowerIntegral",
+      "P131L003.definition_6_2_value",
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_bracket",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IdentifyIntegralByDarbouxBounds",
+    "purpose": "Identify Integral By Darboux Bounds. Formal statement: theorem helper_bracket (hab : a ≤ b) (hα : MonotoneOn α (Icc a b)) (B : BoundedOnInterval f a b) (v : ℝ) (H : ∀ ε > 0, ∃ P, UpperSum f α P a b ≤ v+ε ∧ v-ε ≤ LowerSum f α P a b) : RSIntegrable f α a b ∧ RSIntegral f α a b = v"
+  },
+  {
+    "id": "support.ch06.helper_close",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_close",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ApproximatesIntegral",
+    "purpose": "Approximates Integral. Formal statement: def helper_close (P : List ℝ) (f α : ℝ → ℝ) (a b ε : ℝ) : Prop"
+  },
+  {
+    "id": "support.ch06.helper_approx",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P133L017.theorem_6_6_approx",
+      "P131L003.definition_6_2",
+      "support.ch06.helper_close"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_approx",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ApproximationByDarbouxSums",
+    "purpose": "Approximation By Darboux Sums. Formal statement: theorem helper_approx (H : RSIntegrable f α a b) (he : 0 < ε) : ∃ P, ApproximatesIntegral P f α a b ε"
+  },
+  {
+    "id": "support.ch06.helper_pair",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P132L031.theorem_6_4",
+      "P132L026.definition_6_3_common",
+      "support.ch06.helper_approx",
+      "P131L003.definition_6_2",
+      "support.ch06.helper_close"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_pair",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SimultaneousDarbouxApproximation",
+    "purpose": "Simultaneous Darboux Approximation. Formal statement: theorem helper_pair (H : RSIntegrable f α a b) (K : RSIntegrable g β a b) (he : 0 < ε) : ∃ P, ApproximatesIntegral P f α a b ε ∧ ApproximatesIntegral P g β a b ε"
+  },
+  {
+    "id": "support.ch06.helper_add_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_linear",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_add_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AddCellSums",
+    "purpose": "Add Cell Sums. Formal statement: theorem helper_add_sum (P : List ℝ) (W V : ℝ → ℝ → ℝ) (a b : ℝ) : CellSum P (fun x y => W x y + V x y) a b = CellSum P W a b + CellSum P V a b"
+  },
+  {
+    "id": "support.ch06.helper_scale_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_linear",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_scale_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ScaleCellSums",
+    "purpose": "Scale Cell Sums. Formal statement: theorem helper_scale_sum (P : List ℝ) (W : ℝ → ℝ → ℝ) (k a b : ℝ) : CellSum P (fun x y => k*W x y) a b = k*CellSum P W a b"
+  },
+  {
+    "id": "support.ch06.helper_scale_enclosure",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_bounds",
+      "support.ch06.helper_compare",
+      "support.ch06.helper_cell_bounds",
+      "support.ch06.helper_extrema",
+      "support.ch06.helper_scale_sum",
+      "P131L003.definition_6_2",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_scale_enclosure",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SignedScalingOfDarbouxBounds",
+    "purpose": "Signed Scaling Of Darboux Bounds. Formal statement: theorem helper_scale_enclosure (H : RSIntegrable f α a b) (c : ℝ) (P : List ℝ) : let l := if 0 ≤ c then CellInf f else CellSup f let u := if 0 ≤ c then CellSup f else CellInf f c * CellSum P (fun x y => l x y * (α y-α x)) a b ≤ LowerSum (fun t => c*f t) α P a b ∧ UpperSum (fun t => c*f t) α P a b ≤ c * CellSum P (fun x y => u x y * (α y-α x)) a b"
+  },
+  {
+    "id": "support.ch06.helper_sandwich",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P133L017.theorem_6_6_sandwich",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_sandwich",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralBetweenSums",
+    "purpose": "Integral Between Sums. Formal statement: theorem helper_sandwich (H : RSIntegrable f α a b) (P : List ℝ) : LowerSum f α P a b ≤ RSIntegral f α a b ∧ RSIntegral f α a b ≤ UpperSum f α P a b"
+  },
+  {
+    "id": "support.ch06.helper_eq_of_sums",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_exists",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_eq_of_sums",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Subdivision.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ValueTrappedBetweenAllSums",
+    "purpose": "Value Trapped Between All Sums. Formal statement: theorem helper_eq_of_sums (H : RSIntegrable f α a b) (v : ℝ) (h : ∀ P, LowerSum f α P a b ≤ v ∧ v ≤ UpperSum f α P a b) : RSIntegral f α a b = v"
+  },
+  {
+    "id": "support.ch06.helper_singleton",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "support.ch06.helper_sum",
+      "support.ch06.helper_bracket",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_singleton",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Subdivision.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralOnSingleton",
+    "purpose": "Integral On Singleton. Formal statement: theorem helper_singleton (f α : ℝ → ℝ) (a : ℝ) : RSIntegrable f α a a ∧ RSIntegral f α a a = 0"
+  },
+  {
+    "id": "support.ch06.helper_cut_sums",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "support.ch06.helper_cons"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_cut_sums",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Subdivision.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DarbouxSumsSplitAtCut",
+    "purpose": "Darboux Sums Split At Cut. Formal statement: theorem helper_cut_sums (P : List ℝ) (f α : ℝ → ℝ) (l : a < c) (r : c < b) : LowerSum f α (c::P) a b = LowerSum f α P a c + LowerSum f α P c b ∧ UpperSum f α (c::P) a b = UpperSum f α P a c + UpperSum f α P c b"
+  },
+  {
+    "id": "support.ch06.helper_add_integrators",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_add_sum",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_add_integrators",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralProducts.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AddIntegratorSums",
+    "purpose": "Add Integrator Sums. Formal statement: theorem helper_add_integrators (W : ℝ → ℝ → ℝ) (P : List ℝ) (α β : ℝ → ℝ) (a b : ℝ) : CellSum P (fun x y => W x y*((α y+β y)-(α x+β x))) a b = CellSum P (fun x y => W x y*(α y-α x)) a b + CellSum P (fun x y => W x y*(β y-β x)) a b"
+  },
+  {
+    "id": "support.ch06.helper_scale_integrator",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_scale_sum",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_scale_integrator",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralProducts.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ScaleIntegratorSums",
+    "purpose": "Scale Integrator Sums. Formal statement: theorem helper_scale_integrator (W : ℝ → ℝ → ℝ) (P : List ℝ) (α : ℝ → ℝ) (c a b : ℝ) : CellSum P (fun x y => W x y*(c*α y-c*α x)) a b = c*CellSum P (fun x y => W x y*(α y-α x)) a b"
+  },
+  {
+    "id": "support.ch06.helper_sub_integral",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P137L005.theorem_6_12",
+      "P137L005.theorem_6_12_scale",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_sub_integral",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralProducts.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SubtractIntegrals",
+    "purpose": "Subtract Integrals. Formal statement: theorem helper_sub_integral (H : RSIntegrable f α a b) (K : RSIntegrable g α a b) : RSIntegrable (fun t => f t-g t) α a b ∧ RSIntegral (fun t => f t-g t) α a b = RSIntegral f α a b-RSIntegral g α a b"
+  },
+  {
+    "id": "support.ch06.helper_mass_summable",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P138L053.definition_6_14"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_mass_summable",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/AtomicSeries.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SummableWeightedSteps",
+    "purpose": "Summable Weighted Steps. Formal statement: theorem helper_mass_summable (p : ∀ i, 0 ≤ w i) (S : Summable w) (s : ℕ → ℝ) (t : ℝ) : Summable (fun i => w i * UnitStep (t-s i))"
+  },
+  {
+    "id": "support.ch06.helper_multiply_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_multiply_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DensityBounds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.BoundedProduct",
+    "purpose": "Bounded Product. Formal statement: theorem helper_multiply_bound (B : BoundedOnInterval f a b) (D : BoundedOnInterval d a b) : BoundedOnInterval (fun t => f t*d t) a b"
+  },
+  {
+    "id": "support.ch06.helper_weighted_extrema",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cell_bounds",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_weighted_extrema",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DensityBounds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.WeightedCellExtrema",
+    "purpose": "Weighted Cell Extrema. Formal statement: theorem helper_weighted_extrema (l : x ≤ y) (hc : 0 ≤ c) (H : ∀ t ∈ Icc x y, m ≤ f t*c ∧ f t*c ≤ M) : m ≤ CellInf f x y*c ∧ CellSup f x y*c ≤ M"
+  },
+  {
+    "id": "support.ch06.helper_density_compare",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "P131L003.definition_6_2_bounds",
+      "support.ch06.helper_compare",
+      "support.ch06.helper_extrema",
+      "support.ch06.helper_subtract",
+      "support.ch06.helper_add_sum",
+      "support.ch06.helper_weighted_extrema",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "support.ch06.helper_sum",
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_density_compare",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DensityBounds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DarbouxBoundsFromTagComparison",
+    "purpose": "Darboux Bounds From Tag Comparison. Formal statement: theorem helper_density_compare (hab : a ≤ b) (hα : MonotoneOn α (Icc a b)) (hβ : MonotoneOn β (Icc a b)) (B : BoundedOnInterval g a b) (H : ∀ x y, a ≤ x → x ≤ y → y ≤ b → ∀ t ∈ Icc x y, |f t*(α y-α x)-g t*(β y-β x)| ≤ W x y) (P : List ℝ) : UpperSum f α P a b ≤ UpperSum g β P a b + CellSum P W a b ∧ LowerSum g β P a b - CellSum P W a b ≤ LowerSum f α P a b"
+  },
+  {
+    "id": "support.ch06.helper_transfer_order",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P132L031.theorem_6_4",
+      "P132L026.definition_6_3_common",
+      "P133L017.theorem_6_6_sandwich",
+      "P133L017.theorem_6_6_approx",
+      "support.ch06.helper_gap",
+      "support.ch06.helper_budget",
+      "support.ch06.helper_gap_size",
+      "support.ch06.helper_gap_refine",
+      "support.ch06.helper_gap_small",
+      "support.ch06.helper_scale_sum",
+      "support.ch06.helper_density_compare",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "P131L003.definition_6_2_upperIntegral",
+      "P131L003.definition_6_2_lowerIntegral",
+      "P129L014.definition_6_1_ordinary",
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_transfer_order",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Density.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.TransferDarbouxOrderThroughDensity",
+    "purpose": "Transfer Darboux Order Through Density. Formal statement: theorem helper_transfer_order (hα : MonotoneOn α (Icc a b)) (hβ : MonotoneOn β (Icc a b)) (B : BoundedOnInterval f a b) (K : BoundedOnInterval g a b) (D : RiemannIntegrable d a b) (hp : 0 ≤ M) (H : ∀ x y, a ≤ x → x ≤ y → y ≤ b → ∀ t ∈ Icc x y, |f t*(α y-α x)-g t*(β y-β x)| ≤ M*((CellSup d x y-CellInf d x y)*(y-x))) : UpperIntegral f α a b ≤ UpperIntegral g β a b ∧ LowerIntegral g β a b ≤ LowerIntegral f α a b"
+  },
+  {
+    "id": "support.ch06.helper_transport",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_transport",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Transport.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.TransportCellSum",
+    "purpose": "Transport Cell Sum. Formal statement: theorem helper_transport (h : StrictMonoOn φ (Icc a b)) (E : ∀ x y, a ≤ x → x ≤ y → y ≤ b → V x y = W (φ x) (φ y)) (hx : a ≤ x) (l : x ≤ y) (hy : y ≤ b) (A : ∀ t ∈ P, t ∈ Icc a b) : CellSum P V x y = CellSum (P.map φ) W (φ x) (φ y)"
+  },
+  {
+    "id": "support.ch06.helper_clean",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_reorder",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_clean",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Transport.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DiscardOutsideCuts",
+    "purpose": "Discard Outside Cuts. Formal statement: theorem helper_clean (P : List ℝ) (W : ℝ → ℝ → ℝ) (a b : ℝ) : ∃ Q : List ℝ, (∀ t ∈ Q, t ∈ Icc a b) ∧ CellSum P W a b = CellSum Q W a b"
+  },
+  {
+    "id": "support.ch06.helper_lift",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_lift",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Transport.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LiftCutsThroughSurjection",
+    "purpose": "Lift Cuts Through Surjection. Formal statement: theorem helper_lift (h : φ '' Icc a b = Icc (φ a) (φ b)) (A : ∀ t ∈ P, t ∈ Icc (φ a) (φ b)) : ∃ Q : List ℝ, (∀ t ∈ Q, t ∈ Icc a b) ∧ Q.map φ = P"
+  },
+  {
+    "id": "support.ch06.helper_ranges",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_transport",
+      "support.ch06.helper_clean",
+      "support.ch06.helper_lift",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_ranges",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Transport.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SameRangeOfPartitionSums",
+    "purpose": "Same Range Of Partition Sums. Formal statement: theorem helper_ranges (hab : a ≤ b) (h : StrictMonoOn φ (Icc a b)) (C : ContinuousOn φ (Icc a b)) (E : ∀ x y, a ≤ x → x ≤ y → y ≤ b → V x y = W (φ x) (φ y)) : range (fun P => CellSum P V a b) = range (fun P => CellSum P W (φ a) (φ b))"
+  },
+  {
+    "id": "support.ch06.helper_constant",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P131L003.definition_6_2_sum_bounds",
+      "support.ch06.helper_sandwich",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_constant",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Primitive.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralOfConstant",
+    "purpose": "Integral Of Constant. Formal statement: theorem helper_constant (h : a ≤ b) (hα : MonotoneOn α (Icc a b)) (m : ℝ) : RSIntegrable (fun _ => m) α a b ∧ RSIntegral (fun _ => m) α a b = m*(α b-α a)"
+  },
+  {
+    "id": "support.ch06.helper_finite_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P137L005.theorem_6_12",
+      "support.ch06.helper_constant",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_finite_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorNorm.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralOfFiniteSum",
+    "purpose": "Integral Of Finite Sum. Formal statement: theorem helper_finite_sum {ι : Type*} (s : Finset ι) (F : ι → ℝ → ℝ) (hab : a ≤ b) (A : MonotoneOn α (Icc a b)) (H : ∀ i, RSIntegrable (F i) α a b) : RSIntegrable (fun t => ∑ i ∈ s, F i t) α a b ∧ RSIntegral (fun t => ∑ i ∈ s, F i t) α a b = ∑ i ∈ s, RSIntegral (F i) α a b"
   }
 ]

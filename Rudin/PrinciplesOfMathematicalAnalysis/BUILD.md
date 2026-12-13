@@ -91,3 +91,6 @@ Chapter 6 uses `Chapter06/build.ps1` and `Chapter06/build.sh`. Partitions,
 DarbouxBounds, Refinement, DarbouxOrder and Criterion cover 6.1–6.7.
 FinePartitions, MonotoneIntegrands, GapSubdivision, FiniteExceptions,
 CommonJump and Composition cover 6.8–6.11 and the adjacent examples.
+IntegralAlgebra, Subdivision, IntegralProducts, UnitStep, AtomicSeries,
+DensityBounds, Density, Inertia, Transport and Primitive cover 6.12–6.22.
+VectorIntegral, VectorNorm, Curves and Length cover 6.23–6.27.

@@ -141514,11 +141514,242 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Linearity, order, subdivision, absolute bound, addition and positive scaling in the integrator. Common refinements and sum inequalities.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12_sums",
+        "support.ch06.helper_bracket",
+        "support.ch06.helper_pair",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_12",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralProperties",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralOfSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "formal_statement": "theorem theorem_6_12 (H : RSIntegrable f \u03b1 a b) (K : RSIntegrable g \u03b1 a b) : RSIntegrable (fun t => f t + g t) \u03b1 a b \u2227 RSIntegral (fun t => f t + g t) \u03b1 a b = RSIntegral f \u03b1 a b + RSIntegral g \u03b1 a b"
+    },
+    {
+      "id": "P137L005.theorem_6_12_b",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 137,
+        "printed_page": "128",
+        "line_start": 5,
+        "line_end": 29,
+        "pdf_page_end": 138
+      },
+      "original_identifier": "theorem 6 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Linearity, order, subdivision, absolute bound, addition and positive scaling in the integrator. Common refinements and sum inequalities.",
+      "status": "verified",
+      "dependencies": [
+        "P131L003.definition_6_2_bounds",
+        "P131L003.definition_6_2_exists",
+        "P133L017.theorem_6_6_sandwich",
+        "support.ch06.helper_compare",
+        "support.ch06.helper_extrema",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_12_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralPreservesOrder",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "formal_statement": "theorem theorem_6_12_b (H : RSIntegrable f \u03b1 a b) (K : RSIntegrable g \u03b1 a b) (h : \u2200 t \u2208 Icc a b, f t \u2264 g t) : RSIntegral f \u03b1 a b \u2264 RSIntegral g \u03b1 a b"
+    },
+    {
+      "id": "P137L005.theorem_6_12_c",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 137,
+        "printed_page": "128",
+        "line_start": 5,
+        "line_end": 29,
+        "pdf_page_end": 138
+      },
+      "original_identifier": "theorem 6 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Linearity, order, subdivision, absolute bound, addition and positive scaling in the integrator. Common refinements and sum inequalities.",
+      "status": "verified",
+      "dependencies": [
+        "P132L031.theorem_6_4",
+        "P133L017.theorem_6_6",
+        "P132L026.definition_6_3_common",
+        "P133L003.theorem_6_5_cross",
+        "support.ch06.helper_restrict",
+        "support.ch06.helper_gap_size",
+        "support.ch06.helper_gap_small",
+        "support.ch06.helper_sandwich",
+        "support.ch06.helper_eq_of_sums",
+        "support.ch06.helper_singleton",
+        "support.ch06.helper_cut_sums",
+        "P131L003.definition_6_2",
+        "P132L026.definition_6_3",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_12_c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SubdivisionAndRestriction",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Subdivision.lean",
+      "formal_statement": "theorem theorem_6_12_c (H : RSIntegrable f \u03b1 a b) (l : a \u2264 c) (r : c \u2264 b) : RSIntegrable f \u03b1 a c \u2227 RSIntegrable f \u03b1 c b \u2227 RSIntegral f \u03b1 a c + RSIntegral f \u03b1 c b = RSIntegral f \u03b1 a b"
+    },
+    {
+      "id": "P137L005.theorem_6_12_d",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 137,
+        "printed_page": "128",
+        "line_start": 5,
+        "line_end": 29,
+        "pdf_page_end": 138
+      },
+      "original_identifier": "theorem 6 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Linearity, order, subdivision, absolute bound, addition and positive scaling in the integrator. Common refinements and sum inequalities.",
+      "status": "verified",
+      "dependencies": [
+        "P131L003.definition_6_2_sum_bounds",
+        "support.ch06.helper_sandwich",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_12_d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralBoundByUniformBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "formal_statement": "theorem theorem_6_12_d (H : RSIntegrable f \u03b1 a b) (B : \u2200 t \u2208 Icc a b, |f t| \u2264 M) : |RSIntegral f \u03b1 a b| \u2264 M*(\u03b1 b-\u03b1 a)"
+    },
+    {
+      "id": "P137L005.theorem_6_12_e",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 137,
+        "printed_page": "128",
+        "line_start": 5,
+        "line_end": 29,
+        "pdf_page_end": 138
+      },
+      "original_identifier": "theorem 6 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Linearity, order, subdivision, absolute bound, addition and positive scaling in the integrator. Common refinements and sum inequalities.",
+      "status": "verified",
+      "dependencies": [
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "support.ch06.helper_bracket",
+        "support.ch06.helper_pair",
+        "support.ch06.helper_add_integrators",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_12_e",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AdditionOfIntegrators",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralProducts.lean",
+      "formal_statement": "theorem theorem_6_12_e (H : RSIntegrable f \u03b1 a b) (K : RSIntegrable f \u03b2 a b) : RSIntegrable f (fun t => \u03b1 t + \u03b2 t) a b \u2227 RSIntegral f (fun t => \u03b1 t + \u03b2 t) a b = RSIntegral f \u03b1 a b + RSIntegral f \u03b2 a b"
+    },
+    {
+      "id": "P137L005.theorem_6_12_positive",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 137,
+        "printed_page": "128",
+        "line_start": 5,
+        "line_end": 29,
+        "pdf_page_end": 138
+      },
+      "original_identifier": "theorem 6 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Linearity, order, subdivision, absolute bound, addition and positive scaling in the integrator. Common refinements and sum inequalities.",
+      "status": "verified",
+      "dependencies": [
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "support.ch06.helper_budget",
+        "support.ch06.helper_bracket",
+        "support.ch06.helper_approx",
+        "support.ch06.helper_scale_integrator",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_12_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.NonnegativeScalingOfIntegrator",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralProducts.lean",
+      "formal_statement": "theorem theorem_6_12_positive (H : RSIntegrable f \u03b1 a b) (hc : 0 \u2264 c) : RSIntegrable f (fun t => c*\u03b1 t) a b \u2227 RSIntegral f (fun t => c*\u03b1 t) a b = c*RSIntegral f \u03b1 a b"
+    },
+    {
+      "id": "P137L005.theorem_6_12_scale",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 137,
+        "printed_page": "128",
+        "line_start": 5,
+        "line_end": 29,
+        "pdf_page_end": 138
+      },
+      "original_identifier": "theorem 6 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Linearity, order, subdivision, absolute bound, addition and positive scaling in the integrator. Common refinements and sum inequalities.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch06.helper_budget",
+        "support.ch06.helper_bracket",
+        "support.ch06.helper_approx",
+        "support.ch06.helper_scale_enclosure",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_12_scale",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralOfScalarMultiple",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "formal_statement": "theorem theorem_6_12_scale (H : RSIntegrable f \u03b1 a b) (c : \u211d) : RSIntegrable (fun t => c*f t) \u03b1 a b \u2227 RSIntegral (fun t => c*f t) \u03b1 a b = c*RSIntegral f \u03b1 a b"
+    },
+    {
+      "id": "P137L005.theorem_6_12_sums",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 137,
+        "printed_page": "128",
+        "line_start": 5,
+        "line_end": 29,
+        "pdf_page_end": 138
+      },
+      "original_identifier": "theorem 6 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Linearity, order, subdivision, absolute bound, addition and positive scaling in the integrator. Common refinements and sum inequalities.",
+      "status": "verified",
+      "dependencies": [
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "P131L003.definition_6_2_bounds",
+        "support.ch06.helper_compare",
+        "support.ch06.helper_cell_bounds",
+        "support.ch06.helper_extrema",
+        "support.ch06.helper_add_sum",
+        "P131L003.definition_6_2"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_12_sums",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DarbouxSumsOfAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "formal_statement": "theorem theorem_6_12_sums (H : RSIntegrable f \u03b1 a b) (K : RSIntegrable g \u03b1 a b) (P : List \u211d) : LowerSum f \u03b1 P a b + LowerSum g \u03b1 P a b \u2264 LowerSum (fun t => f t+g t) \u03b1 P a b \u2227 UpperSum (fun t => f t+g t) \u03b1 P a b \u2264 UpperSum f \u03b1 P a b + UpperSum g \u03b1 P a b"
     },
     {
       "id": "P138L031.theorem_6_13",
@@ -141535,11 +141766,46 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Product and absolute value integrability and absolute integral bound via squares and order.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12",
+        "P137L005.theorem_6_12_scale",
+        "support.ch06.helper_continuous_transform",
+        "support.ch06.helper_sub_integral",
+        "P131L003.definition_6_2"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_13",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ProductAndAbsoluteValue",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrabilityOfProducts",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralProducts.lean",
+      "formal_statement": "theorem theorem_6_13 (H : RSIntegrable f \u03b1 a b) (K : RSIntegrable g \u03b1 a b) : RSIntegrable (fun t => f t*g t) \u03b1 a b"
+    },
+    {
+      "id": "P138L031.theorem_6_13_abs",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 138,
+        "printed_page": "129",
+        "line_start": 31,
+        "line_end": 52
+      },
+      "original_identifier": "theorem 6 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Product and absolute value integrability and absolute integral bound via squares and order.",
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12_scale",
+        "P137L005.theorem_6_12_b",
+        "support.ch06.helper_continuous_transform",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_13_abs",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AbsoluteIntegralInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralProducts.lean",
+      "formal_statement": "theorem theorem_6_13_abs (H : RSIntegrable f \u03b1 a b) : RSIntegrable (fun t => |f t|) \u03b1 a b \u2227 |RSIntegral f \u03b1 a b| \u2264 RSIntegral (fun t => |f t|) \u03b1 a b"
     },
     {
       "id": "P138L053.definition_6_14",
@@ -141556,11 +141822,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Zero up to and including zero, one to the right.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_14",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.UnitStep",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/UnitStep.lean",
+      "formal_statement": "def definition_6_14 (t : \u211d) : \u211d := if t \u2264 0 then 0 else 1"
+    },
+    {
+      "id": "P138L053.definition_6_14_mono",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 138,
+        "printed_page": "129",
+        "line_start": 53,
+        "line_end": 56
+      },
+      "original_identifier": "definition 6 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Zero up to and including zero, one to the right.",
+      "status": "verified",
+      "dependencies": [
+        "P138L053.definition_6_14"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_14_mono",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ShiftedStepIsMonotone",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/UnitStep.lean",
+      "formal_statement": "theorem definition_6_14_mono (c : \u211d) : Monotone (fun t => UnitStep (t-c))"
     },
     {
       "id": "P139L003.theorem_6_15",
@@ -141577,11 +141868,51 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Bounded function continuous at an interior jump integrates to its value there.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P138L053.definition_6_14_mono",
+        "P139L003.theorem_6_15_sums",
+        "support.ch06.helper_cell_bounds",
+        "support.ch06.helper_bracket",
+        "P131L003.definition_6_2",
+        "P138L053.definition_6_14",
+        "P131L003.definition_6_2_value",
+        "support.ch06.helper_bounded"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_15",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StepEvaluation",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralAgainstSingleJump",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/UnitStep.lean",
+      "formal_statement": "theorem theorem_6_15 (l : a < c) (r : c < b) (B : BoundedOnInterval f a b) (C : ContinuousWithinAt f (Icc a b) c) : RSIntegrable f (fun t => UnitStep (t-c)) a b \u2227 RSIntegral f (fun t => UnitStep (t-c)) a b = f c"
+    },
+    {
+      "id": "P139L003.theorem_6_15_sums",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 139,
+        "printed_page": "130",
+        "line_start": 3,
+        "line_end": 15
+      },
+      "original_identifier": "theorem 6 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Bounded function continuous at an interior jump integrates to its value there.",
+      "status": "verified",
+      "dependencies": [
+        "P138L053.definition_6_14",
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "support.ch06.helper_sum",
+        "support.ch06.helper_cons",
+        "P129L014.definition_6_1_sup",
+        "P129L014.definition_6_1_inf"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_15_sums",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StepSumsOnOneRightCell",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/UnitStep.lean",
+      "formal_statement": "theorem theorem_6_15_sums (f : \u211d \u2192 \u211d) (l : a < c) (p : c < y) (r : y < b) : UpperSum f (fun t => UnitStep (t-c)) [c,y] a b = CellSup f c y \u2227 LowerSum f (fun t => UnitStep (t-c)) [c,y] a b = CellInf f c y"
     },
     {
       "id": "P139L016.theorem_6_16",
@@ -141599,11 +141930,109 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Nonnegative summable jumps at distinct interior points give increasing integrator, endpoints, series formula and tail estimate for continuous integrand.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P066L038.squeeze_zero",
+        "P134L038.theorem_6_8",
+        "P137L005.theorem_6_12_d",
+        "P137L005.theorem_6_12_e",
+        "P139L016.theorem_6_16_mass",
+        "P139L016.theorem_6_16_tail",
+        "P139L016.theorem_6_16_finite",
+        "support.ch06.helper_compact_bound",
+        "P131L003.definition_6_2",
+        "P138L053.definition_6_14",
+        "P131L003.definition_6_2_value"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_16",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AtomicSeries",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralAsWeightedSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/AtomicSeries.lean",
+      "formal_statement": "theorem theorem_6_16 (hab : a \u2264 b) (p : \u2200 i, 0 \u2264 w i) (S : Summable w) (h : \u2200 i, s i \u2208 Ioo a b) (C : ContinuousOn f (Icc a b)) : Monotone (AtomicMass w s) \u2227 AtomicMass w s a = 0 \u2227 AtomicMass w s b = \u2211' i, w i \u2227 RSIntegrable f (AtomicMass w s) a b \u2227 HasSum (fun i => w i*f (s i)) (RSIntegral f (AtomicMass w s) a b)"
+    },
+    {
+      "id": "P139L016.theorem_6_16_finite",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 139,
+        "printed_page": "130",
+        "line_start": 16,
+        "line_end": 10,
+        "pdf_page_end": 140
+      },
+      "original_identifier": "theorem 6 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nonnegative summable jumps at distinct interior points give increasing integrator, endpoints, series formula and tail estimate for continuous integrand.",
+      "status": "verified",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P139L003.theorem_6_15",
+        "P137L005.theorem_6_12_e",
+        "P137L005.theorem_6_12_positive",
+        "support.ch06.helper_compact_bound",
+        "P131L003.definition_6_2",
+        "P138L053.definition_6_14",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_16_finite",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FiniteAtomicIntegration",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/AtomicSeries.lean",
+      "formal_statement": "theorem theorem_6_16_finite (hab : a \u2264 b) (p : \u2200 i, 0 \u2264 w i) (h : \u2200 i, s i \u2208 Ioo a b) (C : ContinuousOn f (Icc a b)) (N : Finset \u2115) : RSIntegrable f (fun t => \u2211 i \u2208 N, w i * UnitStep (t-s i)) a b \u2227 RSIntegral f (fun t => \u2211 i \u2208 N, w i * UnitStep (t-s i)) a b = \u2211 i \u2208 N, w i * f (s i)"
+    },
+    {
+      "id": "P139L016.theorem_6_16_mass",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 139,
+        "printed_page": "130",
+        "line_start": 16,
+        "line_end": 10,
+        "pdf_page_end": 140
+      },
+      "original_identifier": "theorem 6 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nonnegative summable jumps at distinct interior points give increasing integrator, endpoints, series formula and tail estimate for continuous integrand.",
+      "status": "verified",
+      "dependencies": [
+        "P138L053.definition_6_14"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_16_mass",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AtomicMass",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/AtomicSeries.lean",
+      "formal_statement": "def theorem_6_16_mass (w s : \u2115 \u2192 \u211d) (t : \u211d) := \u2211' i, w i * UnitStep (t-s i)"
+    },
+    {
+      "id": "P139L016.theorem_6_16_tail",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 139,
+        "printed_page": "130",
+        "line_start": 16,
+        "line_end": 10,
+        "pdf_page_end": 140
+      },
+      "original_identifier": "theorem 6 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nonnegative summable jumps at distinct interior points give increasing integrator, endpoints, series formula and tail estimate for continuous integrand.",
+      "status": "verified",
+      "dependencies": [
+        "P138L053.definition_6_14_mono",
+        "P139L016.theorem_6_16_mass",
+        "support.ch06.helper_mass_summable",
+        "P138L053.definition_6_14"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_16_tail",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AtomicTailMonotonicity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/AtomicSeries.lean",
+      "formal_statement": "theorem theorem_6_16_tail (p : \u2200 i, 0 \u2264 w i) (S : Summable w) (s : \u2115 \u2192 \u211d) (N : Finset \u2115) : Monotone (fun t => AtomicMass w s t - \u2211 i \u2208 N, w i * UnitStep (t-s i))"
     },
     {
       "id": "P140L011.theorem_6_17",
@@ -141621,11 +142050,80 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Increasing differentiable integrator with Riemann integrable derivative gives equivalent ordinary integrability after multiplication. Upper and lower integral identities even for bounded nonintegrable functions.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P140L011.theorem_6_17_extrema",
+        "support.ch06.helper_multiply_bound",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value",
+        "P129L014.definition_6_1_ordinary",
+        "P129L014.definition_6_1_value",
+        "support.ch06.helper_bounded"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_17",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DensityReduction",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StieltjesReductionToDerivativeDensity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Density.lean",
+      "formal_statement": "theorem theorem_6_17 (h\u03b1 : MonotoneOn \u03b1 (Icc a b)) (C : ContinuousOn \u03b1 (Icc a b)) (h : \u2200 t \u2208 Ioo a b, HasDerivAt \u03b1 (d t) t) (D : RiemannIntegrable d a b) (B : BoundedOnInterval f a b) : (RSIntegrable f \u03b1 a b \u2194 RiemannIntegrable (fun t => f t*d t) a b) \u2227 RSIntegral f \u03b1 a b = RiemannIntegral (fun t => f t*d t) a b"
+    },
+    {
+      "id": "P140L011.theorem_6_17_cell",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 140,
+        "printed_page": "131",
+        "line_start": 11,
+        "line_end": 15,
+        "pdf_page_end": 141
+      },
+      "original_identifier": "theorem 6 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Increasing differentiable integrator with Riemann integrable derivative gives equivalent ordinary integrability after multiplication. Upper and lower integral identities even for bounded nonintegrable functions.",
+      "status": "verified",
+      "dependencies": [
+        "P117L010.theorem_5_10",
+        "support.ch06.helper_extrema",
+        "P129L014.definition_6_1_sup",
+        "P129L014.definition_6_1_inf",
+        "support.ch06.helper_bounded"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_17_cell",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DensityTagComparison",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DensityBounds.lean",
+      "formal_statement": "theorem theorem_6_17_cell (C : ContinuousOn \u03b1 (Icc a b)) (D : \u2200 t \u2208 Ioo a b, HasDerivAt \u03b1 (d t) t) (B : BoundedOnInterval d a b) (H : \u2200 t \u2208 Icc a b, |f t| \u2264 M) (hx : a \u2264 x) (l : x \u2264 y) (hy : y \u2264 b) (t : \u211d) (ht : t \u2208 Icc x y) : |f t*(\u03b1 y-\u03b1 x) - (f t*d t)*(y-x)| \u2264 M*((CellSup d x y-CellInf d x y)*(y-x))"
+    },
+    {
+      "id": "P140L011.theorem_6_17_extrema",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 140,
+        "printed_page": "131",
+        "line_start": 11,
+        "line_end": 15,
+        "pdf_page_end": 141
+      },
+      "original_identifier": "theorem 6 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Increasing differentiable integrator with Riemann integrable derivative gives equivalent ordinary integrability after multiplication. Upper and lower integral identities even for bounded nonintegrable functions.",
+      "status": "verified",
+      "dependencies": [
+        "P140L011.theorem_6_17_cell",
+        "support.ch06.helper_multiply_bound",
+        "support.ch06.helper_transfer_order",
+        "P131L003.definition_6_2_upperIntegral",
+        "P131L003.definition_6_2_lowerIntegral",
+        "P129L014.definition_6_1_ordinary",
+        "support.ch06.helper_bounded"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_17_extrema",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DensityEqualityOfBothExtrema",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Density.lean",
+      "formal_statement": "theorem theorem_6_17_extrema (h\u03b1 : MonotoneOn \u03b1 (Icc a b)) (C : ContinuousOn \u03b1 (Icc a b)) (h : \u2200 t \u2208 Ioo a b, HasDerivAt \u03b1 (d t) t) (D : RiemannIntegrable d a b) (B : BoundedOnInterval f a b) : UpperIntegral f \u03b1 a b = UpperIntegral (fun t => f t*d t) id a b \u2227 LowerIntegral f \u03b1 a b = LowerIntegral (fun t => f t*d t) id a b"
     },
     {
       "id": "P141L016.remark_6_18",
@@ -141642,11 +142140,69 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Moment of inertia for continuous density and concentrated masses. Continuous singular mass as further case.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P140L011.theorem_6_17",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value",
+        "P129L014.definition_6_1_value"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.remark_6_18",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.InertiaExamples",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuousDensityMomentOfInertia",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Inertia.lean",
+      "formal_statement": "theorem remark_6_18 {\u03c1 : \u211d \u2192 \u211d} (h : MonotoneOn \u03b1 (Icc 0 1)) (C : ContinuousOn \u03b1 (Icc 0 1)) (D : \u2200 t \u2208 Ioo (0:\u211d) 1, HasDerivAt \u03b1 (\u03c1 t) t) (k : ContinuousOn \u03c1 (Icc 0 1)) : RSIntegrable (fun t => t^2) \u03b1 0 1 \u2227 RSIntegral (fun t => t^2) \u03b1 0 1 = RiemannIntegral (fun t => t^2*\u03c1 t) 0 1"
+    },
+    {
+      "id": "P141L016.remark_6_18_corner",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 141,
+        "printed_page": "132",
+        "line_start": 16,
+        "line_end": 47
+      },
+      "original_identifier": "remark 6 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Moment of inertia for continuous density and concentrated masses. Continuous singular mass as further case.",
+      "status": "verified",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P131L003.definition_6_2"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.remark_6_18_corner",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuousMassWithCorner",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Inertia.lean",
+      "formal_statement": "theorem remark_6_18_corner : \u2203 \u03b1 : \u211d \u2192 \u211d, Continuous \u03b1 \u2227 Monotone \u03b1 \u2227 \u00acDifferentiableAt \u211d \u03b1 (1/2) \u2227 RSIntegrable (fun t => t^2) \u03b1 0 1"
+    },
+    {
+      "id": "P141L016.remark_6_18_masses",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 141,
+        "printed_page": "132",
+        "line_start": 16,
+        "line_end": 47
+      },
+      "original_identifier": "remark 6 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Moment of inertia for continuous density and concentrated masses. Continuous singular mass as further case.",
+      "status": "verified",
+      "dependencies": [
+        "P139L016.theorem_6_16",
+        "P131L003.definition_6_2_value",
+        "P139L016.theorem_6_16_mass"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.remark_6_18_masses",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AtomicMomentOfInertia",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Inertia.lean",
+      "formal_statement": "theorem remark_6_18_masses {w s : \u2115 \u2192 \u211d} (p : \u2200 i, 0 \u2264 w i) (S : Summable w) (h : \u2200 i, s i \u2208 Ioo (0:\u211d) 1) : HasSum (fun i => (s i)^2*w i) (RSIntegral (fun t => t^2) (AtomicMass w s) 0 1)"
     },
     {
       "id": "P141L048.theorem_6_19",
@@ -141664,11 +142220,46 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Strictly increasing continuous surjection transports partitions, sums and integrals. Derivative substitution for ordinary integrals.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch06.helper_ranges",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_upperIntegral",
+        "P131L003.definition_6_2_lowerIntegral",
+        "P131L003.definition_6_2_value"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_19",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralSubstitution",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ChangeOfVariable",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Transport.lean",
+      "formal_statement": "theorem theorem_6_19 (hab : a \u2264 b) (h : StrictMonoOn \u03c6 (Icc a b)) (C : ContinuousOn \u03c6 (Icc a b)) (H : RSIntegrable f \u03b1 (\u03c6 a) (\u03c6 b)) : RSIntegrable (f \u2218 \u03c6) (\u03b1 \u2218 \u03c6) a b \u2227 RSIntegral (f \u2218 \u03c6) (\u03b1 \u2218 \u03c6) a b = RSIntegral f \u03b1 (\u03c6 a) (\u03c6 b)"
+    },
+    {
+      "id": "P141L048.theorem_6_19_ordinary",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 141,
+        "printed_page": "132",
+        "line_start": 48,
+        "line_end": 33,
+        "pdf_page_end": 142
+      },
+      "original_identifier": "theorem 6 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Strictly increasing continuous surjection transports partitions, sums and integrals. Derivative substitution for ordinary integrals.",
+      "status": "verified",
+      "dependencies": [
+        "P140L011.theorem_6_17",
+        "P141L048.theorem_6_19",
+        "P129L014.definition_6_1_ordinary",
+        "P129L014.definition_6_1_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_19_ordinary",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.OrdinarySubstitution",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Transport.lean",
+      "formal_statement": "theorem theorem_6_19_ordinary {d : \u211d \u2192 \u211d} (hab : a \u2264 b) (h : StrictMonoOn \u03c6 (Icc a b)) (C : ContinuousOn \u03c6 (Icc a b)) (H : RiemannIntegrable f (\u03c6 a) (\u03c6 b)) (k : \u2200 t \u2208 Ioo a b, HasDerivAt \u03c6 (d t) t) (D : RiemannIntegrable d a b) : RiemannIntegrable (fun t => f (\u03c6 t)*d t) a b \u2227 RiemannIntegral f (\u03c6 a) (\u03c6 b) = RiemannIntegral (fun t => f (\u03c6 t)*d t) a b"
     },
     {
       "id": "P142L037.theorem_6_20",
@@ -141686,11 +142277,128 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Integral with variable upper endpoint is Lipschitz and differentiable at points of continuity of integrand with derivative equal to integrand.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P142L037.theorem_6_20_lipschitz",
+        "support.ch06.helper_budget",
+        "P129L014.definition_6_1_ordinary",
+        "P142L037.theorem_6_20_primitive"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_20",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.PrimitiveUniformContinuity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Primitive.lean",
+      "formal_statement": "theorem theorem_6_20 (H : RiemannIntegrable f a b) : UniformContinuousOn (IntegralPrimitive f a) (Icc a b)"
+    },
+    {
+      "id": "P142L037.theorem_6_20_deriv",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 142,
+        "printed_page": "133",
+        "line_start": 37,
+        "line_end": 23,
+        "pdf_page_end": 143
+      },
+      "original_identifier": "theorem 6 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integral with variable upper endpoint is Lipschitz and differentiable at points of continuity of integrand with derivative equal to integrand.",
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12_d",
+        "P142L037.theorem_6_20_diff",
+        "support.ch06.helper_sub_integral",
+        "support.ch06.helper_constant",
+        "P129L014.definition_6_1_ordinary",
+        "P142L037.theorem_6_20_primitive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_20_deriv",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DerivativeOfPrimitiveAtContinuityPoint",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Primitive.lean",
+      "formal_statement": "theorem theorem_6_20_deriv (H : RiemannIntegrable f a b) (hc : c \u2208 Icc a b) (C : ContinuousWithinAt f (Icc a b) c) : HasDerivWithinAt (IntegralPrimitive f a) (f c) (Icc a b) c"
+    },
+    {
+      "id": "P142L037.theorem_6_20_diff",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 142,
+        "printed_page": "133",
+        "line_start": 37,
+        "line_end": 23,
+        "pdf_page_end": 143
+      },
+      "original_identifier": "theorem 6 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integral with variable upper endpoint is Lipschitz and differentiable at points of continuity of integrand with derivative equal to integrand.",
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12_c",
+        "P129L014.definition_6_1_ordinary",
+        "P129L014.definition_6_1_value",
+        "P142L037.theorem_6_20_primitive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_20_diff",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.PrimitiveIncrement",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Primitive.lean",
+      "formal_statement": "theorem theorem_6_20_diff (H : RiemannIntegrable f a b) (hx : a \u2264 x) (l : x \u2264 y) (hy : y \u2264 b) : RiemannIntegrable f x y \u2227 IntegralPrimitive f a y - IntegralPrimitive f a x = RiemannIntegral f x y"
+    },
+    {
+      "id": "P142L037.theorem_6_20_lipschitz",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 142,
+        "printed_page": "133",
+        "line_start": 37,
+        "line_end": 23,
+        "pdf_page_end": 143
+      },
+      "original_identifier": "theorem 6 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integral with variable upper endpoint is Lipschitz and differentiable at points of continuity of integrand with derivative equal to integrand.",
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12_d",
+        "P142L037.theorem_6_20_diff",
+        "P129L014.definition_6_1_ordinary",
+        "P142L037.theorem_6_20_primitive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_20_lipschitz",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.PrimitiveLipschitzEstimate",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Primitive.lean",
+      "formal_statement": "theorem theorem_6_20_lipschitz (H : RiemannIntegrable f a b) (B : \u2200 t \u2208 Icc a b, |f t| \u2264 M) (hx : x \u2208 Icc a b) (hy : y \u2208 Icc a b) : dist (IntegralPrimitive f a x) (IntegralPrimitive f a y) \u2264 M*dist x y"
+    },
+    {
+      "id": "P142L037.theorem_6_20_primitive",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 142,
+        "printed_page": "133",
+        "line_start": 37,
+        "line_end": 23,
+        "pdf_page_end": 143
+      },
+      "original_identifier": "theorem 6 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integral with variable upper endpoint is Lipschitz and differentiable at points of continuity of integrand with derivative equal to integrand.",
+      "status": "verified",
+      "dependencies": [
+        "P129L014.definition_6_1_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_20_primitive",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralPrimitive",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Primitive.lean",
+      "formal_statement": "def theorem_6_20_primitive (f : \u211d \u2192 \u211d) (a t : \u211d) := RiemannIntegral f a t"
     },
     {
       "id": "P143L024.theorem_6_21",
@@ -141707,11 +142415,22 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Integral of an integrable derivative equals endpoint difference. Mean value tags telescope.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P117L010.theorem_5_10",
+        "support.ch06.helper_compare",
+        "support.ch06.helper_telescoping",
+        "support.ch06.helper_extrema",
+        "support.ch06.helper_eq_of_sums",
+        "P129L014.definition_6_1_sup",
+        "P129L014.definition_6_1_inf",
+        "P129L014.definition_6_1_ordinary",
+        "P129L014.definition_6_1_value"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_21",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FundamentalTheorem",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FundamentalTheoremOfCalculus",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Primitive.lean",
+      "formal_statement": "theorem theorem_6_21 (H : RiemannIntegrable f a b) (C : ContinuousOn F (Icc a b)) (D : \u2200 t \u2208 Ioo a b, HasDerivAt F (f t) t) : RiemannIntegral f a b = F b-F a"
     },
     {
       "id": "P143L045.theorem_6_22",
@@ -141728,11 +142447,20 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Product rule for primitives yields integration by parts.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P137L005.theorem_6_12",
+        "P138L031.theorem_6_13",
+        "P143L024.theorem_6_21",
+        "P131L003.definition_6_2_value",
+        "P129L014.definition_6_1_ordinary",
+        "P129L014.definition_6_1_value"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_22",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrationByParts",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Primitive.lean",
+      "formal_statement": "theorem theorem_6_22 (H : RiemannIntegrable f a b) (K : RiemannIntegrable g a b) (C : ContinuousOn F (Icc a b)) (L : ContinuousOn G (Icc a b)) (D : \u2200 t \u2208 Ioo a b, HasDerivAt F (f t) t) (E : \u2200 t \u2208 Ioo a b, HasDerivAt G (g t) t) : RiemannIntegral (fun t => F t*g t) a b = F b*G b-F a*G a - RiemannIntegral (fun t => f t*G t) a b"
     },
     {
       "id": "P144L005.definition_6_23",
@@ -141749,11 +142477,175 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Real vector integrability and integral defined componentwise.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P131L003.definition_6_2"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_23",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CoordinateIntegral",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.VectorIntegrable",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorIntegral.lean",
+      "formal_statement": "def definition_6_23 (u : \u211d \u2192 EuclideanSpace \u211d (Fin n)) (\u03b1 : \u211d \u2192 \u211d) (a b : \u211d) : Prop"
+    },
+    {
+      "id": "P144L005.definition_6_23_density",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 144,
+        "printed_page": "135",
+        "line_start": 5,
+        "line_end": 13
+      },
+      "original_identifier": "definition 6 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Real vector integrability and integral defined componentwise.",
+      "status": "verified",
+      "dependencies": [
+        "P140L011.theorem_6_17",
+        "P144L005.definition_6_23",
+        "P131L003.definition_6_2_value",
+        "P129L014.definition_6_1_ordinary",
+        "P144L005.definition_6_23_value",
+        "support.ch06.helper_bounded"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_23_density",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.VectorDensityReduction",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorIntegral.lean",
+      "formal_statement": "theorem definition_6_23_density (A : MonotoneOn \u03b1 (Icc a b)) (C : ContinuousOn \u03b1 (Icc a b)) (D : \u2200 t \u2208 Ioo a b, HasDerivAt \u03b1 (f t) t) (K : RiemannIntegrable f a b) (B : \u2200 i, BoundedOnInterval (fun t => u t i) a b) : (VectorIntegrable u \u03b1 a b \u2194 VectorIntegrable (fun t => f t \u2022 u t) id a b) \u2227 VectorIntegral u \u03b1 a b = VectorIntegral (fun t => f t \u2022 u t) id a b"
+    },
+    {
+      "id": "P144L005.definition_6_23_integrator",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 144,
+        "printed_page": "135",
+        "line_start": 5,
+        "line_end": 13
+      },
+      "original_identifier": "definition 6 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Real vector integrability and integral defined componentwise.",
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12_e",
+        "P137L005.theorem_6_12_positive",
+        "P144L005.definition_6_23",
+        "P144L005.definition_6_23_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_23_integrator",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.VectorLinearityInIntegrator",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorIntegral.lean",
+      "formal_statement": "theorem definition_6_23_integrator (H : VectorIntegrable u \u03b1 a b) (K : VectorIntegrable u \u03b2 a b) (hc : 0 \u2264 c) : VectorIntegrable u (fun t => \u03b1 t + \u03b2 t) a b \u2227 VectorIntegral u (fun t => \u03b1 t + \u03b2 t) a b = VectorIntegral u \u03b1 a b + VectorIntegral u \u03b2 a b \u2227 VectorIntegrable u (fun t => c*\u03b1 t) a b \u2227 VectorIntegral u (fun t => c*\u03b1 t) a b = c \u2022 VectorIntegral u \u03b1 a b"
+    },
+    {
+      "id": "P144L005.definition_6_23_primitive",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 144,
+        "printed_page": "135",
+        "line_start": 5,
+        "line_end": 13
+      },
+      "original_identifier": "definition 6 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Real vector integrability and integral defined componentwise.",
+      "status": "verified",
+      "dependencies": [
+        "P120L040.remark_5_16_components",
+        "P142L037.theorem_6_20",
+        "P142L037.theorem_6_20_deriv",
+        "P144L005.definition_6_23",
+        "P142L037.theorem_6_20_primitive",
+        "P144L005.definition_6_23_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_23_primitive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.VectorPrimitiveDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorIntegral.lean",
+      "formal_statement": "theorem definition_6_23_primitive (H : VectorIntegrable u id a b) : ContinuousOn (fun t => VectorIntegral u id a t) (Icc a b) \u2227 \u2200 x \u2208 Icc a b, ContinuousWithinAt u (Icc a b) x \u2192 HasDerivWithinAt (fun t => VectorIntegral u id a t) (u x) (Icc a b) x"
+    },
+    {
+      "id": "P144L005.definition_6_23_product",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 144,
+        "printed_page": "135",
+        "line_start": 5,
+        "line_end": 13
+      },
+      "original_identifier": "definition 6 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Real vector integrability and integral defined componentwise.",
+      "status": "verified",
+      "dependencies": [
+        "P138L031.theorem_6_13",
+        "P131L003.definition_6_2",
+        "P144L005.definition_6_23"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_23_product",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrableScalarTimesVector",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorIntegral.lean",
+      "formal_statement": "theorem definition_6_23_product (H : VectorIntegrable u \u03b1 a b) (K : RSIntegrable f \u03b1 a b) : VectorIntegrable (fun t => f t \u2022 u t) \u03b1 a b"
+    },
+    {
+      "id": "P144L005.definition_6_23_split",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 144,
+        "printed_page": "135",
+        "line_start": 5,
+        "line_end": 13
+      },
+      "original_identifier": "definition 6 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Real vector integrability and integral defined componentwise.",
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12_c",
+        "P144L005.definition_6_23",
+        "P144L005.definition_6_23_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_23_split",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.VectorIntervalSubdivision",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorIntegral.lean",
+      "formal_statement": "theorem definition_6_23_split (H : VectorIntegrable u \u03b1 a b) (l : a \u2264 c) (r : c \u2264 b) : VectorIntegrable u \u03b1 a c \u2227 VectorIntegrable u \u03b1 c b \u2227 VectorIntegral u \u03b1 a c + VectorIntegral u \u03b1 c b = VectorIntegral u \u03b1 a b"
+    },
+    {
+      "id": "P144L005.definition_6_23_value",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 144,
+        "printed_page": "135",
+        "line_start": 5,
+        "line_end": 13
+      },
+      "original_identifier": "definition 6 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Real vector integrability and integral defined componentwise.",
+      "status": "verified",
+      "dependencies": [
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_23_value",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.VectorIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorIntegral.lean",
+      "formal_statement": "def definition_6_23_value (u : \u211d \u2192 EuclideanSpace \u211d (Fin n)) (\u03b1 : \u211d \u2192 \u211d) (a b : \u211d) : EuclideanSpace \u211d (Fin n) := WithLp.toLp 2 (fun i => RSIntegral (fun t => u t i) \u03b1 a b)"
     },
     {
       "id": "P144L014.vector_rules",
@@ -141770,11 +142662,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Coordinate versions of linearity, subdivision, integrator linearity, products by scalar functions, density reduction and primitive theorem.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12",
+        "P137L005.theorem_6_12_scale",
+        "P144L005.definition_6_23",
+        "P144L005.definition_6_23_value"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.vector_rules",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.VectorIntegralRules",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.VectorIntegralLinearity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorIntegral.lean",
+      "formal_statement": "theorem vector_rules (H : VectorIntegrable u \u03b1 a b) (K : VectorIntegrable v \u03b1 a b) (m : \u211d) : VectorIntegrable (fun t => u t + v t) \u03b1 a b \u2227 VectorIntegral (fun t => u t + v t) \u03b1 a b = VectorIntegral u \u03b1 a b + VectorIntegral v \u03b1 a b \u2227 VectorIntegrable (fun t => m \u2022 u t) \u03b1 a b \u2227 VectorIntegral (fun t => m \u2022 u t) \u03b1 a b = m \u2022 VectorIntegral u \u03b1 a b"
     },
     {
       "id": "P144L019.theorem_6_24",
@@ -141791,11 +142689,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Componentwise fundamental theorem.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P120L040.remark_5_16_components",
+        "P143L024.theorem_6_21",
+        "P144L005.definition_6_23",
+        "P144L005.definition_6_23_value"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_24",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.VectorFundamentalTheorem",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorIntegral.lean",
+      "formal_statement": "theorem theorem_6_24 (H : VectorIntegrable u id a b) (C : ContinuousOn v (Icc a b)) (D : \u2200 t \u2208 Ioo a b, HasDerivAt v (u t) t) : VectorIntegral u id a b = v b-v a"
     },
     {
       "id": "P144L026.theorem_6_25",
@@ -141813,11 +142717,79 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Integrability of Euclidean norm and bound for norm of vector integral by integral of norm using scalar projection.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12_scale",
+        "P137L005.theorem_6_12_b",
+        "P144L026.theorem_6_25_norm",
+        "P144L026.theorem_6_25_projection",
+        "support.ch06.helper_constant",
+        "P144L005.definition_6_23",
+        "P131L003.definition_6_2_value",
+        "P144L005.definition_6_23_value"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_25",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.NormIntegralBound",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.EuclideanNormIntegralBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorNorm.lean",
+      "formal_statement": "theorem theorem_6_25 (hab : a \u2264 b) (A : MonotoneOn \u03b1 (Icc a b)) (H : VectorIntegrable u \u03b1 a b) : \u2016VectorIntegral u \u03b1 a b\u2016 \u2264 RSIntegral (fun t => \u2016u t\u2016) \u03b1 a b"
+    },
+    {
+      "id": "P144L026.theorem_6_25_norm",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 144,
+        "printed_page": "135",
+        "line_start": 26,
+        "line_end": 6,
+        "pdf_page_end": 145
+      },
+      "original_identifier": "theorem 6 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrability of Euclidean norm and bound for norm of vector integral by integral of norm using scalar projection.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch06.helper_continuous_transform",
+        "support.ch06.helper_finite_sum",
+        "P131L003.definition_6_2",
+        "P144L005.definition_6_23"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_25_norm",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.NormIntegrability",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorNorm.lean",
+      "formal_statement": "theorem theorem_6_25_norm (hab : a \u2264 b) (A : MonotoneOn \u03b1 (Icc a b)) (H : VectorIntegrable u \u03b1 a b) : RSIntegrable (fun t => \u2016u t\u2016) \u03b1 a b"
+    },
+    {
+      "id": "P144L026.theorem_6_25_projection",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 144,
+        "printed_page": "135",
+        "line_start": 26,
+        "line_end": 6,
+        "pdf_page_end": 145
+      },
+      "original_identifier": "theorem 6 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrability of Euclidean norm and bound for norm of vector integral by integral of norm using scalar projection.",
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12_scale",
+        "P144L005.definition_6_23_value",
+        "support.ch06.helper_finite_sum",
+        "P131L003.definition_6_2",
+        "P144L005.definition_6_23",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_25_projection",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ProjectionCommutesWithIntegration",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorNorm.lean",
+      "formal_statement": "theorem theorem_6_25_projection (hab : a \u2264 b) (A : MonotoneOn \u03b1 (Icc a b)) (H : VectorIntegrable u \u03b1 a b) (p : EuclideanSpace \u211d (Fin n)) : RSIntegrable (fun t => inner \u211d (u t) p) \u03b1 a b \u2227 RSIntegral (fun t => inner \u211d (u t) p) \u03b1 a b = inner \u211d (VectorIntegral u \u03b1 a b) p"
     },
     {
       "id": "P145L015.definition_6_26",
@@ -141834,11 +142806,186 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Curves, arcs and closed curves as parameterized maps. Polygonal sums, supremal length, rectifiability and increasing lengths under refinement.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_26",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ParametrizedCurve",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Curves.lean",
+      "formal_statement": "def definition_6_26 (\u03b3 : \u211d \u2192 V) (a b : \u211d) : Prop := a \u2264 b \u2227 ContinuousOn \u03b3 (Icc a b)"
+    },
+    {
+      "id": "P145L015.definition_6_26_arc",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 145,
+        "printed_page": "136",
+        "line_start": 15,
+        "line_end": 45
+      },
+      "original_identifier": "definition 6 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Curves, arcs and closed curves as parameterized maps. Polygonal sums, supremal length, rectifiability and increasing lengths under refinement.",
+      "status": "verified",
+      "dependencies": [
+        "P145L015.definition_6_26"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_26_arc",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SimpleArc",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Curves.lean",
+      "formal_statement": "def definition_6_26_arc (\u03b3 : \u211d \u2192 V) (a b : \u211d) : Prop"
+    },
+    {
+      "id": "P145L015.definition_6_26_closed",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 145,
+        "printed_page": "136",
+        "line_start": 15,
+        "line_end": 45
+      },
+      "original_identifier": "definition 6 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Curves, arcs and closed curves as parameterized maps. Polygonal sums, supremal length, rectifiability and increasing lengths under refinement.",
+      "status": "verified",
+      "dependencies": [
+        "P145L015.definition_6_26"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_26_closed",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ClosedCurve",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Curves.lean",
+      "formal_statement": "def definition_6_26_closed (\u03b3 : \u211d \u2192 V) (a b : \u211d) : Prop"
+    },
+    {
+      "id": "P145L015.definition_6_26_length",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 145,
+        "printed_page": "136",
+        "line_start": 15,
+        "line_end": 45
+      },
+      "original_identifier": "definition 6 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Curves, arcs and closed curves as parameterized maps. Polygonal sums, supremal length, rectifiability and increasing lengths under refinement.",
+      "status": "verified",
+      "dependencies": [
+        "P145L015.definition_6_26_polygon"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_26_length",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CurveLength",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Curves.lean",
+      "formal_statement": "def definition_6_26_length (\u03b3 : \u211d \u2192 V) (a b : \u211d)"
+    },
+    {
+      "id": "P145L015.definition_6_26_lub",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 145,
+        "printed_page": "136",
+        "line_start": 15,
+        "line_end": 45
+      },
+      "original_identifier": "definition 6 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Curves, arcs and closed curves as parameterized maps. Polygonal sums, supremal length, rectifiability and increasing lengths under refinement.",
+      "status": "verified",
+      "dependencies": [
+        "P145L015.definition_6_26_polygon",
+        "P145L015.definition_6_26_rectifiable",
+        "P145L015.definition_6_26_length"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_26_lub",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LengthAsLeastUpperBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Curves.lean",
+      "formal_statement": "theorem definition_6_26_lub (H : Rectifiable \u03b3 a b) : IsLUB (range (PolygonalLength \u03b3 a b)) (CurveLength \u03b3 a b)"
+    },
+    {
+      "id": "P145L015.definition_6_26_polygon",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 145,
+        "printed_page": "136",
+        "line_start": 15,
+        "line_end": 45
+      },
+      "original_identifier": "definition 6 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Curves, arcs and closed curves as parameterized maps. Polygonal sums, supremal length, rectifiability and increasing lengths under refinement.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch06.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_26_polygon",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.PolygonalLength",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Curves.lean",
+      "formal_statement": "def definition_6_26_polygon (\u03b3 : \u211d \u2192 V) (a b : \u211d) (P : List \u211d)"
+    },
+    {
+      "id": "P145L015.definition_6_26_rectifiable",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 145,
+        "printed_page": "136",
+        "line_start": 15,
+        "line_end": 45
+      },
+      "original_identifier": "definition 6 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Curves, arcs and closed curves as parameterized maps. Polygonal sums, supremal length, rectifiability and increasing lengths under refinement.",
+      "status": "verified",
+      "dependencies": [
+        "P145L015.definition_6_26",
+        "P145L015.definition_6_26_polygon"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_26_rectifiable",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.Rectifiable",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Curves.lean",
+      "formal_statement": "def definition_6_26_rectifiable (\u03b3 : \u211d \u2192 V) (a b : \u211d) : Prop"
+    },
+    {
+      "id": "P145L015.definition_6_26_refine",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 145,
+        "printed_page": "136",
+        "line_start": 15,
+        "line_end": 45
+      },
+      "original_identifier": "definition 6 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Curves, arcs and closed curves as parameterized maps. Polygonal sums, supremal length, rectifiability and increasing lengths under refinement.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch06.helper_refine",
+        "P129L014.definition_6_1",
+        "P132L026.definition_6_3",
+        "P145L015.definition_6_26_polygon"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.definition_6_26_refine",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.RefinementIncreasesPolygonalLength",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Curves.lean",
+      "formal_statement": "theorem definition_6_26_refine (\u03b3 : \u211d \u2192 V) (H : Refines a b Q P) : PolygonalLength \u03b3 a b P \u2264 PolygonalLength \u03b3 a b Q"
     },
     {
       "id": "P146L003.theorem_6_27",
@@ -141855,11 +143002,86 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Continuously differentiable curves are rectifiable with length equal to integral of speed. Polygonal upper estimate and uniform derivative approximation.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P145L015.definition_6_26_refine",
+        "P145L015.definition_6_26_lub",
+        "P146L003.theorem_6_27_approx",
+        "P129L014.definition_6_1_value",
+        "P145L015.definition_6_26_polygon",
+        "P145L015.definition_6_26_rectifiable",
+        "P145L015.definition_6_26_length"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_27",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LengthIntegral",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LengthEqualsIntegralOfSpeed",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Length.lean",
+      "formal_statement": "theorem theorem_6_27 (hab : a \u2264 b) (C : ContinuousOn u (Icc a b)) (D : \u2200 t \u2208 Ioo a b, HasDerivAt u (v t) t) (K : ContinuousOn v (Icc a b)) : Rectifiable u a b \u2227 CurveLength u a b = RiemannIntegral (fun t => \u2016v t\u2016) a b"
+    },
+    {
+      "id": "P146L003.theorem_6_27_approx",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 146,
+        "printed_page": "137",
+        "line_start": 3,
+        "line_end": 60
+      },
+      "original_identifier": "theorem 6 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Continuously differentiable curves are rectifiable with length equal to integral of speed. Polygonal upper estimate and uniform derivative approximation.",
+      "status": "verified",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P129L014.definition_6_1_value",
+        "P132L026.definition_6_3_common",
+        "P145L015.definition_6_26_polygon",
+        "P146L003.theorem_6_27_chord",
+        "support.ch06.helper_telescoping",
+        "support.ch06.helper_subtract",
+        "support.ch06.helper_local_compare",
+        "support.ch06.helper_fine",
+        "support.ch06.helper_budget",
+        "support.ch06.helper_add_sum",
+        "support.ch06.helper_sandwich",
+        "support.ch06.helper_weighted_extrema",
+        "P132L026.definition_6_3",
+        "P129L014.definition_6_1_sup",
+        "P129L014.definition_6_1_inf",
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "support.ch06.helper_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_27_approx",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FinePolygonApproximatesSpeedIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Length.lean",
+      "formal_statement": "theorem theorem_6_27_approx (hab : a \u2264 b) (C : ContinuousOn u (Icc a b)) (D : \u2200 t \u2208 Ioo a b, HasDerivAt u (v t) t) (K : ContinuousOn v (Icc a b)) (he : 0 < \u03b5) (P : List \u211d) : \u2203 Q, Refines a b Q P \u2227 |PolygonalLength u a b Q - RiemannIntegral (fun t => \u2016v t\u2016) a b| < \u03b5"
+    },
+    {
+      "id": "P146L003.theorem_6_27_chord",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 146,
+        "printed_page": "137",
+        "line_start": 3,
+        "line_end": 60
+      },
+      "original_identifier": "theorem 6 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Continuously differentiable curves are rectifiable with length equal to integral of speed. Polygonal upper estimate and uniform derivative approximation.",
+      "status": "verified",
+      "dependencies": [
+        "P122L028.theorem_5_19"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.theorem_6_27_chord",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ChordSpeedError",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Length.lean",
+      "formal_statement": "theorem theorem_6_27_chord (C : ContinuousOn u (Icc a b)) (D : \u2200 t \u2208 Ioo a b, HasDerivAt u (v t) t) (hx : a \u2264 x) (l : x \u2264 y) (hy : y \u2264 b) (H : \u2200 s \u2208 Icc x y, \u2200 t \u2208 Icc x y, dist (v s) (v t) < \u03b5) (t : \u211d) (ht : t \u2208 Icc x y) : |\u2016u y-u x\u2016 - \u2016v t\u2016*(y-x)| \u2264 \u03b5*(y-x)"
     },
     {
       "id": "P147L013.exercise_6_1",
@@ -224903,7 +226125,14 @@
       "source_text_sha256": "1ce7a9dea23aca71ec19fe8314d7745ab878230648303c1b1a39acc386b7b083",
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
-        "P137L005.theorem_6_12"
+        "P137L005.theorem_6_12",
+        "P137L005.theorem_6_12_sums",
+        "P137L005.theorem_6_12_scale",
+        "P137L005.theorem_6_12_b",
+        "P137L005.theorem_6_12_d",
+        "P137L005.theorem_6_12_c",
+        "P137L005.theorem_6_12_e",
+        "P137L005.theorem_6_12_positive"
       ],
       "excluded_ids": [
         "P137L001",
@@ -224939,7 +226168,16 @@
       "item_ids": [
         "P137L005.theorem_6_12",
         "P138L031.theorem_6_13",
-        "P138L053.definition_6_14"
+        "P138L053.definition_6_14",
+        "P137L005.theorem_6_12_sums",
+        "P137L005.theorem_6_12_scale",
+        "P137L005.theorem_6_12_b",
+        "P137L005.theorem_6_12_d",
+        "P137L005.theorem_6_12_c",
+        "P137L005.theorem_6_12_e",
+        "P137L005.theorem_6_12_positive",
+        "P138L031.theorem_6_13_abs",
+        "P138L053.definition_6_14_mono"
       ],
       "excluded_ids": [
         "P138L001",
@@ -224972,7 +226210,11 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P139L003.theorem_6_15",
-        "P139L016.theorem_6_16"
+        "P139L016.theorem_6_16",
+        "P139L003.theorem_6_15_sums",
+        "P139L016.theorem_6_16_mass",
+        "P139L016.theorem_6_16_tail",
+        "P139L016.theorem_6_16_finite"
       ],
       "excluded_ids": [
         "P139L001",
@@ -225001,7 +226243,12 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P139L016.theorem_6_16",
-        "P140L011.theorem_6_17"
+        "P140L011.theorem_6_17",
+        "P139L016.theorem_6_16_mass",
+        "P139L016.theorem_6_16_tail",
+        "P139L016.theorem_6_16_finite",
+        "P140L011.theorem_6_17_cell",
+        "P140L011.theorem_6_17_extrema"
       ],
       "excluded_ids": [
         "P140L001",
@@ -225028,7 +226275,12 @@
       "item_ids": [
         "P140L011.theorem_6_17",
         "P141L016.remark_6_18",
-        "P141L048.theorem_6_19"
+        "P141L048.theorem_6_19",
+        "P140L011.theorem_6_17_cell",
+        "P140L011.theorem_6_17_extrema",
+        "P141L016.remark_6_18_masses",
+        "P141L016.remark_6_18_corner",
+        "P141L048.theorem_6_19_ordinary"
       ],
       "excluded_ids": [
         "P141L001",
@@ -225058,7 +226310,12 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P141L048.theorem_6_19",
-        "P142L037.theorem_6_20"
+        "P142L037.theorem_6_20",
+        "P141L048.theorem_6_19_ordinary",
+        "P142L037.theorem_6_20_primitive",
+        "P142L037.theorem_6_20_diff",
+        "P142L037.theorem_6_20_lipschitz",
+        "P142L037.theorem_6_20_deriv"
       ],
       "excluded_ids": [
         "P142L001",
@@ -225092,7 +226349,11 @@
       "item_ids": [
         "P142L037.theorem_6_20",
         "P143L024.theorem_6_21",
-        "P143L045.theorem_6_22"
+        "P143L045.theorem_6_22",
+        "P142L037.theorem_6_20_primitive",
+        "P142L037.theorem_6_20_diff",
+        "P142L037.theorem_6_20_lipschitz",
+        "P142L037.theorem_6_20_deriv"
       ],
       "excluded_ids": [
         "P143L001",
@@ -225124,7 +226385,15 @@
         "P144L005.definition_6_23",
         "P144L014.vector_rules",
         "P144L019.theorem_6_24",
-        "P144L026.theorem_6_25"
+        "P144L026.theorem_6_25",
+        "P144L005.definition_6_23_value",
+        "P144L005.definition_6_23_split",
+        "P144L005.definition_6_23_integrator",
+        "P144L005.definition_6_23_product",
+        "P144L005.definition_6_23_density",
+        "P144L005.definition_6_23_primitive",
+        "P144L026.theorem_6_25_norm",
+        "P144L026.theorem_6_25_projection"
       ],
       "excluded_ids": [
         "P144L001",
@@ -225151,7 +226420,16 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
         "P144L026.theorem_6_25",
-        "P145L015.definition_6_26"
+        "P145L015.definition_6_26",
+        "P144L026.theorem_6_25_norm",
+        "P144L026.theorem_6_25_projection",
+        "P145L015.definition_6_26_arc",
+        "P145L015.definition_6_26_closed",
+        "P145L015.definition_6_26_polygon",
+        "P145L015.definition_6_26_rectifiable",
+        "P145L015.definition_6_26_length",
+        "P145L015.definition_6_26_refine",
+        "P145L015.definition_6_26_lub"
       ],
       "excluded_ids": [
         "P145L001",
@@ -225177,7 +226455,9 @@
       "source_text_sha256": "c7c777c1f16bfb8a190369611369b01c12f95aeb3f5dd778fa2dc4c4d5a9ad93",
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
       "item_ids": [
-        "P146L003.theorem_6_27"
+        "P146L003.theorem_6_27",
+        "P146L003.theorem_6_27_chord",
+        "P146L003.theorem_6_27_approx"
       ],
       "excluded_ids": [
         "P146L001",
@@ -229611,6 +230891,393 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Composition.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.GloballyContinuousTransform",
       "purpose": "Globally Continuous Transform. Formal statement: theorem helper_continuous_transform (H : RSIntegrable f \u03b1 a b) (C : Continuous g) : RSIntegrable (g \u2218 f) \u03b1 a b"
+    },
+    {
+      "id": "support.ch06.helper_bracket",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P133L003.theorem_6_5",
+        "P133L017.theorem_6_6_sandwich",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "P131L003.definition_6_2_upperIntegral",
+        "P131L003.definition_6_2_lowerIntegral",
+        "P131L003.definition_6_2_value",
+        "support.ch06.helper_bounded"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_bracket",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IdentifyIntegralByDarbouxBounds",
+      "purpose": "Identify Integral By Darboux Bounds. Formal statement: theorem helper_bracket (hab : a \u2264 b) (h\u03b1 : MonotoneOn \u03b1 (Icc a b)) (B : BoundedOnInterval f a b) (v : \u211d) (H : \u2200 \u03b5 > 0, \u2203 P, UpperSum f \u03b1 P a b \u2264 v+\u03b5 \u2227 v-\u03b5 \u2264 LowerSum f \u03b1 P a b) : RSIntegrable f \u03b1 a b \u2227 RSIntegral f \u03b1 a b = v"
+    },
+    {
+      "id": "support.ch06.helper_close",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_close",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ApproximatesIntegral",
+      "purpose": "Approximates Integral. Formal statement: def helper_close (P : List \u211d) (f \u03b1 : \u211d \u2192 \u211d) (a b \u03b5 : \u211d) : Prop"
+    },
+    {
+      "id": "support.ch06.helper_approx",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P133L017.theorem_6_6_approx",
+        "P131L003.definition_6_2",
+        "support.ch06.helper_close"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_approx",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ApproximationByDarbouxSums",
+      "purpose": "Approximation By Darboux Sums. Formal statement: theorem helper_approx (H : RSIntegrable f \u03b1 a b) (he : 0 < \u03b5) : \u2203 P, ApproximatesIntegral P f \u03b1 a b \u03b5"
+    },
+    {
+      "id": "support.ch06.helper_pair",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P132L031.theorem_6_4",
+        "P132L026.definition_6_3_common",
+        "support.ch06.helper_approx",
+        "P131L003.definition_6_2",
+        "support.ch06.helper_close"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_pair",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SimultaneousDarbouxApproximation",
+      "purpose": "Simultaneous Darboux Approximation. Formal statement: theorem helper_pair (H : RSIntegrable f \u03b1 a b) (K : RSIntegrable g \u03b2 a b) (he : 0 < \u03b5) : \u2203 P, ApproximatesIntegral P f \u03b1 a b \u03b5 \u2227 ApproximatesIntegral P g \u03b2 a b \u03b5"
+    },
+    {
+      "id": "support.ch06.helper_add_sum",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_linear",
+        "support.ch06.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_add_sum",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AddCellSums",
+      "purpose": "Add Cell Sums. Formal statement: theorem helper_add_sum (P : List \u211d) (W V : \u211d \u2192 \u211d \u2192 \u211d) (a b : \u211d) : CellSum P (fun x y => W x y + V x y) a b = CellSum P W a b + CellSum P V a b"
+    },
+    {
+      "id": "support.ch06.helper_scale_sum",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_linear",
+        "support.ch06.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_scale_sum",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ScaleCellSums",
+      "purpose": "Scale Cell Sums. Formal statement: theorem helper_scale_sum (P : List \u211d) (W : \u211d \u2192 \u211d \u2192 \u211d) (k a b : \u211d) : CellSum P (fun x y => k*W x y) a b = k*CellSum P W a b"
+    },
+    {
+      "id": "support.ch06.helper_scale_enclosure",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P131L003.definition_6_2_bounds",
+        "support.ch06.helper_compare",
+        "support.ch06.helper_cell_bounds",
+        "support.ch06.helper_extrema",
+        "support.ch06.helper_scale_sum",
+        "P131L003.definition_6_2",
+        "P129L014.definition_6_1_sup",
+        "P129L014.definition_6_1_inf",
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "support.ch06.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_scale_enclosure",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SignedScalingOfDarbouxBounds",
+      "purpose": "Signed Scaling Of Darboux Bounds. Formal statement: theorem helper_scale_enclosure (H : RSIntegrable f \u03b1 a b) (c : \u211d) (P : List \u211d) : let l := if 0 \u2264 c then CellInf f else CellSup f let u := if 0 \u2264 c then CellSup f else CellInf f c * CellSum P (fun x y => l x y * (\u03b1 y-\u03b1 x)) a b \u2264 LowerSum (fun t => c*f t) \u03b1 P a b \u2227 UpperSum (fun t => c*f t) \u03b1 P a b \u2264 c * CellSum P (fun x y => u x y * (\u03b1 y-\u03b1 x)) a b"
+    },
+    {
+      "id": "support.ch06.helper_sandwich",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P133L017.theorem_6_6_sandwich",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_sandwich",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralAlgebra.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralBetweenSums",
+      "purpose": "Integral Between Sums. Formal statement: theorem helper_sandwich (H : RSIntegrable f \u03b1 a b) (P : List \u211d) : LowerSum f \u03b1 P a b \u2264 RSIntegral f \u03b1 a b \u2227 RSIntegral f \u03b1 a b \u2264 UpperSum f \u03b1 P a b"
+    },
+    {
+      "id": "support.ch06.helper_eq_of_sums",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P131L003.definition_6_2_exists",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_eq_of_sums",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Subdivision.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ValueTrappedBetweenAllSums",
+      "purpose": "Value Trapped Between All Sums. Formal statement: theorem helper_eq_of_sums (H : RSIntegrable f \u03b1 a b) (v : \u211d) (h : \u2200 P, LowerSum f \u03b1 P a b \u2264 v \u2227 v \u2264 UpperSum f \u03b1 P a b) : RSIntegral f \u03b1 a b = v"
+    },
+    {
+      "id": "support.ch06.helper_singleton",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "support.ch06.helper_sum",
+        "support.ch06.helper_bracket",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_singleton",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Subdivision.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralOnSingleton",
+      "purpose": "Integral On Singleton. Formal statement: theorem helper_singleton (f \u03b1 : \u211d \u2192 \u211d) (a : \u211d) : RSIntegrable f \u03b1 a a \u2227 RSIntegral f \u03b1 a a = 0"
+    },
+    {
+      "id": "support.ch06.helper_cut_sums",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "support.ch06.helper_cons"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_cut_sums",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Subdivision.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DarbouxSumsSplitAtCut",
+      "purpose": "Darboux Sums Split At Cut. Formal statement: theorem helper_cut_sums (P : List \u211d) (f \u03b1 : \u211d \u2192 \u211d) (l : a < c) (r : c < b) : LowerSum f \u03b1 (c::P) a b = LowerSum f \u03b1 P a c + LowerSum f \u03b1 P c b \u2227 UpperSum f \u03b1 (c::P) a b = UpperSum f \u03b1 P a c + UpperSum f \u03b1 P c b"
+    },
+    {
+      "id": "support.ch06.helper_add_integrators",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_add_sum",
+        "support.ch06.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_add_integrators",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralProducts.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AddIntegratorSums",
+      "purpose": "Add Integrator Sums. Formal statement: theorem helper_add_integrators (W : \u211d \u2192 \u211d \u2192 \u211d) (P : List \u211d) (\u03b1 \u03b2 : \u211d \u2192 \u211d) (a b : \u211d) : CellSum P (fun x y => W x y*((\u03b1 y+\u03b2 y)-(\u03b1 x+\u03b2 x))) a b = CellSum P (fun x y => W x y*(\u03b1 y-\u03b1 x)) a b + CellSum P (fun x y => W x y*(\u03b2 y-\u03b2 x)) a b"
+    },
+    {
+      "id": "support.ch06.helper_scale_integrator",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_scale_sum",
+        "support.ch06.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_scale_integrator",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralProducts.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ScaleIntegratorSums",
+      "purpose": "Scale Integrator Sums. Formal statement: theorem helper_scale_integrator (W : \u211d \u2192 \u211d \u2192 \u211d) (P : List \u211d) (\u03b1 : \u211d \u2192 \u211d) (c a b : \u211d) : CellSum P (fun x y => W x y*(c*\u03b1 y-c*\u03b1 x)) a b = c*CellSum P (fun x y => W x y*(\u03b1 y-\u03b1 x)) a b"
+    },
+    {
+      "id": "support.ch06.helper_sub_integral",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P137L005.theorem_6_12",
+        "P137L005.theorem_6_12_scale",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_sub_integral",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralProducts.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SubtractIntegrals",
+      "purpose": "Subtract Integrals. Formal statement: theorem helper_sub_integral (H : RSIntegrable f \u03b1 a b) (K : RSIntegrable g \u03b1 a b) : RSIntegrable (fun t => f t-g t) \u03b1 a b \u2227 RSIntegral (fun t => f t-g t) \u03b1 a b = RSIntegral f \u03b1 a b-RSIntegral g \u03b1 a b"
+    },
+    {
+      "id": "support.ch06.helper_mass_summable",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P138L053.definition_6_14"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_mass_summable",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/AtomicSeries.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SummableWeightedSteps",
+      "purpose": "Summable Weighted Steps. Formal statement: theorem helper_mass_summable (p : \u2200 i, 0 \u2264 w i) (S : Summable w) (s : \u2115 \u2192 \u211d) (t : \u211d) : Summable (fun i => w i * UnitStep (t-s i))"
+    },
+    {
+      "id": "support.ch06.helper_multiply_bound",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_bounded"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_multiply_bound",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DensityBounds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.BoundedProduct",
+      "purpose": "Bounded Product. Formal statement: theorem helper_multiply_bound (B : BoundedOnInterval f a b) (D : BoundedOnInterval d a b) : BoundedOnInterval (fun t => f t*d t) a b"
+    },
+    {
+      "id": "support.ch06.helper_weighted_extrema",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_cell_bounds",
+        "P129L014.definition_6_1_sup",
+        "P129L014.definition_6_1_inf"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_weighted_extrema",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DensityBounds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.WeightedCellExtrema",
+      "purpose": "Weighted Cell Extrema. Formal statement: theorem helper_weighted_extrema (l : x \u2264 y) (hc : 0 \u2264 c) (H : \u2200 t \u2208 Icc x y, m \u2264 f t*c \u2227 f t*c \u2264 M) : m \u2264 CellInf f x y*c \u2227 CellSup f x y*c \u2264 M"
+    },
+    {
+      "id": "support.ch06.helper_density_compare",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "P131L003.definition_6_2_bounds",
+        "support.ch06.helper_compare",
+        "support.ch06.helper_extrema",
+        "support.ch06.helper_subtract",
+        "support.ch06.helper_add_sum",
+        "support.ch06.helper_weighted_extrema",
+        "P129L014.definition_6_1_sup",
+        "P129L014.definition_6_1_inf",
+        "support.ch06.helper_sum",
+        "support.ch06.helper_bounded"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_density_compare",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DensityBounds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DarbouxBoundsFromTagComparison",
+      "purpose": "Darboux Bounds From Tag Comparison. Formal statement: theorem helper_density_compare (hab : a \u2264 b) (h\u03b1 : MonotoneOn \u03b1 (Icc a b)) (h\u03b2 : MonotoneOn \u03b2 (Icc a b)) (B : BoundedOnInterval g a b) (H : \u2200 x y, a \u2264 x \u2192 x \u2264 y \u2192 y \u2264 b \u2192 \u2200 t \u2208 Icc x y, |f t*(\u03b1 y-\u03b1 x)-g t*(\u03b2 y-\u03b2 x)| \u2264 W x y) (P : List \u211d) : UpperSum f \u03b1 P a b \u2264 UpperSum g \u03b2 P a b + CellSum P W a b \u2227 LowerSum g \u03b2 P a b - CellSum P W a b \u2264 LowerSum f \u03b1 P a b"
+    },
+    {
+      "id": "support.ch06.helper_transfer_order",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P132L031.theorem_6_4",
+        "P132L026.definition_6_3_common",
+        "P133L017.theorem_6_6_sandwich",
+        "P133L017.theorem_6_6_approx",
+        "support.ch06.helper_gap",
+        "support.ch06.helper_budget",
+        "support.ch06.helper_gap_size",
+        "support.ch06.helper_gap_refine",
+        "support.ch06.helper_gap_small",
+        "support.ch06.helper_scale_sum",
+        "support.ch06.helper_density_compare",
+        "P129L014.definition_6_1_sup",
+        "P129L014.definition_6_1_inf",
+        "P131L003.definition_6_2_upperIntegral",
+        "P131L003.definition_6_2_lowerIntegral",
+        "P129L014.definition_6_1_ordinary",
+        "support.ch06.helper_bounded"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_transfer_order",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Density.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.TransferDarbouxOrderThroughDensity",
+      "purpose": "Transfer Darboux Order Through Density. Formal statement: theorem helper_transfer_order (h\u03b1 : MonotoneOn \u03b1 (Icc a b)) (h\u03b2 : MonotoneOn \u03b2 (Icc a b)) (B : BoundedOnInterval f a b) (K : BoundedOnInterval g a b) (D : RiemannIntegrable d a b) (hp : 0 \u2264 M) (H : \u2200 x y, a \u2264 x \u2192 x \u2264 y \u2192 y \u2264 b \u2192 \u2200 t \u2208 Icc x y, |f t*(\u03b1 y-\u03b1 x)-g t*(\u03b2 y-\u03b2 x)| \u2264 M*((CellSup d x y-CellInf d x y)*(y-x))) : UpperIntegral f \u03b1 a b \u2264 UpperIntegral g \u03b2 a b \u2227 LowerIntegral g \u03b2 a b \u2264 LowerIntegral f \u03b1 a b"
+    },
+    {
+      "id": "support.ch06.helper_transport",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_cons",
+        "support.ch06.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_transport",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Transport.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.TransportCellSum",
+      "purpose": "Transport Cell Sum. Formal statement: theorem helper_transport (h : StrictMonoOn \u03c6 (Icc a b)) (E : \u2200 x y, a \u2264 x \u2192 x \u2264 y \u2192 y \u2264 b \u2192 V x y = W (\u03c6 x) (\u03c6 y)) (hx : a \u2264 x) (l : x \u2264 y) (hy : y \u2264 b) (A : \u2200 t \u2208 P, t \u2208 Icc a b) : CellSum P V x y = CellSum (P.map \u03c6) W (\u03c6 x) (\u03c6 y)"
+    },
+    {
+      "id": "support.ch06.helper_clean",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_reorder",
+        "support.ch06.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_clean",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Transport.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DiscardOutsideCuts",
+      "purpose": "Discard Outside Cuts. Formal statement: theorem helper_clean (P : List \u211d) (W : \u211d \u2192 \u211d \u2192 \u211d) (a b : \u211d) : \u2203 Q : List \u211d, (\u2200 t \u2208 Q, t \u2208 Icc a b) \u2227 CellSum P W a b = CellSum Q W a b"
+    },
+    {
+      "id": "support.ch06.helper_lift",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_lift",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Transport.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LiftCutsThroughSurjection",
+      "purpose": "Lift Cuts Through Surjection. Formal statement: theorem helper_lift (h : \u03c6 '' Icc a b = Icc (\u03c6 a) (\u03c6 b)) (A : \u2200 t \u2208 P, t \u2208 Icc (\u03c6 a) (\u03c6 b)) : \u2203 Q : List \u211d, (\u2200 t \u2208 Q, t \u2208 Icc a b) \u2227 Q.map \u03c6 = P"
+    },
+    {
+      "id": "support.ch06.helper_ranges",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_transport",
+        "support.ch06.helper_clean",
+        "support.ch06.helper_lift",
+        "support.ch06.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_ranges",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Transport.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SameRangeOfPartitionSums",
+      "purpose": "Same Range Of Partition Sums. Formal statement: theorem helper_ranges (hab : a \u2264 b) (h : StrictMonoOn \u03c6 (Icc a b)) (C : ContinuousOn \u03c6 (Icc a b)) (E : \u2200 x y, a \u2264 x \u2192 x \u2264 y \u2192 y \u2264 b \u2192 V x y = W (\u03c6 x) (\u03c6 y)) : range (fun P => CellSum P V a b) = range (fun P => CellSum P W (\u03c6 a) (\u03c6 b))"
+    },
+    {
+      "id": "support.ch06.helper_constant",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P131L003.definition_6_2_sum_bounds",
+        "support.ch06.helper_sandwich",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_constant",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Primitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralOfConstant",
+      "purpose": "Integral Of Constant. Formal statement: theorem helper_constant (h : a \u2264 b) (h\u03b1 : MonotoneOn \u03b1 (Icc a b)) (m : \u211d) : RSIntegrable (fun _ => m) \u03b1 a b \u2227 RSIntegral (fun _ => m) \u03b1 a b = m*(\u03b1 b-\u03b1 a)"
+    },
+    {
+      "id": "support.ch06.helper_finite_sum",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P137L005.theorem_6_12",
+        "support.ch06.helper_constant",
+        "P131L003.definition_6_2",
+        "P131L003.definition_6_2_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_finite_sum",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorNorm.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralOfFiniteSum",
+      "purpose": "Integral Of Finite Sum. Formal statement: theorem helper_finite_sum {\u03b9 : Type*} (s : Finset \u03b9) (F : \u03b9 \u2192 \u211d \u2192 \u211d) (hab : a \u2264 b) (A : MonotoneOn \u03b1 (Icc a b)) (H : \u2200 i, RSIntegrable (F i) \u03b1 a b) : RSIntegrable (fun t => \u2211 i \u2208 s, F i t) \u03b1 a b \u2227 RSIntegral (fun t => \u2211 i \u2208 s, F i t) \u03b1 a b = \u2211 i \u2208 s, RSIntegral (F i) \u03b1 a b"
     }
   ],
   "source_issues": [

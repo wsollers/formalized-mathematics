@@ -657,3 +657,33 @@ point at a time, allowing a one-sided neighborhood at either endpoint.
 For 6.11 a single affine oscillation bound combines the two groups of
 cells in the text. The common-jump counterexample uses a sign step as
 both integrand and integrator.
+
+### Properties, density and substitution
+
+An approximation lemma identifies a proposed value when lower and upper
+sums can bracket it arbitrarily closely. Linearity is proved by explicit
+sum estimates with sign reversal for negative scalars. Splitting at a
+cut includes the singleton case. UnitStep is zero at the jump. AtomicMass
+sums weighted translates with nonnegative summable weights indexed from
+zero. HasSum over finite subsets proves convergence and the value even
+when jump locations repeat.
+
+The density comparison preserves both Darboux extrema, independently
+of integrability of the bounded integrand. The mean value theorem uses
+continuity on the closed interval and derivatives only on the interior.
+Changing variables uses direct transport and lifting of partition cuts.
+The primitive has a relative derivative at each continuity point,
+including endpoints. Integration by parts follows from the product rule.
+
+### Vector integration and length
+
+Real Euclidean coordinates use Mathlib's EuclideanSpace, as in Chapter 1.
+Integration acts on each coordinate. The norm bound uses inner-product
+projection onto the vector integral. Curves use parameterized mappings
+with explicit interval domains. Polygonal sums apply CellSum to chord
+lengths. Rectifiable requires a bounded set of polygonal lengths.
+CurveLength uses the real conditional supremum, so statements assigning
+finite lengths require boundedness. Infinite length means unbounded
+polygonal lengths. For continuously differentiable curves the vector
+mean-value estimate bounds chord error relative to any speed sample.
+Fine common refinements give both inequalities for the supremum.

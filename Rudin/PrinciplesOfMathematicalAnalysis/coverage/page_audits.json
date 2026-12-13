@@ -4996,7 +4996,14 @@
     "source_text_sha256": "1ce7a9dea23aca71ec19fe8314d7745ab878230648303c1b1a39acc386b7b083",
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
-      "P137L005.theorem_6_12"
+      "P137L005.theorem_6_12",
+      "P137L005.theorem_6_12_sums",
+      "P137L005.theorem_6_12_scale",
+      "P137L005.theorem_6_12_b",
+      "P137L005.theorem_6_12_d",
+      "P137L005.theorem_6_12_c",
+      "P137L005.theorem_6_12_e",
+      "P137L005.theorem_6_12_positive"
     ],
     "excluded_ids": [
       "P137L001",
@@ -5032,7 +5039,16 @@
     "item_ids": [
       "P137L005.theorem_6_12",
       "P138L031.theorem_6_13",
-      "P138L053.definition_6_14"
+      "P138L053.definition_6_14",
+      "P137L005.theorem_6_12_sums",
+      "P137L005.theorem_6_12_scale",
+      "P137L005.theorem_6_12_b",
+      "P137L005.theorem_6_12_d",
+      "P137L005.theorem_6_12_c",
+      "P137L005.theorem_6_12_e",
+      "P137L005.theorem_6_12_positive",
+      "P138L031.theorem_6_13_abs",
+      "P138L053.definition_6_14_mono"
     ],
     "excluded_ids": [
       "P138L001",
@@ -5065,7 +5081,11 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P139L003.theorem_6_15",
-      "P139L016.theorem_6_16"
+      "P139L016.theorem_6_16",
+      "P139L003.theorem_6_15_sums",
+      "P139L016.theorem_6_16_mass",
+      "P139L016.theorem_6_16_tail",
+      "P139L016.theorem_6_16_finite"
     ],
     "excluded_ids": [
       "P139L001",
@@ -5094,7 +5114,12 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P139L016.theorem_6_16",
-      "P140L011.theorem_6_17"
+      "P140L011.theorem_6_17",
+      "P139L016.theorem_6_16_mass",
+      "P139L016.theorem_6_16_tail",
+      "P139L016.theorem_6_16_finite",
+      "P140L011.theorem_6_17_cell",
+      "P140L011.theorem_6_17_extrema"
     ],
     "excluded_ids": [
       "P140L001",
@@ -5121,7 +5146,12 @@
     "item_ids": [
       "P140L011.theorem_6_17",
       "P141L016.remark_6_18",
-      "P141L048.theorem_6_19"
+      "P141L048.theorem_6_19",
+      "P140L011.theorem_6_17_cell",
+      "P140L011.theorem_6_17_extrema",
+      "P141L016.remark_6_18_masses",
+      "P141L016.remark_6_18_corner",
+      "P141L048.theorem_6_19_ordinary"
     ],
     "excluded_ids": [
       "P141L001",
@@ -5151,7 +5181,12 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P141L048.theorem_6_19",
-      "P142L037.theorem_6_20"
+      "P142L037.theorem_6_20",
+      "P141L048.theorem_6_19_ordinary",
+      "P142L037.theorem_6_20_primitive",
+      "P142L037.theorem_6_20_diff",
+      "P142L037.theorem_6_20_lipschitz",
+      "P142L037.theorem_6_20_deriv"
     ],
     "excluded_ids": [
       "P142L001",
@@ -5185,7 +5220,11 @@
     "item_ids": [
       "P142L037.theorem_6_20",
       "P143L024.theorem_6_21",
-      "P143L045.theorem_6_22"
+      "P143L045.theorem_6_22",
+      "P142L037.theorem_6_20_primitive",
+      "P142L037.theorem_6_20_diff",
+      "P142L037.theorem_6_20_lipschitz",
+      "P142L037.theorem_6_20_deriv"
     ],
     "excluded_ids": [
       "P143L001",
@@ -5217,7 +5256,15 @@
       "P144L005.definition_6_23",
       "P144L014.vector_rules",
       "P144L019.theorem_6_24",
-      "P144L026.theorem_6_25"
+      "P144L026.theorem_6_25",
+      "P144L005.definition_6_23_value",
+      "P144L005.definition_6_23_split",
+      "P144L005.definition_6_23_integrator",
+      "P144L005.definition_6_23_product",
+      "P144L005.definition_6_23_density",
+      "P144L005.definition_6_23_primitive",
+      "P144L026.theorem_6_25_norm",
+      "P144L026.theorem_6_25_projection"
     ],
     "excluded_ids": [
       "P144L001",
@@ -5244,7 +5291,16 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P144L026.theorem_6_25",
-      "P145L015.definition_6_26"
+      "P145L015.definition_6_26",
+      "P144L026.theorem_6_25_norm",
+      "P144L026.theorem_6_25_projection",
+      "P145L015.definition_6_26_arc",
+      "P145L015.definition_6_26_closed",
+      "P145L015.definition_6_26_polygon",
+      "P145L015.definition_6_26_rectifiable",
+      "P145L015.definition_6_26_length",
+      "P145L015.definition_6_26_refine",
+      "P145L015.definition_6_26_lub"
     ],
     "excluded_ids": [
       "P145L001",
@@ -5270,7 +5326,9 @@
     "source_text_sha256": "c7c777c1f16bfb8a190369611369b01c12f95aeb3f5dd778fa2dc4c4d5a9ad93",
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
-      "P146L003.theorem_6_27"
+      "P146L003.theorem_6_27",
+      "P146L003.theorem_6_27_chord",
+      "P146L003.theorem_6_27_approx"
     ],
     "excluded_ids": [
       "P146L001",
