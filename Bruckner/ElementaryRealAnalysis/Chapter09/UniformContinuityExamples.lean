@@ -81,7 +81,7 @@ private theorem rayProfile (a : ℝ) : Profile (fun x => x - a + 1) (Ici a) := b
   · intro x hx
     exact add_pos_of_nonneg_of_pos (sub_nonneg.mpr hx) zero_lt_one
   · intro M
-    exact ⟨a + max M 0, le_add_of_nonneg_right (le_max_right _ _),
+    exact ⟨a + max M 0, mem_Ici.mpr (le_add_of_nonneg_right (le_max_right _ _)),
       by linarith only [le_max_left M (0 : ℝ)]⟩
 
 private theorem shrinkingProfile (h : Profile g I) :

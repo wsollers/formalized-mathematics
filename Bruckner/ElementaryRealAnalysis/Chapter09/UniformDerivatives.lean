@@ -131,6 +131,7 @@ theorem example_9_36 :
         (fun x => 1 / (1 - x) ^ 2) (Icc a b) := by
   constructor
   · intro x hx
+    dsimp only
     rw [← geometricDerivativeValue hx]
     exact exercise_9_3_17_a x hx
   · intro a b hs

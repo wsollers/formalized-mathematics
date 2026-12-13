@@ -29,10 +29,11 @@ theorem exercise_9_2_1 :
     constructor <;> intro h <;> linarith
   intro x hx
   change x ≠ -1 at hx
+  dsimp only
   split_ifs with hi he
   · have h := (tendsto_add_atTop_iff_nat 1).mpr
       (tendsto_pow_atTop_nhds_zero_of_abs_lt_one hi)
-    simpa only [zero_div] using
+    simpa only [zero_div, Pi.div_def] using
       h.div ((tendsto_const_nhds (x := (1 : ℝ))).add h) (by norm_num)
   · subst x
     simpa only [one_pow, one_add_one_eq_two] using
@@ -54,7 +55,7 @@ theorem exercise_9_2_1 :
   rw [zero_add, div_one] at ht
   refine ht.congr fun n => ?_
   have hne := pow_ne_zero (n + 1) hx₀
-  simpa only [add_div, div_self hne, one_div, inv_pow] using
+  simpa only [Pi.div_apply, add_div, div_self hne, one_div, inv_pow] using
     div_div_div_cancel_right₀ hne (x ^ (n + 1)) (1 + x ^ (n + 1))
 
 abbrev PowerQuotientPointwiseClassification := exercise_9_2_1

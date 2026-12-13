@@ -66,7 +66,7 @@ theorem figure_9_2 (n : ℕ) :
       nlinarith [mul_le_mul_of_nonneg_left he hr.le]
     exact max_eq_left ((min_le_right _ _).trans h)
   refine ⟨ha, hab, hb, ?_, ?_, hz (left_mem_Icc.mpr hb), hl, hm, hz⟩
-  · rw [hl (left_mem_Icc.mpr ha.le), mul_zero]
+  · simpa only [mul_zero] using hl (left_mem_Icc.mpr ha.le)
   · rw [hl (right_mem_Icc.mpr ha.le)]
     field_simp <;> ring
 

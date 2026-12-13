@@ -16,7 +16,7 @@ theorem p576_l18 {F : ℕ → ℝ → ℝ} {D : Set ℝ} {M : ℕ → ℝ}
   have he : FunctionPartialSum F (n + 1) x - FunctionPartialSum F (m + 1) x =
       ∑ k ∈ Finset.Icc (m + 1) n, F k x := by
     rw [← Finset.Ico_add_one_right_eq_Icc,
-      Finset.sum_Ico_eq_sub _ (Nat.succ_le_succ hmn.le)]
+      Finset.sum_Ico_eq_sub _ (show m + 1 ≤ n + 1 from Nat.succ_le_succ hmn.le)]
   rw [he]
   exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k _ => h k x hx)
 

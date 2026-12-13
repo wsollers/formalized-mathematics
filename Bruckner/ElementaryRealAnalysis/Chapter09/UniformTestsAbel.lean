@@ -42,7 +42,7 @@ theorem p579_l11_corrected (a b : ℕ → ℝ) {m n : ℕ} (hmn : m ≤ n) :
       b n * s (n + 1) - b m * s m -
         ∑ k ∈ Finset.Ico m n, (b (k + 1) - b k) * s (k + 1) := by
   intro s
-  simpa only [Finset.Ico_add_one_right_eq_Icc, Nat.add_sub_cancel, smul_eq_mul, s] using
+  simpa only [Nat.succ_eq_add_one, Finset.Ico_add_one_right_eq_Icc, Nat.add_sub_cancel, smul_eq_mul, s] using
     Finset.sum_Ico_by_parts b a (Nat.lt_succ_of_le hmn)
 
 abbrev AbelBlockWithBothBoundaryTerms := @p579_l11_corrected

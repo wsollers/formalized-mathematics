@@ -29,7 +29,7 @@ theorem exercise_9_4_6 (_hc : ∀ n, ContinuousOn (F n) (Icc a b))
     have hin (i : ℕ) (hi : i ≤ m) : x i ∈ Icc a b := by
       rw [← hx.2.1, ← hx.2.2.1]
       exact ⟨hmono.monotoneOn (Nat.zero_le m) hi (Nat.zero_le i),
-        hmono.monotoneOn hi le_rfl hi⟩
+        hmono.monotoneOn hi (mem_Iic.mpr le_rfl) hi⟩
     let D := x '' Iic m
     have hD : D.Finite := (Set.finite_Iic m).image x
     have hsub : D ⊆ Icc a b := by

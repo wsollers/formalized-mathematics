@@ -71,7 +71,7 @@ theorem p577_l32 {p : ℝ} (hp : 0 < p) :
     exact one_div_le_one_div_of_le (rpow_pos_of_pos (index_pos i) p)
       (rpow_le_rpow (index_pos i).le (add_le_add (Nat.cast_le.mpr hij) le_rfl) hp.le)
   have ht : Tendsto (fun k => 1 / index k ^ p) atTop (𝓝 0) := by
-    simpa only [one_div, Function.comp_def] using
+    simpa only [one_div, Function.comp_def, Pi.inv_def] using
       ((tendsto_rpow_atTop hp).comp index_top).inv_tendsto_atTop
   have h (θ : ℝ) : ∃ s, Chapter03.OrderedSum (fun k => SinePowerTerm p k θ) s := by
     obtain ⟨M, hM⟩ := Chapter03.note_63 θ

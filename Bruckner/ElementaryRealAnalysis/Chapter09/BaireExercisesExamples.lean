@@ -51,7 +51,7 @@ theorem baireOneClosedCharacteristic {S : Set ℝ} (hs : IsClosed S) :
   intro x _
   have h := tendsto_pi_nhds.mp (thickenedIndicator_tendsto_indicator_closure hp hz S) x
   rw [hs.closure_eq] at h
-  have he : RealCharacteristic S x = (S.indicator (fun _ => (1 : ℝ≥0)) x : ℝ) := by
+  have he : RealCharacteristic S x = ((S.indicator (fun _ => (1 : ℝ≥0)) x : ℝ≥0) : ℝ) := by
     by_cases hx : x ∈ S <;> simp [RealCharacteristic, Chapter05.p318_l29, hx]
   rw [he]
   exact NNReal.tendsto_coe.mpr h

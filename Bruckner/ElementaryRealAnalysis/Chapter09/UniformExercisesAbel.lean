@@ -90,7 +90,7 @@ theorem exercise_9_3_27 (ha : ∀ n, ∀ x ∈ E, |FunctionPartialSum A n x| ≤
   obtain ⟨Q, hQ⟩ := (definition_9_9_iff _ _ _).mp hb _ hδ
   refine ⟨max P Q, fun m hm n hn x hx => ?_⟩
   have hsum (k : ℕ) (hk : m ≤ k) : |∑ j ∈ Finset.Icc m k, A j x| ≤ C := by
-    rw [← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_eq_sub _ (hk.trans (Nat.le_succ k))]
+    rw [← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_eq_sub _ (show m ≤ k + 1 from hk.trans (Nat.le_succ k))]
     have h₁ : |∑ j ∈ Finset.range (k + 1), A j x| ≤ |M| := (ha _ x hx).trans (le_abs_self M)
     have h₂ : |∑ j ∈ Finset.range m, A j x| ≤ |M| := (ha _ x hx).trans (le_abs_self M)
     rw [sub_eq_add_neg]

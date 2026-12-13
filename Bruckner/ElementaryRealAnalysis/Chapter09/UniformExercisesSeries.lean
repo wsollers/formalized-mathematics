@@ -81,7 +81,7 @@ theorem exercise_9_3_18 :
         (Real.summable_one_div_nat_pow.mpr (by decide : 1 < (2 : ℕ)))
   refine theorem_9_16 ?_ hs
   intro k x _
-  rw [abs_div, abs_of_nonneg (sq_nonneg _)]
+  rw [abs_div, abs_of_nonneg (sq_nonneg ((k : ℝ) + 1))]
   exact div_le_div_of_nonneg_right (Real.abs_cos_le_one _) (sq_nonneg _)
 
 abbrev CosineOverSquaresConvergesUniformlyEverywhere := exercise_9_3_18

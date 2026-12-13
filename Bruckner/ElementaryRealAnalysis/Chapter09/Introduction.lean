@@ -40,11 +40,13 @@ theorem p560_l04 (hab : a < b) {F : ℕ → ℝ → ℝ} {n : ℕ}
   have hi : RiemannIntegrable (FunctionPartialSum F n) a b := by
     induction n with
     | zero =>
-      simpa only [FunctionPartialSum, p562_l05, Finset.range_zero, Finset.sum_empty] using
+      change RiemannIntegrable (fun x => ∑ k ∈ Finset.range 0, F k x) a b
+      simpa only [Finset.range_zero, Finset.sum_empty] using
         p533_l42 (f := fun _ => 0) hab continuousOn_const
     | succ n ih =>
       have hs := theorem_8_23 (ih (fun k hk => h k (Nat.lt_succ_of_lt hk)))
         (h n (Nat.lt_succ_self n)) 1 1
+      change RiemannIntegrable (fun x => ∑ k ∈ Finset.range (n + 1), F k x) a b
       simpa only [FunctionPartialSum, p562_l05, Finset.sum_range_succ, one_mul] using hs.1
   apply (riemannIntegral_iff hi).mpr
   exact (intervalIntegral.integral_finsetSum (f := F) (s := Finset.range n)

@@ -67,7 +67,7 @@ abbrev IntegralOfSineSeriesEqualsOddCubeSum := exercise_9_5_2
 
 private theorem exponentialMajorant {x a : ℝ} (hx : |x| ≤ a) (k : ℕ) :
     |x ^ k / (k.factorial : ℝ)| ≤ a ^ k / (k.factorial : ℝ) := by
-  rw [abs_div, abs_pow, abs_of_nonneg (Nat.cast_nonneg _)]
+  rw [abs_div, abs_pow, abs_of_nonneg (show (0 : ℝ) ≤ (k.factorial : ℝ) by positivity)]
   exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) hx k) (Nat.cast_nonneg _)
 
 theorem exercise_9_5_5_uniform (a : ℝ) :

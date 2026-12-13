@@ -66,7 +66,7 @@ theorem exercise_9_3_1 (D : Set ℝ) (hD : ∀ x ∈ D, x ≠ -1) :
     have hs : |y x| ^ (N + 1) < 1 / 2 := by
       rw [← abs_pow]
       linarith [(abs_lt.mp hp).2]
-    have hl := (one_add_mul_sub_le_pow (neg_one_le_zero.trans (abs_nonneg (y x)))
+    have hl := (one_add_mul_sub_le_pow ((by norm_num : (-1 : ℝ) ≤ 0).trans (abs_nonneg (y x)))
       (N + 1)).trans_lt hs
     rw [Nat.cast_add, Nat.cast_one] at hl
     change 1 + t * (|y x| - 1) < 1 / 2 at hl

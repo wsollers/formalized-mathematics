@@ -123,7 +123,7 @@ theorem p596_l38 :
       obtain ⟨k, hk⟩ := hm
       filter_upwards [eventually_ge_atTop k] with n hn
       exact ((Chapter05.p318_l33 x).1 hxq).trans
-        (indicator_of_mem (show x ∈ r '' Iic n from ⟨k, hn, hk⟩) _).symm
+        (indicator_of_mem (show x ∈ r '' Iic n from ⟨k, hn, hk⟩) (fun _ => (1 : ℝ))).symm
     · refine Eventually.of_forall fun n => ((Chapter05.p318_l33 x).2 hxq).trans ?_
       have hnot : x ∉ r '' Iic n := by
         rintro ⟨k, _, hk⟩

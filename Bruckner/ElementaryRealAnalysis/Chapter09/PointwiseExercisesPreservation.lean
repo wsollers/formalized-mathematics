@@ -61,6 +61,7 @@ theorem exercise_9_2_7_c :
   have hm : M < y := by dsimp [y]; linarith [le_max_left M 1]
   have hp := zero_lt_one.trans hy
   have h := hM y⁻¹ ⟨(inv_pos.mpr hp).le, (inv_lt_one_of_one_lt₀ hy).le⟩
+  dsimp only at h
   rw [inv_inv, abs_abs, abs_of_pos hp] at h
   exact hm.not_ge h
 

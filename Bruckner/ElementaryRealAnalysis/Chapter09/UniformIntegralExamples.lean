@@ -14,6 +14,7 @@ open scoped Topology
 theorem p591_l06 :
     PointwiseSeriesOn (fun k t => t ^ k) (fun t => 1 / (1 - t)) (Ioo (-1) 1) := by
   intro t ht
+  dsimp only
   rw [one_div]
   exact (hasSum_geometric_of_abs_lt_one (abs_lt.mpr ht)).tendsto_sum_nat
 
@@ -42,6 +43,7 @@ theorem example_9_28 {x : ℝ} (hx : 0 < x) (hx₁ : x < 1) :
         exact pow_le_pow_left₀ ht.1 ht.2 k)
     apply hm.congr_right
     intro t ht
+    dsimp only
     rw [tsum_geometric_of_lt_one ht.1 (ht.2.trans_lt hx₁), one_div]
   have hc (k : ℕ) : ContinuousOn (fun t : ℝ => t ^ k) (Icc 0 x) :=
     continuousOn_id.pow k

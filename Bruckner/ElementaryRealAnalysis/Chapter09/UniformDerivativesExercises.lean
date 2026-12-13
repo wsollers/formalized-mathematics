@@ -84,7 +84,7 @@ private theorem factorialSeriesDerivative (t : ℝ) :
     refine (p577_l36 (F := A) (D := Icc (-r) r) ?_ (Real.summable_pow_div_factorial r)).1
     intro k u hu
     unfold A
-    rw [abs_div, abs_pow, abs_of_nonneg (Nat.cast_nonneg _)]
+    rw [abs_div, abs_pow, abs_of_nonneg (show (0 : ℝ) ≤ (k.factorial : ℝ) by positivity)]
     exact div_le_div_of_nonneg_right
       (pow_le_pow_left₀ (abs_nonneg _) (abs_le.mpr hu) k) (Nat.cast_nonneg _)
   have hp : PointwiseLimitOn (fun n => FunctionPartialSum A (n + 1)) H (Icc (-r) r) :=

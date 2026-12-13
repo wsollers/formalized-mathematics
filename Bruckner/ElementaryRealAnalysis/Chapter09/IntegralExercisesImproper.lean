@@ -128,7 +128,7 @@ theorem exercise_9_5_9 (hc : ∀ n, ContinuousOn (F n) (Ioc a b))
 abbrev DominatedConvergenceAtSingularLeftEndpoint := @exercise_9_5_9
 
 theorem exercise_9_5_10 :
-    ∃ A : ℕ → ℝ, (∀ n, HasSingularLeftIntegral
+    ∃ A : ℕ → ℝ, (∀ n : ℕ, HasSingularLeftIntegral
       (fun t => Real.exp (-(((n : ℝ) + 1) * t)) / Real.sqrt t) 0 1 (A n)) ∧
       Tendsto A atTop (𝓝 0) := by
   let U : ℕ → ℝ → ℝ := fun n t => Real.exp (-(((n : ℝ) + 1) * t)) / Real.sqrt t

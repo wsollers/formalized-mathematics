@@ -149,6 +149,7 @@ theorem exercise_9_8_6_b {I : Set ℝ} (hI : cantorSet ⊆ I) :
     have he : {x : cantorSet | x.val ∈ CantorOneSidedLimitPoints} =
         {x : cantorSet | RealCharacteristic CantorOneSidedLimitPoints x.val < 1}ᶜ := by
       ext x
+      change x.val ∈ CantorOneSidedLimitPoints ↔ ¬ RealCharacteristic CantorOneSidedLimitPoints x.val < 1
       by_cases hx : x.val ∈ CantorOneSidedLimitPoints <;>
         simp [RealCharacteristic, Chapter05.p318_l29, hx]
     rw [he]

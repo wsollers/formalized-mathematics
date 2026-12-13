@@ -106,7 +106,7 @@ theorem example_9_5 :
     simpa only [ScaledPower, p563_l29, Nat.cast_add, Nat.cast_one, Nat.add_sub_cancel,
       mul_div_cancel_left₀ _ hn] using
       (hasDerivWithinAt_pow (s := Icc 0 1) (n + 1) x).div_const ((n : ℝ) + 1)
-  have hz (x : ℝ) := hasDerivWithinAt_const (0 : ℝ) (Icc 0 1) x
+  have hz (x : ℝ) := hasDerivWithinAt_const x (Icc 0 1) (0 : ℝ)
   have ht : PointwiseLimitOn (fun n => derivWithin (ScaledPower n) (Icc 0 1))
       PowerEndpointLimit (Icc 0 1) := by
     intro x hx

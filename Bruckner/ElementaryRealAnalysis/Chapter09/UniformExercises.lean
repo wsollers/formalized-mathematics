@@ -110,7 +110,7 @@ abbrev ContinuousSquareFailsUniformTranslation := exercise_9_3_11_a
 
 theorem exercise_9_3_11_b (hf : UniformContinuous f) :
     UniformLimitOn (fun n x => f (x + 1 / ((n : ℝ) + 1))) f univ := by
-  apply hf.comp_tendstoUniformlyOn (f := id) (F := fun n x => x + 1 / ((n : ℝ) + 1))
+  apply hf.comp_tendstoUniformlyOn (f := id) (F := fun (n : ℕ) x => x + 1 / ((n : ℝ) + 1))
   refine (definition_9_9_iff ..).mpr fun ε hε => ?_
   obtain ⟨N, hN⟩ := eventually_atTop.mp
     ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).eventually (gt_mem_nhds hε))
@@ -138,7 +138,7 @@ theorem exercise_9_3_12 (F : ℕ → ℝ → ℝ) (f : ℝ → ℝ) (D : Set ℝ
     obtain ⟨N, hN⟩ := eventually_atTop.mp
       (h.eventually (gt_mem_nhds (ENNReal.ofReal_pos.mpr hε)))
     refine ⟨N, fun n hn x hx => (ENNReal.ofReal_lt_ofReal_iff hε).mp ?_⟩
-    exact lt_of_le_of_lt (le_iSup_of_le x (le_iSup_of_le hx le_rfl)) (hN n hn)
+    exact lt_of_le_of_lt (le_iSup_of_le x (le_iSup (fun _ : x ∈ D => ENNReal.ofReal |F n x - f x|) hx)) (hN n hn)
 
 abbrev UniformConvergenceBySupremumError := exercise_9_3_12
 

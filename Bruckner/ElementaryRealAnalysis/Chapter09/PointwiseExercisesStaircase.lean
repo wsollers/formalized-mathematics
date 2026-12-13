@@ -72,7 +72,7 @@ private theorem sawInitialVelocity (n : ℕ) :
       linarith⟩
   have h := (figure_9_3 n 0 (2 * t * r) hu).1
   simpa only [Nat.cast_zero, zero_add, zero_div, show 2 * t * r / 2 = t * r by ring,
-    mul_div_cancel_right₀ _ hr.ne'] using h
+    mul_div_cancel_right₀ _ hr.ne', r] using h
 
 /-- Even uniform convergence to the diagonal does not justify passing the
 horizontal tangent at the initial point through the limit. -/
