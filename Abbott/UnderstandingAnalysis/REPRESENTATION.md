@@ -264,3 +264,42 @@ of their union is dense, and each piece has a positive lower bound on
 its selected subset. For monotone functions the same summable weights
 multiply indicators of open right rays. Repeated points permit finite
 nonempty jump sets, and the identity handles the empty set.
+
+## Chapter 5
+
+`HasDerivWithinAt` and `OnInterval` express relative derivatives. At
+endpoints the shifted quotient uses the nonzero increments that stay in
+the domain. Uniqueness of a specified relative derivative uses
+`UniqueDiffWithinAt`. On open neighborhoods the proofs use `HasDerivAt`.
+The register includes both formulations of Exercises 5.2.6(a), 5.2.9(c)
+and 5.3.8.
+
+For Exercise 5.2.7(a), the exponent is 3/2 with Mathlib's real power
+convention on negative arguments. The derivative is unbounded in absolute
+value already on the positive side. Exercise 5.3.1(b) retains the
+continuous derivative assumption from part (a). The L’Hôpital results use
+punctured or one-sided filters. The example in 5.3.10 is evaluated away
+from zero. The symmetric second difference in 5.3.12 only needs the
+second derivative to exist at the center.
+
+The tent function is the distance to the even integers. The series starts
+at index zero and has maximum 4/3 on [0,2]. The proof of nowhere
+differentiability uses second differences on aligned grids. Exercise
+5.4.7(a) also gives the general bracketing secant lemma. For the two
+variants in 5.4.8 the ternary grid still gives an obstruction, whereas
+the faster decay gives summable slope bounds at nondyadic points.
+
+For Hardy's cosine series, center the frequency index at n and divide
+second differences at scale 1/bⁿ by aⁿ. Differentiability would force
+these sums to tend to zero for each fixed translation. A polynomial in
+symmetric translations preserves the central frequency and contracts
+each other one. Summable bounds on both tails justify isolating that
+frequency. Translations by zero and π/2 would then force both cosine
+and sine to tend to zero.
+
+The epilogue reuses the Chapter 3 residual-set result on [0,1]. Weighted
+absolute values give a continuous strictly increasing function with
+corners at every prescribed sequence element after adding the identity.
+Lebesgue's theorem is expressed as almost-everywhere differentiability
+for real volume. Integrating a step function gives the absolute value
+example.

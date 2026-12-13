@@ -88,3 +88,12 @@ the distinct one-sided limits in the definition of a jump. In Exercise
 4.6.9 the larger threshold gives the smaller exceptional set. PDF 142 and
 148 continue preceding examples and proofs. Their figures are linked to
 the corresponding results. Chapter 5 begins on PDF 156.
+
+Chapter 5, The Derivative, occupies printed pages 145–167 (PDF 156–178).
+All 23 rendered pages were reviewed against the numbered text. The figures
+clarify the secant and tangent constructions, the interval endpoints, and
+the scaling of the sawtooth series. In Exercises 5.2.7 and 5.3.10 the
+exponents and the exceptions at zero are particularly important. The
+denominator in the exponential in 5.3.10 is x² in both functions. The
+review includes the historical cosine series on PDF 174 and 177 and the
+epilogue on PDF 177–178. Chapter 6 starts on PDF 179.

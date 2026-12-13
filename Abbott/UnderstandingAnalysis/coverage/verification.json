@@ -1,8 +1,8 @@
 {
   "toolchain": "leanprover/lean4:v4.32.1",
   "compiler": "Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)",
-  "checked_declarations": 1588,
-  "checked_constants_including_aliases": 2666,
+  "checked_declarations": 1787,
+  "checked_constants_including_aliases": 2974,
   "axiom_dependencies": {
     "Abbott.UnderstandingAnalysis.Chapter01.theorem_P014L021": [
       "propext",
@@ -10412,6 +10412,1096 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P156L012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SecantLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P157L041": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.UndampedDiscontinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P157L044": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.FirstPowerCorner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P157L052": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SecondPowerOrigin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P157L059": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SecondPowerDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P158L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.EssentialDerivativeOscillation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P158L019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ImpossibleStepDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.definition_5_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.IntervalDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.example_5_2_2_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.PowerRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.example_5_2_2_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.AbsoluteCorner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.DerivativeImpliesContinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_4_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SumRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_4_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ScalarRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_4_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ProductRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_4_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.DivisionRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ChainRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.InteriorExtremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.Darboux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_1_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.DifferentiateSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_1_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.DifferentiateMultiple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ProductOfCorners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ZeroFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SumCancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SoleDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ReciprocalRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.DivisionByComposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.DivisionDifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ContinuousFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ChainByFactors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.PositivePowerContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.PowerDerivativeContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.TwiceDifferentiableThreshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ShiftedQuotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_6_a_within": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.RelativeShiftedQuotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SymmetricQuotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.FractionalOscillation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ContinuousFirstOnly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_7_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.DiscontinuousSecond": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_8_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.UniformSquareNotCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_8_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.UniformSlopeContinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_8_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.CompactUniformCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_9_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.IrrationalDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_9_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.PositiveDerivativeNotPersistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_9_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.LimitOfDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_9_c_within": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.RelativeDerivativeLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.NoMonotoneNeighborhood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P165L045": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.DerivativeSignCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_11_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.LowerInteriorValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_11_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.InteriorZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.InverseRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.Rolle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.MeanValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.corollary_5_3_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ZeroDerivativeConstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.corollary_5_3_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.EqualDerivatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_3_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.GeneralMeanValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P169L021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.MeanValueRatio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P169L042": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.NonzeroOverZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_3_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ZeroOverZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.definition_5_3_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.InfiniteLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_3_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.InfiniteDenominator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.CompactDerivativeBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.CompactContraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.NonzeroDerivativeInjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.FixedPointBySigns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ThirdSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.QuarterSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.AccumulatingZeros": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.AccumulatingSecondZeros": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.CauchyAuxiliary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ParallelChordTangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.LinearMajorant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.QuadraticMajorant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_6_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.CubicMajorant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.FixedPointUniqueness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.RemovableDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_8_within": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.RelativeRemovableDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SimpleRatio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ConverseHospitalFailure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_11_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.IntervalHospital": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_11_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.InfiniteDerivativeRatio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SymmetricSecondDifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P173L057": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.RationalCorners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P174L027": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ContinuousCosineSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P174L034": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.PeriodicTent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ShrinkingTeeth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P174L064": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ContinuousSawtoothSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SawtoothConvergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.PartialContinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.SawtoothMaximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.OneMaximizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.UncountablyManyMaximizers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P176L014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.OriginCorner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.PositiveDyadicSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P176L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.OppositeDyadicSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.HalfAndOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.DyadicCorners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P176L032": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.DyadicBrackets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.BracketingSlopes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.NowhereDifferentiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P177L024": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.WeierstrassCosineSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P177L031": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.HardyCosineSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_8_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.FasterFrequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_8_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.FasterDecay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P177L065": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.TypicalNowhereDifferentiability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P178L011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.CountableCorners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P178L013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.MonotoneAlmostEverywhere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P178L023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.NoDerivativeJump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P178L031": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ContinuousPrimitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.theorem_P178L037": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.IntegratedCorner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Abbott.UnderstandingAnalysis.Chapter01.EvenNaturalsSubset": [
       "propext",
       "Quot.sound"
@@ -12916,6 +14006,455 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "Abbott.UnderstandingAnalysis.Chapter05.OnInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.intervalContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.intervalInterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.distinctEnds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tentCell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tentIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tentBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tentRamp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tentFall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.intCases": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tentLine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.wave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.takagi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.waveBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.waveSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.waveStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.waveContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.wavePeriod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.waveZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.peaks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.shiftTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.doubleStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.pairEstimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.peakBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.peakRec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.fixedPeaks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.peakNeighbors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.bend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.gridLine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.bendScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.linearError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.gridObstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.binaryValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.binaryBend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ternaryInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.ternaryBend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tentSmooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.binaryEven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.cutZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.cutSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.cutCriterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.cutDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.C": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.powerSin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.phaseCos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.phaseRight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.noCosLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.sinAway": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.cosAway": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.damped": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.dampSin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.dampCos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.powOrigin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.powSmooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.badDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tipped": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tippedSmooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tippedOrigin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.tippedNegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.thirdFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.fourthFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.secondFormula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.fractional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.UniformDerivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.derivativeMajorant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.flatG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.flatF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.flatPhase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.NullSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.nullSubMul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.nullShift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.separatingStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.isolateFrequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.weierstrass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.cosineBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.amplitude": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.modes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.amplitudePos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.modeBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.amplitudeSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.modeIdentity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.hinge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.corners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.hingeDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.hingeSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.rescaledRemainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Abbott.UnderstandingAnalysis.Chapter05.nullModes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "Abbott.UnderstandingAnalysis.Chapter01.notation_P015L048": [],
     "Abbott.UnderstandingAnalysis.Chapter01.PositiveNaturalNumbers": [],
     "Abbott.UnderstandingAnalysis.Chapter01.theorem_P016L032": [],
@@ -13116,9 +14655,29 @@
     "Abbott/UnderstandingAnalysis/Chapter04/Uniform.lean": "4d45a524db50d1dac8d265d958389423a579418aa8edec48d80c20364b25c067",
     "Abbott/UnderstandingAnalysis/Chapter04/UniformExercises.lean": "e4831f08c1b8555bd7554d804127920b43b938d4816fd2fd722710ff94baa42a",
     "Abbott/UnderstandingAnalysis/Chapter04/Witnesses.lean": "79e14989ee719679fd3d5aeba48db902092ae2d10ca8c0f296cce9ac4f394cdc",
-    "Abbott/UnderstandingAnalysis.lean": "fed07bbaa737cd834a435575521ea8c23ad3beb7495213c038a123b4148a1642",
+    "Abbott/UnderstandingAnalysis/Chapter05/Bounds.lean": "43c4ee5ac6492bf91f0983125e34bc7e0c8c9d6b366c526b6abde56e3ebe62fb",
+    "Abbott/UnderstandingAnalysis/Chapter05/Corners.lean": "f2b30e363dd6b68c0b1383c5340a81589973f8011358786447b9be13707e900e",
+    "Abbott/UnderstandingAnalysis/Chapter05/Cosine.lean": "c55bc91ca8bba37e6d95add4b7eef58e6277af323bd081a8a0d0d1b4ed8cc892",
+    "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean": "6ea4f6a7fa485630ba26a14671372bc06c000305925dd1524e1cdc6681bcb829",
+    "Abbott/UnderstandingAnalysis/Chapter05/Endpoints.lean": "aeafd424a2de2cd18b56a05db216a5a0bb1336b20f151f60173123129ff60f81",
+    "Abbott/UnderstandingAnalysis/Chapter05/Epilogue.lean": "cf8663710f2f3f3f9fe1de079d0bb8ade417a050397ef4f079392fef581aa4a6",
+    "Abbott/UnderstandingAnalysis/Chapter05/Flat.lean": "3e654845699864208b8a3315cf6abffc551b2484680c1b355e6d03fd4ff97f7f",
+    "Abbott/UnderstandingAnalysis/Chapter05/Frequency.lean": "85e914bf9b6eec03da3b3737881766236e8592713238362dd2124ae0b10665f0",
+    "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean": "a4b8eb7dc211dc53cabea1c65ed699d14f90f56273007f1117bb2bf74ac2ca06",
+    "Abbott/UnderstandingAnalysis/Chapter05/Hardy.lean": "ba3b627aa37b92baa6fd600d18319e482b1a2cfb922d7376602e735051fe7661",
+    "Abbott/UnderstandingAnalysis/Chapter05/Interval.lean": "8616ed5fa0df9f7e4c3f481c91f78a228677b217afb5f9a0d528c14d0deea950",
+    "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean": "875ea4cc3bbdd473a55fd4212497283a5262f3c3fa4a230c0f2cf016aca6bb22",
+    "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean": "a8ce32c3761b37b689f204acededd34b831dca240dde9730a2f3e2f226ae883a",
+    "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean": "f9b98eddcdb3a14983dd79d9650dbfe5441750bd3abd141959133722620bb8f5",
+    "Abbott/UnderstandingAnalysis/Chapter05/Powers.lean": "bda644859f67eb9935713b0027e973c12de73f8934a5b31686bea3d39fa3a054",
+    "Abbott/UnderstandingAnalysis/Chapter05/Ratios.lean": "cbcf0b4290bc5080cf18afec3743bd6c4494233459f0244bf0f05f7b1725973a",
+    "Abbott/UnderstandingAnalysis/Chapter05/Secants.lean": "244862603539a055287b5fb432ad53f5ceade2d56d49771d9cef74078ff21af0",
+    "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean": "f1eca8be18a1f7b524262f5e00118c4432f9b9888dc00f2294fc470ec7919526",
+    "Abbott/UnderstandingAnalysis/Chapter05/Uniform.lean": "f49a533b26a3a1b6fa88d75c356298063a7559e0f40f68b9709a692996c80445",
+    "Abbott/UnderstandingAnalysis/Chapter05/Variants.lean": "5f0bef6f47f153afb3a979f4daebc4e0755455d0d6c2840c9b4e066f02b7a5c5",
+    "Abbott/UnderstandingAnalysis.lean": "9933766975e3230c44dda16dede8df3a2027dab1c7a9c6e06e9140f74d471db8",
     "Abbott.lean": "87635522c8b1cd5ddd213cbaccdb9065e640b3ba7fd604aaa2667fedf36987ff"
   },
-  "scope": "360 Chapter 1 source items, all 319 Chapter 2 items, all 186 Chapter 3 items, all 213 Chapter 4 items and their supporting declarations. Two Chapter 1 metatheory reports remain unproved. Chapters 5–8 remain pending.",
-  "manifest_sha256": "b5c8e1d03edb0cd95c2be33dbc003c2f30601a53dbe969cab0e634af58144ed8"
+  "scope": "360 Chapter 1 source items, all 319 Chapter 2 items, all 186 Chapter 3 items, all 213 Chapter 4 items, all 109 Chapter 5 items and their supporting declarations. Two Chapter 1 metatheory reports remain unproved. Chapters 6–8 remain pending.",
+  "manifest_sha256": "bb683400dd569c94772a0b37e1b80a314ed4012c5a8b388a0f4575bbd46c61ce"
 }

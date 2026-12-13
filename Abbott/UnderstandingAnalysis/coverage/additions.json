@@ -26123,5 +26123,2721 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Jumps.lean",
     "mathlib_reference": null,
     "representation_note": "Real topology with Mathlib sets and filters. Sequences indexed from zero are shifted when the book starts at one. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P156L012",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 156,
+      "printed_page": "145",
+      "line_start": 8,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Secant Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P156L012",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SecantLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P157L041",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 157,
+      "printed_page": "146",
+      "line_start": 34,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Defining sin(1/x) to be zero at zero does not make it continuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P157L041",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.UndampedDiscontinuity",
+    "dependencies": [
+      "C04.example.4.2.6",
+      "bridge.Chapter05.S"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P157L044",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 157,
+      "printed_page": "146",
+      "line_start": 43,
+      "line_end": 50
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The function x sin(1/x) extends continuously to zero but has no derivative there.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P157L044",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.FirstPowerCorner",
+    "dependencies": [
+      "C04.example.4.2.6",
+      "C04.example.4.3.6",
+      "C05.theorem.P156L012",
+      "bridge.Chapter05.S",
+      "bridge.Chapter05.powerSin"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P157L052",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 157,
+      "printed_page": "146",
+      "line_start": 51,
+      "line_end": 57
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The derivative of x² sin(1/x) at zero is zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P157L052",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SecondPowerOrigin",
+    "dependencies": [
+      "bridge.Chapter05.powOrigin",
+      "bridge.Chapter05.powerSin"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P157L059",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 157,
+      "printed_page": "146",
+      "line_start": 58,
+      "line_end": 65
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Differentiate x² sin(1/x) off the origin.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P157L059",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SecondPowerDerivative",
+    "dependencies": [
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.S",
+      "bridge.Chapter05.powerSin",
+      "bridge.Chapter05.sinAway"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P158L013",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 158,
+      "printed_page": "147",
+      "line_start": 6,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The derivative of x² sin(1/x) has no right limit at zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P158L013",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.EssentialDerivativeOscillation",
+    "dependencies": [
+      "C05.theorem.P157L059",
+      "bridge.Chapter05.dampSin",
+      "bridge.Chapter05.noCosLimit",
+      "bridge.Chapter05.powSmooth",
+      "bridge.Chapter05.powerSin"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P158L019",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 158,
+      "printed_page": "147",
+      "line_start": 19,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Impossible Step Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P158L019",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ImpossibleStepDerivative",
+    "dependencies": [
+      "C05.theorem.5.2.7"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Interval.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.definition.5.2.1",
+    "kind": "definition",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 159,
+      "printed_page": "148",
+      "line_start": 17,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 5.2.1",
+    "summary": "Interval Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.definition_5_2_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.IntervalDerivative",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.example.5.2.2.i",
+    "kind": "example",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 159,
+      "printed_page": "148",
+      "line_start": 29,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 5.2.2",
+    "summary": "Power Rule.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.example_5_2_2_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.PowerRule",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.example.5.2.2.ii",
+    "kind": "example",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 159,
+      "printed_page": "148",
+      "line_start": 50,
+      "line_end": 61
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 5.2.2",
+    "summary": "Absolute Corner.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.example_5_2_2_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.AbsoluteCorner",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.2.3",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 159,
+      "printed_page": "148",
+      "line_start": 62,
+      "line_end": 63
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.2.3",
+    "summary": "Derivative Implies Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.DerivativeImpliesContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.2.4.i",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 160,
+      "printed_page": "149",
+      "line_start": 30,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.2.4",
+    "summary": "Sum Rule.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_4_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SumRule",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.2.4.ii",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 160,
+      "printed_page": "149",
+      "line_start": 34,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.2.4",
+    "summary": "Scalar Rule.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_4_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ScalarRule",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.2.4.iii",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 160,
+      "printed_page": "149",
+      "line_start": 35,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.2.4",
+    "summary": "Product Rule.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_4_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ProductRule",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.2.4.iv",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 160,
+      "printed_page": "149",
+      "line_start": 37,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.2.4",
+    "summary": "Division Rule.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_4_iv",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.DivisionRule",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.2.5",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 161,
+      "printed_page": "150",
+      "line_start": 28,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.2.5",
+    "summary": "Chain Rule.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ChainRule",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.2.6",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 162,
+      "printed_page": "151",
+      "line_start": 33,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.2.6",
+    "summary": "Interior Extremum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.InteriorExtremum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.2.7",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 163,
+      "printed_page": "152",
+      "line_start": 27,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.2.7",
+    "summary": "Darboux.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_2_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.Darboux",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.1.i",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 163,
+      "printed_page": "152",
+      "line_start": 37,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.1",
+    "summary": "Differentiate Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_1_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.DifferentiateSum",
+    "dependencies": [
+      "C05.definition.5.2.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.1.ii",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 163,
+      "printed_page": "152",
+      "line_start": 37,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.1",
+    "summary": "Differentiate Multiple.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_1_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.DifferentiateMultiple",
+    "dependencies": [
+      "C05.definition.5.2.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.2.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 163,
+      "printed_page": "152",
+      "line_start": 38,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.2",
+    "summary": "Product Of Corners.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ProductOfCorners",
+    "dependencies": [
+      "C05.example.5.2.2.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.2.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 163,
+      "printed_page": "152",
+      "line_start": 43,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.2",
+    "summary": "Zero Factor.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ZeroFactor",
+    "dependencies": [
+      "C05.example.5.2.2.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.2.c",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 163,
+      "printed_page": "152",
+      "line_start": 45,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.2",
+    "summary": "Sum Cancellation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SumCancellation",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.2.d",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 163,
+      "printed_page": "152",
+      "line_start": 47,
+      "line_end": 47
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.2",
+    "summary": "Sole Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_2_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SoleDerivative",
+    "dependencies": [
+      "C05.theorem.P156L012",
+      "bridge.Chapter04.mix",
+      "bridge.Chapter04.mixContinuous"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Powers.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.3.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.3",
+    "summary": "Reciprocal Rule.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ReciprocalRule",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.3.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 7,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.3",
+    "summary": "Division By Composition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.DivisionByComposition",
+    "dependencies": [
+      "C05.exercise.5.2.3.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.3.c",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 9,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.3",
+    "summary": "Division Difference.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_3_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.DivisionDifference",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.4.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 11,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.4",
+    "summary": "Continuous Factor.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ContinuousFactor",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.4.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 19,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.4",
+    "summary": "Chain By Factors.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ChainByFactors",
+    "dependencies": [
+      "C05.exercise.5.2.4.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.5.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 23,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.5",
+    "summary": "Positive Power Continuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.PositivePowerContinuous",
+    "dependencies": [
+      "bridge.Chapter05.cut",
+      "bridge.Chapter05.cutZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Powers.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.5.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.5",
+    "summary": "Power Derivative Continuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.PowerDerivativeContinuous",
+    "dependencies": [
+      "C05.exercise.5.2.5.a",
+      "bridge.Chapter05.cut",
+      "bridge.Chapter05.cutCriterion",
+      "bridge.Chapter05.cutDerivative"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Powers.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.5.c",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 29,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.5",
+    "summary": "Twice Differentiable Threshold.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_5_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.TwiceDifferentiableThreshold",
+    "dependencies": [
+      "bridge.Chapter05.cut",
+      "bridge.Chapter05.cutCriterion",
+      "bridge.Chapter05.cutDerivative"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Powers.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.6.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 30,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.6",
+    "summary": "Shifted Quotient.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ShiftedQuotient",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.6.a.within",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 30,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.6",
+    "summary": "Relative Shifted Quotient.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_6_a_within",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.RelativeShiftedQuotient",
+    "dependencies": [
+      "C05.definition.5.2.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Endpoints.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.6.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 39,
+      "line_end": 47
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.6",
+    "summary": "Symmetric Quotient.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SymmetricQuotient",
+    "dependencies": [
+      "C05.exercise.5.2.6.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Derivative.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.7.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 164,
+      "printed_page": "153",
+      "line_start": 48,
+      "line_end": 58
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.7",
+    "summary": "Exponent 3/2 gives an everywhere differentiable function with unbounded derivative on [0,1].",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.FractionalOscillation",
+    "dependencies": [
+      "C05.theorem.P156L012",
+      "bridge.Chapter04.phase",
+      "bridge.Chapter04.phaseSine",
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.S",
+      "bridge.Chapter05.damped",
+      "bridge.Chapter05.fractional",
+      "bridge.Chapter05.phaseCos",
+      "bridge.Chapter05.phaseRight",
+      "bridge.Chapter05.sinAway"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.7.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 5,
+      "line_end": 5
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.7",
+    "summary": "Continuous First Only.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ContinuousFirstOnly",
+    "dependencies": [
+      "C05.theorem.P156L012",
+      "C05.theorem.P158L013",
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.cosAway",
+      "bridge.Chapter05.dampCos",
+      "bridge.Chapter05.noCosLimit",
+      "bridge.Chapter05.powSmooth",
+      "bridge.Chapter05.powerSin",
+      "bridge.Chapter05.thirdFormula"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.7.c",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 6,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.7",
+    "summary": "Discontinuous Second.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_7_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.DiscontinuousSecond",
+    "dependencies": [
+      "C05.theorem.P157L041",
+      "C05.theorem.P158L013",
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.dampCos",
+      "bridge.Chapter05.powSmooth",
+      "bridge.Chapter05.powerSin",
+      "bridge.Chapter05.secondFormula"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.8.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 8,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.8",
+    "summary": "Uniform Square Not Cube.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.UniformSquareNotCube",
+    "dependencies": [
+      "bridge.Chapter05.UniformDerivative"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.8.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 20,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.8",
+    "summary": "Uniform Slope Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.UniformSlopeContinuity",
+    "dependencies": [
+      "bridge.Chapter05.UniformDerivative"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.8.c",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 22,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.8",
+    "summary": "Differentiability on a compact interval does not imply uniform differentiability.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_8_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.CompactUniformCounterexample",
+    "dependencies": [
+      "C05.exercise.5.2.8.b",
+      "C05.theorem.P158L013",
+      "bridge.Chapter05.UniformDerivative",
+      "bridge.Chapter05.badDerivative",
+      "bridge.Chapter05.powerSin"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.9.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 24,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.9",
+    "summary": "A nonconstant derivative on an interval takes an irrational value.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.IrrationalDerivative",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Interval.lean",
+    "mathlib_reference": "Set.OrdConnected.image_hasDerivWithinAt",
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.9.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 28,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.9",
+    "summary": "Positive Derivative Not Persistent.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.PositiveDerivativeNotPersistent",
+    "dependencies": [
+      "bridge.Chapter05.phaseRight",
+      "bridge.Chapter05.tipped",
+      "bridge.Chapter05.tippedNegative",
+      "bridge.Chapter05.tippedOrigin",
+      "bridge.Chapter05.tippedSmooth"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.9.c",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.9",
+    "summary": "Limit Of Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_9_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.LimitOfDerivative",
+    "dependencies": [
+      "C05.exercise.5.3.8"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.9.c.within",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.9",
+    "summary": "Relative Derivative Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_9_c_within",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.RelativeDerivativeLimit",
+    "dependencies": [
+      "C05.exercise.5.3.8.within",
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Endpoints.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.10",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 33,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.10",
+    "summary": "No Monotone Neighborhood.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.NoMonotoneNeighborhood",
+    "dependencies": [
+      "C05.exercise.5.2.9.b",
+      "bridge.Chapter05.tipped"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P165L045",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 45,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Derivative Sign Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P165L045",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.DerivativeSignCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Epilogue.lean",
+    "mathlib_reference": "monotoneOn_of_deriv_nonneg",
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.11.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 165,
+      "printed_page": "154",
+      "line_start": 47,
+      "line_end": 50
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.11",
+    "summary": "Lower Interior Values.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_11_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.LowerInteriorValues",
+    "dependencies": [
+      "C05.definition.5.2.1",
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Interval.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.11.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 166,
+      "printed_page": "155",
+      "line_start": 24,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.11",
+    "summary": "Interior Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_11_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.InteriorZero",
+    "dependencies": [
+      "C05.exercise.5.2.11.a",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.intervalContinuous"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Interval.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.2.12",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 166,
+      "printed_page": "155",
+      "line_start": 25,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.2.12",
+    "summary": "Inverse Rule.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_2_12",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.InverseRule",
+    "dependencies": [
+      "C04.exercise.4.5.8",
+      "C05.definition.5.2.1",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.intervalContinuous"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Interval.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.3.1",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 167,
+      "printed_page": "156",
+      "line_start": 32,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.3.1",
+    "summary": "Rolle.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_3_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.Rolle",
+    "dependencies": [
+      "C05.theorem.5.3.2"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": "exists_hasDerivAt_eq_slope",
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.3.2",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 167,
+      "printed_page": "156",
+      "line_start": 41,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.3.2",
+    "summary": "Mean Value.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_3_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.MeanValue",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": "exists_hasDerivAt_eq_slope",
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.corollary.5.3.3",
+    "kind": "corollary",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 168,
+      "printed_page": "157",
+      "line_start": 70,
+      "line_end": 78
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Corollary 5.3.3",
+    "summary": "Zero Derivative Constant.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.corollary_5_3_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ZeroDerivativeConstant",
+    "dependencies": [
+      "C05.theorem.5.3.2",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.intervalContinuous",
+      "bridge.Chapter05.intervalInterior"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.corollary.5.3.4",
+    "kind": "corollary",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 169,
+      "printed_page": "158",
+      "line_start": 8,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Corollary 5.3.4",
+    "summary": "Equal Derivatives.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.corollary_5_3_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.EqualDerivatives",
+    "dependencies": [
+      "C05.corollary.5.3.3",
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.3.5",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 169,
+      "printed_page": "158",
+      "line_start": 16,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.3.5",
+    "summary": "General Mean Value.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_3_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.GeneralMeanValue",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": "exists_ratio_hasDerivAt_eq_ratio_slope",
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P169L021",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 169,
+      "printed_page": "158",
+      "line_start": 20,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Mean Value Ratio.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P169L021",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.MeanValueRatio",
+    "dependencies": [
+      "C05.theorem.5.3.5",
+      "bridge.Chapter05.distinctEnds"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P169L042",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 169,
+      "printed_page": "158",
+      "line_start": 41,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Nonzero Over Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P169L042",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.NonzeroOverZero",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Ratios.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.3.6",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 170,
+      "printed_page": "159",
+      "line_start": 5,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.3.6",
+    "summary": "Zero Over Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_3_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ZeroOverZero",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": "HasDerivAt.lhopital_zero_nhdsNE",
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.definition.5.3.7",
+    "kind": "definition",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 170,
+      "printed_page": "159",
+      "line_start": 30,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 5.3.7",
+    "summary": "Infinite Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.definition_5_3_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.InfiniteLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.5.3.8",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 170,
+      "printed_page": "159",
+      "line_start": 37,
+      "line_end": 53
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 5.3.8",
+    "summary": "L’Hôpital’s rule at a right-hand endpoint limit with denominator tending to positive or negative infinity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_5_3_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.InfiniteDenominator",
+    "dependencies": [
+      "C05.theorem.P169L021",
+      "bridge.Chapter05.distinctEnds"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Ratios.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.1.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 171,
+      "printed_page": "160",
+      "line_start": 89,
+      "line_end": 100
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.1",
+    "summary": "Compact Derivative Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.CompactDerivativeBound",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.1.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 171,
+      "printed_page": "160",
+      "line_start": 101,
+      "line_end": 104
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.1",
+    "summary": "Compact Contraction.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.CompactContraction",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.2",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.2",
+    "summary": "Nonzero Derivative Injective.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.NonzeroDerivativeInjective",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.distinctEnds",
+      "bridge.Chapter05.intervalContinuous",
+      "bridge.Chapter05.intervalInterior"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.3.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 8,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.3",
+    "summary": "Fixed Point By Signs.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.FixedPointBySigns",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.intervalContinuous"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Interval.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.3.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 11,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.3",
+    "summary": "Third Slope.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ThirdSlope",
+    "dependencies": [
+      "C05.theorem.5.3.2",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.intervalContinuous",
+      "bridge.Chapter05.intervalInterior"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Interval.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.3.c",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 12,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.3",
+    "summary": "Two mean value arguments and Darboux’s theorem give a point with slope 1/4.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_3_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.QuarterSlope",
+    "dependencies": [
+      "C05.theorem.5.2.7",
+      "C05.theorem.5.3.1",
+      "C05.theorem.5.3.2",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.intervalContinuous",
+      "bridge.Chapter05.intervalInterior"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Interval.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.4.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 13,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.4",
+    "summary": "Accumulating Zeros.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.AccumulatingZeros",
+    "dependencies": [
+      "C05.definition.5.2.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Bounds.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.4.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 16,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.4",
+    "summary": "Accumulating Second Zeros.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.AccumulatingSecondZeros",
+    "dependencies": [
+      "C05.exercise.5.3.4.a",
+      "C05.theorem.5.3.1",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.intervalContinuous",
+      "bridge.Chapter05.intervalInterior"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Bounds.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.5.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 18,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.5",
+    "summary": "Cauchy Auxiliary.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.CauchyAuxiliary",
+    "dependencies": [
+      "C05.theorem.5.3.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.5.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 20,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.5",
+    "summary": "Parallel Chord Tangent.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ParallelChordTangent",
+    "dependencies": [
+      "C05.exercise.5.3.5.a",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.intervalContinuous",
+      "bridge.Chapter05.intervalInterior"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.6.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.6",
+    "summary": "Linear Majorant.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.LinearMajorant",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.derivativeMajorant"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Bounds.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.6.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 25,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.6",
+    "summary": "Quadratic Majorant.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.QuadraticMajorant",
+    "dependencies": [
+      "C05.exercise.5.3.6.a",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.derivativeMajorant"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Bounds.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.6.c",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 27,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.6",
+    "summary": "Cubic Majorant.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.CubicMajorant",
+    "dependencies": [
+      "C05.exercise.5.3.6.b",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.derivativeMajorant"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Bounds.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.7",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 28,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.7",
+    "summary": "Fixed Point Uniqueness.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.FixedPointUniqueness",
+    "dependencies": [
+      "C05.exercise.5.3.2",
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.8",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.8",
+    "summary": "Removable Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.RemovableDerivative",
+    "dependencies": [
+      "C05.theorem.5.3.6",
+      "C05.theorem.P156L012"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.8.within",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.8",
+    "summary": "Relative Removable Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_8_within",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.RelativeRemovableDerivative",
+    "dependencies": [
+      "C05.definition.5.2.1",
+      "C05.exercise.5.3.11.a",
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Endpoints.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.9",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 172,
+      "printed_page": "161",
+      "line_start": 33,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.9",
+    "summary": "Simple Ratio.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SimpleRatio",
+    "dependencies": [
+      "C05.theorem.P156L012"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.10",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 173,
+      "printed_page": "162",
+      "line_start": 8,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.10",
+    "summary": "Both functions and their ratio tend to zero, but the derivative ratio has no finite limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ConverseHospitalFailure",
+    "dependencies": [
+      "C04.exercise.4.2.9.a",
+      "bridge.Chapter04.phase",
+      "bridge.Chapter04.phaseSine",
+      "bridge.Chapter05.S",
+      "bridge.Chapter05.damped",
+      "bridge.Chapter05.flatF",
+      "bridge.Chapter05.flatG",
+      "bridge.Chapter05.flatPhase",
+      "bridge.Chapter05.phaseCos",
+      "bridge.Chapter05.phaseRight"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Flat.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.11.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 173,
+      "printed_page": "162",
+      "line_start": 12,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.11",
+    "summary": "Interval Hospital.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_11_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.IntervalHospital",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.11.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 173,
+      "printed_page": "162",
+      "line_start": 14,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.11",
+    "summary": "Infinite Derivative Ratio.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_11_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.InfiniteDerivativeRatio",
+    "dependencies": [
+      "C05.theorem.5.3.6"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.3.12",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 173,
+      "printed_page": "162",
+      "line_start": 29,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.3.12",
+    "summary": "Symmetric Second Difference.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_3_12",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SymmetricSecondDifference",
+    "dependencies": [
+      "C05.exercise.5.2.6.b",
+      "C05.theorem.5.3.6"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Ratios.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P173L057",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 173,
+      "printed_page": "162",
+      "line_start": 46,
+      "line_end": 59
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "There is a continuous strictly increasing function with no derivative at any rational point.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P173L057",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.RationalCorners",
+    "dependencies": [
+      "C05.theorem.P178L011"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Epilogue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P174L027",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 174,
+      "printed_page": "163",
+      "line_start": 23,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Continuous Cosine Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P174L027",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ContinuousCosineSeries",
+    "dependencies": [
+      "bridge.Chapter05.cosineBound",
+      "bridge.Chapter05.weierstrass"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Cosine.lean",
+    "mathlib_reference": "continuous_tsum",
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P174L034",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 174,
+      "printed_page": "163",
+      "line_start": 30,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Periodic Tent.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P174L034",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.PeriodicTent",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentCell",
+      "bridge.Chapter05.tentIndex"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.1",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 174,
+      "printed_page": "163",
+      "line_start": 39,
+      "line_end": 51
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.1",
+    "summary": "Shrinking Teeth.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ShrinkingTeeth",
+    "dependencies": [
+      "C05.theorem.P174L034",
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentBounds",
+      "bridge.Chapter05.tentRamp"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P174L064",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 174,
+      "printed_page": "163",
+      "line_start": 52,
+      "line_end": 69
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Continuous Sawtooth Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P174L064",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ContinuousSawtoothSeries",
+    "dependencies": [
+      "bridge.Chapter05.takagi",
+      "bridge.Chapter05.waveContinuous"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.2",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 175,
+      "printed_page": "164",
+      "line_start": 22,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.2",
+    "summary": "Sawtooth Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SawtoothConvergence",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.waveSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.3",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 175,
+      "printed_page": "164",
+      "line_start": 33,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.3",
+    "summary": "Partial Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.PartialContinuity",
+    "dependencies": [
+      "C05.theorem.P174L034",
+      "bridge.Chapter05.tent"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.4.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 175,
+      "printed_page": "164",
+      "line_start": 57,
+      "line_end": 61
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.4",
+    "summary": "The maximum of the binary sawtooth series on [0,2] is 4/3.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.SawtoothMaximum",
+    "dependencies": [
+      "C05.exercise.5.4.4.b",
+      "bridge.Chapter05.peakBound",
+      "bridge.Chapter05.takagi"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.4.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 176,
+      "printed_page": "165",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.4",
+    "summary": "Both 2/3 and 4/3 maximize the binary sawtooth series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.OneMaximizer",
+    "dependencies": [
+      "bridge.Chapter05.fixedPeaks",
+      "bridge.Chapter05.peaks"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.4.c",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 176,
+      "printed_page": "165",
+      "line_start": 7,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.4",
+    "summary": "Uncountably Many Maximizers.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_4_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.UncountablyManyMaximizers",
+    "dependencies": [
+      "C03.definition.3.2.4",
+      "C03.theorem.3.4.3",
+      "C05.exercise.5.4.4.b",
+      "C05.theorem.P174L064",
+      "bridge.Chapter05.peakNeighbors",
+      "bridge.Chapter05.peaks"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P176L014",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 176,
+      "printed_page": "165",
+      "line_start": 11,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Origin Corner.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P176L014",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.OriginCorner",
+    "dependencies": [
+      "C05.exercise.5.4.5",
+      "C05.theorem.P156L012",
+      "bridge.Chapter05.takagi"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Secants.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.5",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 176,
+      "printed_page": "165",
+      "line_start": 16,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.5",
+    "summary": "Positive Dyadic Slope.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.PositiveDyadicSlope",
+    "dependencies": [
+      "bridge.Chapter05.binaryValues",
+      "bridge.Chapter05.takagi",
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentRamp",
+      "bridge.Chapter05.waveStep",
+      "bridge.Chapter05.waveZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Secants.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P176L023",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 176,
+      "printed_page": "165",
+      "line_start": 22,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Opposite Dyadic Slope.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P176L023",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.OppositeDyadicSlope",
+    "dependencies": [
+      "C05.exercise.5.4.5",
+      "bridge.Chapter05.binaryEven",
+      "bridge.Chapter05.takagi"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Secants.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.6.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 176,
+      "printed_page": "165",
+      "line_start": 25,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.6",
+    "summary": "Half And One.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.HalfAndOne",
+    "dependencies": [
+      "C05.exercise.5.4.7.b",
+      "bridge.Chapter05.takagi"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.6.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 176,
+      "printed_page": "165",
+      "line_start": 27,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.6",
+    "summary": "Dyadic Corners.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.DyadicCorners",
+    "dependencies": [
+      "C05.exercise.5.4.7.b",
+      "bridge.Chapter05.takagi"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P176L032",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 176,
+      "printed_page": "165",
+      "line_start": 32,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Dyadic Brackets.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P176L032",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.DyadicBrackets",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Variants.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.7.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 177,
+      "printed_page": "166",
+      "line_start": 5,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.7",
+    "summary": "Bracketing Slopes.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.BracketingSlopes",
+    "dependencies": [
+      "bridge.Chapter05.linearError"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Secants.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.7.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 177,
+      "printed_page": "166",
+      "line_start": 15,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.7",
+    "summary": "Nowhere Differentiable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.NowhereDifferentiable",
+    "dependencies": [
+      "bridge.Chapter05.binaryBend",
+      "bridge.Chapter05.gridObstruction",
+      "bridge.Chapter05.takagi"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P177L024",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 177,
+      "printed_page": "166",
+      "line_start": 16,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Weierstrass’s sufficient condition for odd integral frequencies follows from Hardy’s bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P177L024",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.WeierstrassCosineSeries",
+    "dependencies": [
+      "C05.theorem.P177L031",
+      "bridge.Chapter05.weierstrass"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Hardy.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P177L031",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 177,
+      "printed_page": "166",
+      "line_start": 30,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The cosine series is continuous and nowhere differentiable for 0 < a < 1 and ab ≥ 1.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P177L031",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.HardyCosineSeries",
+    "dependencies": [
+      "C05.theorem.P174L027",
+      "bridge.Chapter05.amplitude",
+      "bridge.Chapter05.amplitudeSum",
+      "bridge.Chapter05.isolateFrequency",
+      "bridge.Chapter05.modeBound",
+      "bridge.Chapter05.modes",
+      "bridge.Chapter05.nullModes",
+      "bridge.Chapter05.weierstrass"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Hardy.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.8.a",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 177,
+      "printed_page": "166",
+      "line_start": 36,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.8",
+    "summary": "Replacing the frequency multiplier by three preserves nowhere differentiability.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.FasterFrequency",
+    "dependencies": [
+      "bridge.Chapter05.gridObstruction",
+      "bridge.Chapter05.ternaryBend",
+      "bridge.Chapter05.wave"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Variants.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.exercise.5.4.8.b",
+    "kind": "exercise",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 177,
+      "printed_page": "166",
+      "line_start": 44,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 5.4.8",
+    "summary": "With weights (1/3)ⁿ, the binary series is differentiable at every nondyadic point.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.exercise_5_4_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.FasterDecay",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentSmooth",
+      "bridge.Chapter05.wave",
+      "bridge.Chapter05.waveSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Variants.lean",
+    "mathlib_reference": "tendsto_tsum_of_dominated_convergence",
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P177L065",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 177,
+      "printed_page": "166",
+      "line_start": 59,
+      "line_end": 68
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Typical Nowhere Differentiability.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P177L065",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.TypicalNowhereDifferentiability",
+    "dependencies": [
+      "C03.theorem.P121L040",
+      "bridge.Chapter03.Paths"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Epilogue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P178L011",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 178,
+      "printed_page": "167",
+      "line_start": 5,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A continuous function becomes strictly increasing after adding the identity and has corners at all prescribed sequence values.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P178L011",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.CountableCorners",
+    "dependencies": [
+      "bridge.Chapter05.corners",
+      "bridge.Chapter05.hinge",
+      "bridge.Chapter05.hingeDiff",
+      "bridge.Chapter05.hingeSum",
+      "bridge.Chapter05.linearError"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Corners.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P178L013",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 178,
+      "printed_page": "167",
+      "line_start": 12,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Monotone Almost Everywhere.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P178L013",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.MonotoneAlmostEverywhere",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Epilogue.lean",
+    "mathlib_reference": "Monotone.ae_differentiableAt",
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P178L023",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 178,
+      "printed_page": "167",
+      "line_start": 20,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "No Derivative Jump.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P178L023",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.NoDerivativeJump",
+    "dependencies": [
+      "C05.theorem.P156L012"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Epilogue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P178L031",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 178,
+      "printed_page": "167",
+      "line_start": 26,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Continuous Primitive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P178L031",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.ContinuousPrimitive",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Epilogue.lean",
+    "mathlib_reference": "intervalIntegral.integral_hasDerivAt_right",
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C05.theorem.P178L037",
+    "kind": "theorem",
+    "chapter": 5,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 178,
+      "printed_page": "167",
+      "line_start": 35,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Integrated Corner.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.theorem_P178L037",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter05.IntegratedCorner",
+    "dependencies": [
+      "C05.example.5.2.2.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Epilogue.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
   }
 ]

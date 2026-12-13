@@ -11072,5 +11072,1917 @@
       "C04.theorem.P155L043",
       "C04.theorem.P155L056"
     ]
+  },
+  "P156L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P156L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P156L006": {
+    "reason": "Opening question on continuity of derivatives, answered by the example on the following pages.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P156L008": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P156L014": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P156L016": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P156L020": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P156L036": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P156L040": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P157L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P157L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P157L005": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P157L008": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P157L011": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P157L013": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P157L015": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P157L017": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P157L019": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P157L021": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  "P157L023": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P157L041",
+      "C05.theorem.P157L044",
+      "C05.theorem.P157L052"
+    ]
+  },
+  "P157L056": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P157L052"
+    ]
+  },
+  "P157L058": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P157L059"
+    ]
+  },
+  "P157L061": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P157L059"
+    ]
+  },
+  "P158L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P158L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P158L005": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P157L052"
+    ]
+  },
+  "P158L007": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P158L013"
+    ]
+  },
+  "P158L010": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P158L013"
+    ]
+  },
+  "P158L012": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P158L013",
+      "C05.theorem.P158L019"
+    ]
+  },
+  "P158L022": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P158L019"
+    ]
+  },
+  "P158L026": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P158L019"
+    ]
+  },
+  "P158L030": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P158L019"
+    ]
+  },
+  "P159L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P159L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P159L005": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P159L007": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P159L010": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.definition.5.2.1"
+    ]
+  },
+  "P159L021": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.definition.5.2.1"
+    ]
+  },
+  "P159L023": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.definition.5.2.1"
+    ]
+  },
+  "P159L027": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.definition.5.2.1",
+      "C05.example.5.2.2.i"
+    ]
+  },
+  "P159L036": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.example.5.2.2.i"
+    ]
+  },
+  "P159L038": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.example.5.2.2.i"
+    ]
+  },
+  "P159L041": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.example.5.2.2.i"
+    ]
+  },
+  "P159L043": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.example.5.2.2.i"
+    ]
+  },
+  "P159L046": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.example.5.2.2.i"
+    ]
+  },
+  "P159L048": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.example.5.2.2.i"
+    ]
+  },
+  "P159L050": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.example.5.2.2.ii",
+      "C05.theorem.5.2.3"
+    ]
+  },
+  "P160L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P160L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P160L005": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.3"
+    ]
+  },
+  "P160L008": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.3"
+    ]
+  },
+  "P160L010": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.3"
+    ]
+  },
+  "P160L013": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.3"
+    ]
+  },
+  "P160L017": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.3"
+    ]
+  },
+  "P160L025": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.i",
+      "C05.theorem.5.2.4.ii",
+      "C05.theorem.5.2.4.iii"
+    ]
+  },
+  "P160L038": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.iv"
+    ]
+  },
+  "P160L040": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.iv"
+    ]
+  },
+  "P160L042": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.iv"
+    ]
+  },
+  "P160L047": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.iv"
+    ]
+  },
+  "P160L052": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.iii",
+      "C05.theorem.5.2.4.iv"
+    ]
+  },
+  "P160L066": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.iii",
+      "C05.theorem.5.2.4.iv"
+    ]
+  },
+  "P160L068": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.iii",
+      "C05.theorem.5.2.4.iv"
+    ]
+  },
+  "P160L073": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.iii",
+      "C05.theorem.5.2.4.iv"
+    ]
+  },
+  "P160L075": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.iii",
+      "C05.theorem.5.2.4.iv"
+    ]
+  },
+  "P160L079": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.4.iii",
+      "C05.theorem.5.2.4.iv"
+    ]
+  },
+  "P161L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P161L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P161L005": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P161L011": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P161L013": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P161L021": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P161L023": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5"
+    ]
+  },
+  "P161L038": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P161L040": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P161L043": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P161L045": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P161L049": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P161L055": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P161L057": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.5",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P162L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P162L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P162L005": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.6"
+    ]
+  },
+  "P162L007": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.6"
+    ]
+  },
+  "P162L009": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.6"
+    ]
+  },
+  "P162L011": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.6"
+    ]
+  },
+  "P162L013": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.6"
+    ]
+  },
+  "P162L015": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.6"
+    ]
+  },
+  "P162L045": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.6"
+    ]
+  },
+  "P163L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P163L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P163L005": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.6"
+    ]
+  },
+  "P163L018": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.2.7"
+    ]
+  },
+  "P163L036": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.1.i",
+      "C05.exercise.5.2.1.ii",
+      "C05.exercise.5.2.2.a",
+      "C05.exercise.5.2.2.b",
+      "C05.exercise.5.2.2.c",
+      "C05.exercise.5.2.2.d"
+    ]
+  },
+  "P164L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P164L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P164L005": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.3.a",
+      "C05.exercise.5.2.3.b",
+      "C05.exercise.5.2.3.c",
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P164L017": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.4.a"
+    ]
+  },
+  "P164L019": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.4.b",
+      "C05.exercise.5.2.5.a",
+      "C05.exercise.5.2.5.b",
+      "C05.exercise.5.2.5.c",
+      "C05.exercise.5.2.6.a",
+      "C05.exercise.5.2.6.a.within"
+    ]
+  },
+  "P164L037": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.6.a",
+      "C05.exercise.5.2.6.a.within"
+    ]
+  },
+  "P164L039": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.6.b"
+    ]
+  },
+  "P164L042": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.6.b"
+    ]
+  },
+  "P164L044": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.6.b"
+    ]
+  },
+  "P164L048": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.7.a"
+    ]
+  },
+  "P164L053": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.7.a"
+    ]
+  },
+  "P164L057": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.7.a"
+    ]
+  },
+  "P165L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P165L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P165L005": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.7.b",
+      "C05.exercise.5.2.7.c",
+      "C05.exercise.5.2.8.a"
+    ]
+  },
+  "P165L013": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.8.a"
+    ]
+  },
+  "P165L016": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.8.a"
+    ]
+  },
+  "P165L020": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.8.b",
+      "C05.exercise.5.2.8.c",
+      "C05.exercise.5.2.9.a",
+      "C05.exercise.5.2.9.b",
+      "C05.exercise.5.2.9.c",
+      "C05.exercise.5.2.9.c.within",
+      "C05.exercise.5.2.10"
+    ]
+  },
+  "P165L039": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.10",
+      "C05.theorem.P165L045",
+      "C05.exercise.5.2.11.a"
+    ]
+  },
+  "P166L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P166L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P166L005": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L007": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L009": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L011": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L013": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L015": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L017": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L020": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L022": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L024": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.11.b",
+      "C05.exercise.5.2.12"
+    ]
+  },
+  "P166L038": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.2.12"
+    ]
+  },
+  "P166L040": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L042": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L048": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P166L051": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P167L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P167L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P167L006": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.1"
+    ]
+  },
+  "P167L008": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.1"
+    ]
+  },
+  "P167L010": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.1"
+    ]
+  },
+  "P167L012": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.1"
+    ]
+  },
+  "P167L014": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.1"
+    ]
+  },
+  "P167L016": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.1"
+    ]
+  },
+  "P167L018": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.1"
+    ]
+  },
+  "P167L020": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.1",
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P167L045": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P167L049": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P168L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P168L007": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L013": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L015": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L017": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L019": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L022": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L024": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L028": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L030": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L032": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L034": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L037": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L039": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.2"
+    ]
+  },
+  "P168L043": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.corollary.5.3.3"
+    ]
+  },
+  "P168L076": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.corollary.5.3.3"
+    ]
+  },
+  "P169L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P169L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P169L005": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.corollary.5.3.4",
+      "C05.theorem.5.3.5",
+      "C05.theorem.P169L021"
+    ]
+  },
+  "P169L029": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P169L041": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P169L042"
+    ]
+  },
+  "P170L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P170L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P170L005": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.6"
+    ]
+  },
+  "P170L014": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.6"
+    ]
+  },
+  "P170L016": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.6"
+    ]
+  },
+  "P170L021": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.definition.5.3.7",
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P170L045": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P170L047": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P170L049": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P170L051": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P170L053": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P170L055": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P170L057": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P170L062": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P170L067": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P170L069": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P171L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P171L005": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L008": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L010": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L019": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L032": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L051": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L066": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L072": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L074": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L077": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L082": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L085": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.5.3.8"
+    ]
+  },
+  "P171L088": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.1.a"
+    ]
+  },
+  "P171L093": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.1.a"
+    ]
+  },
+  "P171L097": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.1.a"
+    ]
+  },
+  "P171L100": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.1.a",
+      "C05.exercise.5.3.1.b"
+    ]
+  },
+  "P172L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P172L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P172L005": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.2",
+      "C05.exercise.5.3.3.a",
+      "C05.exercise.5.3.3.b",
+      "C05.exercise.5.3.3.c",
+      "C05.exercise.5.3.4.a",
+      "C05.exercise.5.3.4.b",
+      "C05.exercise.5.3.5.a",
+      "C05.exercise.5.3.5.b",
+      "C05.exercise.5.3.6.a",
+      "C05.exercise.5.3.6.b",
+      "C05.exercise.5.3.6.c",
+      "C05.exercise.5.3.7",
+      "C05.exercise.5.3.8",
+      "C05.exercise.5.3.8.within",
+      "C05.exercise.5.3.9"
+    ]
+  },
+  "P173L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P173L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P173L006": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.10"
+    ]
+  },
+  "P173L008": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.10",
+      "C05.exercise.5.3.11.a",
+      "C05.exercise.5.3.11.b"
+    ]
+  },
+  "P173L023": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.11.b"
+    ]
+  },
+  "P173L025": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.11.b"
+    ]
+  },
+  "P173L027": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.11.b"
+    ]
+  },
+  "P173L029": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.12"
+    ]
+  },
+  "P173L033": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.12"
+    ]
+  },
+  "P173L035": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.12"
+    ]
+  },
+  "P173L039": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.3.12"
+    ]
+  },
+  "P173L041": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P173L043": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P173L046": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P173L057"
+    ]
+  },
+  "P174L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P174L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P174L005": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L034"
+    ]
+  },
+  "P174L007": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L034"
+    ]
+  },
+  "P174L009": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L034"
+    ]
+  },
+  "P174L011": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L034"
+    ]
+  },
+  "P174L013": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L034"
+    ]
+  },
+  "P174L015": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L034"
+    ]
+  },
+  "P174L017": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L034"
+    ]
+  },
+  "P174L019": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L034"
+    ]
+  },
+  "P174L021": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L027"
+    ]
+  },
+  "P174L027": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L027"
+    ]
+  },
+  "P174L031": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L027",
+      "C05.theorem.P174L034",
+      "C05.exercise.5.4.1"
+    ]
+  },
+  "P174L043": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.1"
+    ]
+  },
+  "P174L047": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.1"
+    ]
+  },
+  "P174L051": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.1"
+    ]
+  },
+  "P174L054": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P174L056": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P174L058": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P174L060": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P174L062": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P174L065": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P174L067": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P174L070": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P175L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P175L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P175L005": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P175L007": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P175L009": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P175L011": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P175L013": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P175L015": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P175L017": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P175L020": {
+    "reason": "Rendered diagram, discussion, or continuation of the proof of the linked result. No additional independent exercise or claim.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P174L064"
+    ]
+  },
+  "P175L022": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.2"
+    ]
+  },
+  "P175L025": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.2"
+    ]
+  },
+  "P175L027": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.2"
+    ]
+  },
+  "P175L030": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.2"
+    ]
+  },
+  "P175L032": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.2",
+      "C05.exercise.5.4.3"
+    ]
+  },
+  "P175L037": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.3"
+    ]
+  },
+  "P175L039": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.3"
+    ]
+  },
+  "P175L041": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.3"
+    ]
+  },
+  "P175L044": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.3"
+    ]
+  },
+  "P175L046": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.4.a"
+    ]
+  },
+  "P176L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P176L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P176L005": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.4.b",
+      "C05.exercise.5.4.4.c"
+    ]
+  },
+  "P176L009": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P176L014",
+      "C05.exercise.5.4.5",
+      "C05.theorem.P176L023",
+      "C05.exercise.5.4.6.a",
+      "C05.exercise.5.4.6.b",
+      "C05.theorem.P176L032"
+    ]
+  },
+  "P176L047": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P176L032"
+    ]
+  },
+  "P176L049": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P176L032"
+    ]
+  },
+  "P177L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P177L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P177L005": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.7.a"
+    ]
+  },
+  "P177L013": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.7.a"
+    ]
+  },
+  "P177L015": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.exercise.5.4.7.b",
+      "C05.theorem.P177L024"
+    ]
+  },
+  "P177L020": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P177L024"
+    ]
+  },
+  "P177L024": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P177L024",
+      "C05.theorem.P177L031",
+      "C05.exercise.5.4.8.a",
+      "C05.exercise.5.4.8.b"
+    ]
+  },
+  "P177L055": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P177L057": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P177L059": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P177L065"
+    ]
+  },
+  "P178L001": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P178L003": {
+    "reason": "Page number, running head, section heading, or publication information.",
+    "source_review": "image-reviewed",
+    "covered_by": []
+  },
+  "P178L005": {
+    "reason": "Rendered source block mapped to individual mathematical statements. Proof steps are included with their results.",
+    "source_review": "image-reviewed",
+    "covered_by": [
+      "C05.theorem.P178L011",
+      "C05.theorem.P178L013",
+      "C05.theorem.P178L023",
+      "C05.theorem.P178L031",
+      "C05.theorem.P178L037"
+    ]
   }
 }

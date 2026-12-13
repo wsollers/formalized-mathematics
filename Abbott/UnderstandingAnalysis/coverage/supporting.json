@@ -5693,5 +5693,1100 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter04/Witnesses.lean",
     "status": "verified",
     "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.OnInterval",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.OnInterval",
+    "readable_alias": null,
+    "purpose": "Supporting result for MeanValue: On Interval.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.intervalContinuous",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.intervalContinuous",
+    "readable_alias": null,
+    "purpose": "Supporting result for MeanValue: interval Continuous.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.intervalInterior",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.intervalInterior",
+    "readable_alias": null,
+    "purpose": "Supporting result for MeanValue: interval Interior.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.distinctEnds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.distinctEnds",
+    "readable_alias": null,
+    "purpose": "Supporting result for MeanValue: distinct Ends.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/MeanValue.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.5.3.1"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.tent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tent",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: tent.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.tentCell",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tentCell",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: tent Cell.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tent"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.tentIndex",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tentIndex",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: tent Index.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.tentBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tentBounds",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: tent Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentCell",
+      "bridge.Chapter05.tentIndex"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.tentRamp",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tentRamp",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: tent Ramp.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P174L034",
+      "bridge.Chapter05.tent"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.tentFall",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tentFall",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: tent Fall.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentCell"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.intCases",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.intCases",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: int Cases.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.tentLine",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tentLine",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: tent Line.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.intCases",
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentCell"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.wave",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.wave",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: wave.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tent"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.takagi",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.takagi",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: takagi.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.wave"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.waveBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.waveBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: wave Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentBounds"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.waveSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.waveSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: wave Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.waveBound"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.waveStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.waveStep",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: wave Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.wave",
+      "bridge.Chapter05.waveSum"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.waveContinuous",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.waveContinuous",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: wave Continuous.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P174L034",
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.wave",
+      "bridge.Chapter05.waveBound"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.wavePeriod",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.wavePeriod",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: wave Period.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P174L034",
+      "bridge.Chapter05.wave"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.waveZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.waveZero",
+    "readable_alias": null,
+    "purpose": "Supporting result for Tent: wave Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Tent.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tentRamp",
+      "bridge.Chapter05.wave"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.peaks",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.peaks",
+    "readable_alias": null,
+    "purpose": "Supporting result for Maxima: peaks.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.takagi"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.shiftTwo",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.shiftTwo",
+    "readable_alias": null,
+    "purpose": "Supporting result for Maxima: shift Two.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.takagi",
+      "bridge.Chapter05.wavePeriod"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.doubleStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.doubleStep",
+    "readable_alias": null,
+    "purpose": "Supporting result for Maxima: double Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.takagi",
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.waveStep"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.pairEstimate",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.pairEstimate",
+    "readable_alias": null,
+    "purpose": "Supporting result for Maxima: pair Estimate.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P174L034",
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentFall",
+      "bridge.Chapter05.tentRamp"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.peakBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.peakBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for Maxima: peak Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P174L064",
+      "bridge.Chapter05.doubleStep",
+      "bridge.Chapter05.pairEstimate",
+      "bridge.Chapter05.shiftTwo",
+      "bridge.Chapter05.takagi"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.peakRec",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.peakRec",
+    "readable_alias": null,
+    "purpose": "Supporting result for Maxima: peak Rec.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.doubleStep",
+      "bridge.Chapter05.pairEstimate",
+      "bridge.Chapter05.peakBound",
+      "bridge.Chapter05.peaks",
+      "bridge.Chapter05.takagi"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.fixedPeaks",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.fixedPeaks",
+    "readable_alias": null,
+    "purpose": "Supporting result for Maxima: fixed Peaks.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.doubleStep",
+      "bridge.Chapter05.pairEstimate",
+      "bridge.Chapter05.peaks",
+      "bridge.Chapter05.shiftTwo"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.peakNeighbors",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.peakNeighbors",
+    "readable_alias": null,
+    "purpose": "Supporting result for Maxima: peak Neighbors.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Maxima.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.exercise.5.4.4.b",
+      "bridge.Chapter05.peakRec",
+      "bridge.Chapter05.peaks",
+      "bridge.Chapter05.shiftTwo"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.bend",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.bend",
+    "readable_alias": null,
+    "purpose": "Supporting result for Grid: bend.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.gridLine",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.gridLine",
+    "readable_alias": null,
+    "purpose": "Supporting result for Grid: grid Line.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.bendScale",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.bendScale",
+    "readable_alias": null,
+    "purpose": "Supporting result for Grid: bend Scale.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.bend",
+      "bridge.Chapter05.gridLine",
+      "bridge.Chapter05.tentLine",
+      "bridge.Chapter05.wave",
+      "bridge.Chapter05.waveStep"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.linearError",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.linearError",
+    "readable_alias": null,
+    "purpose": "Supporting result for Grid: linear Error.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P156L012"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.gridObstruction",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.gridObstruction",
+    "readable_alias": null,
+    "purpose": "Supporting result for Grid: grid Obstruction.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.bend",
+      "bridge.Chapter05.bendScale",
+      "bridge.Chapter05.linearError",
+      "bridge.Chapter05.wave"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.binaryValues",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.binaryValues",
+    "readable_alias": null,
+    "purpose": "Supporting result for Grid: binary Values.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.wave",
+      "bridge.Chapter05.wavePeriod",
+      "bridge.Chapter05.waveStep",
+      "bridge.Chapter05.waveZero"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.binaryBend",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.binaryBend",
+    "readable_alias": null,
+    "purpose": "Supporting result for Grid: binary Bend.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Grid.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.bend",
+      "bridge.Chapter05.binaryValues",
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentLine",
+      "bridge.Chapter05.tentRamp",
+      "bridge.Chapter05.wave",
+      "bridge.Chapter05.wavePeriod",
+      "bridge.Chapter05.waveStep"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.ternaryInt",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.ternaryInt",
+    "readable_alias": null,
+    "purpose": "Supporting result for Variants: ternary Int.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Variants.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.wave",
+      "bridge.Chapter05.wavePeriod",
+      "bridge.Chapter05.waveStep"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.ternaryBend",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.ternaryBend",
+    "readable_alias": null,
+    "purpose": "Supporting result for Variants: ternary Bend.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Variants.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.bend",
+      "bridge.Chapter05.intCases",
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentCell",
+      "bridge.Chapter05.tentLine",
+      "bridge.Chapter05.ternaryInt",
+      "bridge.Chapter05.wave",
+      "bridge.Chapter05.waveStep"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.tentSmooth",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tentSmooth",
+    "readable_alias": null,
+    "purpose": "Supporting result for Variants: tent Smooth.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Variants.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.tent",
+      "bridge.Chapter05.tentLine"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.binaryEven",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.binaryEven",
+    "readable_alias": null,
+    "purpose": "Supporting result for Secants: binary Even.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Secants.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.takagi",
+      "bridge.Chapter05.tentCell",
+      "bridge.Chapter05.tentIndex"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.cut",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.cut",
+    "readable_alias": null,
+    "purpose": "Supporting result for Powers: cut.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Powers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.cutZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.cutZero",
+    "readable_alias": null,
+    "purpose": "Supporting result for Powers: cut Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Powers.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.cut"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.cutSlope",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.cutSlope",
+    "readable_alias": null,
+    "purpose": "Supporting result for Powers: cut Slope.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Powers.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.cut",
+      "bridge.Chapter05.cutZero"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.cutCriterion",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.cutCriterion",
+    "readable_alias": null,
+    "purpose": "Supporting result for Powers: cut Criterion.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Powers.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.exercise.5.2.5.a",
+      "C05.theorem.P156L012",
+      "bridge.Chapter05.cut",
+      "bridge.Chapter05.cutSlope",
+      "bridge.Chapter05.cutZero"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.cutDerivative",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.cutDerivative",
+    "readable_alias": null,
+    "purpose": "Supporting result for Powers: cut Derivative.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Powers.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.exercise.5.2.5.a",
+      "C05.theorem.P156L012",
+      "bridge.Chapter05.cut",
+      "bridge.Chapter05.cutSlope",
+      "bridge.Chapter05.cutZero"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.S",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.S",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: S.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.C",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.C",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: C.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.powerSin",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.powerSin",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: power Sin.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.S"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.phaseCos",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.phaseCos",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: phase Cos.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.phase",
+      "bridge.Chapter05.C"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.phaseRight",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.phaseRight",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: phase Right.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.phase",
+      "bridge.Chapter04.phaseLimit"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.noCosLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.noCosLimit",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: no Cos Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "C04.corollary.4.2.5",
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.phaseCos",
+      "bridge.Chapter05.phaseRight"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.sinAway",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.sinAway",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: sin Away.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.exercise.5.2.3.a",
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.S"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.cosAway",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.cosAway",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: cos Away.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.exercise.5.2.3.a",
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.S"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.damped",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.damped",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: damped.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "C04.exercise.4.2.7"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.dampSin",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.dampSin",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: damp Sin.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.damped",
+      "bridge.Chapter05.powerSin"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.dampCos",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.dampCos",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: damp Cos.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.damped"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.powOrigin",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.powOrigin",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: pow Origin.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P156L012",
+      "bridge.Chapter05.dampSin",
+      "bridge.Chapter05.powerSin"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.powSmooth",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.powSmooth",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: pow Smooth.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.powOrigin",
+      "bridge.Chapter05.powerSin",
+      "bridge.Chapter05.sinAway"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.badDerivative",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.badDerivative",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: bad Derivative.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P158L013",
+      "bridge.Chapter05.powerSin"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.tipped",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tipped",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: tipped.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.powerSin"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.tippedSmooth",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tippedSmooth",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: tipped Smooth.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P158L013",
+      "bridge.Chapter05.tipped"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.tippedOrigin",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tippedOrigin",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: tipped Origin.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P157L052",
+      "bridge.Chapter05.tipped"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.tippedNegative",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.tippedNegative",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: tipped Negative.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P157L059",
+      "bridge.Chapter04.phase",
+      "bridge.Chapter04.phaseSine",
+      "bridge.Chapter05.S",
+      "bridge.Chapter05.phaseCos",
+      "bridge.Chapter05.phaseRight",
+      "bridge.Chapter05.tipped"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.thirdFormula",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.thirdFormula",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: third Formula.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.powOrigin",
+      "bridge.Chapter05.powerSin",
+      "bridge.Chapter05.sinAway"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.fourthFormula",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.fourthFormula",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: fourth Formula.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.powOrigin",
+      "bridge.Chapter05.powerSin",
+      "bridge.Chapter05.sinAway"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.secondFormula",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.secondFormula",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillating: second Formula.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Oscillating.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P156L012",
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.S",
+      "bridge.Chapter05.cosAway",
+      "bridge.Chapter05.dampCos",
+      "bridge.Chapter05.fourthFormula",
+      "bridge.Chapter05.powOrigin",
+      "bridge.Chapter05.powerSin",
+      "bridge.Chapter05.sinAway"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.fractional",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.fractional",
+    "readable_alias": null,
+    "purpose": "Supporting result for Uniform: fractional.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Uniform.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.S"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.UniformDerivative",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.UniformDerivative",
+    "readable_alias": null,
+    "purpose": "Supporting result for Uniform: Uniform Derivative.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Uniform.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.derivativeMajorant",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.derivativeMajorant",
+    "readable_alias": null,
+    "purpose": "Supporting result for Bounds: derivative Majorant.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Bounds.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.5.3.2",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter05.intervalContinuous",
+      "bridge.Chapter05.intervalInterior"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.flatG",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.flatG",
+    "readable_alias": null,
+    "purpose": "Supporting result for Flat: flat G.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Flat.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.flatF",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.flatF",
+    "readable_alias": null,
+    "purpose": "Supporting result for Flat: flat F.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Flat.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.S",
+      "bridge.Chapter05.flatG"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.flatPhase",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.flatPhase",
+    "readable_alias": null,
+    "purpose": "Supporting result for Flat: flat Phase.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Flat.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.exercise.5.2.3.a",
+      "bridge.Chapter05.C",
+      "bridge.Chapter05.S",
+      "bridge.Chapter05.flatF",
+      "bridge.Chapter05.flatG",
+      "bridge.Chapter05.sinAway"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.NullSeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.NullSeries",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequency: Null Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Frequency.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.nullSubMul",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.nullSubMul",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequency: null Sub Mul.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Frequency.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.NullSeries"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.nullShift",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.nullShift",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequency: null Shift.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Frequency.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.NullSeries",
+      "bridge.Chapter05.nullSubMul"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.separatingStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.separatingStep",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequency: separating Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Frequency.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.isolateFrequency",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.isolateFrequency",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequency: isolate Frequency.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Frequency.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.NullSeries",
+      "bridge.Chapter05.nullShift",
+      "bridge.Chapter05.nullSubMul",
+      "bridge.Chapter05.separatingStep"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.weierstrass",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.weierstrass",
+    "readable_alias": null,
+    "purpose": "Supporting result for Cosine: weierstrass.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Cosine.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.cosineBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.cosineBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for Cosine: cosine Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Cosine.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.amplitude",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.amplitude",
+    "readable_alias": null,
+    "purpose": "Supporting result for Cosine: amplitude.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Cosine.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.modes",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.modes",
+    "readable_alias": null,
+    "purpose": "Supporting result for Cosine: modes.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Cosine.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.amplitude"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.amplitudePos",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.amplitudePos",
+    "readable_alias": null,
+    "purpose": "Supporting result for Cosine: amplitude Pos.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Cosine.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.amplitude"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.modeBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.modeBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for Cosine: mode Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Cosine.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.amplitude",
+      "bridge.Chapter05.amplitudePos",
+      "bridge.Chapter05.modes"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.amplitudeSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.amplitudeSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for Cosine: amplitude Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Cosine.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.amplitude",
+      "bridge.Chapter05.amplitudePos"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.modeIdentity",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.modeIdentity",
+    "readable_alias": null,
+    "purpose": "Supporting result for Cosine: mode Identity.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Cosine.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.amplitude",
+      "bridge.Chapter05.cosineBound",
+      "bridge.Chapter05.modes",
+      "bridge.Chapter05.weierstrass"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.hinge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.hinge",
+    "readable_alias": null,
+    "purpose": "Supporting result for Corners: hinge.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Corners.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter05.corners",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.corners",
+    "readable_alias": null,
+    "purpose": "Supporting result for Corners: corners.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Corners.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.hinge"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.hingeDiff",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.hingeDiff",
+    "readable_alias": null,
+    "purpose": "Supporting result for Corners: hinge Diff.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Corners.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.hinge"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.hingeSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.hingeSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for Corners: hinge Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Corners.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.hinge",
+      "bridge.Chapter05.hingeDiff"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.rescaledRemainder",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.rescaledRemainder",
+    "readable_alias": null,
+    "purpose": "Supporting result for Hardy: rescaled Remainder.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Hardy.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.linearError"
+    ]
+  },
+  {
+    "id": "bridge.Chapter05.nullModes",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter05.nullModes",
+    "readable_alias": null,
+    "purpose": "Supporting result for Hardy: null Modes.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Hardy.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.NullSeries",
+      "bridge.Chapter05.amplitudeSum",
+      "bridge.Chapter05.modeBound",
+      "bridge.Chapter05.modeIdentity",
+      "bridge.Chapter05.modes",
+      "bridge.Chapter05.rescaledRemainder",
+      "bridge.Chapter05.weierstrass"
+    ]
   }
 ]
