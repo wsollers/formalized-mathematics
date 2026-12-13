@@ -1,26 +1,38 @@
 # Formalization progress
 
-**Chapters 1–13 and Appendix A build with Lean 4.32.1.** Chapter 1 and
-Appendix A previously built together (25 modules). The Chapter 2 entry point
-built all 36 modules without warnings. An import of all 36 modules checked
-795 theorem declarations, including private helpers and generated theorems,
-with `#print axioms`. The only reported axioms were `propext`,
-`Classical.choice` and `Quot.sound`. Chapter 3 built all 68 modules.
-The same audit checked 1,252 Chapter 3 theorem declarations and found
-only those three axioms. Chapter 4 built all 32 modules. Its 539 theorem declarations
-passed the same axiom check. Chapter 5 built all 60 modules. Its 917 theorem
-declarations passed the same axiom check. Chapter 6 built all 39 modules. Its 620 theorem
-declarations passed the same axiom check. Chapter 7 built all 93 modules. Its 1,166 theorem
-declarations passed the same axiom check. The repaired Chapter 9 dependency
-`PompeiuSeriesRoot` also passed the check for all 17 of its theorem declarations.
-Chapter 8 built all 59 modules. Its 592 theorem declarations passed the same
-axiom check. Chapter 9 built all 50 modules. Its 511 theorem declarations passed
-the same axiom check, including the 17 previously checked. Chapter 10 built all 44 modules. Its 692 theorem declarations passed the same
-axiom check. Chapter 11 built all 37 modules. Its 564 theorem declarations passed the same
-axiom check. Chapter 12 built all 66 modules. Its 1,111 theorem declarations passed the same
-axiom check. Chapter 13 built all 121 modules. Its 2,170 theorem declarations passed the same
-axiom check. Exercises 13.6.51 and 13.12.40 and the dependent result on page 914
-use explicit metric instances to match the metrics in their statements.
+## Compilation and axiom checks
+
+**The whole book builds with Lean 4.32.1.** Both `./Bruckner/build.ps1` and
+`lake build Bruckner` exited successfully. All 732 Lean modules are reachable
+from `Bruckner.lean`, including the two aggregate modules. Chapter 1 and
+Appendix A account for 25 content modules. Chapters 2–13 account for the other 705.
+
+The chapter audits ran `#print axioms` on all 10,929 theorem declarations in
+Chapters 2–13, including private helpers and generated theorems. Across those
+audits Lean reported only `propext`, `Classical.choice` and `Quot.sound`.
+
+| Chapter | Modules | Audited declarations | Verification commit |
+|---|---:|---:|---|
+| 2 | 36 | 795 | `89ba199` |
+| 3 | 68 | 1,252 | `f5a4f94` |
+| 4 | 32 | 539 | `bc788ad` |
+| 5 | 60 | 917 | `f3ee5de` |
+| 6 | 39 | 620 | `6478fc1` |
+| 7 | 93 | 1,166 | `24dd012` |
+| 8 | 59 | 592 | `d44d343` |
+| 9 | 50 | 511 | `15fba21` |
+| 10 | 44 | 692 | `7753ab8` |
+| 11 | 37 | 564 | `8851ada` |
+| 12 | 66 | 1,111 | `9a90de2` |
+| 13 | 121 | 2,170 | `20b4d44` |
+
+Chapter 2 built without warnings. Some other modules produced non-fatal linter
+and deprecation warnings. The Chapter 7 build required a repair to the Chapter 9
+module `PompeiuSeriesRoot`. Its 17 theorem declarations count toward Chapter 9.
+Exercises 13.6.51 and 13.12.40 and the dependent result on page 914 explicitly
+select the metrics used in their statements.
+
+## Source coverage
 
 The table tracks source coverage. `implemented` means
 a definition or proof script was written, `referenced` a definition reused,
