@@ -19,7 +19,7 @@ private theorem spikeOne : D 1 = 1 := by
 
 private theorem spikeHalf : D (1 / 2) = 1 / 2 := by
   have h := p535_l16.2.2 (1 / 2) (by norm_num)
-  have hd : (1 / 2 : ℚ).den = 2 := by decide
+  have hd : (1 / 2 : ℚ).den = 2 := by norm_num
   rw [hd] at h
   norm_num at h
   exact h

@@ -101,6 +101,7 @@ theorem exercise_8_5_3 (p : ℝ) :
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le ht]
     intro x hx
+    dsimp only
     rw [Real.rpow_neg (zero_le_one.trans hx.1), one_div]
 
 abbrev PowerTailConvergenceThreshold := exercise_8_5_3
@@ -247,16 +248,18 @@ theorem exercise_8_5_13_max_failure (M : ℝ) :
   have hh := exercise_8_5_13_substitution (a := 0) (G := fun x => x + T)
     (g := fun _ => 1) h continuousOn_const
     (fun x _ => ((hasDerivAt_id' x).add_const T).hasDerivWithinAt)
-    (fun _ hx => add_le_add hx le_rfl) (tendsto_atTop_add_const_right _ _ tendsto_id)
+    (fun _ hx => mem_Ici.mpr (add_le_add (mem_Ici.mp hx) (le_refl T))) (tendsto_atTop_add_const_right _ _ tendsto_id)
   refine ⟨f, T, hm, ?_, ?_⟩
   · have he : T ^ 2 * (1 / T) = T := by field_simp <;> ring
-    simpa only [mul_one, he] using Tail.scale hh (T ^ 2)
-  · refine ⟨⟨0, le_rfl, ?_⟩, ?_⟩
+    have hs := Tail.scale hh (T ^ 2)
+    rw [he] at hs
+    simpa only [f, mul_one] using hs
+  · refine ⟨⟨0, mem_Ici.mpr le_rfl, ?_⟩, ?_⟩
     · simp only [f, zero_add, one_div, mul_inv_cancel₀ (pow_ne_zero 2 hp.ne'), abs_one]
     · rintro _ ⟨x, hx, rfl⟩
       have hxt : T ≤ x + T := le_add_of_nonneg_left hx
       have hpos := hp.trans_le hxt
-      unfold f
+      dsimp only [f]
       rw [abs_of_nonneg (mul_nonneg (sq_nonneg T) (one_div_nonneg.mpr (sq_nonneg (x + T)))),
         mul_one_div, div_le_iff₀ (pow_pos hpos 2), one_mul]
       exact pow_le_pow_left₀ hp.le hxt 2
@@ -266,7 +269,7 @@ abbrev UnitMaximumDoesNotBoundInfiniteIntegrals := exercise_8_5_13_max_failure
 theorem exercise_8_5_13_mean (hi : HasCauchyTailIntegral f a I) :
     Tendsto (fun t => (∫ x in a..t, f x) / (t - a)) atTop (𝓝 0) := by
   apply hi.2.div_atTop
-  simpa only [sub_eq_add_neg] using
+  simpa only [sub_eq_add_neg, id_eq] using
     (tendsto_atTop_add_const_right atTop (-a) (tendsto_id (x := atTop)))
 
 abbrev ConvergingTailHasZeroLimitingMean := @exercise_8_5_13_mean

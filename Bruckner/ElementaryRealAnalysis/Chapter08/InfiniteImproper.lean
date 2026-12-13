@@ -85,12 +85,12 @@ theorem p529_l48 :
   constructor
   · intro h
     refine ⟨h.1.comp (continuous_neg.continuousOn : ContinuousOn (fun x : ℝ => -x) (Ici (-b)))
-      (fun x hx => neg_le.mp hx), ?_⟩
+      (fun x hx => mem_Iic.mpr (neg_le.mp (mem_Ici.mp hx))), ?_⟩
     simpa only [Function.comp_def, intervalIntegral.integral_comp_neg f, neg_neg] using
       h.2.comp (show Tendsto (fun x : ℝ => -x) atTop atBot from tendsto_neg_atTop_atBot)
   · intro h
     have hc := h.1.comp (continuous_neg.continuousOn : ContinuousOn (fun x : ℝ => -x) (Iic b))
-      (show MapsTo (fun x => -x) (Iic b) (Ici (-b)) from fun _ hx => neg_le_neg hx)
+      (show MapsTo (fun x => -x) (Iic b) (Ici (-b)) from fun _ hx => mem_Ici.mpr (neg_le_neg (mem_Iic.mp hx)))
     refine ⟨by simpa only [Function.comp_def, neg_neg] using hc, ?_⟩
     simpa only [Function.comp_def, intervalIntegral.integral_comp_neg f, neg_neg] using
       h.2.comp (show Tendsto (fun x : ℝ => -x) atBot atTop from tendsto_neg_atBot_atTop)
@@ -148,6 +148,7 @@ theorem exercise_8_5_2 :
       apply intervalIntegral.integral_congr
       rw [uIcc_of_le ht]
       intro x hx
+      dsimp only
       rw [abs_of_nonpos hx.2, neg_neg]
     · have ht := Real.tendsto_exp_neg_atTop_nhds_zero.const_sub 1
       rw [sub_zero] at ht
@@ -160,6 +161,7 @@ theorem exercise_8_5_2 :
           apply intervalIntegral.integral_congr
           rw [uIcc_of_le ht]
           intro x hx
+          dsimp only
           rw [abs_of_nonneg hx.1]
   · rintro ⟨I, hi⟩
     obtain ⟨L, _, hl, _, _⟩ := (note_230 hi.1 0).mp hi

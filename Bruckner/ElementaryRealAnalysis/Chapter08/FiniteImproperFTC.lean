@@ -86,7 +86,7 @@ theorem exercise_8_4_8_endpoint :
     have hc : ContinuousOn (fun t => 2 * Real.sqrt t) (Ioc 0 t) :=
       continuousOn_const.mul continuousOn_id.sqrt
     have hL : Tendsto (fun t => 2 * Real.sqrt t) (𝓝[>] 0) (𝓝 0) := by
-      simpa using ((continuous_const.mul Real.continuous_sqrt :
+      simpa [Pi.mul_def] using ((continuous_const.mul Real.continuous_sqrt :
         Continuous (fun x => 2 * Real.sqrt x)).tendsto 0).mono_left
           (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0)
     have hf : ContinuousOn InverseSquareRoot (Ioc 0 t) :=

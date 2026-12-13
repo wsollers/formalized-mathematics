@@ -29,7 +29,7 @@ private theorem reciprocalSineRiemann {a b : ℝ} (hab : a < b) :
   refine riemannOffZero (fun t => Real.abs_sin_le_one _) ?_ hab
   intro x hx
   have hi : ContinuousAt (fun y : ℝ => 1 / y) x := continuousAt_const.div continuousAt_id hx
-  exact hi.sin
+  exact Real.continuous_sin.continuousAt.comp hi
 
 -- Split the singular oscillation into a derivative and a continuous
 -- error. The derivative of the quadratic wave at zero needs no chain rule.
@@ -45,7 +45,7 @@ private theorem reciprocalSineIntegralDeriv (a x : ℝ) :
         (by simp) (continuousAt_const.mul continuousAt_id)
         ⟨univ, univ_mem, 1, fun y _ => Real.abs_cos_le_one _⟩
     · have hi : ContinuousAt (fun y : ℝ => 1 / y) t := continuousAt_const.div continuousAt_id ht
-      exact (continuousAt_const.mul continuousAt_id).mul hi.cos
+      exact (continuousAt_const.mul continuousAt_id).mul (Real.continuous_cos.continuousAt.comp hi)
   have hp (t : ℝ) : HasDerivAt P (Real.sin (1 / t) + r t) t := by
     rcases eq_or_ne t 0 with rfl | ht
     · have hbound (y : ℝ) : |P y| ≤ y ^ 2 := by

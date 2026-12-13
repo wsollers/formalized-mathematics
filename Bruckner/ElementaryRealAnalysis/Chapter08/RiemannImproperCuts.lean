@@ -97,8 +97,10 @@ private theorem taggedOverLine (hl : HasRiemannLowerTailIntegral f a I)
   have hs := Icc_subset_Icc hpu.le hvq.le
   obtain ⟨⟨M, hM⟩, hn⟩ := (theorem_8_17 (hpa.trans haq)).mp h
   refine (theorem_8_17 huv).mpr ⟨⟨M, fun x hx => hM x (hs hx)⟩, ?_⟩
-  exact (Chapter06.definition_6_30_iff _).mpr (measure_mono_null
-    (fun _ hx => ⟨hs hx.1, fun hc => hx.2 (hc.mono hs)⟩) ((Chapter06.definition_6_30_iff _).mp hn))
+  apply (Chapter06.definition_6_30_iff _).mpr
+  apply measure_mono_null _ ((Chapter06.definition_6_30_iff _).mp hn)
+  intro x hx
+  exact ⟨hs hx.1, fun hc => hx.2 (hc.mono hs)⟩
 
 theorem p551_l28_cut (b : ℝ) :
     HasRiemannWholeIntegral f I ↔

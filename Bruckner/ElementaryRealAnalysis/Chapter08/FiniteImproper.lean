@@ -97,7 +97,7 @@ theorem definition_8_10_iff :
             (show Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) from
               tendsto_id.mono_left nhdsWithin_le_nhds)
       · filter_upwards [self_mem_nhdsWithin] with δ hδ
-        exact lt_add_of_pos_right _ hδ
+        exact lt_add_of_pos_right _ (mem_Ioi.mp hδ)
     exact h.comp ht
   · intro h
     have ht : Tendsto (fun t : ℝ => t - a) (𝓝[>] a) (𝓝[>] 0) := by
@@ -106,7 +106,7 @@ theorem definition_8_10_iff :
           (show Tendsto (fun t : ℝ => t) (𝓝[>] a) (𝓝 a) from
             tendsto_id.mono_left nhdsWithin_le_nhds).sub_const a
       · filter_upwards [self_mem_nhdsWithin] with t ht
-        exact sub_pos.mpr ht
+        exact sub_pos.mpr (mem_Ioi.mp ht)
     simpa only [Function.comp_def, show ∀ t : ℝ, a + (t - a) = t by intro t; ring] using h.comp ht
 
 abbrev CauchyLeftLimitByPositiveOffsets := @definition_8_10_iff
@@ -141,7 +141,7 @@ theorem reflectLeftLimit (h : HasCauchyLeftImproper (fun x => f (-x)) (-b) (-a) 
   have ht : Tendsto (fun t : ℝ => -t) (𝓝[<] b) (𝓝[>] (-b)) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨(continuous_neg.tendsto b).mono_left nhdsWithin_le_nhds, ?_⟩
     filter_upwards [self_mem_nhdsWithin] with t ht
-    exact neg_lt_neg ht
+    exact neg_lt_neg (mem_Iio.mp ht)
   simpa only [Function.comp_def, intervalIntegral.integral_comp_neg f, neg_neg] using h.2.2.comp ht
 
 theorem exercise_8_4_8_add (h : HasCauchyLeftImproper f a b I) (hc : c ∈ Ioo a b) :
@@ -230,7 +230,7 @@ private theorem limitByDomination (hf : ContinuousOn f (Ioc a b))
       sub_eq_of_eq_add (intervalIntegral.integral_add_adjacent_intervals
         (leftPiece hu hs.1 hst ht.2.le) (leftPiece hu ht.1 ht.2.le le_rfl)).symm
     dsimp only [F, G]
-    rw [Real.dist_eq, Real.dist_eq, hsub f hf, hsub g hg]
+    rw [Real.dist_eq, Real.dist_eq, hsub f hf, hsub g hg.1]
     apply le_trans _ (le_abs_self _)
     have hnorm := intervalIntegral.norm_integral_le_integral_norm (μ := volume) (f := f) hst
     simp only [Real.norm_eq_abs] at hnorm

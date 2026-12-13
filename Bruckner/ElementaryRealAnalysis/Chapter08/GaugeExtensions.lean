@@ -86,7 +86,7 @@ theorem exercise_8_9_4_right (hab : a < b)
   have hneg (x : ℝ) : Tendsto (fun z : ℝ => -z) (𝓝[>] x) (𝓝[<] (-x)) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨(continuous_neg.tendsto x).mono_left nhdsWithin_le_nhds, ?_⟩
     filter_upwards [self_mem_nhdsWithin] with z hz
-    exact neg_lt_neg hz
+    exact mem_Iio.mpr (neg_lt_neg (mem_Ioi.mp hz))
   have hn : Tendsto (fun z : ℝ => -z) (𝓝[>] (-b)) (𝓝[<] b) := by
     simpa only [neg_neg] using hneg (-b)
   have htrunc (z : ℝ) (hz : z ∈ Ioo (-b) (-a)) :

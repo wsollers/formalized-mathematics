@@ -43,6 +43,7 @@ private theorem weightedRoot (hab : a < b) (hf : ContinuousOn f (Icc a b)) :
   intro x hx
   have hm := hM x (Ioc_subset_Icc_self hx)
   rw [Real.norm_eq_abs] at hm
+  simp only [Pi.div_apply, Pi.sub_apply, id_eq]
   rw [abs_div, abs_of_nonneg (Real.sqrt_nonneg _), InverseSquareRoot, p525_l16, ← mul_div_assoc,
     mul_one]
   exact (div_le_div_of_nonneg_right hm (Real.sqrt_nonneg _)).trans (le_abs_self _)
@@ -55,8 +56,9 @@ private theorem leftSimpleRoot (hab : a < b) (hf : ContinuousOn f (Icc a b))
   obtain ⟨L, hL⟩ := (weightedRoot hab hc).1
   refine ⟨L, leftLimitCongr hL ?_⟩
   intro x hx
+  dsimp only
   rw [he x (Ioc_subset_Icc_self hx), abs_mul, abs_of_pos (sub_pos.mpr hx.1),
-    Real.sqrt_mul (sub_nonneg.mpr hx.1.le), div_mul_eq_div_div_swap]
+    Real.sqrt_mul (sub_nonneg.mpr hx.1.le), div_mul_eq_div_div_swap, Pi.div_apply]
 
 private theorem rightSimpleRoot (hab : a < b) (hf : ContinuousOn f (Icc a b))
     (hq : ContinuousOn q (Icc a b)) (hne : ∀ x ∈ Icc a b, q x ≠ 0)
@@ -93,28 +95,34 @@ theorem exercise_8_4_3 (hf : ContinuousOn f (Icc 0 3)) :
     hf.mono (Icc_subset_Icc hs ht)
   obtain ⟨A, hA⟩ := leftSimpleRoot (p := p) (q := fun x => (x - 1) * (x - 2) * (x - 3))
     (by norm_num : (0 : ℝ) < 1 / 2) (hsub _ _ le_rfl (by norm_num)) (by fun_prop)
-    (by intro x hx; exact mul_ne_zero (mul_ne_zero (by linarith [hx.2]) (by linarith [hx.2]))
-      (by linarith [hx.2])) (by intro x _; dsimp [p]; ring)
+    (by
+      intro x hx
+      apply mul_ne_zero <;> first | (apply mul_ne_zero <;> linarith [hx.1, hx.2]) | linarith [hx.1, hx.2]) (by intro x _; dsimp [p]; ring)
   obtain ⟨B, hB⟩ := rightSimpleRoot (p := p) (q := fun x => -x * (x - 2) * (x - 3))
     (by norm_num : (1 : ℝ) / 2 < 1) (hsub _ _ (by norm_num) (by norm_num)) (by fun_prop)
-    (by intro x hx; exact mul_ne_zero (mul_ne_zero (by linarith [hx.1]) (by linarith [hx.2]))
-      (by linarith [hx.2])) (by intro x _; dsimp [p]; ring)
+    (by
+      intro x hx
+      apply mul_ne_zero <;> first | (apply mul_ne_zero <;> linarith [hx.1, hx.2]) | linarith [hx.1, hx.2]) (by intro x _; dsimp [p]; ring)
   obtain ⟨C, hC⟩ := leftSimpleRoot (p := p) (q := fun x => x * (x - 2) * (x - 3))
     (by norm_num : (1 : ℝ) < 3 / 2) (hsub _ _ (by norm_num) (by norm_num)) (by fun_prop)
-    (by intro x hx; exact mul_ne_zero (mul_ne_zero (by linarith [hx.1]) (by linarith [hx.2]))
-      (by linarith [hx.2])) (by intro x _; dsimp [p]; ring)
+    (by
+      intro x hx
+      apply mul_ne_zero <;> first | (apply mul_ne_zero <;> linarith [hx.1, hx.2]) | linarith [hx.1, hx.2]) (by intro x _; dsimp [p]; ring)
   obtain ⟨D, hD⟩ := rightSimpleRoot (p := p) (q := fun x => -x * (x - 1) * (x - 3))
     (by norm_num : (3 : ℝ) / 2 < 2) (hsub _ _ (by norm_num) (by norm_num)) (by fun_prop)
-    (by intro x hx; exact mul_ne_zero (mul_ne_zero (by linarith [hx.1]) (by linarith [hx.1]))
-      (by linarith [hx.2])) (by intro x _; dsimp [p]; ring)
+    (by
+      intro x hx
+      apply mul_ne_zero <;> first | (apply mul_ne_zero <;> linarith [hx.1, hx.2]) | linarith [hx.1, hx.2]) (by intro x _; dsimp [p]; ring)
   obtain ⟨E, hE⟩ := leftSimpleRoot (p := p) (q := fun x => x * (x - 1) * (x - 3))
     (by norm_num : (2 : ℝ) < 5 / 2) (hsub _ _ (by norm_num) (by norm_num)) (by fun_prop)
-    (by intro x hx; exact mul_ne_zero (mul_ne_zero (by linarith [hx.1]) (by linarith [hx.1]))
-      (by linarith [hx.2])) (by intro x _; dsimp [p]; ring)
+    (by
+      intro x hx
+      apply mul_ne_zero <;> first | (apply mul_ne_zero <;> linarith [hx.1, hx.2]) | linarith [hx.1, hx.2]) (by intro x _; dsimp [p]; ring)
   obtain ⟨F, hF⟩ := rightSimpleRoot (p := p) (q := fun x => -x * (x - 1) * (x - 2))
     (by norm_num : (5 : ℝ) / 2 < 3) (hsub _ _ (by norm_num) le_rfl) (by fun_prop)
-    (by intro x hx; exact mul_ne_zero (mul_ne_zero (by linarith [hx.1]) (by linarith [hx.1]))
-      (by linarith [hx.1])) (by intro x _; dsimp [p]; ring)
+    (by
+      intro x hx
+      apply mul_ne_zero <;> first | (apply mul_ne_zero <;> linarith [hx.1, hx.2]) | linarith [hx.1, hx.2]) (by intro x _; dsimp [p]; ring)
   exact ⟨(A + B) + (C + D) + (E + F), A + B, C + D, E + F,
     ⟨A, B, hA, hB, rfl⟩, ⟨C, D, hC, hD, rfl⟩, ⟨E, F, hE, hF, rfl⟩, rfl⟩
 
@@ -130,14 +138,16 @@ theorem exercise_8_4_5 (hf : ContinuousOn f (Icc (-1) 1)) :
     (by fun_prop) (by intro x hx; linarith [hx.1]) (by intro x _; ring)
   refine ⟨L + R, L, R, leftLimitCongr hL ?_, rightLimitCongr hR ?_, rfl⟩
   · intro x hx
+    dsimp only
     rw [abs_of_nonneg (show 0 ≤ 1 - x ^ 2 by nlinarith [hx.1, hx.2])]
   · intro x hx
+    dsimp only
     rw [abs_of_nonneg (show 0 ≤ 1 - x ^ 2 by nlinarith [hx.1, hx.2])]
 
 abbrev AllContinuousNumeratorsForTheArcsineWeight := @exercise_8_4_5
 
 abbrev note_229 := @exercise_8_4_5
-abbrev ArcsineWeightRequiresNoEndpointZeros := note_229
+abbrev ArcsineWeightRequiresNoEndpointZeros := @note_229
 
 end
 

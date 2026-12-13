@@ -21,7 +21,7 @@ private theorem nodeInInterval (hp : IntervalPartition a b n x) {i : ℕ} (hi : 
     x i ∈ Icc a b := by
   have hx : StrictMonoOn x (Iic n) := strictMonoOn_Iic_of_lt_succ hp.2.2.2
   rw [← hp.2.1, ← hp.2.2.1]
-  exact ⟨hx.monotoneOn (Nat.zero_le n) hi (Nat.zero_le i), hx.monotoneOn hi le_rfl hi⟩
+  exact ⟨hx.monotoneOn (Nat.zero_le n) hi (Nat.zero_le i), hx.monotoneOn hi (mem_Iic.mpr le_rfl) hi⟩
 
 theorem commonRefinement (hp : IntervalPartition a b n x) (hq : IntervalPartition a b m y) :
     ∃ (r : ℕ) (z : ℕ → ℝ), IntervalPartition a b r z ∧
@@ -68,12 +68,12 @@ theorem commonRefinement (hp : IntervalPartition a b n x) (hq : IntervalPartitio
     ((hmono.monotoneOn (Nat.zero_le r) hi (Nat.zero_le i)).trans_eq hia)
     (hzmem 0 (Nat.zero_le r)).1
   have hᵣ : z r = b := le_antisymm (hzmem r le_rfl).2
-    (hjb.symm.trans_le (hmono.monotoneOn hj le_rfl hj))
+    (hjb.symm.trans_le (hmono.monotoneOn hj (mem_Iic.mpr le_rfl) hj))
   have hpos : 0 < r := by
     have hx' : StrictMonoOn x (Iic n) := strictMonoOn_Iic_of_lt_succ hp.2.2.2
-    apply (hmono.lt_iff_lt (Nat.zero_le r) le_rfl).mp
+    apply (hmono.lt_iff_lt (Nat.zero_le r) (mem_Iic.mpr le_rfl)).mp
     rw [h₀, hᵣ, ← hp.2.1, ← hp.2.2.1]
-    exact hx' (Nat.zero_le n) le_rfl hp.1
+    exact hx' (Nat.zero_le n) (mem_Iic.mpr le_rfl) hp.1
   exact ⟨r, z, ⟨hpos, h₀, hᵣ, fun k hk => hmono hk.le (Nat.succ_le_of_lt hk)
     (Nat.lt_succ_self k)⟩, fun k hk => honto _ (hx k hk), fun k hk => honto _ (hy k hk)⟩
 
@@ -88,7 +88,7 @@ private theorem refinementBlocks (hp : IntervalPartition a b n x)
   have hy : StrictMonoOn y (Iic m) := strictMonoOn_Iic_of_lt_succ hq.2.2.2
   choose! k hk he using hr
   refine ⟨k, hy.injOn (hk 0 (Nat.zero_le n)) (Nat.zero_le m) ?_,
-    hy.injOn (hk n le_rfl) le_rfl ?_, ?_⟩
+    hy.injOn (hk n le_rfl) (mem_Iic.mpr le_rfl) ?_, ?_⟩
   · rw [he 0 (Nat.zero_le n), hp.2.1, hq.2.1]
   · rw [he n le_rfl, hp.2.2.1, hq.2.2.1]
   intro i hi

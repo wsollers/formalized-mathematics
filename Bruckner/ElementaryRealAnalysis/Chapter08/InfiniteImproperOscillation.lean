@@ -93,6 +93,7 @@ theorem note_231 :
       (fun x hx => (sinc_of_ne_zero hx.1.ne').symm)
   · apply intervalIntegral.integral_congr_Ioo_of_le ht
     intro x hx
+    dsimp only
     rw [sinc_of_ne_zero hx.1.ne', abs_div, abs_of_pos hx.1]
 
 abbrev RemovableSineIntegralEndpoint := note_231
@@ -114,6 +115,7 @@ private lemma sincTail : CauchyTailConverges sinc 1 := by
     apply HasDerivAt.hasDerivWithinAt
     refine ((hasDerivAt_cos x).neg.fun_div (hasDerivAt_id' x) hx').congr_deriv ?_
     rw [sinc_of_ne_zero hx']
+    simp only [Pi.neg_apply]
     unfold g
     field_simp
     <;> ring
@@ -146,6 +148,7 @@ theorem exercise_8_5_10_truncations :
   · filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
     apply intervalIntegral.integral_congr_Ioo_of_le ht
     intro x hx
+    dsimp only
     rw [abs_div, abs_of_pos hx.1]
 
 abbrev SignedAndAbsoluteSineQuotientLimits := exercise_8_5_10_truncations

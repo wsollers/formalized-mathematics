@@ -128,7 +128,7 @@ abbrev RefiningPartitionsAtPrescribedMeshBounds := @p513_l05
 theorem p513_l08 (hab : a < b) (hf : ContinuousOn f (Icc a b)) :
     ∃ (n : ℕ → ℕ) (x : ℕ → ℕ → ℝ), (∀ k, IntervalPartition a b (n k) (x k)) ∧
       (∀ k, PartitionRefines (n (k + 1)) (x (k + 1)) (n k) (x k)) ∧
-      ∀ k, UpperSum f (n k) (x k) - LowerSum f (n k) (x k) ∈ Ico 0 (1 / ((k : ℝ) + 1)) := by
+      ∀ k : ℕ, UpperSum f (n k) (x k) - LowerSum f (n k) (x k) ∈ Ico 0 (1 / ((k : ℝ) + 1)) := by
   have h (k : ℕ) := p513_l04 hab hf (show 0 < 1 / ((k : ℝ) + 1) by positivity)
   choose δ hδ hgap using h
   obtain ⟨n, x, hp, hr, hm⟩ := p513_l05 hab δ hδ
@@ -147,7 +147,7 @@ theorem p513_l09 (hf : ContinuousOn f (Icc a b)) {n : ℕ → ℕ} {x : ℕ → 
 abbrev MonotoneLowerAndAntitoneUpperSums := @p513_l09
 
 theorem p513_l13 {u v : ℕ → ℝ} (hu : Monotone u) (hv : Antitone v)
-    (hg : ∀ k, v k - u k ∈ Ico 0 (1 / ((k : ℝ) + 1))) :
+    (hg : ∀ k : ℕ, v k - u k ∈ Ico 0 (1 / ((k : ℝ) + 1))) :
     Antitone (fun k => Icc (u k) (v k)) ∧ Tendsto (fun k => v k - u k) atTop (𝓝 0) := by
   exact ⟨fun _ _ hij => Icc_subset_Icc (hu hij) (hv hij),
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
@@ -157,7 +157,7 @@ theorem p513_l13 {u v : ℕ → ℝ} (hu : Monotone u) (hv : Antitone v)
 abbrev DescendingBracketsHaveVanishingLength := @p513_l13
 
 theorem p513_l16 {u v : ℕ → ℝ} (hu : Monotone u) (hv : Antitone v)
-    (hg : ∀ k, v k - u k ∈ Ico 0 (1 / ((k : ℝ) + 1))) :
+    (hg : ∀ k : ℕ, v k - u k ∈ Ico 0 (1 / ((k : ℝ) + 1))) :
     ∃ I : ℝ, (⋂ k, Icc (u k) (v k)) = {I} ∧ (∀ k, I ∈ Icc (u k) (v k)) ∧
       Tendsto u atTop (𝓝 I) ∧ Tendsto v atTop (𝓝 I) := by
   obtain ⟨hd, hlen⟩ := p513_l13 hu hv hg

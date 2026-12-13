@@ -17,7 +17,7 @@ theorem p540_l04 (f : ℝ → ℝ) (D : Set ℝ) :
     IsNullSet {x ∈ D | ¬ ContinuousWithinAt f D x} ↔
       ∀ᵐ x ∂volume, x ∈ D → ContinuousWithinAt f D x := by
   rw [definition_6_30_iff, ae_iff]
-  simp only [not_imp]
+  simp only [Classical.not_imp]
 
 abbrev ContinuousAlmostEverywhereOnDomain := p540_l04
 

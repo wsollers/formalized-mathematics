@@ -32,7 +32,7 @@ theorem p553_l07 (h : HasDerivWithinAt F (f z) (Icc a b) z) (hε : 0 < ε) :
       |F y - F z - (y - z) * f z| ≤ ε / 2 * |y - z| := by
     have hb : y ∈ Metric.ball z r :=
       Metric.mem_ball.mpr ((Real.dist_le_of_mem_Icc hcell hz).trans_lt hw)
-    simpa only [smul_eq_mul, Real.norm_eq_abs] using hsmall (show y ∈ Metric.ball z r ∩ Icc a b
+    simpa only [Set.mem_setOf_eq, smul_eq_mul, Real.norm_eq_abs] using hsmall (show y ∈ Metric.ball z r ∩ Icc a b
       from ⟨hb, hy⟩)
   have hl := herr u hu (left_mem_Icc.mpr huv.le)
   have hh := herr v hv (right_mem_Icc.mpr huv.le)
@@ -50,6 +50,7 @@ theorem p553_l16_counterexample :
       F 1 - F 0 ≠ ∑ i ∈ Finset.range n, (F (x i) - F (x (i + 1))) := by
   refine ⟨id, 1, fun i => i, ⟨by decide, by simp, by simp, ?_⟩, ?_⟩
   · intro i _
+    dsimp only
     exact_mod_cast Nat.lt_succ_self i
   · norm_num
 

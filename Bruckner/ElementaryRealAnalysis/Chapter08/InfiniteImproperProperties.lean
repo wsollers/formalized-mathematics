@@ -159,7 +159,7 @@ theorem exercise_8_5_13_weighted_bounds (hf : ContinuousOn f (Ici a))
   obtain ⟨I, hi⟩ := (p530_l32_comparison (hf.mul hg.1)
     ⟨_, Tail.scale hg (max |m| |M|)⟩ (by
       intro x hx
-      rw [abs_mul, abs_of_nonneg (hp x hx)]
+      rw [Pi.mul_apply, abs_mul, abs_of_nonneg (hp x hx)]
       refine mul_le_mul_of_nonneg_right ?_ (hp x hx)
       exact abs_le.mpr ⟨(neg_le.mp ((neg_le_abs m).trans (le_max_left _ _))).trans (h x hx).1,
         (h x hx).2.trans ((le_abs_self M).trans (le_max_right _ _))⟩)).1
@@ -239,7 +239,7 @@ theorem exercise_8_5_13_substitution (hf : HasCauchyTailIntegral f (G a) I)
   have h := Tail.ofPrimitive (F := fun t => ∫ x in G a..G t, f x) ((hf.1.comp hc hm).mul hg)
     (fun x hx => (exercise_8_5_13_primitive hf.1 (hm hx)).comp x (hd x hx) hm)
     (hf.2.comp ht)
-  simpa only [Function.comp_apply, intervalIntegral.integral_same, sub_zero] using h
+  simpa only [Pi.mul_def, Function.comp_def, intervalIntegral.integral_same, sub_zero] using h
 
 abbrev InfiniteIntervalSubstitution := @exercise_8_5_13_substitution
 
@@ -261,12 +261,12 @@ theorem exercise_8_5_13_schwarz (hf : ContinuousOn f (Ici a)) (hg : ContinuousOn
     ∃ K, HasCauchyTailIntegral (fun x => f x * g x) a K ∧ K ^ 2 ≤ I * J := by
   obtain ⟨K, hk⟩ := (p530_l32_comparison (hf.mul hg) ⟨_, Tail.add hi hj⟩ (by
     intro x _
-    rw [abs_le]
+    rw [Pi.mul_apply, abs_le]
     constructor <;> nlinarith [sq_nonneg (f x - g x), sq_nonneg (f x + g x)])).1
   refine ⟨K, hk, ?_⟩
   have h (t : ℝ) : 0 ≤ I * (t * t) + 2 * K * t + J := by
     have hh := Tail.nonneg (Tail.add (exercise_8_5_13_linear hi hk (t * t) (2 * t)) hj)
-      (fun x _ => by nlinarith only [sq_nonneg (t * f x + g x)])
+      (fun x _ => by simp only [Pi.mul_apply]; nlinarith only [sq_nonneg (t * f x + g x)])
     nlinarith only [hh]
   have hd := discrim_le_zero h
   unfold discrim at hd

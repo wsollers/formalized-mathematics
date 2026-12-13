@@ -20,8 +20,7 @@ theorem p543_l05 (hf : IsRealStepOn (Icc a b) f) :
     {x ∈ Icc a b | ¬ ContinuousWithinAt f (Icc a b) x}.Finite := by
   obtain ⟨M, hM⟩ := hf.1.isBounded.exists_norm_le
   obtain ⟨hfin, hc⟩ := Chapter05.p321_l32 hf
-  refine ⟨⟨M, fun x hx => by simpa only [Real.norm_eq_abs] using
-    hM (f x) (mem_image_of_mem f hx)⟩, hfin.subset ?_⟩
+  refine ⟨⟨M, fun x hx => by simpa only [Real.norm_eq_abs] using (hM (f x) (mem_image_of_mem f hx))⟩, hfin.subset ?_⟩
   rintro x ⟨hx, hd⟩
   refine mem_iUnion₂.mpr ⟨f x, mem_image_of_mem f hx,
     (mem_frontier_iff_notMem_interior (show x ∈ {y ∈ Icc a b | f y = f x} from ⟨hx, rfl⟩)).mpr ?_⟩

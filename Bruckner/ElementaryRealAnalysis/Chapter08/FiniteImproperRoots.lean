@@ -182,8 +182,10 @@ theorem exercise_8_4_2 :
     refine ⟨x, ⟨hu.trans hx.1, hxv⟩, ⟨by linarith [hx.1], hx1.le⟩, hx.1.ne', ?_⟩
     simpa only [abs_of_pos hx.1] using hm
   · intro x hx
+    dsimp only
     rw [abs_of_neg hx.2]
   · intro x hx
+    dsimp only
     rw [abs_of_pos hx.1]
 
 abbrev InteriorRootWithIndependentLimits := exercise_8_4_2

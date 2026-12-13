@@ -128,7 +128,7 @@ theorem note_234 (hab : a < b) (hb : GloballyBoundedOn f (Icc a b))
       exact abs_le.mp (hM y (cellSubset hp hi hy))
     have hmem := mem_image_of_mem f (Ioo_subset_Icc_self hz)
     exact ⟨csInf_le hB.bddBelow hmem, le_csSup hB.bddAbove hmem⟩
-  · simp [g, h]
+  · simp only [g, dif_neg h, le_refl, and_self]
 
 abbrev DarbouxStepBracketsRealizeBothSums := @note_234
 

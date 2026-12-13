@@ -110,7 +110,7 @@ abbrev BothImproperTaggedIntegralsAdmitConditionalConvergence := p551_l51
 
 private theorem supportedOnRationals {f : ℝ → ℝ} (h : ∀ x ∉ RationalPoints, f x = 0) :
     Integrable f volume := by
-  apply (show Integrable (0 : ℝ → ℝ) volume from integrable_zero _).congr
+  apply (show Integrable (0 : ℝ → ℝ) volume from integrable_zero ℝ ℝ volume).congr
   filter_upwards [(countable_range ((↑) : ℚ → ℝ)).ae_notMem volume] with x hx
   exact (h x hx).symm
 

@@ -1,6 +1,6 @@
 # Formalization progress
 
-**Chapters 1–7 and Appendix A build with Lean 4.32.1.** Chapter 1 and
+**Chapters 1–8 and Appendix A build with Lean 4.32.1.** Chapter 1 and
 Appendix A previously built together (25 modules). The Chapter 2 entry point
 built all 36 modules without warnings. An import of all 36 modules checked
 795 theorem declarations, including private helpers and generated theorems,
@@ -13,7 +13,8 @@ declarations passed the same axiom check. Chapter 6 built all 39 modules. Its 62
 declarations passed the same axiom check. Chapter 7 built all 93 modules. Its 1,166 theorem
 declarations passed the same axiom check. The repaired Chapter 9 dependency
 `PompeiuSeriesRoot` also passed the check for all 17 of its theorem declarations.
-Chapters 8–13 await full verification.
+Chapter 8 built all 59 modules. Its 592 theorem declarations passed the same
+axiom check. Chapters 9–13 await full verification.
 
 The table tracks source coverage. `implemented` means
 a definition or proof script was written, `referenced` a definition reused,

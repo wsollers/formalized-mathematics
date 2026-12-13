@@ -82,7 +82,7 @@ theorem exercise_8_2_17_c (hb : ∃ M : ℝ, ∀ z ∈ Icc a b, |f z| ≤ M)
     intro i hi
     have hi₀ := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hi)
     have hx : StrictMonoOn x (Iic n) := strictMonoOn_Iic_of_lt_succ hp.2.2.2
-    simpa [hi₀, y, hp.2.1, hp.2.2.1] using hx (Nat.zero_le n) le_rfl hp.1
+    simpa [hi₀, y, hp.2.1, hp.2.2.1] using hx (Nat.zero_le n) (mem_Iic.mpr le_rfl) hp.1
   have hr : PartitionRefines n x 1 y := by
     intro i _
     by_cases hi : i = 0
