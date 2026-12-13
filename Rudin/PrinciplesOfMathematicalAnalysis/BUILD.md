@@ -110,3 +110,7 @@ Integration, DerivativeLimit and TriangleWave cover 7.16–7.18. Selection,
 Sines, MovingPeak and Ascoli cover 7.19–7.25. Polynomials, Kernel,
 Convolution, Algebras, PolynomialAlgebra, RealStone and ComplexStone
 cover 7.26–7.33.
+
+Operations through Families cover Exercises 1–19 in chapter import order.
+Moments, CirclePolynomials, Quadratic, AbsoluteIteration and Distance
+cover Exercises 20–24.

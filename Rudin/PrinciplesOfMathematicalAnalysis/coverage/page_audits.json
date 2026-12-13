@@ -6426,7 +6426,14 @@
       "P178L003.exercise_7_20",
       "P178L017.exercise_7_21",
       "P178L031.exercise_7_22",
-      "P178L036.exercise_7_23"
+      "P178L036.exercise_7_23",
+      "P178L003.exercise_7_20_polynomial",
+      "P178L017.exercise_7_21_set",
+      "P178L017.exercise_7_21_integral",
+      "P178L017.exercise_7_21_closure",
+      "P178L036.exercise_7_23_polynomial",
+      "P178L036.exercise_7_23_identity",
+      "P178L036.exercise_7_23_bounds"
     ],
     "excluded_ids": [
       "P178L001",
@@ -6463,7 +6470,10 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P179L003.exercise_7_24",
-      "P179L018.exercise_7_25"
+      "P179L018.exercise_7_25",
+      "P179L003.exercise_7_24_bound",
+      "P179L003.exercise_7_24_map",
+      "P179L003.exercise_7_24_complete"
     ],
     "excluded_ids": [
       "P179L001",

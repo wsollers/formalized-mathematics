@@ -36330,11 +36330,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Continuous functions with every polynomial moment zero vanish.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P147L016.exercise_6_2",
+      "P160L030.theorem_7_16_real",
+      "P168L005.theorem_7_26_real",
+      "P178L003.exercise_7_20_polynomial",
+      "support.ch06.helper_compact_bound",
+      "support.ch06.helper_budget"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_20",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.VanishingMoments",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Moments.lean",
+    "formal_statement": "theorem exercise_7_20 (C : ContinuousOn f (Icc 0 1)) (Z : ∀ n : ℕ, RSIntegral (fun t => f t * t^n) id 0 1 = 0) : ∀ t ∈ Icc (0:ℝ) 1, f t = 0"
   },
   {
     "id": "P178L017.exercise_7_21",
@@ -36351,11 +36360,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Circle polynomial algebra separates and vanishes nowhere but is not uniformly dense.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P178L017.exercise_7_21_integral",
+      "P178L017.exercise_7_21_closure",
+      "P171L003.definition_7_30",
+      "P171L003.definition_7_30_nonvanishing",
+      "P178L017.exercise_7_21_set"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_21",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.AnalyticPolynomials",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/CirclePolynomials.lean",
+    "formal_statement": "theorem exercise_7_21 : SeparatesPoints CirclePolynomials ∧ VanishesNowhere CirclePolynomials ∧ ∃ f : C(Circle,ℂ), f ∉ closure CirclePolynomials"
   },
   {
     "id": "P178L031.exercise_7_22",
@@ -36372,11 +36388,21 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Polynomial approximation of Stieltjes integrable functions in quadratic seminorm.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P149L003.exercise_6_11",
+      "P149L012.exercise_6_12",
+      "P137L005.theorem_6_12_d",
+      "support.ch06.helper_budget",
+      "support.ch06.helper_sub_integral",
+      "support.ch06.helper_square",
+      "support.ch06.helper_square_norm"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_22",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.QuadraticPolynomialApproximation",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Quadratic.lean",
+    "formal_statement": "theorem exercise_7_22 {f α : ℝ → ℝ} (H : RSIntegrable f α a b) : ∃ p : ℕ → Polynomial ℝ, Tendsto (fun n => RSIntegral (fun t => (f t - (p n).eval t)^2) α a b) atTop (𝓝 0)"
   },
   {
     "id": "P178L036.exercise_7_23",
@@ -36393,11 +36419,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Polynomial iteration converges uniformly to absolute value with explicit estimates.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P178L036.exercise_7_23_bounds",
+      "P178L036.exercise_7_23_polynomial"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_23",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.AbsoluteValueIteration",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/AbsoluteIteration.lean",
+    "formal_statement": "theorem exercise_7_23 : TendstoUniformlyOn (fun n x => (AbsIterate n).eval x) abs atTop (Icc (-1:ℝ) 1)"
   },
   {
     "id": "P179L003.exercise_7_24",
@@ -36414,11 +36444,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Isometry into bounded continuous functions and completeness of its closure.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P179L003.exercise_7_24_map"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_24",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.DistanceEmbedding",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Distance.lean",
+    "formal_statement": "theorem exercise_7_24 (a : X) : Isometry (DistanceFunction a)"
   },
   {
     "id": "P179L018.exercise_7_25",
@@ -37564,5 +37597,245 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.NoEquicontinuousSubsequence",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Families.lean",
     "formal_statement": "theorem exercise_7_19_sequence (H : ¬ UniformEquicontinuous (fun f : S => (f.val : X → ℂ))) : ∃ u : ℕ → S, ∀ k : ℕ → ℕ, StrictMono k → ¬ UniformEquicontinuous (fun n => ((u (k n)).val : X → ℂ)) ∧ ¬ ∃ f, TendstoUniformly (fun n => ((u (k n)).val : X → ℂ)) f atTop"
+  },
+  {
+    "id": "P178L003.exercise_7_20_polynomial",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 178,
+      "printed_page": "169",
+      "line_start": 3,
+      "line_end": 16
+    },
+    "original_identifier": "exercise 7 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous functions with every polynomial moment zero vanish.",
+    "status": "verified",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P137L005.theorem_6_12",
+      "P137L005.theorem_6_12_scale"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_20_polynomial",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.VanishingPolynomialIntegrals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Moments.lean",
+    "formal_statement": "theorem exercise_7_20_polynomial (C : ContinuousOn f (Icc 0 1)) (Z : ∀ n : ℕ, RSIntegral (fun t => f t * t^n) id 0 1 = 0) (p : Polynomial ℝ) : RSIntegral (fun t => f t * p.eval t) id 0 1 = 0"
+  },
+  {
+    "id": "P178L017.exercise_7_21_set",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 178,
+      "printed_page": "169",
+      "line_start": 17,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 7 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Circle polynomial algebra separates and vanishes nowhere but is not uniformly dense.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_21_set",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CirclePolynomials",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/CirclePolynomials.lean",
+    "formal_statement": "def exercise_7_21_set : Set C(Circle,ℂ)"
+  },
+  {
+    "id": "P178L017.exercise_7_21_integral",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 178,
+      "printed_page": "169",
+      "line_start": 17,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 7 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Circle polynomial algebra separates and vanishes nowhere but is not uniformly dense.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch07.helper_param"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_21_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CircleFirstMoment",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/CirclePolynomials.lean",
+    "formal_statement": "def exercise_7_21_integral (f : C(Circle,ℂ))"
+  },
+  {
+    "id": "P178L017.exercise_7_21_closure",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 178,
+      "printed_page": "169",
+      "line_start": 17,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 7 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Circle polynomial algebra separates and vanishes nowhere but is not uniformly dense.",
+    "status": "verified",
+    "dependencies": [
+      "P178L017.exercise_7_21_integral",
+      "support.ch07.helper_param",
+      "P178L017.exercise_7_21_set"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_21_closure",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CircleMomentVanishesOnClosure",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/CirclePolynomials.lean",
+    "formal_statement": "theorem exercise_7_21_closure {f : C(Circle,ℂ)} (h : f ∈ closure CirclePolynomials) : CircleFirstMoment f = 0"
+  },
+  {
+    "id": "P178L036.exercise_7_23_polynomial",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 178,
+      "printed_page": "169",
+      "line_start": 36,
+      "line_end": 61
+    },
+    "original_identifier": "exercise 7 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Polynomial iteration converges uniformly to absolute value with explicit estimates.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_23_polynomial",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.AbsIterate",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/AbsoluteIteration.lean",
+    "formal_statement": "def exercise_7_23_polynomial : ℕ → Polynomial ℝ | 0 => 0 | n+1 => let p := exercise_7_23_polynomial n p + Polynomial.C (2:ℝ)⁻¹ * (Polynomial.X^2 - p^2)"
+  },
+  {
+    "id": "P178L036.exercise_7_23_identity",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 178,
+      "printed_page": "169",
+      "line_start": 36,
+      "line_end": 61
+    },
+    "original_identifier": "exercise 7 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Polynomial iteration converges uniformly to absolute value with explicit estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P178L036.exercise_7_23_polynomial"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_23_identity",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.AbsIterationError",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/AbsoluteIteration.lean",
+    "formal_statement": "theorem exercise_7_23_identity (n : ℕ) (x : ℝ) : |x| - (AbsIterate (n+1)).eval x = (|x| - (AbsIterate n).eval x) * (1 - (|x| + (AbsIterate n).eval x)/2)"
+  },
+  {
+    "id": "P178L036.exercise_7_23_bounds",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 178,
+      "printed_page": "169",
+      "line_start": 36,
+      "line_end": 61
+    },
+    "original_identifier": "exercise 7 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Polynomial iteration converges uniformly to absolute value with explicit estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P178L036.exercise_7_23_polynomial",
+      "P178L036.exercise_7_23_identity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_23_bounds",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.AbsIterationBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/AbsoluteIteration.lean",
+    "formal_statement": "theorem exercise_7_23_bounds (hx : |x| ≤ 1) (n : ℕ) : let p := (AbsIterate n).eval x let q := (AbsIterate (n+1)).eval x 0 ≤ p ∧ p ≤ q ∧ q ≤ |x| ∧ |x| - p ≤ |x| * (1-|x|/2)^n ∧ |x| * (1-|x|/2)^n < 2/(n+1:ℝ)"
+  },
+  {
+    "id": "P179L003.exercise_7_24_bound",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 3,
+      "line_end": 17
+    },
+    "original_identifier": "exercise 7 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Isometry into bounded continuous functions and completeness of its closure.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_24_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.DistanceDifferenceBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Distance.lean",
+    "formal_statement": "theorem exercise_7_24_bound (a p x : X) : |dist x p - dist x a| ≤ dist a p"
+  },
+  {
+    "id": "P179L003.exercise_7_24_map",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 3,
+      "line_end": 17
+    },
+    "original_identifier": "exercise 7 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Isometry into bounded continuous functions and completeness of its closure.",
+    "status": "verified",
+    "dependencies": [
+      "P179L003.exercise_7_24_bound"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_24_map",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.DistanceFunction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Distance.lean",
+    "formal_statement": "def exercise_7_24_map (a p : X) : BoundedContinuousFunction X ℝ"
+  },
+  {
+    "id": "P179L003.exercise_7_24_complete",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 3,
+      "line_end": 17
+    },
+    "original_identifier": "exercise 7 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Isometry into bounded continuous functions and completeness of its closure.",
+    "status": "verified",
+    "dependencies": [
+      "P179L003.exercise_7_24",
+      "P179L003.exercise_7_24_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_24_complete",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CompletionByDistanceFunctions",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Distance.lean",
+    "formal_statement": "theorem exercise_7_24_complete (a : X) : let Y := closure (range (DistanceFunction a)) CompleteSpace Y ∧ ∃ g : X → Y, Isometry g ∧ DenseRange g"
   }
 ]

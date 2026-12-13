@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-13. Reviewed Chapter 7 on PDF pages 152–180.
-Verified through Chapter 7 Exercise 19. Sixteen disputed originals from earlier
+Verified through Chapter 7 Exercise 24. Sixteen disputed originals from earlier
 chapters remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 180 (PDF 1–180) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,488 |
+| Verified source declarations | 1,503 |
 | Inventoried disputed source statements | 16 |
-| Total inventoried unverified source entries | 23 (16 disputed, 7 pending) |
-| Direct aliases checked | 1,919 |
-| Verified supporting declarations counted separately | 431 |
-| Chapter 7 verified source / supporting declarations | 110 / 21 |
+| Total inventoried unverified source entries | 18 (16 disputed, 2 pending) |
+| Direct aliases checked | 1,935 |
+| Verified supporting declarations counted separately | 432 |
+| Chapter 7 verified source / supporting declarations | 125 / 22 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
 | Chapter 5 verified source / supporting declarations | 119 / 24 |
 | Chapter 5 disputed printed originals | 2 |
@@ -37,7 +37,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,488 verified entries include definitions, examples, identities, claims,
+1,503 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -392,15 +392,18 @@ approximation including convolution, and the real and complex
 Stone–Weierstrass theorems. Exercises 1–19 now include the series examples,
 Helly selection, Schoenberg's space-filling curve, vector integration,
 compactness of families and the obstruction to subsequence convergence.
+Exercises 20–24 cover vanishing moments, polynomial approximation on
+the circle and in quadratic seminorm, iteration for the absolute value
+and the distance-function construction of a completion.
 
 ## Validation
 
 The Chapter 7 checkpoint passed the coverage checker with external source
-comparison and compiler audit for 1,919 declarations and 3,838 constants
+comparison and compiler audit for 1,935 declarations and 3,870 constants
 including aliases. The last dual-shell build cascade was for Chapter 6.
 Compiler dependencies are confined to propext, Classical.choice and Quot.sound.
 
 ## Next source position and remaining work
 
-The next source position is Exercise 20, PDF 178 / printed 169.
+The next source position is Exercise 25, PDF 179 / printed 170.
 The PDF and OCR remain outside Git.

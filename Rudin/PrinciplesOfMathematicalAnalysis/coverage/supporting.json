@@ -5583,5 +5583,15 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Schoenberg.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.SchoenbergDigitRecovery",
     "purpose": "Schoenberg Digit Recovery. Formal statement: theorem helper_read_digit (P : Function.Periodic f 2) (A : ∀ t ∈ Icc (0:ℝ) (1/3), f t = 0) (B : ∀ t ∈ Icc (2/3:ℝ) 1, f t = 1) (d : ℕ → Fin 2) (k : ℕ) : f (3^k*ofDigits (DoubleBinaryDigits d)) = (d k).val"
+  },
+  {
+    "id": "support.ch07.helper_param",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_param",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/CirclePolynomials.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CircleParam",
+    "purpose": "Circle Param. Formal statement: def helper_param (t : ℝ) : Circle"
   }
 ]

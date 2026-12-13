@@ -27,3 +27,8 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Helly
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Schoenberg
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Extensions
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Families
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Moments
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CirclePolynomials
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Quadratic
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.AbsoluteIteration
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Distance
