@@ -6270,7 +6270,12 @@
       "P174L032.exercise_7_1",
       "P174L037.exercise_7_2",
       "P174L041.exercise_7_3",
-      "P174L045.exercise_7_4"
+      "P174L045.exercise_7_4",
+      "P174L037.exercise_7_2_product",
+      "P174L045.exercise_7_4_term",
+      "P174L045.exercise_7_4_uniform",
+      "P174L045.exercise_7_4_continuous",
+      "P174L045.exercise_7_4_unbounded"
     ],
     "excluded_ids": [
       "P174L001",
@@ -6303,7 +6308,14 @@
       "P175L022.exercise_7_6",
       "P175L031.exercise_7_7",
       "P175L043.exercise_7_8",
-      "P175L054.exercise_7_9"
+      "P175L054.exercise_7_9",
+      "P174L045.exercise_7_4_term",
+      "P174L045.exercise_7_4_uniform",
+      "P174L045.exercise_7_4_continuous",
+      "P174L045.exercise_7_4_unbounded",
+      "P175L011.exercise_7_5_wave",
+      "P175L022.exercise_7_6_term",
+      "P175L054.exercise_7_9_converse"
     ],
     "excluded_ids": [
       "P175L001",
@@ -6342,7 +6354,11 @@
       "P176L003.exercise_7_10",
       "P176L011.exercise_7_11",
       "P176L020.exercise_7_12",
-      "P176L042.exercise_7_13"
+      "P176L042.exercise_7_13",
+      "P176L003.exercise_7_10_term",
+      "P176L003.exercise_7_10_integrable",
+      "P176L003.exercise_7_10_dense",
+      "P176L042.exercise_7_13_compact"
     ],
     "excluded_ids": [
       "P176L001",
@@ -6375,7 +6391,10 @@
       "P177L043.exercise_7_16",
       "P177L045.exercise_7_17",
       "P177L050.exercise_7_18",
-      "P177L056.exercise_7_19"
+      "P177L056.exercise_7_19",
+      "P176L042.exercise_7_13_compact",
+      "P177L015.exercise_7_14_coord",
+      "P177L056.exercise_7_19_sequence"
     ],
     "excluded_ids": [
       "P177L001",

@@ -5453,5 +5453,135 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/RealStone.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.PolynomialWithoutConstantTerm",
     "purpose": "Polynomial Without Constant Term. Formal statement: theorem helper_eval_zero {f : C(X,ℝ)} (H : f ∈ A) (p : Polynomial ℝ) : ∃ g ∈ A, ∀ x, g x = p.eval (f x)-p.eval 0"
+  },
+  {
+    "id": "support.ch07.helper_uniform_terms",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P156L013.definition_7_7_series"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_uniform_terms",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Operations.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UniformSeriesTermsVanish",
+    "purpose": "Uniform Series Terms Vanish. Formal statement: theorem helper_uniform_terms [NormedAddCommGroup Y] {u : ℕ → X → Y} {f : X → Y} (T : UniformSeries u f s) : TendstoUniformlyOn u (fun _ => 0) atTop s"
+  },
+  {
+    "id": "support.ch07.helper_rational_tail",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P174L045.exercise_7_4_term"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_rational_tail",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/RationalSeries.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.SummableMajorantAwayFromZero",
+    "purpose": "Summable Majorant Away From Zero. Formal statement: theorem helper_rational_tail {δ : ℝ} (h : 0 < δ) : ∃ M : ℕ → ℝ, Summable M ∧ ∀ᶠ n in atTop, ∀ x : ℝ, δ ≤ |x| → ‖ReciprocalQuadraticTerm n x‖ ≤ M n"
+  },
+  {
+    "id": "support.ch07.helper_series_continuous",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P158L005.theorem_7_11",
+      "P156L013.definition_7_7_pointwise",
+      "P156L013.definition_7_7_series"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_series_continuous",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Arguments.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.SeriesContinuityAtRegularPoint",
+    "purpose": "Series Continuity At Regular Point. Formal statement: theorem helper_series_continuous [TopologicalSpace X] [NormedAddCommGroup Y] [CompleteSpace Y] {u : ℕ → X → Y} {f : X → Y} {z : X} (H : UniformSeries u f univ) (C : ∀ n, ContinuousAt (u n) z) : ContinuousAt f z"
+  },
+  {
+    "id": "support.ch07.helper_fractional_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P176L003.exercise_7_10_term"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_fractional_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/FractionalSeries.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.FractionalTermMajorant",
+    "purpose": "Fractional Term Majorant. Formal statement: theorem helper_fractional_bound (n : ℕ) (x : ℝ) : ‖FractionalTerm n x‖ ≤ 1/(n:ℝ)^2"
+  },
+  {
+    "id": "support.ch07.helper_dominated_exchange",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_dominated_limit"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_dominated_exchange",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Domination.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.DominatedIncrementExchange",
+    "purpose": "Dominated Increment Exchange. Formal statement: theorem helper_dominated_exchange {l : Filter ℝ} [l.NeBot] {S : Set ℝ} (hs : S ∈ l) {u : ℕ → ℝ → ℂ} {v : ℝ → ℂ} {g : ℝ → ℝ} {L : ℝ} (T : Tendsto g l (𝓝 L)) (P : ∀ t ∈ S, Tendsto (fun n => u n t) atTop (𝓝 (v t))) (B : ∀ n, ∀ x ∈ S, ∀ y ∈ S, dist (u n x) (u n y) ≤ dist (g x) (g y)) : ∃ (w : ℕ → ℂ) (z : ℂ), (∀ n, Tendsto (u n) l (𝓝 (w n))) ∧ Tendsto v l (𝓝 z) ∧ Tendsto w atTop (𝓝 z)"
+  },
+  {
+    "id": "support.ch07.helper_tail_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P137L005.theorem_6_12_b",
+      "support.ch06.helper_complex_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_tail_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Domination.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.DominatedTruncationBound",
+    "purpose": "Dominated Truncation Bound. Formal statement: theorem helper_tail_bound (H : ComplexIntegrable f id a b) (K : RiemannIntegrable g a b) (B : ∀ t ∈ Icc a b, ‖f t‖ ≤ g t) : ‖ComplexIntegral f id a b‖ ≤ RiemannIntegral g a b"
+  },
+  {
+    "id": "support.ch07.helper_helly_local",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_helly_local",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Helly.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.LocalUniformControlAtHellyContinuityPoints",
+    "purpose": "Local Uniform Control At Helly Continuity Points. Formal statement: theorem helper_helly_local (M : ∀ n, Monotone (u n)) (T : ∀ q : ℚ, Tendsto (fun n => u n q) atTop (𝓝 (f q))) (C : ContinuousAt f x) {ε : ℝ} (p : 0 < ε) : ∃ s ∈ 𝓝 x, ∀ᶠ n in atTop, ∀ y ∈ s, dist (f y) (u n y) < ε"
+  },
+  {
+    "id": "support.ch07.helper_binary",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_binary",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Schoenberg.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.BinaryExpansionIncludingOne",
+    "purpose": "Binary Expansion Including One. Formal statement: theorem helper_binary (hx : x ∈ Icc (0:ℝ) 1) : ∃ d : ℕ → Fin 2, ofDigits d = x"
+  },
+  {
+    "id": "support.ch07.helper_ternary",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_ternary",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Schoenberg.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.DoubleBinaryDigits",
+    "purpose": "Double Binary Digits. Formal statement: def helper_ternary (d : ℕ → Fin 2) : ℕ → Fin 3"
+  },
+  {
+    "id": "support.ch07.helper_ternary_shift",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch07.helper_ternary"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_ternary_shift",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Schoenberg.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.TernaryShiftByEvenInteger",
+    "purpose": "Ternary Shift By Even Integer. Formal statement: theorem helper_ternary_shift (d : ℕ → Fin 2) (k : ℕ) : ∃ j : ℕ, (3:ℝ)^k*ofDigits (DoubleBinaryDigits d) = ofDigits (fun i => DoubleBinaryDigits d (i+k)) + j • (2:ℝ)"
+  },
+  {
+    "id": "support.ch07.helper_read_digit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch07.helper_ternary",
+      "support.ch07.helper_ternary_shift"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_read_digit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Schoenberg.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.SchoenbergDigitRecovery",
+    "purpose": "Schoenberg Digit Recovery. Formal statement: theorem helper_read_digit (P : Function.Periodic f 2) (A : ∀ t ∈ Icc (0:ℝ) (1/3), f t = 0) (B : ∀ t ∈ Icc (2/3:ℝ) 1, f t = 1) (d : ℕ → Fin 2) (k : ℕ) : f (3^k*ofDigits (DoubleBinaryDigits d)) = (d k).val"
   }
 ]

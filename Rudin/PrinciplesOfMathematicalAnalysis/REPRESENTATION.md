@@ -761,3 +761,16 @@ polynomials vanishing at zero and Mathlib's lattice density theorem.
 The one-point and uniform approximation statements are consequences
 of that density result. The complex reduction uses the real-valued
 members of the algebra and continuous inclusion into complex maps.
+
+### Chapter 7 exercises through 19
+
+Schoenberg's construction uses infinite binary expansions including the
+all-ones expansion of 1. Ternary shifts discard even integer multiples
+by periodicity. The dilations in Exercise 15 only constrain [0,∞).
+Exercise 17 reuses the metric statements of 7.7, 7.9, 7.12 and 7.22,
+the complete-space versions of 7.8 and 7.11 and the normed-space
+statements of 7.10, 7.17, 7.24 and 7.25. Finite-dimensional real
+Euclidean spaces are complete and proper. The additional proof for 7.16
+passes to coordinates in Chapter 6's Stieltjes integral.
+Exercise 19 uses the complex bounded continuous function space and its
+supremum metric.

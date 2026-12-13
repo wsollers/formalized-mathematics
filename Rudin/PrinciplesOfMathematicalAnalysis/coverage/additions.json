@@ -35837,11 +35837,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Uniform convergence of individually bounded functions gives a common bound.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P165L003.uniform_boundedness",
+      "P164L003.definition_7_19_uniform"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_1",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UniformBoundedness",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Operations.lean",
+    "formal_statement": "theorem exercise_7_1 [NormedAddCommGroup Y] {u : ℕ → X → Y} {f : X → Y} (H : ∀ n, ∃ M : ℝ, ∀ x, ‖u n x‖ < M) (T : TendstoUniformly u f atTop) : UniformlyBoundedSequence u := uniform_boundedness H T"
   },
   {
     "id": "P174L037.exercise_7_2",
@@ -35858,11 +35862,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Uniform convergence of sums and of products for bounded terms.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_2",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UniformOperations",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Operations.lean",
+    "formal_statement": "theorem exercise_7_2 (U : TendstoUniformly u f atTop) (V : TendstoUniformly v g atTop) : TendstoUniformly (fun n x => u n x + v n x) (fun x => f x + g x) atTop"
   },
   {
     "id": "P174L041.exercise_7_3",
@@ -35879,11 +35884,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Nonuniform products of uniformly convergent sequences with unbounded factors.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P152L014.definition_7_1"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_3",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ProductCounterexample",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Operations.lean",
+    "formal_statement": "theorem exercise_7_3 : ∃ u v : ℕ → ℝ → ℝ, TendstoUniformly u id atTop ∧ TendstoUniformly v (fun _ => 0) atTop ∧ PointwiseLimit (fun n x => u n x*v n x) (fun _ => 0) univ ∧ ¬TendstoUniformly (fun n x => u n x*v n x) (fun _ => 0) atTop"
   },
   {
     "id": "P174L045.exercise_7_4",
@@ -35901,11 +35909,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Absolute convergence domain, uniform intervals, continuity and boundedness of reciprocal quadratic series.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P174L045.exercise_7_4_term",
+      "support.ch07.helper_rational_tail"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_4",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.RationalSeries",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/RationalSeries.lean",
+    "formal_statement": "theorem exercise_7_4 (D : ∀ n : ℕ, 1+((n:ℝ)+1)^2*x ≠ 0) : Summable (fun n => |ReciprocalQuadraticTerm n x|) ↔ x ≠ 0"
   },
   {
     "id": "P175L011.exercise_7_5",
@@ -35922,11 +35934,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Continuous moving sine-squared terms vanish nonuniformly. Absolutely convergent series without uniform convergence.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P175L011.exercise_7_5_wave",
+      "support.ch07.helper_uniform_terms",
+      "P152L014.definition_7_1",
+      "P156L013.definition_7_7_series"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_5",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.DisjointWaves",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Waves.lean",
+    "formal_statement": "theorem exercise_7_5 : PointwiseLimit LocalizedWave (fun _ => 0) univ ∧ Continuous (fun _ : ℝ => (0:ℝ)) ∧ ¬TendstoUniformly LocalizedWave (fun _ => 0) atTop ∧ (∀ x, Summable (fun n => |LocalizedWave n x|)) ∧ ¬∃ f, UniformSeries LocalizedWave f univ"
   },
   {
     "id": "P175L022.exercise_7_6",
@@ -35943,11 +35961,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Alternating series with quadratic parameter converges uniformly on bounded intervals but nowhere absolutely.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P157L035.theorem_7_10",
+      "P156L013.definition_7_7_series",
+      "P175L022.exercise_7_6_term"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_6",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.AlternatingQuadraticSeries",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Waves.lean",
+    "formal_statement": "theorem exercise_7_6 {s : Set ℝ} {M : ℝ} (B : ∀ x ∈ s, |x| ≤ M) : (∃ f, UniformSeries AlternatingQuadraticTerm f s) ∧ ∀ x, ¬Summable (fun n => |AlternatingQuadraticTerm n x|)"
   },
   {
     "id": "P175L031.exercise_7_7",
@@ -35964,11 +35987,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Uniform limit of rational functions. Derivatives commute exactly away from zero.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_7",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.RationalDerivatives",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Arguments.lean",
+    "formal_statement": "theorem exercise_7_7 : TendstoUniformly (fun (n : ℕ) (x : ℝ) => x/(1+n*x^2)) (fun _ => 0) atTop ∧ (∀ n : ℕ, ∀ x : ℝ, HasDerivAt (fun t : ℝ => t/(1+n*t^2)) ((1-n*x^2)/(1+n*x^2)^2) x) ∧ (∀ x : ℝ, Tendsto (fun n : ℕ => (1-n*x^2)/(1+n*x^2)^2) atTop (𝓝 0) ↔ x ≠ 0) ∧ ∀ x : ℝ, HasDerivAt (fun _ => (0:ℝ)) 0 x"
   },
   {
     "id": "P175L043.exercise_7_8",
@@ -35985,11 +36009,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Uniform convergence of absolutely weighted steps and continuity off jump locations.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P138L053.definition_6_14",
+      "P157L035.theorem_7_10",
+      "support.ch07.helper_series_continuous",
+      "P156L013.definition_7_7_series"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_8",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.JumpSeries",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Arguments.lean",
+    "formal_statement": "theorem exercise_7_8 (r : ℕ → ℝ) {c : ℕ → ℝ} (H : Summable (fun n => |c n|)) : let u := fun n x => c n*UnitStep (x-r n) UniformSeries u (fun x => ∑' n, u n x) univ ∧ ∀ x ∉ range r, ContinuousAt (fun t => ∑' n, u n t) x"
   },
   {
     "id": "P175L054.exercise_7_9",
@@ -36006,11 +36036,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Convergence along convergent arguments and the converse question.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P159L003.theorem_7_12"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_9",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.MovingArguments",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Arguments.lean",
+    "formal_statement": "theorem exercise_7_9 [MetricSpace X] [MetricSpace Y] {u : ℕ → X → Y} {f : X → Y} (C : ∀ n, ContinuousOn (u n) s) (T : TendstoUniformlyOn u f atTop s) {z : X} (h : z ∈ s) {v : ℕ → X} (V : ∀ n, v n ∈ s) (L : Tendsto v atTop (𝓝 z)) : Tendsto (fun n => u n (v n)) atTop (𝓝 (f z))"
   },
   {
     "id": "P176L003.exercise_7_10",
@@ -36027,11 +36060,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Fractional part series has countable dense discontinuities and is integrable on bounded intervals.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P157L035.theorem_7_10",
+      "P176L003.exercise_7_10_term",
+      "support.ch07.helper_series_continuous",
+      "support.ch07.helper_fractional_bound"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_10",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.FractionalParts",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/FractionalSeries.lean",
+    "formal_statement": "theorem exercise_7_10 : {x | ¬ContinuousAt (fun t => ∑' n, FractionalTerm n t) x} = range ((↑) : ℚ → ℝ)"
   },
   {
     "id": "P176L011.exercise_7_11",
@@ -36048,11 +36087,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Uniform Dirichlet test with bounded partial sums and decreasing uniformly vanishing factors.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P079L040.theorem_3_42_tail_bound",
+      "P156L013.definition_7_7",
+      "P156L036.theorem_7_8",
+      "support.ch06.helper_budget",
+      "P156L013.definition_7_7_series"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_11",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UniformDirichlet",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Dirichlet.lean",
+    "formal_statement": "theorem exercise_7_11 {u : ℕ → X → ℂ} {v : ℕ → X → ℝ} {M : ℝ} (p : 0 ≤ M) (B : ∀ n x, x ∈ s → ‖∑ i ∈ Finset.range n, u i x‖ ≤ M) (T : TendstoUniformlyOn v (fun _ => 0) atTop s) (A : ∀ x ∈ s, Antitone (fun n => v n x)) : ∃ f, UniformSeries (fun n x => (v n x:ℂ)*u n x) f s"
   },
   {
     "id": "P176L020.exercise_7_12",
@@ -36069,11 +36115,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Compact uniform convergence with an integrable majorant permits exchange of improper integration and limit.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P137L005.theorem_6_12_c",
+      "P160L030.theorem_7_16",
+      "support.ch06.helper_complex_split",
+      "support.ch07.helper_dominated_exchange",
+      "support.ch07.helper_tail_bound"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_12",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ImproperDominatedLimit",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Domination.lean",
+    "formal_statement": "theorem exercise_7_12 {L R : ℝ} (H : ∀ n, ∀ a b : ℝ, 0 < a → a ≤ b → ComplexIntegrable (u n) id a b) (B : ∀ n, ∀ t : ℝ, 0 < t → ‖u n t‖ ≤ g t) (T : ∀ K ⊆ Ioi (0:ℝ), IsCompact K → TendstoUniformlyOn u f atTop K) (G : HasImproperIntegralAtZero g L) (J : HasImproperIntegralAtInfinity g 1 R) : (∀ a b : ℝ, 0 < a → a ≤ b → ComplexIntegrable f id a b) ∧ ∃ (v w : ℕ → ℂ) (z y : ℂ), (∀ n, Tendsto (fun t => ComplexIntegral (u n) id t 1) (𝓝[>] 0) (𝓝 (v n))) ∧ (∀ n, Tendsto (fun t => ComplexIntegral (u n) id 1 t) atTop (𝓝 (w n))) ∧ Tendsto (fun t => ComplexIntegral f id t 1) (𝓝[>] 0) (𝓝 z) ∧ Tendsto (fun t => ComplexIntegral f id 1 t) atTop (𝓝 y) ∧ Tendsto (fun n => v n+w n) atTop (𝓝 (z+y))"
   },
   {
     "id": "P176L042.exercise_7_13",
@@ -36091,11 +36144,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Bounded increasing functions have a pointwise convergent subsequence. Continuous limit gives compact uniform convergence.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P164L015.countable_restriction",
+      "support.ch07.helper_helly_local",
+      "P152L014.definition_7_1",
+      "P164L003.definition_7_19"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_13",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.HellySelection",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Helly.lean",
+    "formal_statement": "theorem exercise_7_13 (M : ∀ n, Monotone (u n)) (B : ∀ n x, u n x ∈ Icc (0:ℝ) 1) : ∃ (k : ℕ → ℕ) (f : ℝ → ℝ), StrictMono k ∧ Monotone f ∧ PointwiseLimit (fun n => u (k n)) f univ"
   },
   {
     "id": "P177L015.exercise_7_14",
@@ -36112,11 +36171,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Continuous surjection from the Cantor set onto the square via ternary and binary series.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P177L015.exercise_7_14_coord",
+      "support.ch07.helper_binary",
+      "support.ch07.helper_ternary",
+      "support.ch07.helper_read_digit"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_14",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.SchoenbergCurve",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Schoenberg.lean",
+    "formal_statement": "theorem exercise_7_14 (C : Continuous f) (H : ∀ t, f t ∈ Icc (0:ℝ) 1) (P : Function.Periodic f 2) (A : ∀ t ∈ Icc (0:ℝ) (1/3), f t = 0) (B : ∀ t ∈ Icc (2/3:ℝ) 1, f t = 1) : let Φ := fun t => (SchoenbergCoordinate f 1 t,SchoenbergCoordinate f 2 t) let I := Icc (0:ℝ) 1 Continuous Φ ∧ Φ '' I = I ×ˢ I ∧ Φ '' cantorSet = I ×ˢ I"
   },
   {
     "id": "P177L041.exercise_7_15",
@@ -36133,11 +36198,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Equicontinuous integer dilations constrain the function on the nonnegative half-line.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_15",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EquicontinuousDilates",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Extensions.lean",
+    "formal_statement": "theorem exercise_7_15 {f : ℝ → ℝ} (E : UniformEquicontinuous (fun n : ℕ => fun t : Icc (0:ℝ) 1 => f ((n+1:ℝ)*t))) : ∀ x : ℝ, 0 ≤ x → f x = f 0"
   },
   {
     "id": "P177L043.exercise_7_16",
@@ -36154,11 +36220,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Equicontinuity upgrades pointwise to uniform convergence on compact sets.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_16",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EquicontinuousPointwiseLimit",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Extensions.lean",
+    "formal_statement": "theorem exercise_7_16 [MetricSpace X] [CompactSpace X] [MetricSpace Y] {u : ℕ → X → Y} {f : X → Y} (E : UniformEquicontinuous u) (T : ∀ x, Tendsto (fun n => u n x) atTop (𝓝 (f x))) : TendstoUniformly u f atTop"
   },
   {
     "id": "P177L045.exercise_7_17",
@@ -36175,11 +36242,25 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Uniform convergence and equicontinuity for metric targets. Metric, complete metric and vector extensions of the stated results.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P160L030.theorem_7_16_real",
+      "P156L013.definition_7_7",
+      "P156L036.theorem_7_8",
+      "P157L017.theorem_7_9",
+      "P157L035.theorem_7_10",
+      "P158L005.theorem_7_11",
+      "P159L003.theorem_7_12",
+      "P160L030.theorem_7_16",
+      "P161L030.theorem_7_17",
+      "P165L029.definition_7_22",
+      "P166L035.theorem_7_24",
+      "P167L003.theorem_7_25"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_17",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.MetricExtensions",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Extensions.lean",
+    "formal_statement": "theorem exercise_7_17 {k : ℕ} {α : ℝ → ℝ} {u : ℕ → ℝ → EuclideanSpace ℝ (Fin k)} {f : ℝ → EuclideanSpace ℝ (Fin k)} (H : ∀ n, VectorIntegrable (u n) α a b) (T : TendstoUniformlyOn u f atTop (Icc a b)) : VectorIntegrable f α a b ∧ Tendsto (fun n => VectorIntegral (u n) α a b) atTop (𝓝 (VectorIntegral f α a b))"
   },
   {
     "id": "P177L050.exercise_7_18",
@@ -36196,11 +36277,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Uniformly bounded integrable functions have primitives with a uniformly convergent subsequence.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P137L005.theorem_6_12_d",
+      "P137L005.theorem_6_12_c",
+      "P142L037.theorem_6_20_lipschitz",
+      "P167L003.theorem_7_25",
+      "support.ch06.helper_budget"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_18",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.PrimitiveSubsequence",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Extensions.lean",
+    "formal_statement": "theorem exercise_7_18 {u : ℕ → ℝ → ℝ} {M : ℝ} (H : ∀ n, RiemannIntegrable (u n) a b) (B : ∀ n t, t ∈ Icc a b → |u n t| ≤ M) : ∃ (k : ℕ → ℕ) (f : Icc a b → ℝ), StrictMono k ∧ TendstoUniformly (fun n (t : Icc a b) => IntegralPrimitive (u (k n)) a t) f atTop"
   },
   {
     "id": "P177L056.exercise_7_19",
@@ -36217,11 +36305,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Compactness criterion for closed pointwise bounded equicontinuous subsets and failure without closedness.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P167L003.theorem_7_25_bound",
+      "P177L056.exercise_7_19_sequence"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_19",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CompactFamilies",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Families.lean",
+    "formal_statement": "theorem exercise_7_19 : IsCompact S ↔ IsClosed S ∧ (∀ x, ∃ M : ℝ, ∀ f : S, ‖f.val x‖ < M) ∧ UniformEquicontinuous (fun f : S => (f.val : X → ℂ))"
   },
   {
     "id": "P178L003.exercise_7_20",
@@ -37126,5 +37218,351 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UniformClosureBySequences",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/PolynomialAlgebra.lean",
     "formal_statement": "theorem definition_7_28_closure [TopologicalSpace X] {A : Set (BoundedContinuousFunction X ℂ)} (f : BoundedContinuousFunction X ℂ) : f ∈ closure A ↔ ∃ u : ℕ → BoundedContinuousFunction X ℂ, (∀ n, u n ∈ A) ∧ TendstoUniformly (fun n => u n) f atTop"
+  },
+  {
+    "id": "P174L037.exercise_7_2_product",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 174,
+      "printed_page": "165",
+      "line_start": 37,
+      "line_end": 40
+    },
+    "original_identifier": "exercise 7 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Uniform convergence of sums and of products for bounded terms.",
+    "status": "verified",
+    "dependencies": [
+      "P174L032.exercise_7_1",
+      "support.ch06.helper_budget"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_2_product",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UniformProductsOfBoundedSequences",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Operations.lean",
+    "formal_statement": "theorem exercise_7_2_product (U : TendstoUniformly u f atTop) (V : TendstoUniformly v g atTop) (H : ∀ n, ∃ M : ℝ, ∀ x, ‖u n x‖ < M) (K : ∀ n, ∃ M : ℝ, ∀ x, ‖v n x‖ < M) : TendstoUniformly (fun n x => u n x * v n x) (fun x => f x * g x) atTop"
+  },
+  {
+    "id": "P174L045.exercise_7_4_term",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 174,
+      "printed_page": "165",
+      "line_start": 45,
+      "line_end": 10,
+      "pdf_page_end": 175
+    },
+    "original_identifier": "exercise 7 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Absolute convergence domain, uniform intervals, continuity and boundedness of reciprocal quadratic series.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_4_term",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ReciprocalQuadraticTerm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/RationalSeries.lean",
+    "formal_statement": "def exercise_7_4_term (n : ℕ) (x : ℝ) := 1/(1+((n:ℝ)+1)^2*x)"
+  },
+  {
+    "id": "P174L045.exercise_7_4_uniform",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 174,
+      "printed_page": "165",
+      "line_start": 45,
+      "line_end": 10,
+      "pdf_page_end": 175
+    },
+    "original_identifier": "exercise 7 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Absolute convergence domain, uniform intervals, continuity and boundedness of reciprocal quadratic series.",
+    "status": "verified",
+    "dependencies": [
+      "P174L045.exercise_7_4_term",
+      "support.ch07.helper_uniform_terms",
+      "support.ch07.helper_rational_tail",
+      "P156L013.definition_7_7_series"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_4_uniform",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UniformIntervalsAwayFromZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/RationalSeries.lean",
+    "formal_statement": "theorem exercise_7_4_uniform {s : Set ℝ} (D : ∀ x ∈ s, ∀ n : ℕ, 1+((n:ℝ)+1)^2*x ≠ 0) : UniformSeries ReciprocalQuadraticTerm (fun x => ∑' n, ReciprocalQuadraticTerm n x) s ↔ ∃ δ > 0, ∀ x ∈ s, δ ≤ |x|"
+  },
+  {
+    "id": "P174L045.exercise_7_4_continuous",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 174,
+      "printed_page": "165",
+      "line_start": 45,
+      "line_end": 10,
+      "pdf_page_end": 175
+    },
+    "original_identifier": "exercise 7 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Absolute convergence domain, uniform intervals, continuity and boundedness of reciprocal quadratic series.",
+    "status": "verified",
+    "dependencies": [
+      "P159L003.theorem_7_12",
+      "P174L045.exercise_7_4_uniform",
+      "P174L045.exercise_7_4_term"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_4_continuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ContinuityOnRationalSeriesDomain",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/RationalSeries.lean",
+    "formal_statement": "theorem exercise_7_4_continuous : ContinuousOn (fun x => ∑' n, ReciprocalQuadraticTerm n x) {x | x ≠ 0 ∧ ∀ n : ℕ, 1+((n:ℝ)+1)^2*x ≠ 0}"
+  },
+  {
+    "id": "P174L045.exercise_7_4_unbounded",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 174,
+      "printed_page": "165",
+      "line_start": 45,
+      "line_end": 10,
+      "pdf_page_end": 175
+    },
+    "original_identifier": "exercise 7 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Absolute convergence domain, uniform intervals, continuity and boundedness of reciprocal quadratic series.",
+    "status": "verified",
+    "dependencies": [
+      "P174L045.exercise_7_4",
+      "P174L045.exercise_7_4_term"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_4_unbounded",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UnboundedNearZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/RationalSeries.lean",
+    "formal_statement": "theorem exercise_7_4_unbounded : ¬BddAbove (Set.range (fun x : Ioi (0:ℝ) => ∑' n, ReciprocalQuadraticTerm n x))"
+  },
+  {
+    "id": "P175L011.exercise_7_5_wave",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 175,
+      "printed_page": "166",
+      "line_start": 11,
+      "line_end": 21
+    },
+    "original_identifier": "exercise 7 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous moving sine-squared terms vanish nonuniformly. Absolutely convergent series without uniform convergence.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_5_wave",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.LocalizedWave",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Waves.lean",
+    "formal_statement": "def exercise_7_5_wave (n : ℕ) (x : ℝ)"
+  },
+  {
+    "id": "P175L022.exercise_7_6_term",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 175,
+      "printed_page": "166",
+      "line_start": 22,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 7 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Alternating series with quadratic parameter converges uniformly on bounded intervals but nowhere absolutely.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_6_term",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.AlternatingQuadraticTerm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Waves.lean",
+    "formal_statement": "def exercise_7_6_term (n : ℕ) (x : ℝ)"
+  },
+  {
+    "id": "P175L054.exercise_7_9_converse",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 175,
+      "printed_page": "166",
+      "line_start": 54,
+      "line_end": 63
+    },
+    "original_identifier": "exercise 7 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergence along convergent arguments and the converse question.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_9_converse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.MovingArgumentsConverseFails",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Arguments.lean",
+    "formal_statement": "theorem exercise_7_9_converse : ∃ u : ℕ → ℕ → ℝ, (∀ n, Continuous (u n)) ∧ (∀ x (v : ℕ → ℕ), Tendsto v atTop (𝓝 x) → Tendsto (fun n => u n (v n)) atTop (𝓝 0)) ∧ ¬TendstoUniformly u (fun _ => 0) atTop"
+  },
+  {
+    "id": "P176L003.exercise_7_10_term",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 176,
+      "printed_page": "167",
+      "line_start": 3,
+      "line_end": 10
+    },
+    "original_identifier": "exercise 7 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Fractional part series has countable dense discontinuities and is integrable on bounded intervals.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_10_term",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.FractionalTerm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/FractionalSeries.lean",
+    "formal_statement": "def exercise_7_10_term (n : ℕ) (x : ℝ) := Int.fract ((n:ℝ)*x)/(n:ℝ)^2"
+  },
+  {
+    "id": "P176L003.exercise_7_10_integrable",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 176,
+      "printed_page": "167",
+      "line_start": 3,
+      "line_end": 10
+    },
+    "original_identifier": "exercise 7 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Fractional part series has countable dense discontinuities and is integrable on bounded intervals.",
+    "status": "verified",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P135L019.theorem_6_9",
+      "P137L005.theorem_6_12_scale",
+      "P157L035.theorem_7_10",
+      "P160L030.theorem_7_16_real",
+      "P176L003.exercise_7_10_term",
+      "support.ch06.helper_sub_integral",
+      "support.ch06.helper_finite_sum",
+      "support.ch07.helper_fractional_bound"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_10_integrable",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.FractionalSeriesRiemannIntegrable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/FractionalSeries.lean",
+    "formal_statement": "theorem exercise_7_10_integrable (h : a ≤ b) : RiemannIntegrable (fun x => ∑' n, FractionalTerm n x) a b"
+  },
+  {
+    "id": "P176L003.exercise_7_10_dense",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 176,
+      "printed_page": "167",
+      "line_start": 3,
+      "line_end": 10
+    },
+    "original_identifier": "exercise 7 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Fractional part series has countable dense discontinuities and is integrable on bounded intervals.",
+    "status": "verified",
+    "dependencies": [
+      "P176L003.exercise_7_10",
+      "P176L003.exercise_7_10_term"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_10_dense",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CountableDenseDiscontinuities",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/FractionalSeries.lean",
+    "formal_statement": "theorem exercise_7_10_dense : let D := {x | ¬ContinuousAt (fun t => ∑' n, FractionalTerm n t) x} D.Countable ∧ Dense D"
+  },
+  {
+    "id": "P176L042.exercise_7_13_compact",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 176,
+      "printed_page": "167",
+      "line_start": 42,
+      "line_end": 14,
+      "pdf_page_end": 177
+    },
+    "original_identifier": "exercise 7 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded increasing functions have a pointwise convergent subsequence. Continuous limit gives compact uniform convergence.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch07.helper_helly_local",
+      "P152L014.definition_7_1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_13_compact",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CompactUniformConvergenceForContinuousHellyLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Helly.lean",
+    "formal_statement": "theorem exercise_7_13_compact (M : ∀ n, Monotone (u n)) (C : Continuous f) (T : PointwiseLimit u f univ) {K : Set ℝ} (h : IsCompact K) : TendstoUniformlyOn u f atTop K"
+  },
+  {
+    "id": "P177L015.exercise_7_14_coord",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 177,
+      "printed_page": "168",
+      "line_start": 15,
+      "line_end": 40
+    },
+    "original_identifier": "exercise 7 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous surjection from the Cantor set onto the square via ternary and binary series.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_14_coord",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.SchoenbergCoordinate",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Schoenberg.lean",
+    "formal_statement": "def exercise_7_14_coord (f : ℝ → ℝ) (j : ℕ) (t : ℝ)"
+  },
+  {
+    "id": "P177L056.exercise_7_19_sequence",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 177,
+      "printed_page": "168",
+      "line_start": 56,
+      "line_end": 60
+    },
+    "original_identifier": "exercise 7 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Compactness criterion for closed pointwise bounded equicontinuous subsets and failure without closedness.",
+    "status": "verified",
+    "dependencies": [
+      "P166L035.theorem_7_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_19_sequence",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.NoEquicontinuousSubsequence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Families.lean",
+    "formal_statement": "theorem exercise_7_19_sequence (H : ¬ UniformEquicontinuous (fun f : S => (f.val : X → ℂ))) : ∃ u : ℕ → S, ∀ k : ℕ → ℕ, StrictMono k → ¬ UniformEquicontinuous (fun n => ((u (k n)).val : X → ℂ)) ∧ ¬ ∃ f, TendstoUniformly (fun n => ((u (k n)).val : X → ℂ)) f atTop"
   }
 ]
