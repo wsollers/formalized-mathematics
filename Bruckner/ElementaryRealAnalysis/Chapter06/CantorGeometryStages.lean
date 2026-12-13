@@ -125,6 +125,7 @@ theorem stage_words (n : ℕ) :
   constructor
   · rintro ⟨v, rfl⟩
     refine ⟨v.get, ?_⟩
+    dsimp only
     rw [← List.Vector.toList_ofFn, List.Vector.ofFn_get] <;> rfl
   · rintro ⟨w, rfl⟩
     exact ⟨⟨List.ofFn w, List.length_ofFn⟩, rfl⟩
@@ -182,6 +183,7 @@ theorem p385_l71 (n : ℕ) :
     rintro _ ⟨u, rfl⟩ _ ⟨v, rfl⟩ hne
     obtain ⟨x, hx, ex⟩ := gap_component u.val
     obtain ⟨y, hy, ey⟩ := gap_component v.val
+    dsimp only at hne ⊢
     rw [← ex, ← ey] at hne ⊢
     exact (p253_l19 hx hy).resolve_left hne
   refine ⟨p254_l16 ?_ hd rfl, (p257_l15 n).2.2.2.1, hd, ?_⟩
@@ -205,7 +207,7 @@ theorem p385_l72 (n : ℕ) :
     intro u v he
     by_contra hne
     have hx : CantorBlockEndpoint n u 0 ∈ Block n u := left_mem_Icc.mpr (hlt u).le
-    exact disjoint_left.mp (hd u v hne) hx (he ▸ hx)
+    exact disjoint_left.mp (hd u v hne) hx (show _ ∈ Block n v by rw [← he]; exact hx)
   refine ⟨hcover, ?_, ?_, hdis, hlt⟩
   · have hs : preCantorSet n = ⋃₀ range (Block n) := by rw [sUnion_range]; exact hcover
     rw [hs]

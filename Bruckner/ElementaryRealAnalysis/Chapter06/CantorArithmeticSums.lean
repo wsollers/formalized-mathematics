@@ -131,7 +131,9 @@ abbrev ExplicitIrrationalWithTwosAtSquareOffsets := exercise_6_5_7
 
 private lemma ternary_sum (a : ℕ → Fin 3) :
     HasSum (fun i => ((a i).val : ℝ) / 3 ^ (i + 1)) (ofDigits a) := by
-  simpa only [ofDigits, ofDigitsTerm, Nat.cast_ofNat, div_eq_mul_inv] using
+  simp only [div_eq_mul_inv]
+  change HasSum (ofDigitsTerm a) (ofDigits a)
+  exact
     (summable_ofDigitsTerm (digits := a)).hasSum
 
 theorem exercise_6_5_8 :
@@ -214,7 +216,7 @@ private lemma twice_D : cantorSet = (fun x : ℝ => x + x) '' ZeroOneTernarySeri
     · unfold a
       split <;> simp
     · intro i
-      rcases hc i with h | h <;> norm_num [a, h]
+      rcases hc i with h | h <;> norm_num [a, h, show (2 : Fin 3) ≠ 0 by decide]
   · rintro ⟨x, hx, rfl⟩
     obtain ⟨a, ha, rfl⟩ := (mem_D x).mp hx
     let c (i : ℕ) : Fin 3 := if a i = 0 then 0 else 2

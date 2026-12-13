@@ -28,7 +28,7 @@ abbrev PositiveOscillationDetectsMonotonicInteriorJumps := @p400_l12
 theorem theorem_6_25_endpoint :
     ∃ f : ℝ → ℝ, ContinuousWithinAt f (Icc 0 1) 0 ∧ OscillationWithin f univ 0 ≠ 0 := by
   let f := RealCharacteristic (Iio 0)
-  have hz : f 0 = 0 := indicator_of_notMem (show (0 : ℝ) ∉ Iio 0 from lt_irrefl _) _
+  have hz : f 0 = 0 := indicator_of_notMem (show (0 : ℝ) ∉ Iio 0 from fun h => lt_irrefl _ (mem_Iio.mp h)) _
   refine ⟨f, ?_, ?_⟩
   · refine (continuousWithinAt_const (b := (0 : ℝ))).congr ?_ hz
     exact fun y hy => indicator_of_notMem (show y ∉ Iio 0 from hy.1.not_gt) _

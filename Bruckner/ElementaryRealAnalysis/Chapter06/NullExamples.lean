@@ -299,7 +299,7 @@ theorem theorem_6_34 (E : ℕ → Set ℝ) (hE : ∀ k, IsNullSet (E k)) :
   intro x hx
   obtain ⟨k, hk⟩ := mem_iUnion.mp hx
   obtain ⟨i, hi⟩ := mem_iUnion.mp (hU k hk)
-  exact mem_iUnion.mpr ⟨e.symm (k, i), by rw [e.apply_symm_apply]; exact hi⟩
+  exact mem_iUnion.mpr ⟨e.symm (k, i), by dsimp only; rw [e.apply_symm_apply]; exact hi⟩
 
 abbrev CountableUnionOfNullRealSets := theorem_6_34
 

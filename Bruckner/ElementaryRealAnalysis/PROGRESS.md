@@ -1,6 +1,6 @@
 # Formalization progress
 
-**Chapters 1–5 and Appendix A build with Lean 4.32.1.** Chapter 1 and
+**Chapters 1–6 and Appendix A build with Lean 4.32.1.** Chapter 1 and
 Appendix A previously built together (25 modules). The Chapter 2 entry point
 built all 36 modules without warnings. An import of all 36 modules checked
 795 theorem declarations, including private helpers and generated theorems,
@@ -9,7 +9,8 @@ with `#print axioms`. The only reported axioms were `propext`,
 The same audit checked 1,252 Chapter 3 theorem declarations and found
 only those three axioms. Chapter 4 built all 32 modules. Its 539 theorem declarations
 passed the same axiom check. Chapter 5 built all 60 modules. Its 917 theorem
-declarations passed the same axiom check. Chapters 6–13 await verification.
+declarations passed the same axiom check. Chapter 6 built all 39 modules. Its 620 theorem
+declarations passed the same axiom check. Chapters 7–13 await verification.
 
 The table tracks source coverage. `implemented` means
 a definition or proof script was written, `referenced` a definition reused,

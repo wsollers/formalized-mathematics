@@ -57,7 +57,7 @@ private lemma cut_at_half {F : Set ℝ} (hs : F ⊆ Icc 0 1) (hv : 1 / 2 ≤ vol
     · exact (hle y x).trans (max_le (le_abs_self _) (abs_nonneg _))
   have h₀ : f 0 ≤ 1 / 2 := by
     have hsub : F ∩ Iic 0 ⊆ Icc (0 : ℝ) 0 := fun _ h => ⟨(hs h.1).1, h.2⟩
-    exact (measureReal_mono (μ := volume) hsub (by simp)).trans (by norm_num)
+    exact (measureReal_mono (μ := volume) hsub (by simp)).trans (by norm_num [measureReal_def])
   have h₁ : 1 / 2 ≤ f 1 := by
     have hi : F ⊆ Iic 1 := fun _ h => (hs h).2
     simpa only [f, inter_eq_self_of_subset_left hi] using hv

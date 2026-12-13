@@ -128,7 +128,7 @@ theorem p392_l19 {f : ℝ → ℝ} {a b : ℝ} {E : Set ℝ} (hE : E.Countable)
   have hn : ∀ t ∈ Ioo a x \ E, HasDerivAt (-f) 0 t := by
     intro t ht
     simpa only [neg_zero] using (hd' t ht).neg
-  exact le_antisymm (noRise hE hax hc hd') (neg_le_neg_iff.mp (noRise hE hax hc.neg hn))
+  exact le_antisymm (noRise (f := f) hE hax hc hd') (neg_le_neg_iff.mp (noRise (f := -f) hE hax hc.neg hn))
 
 abbrev ZeroDerivativeExceptAtCountablyManyPoints := @p392_l19
 

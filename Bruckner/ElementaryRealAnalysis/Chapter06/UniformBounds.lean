@@ -81,6 +81,7 @@ theorem example_6_12_pointwise (q : ℕ ≃ ℚ) :
     have hk : 0 ≤ (k : ℝ) + 1 := add_nonneg (Nat.cast_nonneg _) zero_le_one
     refine ⟨(k : ℝ) + 1, hk, ?_⟩
     rintro _ ⟨n, rfl⟩
+    dsimp only
     rw [example_6_12_rational]
     split
     · exact (abs_of_nonneg hk).le

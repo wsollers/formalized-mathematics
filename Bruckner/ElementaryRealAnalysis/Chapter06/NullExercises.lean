@@ -4,6 +4,7 @@ import Mathlib.Algebra.Order.ToIntervalMod
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Logic.Equiv.Nat
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.Tactic.Choose
@@ -61,7 +62,7 @@ theorem exercise_6_8_5 {E F : Set ℝ} (hE : IsNullSet E) (hF : IsNullSet F) :
   have hsum : HasSum (fun i => r i - l i) (s + t) :=
     HasSum.sum (f := fun i => r i - l i) hs ht
   refine ⟨l ∘ e.symm, r ∘ e.symm, fun n => hlr (e.symm n), ?_, s + t,
-    e.symm.hasSum_iff.mpr hsum, (add_lt_add hsε htε).trans_eq (add_halves ε)⟩
+    (e.symm.hasSum_iff (f := fun i => r i - l i)).mpr hsum, (add_lt_add hsε htε).trans_eq (add_halves ε)⟩
   rintro x (hx | hx)
   · obtain ⟨n, hn⟩ := mem_iUnion.mp (hA hx)
     refine mem_iUnion.mpr ⟨e (.inl n), ?_⟩
@@ -147,7 +148,7 @@ theorem exercise_6_8_15 (E : Set ℝ) :
       exact (hs k).tsum_eq.le.trans (hbound k).le
     refine ⟨fun n => a (Nat.unpair n).1 (Nat.unpair n).2,
       fun n => b (Nat.unpair n).1 (Nat.unpair n).2, fun n => hab _ _, ?_,
-      Nat.pairEquiv.symm.summable_iff.mpr hprod⟩
+      (Nat.pairEquiv.symm.summable_iff (f := len)).mpr hprod⟩
     intro x hx
     refine frequently_atTop.mpr fun k => ?_
     obtain ⟨j, hj⟩ := mem_iUnion.mp (hcov k hx)

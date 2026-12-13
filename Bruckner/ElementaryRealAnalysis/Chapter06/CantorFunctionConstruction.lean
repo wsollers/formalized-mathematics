@@ -57,7 +57,7 @@ private lemma orderedHeights (u v : List Bool) (hne : u ≠ v)
         linarith
       · have hr := (cantorGapBounds v).2.2
         have hv := (heightBounds v).1
-        cases b <;> cases c <;> norm_num [cantorGapPoint, p391_l31] at e h ⊢ <;> linarith
+        cases b <;> cases c <;> first | exact (e rfl).elim | (norm_num [cantorGapPoint, p391_l31] at h ⊢ <;> linarith)
 
 theorem p391_l32 (w : List Bool) :
     (CantorGapInterval w).Nonempty ∧ CantorGapInterval w ⊆ CantorGapOpenSet := by
@@ -97,7 +97,7 @@ theorem p392_l04_gaps :
       intro v hxv
       by_contra hne
       exact (orderedHeights v w hne (hxv.1.trans hxw.2)).not_ge
-        (orderedHeights w v hne.symm (hxw.1.trans hxv.2)).le
+        (orderedHeights w v (Ne.symm hne) (hxw.1.trans hxv.2)).le
     · rintro ⟨w, hx, _⟩
       exact (p391_l32 w).2 hx
 

@@ -26,7 +26,7 @@ theorem exercise_6_6_1_b : IsGδ ReciprocalCountingPoints := by
     ext x
     constructor
     · rintro ⟨n, rfl⟩
-      exact ⟨mem_insert_of_mem ⟨n, rfl⟩, show 0 < 1 / ((n : ℝ) + 1) by positivity⟩
+      exact ⟨mem_insert_of_mem _ ⟨n, rfl⟩, show 0 < 1 / ((n : ℝ) + 1) by positivity⟩
     · rintro ⟨h, hx⟩
       exact (mem_insert_iff.mp h).resolve_left (ne_of_gt hx)
   rw [he]
