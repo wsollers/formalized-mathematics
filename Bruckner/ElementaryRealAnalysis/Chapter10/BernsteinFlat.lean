@@ -122,6 +122,7 @@ theorem exercise_10_5_4 :
       have h := ha.hasFPowerSeriesAt
       have hz : HasFPowerSeriesAt FlatExponential (0 : FormalMultilinearSeries ℝ ℝ ℝ) 0 := by
         rw [← ofScalars_series_eq_zero_of_scalar_zero ℝ ℝ]
+        change HasFPowerSeriesAt FlatExponential (ofScalars ℝ (fun _ => (0 : ℝ))) 0
         simpa only [note_253_4, zero_div] using h
       obtain ⟨x, hx, hpos⟩ := flatPositiveNearby (U := {x | FlatExponential x = 0})
         hz.eventually_eq_zero

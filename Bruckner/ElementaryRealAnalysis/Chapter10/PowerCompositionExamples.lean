@@ -29,7 +29,7 @@ theorem p650_l08 (x : ℝ) :
     compositionExpCoeff 2 = 1 / 2 ∧ compositionExpCoeff 3 = 1 / 6 := by
   constructor
   · rw [Real.exp_eq_exp_ℝ]
-    simpa only [compositionExpCoeff, div_eq_mul_inv, one_mul, mul_comm] using
+    simpa only [compositionExpCoeff, div_eq_mul_inv, mul_one, one_mul, mul_comm] using
       NormedSpace.expSeries_div_hasSum_exp x
   · norm_num [compositionExpCoeff, Nat.factorial]
 

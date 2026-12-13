@@ -172,7 +172,7 @@ private theorem geometricError (hI : OrdConnected I) (hu : UniqueDiffOn ℝ I)
   have hzt := derivativeMonotone hI hu hf hp (n + 1) hzI ht (hz.2.trans (max_le hct hxt))
   have hd := sub_pos.mpr htb
   rw [he, abs_div, abs_mul, abs_pow, abs_of_nonneg (hp n z hzI),
-    abs_of_nonneg (Nat.cast_nonneg _)]
+    abs_of_nonneg (show (0 : ℝ) ≤ ((n + 1).factorial : ℝ) by positivity)]
   calc
     _ ≤ iteratedDerivWithin (n + 1) f I t * |x - c| ^ (n + 1) / ((n + 1).factorial : ℝ) :=
       div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hzt (by positivity))
@@ -221,7 +221,9 @@ theorem hasSumAt {a : ℕ → ℝ} {u v : ℝ} (hs : OrderedSum (PowerSeriesTerm
     (hu : ENNReal.ofReal |u| < SeriesRadius a) :
     HasSum (fun n => ofScalars ℝ a n (fun _ => u)) v := by
   have h : HasSum (PowerSeriesTerms a u) v :=
-    (hasSum_iff_tendsto_nat (Summable.of_abs (Chapter03.powerAbsoluteInside hu))).mpr hs
+    by
+      have hsum := (Summable.of_abs (Chapter03.powerAbsoluteInside hu)).hasSum
+      exact (tendsto_nhds_unique hsum.tendsto_sum_nat hs) ▸ hsum
   simpa only [ofScalars_apply_eq, smul_eq_mul, PowerSeriesTerms, Chapter03.p193_l22] using h
 
 end BernsteinAux

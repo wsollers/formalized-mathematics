@@ -40,7 +40,7 @@ private theorem errorAgainstPrefix (hf : Continuous f) {j n : ℕ} (hj : j ≤ n
       funext t
       unfold u
       ring
-    rw [eq, intervalIntegral.integral_sub (((sumContinuous f n).mul hw).intervalIntegrable _ _)
+    rw [eq, intervalIntegral.integral_sub (f := fun t => FourierPartial f n t * w t) (g := fun t => f t * w t) (((sumContinuous f n).mul hw).intervalIntegrable _ _)
       ((hf.mul hw).intervalIntegrable _ _), he, sub_self]
   change (∫ t in -π..π, TrigPartial (CosineCoeff f) (SineCoeff f) j t * u t) = 0
   rw [p653_l33 _ _ j u hu, hmean, mul_zero, zero_add]
@@ -49,10 +49,11 @@ private theorem errorAgainstPrefix (hf : Continuous f) {j n : ℕ} (hj : j ≤ n
   have hw : Continuous (fun t : ℝ => ((k + 1 : ℕ) : ℝ) * t) := continuous_const.mul continuous_id
   obtain ⟨h₁, h₂⟩ := p653_l35 (CosineCoeff f) (SineCoeff f) (Nat.succ_pos k) hkn
   obtain ⟨hc, hsin⟩ := p654_l32 hf.continuousOn (k + 1)
-  have ec := vanish _ hw.cos ((h₁.trans h₂).trans
+  have ec := vanish _ (Real.continuous_cos.comp hw) ((h₁.trans h₂).trans
     ((mul_comm _ π).trans (theorem_8_17_value hc).2))
-  have es := vanish _ hw.sin ((hs (k + 1) (Nat.succ_pos k) hkn).trans
+  have es := vanish _ (Real.continuous_sin.comp hw) ((hs (k + 1) (Nat.succ_pos k) hkn).trans
     ((mul_comm _ π).trans (theorem_8_17_value hsin).2))
+  simp only [Function.comp_apply] at ec es
   rw [ec, es, mul_zero, mul_zero, add_zero]
 
 private theorem errorAgainstDifference (hf : Continuous f) (n : ℕ) :
@@ -135,7 +136,7 @@ private theorem weightedIntegralLimit (hf : Continuous f) (he : f (-π) = f π)
   filter_upwards [ht.eventually (gt_mem_nhds hε)] with n hn
   let u (t : ℝ) := FourierPartial f n t - f t
   have hu : Continuous u := (sumContinuous f n).sub hf
-  rw [Real.dist_eq, ← intervalIntegral.integral_sub
+  rw [Real.dist_eq, ← intervalIntegral.integral_sub (f := fun t => w t * FourierPartial f n t) (g := fun t => w t * f t)
     ((hw.mul (sumContinuous f n)).intervalIntegrable _ _) ((hw.mul hf).intervalIntegrable _ _)]
   simp_rw [← mul_sub]
   calc

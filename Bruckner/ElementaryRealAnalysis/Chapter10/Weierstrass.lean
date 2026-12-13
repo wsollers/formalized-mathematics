@@ -44,6 +44,7 @@ private theorem fejerExpansion (f : ℝ → ℝ) (n : ℕ) :
   let w (j : ℕ) := ((n : ℝ) + 1 - j) / ((n : ℝ) + 1)
   refine ⟨fun j => w j * A j, fun j => w j * SineCoeff f j, ?_, ?_⟩
   · intro j hj
+    dsimp only
     rw [hj, mul_zero]
   · intro t
     let u (j : ℕ) := A j * cos (j * t) + SineCoeff f j * sin (j * t)
@@ -86,8 +87,10 @@ theorem p660_l30 {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 1)) :
   refine ⟨hf.comp_continuous (continuous_abs.comp continuous_cos)
       (fun t => ⟨abs_nonneg _, abs_cos_le_one t⟩),
     fun t => ?_, fun t => ?_⟩
-  · rw [cos_add_two_pi]
-  · rw [cos_neg]
+  · dsimp only
+    rw [cos_add_two_pi]
+  · dsimp only
+    rw [cos_neg]
 
 abbrev AbsoluteCosineLiftIsContinuousPeriodicAndEven := @p660_l30
 

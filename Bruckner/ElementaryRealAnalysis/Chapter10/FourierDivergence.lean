@@ -28,7 +28,7 @@ private def pulse (n : ℕ) (t : ℝ) : ℝ :=
   2 * |sin (t / 2)| * DirichletKernel n t
 
 private theorem pulseContinuous (n : ℕ) : Continuous (pulse n) :=
-  (continuous_const.mul (continuous_id.div_const (2 : ℝ)).sin.abs).mul (exercise_10_8_6_a n).1
+  (continuous_const.mul (Real.continuous_sin.comp (continuous_id.div_const (2 : ℝ))).abs).mul (exercise_10_8_6_a n).1
 
 private theorem pulsePeriodic (n : ℕ) : Function.Periodic (pulse n) (2 * π) := by
   intro t
@@ -84,7 +84,7 @@ private theorem pulseIntegral (n : ℕ) :
     (∫ t in (0 : ℝ)..π, (pulse n t + pulse n (-t)) * DirichletKernel n t) =
       ∑ j ∈ Finset.range (2 * n + 1), (1 / ((j : ℝ) + 1 / 2)) := by
   let w (j : ℕ) (t : ℝ) := sin (((j : ℝ) + 1 / 2) * t)
-  have hw (j : ℕ) : Continuous (w j) := (continuous_const.mul continuous_id).sin
+  have hw (j : ℕ) : Continuous (w j) := Real.continuous_sin.comp (continuous_const.mul continuous_id)
   calc
     _ = ∫ t in (0 : ℝ)..π, ∑ j ∈ Finset.range (2 * n + 1), w j t :=
       intervalIntegral.integral_congr_Ioo_of_le pi_pos.le (fun _ ht => pulseModes n ht)
@@ -95,7 +95,8 @@ private theorem pulseIntegral (n : ℕ) :
       rw [intervalIntegral.integral_comp_mul_left sin (show (j : ℝ) + 1 / 2 ≠ 0 by positivity),
         integral_sin, mul_zero, cos_zero,
         show ((j : ℝ) + 1 / 2) * π = j * π + π / 2 by ring,
-        cos_add_pi_div_two, sin_nat_mul_pi, neg_zero, sub_zero, smul_eq_mul, mul_one, one_div]
+        cos_add_pi_div_two, sin_nat_mul_pi, neg_zero, sub_zero, smul_eq_mul, mul_one]
+      simp only [one_div]
 
 private theorem largePulse (M : ℝ) :
     ∃ n : ℕ, π * M < ∫ t in (0 : ℝ)..π,
@@ -158,8 +159,8 @@ private theorem projectionAdd (g h : CircleData) (r x : ℝ) (n : ℕ) :
   have hc (u : CircleData) : Continuous (integrand x n u) :=
     (integrandContinuous x n).uncurry_left u
   apply mul_left_cancel₀ pi_ne_zero
-  rw [mul_add π, mul_left_comm π r, projectionIntegral, projectionIntegral, projectionIntegral,
-    he, intervalIntegral.integral_add ((hc g).intervalIntegrable _ _)
+  rw [mul_add π (FourierPartial (onLine g) n x), mul_left_comm π r, projectionIntegral, projectionIntegral, projectionIntegral,
+    he, intervalIntegral.integral_add (f := integrand x n g) (g := fun t => r * integrand x n h t) ((hc g).intervalIntegrable _ _)
       ((continuous_const.mul (hc h)).intervalIntegrable _ _), intervalIntegral.integral_const_mul]
 
 private theorem largeProjection (x M : ℝ) :

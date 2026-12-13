@@ -219,7 +219,9 @@ theorem example_10_25_polynomial_corrected (n : ℕ) (x : ℝ) :
     TaylorPolynomial (fun t => (1 - t)⁻¹) n 0 x = ∑ k ∈ Finset.range (n + 1), x ^ k := by
   rw [Chapter07.p489_l19]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [iteratedDeriv_comp_const_sub k (Inv.inv : ℝ → ℝ) 1, sub_zero, smul_eq_mul,
+  rw [iteratedDeriv_comp_const_sub k (Inv.inv : ℝ → ℝ) 1]
+  dsimp only
+  rw [sub_zero, smul_eq_mul,
     iteratedDeriv_eq_iterate, iter_deriv_inv, one_zpow, mul_one, ← mul_assoc, ← mul_pow,
     neg_one_mul, neg_neg, one_pow, one_mul, div_self (by positivity : (k.factorial : ℝ) ≠ 0),
     one_mul, sub_zero]

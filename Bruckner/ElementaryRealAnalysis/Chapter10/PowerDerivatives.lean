@@ -127,7 +127,7 @@ theorem p631_l24 {K : Set ℝ} (hK : IsCompact K)
   simp only [CenteredTerms, definition_10_1, PowerSeriesTerms, Chapter03.p193_l22,
     Real.norm_eq_abs, abs_mul, abs_pow]
   exact mul_le_mul_of_nonneg_left
-    (pow_le_pow_left₀ (abs_nonneg _) (isMaxOn_iff.mp hmax y hy) n) (abs_nonneg _)
+    (pow_le_pow_left₀ (abs_nonneg _) (isMaxOn_iff.mp hmax y hy) n) (mul_nonneg (abs_nonneg _) (abs_nonneg _))
 
 abbrev DerivativeSeriesUniformOnInteriorCompactSets := @p631_l24
 
@@ -386,7 +386,7 @@ theorem exercise_10_4_6 (hR : 0 < SeriesRadius a)
       intro y hy
       have ht : OrderedSum (fun i => a i * (y - 0)^i) (f y) := hs y hy
       change OrderedSum (fun i => -a i * (y - 0)^i) (-f y)
-      simpa only [neg_one_mul, neg_mul] using Chapter03.theorem_3_9 ht (-1)
+      simpa only [neg_one_mul, neg_mul, one_mul] using Chapter03.theorem_3_9 ht (-1)
     have h := corollary_10_18 hr' href hneg (fun y _ => ho y) k
     rw [hk.neg_one_pow, mul_one] at h
     linarith

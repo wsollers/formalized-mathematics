@@ -28,7 +28,7 @@ abbrev BackwardRatioLimitOne (a : ℕ → ℝ) : Prop :=
 private theorem inversePowerTerm (p : ℕ) (x : ℝ) {k : ℕ} (hk : 0 < k) :
     PowerSeriesTerms (InversePower p) x k = x ^ k / (k : ℝ) ^ p := by
   simp only [PowerSeriesTerms, Chapter03.p193_l22, InversePower, if_neg hk.ne',
-    div_eq_mul_inv, one_mul, mul_comm]
+    div_eq_mul_inv, one_mul, mul_one, mul_comm]
 
 private theorem inverseDiagonalTerm (x : ℝ) {k : ℕ} (hk : 0 < k) :
     PowerSeriesTerms InverseDiagonal x k = x ^ k / (k : ℝ) ^ k :=
@@ -100,7 +100,7 @@ private theorem inversePowerRoot (x : ℝ) (p : ℕ) :
   rw [div_one] at h
   refine h.congr' ?_
   filter_upwards [eventually_gt_atTop (0 : ℕ)] with k hk
-  simp only [Function.comp_apply, one_div]
+  simp only [Pi.div_apply, Function.comp_apply, one_div]
   rw [Real.div_rpow (by positivity) (by positivity),
     Real.pow_rpow_inv_natCast (abs_nonneg _) hk.ne',
     ← Real.rpow_natCast_mul (Nat.cast_nonneg k), mul_comm (p : ℝ),
@@ -235,7 +235,7 @@ theorem example_10_5_comparison (x : ℝ) (hx : |x| ≤ 1) :
     (∀ k : ℕ, 0 < k → |x ^ k / (k : ℝ) ^ 2| ≤ 1 / (k : ℝ) ^ 2) ∧
     PowerAbsolutely (InversePower 2) x := by
   have hb (k : ℕ) (_ : 0 < k) : |x ^ k / (k : ℝ) ^ 2| ≤ 1 / (k : ℝ) ^ 2 := by
-    rw [abs_div, abs_pow, abs_of_nonneg (sq_nonneg _)]
+    rw [abs_div, abs_pow, abs_of_nonneg (sq_nonneg (k : ℝ))]
     exact div_le_div_of_nonneg_right (pow_le_one₀ (abs_nonneg x) hx) (sq_nonneg _)
   refine ⟨hb, ?_⟩
   unfold PowerAbsolutely
@@ -256,7 +256,7 @@ theorem example_10_5_growth (x : ℝ) (hx : 1 < |x|) :
   refine ht.inv_tendsto_nhdsGT_zero.congr' ?_
   filter_upwards [eventually_gt_atTop (0 : ℕ)] with k hk
   change ((k : ℝ) ^ 2 / |x| ^ k)⁻¹ = _
-  rw [inv_div, inversePowerTerm _ _ hk, abs_div, abs_pow, abs_of_nonneg (sq_nonneg _)]
+  rw [inv_div, inversePowerTerm _ _ hk, abs_div, abs_pow, abs_of_nonneg (sq_nonneg (k : ℝ))]
 
 abbrev ReciprocalSquarePowerTermsGrowOutsideUnitInterval := example_10_5_growth
 
@@ -301,6 +301,7 @@ theorem example_10_6_ratio (x : ℝ) (hx : x ≠ 0) :
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
       tendsto_one_div_add_atTop_nhds_zero_nat (fun _ => by positivity) ?_
     intro k
+    dsimp only
     rw [pow_succ, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
     exact mul_le_mul_of_nonneg_right
       (pow_le_pow_left₀ (Nat.cast_nonneg k) (by linarith) k) (by positivity)

@@ -28,6 +28,7 @@ private theorem sizeRoots :
     exact Real.one_le_rpow ((sizesBound n).1.trans (le_abs_self _)) (by positivity)
   · intro n
     have hp := zero_lt_one.trans_le (sizesBound n).1
+    dsimp only
     rw [abs_of_pos hp]
     exact Real.rpow_le_rpow hp.le (sizesBound n).2 (by positivity)
 

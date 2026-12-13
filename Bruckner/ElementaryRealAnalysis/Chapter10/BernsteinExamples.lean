@@ -44,15 +44,18 @@ theorem exercise_10_5_7_a :
       ((2 * n).factorial : ℝ)) (Real.cos (x ^ 2)) := by
     have he (n : ℕ) : (x ^ 2) ^ (2 * n) = x ^ (4 * n) := by
       rw [← pow_mul, show 2 * (2 * n) = 4 * n by omega]
-    simpa only [OrderedSum, Chapter03.definition_3_6, he] using
-      (Real.hasSum_cos (x ^ 2)).tendsto_sum_nat
+    apply HasSum.tendsto_sum_nat
+    apply (Real.hasSum_cos (x ^ 2)).congr_fun
+    intro n
+    rw [he]
   have ha := maclaurinFromEverywhere (g := fun x : ℝ => Real.cos (x ^ 2))
     (a := evenSlots (evenSlots (fun n => (-1 : ℝ) ^ n / ((2 * n).factorial : ℝ)))) (by
       intro x
       rw [squareSubstitution, squareSubstitution]
       have he (n : ℕ) : ((x ^ 2) ^ 2) ^ n = x ^ (4 * n) := by
         rw [← pow_mul (x ^ 2) 2 n, ← pow_mul x 2 (2 * n), show 2 * (2 * n) = 4 * n by omega]
-      simpa only [PowerSeriesTerms, Chapter03.p193_l22, he, div_mul_eq_mul_div] using hs x)
+      change OrderedSum (fun n => ((-1 : ℝ) ^ n / ((2 * n).factorial : ℝ)) * ((x ^ 2) ^ 2) ^ n) _
+      simpa only [he, div_mul_eq_mul_div] using hs x)
   exact ⟨ha.1, ha.2, hs⟩
 
 abbrev CosineOfSquareMaclaurinSeries := exercise_10_5_7_a
@@ -66,13 +69,16 @@ theorem exercise_10_5_7_b :
   have hs (x : ℝ) : OrderedSum (fun n : ℕ => (-1 : ℝ) ^ n * x ^ (2 * n) /
       (n.factorial : ℝ)) (Real.exp (-(x ^ 2))) := by
     rw [Real.exp_eq_exp_ℝ]
-    simpa only [OrderedSum, Chapter03.definition_3_6, neg_pow (x ^ 2), pow_mul] using
-      (NormedSpace.expSeries_div_hasSum_exp (-(x ^ 2))).tendsto_sum_nat
+    apply HasSum.tendsto_sum_nat
+    apply (NormedSpace.expSeries_div_hasSum_exp (-(x ^ 2))).congr_fun
+    intro n
+    rw [show -(x ^ 2) = (-1 : ℝ) * x ^ 2 by ring, mul_pow, pow_mul]
   have ha := maclaurinFromEverywhere (g := fun x : ℝ => Real.exp (-(x ^ 2)))
     (a := evenSlots (fun n => (-1 : ℝ) ^ n / (n.factorial : ℝ))) (by
       intro x
       rw [squareSubstitution]
-      simpa only [PowerSeriesTerms, Chapter03.p193_l22, pow_mul, div_mul_eq_mul_div] using hs x)
+      change OrderedSum (fun n => ((-1 : ℝ) ^ n / (n.factorial : ℝ)) * (x ^ 2) ^ n) _
+      simpa only [pow_mul, div_mul_eq_mul_div] using hs x)
   exact ⟨ha.1, ha.2, hs⟩
 
 abbrev ExponentialOfNegativeSquareMaclaurinSeries := exercise_10_5_7_b

@@ -140,7 +140,7 @@ private theorem waveJet_small {m k : ℕ} {w : ℝ} (hk : k < m) (hw : (m : ℝ)
   exact pow_le_pow_right₀ hw1 hk
 
 private theorem perturb_tendsto (F : SmoothRealJets) (w : ℕ → ℝ)
-    (hw : ∀ m, (m : ℝ) + 1 ≤ w m) :
+    (hw : ∀ m : ℕ, (m : ℝ) + 1 ≤ w m) :
     Tendsto (fun m => perturb F m (w m)) atTop (𝓝 F) := by
   apply tendsto_subtype_rng.mpr
   apply tendsto_pi_nhds.mpr

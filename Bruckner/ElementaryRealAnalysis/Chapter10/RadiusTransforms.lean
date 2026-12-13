@@ -89,7 +89,7 @@ private theorem sparseSummable {e : ℕ → ℕ} (he : Function.Injective e)
       Summable fun k => |a k| * (r : ℝ) ^ e k := by
   have h := he.summable_iff (f := fun n => |SparseCoefficients e a n| * (r : ℝ) ^ n) (by
     intro n hn
-    rw [SparseCoefficients, Function.extend_apply' a 0 n hn]
+    rw [SparseCoefficients, Function.extend_apply' (f := e) a (0 : ℕ → ℝ) n hn]
     simp)
   simpa only [Function.comp_def, SparseCoefficients, he.extend_apply] using h.symm
 

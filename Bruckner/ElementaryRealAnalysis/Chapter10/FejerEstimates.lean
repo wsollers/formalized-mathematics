@@ -100,6 +100,7 @@ theorem p658_l23 (hd : 0 < δ) (hdπ : δ ≤ π) :
   obtain ⟨t, ht, he⟩ := (hm n).1
   rw [← he]
   refine (fejerBound n (hd.trans_le ht.1) ht.2).trans ?_
+  dsimp only
   rw [div_mul_div_comm, mul_one, show 2 * δ ^ 2 * ((n : ℝ) + 1) =
     2 * ((n : ℝ) + 1) * δ ^ 2 by ring]
   exact div_le_div_of_nonneg_left (sq_nonneg _) (by positivity)
@@ -114,6 +115,7 @@ theorem p658_l16 (n : ℕ) {u : ℝ → ℝ} (hu : Continuous u)
     ((hu.abs.mul (fejerContinuous n)).intervalIntegrable (μ := volume) _ _)
     (((continuous_const (y := ε)).mul (fejerContinuous n)).intervalIntegrable (μ := volume) _ _)
     (fun t ht => mul_le_mul_of_nonneg_right (hs t ht) (fejerNonneg n t))
+  simp only [Pi.mul_apply] at h
   rw [intervalIntegral.integral_const_mul] at h
   refine h.trans (mul_le_mul_of_nonneg_left ?_ hε)
   rw [← fejerMass n, ← intervalIntegral.integral_add_adjacent_intervals

@@ -4,6 +4,8 @@ import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Tactic.Ring
 
+import Mathlib.MeasureTheory.Measure.Haar.Unique
+
 /-! §10.8, Exercises 5 and 7. Only one period of ordinary Riemann
 integrability is required. The tagged integrals below also justify the
 interval integrals in the two formulas in the proof of Theorem 10.36. -/
@@ -42,7 +44,7 @@ private theorem periodicRiemannPullback (hf : RiemannIntegrable f (-π) π)
     obtain ⟨k, hk⟩ := representative (g t)
     have hgk : Continuous (fun z => g z - k • (2 * π)) := hc.sub continuous_const
     have h : ContinuousAt (fun z => f (g z - k • (2 * π))) t :=
-      (ht k hk).comp' hgk.continuousAt
+      (ht k hk).comp' (f := fun z => g z - k • (2 * π)) hgk.continuousAt
     simp only [hp.sub_zsmul_eq] at h
     exact h.continuousWithinAt
 
@@ -105,7 +107,7 @@ private theorem integralDirichletTranslate (hf : RiemannIntegrable f (-π) π)
     intro k _
     have hc : Continuous (fun u : ℝ => ((k : ℝ) + 1) * (u - x)) :=
       continuous_const.mul (continuous_id.sub continuous_const)
-    exact exercise_8_6_2 hf (p533_l42 (neg_lt_self pi_pos) hc.cos.continuousOn))
+    exact exercise_8_6_2 hf (p533_l42 (neg_lt_self pi_pos) (Real.continuous_cos.comp hc).continuousOn))
   have hsplit : (fun u => f u * DirichletKernel n (u - x)) =
       fun u => 1 / 2 * f u + 1 * Chapter09.FunctionPartialSum F n u := by
     funext u
@@ -136,7 +138,7 @@ theorem dirichletRiemannIntegrals (hf : RiemannIntegrable f (-π) π)
     unfold DirichletKernel p659_l09
     refine continuous_const.add (continuous_finsetSum (Finset.range n) fun k _ => ?_)
     have h : Continuous (fun t : ℝ => ((k : ℝ) + 1) * t) := continuous_const.mul continuous_id
-    exact h.cos
+    exact Real.continuous_cos.comp h
   have hg {a b : ℝ} (hab : a < b) : RiemannIntegrable g a b :=
     exercise_8_6_2 (periodicRiemannPullback hf hp (continuous_const.add continuous_id)
       (measurePreserving_add_left volume x) hab) (p533_l42 hab hc.continuousOn)

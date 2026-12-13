@@ -20,7 +20,8 @@ theorem lowerDet (b : ℕ → ℝ) (n : ℕ) : (lower b n).det = b 0 ^ n := by
   have h : (lower b n).BlockTriangular OrderDual.toDual := by
     intro i j hij
     change i.val < j.val at hij
-    simp [lower, not_le.mpr hij]
+    change (if j.val ≤ i.val then b (i.val - j.val) else 0) = 0
+    rw [if_neg (not_le.mpr hij)]
   rw [Matrix.det_of_lowerTriangular _ h]
   simp [lower]
 

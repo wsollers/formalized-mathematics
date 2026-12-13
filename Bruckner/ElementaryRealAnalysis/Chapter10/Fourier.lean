@@ -37,10 +37,12 @@ theorem exercise_10_8_2 {f : ℝ → ℝ} (hf : RiemannIntegrable f (-π) π) (j
     HasRiemannIntegral (fun t => f t * sin (j * t)) (-π) π (π * SineCoeff f j) := by
   have hp : -π < π := neg_lt_self pi_pos
   have hc : Continuous (fun t : ℝ => (j : ℝ) * t) := continuous_const.mul continuous_id
-  refine ⟨(riemannIntegral_iff (exercise_8_6_2 hf (p533_l42 hp hc.cos.continuousOn))).mpr ?_,
-    (riemannIntegral_iff (exercise_8_6_2 hf (p533_l42 hp hc.sin.continuousOn))).mpr ?_⟩
+  refine ⟨(riemannIntegral_iff (exercise_8_6_2 hf (p533_l42 hp (Real.continuous_cos.comp hc).continuousOn))).mpr ?_,
+    (riemannIntegral_iff (exercise_8_6_2 hf (p533_l42 hp (Real.continuous_sin.comp hc).continuousOn))).mpr ?_⟩
   · rw [CosineCoeff, p652_l20, ← mul_assoc, one_div, mul_inv_cancel₀ pi_ne_zero, one_mul]
+    rfl
   · rw [SineCoeff, p652_l26, ← mul_assoc, one_div, mul_inv_cancel₀ pi_ne_zero, one_mul]
+    rfl
 
 abbrev FourierCoefficientIntegralsExistForRiemannIntegrableFunctions := @exercise_10_8_2
 

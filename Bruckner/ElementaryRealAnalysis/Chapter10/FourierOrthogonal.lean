@@ -157,7 +157,6 @@ theorem p653_l33 (a b : ℕ → ℝ) (n : ℕ) (w : ℝ → ℝ) (hw : Continuou
     simp only [TrigPartial, p652_l07, Finset.range_zero, Finset.sum_empty, add_zero,
       intervalIntegral.integral_const_mul]
   | succ n ih =>
-    rw [Nat.succ_eq_add_one]
     let c (t : ℝ) := a (n + 1) * (cos (((n + 1 : ℕ) : ℝ) * t) * w t)
     let s (t : ℝ) := b (n + 1) * (sin (((n + 1 : ℕ) : ℝ) * t) * w t)
     have hc : Continuous c := by unfold c; fun_prop
@@ -167,7 +166,7 @@ theorem p653_l33 (a b : ℕ → ℝ) (n : ℕ) (w : ℝ → ℝ) (hw : Continuou
       simp only [TrigPartial, p652_l07, Finset.sum_range_succ, c, s, Nat.cast_add, Nat.cast_one]
       ring
     simp_rw [he]
-    rw [intervalIntegral.integral_add (((p653_l26 a b n).mul hw).intervalIntegrable _ _)
+    rw [intervalIntegral.integral_add (f := fun t => TrigPartial a b n t * w t) (g := fun t => c t + s t) (((p653_l26 a b n).mul hw).intervalIntegrable _ _)
         ((hc.add hs).intervalIntegrable _ _), ih,
       intervalIntegral.integral_add (hc.intervalIntegrable _ _) (hs.intervalIntegrable _ _),
       Finset.sum_range_succ, add_assoc]
@@ -254,9 +253,9 @@ theorem p653_l47 (hu : TendstoUniformlyOn (TrigPartial a b) f atTop (Icc (-π) �
   have hc : Continuous (fun t : ℝ => (j : ℝ) * t) := continuous_const.mul continuous_id
   obtain ⟨hcos, hsin⟩ := p653_l45 hu j
   exact ⟨(Chapter09.theorem_9_26 (neg_lt_self pi_pos)
-      (fun n => ((p653_l26 a b n).mul hc.cos).continuousOn) hcos).2,
+      (fun n => ((p653_l26 a b n).mul (Real.continuous_cos.comp hc)).continuousOn) hcos).2,
     (Chapter09.theorem_9_26 (neg_lt_self pi_pos)
-      (fun n => ((p653_l26 a b n).mul hc.sin).continuousOn) hsin).2⟩
+      (fun n => ((p653_l26 a b n).mul (Real.continuous_sin.comp hc)).continuousOn) hsin).2⟩
 
 abbrev UniformTrigonometricLimitCommutesWithModeIntegrals := @p653_l47
 

@@ -48,7 +48,7 @@ abbrev EverySineDerivativeHasSineOrCosineMagnitude := p642_l12
 theorem p642_l13 (n : ℕ) (x : ℝ) :
     |TaylorRemainder Real.sin n 0 x| ≤ |x| ^ (n + 1) / ((n + 1).factorial : ℝ) := by
   obtain ⟨z, _, he⟩ := p642_l08 n x
-  rw [he, abs_mul, abs_div, abs_pow, abs_of_nonneg (Nat.cast_nonneg _), div_mul_eq_mul_div]
+  rw [he, abs_mul, abs_div, abs_pow, abs_of_nonneg (show (0 : ℝ) ≤ ((n + 1).factorial : ℝ) by positivity), div_mul_eq_mul_div]
   exact div_le_div_of_nonneg_right
     (mul_le_of_le_one_left (by positivity) (p642_l12 _ z).2) (by positivity)
 

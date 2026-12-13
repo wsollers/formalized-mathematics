@@ -37,11 +37,11 @@ abbrev NoAnalyticExtensionThroughTheGeometricPole := @p643_l06
 private theorem signedSquare (x : ℝ) :
     HasDerivAt (fun y : ℝ => y * |y|) (2 * |x|) x := by
   rcases lt_trichotomy x 0 with h | rfl | h
-  · convert (hasDerivAt_id' x).mul (hasDerivAt_abs_neg h) using 1
+  · apply ((hasDerivAt_id' x).fun_mul (hasDerivAt_abs_neg h)).congr_deriv
     rw [abs_of_neg h]
     ring
   · simpa using Chapter07.exercise_7_2_3_a
-  · convert (hasDerivAt_id' x).mul (hasDerivAt_abs_pos h) using 1
+  · apply ((hasDerivAt_id' x).fun_mul (hasDerivAt_abs_pos h)).congr_deriv
     rw [abs_of_pos h]
     ring
 
@@ -56,7 +56,7 @@ theorem p643_l07 :
     simpa only [f, Real.rpow_ofNat, mul_assoc, mul_comm, mul_left_comm] using hd
   have h₂ (x : ℝ) : HasDerivAt (deriv f) (6 * |x|) x := by
     rw [show deriv f = fun y => 3 * (y * |y|) from funext fun y => (h₁ y).deriv]
-    convert (signedSquare x).const_mul 3 using 1
+    apply ((signedSquare x).const_mul 3).congr_deriv
     ring
   have h₃ : ¬ DifferentiableAt ℝ (deriv (deriv f)) 0 := by
     rw [show deriv (deriv f) = fun y => 6 * |y| from funext fun y => (h₂ y).deriv]

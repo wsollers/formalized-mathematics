@@ -23,7 +23,7 @@ theorem p658_l04 (hc : Continuous f) (hp : Function.Periodic f (2 * π))
       ∫ t in (0 : ℝ)..π, (v t - 2 * f x) * FejerKernel n t := by
     simp_rw [show ∀ t, (v t - 2 * f x) * FejerKernel n t =
       v t * FejerKernel n t - 2 * f x * FejerKernel n t from fun t => sub_mul _ _ _]
-    rw [intervalIntegral.integral_sub ((hv.mul (fejerContinuous n)).intervalIntegrable _ _)
+    rw [intervalIntegral.integral_sub (f := fun t => v t * FejerKernel n t) (g := fun t => 2 * f x * FejerKernel n t) ((hv.mul (fejerContinuous n)).intervalIntegrable _ _)
       ((continuous_const.mul (fejerContinuous n)).intervalIntegrable _ _),
       intervalIntegral.integral_const_mul, fejerMass, fejerIntegral hc hp]
     change π * (1 / π * (∫ t in (0 : ℝ)..π, v t * FejerKernel n t) - f x) = _
@@ -38,6 +38,7 @@ theorem p658_l04 (hc : Continuous f) (hp : Function.Periodic f (2 * π))
     _ = _ := by
       apply intervalIntegral.integral_congr
       intro t _
+      dsimp only
       rw [abs_mul, abs_of_nonneg (fejerNonneg n t)]
 
 abbrev FourierMeanErrorBySymmetricIncrements := @p658_l04
@@ -79,6 +80,7 @@ theorem p658_l30 (hc : Continuous f) (hp : Function.Periodic f (2 * π)) :
     (hc.comp (continuous_const.sub continuous_id))).sub continuous_const
   have hi := (hu.abs.mul (fejerContinuous n)).intervalIntegrable (μ := volume)
   have he := p658_l04 hc hp n x
+  change π * |FejerMean f n x - f x| ≤ ∫ t in (0 : ℝ)..π, ((fun t => |u t|) * FejerKernel n) t at he
   rw [← intervalIntegral.integral_add_adjacent_intervals (hi 0 δ) (hi δ π)] at he
   have h₁ := p658_l16 n hu hd.le hdπ.le hε.le (fun t h => (hs x t h).le)
   have h₂ := (farBound hc hM hd hdπ.le n x).trans_lt (hN n hn)
@@ -97,7 +99,7 @@ private theorem partialEq {g : ℝ → ℝ} (he : EqOn g f (Icc (-π) π)) :
       (∫ t in -π..π, g t * w t) = ∫ t in -π..π, f t * w t := by
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le (neg_lt_self pi_pos).le]
-    exact fun t ht => by rw [he ht]
+    exact fun t ht => by dsimp only; rw [he ht]
   have ha : CosineCoeff g = CosineCoeff f :=
     funext fun j => congrArg ((1 / π) * ·) (h fun t => cos (j * t))
   have hb : SineCoeff g = SineCoeff f :=

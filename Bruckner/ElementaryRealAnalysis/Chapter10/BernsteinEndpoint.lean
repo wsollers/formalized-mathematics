@@ -44,8 +44,8 @@ private theorem jetDerivLeft (k : ℕ) {x : ℝ} (hx : x < 0) :
     HasDerivAt (jet k) (jet (k + 1) x) x := by
   refine hasDerivAt_tsum_of_isPreconnected (g := summand k) (g' := summand (k + 1))
     (majorant (k + 1)) isOpen_Iio isPreconnected_Iio ?_
-    (fun n y hy => dominated _ n y (le_of_lt hy)) (show x ∈ Iio (0 : ℝ) from hx)
-    (.of_norm_bounded (majorant k) (fun n => dominated k n x hx.le)) hx
+    (fun n y hy => dominated _ n y (mem_Iic.mpr (mem_Iio.mp hy).le)) (show x ∈ Iio (0 : ℝ) from hx)
+    (.of_norm_bounded (majorant k) (fun n => dominated k n x (mem_Iic.mpr hx.le))) hx
   intro n y _
   have h := (((hasDerivAt_id' y).const_mul ((n : ℝ) ^ 2)).const_add (-(n : ℝ))).exp
   refine (h.const_mul (((n : ℝ) ^ 2) ^ k)).congr_deriv ?_
@@ -93,8 +93,8 @@ private theorem noExtension : ¬ AnalyticWithinAt ℝ (jet 0) (Iic 0) 0 := by
     have hsum : HasSum (fun k : ℕ => Real.exp (-(n : ℝ)) *
         (((n : ℝ) ^ 2 * y) ^ k / (k.factorial : ℝ)))
         (Real.exp (-(n : ℝ) + (n : ℝ) ^ 2 * y)) := by
-      rw [Real.exp_add, Real.exp_eq_exp_ℝ]
-      exact (NormedSpace.expSeries_div_hasSum_exp _).mul_left _
+      rw [Real.exp_add, congrFun Real.exp_eq_exp_ℝ ((n : ℝ) ^ 2 * y)]
+      exact (NormedSpace.expSeries_div_hasSum_exp ((n : ℝ) ^ 2 * y)).mul_left (Real.exp (-(n : ℝ)))
     refine hasSum_le (fun k => ?_) hsum hs
     have hterm : summand k n 0 ≤ jet k 0 :=
       (majorant k).le_tsum n (fun i _ => by unfold summand; positivity)

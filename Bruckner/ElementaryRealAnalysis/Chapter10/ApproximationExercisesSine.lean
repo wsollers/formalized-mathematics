@@ -85,7 +85,7 @@ private theorem rescaledSineMoment {f G : ℝ → ℝ}
   have hneg := intervalIntegral.integral_comp_neg (a := 0) (b := π) u
   rw [hu, neg_zero, hhalf] at hneg
   have hs : Continuous (fun t : ℝ => (n : ℝ) * t) := continuous_const.mul continuous_id
-  have hc' : ContinuousOn u (Icc (-π) π) := hc.mul hs.sin.continuousOn
+  have hc' : ContinuousOn u (Icc (-π) π) := hc.mul (Real.continuous_sin.comp hs).continuousOn
   have hl : IntervalIntegrable u volume (-π) 0 :=
     (hc'.mono (Icc_subset_Icc le_rfl pi_pos.le)).intervalIntegrable_of_Icc
       (neg_nonpos.mpr pi_pos.le)
@@ -101,7 +101,7 @@ private theorem weightedCosineCoefficient {G : ℝ → ℝ}
     CosineCoeff (fun t => G t * sin t) j = 0 := by
   have hi (n : ℕ) : IntervalIntegrable (fun t => G t * sin (n * t)) volume (-π) π := by
     have h : Continuous (fun t : ℝ => (n : ℝ) * t) := continuous_const.mul continuous_id
-    exact (hc.mul h.sin.continuousOn).intervalIntegrable_of_Icc (neg_lt_self pi_pos).le
+    exact (hc.mul (Real.continuous_sin.comp h).continuousOn).intervalIntegrable_of_Icc (neg_lt_self pi_pos).le
   change (1 / π) * (∫ t in -π..π, G t * sin t * cos (j * t)) = 0
   apply mul_eq_zero_of_right
   cases j with
@@ -116,6 +116,7 @@ private theorem weightedCosineCoefficient {G : ℝ → ℝ}
           simp only [Nat.cast_succ]; ring
         have h₂ : ((n.succ.succ : ℝ) * t + (n : ℝ) * t) / 2 = (n.succ : ℝ) * t := by
           simp only [Nat.cast_succ]; ring
+        dsimp only
         rw [← mul_sub, sin_sub_sin, h₁, h₂]
         ring
       _ = 0 := by

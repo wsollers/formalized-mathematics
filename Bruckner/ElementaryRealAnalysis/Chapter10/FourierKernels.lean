@@ -31,7 +31,7 @@ theorem exercise_10_8_6_a (n : ℕ) :
   · unfold DirichletKernel p659_l09
     exact continuous_const.add (continuous_finsetSum
       (f := fun (k : ℕ) (t : ℝ) => cos (((k : ℝ) + 1) * t)) (Finset.range n) fun k _ =>
-      (continuous_const.mul continuous_id).cos)
+      Real.continuous_cos.comp (continuous_const.mul continuous_id))
   · intro t
     unfold DirichletKernel p659_l09
     congr 1
@@ -53,7 +53,7 @@ private theorem dirichletIntegral (n : ℕ) (a : ℝ) (ha : ∀ k : ℕ, sin (k 
     simp [DirichletKernel, p659_l09, intervalIntegral.integral_const, smul_eq_mul] <;> ring
   | succ n ih =>
     have hc : Continuous (fun t : ℝ => cos (((n : ℝ) + 1) * t)) :=
-      (continuous_const.mul continuous_id).cos
+      Real.continuous_cos.comp (continuous_const.mul continuous_id)
     have hn : (n : ℝ) + 1 ≠ 0 := by positivity
     rw [show DirichletKernel (n + 1) = fun t =>
       DirichletKernel n t + cos (((n : ℝ) + 1) * t) from funext (dirichletSucc n)]
