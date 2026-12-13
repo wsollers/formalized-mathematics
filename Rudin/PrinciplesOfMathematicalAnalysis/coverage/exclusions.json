@@ -14423,5 +14423,2801 @@
     "covered_by": [
       "P128L049.exercise_5_29"
     ]
+  },
+  "P129L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P129L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P129L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P129L012": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P129L014": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P129L017": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P129L019": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L006": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L012": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L014": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L016": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L019": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L021": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L025": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L032": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L035": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L038": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L040": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P130L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P129L014.definition_6_1"
+    ]
+  },
+  "P131L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P131L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L007": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L012": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L014": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L016": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L018": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L021": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L028": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L030": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L032": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L035": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L038": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L045": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P131L050": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L006": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L015": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L018": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L021": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P131L003.definition_6_2"
+    ]
+  },
+  "P132L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P132L026.definition_6_3"
+    ]
+  },
+  "P132L028": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P132L026.definition_6_3"
+    ]
+  },
+  "P132L031": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P132L031.theorem_6_4"
+    ]
+  },
+  "P132L033": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P132L031.theorem_6_4"
+    ]
+  },
+  "P132L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P132L031.theorem_6_4"
+    ]
+  },
+  "P132L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P132L031.theorem_6_4"
+    ]
+  },
+  "P132L045": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P132L031.theorem_6_4"
+    ]
+  },
+  "P132L051": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P132L031.theorem_6_4"
+    ]
+  },
+  "P133L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P133L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L003.theorem_6_5"
+    ]
+  },
+  "P133L005": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L003.theorem_6_5"
+    ]
+  },
+  "P133L008": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L003.theorem_6_5"
+    ]
+  },
+  "P133L010": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L003.theorem_6_5"
+    ]
+  },
+  "P133L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L003.theorem_6_5"
+    ]
+  },
+  "P133L017": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P133L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P133L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P133L028": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P133L030": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P133L033": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P133L035": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P133L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P134L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P134L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P134L006": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P134L008": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P133L017.theorem_6_6"
+    ]
+  },
+  "P134L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P134L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L013.theorem_6_7"
+    ]
+  },
+  "P134L016": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L013.theorem_6_7"
+    ]
+  },
+  "P134L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L013.theorem_6_7"
+    ]
+  },
+  "P134L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L013.theorem_6_7"
+    ]
+  },
+  "P134L027": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L013.theorem_6_7"
+    ]
+  },
+  "P134L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L013.theorem_6_7"
+    ]
+  },
+  "P134L031": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L013.theorem_6_7"
+    ]
+  },
+  "P134L033": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L013.theorem_6_7"
+    ]
+  },
+  "P134L038": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P134L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P134L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P134L046": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P135L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P135L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P135L008": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P135L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P135L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P135L015": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P135L017": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P134L038.theorem_6_8"
+    ]
+  },
+  "P135L019": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L019.theorem_6_9"
+    ]
+  },
+  "P135L022": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L019.theorem_6_9"
+    ]
+  },
+  "P135L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L019.theorem_6_9"
+    ]
+  },
+  "P135L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L019.theorem_6_9"
+    ]
+  },
+  "P135L031": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L019.theorem_6_9"
+    ]
+  },
+  "P135L035": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L019.theorem_6_9"
+    ]
+  },
+  "P135L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L019.theorem_6_9"
+    ]
+  },
+  "P135L042": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L019.theorem_6_9"
+    ]
+  },
+  "P135L044": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L044.theorem_6_10"
+    ]
+  },
+  "P135L048": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L044.theorem_6_10"
+    ]
+  },
+  "P136L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L044.theorem_6_10"
+    ]
+  },
+  "P136L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L044.theorem_6_10"
+    ]
+  },
+  "P136L007": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L044.theorem_6_10"
+    ]
+  },
+  "P136L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L044.theorem_6_10"
+    ]
+  },
+  "P136L014": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L044.theorem_6_10"
+    ]
+  },
+  "P136L016": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P135L044.theorem_6_10",
+      "P136L017.common_jump"
+    ]
+  },
+  "P136L019": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L017.common_jump"
+    ]
+  },
+  "P136L021": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L023": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L025": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L027": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L031": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L035": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L038": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L040": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L044": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L046": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L049": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L051": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L053": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L055": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L057": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L059": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11"
+    ]
+  },
+  "P136L061": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L021.theorem_6_11",
+      "P136L062.even_powers"
+    ]
+  },
+  "P136L064": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P136L062.even_powers"
+    ]
+  },
+  "P137L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P137L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P137L005": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L007": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L015": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L017": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L022": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L032": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L039": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L045": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L047": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L049": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L052": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P137L055": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L005": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L007": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L010": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L012": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L015": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L022": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P137L005.theorem_6_12"
+    ]
+  },
+  "P138L031": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P138L031.theorem_6_13"
+    ]
+  },
+  "P138L034": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P138L031.theorem_6_13"
+    ]
+  },
+  "P138L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P138L031.theorem_6_13"
+    ]
+  },
+  "P138L040": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P138L031.theorem_6_13"
+    ]
+  },
+  "P138L042": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P138L031.theorem_6_13"
+    ]
+  },
+  "P138L047": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P138L031.theorem_6_13"
+    ]
+  },
+  "P138L049": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P138L031.theorem_6_13"
+    ]
+  },
+  "P138L051": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P138L031.theorem_6_13"
+    ]
+  },
+  "P138L053": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P138L053.definition_6_14"
+    ]
+  },
+  "P138L055": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P138L053.definition_6_14"
+    ]
+  },
+  "P139L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P139L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L003.theorem_6_15"
+    ]
+  },
+  "P139L006": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L003.theorem_6_15"
+    ]
+  },
+  "P139L008": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L003.theorem_6_15"
+    ]
+  },
+  "P139L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L003.theorem_6_15"
+    ]
+  },
+  "P139L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L003.theorem_6_15"
+    ]
+  },
+  "P139L016": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P139L019": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P139L023": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P139L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P139L030": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P139L032": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P139L035": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P139L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P139L039": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P139L044": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P139L046": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P140L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P140L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P140L006": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P140L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P139L016.theorem_6_16"
+    ]
+  },
+  "P140L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P140L015": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P140L017": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P140L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P140L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P140L028": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P140L030": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P140L033": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P140L038": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P140L042": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P141L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P141L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P141L006": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P141L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P141L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P140L011.theorem_6_17"
+    ]
+  },
+  "P141L016": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L023": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L028": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L030": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L032": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L035": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L038": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L046": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L016.remark_6_18"
+    ]
+  },
+  "P141L048": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P141L052": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L005": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L007": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L018": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L032": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P141L048.theorem_6_19"
+    ]
+  },
+  "P142L034": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P142L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P142L039": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P142L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P142L044": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P142L046": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P142L049": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P142L051": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P143L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P143L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P143L007": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P143L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P143L016": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P143L018": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P143L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P143L022": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P142L037.theorem_6_20"
+    ]
+  },
+  "P143L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P143L024.theorem_6_21"
+    ]
+  },
+  "P143L027": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P143L024.theorem_6_21"
+    ]
+  },
+  "P143L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P143L024.theorem_6_21"
+    ]
+  },
+  "P143L033": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P143L024.theorem_6_21"
+    ]
+  },
+  "P143L038": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P143L024.theorem_6_21"
+    ]
+  },
+  "P143L040": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P143L024.theorem_6_21"
+    ]
+  },
+  "P143L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P143L024.theorem_6_21"
+    ]
+  },
+  "P143L045": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P143L045.theorem_6_22"
+    ]
+  },
+  "P143L048": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P143L045.theorem_6_22"
+    ]
+  },
+  "P143L050": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P143L045.theorem_6_22"
+    ]
+  },
+  "P144L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P144L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P144L005": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L005.definition_6_23"
+    ]
+  },
+  "P144L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L005.definition_6_23"
+    ]
+  },
+  "P144L012": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L005.definition_6_23"
+    ]
+  },
+  "P144L014": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L014.vector_rules"
+    ]
+  },
+  "P144L019": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L019.theorem_6_24"
+    ]
+  },
+  "P144L023": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P144L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L026.theorem_6_25"
+    ]
+  },
+  "P144L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L026.theorem_6_25"
+    ]
+  },
+  "P144L032": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L026.theorem_6_25"
+    ]
+  },
+  "P144L034": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L026.theorem_6_25"
+    ]
+  },
+  "P144L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L026.theorem_6_25"
+    ]
+  },
+  "P144L042": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L026.theorem_6_25"
+    ]
+  },
+  "P144L045": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L026.theorem_6_25"
+    ]
+  },
+  "P145L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L026.theorem_6_25"
+    ]
+  },
+  "P145L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L026.theorem_6_25"
+    ]
+  },
+  "P145L006": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P144L026.theorem_6_25"
+    ]
+  },
+  "P145L008": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P145L010": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P145L015": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P145L015.definition_6_26"
+    ]
+  },
+  "P145L019": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P145L015.definition_6_26"
+    ]
+  },
+  "P145L022": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P145L015.definition_6_26"
+    ]
+  },
+  "P145L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P145L015.definition_6_26"
+    ]
+  },
+  "P145L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P145L015.definition_6_26"
+    ]
+  },
+  "P145L031": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P145L015.definition_6_26"
+    ]
+  },
+  "P145L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P145L015.definition_6_26"
+    ]
+  },
+  "P145L039": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P145L015.definition_6_26"
+    ]
+  },
+  "P145L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P145L015.definition_6_26"
+    ]
+  },
+  "P145L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P145L015.definition_6_26"
+    ]
+  },
+  "P146L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P146L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L005": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L007": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L015": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L019": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L021": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L027": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L031": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L034": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L039": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L045": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L047": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L049": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L051": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L053": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L055": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L058": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P146L060": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P146L003.theorem_6_27"
+    ]
+  },
+  "P147L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P147L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P147L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P147L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P147L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P147L011": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P147L013": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L013.exercise_6_1"
+    ]
+  },
+  "P147L016": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L016.exercise_6_2"
+    ]
+  },
+  "P147L018": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L016.exercise_6_2"
+    ]
+  },
+  "P147L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L020.exercise_6_3"
+    ]
+  },
+  "P147L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L020.exercise_6_3"
+    ]
+  },
+  "P147L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L020.exercise_6_3"
+    ]
+  },
+  "P147L028": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L020.exercise_6_3"
+    ]
+  },
+  "P147L032": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L020.exercise_6_3"
+    ]
+  },
+  "P147L034": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L034.exercise_6_4"
+    ]
+  },
+  "P147L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L037.exercise_6_5"
+    ]
+  },
+  "P147L039": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L037.exercise_6_5"
+    ]
+  },
+  "P147L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L041.exercise_6_6"
+    ]
+  },
+  "P147L046": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L046.exercise_6_7"
+    ]
+  },
+  "P147L048": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L046.exercise_6_7"
+    ]
+  },
+  "P147L051": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L046.exercise_6_7"
+    ]
+  },
+  "P147L055": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L046.exercise_6_7"
+    ]
+  },
+  "P147L058": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L058.exercise_6_8"
+    ]
+  },
+  "P147L060": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L058.exercise_6_8"
+    ]
+  },
+  "P147L062": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L058.exercise_6_8"
+    ]
+  },
+  "P148L001": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L058.exercise_6_8"
+    ]
+  },
+  "P148L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L058.exercise_6_8"
+    ]
+  },
+  "P148L005": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L058.exercise_6_8"
+    ]
+  },
+  "P148L007": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L058.exercise_6_8"
+    ]
+  },
+  "P148L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P147L058.exercise_6_8",
+      "P148L012.exercise_6_9"
+    ]
+  },
+  "P148L015": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L012.exercise_6_9"
+    ]
+  },
+  "P148L017": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L012.exercise_6_9"
+    ]
+  },
+  "P148L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L012.exercise_6_9",
+      "P148L021.exercise_6_10"
+    ]
+  },
+  "P148L023": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L021.exercise_6_10"
+    ]
+  },
+  "P148L030": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L021.exercise_6_10"
+    ]
+  },
+  "P148L033": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L021.exercise_6_10"
+    ]
+  },
+  "P148L035": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L021.exercise_6_10"
+    ]
+  },
+  "P148L039": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L021.exercise_6_10"
+    ]
+  },
+  "P148L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L021.exercise_6_10"
+    ]
+  },
+  "P148L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L021.exercise_6_10"
+    ]
+  },
+  "P148L046": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P148L021.exercise_6_10"
+    ]
+  },
+  "P148L049": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P149L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P149L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L003.exercise_6_11"
+    ]
+  },
+  "P149L005": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L003.exercise_6_11"
+    ]
+  },
+  "P149L007": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L003.exercise_6_11"
+    ]
+  },
+  "P149L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L003.exercise_6_11"
+    ]
+  },
+  "P149L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L003.exercise_6_11",
+      "P149L012.exercise_6_12"
+    ]
+  },
+  "P149L017": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L012.exercise_6_12"
+    ]
+  },
+  "P149L019": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L012.exercise_6_12"
+    ]
+  },
+  "P149L022": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L012.exercise_6_12"
+    ]
+  },
+  "P149L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L012.exercise_6_12",
+      "P149L025.exercise_6_13"
+    ]
+  },
+  "P149L027": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L025.exercise_6_13"
+    ]
+  },
+  "P149L029": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L025.exercise_6_13"
+    ]
+  },
+  "P149L032": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L025.exercise_6_13"
+    ]
+  },
+  "P149L034": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L025.exercise_6_13"
+    ]
+  },
+  "P149L036": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L025.exercise_6_13"
+    ]
+  },
+  "P149L038": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L025.exercise_6_13"
+    ]
+  },
+  "P149L041": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L025.exercise_6_13"
+    ]
+  },
+  "P149L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L025.exercise_6_13"
+    ]
+  },
+  "P149L046": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L025.exercise_6_13",
+      "P149L047.exercise_6_14"
+    ]
+  },
+  "P149L049": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L047.exercise_6_14"
+    ]
+  },
+  "P149L052": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L047.exercise_6_14"
+    ]
+  },
+  "P149L057": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P149L047.exercise_6_14"
+    ]
+  },
+  "P150L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P150L003": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P150L005": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P150L007": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P150L009": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P150L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L011.exercise_6_15"
+    ]
+  },
+  "P150L014": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L011.exercise_6_15"
+    ]
+  },
+  "P150L018": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L011.exercise_6_15",
+      "P150L021.exercise_6_16"
+    ]
+  },
+  "P150L023": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L021.exercise_6_16"
+    ]
+  },
+  "P150L026": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L021.exercise_6_16"
+    ]
+  },
+  "P150L028": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L021.exercise_6_16"
+    ]
+  },
+  "P150L031": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L021.exercise_6_16"
+    ]
+  },
+  "P150L034": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L021.exercise_6_16"
+    ]
+  },
+  "P150L036": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L021.exercise_6_16"
+    ]
+  },
+  "P150L038": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L021.exercise_6_16",
+      "P150L040.exercise_6_17"
+    ]
+  },
+  "P150L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L040.exercise_6_17"
+    ]
+  },
+  "P150L045": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L040.exercise_6_17"
+    ]
+  },
+  "P150L048": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L040.exercise_6_17"
+    ]
+  },
+  "P150L050": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L050.exercise_6_18"
+    ]
+  },
+  "P150L053": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P150L050.exercise_6_18"
+    ]
+  },
+  "P151L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P151L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P151L003.exercise_6_19"
+    ]
   }
 }

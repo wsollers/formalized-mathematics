@@ -86,3 +86,8 @@ RootIteration, NewtonStep, NewtonConvergence and CubeRoot cover Exercises
 22–25. InitialValues, DelayedSolutions and DifferentialSystems cover
 Exercises 26–29. The two disputed originals stay inventoried even when
 the chapter builds successfully.
+
+Chapter 6 uses `Chapter06/build.ps1` and `Chapter06/build.sh`. Partitions,
+DarbouxBounds, Refinement, DarbouxOrder and Criterion cover 6.1–6.7.
+FinePartitions, MonotoneIntegrands, GapSubdivision, FiniteExceptions,
+CommonJump and Composition cover 6.8–6.11 and the adjacent examples.

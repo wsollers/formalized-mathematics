@@ -623,3 +623,37 @@ the maximum norm on finite tuples. For order n+1, the state contains
 the derivatives from zero through n. The last component uses the given
 forcing term minus the finite sum of coefficient products. A common
 forcing term cancels in the uniqueness proof.
+
+## Chapter 6 — The Riemann–Stieltjes integral
+
+The source defines integrability by equality of upper and lower Darboux
+integrals. Mathlib's Stieltjes measure is useful for measure integration,
+but changing to a measure integral alone would lose the closed-cell
+oscillation test. In particular, the placement of a jump and the value
+at the jump matter. This chapter uses Mathlib's conditional completeness
+of the reals, compactness, continuity and order results directly.
+
+A partition is encoded by a finite list of cuts with implicit endpoints.
+CellSum starts with the supplied cell cost and splits at interior cuts.
+The two recursive calls only consider cuts inside their own subinterval.
+For the costs used here repeated vertices have zero cost. Extraneous
+cuts are ignored. CutOrderAndMultiplicityIrrelevant proves equality for
+lists specifying the same interior vertices. Appending lists realizes
+union, and AdditivityAtExistingCut permits subdivision. The one-cell
+partition is the empty list. On a singleton interval its weight is zero.
+
+CellSup and CellInf use the image of the entire closed cell. UpperIntegral
+and LowerIntegral use the infimum and supremum over all cut lists.
+RSIntegrable includes ordered endpoints, a nondecreasing integrator and
+bounded integrand. RSIntegral selects the lower value, used as a common
+value only under integrability. The ordinary case uses the identity
+integrator. Tags depend on the endpoints of a cell. Any choice on a given
+partition extends to other cells by choosing their left endpoint.
+
+For 6.9 the equal-increment construction is proved separately. The gap
+proof uses uniform continuity of the integrator and telescoping variation
+of a monotone integrand. For 6.10 finite induction isolates one exceptional
+point at a time, allowing a one-sided neighborhood at either endpoint.
+For 6.11 a single affine oscillation bound combines the two groups of
+cells in the text. The common-jump counterexample uses a sign step as
+both integrand and integrator.

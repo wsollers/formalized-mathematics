@@ -1,10 +1,9 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-12. Reviewed through the end of Chapter 5, including all
-29 exercises. The chapter has 119 verified source declarations and 24
-verified supporting declarations. Two printed originals remain disputed,
-with separately checked interpretations or corrections. Fourteen earlier
-disputed originals remain open. Full-book completion is pending.
+Updated 2026-12-12. Reviewed all 23 Chapter 6 pages and all 19 exercises.
+Verified through 6.11, including the common-jump and even-power examples.
+Thirty-six Chapter 6 entries remain pending. Sixteen earlier disputed
+originals remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -17,27 +16,28 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 128 (PDF 1–128) |
+| Fully image-audited pages | 151 (PDF 1–151) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,228 |
+| Verified source declarations | 1,266 |
 | Inventoried disputed source statements | 16 |
-| Total inventoried unverified source entries | 16 (all disputed) |
-| Direct aliases checked | 1,533 |
-| Verified supporting declarations counted separately | 305 |
+| Total inventoried unverified source entries | 52 (16 disputed, 36 pending) |
+| Direct aliases checked | 1,605 |
+| Verified supporting declarations counted separately | 339 |
+| Chapter 6 verified source / supporting declarations | 38 / 34 |
 | Chapter 5 verified source / supporting declarations | 119 / 24 |
 | Chapter 5 disputed printed originals | 2 |
 | Chapter 4 verified source / supporting declarations | 158 / 20 |
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 3,587 |
-| Reviewed candidate dispositions | 2,065 |
+| Remaining unreviewed OCR paragraph candidates | 3,180 |
+| Reviewed candidate dispositions | 2,472 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,228 verified entries include definitions, examples, identities, claims,
+1,266 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -355,11 +355,20 @@ method. Exercises 26–29 include all delayed square-root solutions and
 uniqueness for systems and higher-order linear equations. The two disputed
 originals are the only unverified Chapter 5 entries.
 
+## Chapter 6
+
+PDF 129–151 covers printed pages 120–142. The reviewed inventory has
+27 numbered sections, three additional claims and 19 exercises before
+subdivision. The first checkpoint covers the definitions, refinement
+inequalities, Darboux gap criterion, tagged sums, continuous and monotone
+integrands, finitely many exceptional points and composition. See
+REPRESENTATION.md for the cut-list encoding and discontinuity conventions.
+
 ## Validation
 
 PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-1,533 declarations, 3,066 constants including aliases. All 17 acceptance regression
+1,605 declarations, 3,210 constants including aliases. All 17 acceptance regression
 tests passed. Strict full-book acceptance returned exit code 1 because the
 later chapters remain unaudited and disputed originals remain open.
 
@@ -371,5 +380,5 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 6, PDF 129. The PDF and OCR remain
-outside Git.
+The next source position is Theorem 6.12, PDF 137 / printed 128.
+The PDF and OCR remain outside Git.

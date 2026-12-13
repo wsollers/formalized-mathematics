@@ -3795,5 +3795,454 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/CubeRoot.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.ExistenceOfRealCubeRoot",
     "purpose": "Existence Of Real Cube Root. Formal statement: theorem helper_cube_root_exists : ∃ u : ℝ → ℝ, ∀ t, u t ^ 3 = t"
+  },
+  {
+    "id": "support.ch06.helper_split",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_split",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Partitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SplitCell",
+    "purpose": "Split Cell. Formal statement: def helper_split (c : ℝ) (W : ℝ → ℝ → ℝ) (x y : ℝ) : ℝ"
+  },
+  {
+    "id": "support.ch06.helper_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_split"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Partitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CellSum",
+    "purpose": "Cell Sum. Formal statement: def helper_sum (P : List ℝ) (W : ℝ → ℝ → ℝ) : ℝ → ℝ → ℝ"
+  },
+  {
+    "id": "support.ch06.helper_cons",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_cons",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Partitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CellSumRecursion",
+    "purpose": "Cell Sum Recursion. Formal statement: theorem helper_cons (c : ℝ) (P : List ℝ) (W : ℝ → ℝ → ℝ) (x y : ℝ) : CellSum (c::P) W x y = if x < c ∧ c < y then CellSum P W x c + CellSum P W c y else CellSum P W x y := rfl"
+  },
+  {
+    "id": "support.ch06.helper_compare",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_compare",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Partitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CompareCellSums",
+    "purpose": "Compare Cell Sums. Formal statement: theorem helper_compare (P : List ℝ) (hab : a ≤ b) (h : ∀ x y, a ≤ x → x ≤ y → y ≤ b → W x y ≤ V x y) : CellSum P W a b ≤ CellSum P V a b"
+  },
+  {
+    "id": "support.ch06.helper_linear",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_linear",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Partitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CellSumLinearity",
+    "purpose": "Cell Sum Linearity. Formal statement: theorem helper_linear (P : List ℝ) (W V : ℝ → ℝ → ℝ) (m M a b : ℝ) : CellSum P (fun x y => m * W x y + M * V x y) a b = m * CellSum P W a b + M * CellSum P V a b"
+  },
+  {
+    "id": "support.ch06.helper_telescoping",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_telescoping",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Partitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.TelescopingIncrements",
+    "purpose": "Telescoping Increments. Formal statement: theorem helper_telescoping (P : List ℝ) (α : ℝ → ℝ) (m a b : ℝ) : CellSum P (fun x y => m * (α y-α x)) a b = m*(α b-α a)"
+  },
+  {
+    "id": "support.ch06.helper_bounded",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_bounded",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Partitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.BoundedOnInterval",
+    "purpose": "Bounded On Interval. Formal statement: def helper_bounded (f : ℝ → ℝ) (a b : ℝ) : Prop"
+  },
+  {
+    "id": "support.ch06.helper_cell_bounds",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_cell_bounds",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DarbouxBounds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CellExtremaBetweenBounds",
+    "purpose": "Cell Extrema Between Bounds. Formal statement: theorem helper_cell_bounds (h : x ≤ y) (l : ∀ t ∈ Icc x y, m ≤ f t) (u : ∀ t ∈ Icc x y, f t ≤ M) : m ≤ CellInf f x y ∧ CellInf f x y ≤ CellSup f x y ∧ CellSup f x y ≤ M"
+  },
+  {
+    "id": "support.ch06.helper_extrema",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_extrema",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DarbouxBounds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ValueBetweenCellExtrema",
+    "purpose": "Value Between Cell Extrema. Formal statement: theorem helper_extrema (B : BoundedOnInterval f a b) (hx : a ≤ x) (hy : y ≤ b) (hz : z ∈ Icc x y) : CellInf f x y ≤ f z ∧ f z ≤ CellSup f x y"
+  },
+  {
+    "id": "support.ch06.helper_cut",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_cut",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Refinement.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AdditivityAtExistingCut",
+    "purpose": "Additivity At Existing Cut. Formal statement: theorem helper_cut (W : ℝ → ℝ → ℝ) (hc : c ∈ P) (ha : a < c) (hb : c < b) : CellSum P W a b = CellSum P W a c + CellSum P W c b"
+  },
+  {
+    "id": "support.ch06.helper_subdivision",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_subdivision",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Refinement.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IncreasesUnderSplitting",
+    "purpose": "Increases Under Splitting. Formal statement: def helper_subdivision (W : ℝ → ℝ → ℝ) (a b : ℝ) : Prop"
+  },
+  {
+    "id": "support.ch06.helper_subdivide",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch06.helper_sum",
+      "support.ch06.helper_subdivision"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_subdivide",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Refinement.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SingleCellRefinementBound",
+    "purpose": "Single Cell Refinement Bound. Formal statement: theorem helper_subdivide (H : IncreasesUnderSplitting W a b) (Q : List ℝ) : W a b ≤ CellSum Q W a b"
+  },
+  {
+    "id": "support.ch06.helper_refine",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch06.helper_cut",
+      "support.ch06.helper_subdivide",
+      "support.ch06.helper_sum",
+      "support.ch06.helper_subdivision"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_refine",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Refinement.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.GeneralRefinementComparison",
+    "purpose": "General Refinement Comparison. Formal statement: theorem helper_refine (H : IncreasesUnderSplitting W a b) (h : ∀ t ∈ P, a < t → t < b → t ∈ Q) : CellSum P W a b ≤ CellSum Q W a b"
+  },
+  {
+    "id": "support.ch06.helper_reorder",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch06.helper_cut",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_reorder",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Refinement.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CutOrderAndMultiplicityIrrelevant",
+    "purpose": "Cut Order And Multiplicity Irrelevant. Formal statement: theorem helper_reorder (W : ℝ → ℝ → ℝ) (h : ∀ t ∈ P, t ∈ Ioo a b → t ∈ Q) (k : ∀ t ∈ Q, t ∈ Ioo a b → t ∈ P) : CellSum P W a b = CellSum Q W a b"
+  },
+  {
+    "id": "support.ch06.helper_weighted_refine",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_bounds",
+      "P132L031.theorem_6_4_difference",
+      "support.ch06.helper_subdivision"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_weighted_refine",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DarbouxOrder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SubdivisionForNestedCellBounds",
+    "purpose": "Subdivision For Nested Cell Bounds. Formal statement: theorem helper_weighted_refine (hα : MonotoneOn α (Icc a b)) (H : ∀ x y u v, a ≤ x → x ≤ u → u ≤ v → v ≤ y → y ≤ b → W x y ≤ W u v) : IncreasesUnderSplitting (fun x y => W x y*(α y-α x)) a b"
+  },
+  {
+    "id": "support.ch06.helper_negative",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_linear",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_negative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DarbouxOrder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.NegatingCellSums",
+    "purpose": "Negating Cell Sums. Formal statement: theorem helper_negative (P : List ℝ) (W : ℝ → ℝ → ℝ) (a b : ℝ) : CellSum P (fun x y => -W x y) a b = -CellSum P W a b"
+  },
+  {
+    "id": "support.ch06.helper_subtract",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_linear",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_subtract",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Criterion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CellSumDifference",
+    "purpose": "Cell Sum Difference. Formal statement: theorem helper_subtract (P : List ℝ) (W V : ℝ → ℝ → ℝ) (a b : ℝ) : CellSum P (fun x y => W x y - V x y) a b = CellSum P W a b - CellSum P V a b"
+  },
+  {
+    "id": "support.ch06.helper_gap",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_subtract",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_gap",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Criterion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SumOfWeightedOscillations",
+    "purpose": "Sum Of Weighted Oscillations. Formal statement: theorem helper_gap (P : List ℝ) (f α : ℝ → ℝ) (a b : ℝ) : UpperSum f α P a b - LowerSum f α P a b = CellSum P (fun x y => (CellSup f x y-CellInf f x y)*(α y-α x)) a b"
+  },
+  {
+    "id": "support.ch06.helper_cell",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_cell",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/FinePartitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.Uncut",
+    "purpose": "Uncut. Formal statement: def helper_cell (P : List ℝ) (x y : ℝ) : Prop"
+  },
+  {
+    "id": "support.ch06.helper_local_compare",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch06.helper_sum",
+      "support.ch06.helper_cell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_local_compare",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/FinePartitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SumComparisonOnUncutCells",
+    "purpose": "Sum Comparison On Uncut Cells. Formal statement: theorem helper_local_compare (hab : a ≤ b) (h : ∀ x y, a ≤ x → x ≤ y → y ≤ b → Uncut P x y → W x y ≤ V x y) : CellSum P W a b ≤ CellSum P V a b"
+  },
+  {
+    "id": "support.ch06.helper_fine",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_fine",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/FinePartitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ArbitrarilyFinePartitions",
+    "purpose": "Arbitrarily Fine Partitions. Formal statement: theorem helper_fine (a b : ℝ) (he : 0 < ε) : ∃ P : List ℝ, ∀ x y, a ≤ x → x ≤ y → y ≤ b → Uncut P x y → y-x < ε"
+  },
+  {
+    "id": "support.ch06.helper_compact_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_compact_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/FinePartitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.BoundednessByCompactness",
+    "purpose": "Boundedness By Compactness. Formal statement: theorem helper_compact_bound (h : ContinuousOn f (Icc a b)) : BoundedOnInterval f a b"
+  },
+  {
+    "id": "support.ch06.helper_oscillation",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_oscillation",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/FinePartitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.OscillationFromPairwiseBounds",
+    "purpose": "Oscillation From Pairwise Bounds. Formal statement: theorem helper_oscillation (B : BoundedOnInterval f a b) (hx : a ≤ x) (l : x ≤ y) (hy : y ≤ b) (h : ∀ u ∈ Icc x y, ∀ v ∈ Icc x y, f u - f v ≤ m) : CellSup f x y - CellInf f x y ≤ m"
+  },
+  {
+    "id": "support.ch06.helper_budget",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_budget",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/FinePartitions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.PositiveErrorBudget",
+    "purpose": "Positive Error Budget. Formal statement: theorem helper_budget (M : ℝ) (he : 0 < ε) : ∃ η > 0, η*M < ε"
+  },
+  {
+    "id": "support.ch06.helper_monotone_gap",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_bounds",
+      "support.ch06.helper_telescoping",
+      "support.ch06.helper_gap",
+      "support.ch06.helper_local_compare",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "support.ch06.helper_cell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_monotone_gap",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/MonotoneIntegrands.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.TelescopingMonotoneGap",
+    "purpose": "Telescoping Monotone Gap. Formal statement: theorem helper_monotone_gap (hab : a ≤ b) (hα : MonotoneOn α (Icc a b)) (H : MonotoneOn g (Icc a b)) (A : ∀ x y, a ≤ x → x ≤ y → y ≤ b → CellSup f x y-CellInf f x y ≤ g y-g x) (T : ∀ x y, a ≤ x → x ≤ y → y ≤ b → Uncut P x y → α y-α x ≤ m) : UpperSum f α P a b - LowerSum f α P a b ≤ m*(g b-g a)"
+  },
+  {
+    "id": "support.ch06.helper_restrict",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_restrict",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/GapSubdivision.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.RestrictBoundToSubinterval",
+    "purpose": "Restrict Bound To Subinterval. Formal statement: theorem helper_restrict (B : BoundedOnInterval f a b) (hx : a ≤ x) (hy : y ≤ b) : BoundedOnInterval f x y"
+  },
+  {
+    "id": "support.ch06.helper_gap_size",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_gap_size",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/GapSubdivision.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.Gap",
+    "purpose": "Gap. Formal statement: def helper_gap_size (f α : ℝ → ℝ) (a b : ℝ) (P : List ℝ)"
+  },
+  {
+    "id": "support.ch06.helper_gap_refine",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P132L031.theorem_6_4",
+      "P132L026.definition_6_3",
+      "support.ch06.helper_bounded",
+      "support.ch06.helper_gap_size"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_gap_refine",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/GapSubdivision.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.GapDecreases",
+    "purpose": "Gap Decreases. Formal statement: theorem helper_gap_refine (hα : MonotoneOn α (Icc a b)) (B : BoundedOnInterval f a b) (R : Refines a b Q P) : Gap f α a b Q ≤ Gap f α a b P"
+  },
+  {
+    "id": "support.ch06.helper_gap_join",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "P132L026.definition_6_3_common",
+      "P133L003.theorem_6_5_cross",
+      "support.ch06.helper_cons",
+      "support.ch06.helper_restrict",
+      "support.ch06.helper_gap_size",
+      "support.ch06.helper_gap_refine",
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_gap_join",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/GapSubdivision.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CombiningDarbouxGaps",
+    "purpose": "Combining Darboux Gaps. Formal statement: theorem helper_gap_join (l : a ≤ c) (r : c ≤ b) (hα : MonotoneOn α (Icc a b)) (B : BoundedOnInterval f a b) (P Q : List ℝ) : ∃ R, Gap f α a b R ≤ Gap f α a c P + Gap f α c b Q"
+  },
+  {
+    "id": "support.ch06.helper_gap_small",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P133L017.theorem_6_6",
+      "P131L003.definition_6_2",
+      "support.ch06.helper_gap_size"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_gap_small",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/GapSubdivision.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SmallGapPartition",
+    "purpose": "Small Gap Partition. Formal statement: theorem helper_gap_small (H : RSIntegrable f α a b) (he : 0 < ε) : ∃ P, Gap f α a b P < ε"
+  },
+  {
+    "id": "support.ch06.helper_short",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_sum_bounds",
+      "support.ch06.helper_gap_size"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_short",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/GapSubdivision.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ExceptionalIntervalGapBound",
+    "purpose": "Exceptional Interval Gap Bound. Formal statement: theorem helper_short (hab : a ≤ b) (hα : MonotoneOn α (Icc a b)) (B : ∀ t ∈ Icc a b, |f t| ≤ M) : Gap f α a b [] ≤ (α b-α a)*(2*M)"
+  },
+  {
+    "id": "support.ch06.helper_near",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_near",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/GapSubdivision.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SmallIntegratorNeighborhood",
+    "purpose": "Small Integrator Neighborhood. Formal statement: theorem helper_near (hc : c ∈ Icc a b) (h : ContinuousWithinAt α (Icc a b) c) (he : 0 < ε) : ∃ l r, a ≤ l ∧ l ≤ c ∧ c ≤ r ∧ r ≤ b ∧ (l = a ∨ l < c) ∧ (r = b ∨ c < r) ∧ α r-α l < ε"
+  },
+  {
+    "id": "support.ch06.helper_range_bounds",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_range_bounds",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Composition.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SymmetricRangeBound",
+    "purpose": "Symmetric Range Bound. Formal statement: theorem helper_range_bounds (B : BoundedOnInterval f a b) : ∃ K : ℝ, MapsTo f (Icc a b) (Icc (-K) K)"
+  },
+  {
+    "id": "support.ch06.helper_continuous_transform",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P136L021.theorem_6_11",
+      "support.ch06.helper_range_bounds",
+      "P131L003.definition_6_2"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_continuous_transform",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Composition.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.GloballyContinuousTransform",
+    "purpose": "Globally Continuous Transform. Formal statement: theorem helper_continuous_transform (H : RSIntegrable f α a b) (C : Continuous g) : RSIntegrable (g ∘ f) α a b"
   }
 ]
