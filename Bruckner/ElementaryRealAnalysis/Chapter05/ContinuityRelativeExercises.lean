@@ -179,7 +179,10 @@ theorem exercise_5_4_20_definition (a b : ℝ) (f : ℝ → ℝ) :
   constructor
   · rintro ⟨M, hM, h⟩
     refine ⟨⟨M, hM.le⟩, hM, ?_⟩
-    simpa only [lipschitzOnWith_iff_dist_le_mul, Real.dist_eq, NNReal.coe_mk] using h
+    rw [lipschitzOnWith_iff_dist_le_mul]
+    intro x hx y hy
+    change dist (f x) (f y) ≤ M * dist x y
+    simpa only [Real.dist_eq] using h x hx y hy
   · rintro ⟨K, hK, h⟩
     refine ⟨K, NNReal.coe_pos.mpr hK, ?_⟩
     simpa only [lipschitzOnWith_iff_dist_le_mul, Real.dist_eq] using h

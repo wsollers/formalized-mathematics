@@ -123,7 +123,7 @@ theorem example_5_51 :
     (¬ ∃ M, IsGreatest ((fun x : ℝ => x) '' Ici 0) M) ∧
     IsLeast ((fun x : ℝ => x) '' Ici 0) 0 := by
   refine ⟨example_5_45.1, ?_, ?_,
-    continuous_id.continuousOn, ?_, ⟨⟨0, le_rfl, rfl⟩, ?_⟩⟩
+    continuous_id.continuousOn, ?_, ⟨⟨0, mem_Ici.mpr le_rfl, rfl⟩, ?_⟩⟩
   · rintro ⟨_, ⟨x, hx, rfl⟩, h⟩
     have hy : x / 2 ∈ Ioo (0 : ℝ) 1 := ⟨half_pos hx.1, (half_lt_self hx.1).trans hx.2⟩
     exact (one_div_lt_one_div_of_lt hy.1 (half_lt_self hx.1)).not_ge

@@ -186,9 +186,9 @@ theorem exercise_5_8_9_closed :
   refine ⟨Real.exp, (Set.univ : Set ℝ), Real.continuous_exp, isClosed_univ, ?_⟩
   rw [image_univ, Real.range_exp]
   intro hc
-  have hz : (0 : ℝ) ∈ closure (Ioi 0) := by rw [closure_Ioi]; exact le_rfl
+  have hz : (0 : ℝ) ∈ closure (Ioi 0) := by rw [closure_Ioi]; exact mem_Ici.mpr le_rfl
   rw [hc.closure_eq] at hz
-  exact lt_irrefl _ hz
+  exact lt_irrefl _ (mem_Ioi.mp hz)
 
 abbrev ExponentialDoesNotPreserveClosedSets := exercise_5_8_9_closed
 

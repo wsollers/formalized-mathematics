@@ -87,7 +87,7 @@ theorem p289_l32 :
   · intro ε y
     have h := @p289_l19 3 y ε
     norm_num at h
-    exact h
+    exact fun hy => h (lt_min_iff.mp hy).1 (lt_min_iff.mp hy).2
   · simpa only [show (3 : ℝ) ^ 2 = 9 by norm_num] using example_5_3 3
 
 abbrev SquareAtThreeWithExplicitRadius := p289_l32

@@ -84,7 +84,6 @@ theorem p330_l31 {x : ℝ} (hx : x ∈ Ioo 0 1) :
     have hs := Real.ofDigits_eq_sum_add_ofDigits (Real.digits x 10) n
     rw [he, h₉, Real.ofDigits_const_last_eq_one 9, mul_one] at hs
     have hf := congrArg (fun y : ℝ => ((10 : ℕ) : ℝ) ^ n * y) hs
-    dsimp only at hf
     rw [mul_add, Real.ofDigits_digits_sum_eq hx', mul_inv_cancel₀ (by positivity)] at hf
     exact (Nat.lt_floor_add_one _).ne hf
   · rintro u ⟨hu, h⟩
@@ -115,11 +114,11 @@ variable {d : ℝ}
 private theorem total_step (hd : d ∈ Icc 0 9) (n : ℕ) :
     total d n ≤ total d (n + 1) ∧ total d (n + 1) ≤ total d n + 9 := by
   have hlo : freePlaces n ≤ freePlaces (n + 1) := by
-    have := Nat.sqrt_succ_le_succ_sqrt n
+    have : Nat.sqrt (n + 1) ≤ Nat.sqrt n + 1 := Nat.sqrt_succ_le_succ_sqrt n
     unfold freePlaces
     omega
   have hhi : freePlaces (n + 1) ≤ freePlaces n + 1 := by
-    have := Nat.sqrt_le_sqrt (Nat.le_succ n)
+    have : Nat.sqrt n ≤ Nat.sqrt (n + 1) := Nat.sqrt_le_sqrt (Nat.le_succ n)
     unfold freePlaces
     omega
   have h : (freePlaces (n + 1) : ℝ) ≤ (freePlaces n : ℝ) + 1 := by exact_mod_cast hhi

@@ -102,7 +102,7 @@ theorem p299_l20 (hx : x ∈ derivedSet E) (f : ℝ → ℝ) :
       ∀ m : ℝ, m < 0 → ∃ δ : ℝ, 0 < δ ∧
         ∀ y ∈ E, y ≠ x → |y - x| < δ → f y ≤ m) := by
   constructor <;>
-    simp only [top_thresholds, bot_thresholds, eventually_near, mem_sdiff, mem_singleton_iff,
+    simp only [top_thresholds, bot_thresholds, eventually_near, Set.mem_sdiff, mem_singleton_iff,
       and_imp]
 
 abbrev BothInfiniteLimitsOnAPuncturedDomain := @p299_l20

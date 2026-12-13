@@ -94,8 +94,7 @@ theorem exercise_5_3_5 (hx : x ∈ derivedSet E) (f : ℝ → ℝ) :
       · simp [hy]
     have hf : 𝓝[E] x = pure x ⊔ 𝓝[E \ {x}] x := by
       rw [← nhdsWithin_insert, hE]
-    rw [hf, limsup_sup_filter, (tendsto_pure_nhds (fun y => (f y : EReal)) x).limsup_eq,
-      sup_eq_max]
+    rw [hf, limsup_sup_filter, (tendsto_pure_nhds (fun y => (f y : EReal)) x).limsup_eq]
   · intro h
     have hE : E \ {x} = E :=
       Subset.antisymm sdiff_subset (fun y hy => ⟨hy, fun e => h ((mem_singleton_iff.mp e) ▸ hy)⟩)

@@ -125,7 +125,7 @@ theorem exercise_5_2_43_b (x : ℝ) :
   · rintro _ ⟨m, rfl⟩
     exact le_add_of_nonneg_left (Nat.cast_nonneg _)
   · intro n hx
-    refine tent ⟨n, rfl⟩ ⟨n + 1, by rw [Nat.cast_succ]; ring⟩ (componentAvoids ?_) hx
+    refine tent ⟨n, rfl⟩ ⟨n + 1, by dsimp only; rw [Nat.cast_succ]; ring⟩ (componentAvoids ?_) hx
     rw [Chapter04.exercise_4_3_19.2]
     exact mem_insert_of_mem _ ⟨n, rfl⟩
   · by_cases hx : x ∈ CountingPoints
@@ -183,7 +183,7 @@ theorem exercise_5_2_43_d (x : ℝ) :
   · exact exteriorRight (mem_insert_of_mem _ ⟨0, by norm_num⟩) (fun _ h => (hc h).2)
   · intro n hx
     have hleft : 1 / ((n : ℝ) + 2) ∈ C := by
-      exact mem_insert_of_mem _ ⟨n + 1, by rw [Nat.cast_succ, add_assoc]; norm_num⟩
+      exact mem_insert_of_mem _ ⟨n + 1, by dsimp only; rw [Nat.cast_succ, add_assoc]; norm_num⟩
     refine tent hleft (mem_insert_of_mem _ ⟨n, rfl⟩) (componentAvoids ?_) hx
     rw [he]
     exact mem_insert_of_mem _ (mem_insert_of_mem _ ⟨n, rfl⟩)

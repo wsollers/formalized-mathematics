@@ -43,10 +43,10 @@ private theorem indicatorLimitCriterion (E : Set ℝ) (l : Filter ℝ) :
   · rintro (h | h)
     · refine ⟨1, tendsto_const_nhds.congr' ?_⟩
       filter_upwards [h] with y hy
-      exact (indicator_of_mem hy _).symm
+      exact (indicator_of_mem hy (fun _ => (1 : ℝ))).symm
     · refine ⟨0, tendsto_const_nhds.congr' ?_⟩
       filter_upwards [h] with y hy
-      exact (indicator_of_notMem (show y ∉ E from hy) _).symm
+      exact (indicator_of_notMem (show y ∉ E from hy) (fun _ => (1 : ℝ))).symm
 
 private theorem twoColors (E : Set ℝ) (hE : ∀ a b : ℝ, a < b →
     (Ioo a b ∩ E).Nonempty ∧ (Ioo a b ∩ Eᶜ).Nonempty) (x : ℝ) :
@@ -93,6 +93,7 @@ theorem exercise_5_2_37 (x : ℝ) :
       rw [if_pos h]
       simp only [h, one_pow]
       exact tendsto_const_nhds
+    change Tendsto (fun n : ℕ => b m ^ (n + 1)) atTop (𝓝 (if b m = 1 then 1 else 0))
     rw [if_neg h]
     have hm : b m < 1 := lt_of_le_of_ne (Real.abs_cos_le_one _) h
     exact (tendsto_pow_atTop_nhds_zero_of_lt_one (abs_nonneg _) hm).comp
@@ -229,7 +230,7 @@ theorem note_112 (x : ℝ) :
     filter_upwards [eventually_gt_atTop i] with n hn
     simp [flip, hn.ne]
   have hu : Tendsto (fun n => e.symm (flip n)) atTop (𝓝 (⟨x, hx⟩ : cantorSet)) := by
-    simpa only [w, Homeomorph.symm_apply_apply] using (e.symm.continuous.tendsto w).comp hf
+    simpa only [Function.comp_def, w, Homeomorph.symm_apply_apply] using (e.symm.continuous.tendsto w).comp hf
   refine ⟨fun n => (e.symm (flip n) : ℝ), v, fun n => ⟨(e.symm (flip n)).property, ?_, hv n⟩,
     (continuous_subtype_val.tendsto _).comp hu, ht⟩
   intro he
@@ -257,9 +258,9 @@ theorem p322_l12 (x : ℝ) :
       tendsto_nhdsWithin_iff.mpr ⟨hv, Eventually.of_forall fun n =>
         show v n ≠ x from fun he => (h n).2.2 (he.symm ▸ hx)⟩
     have h₁ : Tendsto (RealCharacteristic cantorSet ∘ u) atTop (𝓝 1) :=
-      tendsto_const_nhds.congr fun n => (indicator_of_mem (h n).1 _).symm
+      tendsto_const_nhds.congr fun n => (indicator_of_mem (h n).1 (fun _ => (1 : ℝ))).symm
     have h₀ : Tendsto (RealCharacteristic cantorSet ∘ v) atTop (𝓝 0) :=
-      tendsto_const_nhds.congr fun n => (indicator_of_notMem (h n).2.2 _).symm
+      tendsto_const_nhds.congr fun n => (indicator_of_notMem (h n).2.2 (fun _ => (1 : ℝ))).symm
     exact one_ne_zero ((tendsto_nhds_unique h₁ (hL.comp hu')).trans
       (tendsto_nhds_unique (hL.comp hv') h₀))
 

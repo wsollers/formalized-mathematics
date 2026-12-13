@@ -207,7 +207,7 @@ private theorem finiteFrontierUnion (U : Set (Set ℝ)) (hu : U.Finite)
   | @insert I U _ _ ih =>
     rw [sUnion_insert]
     exact ((finiteFrontierInterval _ (h I (mem_insert _ _))).union
-      (ih fun J hj => h J (mem_insert_of_mem _ hj))).subset (frontier_union_subset _ _)
+      (ih fun J hj => h J (mem_insert_of_mem _ hj))).subset ((frontier_union_subset _ _).trans (union_subset_union inter_subset_left inter_subset_right))
 
 theorem p321_l32 {D : Set ℝ} {f : ℝ → ℝ} (h : IsRealStepOn D f) :
     (⋃ b ∈ f '' D, frontier {x ∈ D | f x = b}).Finite ∧
@@ -294,7 +294,8 @@ theorem exercise_5_2_36 {ι : Type*} (P : Finset ι) (a : ι → ℝ) (A : ι �
     have he := (p321_l32 h).2 x (mem_univ _)
     rw [continuousWithinAt_univ, nhdsWithin_univ] at he
     have hc : x ∈ closure {y | f y = f x} := subset_closure rfl
-    simp only [mem_setOf_eq, he, frontier, mem_sdiff, hc, true_and, mem_interior_iff_mem_nhds]
+    change ContinuousAt f x ↔ {y | f y = f x} ∈ 𝓝 x at he
+    simp only [mem_setOf_eq, he, frontier, Set.mem_sdiff, hc, true_and, mem_interior_iff_mem_nhds]
   · intro x hx
     by_contra hn
     apply hx

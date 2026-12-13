@@ -212,7 +212,7 @@ theorem p357_l25_obstruction :
     by_cases he : y = 0
     · subst y
       by_cases hz : z = 0 <;> simp [g, hz]
-    · have hz := (lt_of_le_of_ne hy.1 he.symm).trans_le hyz
+    · have hz := (lt_of_le_of_ne hy.1 (Ne.symm he)).trans_le hyz
       simp [g, he, hz.ne']
   · rw [p285_l11, Icc_sdiff_left]
     exact left_nhdsWithin_Ioc_neBot zero_lt_one

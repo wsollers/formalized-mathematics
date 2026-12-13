@@ -10,7 +10,7 @@ namespace Bruckner.ElementaryRealAnalysis.Chapter05
 open Set Filter
 open scoped Topology
 
-private def gapAt (x y : ℝ) : ℝ := if y = x then 0 else 1
+private noncomputable def gapAt (x y : ℝ) : ℝ := if y = x then 0 else 1
 
 private theorem gapAt_small (x y : ℝ) : |gapAt x y - gapAt x x| < 2 := by
   by_cases h : y = x <;> norm_num [gapAt, h]

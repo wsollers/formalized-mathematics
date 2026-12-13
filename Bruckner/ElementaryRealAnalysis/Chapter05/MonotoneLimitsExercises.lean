@@ -22,17 +22,17 @@ theorem exercise_5_9_10 :
     rw [univ_inter, univ_inter]
     refine ⟨inferInstance, inferInstance, -5, 0, ?_, ?_, by norm_num, by norm_num⟩
     · exact tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun _ hy =>
-        (if_pos (mem_Ioi.mp hy)).symm)
+        (if_pos hy).symm)
     · exact tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun _ hy =>
-        (if_neg (mem_Iio.mp hy).not_gt).symm)
+        (if_neg hy.not_gt).symm)
   · intro x hx
     unfold ContinuousAt
     apply tendsto_const_nhds.congr'
     rcases lt_or_gt_of_ne hx with h | h
     · filter_upwards [gt_mem_nhds h] with y hy
-      simp only [g, if_neg h.not_gt, if_neg (mem_Iio.mp hy).not_gt]
+      simp only [g, if_neg h.not_gt, if_neg hy.not_gt]
     · filter_upwards [lt_mem_nhds h] with y hy
-      simp only [g, if_pos h, if_pos (mem_Ioi.mp hy)]
+      simp only [g, if_pos h, if_pos hy]
 
 abbrev SingleDownwardJumpOfFive := exercise_5_9_10
 

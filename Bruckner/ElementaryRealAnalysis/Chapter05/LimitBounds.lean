@@ -135,7 +135,7 @@ theorem theorem_5_12 (hx : x ∈ derivedSet E) (hf : Tendsto f (𝓝[E \ {x}] x)
 abbrev NonzeroLimitBoundsMagnitudeAwayFromZero := @theorem_5_12
 
 private theorem shrinkingIntervals {u : ℕ → ℝ}
-    (h : ∀ n, u n ∈ Ioo (x - 1 / ((n : ℝ) + 1)) (x + 1 / ((n : ℝ) + 1))) :
+    (h : ∀ n : ℕ, u n ∈ Ioo (x - 1 / ((n : ℝ) + 1)) (x + 1 / ((n : ℝ) + 1))) :
     Tendsto u atTop (𝓝 x) := by
   simp only [← Real.ball_eq_Ioo, Metric.mem_ball] at h
   apply tendsto_iff_dist_tendsto_zero.mpr
@@ -148,8 +148,8 @@ every selected point in the deleted domain. -/
 theorem note_103
     (h : ¬ ∃ c : ℝ, 0 < c ∧ ∃ M : ℝ, ∀ y ∈ E ∩ Ioo (x - c) (x + c), |f y| ≤ M) :
     ∃ u : ℕ → ℝ, (∀ n, u n ∈ E) ∧ (∀ n, u n ≠ x) ∧
-      (∀ n, u n ∈ Ioo (x - 1 / ((n : ℝ) + 1)) (x + 1 / ((n : ℝ) + 1))) ∧
-      (∀ n, (n : ℝ) + 1 < |f (u n)|) ∧ Tendsto u atTop (𝓝 x) := by
+      (∀ n : ℕ, u n ∈ Ioo (x - 1 / ((n : ℝ) + 1)) (x + 1 / ((n : ℝ) + 1))) ∧
+      (∀ n : ℕ, (n : ℝ) + 1 < |f (u n)|) ∧ Tendsto u atTop (𝓝 x) := by
   have pick (n : ℕ) : ∃ y ∈ E, y ≠ x ∧
       y ∈ Ioo (x - 1 / ((n : ℝ) + 1)) (x + 1 / ((n : ℝ) + 1)) ∧
       (n : ℝ) + 1 < |f y| := by
@@ -158,7 +158,7 @@ theorem note_103
     have hb : ¬ ∀ y ∈ E ∩ Ioo (x - r) (x + r), |f y| ≤ max ((n : ℝ) + 1) |f x| :=
       fun hle => h ⟨r, hr, _, hle⟩
     obtain ⟨y, hy⟩ := not_forall.mp hb
-    obtain ⟨⟨hyE, hi⟩, hgt⟩ := not_imp.mp hy
+    obtain ⟨⟨hyE, hi⟩, hgt⟩ := Classical.not_imp.mp hy
     obtain ⟨hn, hx⟩ := max_lt_iff.mp (lt_of_not_ge hgt)
     refine ⟨y, hyE, ?_, hi, hn⟩
     intro he

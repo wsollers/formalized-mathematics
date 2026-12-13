@@ -15,7 +15,7 @@ theorem exercise_5_9_20_a :
     ¬ ∃ f : ℝ → ℝ, StrictMonoOn f (Icc 0 1) ∧
       f '' Icc 0 1 ⊆ range ((↑) : ℚ → ℝ) := by
   rintro ⟨f, hf, hr⟩
-  have hm : MapsTo f (Icc 0 1) (range ((↑) : ℚ → ℝ)) := image_subset_iff.mp hr
+  have hm : MapsTo f (Icc 0 1) (range ((↑) : ℚ → ℝ)) := fun x hx => hr ⟨x, hx, rfl⟩
   have hc := hm.countable_of_injOn hf.injOn (countable_range _)
   obtain ⟨x, hx, hn⟩ := (hc.dense_compl ℝ).inter_open_nonempty (Ioo (0 : ℝ) 1)
     isOpen_Ioo (nonempty_Ioo.mpr zero_lt_one)

@@ -19,7 +19,7 @@ theorem exercise_5_2_12 :
       ¬ ∃ δ : ℝ, 0 < δ ∧ ∀ y ∈ Ioi (0 : ℝ), y ≠ 0 → |y - 0| < δ →
         |g y - 0| < 1 / (2 * |f y| + 1) := by
   refine ⟨fun y => 1 / y, fun y => y, ?_, tendsto_nhdsWithin_of_tendsto_nhds tendsto_id, ?_⟩
-  · rw [p285_l11, sdiff_singleton_eq_self (lt_irrefl (0 : ℝ) : (0 : ℝ) ∉ Ioi 0)]
+  · rw [p285_l11, sdiff_singleton_eq_self (s := Ioi (0 : ℝ)) (lt_irrefl (0 : ℝ))]
     infer_instance
   rintro ⟨δ, hδ, h⟩
   let y := δ / 2

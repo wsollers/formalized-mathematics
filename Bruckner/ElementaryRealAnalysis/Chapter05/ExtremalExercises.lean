@@ -27,7 +27,7 @@ theorem exercise_5_7_1 :
     simp [f, h]
   have h₁ : f 1 = 2 := by
     have h : (1 : ℝ) ∈ RationalPoints := ⟨1, Rat.cast_one⟩
-    simp [f, h]
+    simp only [f, if_pos h, if_neg one_ne_zero, if_true]
   refine ⟨f, ?_, ⟨1, ⟨mem_image_of_mem f (mem_univ _), ?_⟩, ?_⟩,
     ⟨0, ⟨mem_image_of_mem f (mem_univ _), ?_⟩, ?_⟩⟩
   · intro x hc

@@ -18,7 +18,7 @@ theorem p292_l04 (E : Set ℝ) (x : ℝ) :
     x ∈ derivedSet E ↔ ∃ u : ℕ → ℝ, (∀ n, u n ∈ E) ∧ (∀ n, u n ≠ x) ∧
       Tendsto u atTop (𝓝 x) := by
   rw [p285_l11, ← mem_closure_iff_nhdsWithin_neBot, mem_closure_iff_seq_limit]
-  simp only [mem_sdiff, mem_singleton_iff, forall_and, and_assoc]
+  simp only [Set.mem_sdiff, mem_singleton_iff, forall_and, and_assoc]
 
 abbrev AccumulationIffPuncturedSequence := p292_l04
 
@@ -240,8 +240,8 @@ private theorem commonImageLimit (f : ℝ → ℝ)
   have hfin (U : Set ℝ) (hU : U ∈ 𝓝 L) : (S \ (f ⁻¹' U)).Finite := by
     apply (rangeExceptions (u := w) (U := f ⁻¹' U) (hwf.eventually_mem hU)).subset
     exact fun _ hy => ⟨hcover hy.1, hy.2⟩
-  exact ⟨L, tendsto_iff_forall_eventually_mem.mpr fun U hU => avoidExceptions huc huS (hfin U hU),
-    tendsto_iff_forall_eventually_mem.mpr fun U hU => avoidExceptions hvc hvS (hfin U hU)⟩
+  exact ⟨L, tendsto_iff_forall_eventually_mem.mpr fun U hU => avoidExceptions (U := f ⁻¹' U) huc huS (hfin U hU),
+    tendsto_iff_forall_eventually_mem.mpr fun U hU => avoidExceptions (U := f ⁻¹' U) hvc hvS (hfin U hU)⟩
 
 theorem exercise_5_1_19 (hx : x ∈ derivedSet E) (f : ℝ → ℝ) :
     (¬ ∃ L : ℝ, Tendsto f (𝓝[E \ {x}] x) (𝓝 L)) ↔
@@ -388,7 +388,7 @@ theorem exercise_5_1_23 :
       exact hmap ⟨⟨mem_univ _, hneg⟩, hn.ne⟩
   rcases le_or_gt L 0 with hL | hL
   · have h₁ := (both (Iio 1) isOpen_Iio (hL.trans_lt zero_lt_one)).1
-    exact lt_irrefl _ h₁
+    exact lt_irrefl _ (mem_Iio.mp h₁)
   · have h₂ := (both (Ioi 0) isOpen_Ioi hL).2
     exact (show ¬ (0 : ℝ) < -1 by norm_num) h₂
 

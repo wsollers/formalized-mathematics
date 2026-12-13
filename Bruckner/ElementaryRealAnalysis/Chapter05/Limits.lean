@@ -35,7 +35,7 @@ theorem definition_5_1 (hx : x ∈ derivedSet E) (f : ℝ → ℝ) (L : ℝ) :
       ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
         ∀ y ∈ E, y ≠ x → |y - x| < δ → |f y - L| < ε := by
   rw [Metric.tendsto_nhdsWithin_nhds]
-  simp only [mem_sdiff, mem_singleton_iff, Real.dist_eq, and_imp]
+  simp only [Set.mem_sdiff, mem_singleton_iff, Real.dist_eq, and_imp]
 
 abbrev LimitByPuncturedEpsilonDelta := @definition_5_1
 

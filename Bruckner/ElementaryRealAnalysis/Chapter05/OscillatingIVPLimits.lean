@@ -54,6 +54,7 @@ private theorem denseRealLevels :
     apply Quotient.sound
     exact ⟨q, rfl⟩
   refine ⟨(e d).out + q, ⟨by linarith, by linarith⟩, ?_⟩
+  dsimp only
   rw [heq]
   exact Function.leftInverse_invFun e.injective d
 

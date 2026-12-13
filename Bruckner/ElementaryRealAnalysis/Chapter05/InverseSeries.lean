@@ -87,7 +87,7 @@ private theorem inverseColumn {f : ℝ → ℝ} (hm : StrictMonoOn f (Set.Ici 1)
     HasSum (fun n : ℕ => inverseCell (f ((n : ℝ) + 1)) (f x))
       ((⌊x⌋₊ : ℝ) / (f x * (f x + 1))) := by
   have hit (n : ℕ) : f ((n : ℝ) + 1) ≤ f x ↔ n < ⌊x⌋₊ := by
-    have hn : (n : ℝ) + 1 ∈ Set.Ici 1 := le_add_of_nonneg_left (Nat.cast_nonneg n)
+    have hn : (n : ℝ) + 1 ∈ Set.Ici 1 := Set.mem_Ici.mpr (le_add_of_nonneg_left (Nat.cast_nonneg n))
     rw [hm.le_iff_le hn (show x ∈ Set.Ici 1 from hx), ← Nat.succ_le_iff,
       Nat.le_floor_iff (zero_le_one.trans hx), Nat.cast_succ]
   have size : (∑ n ∈ range ⌊x⌋₊, inverseCell (f ((n : ℝ) + 1)) (f x)) =

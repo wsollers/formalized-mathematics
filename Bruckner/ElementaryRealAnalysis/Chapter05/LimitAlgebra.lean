@@ -121,7 +121,7 @@ theorem exercise_5_2_8_d (E F : Set ℝ) (f g : ℝ → ℝ) :
   constructor
   · rintro ⟨hy, z, hz, hu⟩
     refine ⟨hy, fun hzero => ?_⟩
-    have h : z + 1 = z := hu (z + 1) (by rw [← hz, hzero, mul_zero, mul_zero])
+    have h : z + 1 = z := hu (z + 1) (by dsimp only; rw [← hz, hzero, mul_zero, mul_zero])
     linarith
   · rintro ⟨hy, hn⟩
     exact ⟨hy, f y / g y, div_mul_cancel₀ _ hn, fun _ hz => (eq_div_iff hn).mpr hz⟩

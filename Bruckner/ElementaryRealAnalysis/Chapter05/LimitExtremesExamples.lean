@@ -30,8 +30,8 @@ theorem peak_sine (n : ℕ) : Real.sin (peak n) = 1 := by
   rw [peak, Real.sin_add_nat_mul_two_pi, Real.sin_pi_div_two]
 
 theorem fract_sides (n : ℤ) :
-    Tendsto (fun y : ℝ => (Int.fract y : EReal)) (𝓝[>] (n : ℝ)) (𝓝 0) ∧
-    Tendsto (fun y : ℝ => (Int.fract y : EReal)) (𝓝[<] (n : ℝ)) (𝓝 1) := by
+    Tendsto (fun y : ℝ => ((Int.fract y : ℝ) : EReal)) (𝓝[>] (n : ℝ)) (𝓝 0) ∧
+    Tendsto (fun y : ℝ => ((Int.fract y : ℝ) : EReal)) (𝓝[<] (n : ℝ)) (𝓝 1) := by
   have hr : Tendsto (Int.fract : ℝ → ℝ) (𝓝[>] (n : ℝ)) (𝓝 0) :=
     (tendsto_fract_right' (α := ℝ) n).mono_left (nhdsWithin_mono _ Ioi_subset_Ici_self)
   exact ⟨EReal.tendsto_coe.mpr hr, EReal.tendsto_coe.mpr (tendsto_fract_left' (α := ℝ) n)⟩
@@ -130,26 +130,26 @@ theorem exercise_5_3_7 :
   have htop : MapClusterPt ⊤ (𝓝[>] (0 : ℝ)) (fun y => (f y : EReal)) := by
     refine cluster_of_frequent_equality
       (EReal.tendsto_coe_nhds_top_iff.mpr (tendsto_inv_nhdsGT_zero (𝕜 := ℝ))) ?_
-    exact hr.1.mono fun y hy => by simp [f, hy]
+    exact hr.1.mono fun y hy => by simp only [f, if_pos hy]
   have hbot : MapClusterPt ⊥ (𝓝[<] (0 : ℝ)) (fun y => (f y : EReal)) := by
     refine cluster_of_frequent_equality
       (EReal.tendsto_coe_nhds_bot_iff.mpr (tendsto_inv_nhdsLT_zero (𝕜 := ℝ))) ?_
-    exact hl.1.mono fun y hy => by simp [f, hy]
+    exact hl.1.mono fun y hy => by simp only [f, if_pos hy]
   refine ⟨f, le_antisymm ?_ ?_, top_le_iff.mp htop.le_limsup,
     le_bot_iff.mp hbot.liminf_le, le_antisymm ?_ ?_⟩
   · refine liminf_le_of_frequently_le ?_
-    exact (hr.2.and_eventually hp).mono fun y hy => by simp [f, hy.1, hy.2]
+    exact (hr.2.and_eventually hp).mono fun y hy => by simp only [f, if_neg hy.1, if_pos hy.2, EReal.coe_zero, le_refl]
   · refine le_liminf_of_le (h := hp.mono fun y hy => EReal.coe_nonneg.mpr ?_)
     by_cases h : y ∈ Chapter04.RationalPoints
     · simpa only [f, if_pos h] using (inv_pos.mpr hy).le
-    · simp [f, h, hy]
+    · simp only [f, if_neg h, if_pos hy, le_refl]
   · refine limsup_le_of_le (h := hn.mono fun y hy =>
       EReal.coe_le_coe_iff.mpr (show f y ≤ 1 from ?_))
     by_cases h : y ∈ Chapter04.RationalPoints
     · simpa only [f, if_pos h] using (inv_neg''.mpr hy).le.trans zero_le_one
-    · simp [f, h, hy.not_gt]
+    · simp only [f, if_neg h, if_neg hy.not_gt, le_refl]
   · refine le_limsup_of_frequently_le ?_
-    exact (hl.2.and_eventually hn).mono fun y hy => by simp [f, hy.1, hy.2.not_gt]
+    exact (hl.2.and_eventually hn).mono fun y hy => by simp only [f, if_neg hy.1, if_neg hy.2.not_gt, EReal.coe_one, le_refl]
 
 abbrev FourDistinctOneSidedExtremeLimits := exercise_5_3_7
 

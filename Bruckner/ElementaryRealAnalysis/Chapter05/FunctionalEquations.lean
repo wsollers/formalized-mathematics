@@ -35,7 +35,7 @@ abbrev AdditiveContinuityPropagatesFromZero := @exercise_5_10_1
 
 theorem note_143 (h : ∀ x y, f (x + y) = f x + f y) (q : ℚ) :
     f q = (q : ℝ) * f 1 := by
-  simpa only [smul_eq_mul, mul_one] using map_ratCast_smul (additiveMap h) ℝ ℝ q 1
+  simpa only [additiveMap, AddMonoidHom.coe_mk, ZeroHom.coe_mk, smul_eq_mul, mul_one] using map_ratCast_smul (additiveMap h) ℝ ℝ q 1
 
 abbrev AdditiveEquationOnRationals := @note_143
 
@@ -77,8 +77,9 @@ theorem exercise_5_10_3 (h : ∀ x y, f (x + y) = f x * f y) (hc : ContinuousAt 
   have he : f = fun y => f (y - x) * f x := by
     funext y
     rw [← h, sub_add_cancel]
+  have hsub : ContinuousAt (fun y : ℝ => y - x) x := continuousAt_id.sub continuousAt_const
   have ht : ContinuousAt (fun y => f (y - x) * f x) x :=
-    (hz.comp (continuousAt_id.sub continuousAt_const)).mul continuousAt_const
+    (hz.comp (f := fun y : ℝ => y - x) hsub).mul continuousAt_const
   rw [he]
   exact ht
 

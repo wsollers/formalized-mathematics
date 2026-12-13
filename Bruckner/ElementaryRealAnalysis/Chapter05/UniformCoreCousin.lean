@@ -65,6 +65,7 @@ theorem p369_l03 (hp : IntervalPartition a b n x) (hsub : K ⊆ Icc a b)
   have hi' : i + 1 < n := by
     apply lt_of_le_of_ne (Nat.succ_le_of_lt hi)
     intro heq
+    change i + 1 = n at heq
     rw [heq, hp.2.2.1] at ht'
     exact ht'.not_ge (hsub ht).2
   have hmid := hbridge i hi s hs (abs_lt.mpr ⟨by linarith, by linarith⟩)

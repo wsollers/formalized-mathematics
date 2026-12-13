@@ -45,6 +45,7 @@ private theorem filledPole (c₁ c₂ : ℝ) :
     refine tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall ?_)
     intro y hy
     have hgt : 1 < y := hy
+    dsimp only
     rw [cancelFilledQuotient c₁ c₂ hgt.ne' (by linarith), inv_mul_cancel₀ (sub_ne_zero.mpr hgt.ne')]
   have he := tendsto_nhds_unique h hone
   norm_num at he
