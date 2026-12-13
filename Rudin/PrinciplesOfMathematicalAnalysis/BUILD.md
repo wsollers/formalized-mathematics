@@ -102,3 +102,6 @@ ImproperHolder, QuadraticNorm and Approximation cover 10–12.
 Oscillation, Fresnel, PhaseLimits and ExponentialWindow cover Exercises
 13–14. Uncertainty, Zeta and StieltjesParts cover 15–17. Circles,
 InfiniteLength and Reparametrization cover 18–19.
+
+Chapter 7 uses `Chapter07/build.ps1` and `Chapter07/build.sh`. Pointwise,
+Spikes, Uniform and Continuity cover 7.1–7.15.

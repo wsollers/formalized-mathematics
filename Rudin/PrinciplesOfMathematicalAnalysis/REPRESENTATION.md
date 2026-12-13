@@ -725,3 +725,19 @@ bound on polygonal lengths. Reparametrization preserves the entire set
 of polygonal lengths, including in the unbounded case. Equality of
 conditional suprema then gives equality of finite lengths whenever
 either curve is rectifiable.
+
+## Chapter 7
+
+Functions are total with an explicit domain set, or have that domain as
+their type. Natural indices start at zero. Partial sums use Finset.range
+and count terms. A series printed from one is reindexed or has a zero
+initial term. Pointwise series convergence uses ordered partial sums,
+including for conditionally convergent series.
+
+Uniform convergence uses TendstoUniformlyOn. The non-strict epsilon
+formulation is equivalent by halving epsilon. Extended nonnegative
+distances give the supremum criterion a value even for unbounded errors
+and the empty domain. The interchange theorem uses any nontrivial
+filter containing the domain, including the punctured neighborhood at
+an accumulation point. BoundedContinuousFunction supplies the supremum
+metric, its topology and completeness.
