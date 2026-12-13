@@ -106,3 +106,13 @@ the sign of the exponential in the flat example, the endpoint conventions
 for power series and the product claim in the epilogue. See the issue
 register for the qualifications on PDF 197, 218 and 222. Chapter 7
 starts on PDF 224, following the omitted blank printed page 214.
+
+Chapter 7, The Riemann Integral, occupies printed pages 215–248
+(PDF 224–257). All 34 rendered pages were checked against the numbered
+text. The figures clarify the partition tags and the wave construction
+on the complementary intervals of the Cantor set. The review includes
+the signs of the oriented integrals, the endpoints of the moving
+rectangles, the modified deletion lengths in Exercise 7.6.18 and the
+comparison with Lebesgue integration in the epilogue. The issue register
+records the boundedness qualification on PDF 252. Chapter 8 begins
+on PDF 258.

@@ -8202,5 +8202,653 @@
       "bridge.Chapter06.grid",
       "bridge.Chapter06.interpolate"
     ]
+  },
+  {
+    "id": "bridge.Chapter07.riemannFacts",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.riemannFacts",
+    "readable_alias": null,
+    "purpose": "Supporting result for Darboux: riemann Facts.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.sumBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.sumBounds",
+    "readable_alias": null,
+    "purpose": "Supporting result for Criterion: sum Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Criterion.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.exercise.7.2.1",
+      "bridge.Chapter07.riemannFacts"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.badNull",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.badNull",
+    "readable_alias": null,
+    "purpose": "Supporting result for Limits: bad Null.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Limits.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.theorem.7.6.5",
+      "bridge.Chapter06.badSet",
+      "bridge.Chapter07.riemannFacts"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.restrictRI",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.restrictRI",
+    "readable_alias": null,
+    "purpose": "Supporting result for Limits: restrict RI.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Limits.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.theorem.7.6.5",
+      "bridge.Chapter07.badNull",
+      "bridge.Chapter07.riemannFacts"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.reciprocalSums",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.reciprocalSums",
+    "readable_alias": null,
+    "purpose": "Supporting result for Computations: reciprocal Sums.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Computations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.cuts",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.cuts",
+    "readable_alias": null,
+    "purpose": "Supporting result for Computations: cuts.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Computations.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.extra",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.extra",
+    "readable_alias": null,
+    "purpose": "Supporting result for Computations: extra.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Computations.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.cuts"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.nullSupport",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.nullSupport",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: null Support.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.sparseRI",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.sparseRI",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: sparse RI.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.theorem.7.6.5"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.zeroSmall",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.zeroSmall",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: zero Small.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.theorem.7.2.8",
+      "bridge.Chapter07.riemannFacts",
+      "bridge.Chapter07.sumBounds"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.popcornBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.popcornBounds",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: popcorn Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.thomae"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.popcornZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.popcornZero",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: popcorn Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.thomae"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.L",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.L",
+    "readable_alias": null,
+    "purpose": "Supporting result for Fundamental: L.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.logValue",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.logValue",
+    "readable_alias": null,
+    "purpose": "Supporting result for Fundamental: log Value.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.charBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.charBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for NullSets: char Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.charRI",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.charRI",
+    "readable_alias": null,
+    "purpose": "Supporting result for NullSets: char RI.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.charBound",
+      "bridge.Chapter07.nullSupport",
+      "bridge.Chapter07.sparseRI"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.finiteChange",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.finiteChange",
+    "readable_alias": null,
+    "purpose": "Supporting result for Changes: finite Change.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.theorem.7.4.2.i",
+      "bridge.Chapter07.nullSupport",
+      "bridge.Chapter07.riemannFacts",
+      "bridge.Chapter07.sparseRI"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.hole",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.hole",
+    "readable_alias": null,
+    "purpose": "Supporting result for Changes: hole.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.raised",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.raised",
+    "readable_alias": null,
+    "purpose": "Supporting result for Changes: raised.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.changeOne",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.changeOne",
+    "readable_alias": null,
+    "purpose": "Supporting result for Changes: change One.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.theorem.7.2.9",
+      "bridge.Chapter07.finiteChange"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.raisedValue",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.raisedValue",
+    "readable_alias": null,
+    "purpose": "Supporting result for Changes: raised Value.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.changeOne",
+      "bridge.Chapter07.raised"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.transferRI",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.transferRI",
+    "readable_alias": null,
+    "purpose": "Supporting result for Composition: transfer RI.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Composition.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.theorem.7.6.5",
+      "bridge.Chapter07.badNull",
+      "bridge.Chapter07.riemannFacts"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.jumpStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.jumpStep",
+    "readable_alias": null,
+    "purpose": "Supporting result for Jumps: jump Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Jumps.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.stepMono",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.stepMono",
+    "readable_alias": null,
+    "purpose": "Supporting result for Jumps: step Mono.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Jumps.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.jumpStep"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.stepJump",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.stepJump",
+    "readable_alias": null,
+    "purpose": "Supporting result for Jumps: step Jump.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Jumps.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.jump",
+      "bridge.Chapter07.jumpStep"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.enumerated",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.enumerated",
+    "readable_alias": null,
+    "purpose": "Supporting result for Enumeration: enumerated.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Enumeration.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.quiet",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.quiet",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: quiet.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.loud",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.loud",
+    "readable_alias": null,
+    "purpose": "Supporting result for Oscillation: loud.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.quiet"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.stage",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.stage",
+    "readable_alias": null,
+    "purpose": "Supporting result for Volterra: stage.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.waveSmooth",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.waveSmooth",
+    "readable_alias": null,
+    "purpose": "Supporting result for Volterra: wave Smooth.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.variationSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.variationSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for Variation: variation Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Variation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.halfWave",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.halfWave",
+    "readable_alias": null,
+    "purpose": "Supporting result for HalfWave: half Wave.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/HalfWave.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.powerSin"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.halfSample",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.halfSample",
+    "readable_alias": null,
+    "purpose": "Supporting result for HalfWave: half Sample.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/HalfWave.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.exercise.7.6.14.b",
+      "bridge.Chapter04.phase",
+      "bridge.Chapter05.phaseCos",
+      "bridge.Chapter05.phaseRight",
+      "bridge.Chapter07.halfWave"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.introStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.introStep",
+    "readable_alias": null,
+    "purpose": "Supporting result for Primitives: intro Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Primitives.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.boxRI",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.boxRI",
+    "readable_alias": null,
+    "purpose": "Supporting result for Rectangles: box RI.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.boxArea",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.boxArea",
+    "readable_alias": null,
+    "purpose": "Supporting result for Rectangles: box Area.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.width",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.width",
+    "readable_alias": null,
+    "purpose": "Supporting result for Rectangles: width.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.widthLimits",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.widthLimits",
+    "readable_alias": null,
+    "purpose": "Supporting result for Rectangles: width Limits.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.width"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.widthBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.widthBounds",
+    "readable_alias": null,
+    "purpose": "Supporting result for Rectangles: width Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.width"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.pulse",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.pulse",
+    "readable_alias": null,
+    "purpose": "Supporting result for Rectangles: pulse.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.width"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.pulses",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.pulses",
+    "readable_alias": null,
+    "purpose": "Supporting result for Rectangles: pulses.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.boxArea",
+      "bridge.Chapter07.boxRI",
+      "bridge.Chapter07.pulse",
+      "bridge.Chapter07.width",
+      "bridge.Chapter07.widthBounds",
+      "bridge.Chapter07.widthLimits"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.tile",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.tile",
+    "readable_alias": null,
+    "purpose": "Supporting result for Rectangles: tile.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.sweep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.sweep",
+    "readable_alias": null,
+    "purpose": "Supporting result for Rectangles: sweep.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.tile"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.tileFacts",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.tileFacts",
+    "readable_alias": null,
+    "purpose": "Supporting result for Rectangles: tile Facts.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.theorem.7.2.9",
+      "bridge.Chapter07.boxRI",
+      "bridge.Chapter07.sweep",
+      "bridge.Chapter07.tile"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.powerPreservesNull",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.powerPreservesNull",
+    "readable_alias": null,
+    "purpose": "Supporting result for Powers: power Preserves Null.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Powers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.powerMaps",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.powerMaps",
+    "readable_alias": null,
+    "purpose": "Supporting result for Powers: power Maps.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Powers.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.powerRI",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.powerRI",
+    "readable_alias": null,
+    "purpose": "Supporting result for Powers: power RI.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Powers.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.theorem.7.2.9",
+      "C07.theorem.7.6.5",
+      "bridge.Chapter07.badNull",
+      "bridge.Chapter07.powerMaps",
+      "bridge.Chapter07.powerPreservesNull",
+      "bridge.Chapter07.riemannFacts"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.stair",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.stair",
+    "readable_alias": null,
+    "purpose": "Supporting result for Staircase: stair.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Staircase.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.weight"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.stairArea",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.stairArea",
+    "readable_alias": null,
+    "purpose": "Supporting result for Staircase: stair Area.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Staircase.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter04.weight",
+      "bridge.Chapter04.weightPositive",
+      "bridge.Chapter07.boxArea",
+      "bridge.Chapter07.boxRI",
+      "bridge.Chapter07.stair"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.imageBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.imageBounds",
+    "readable_alias": null,
+    "purpose": "Supporting result for SumBounds: image Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/SumBounds.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.cellExtrema",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.cellExtrema",
+    "readable_alias": null,
+    "purpose": "Supporting result for SumBounds: cell Extrema.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/SumBounds.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.imageBounds"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.ripple",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.ripple",
+    "readable_alias": null,
+    "purpose": "Supporting result for Improper: ripple.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Improper.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter07.rippleSmooth",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.rippleSmooth",
+    "readable_alias": null,
+    "purpose": "Supporting result for Improper: ripple Smooth.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Improper.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.ripple"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.rippleDiff",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.rippleDiff",
+    "readable_alias": null,
+    "purpose": "Supporting result for Improper: ripple Diff.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Improper.lean",
+    "status": "verified",
+    "dependencies": [
+      "C05.theorem.P156L012",
+      "bridge.Chapter07.ripple"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.rippleSegment",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.rippleSegment",
+    "readable_alias": null,
+    "purpose": "Supporting result for Improper: ripple Segment.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Improper.lean",
+    "status": "verified",
+    "dependencies": [
+      "C07.theorem.7.2.9",
+      "bridge.Chapter07.ripple",
+      "bridge.Chapter07.rippleDiff",
+      "bridge.Chapter07.rippleSmooth"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.node",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.node",
+    "readable_alias": null,
+    "purpose": "Supporting result for Improper: node.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Improper.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.width"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.nodePos",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.nodePos",
+    "readable_alias": null,
+    "purpose": "Supporting result for Improper: node Pos.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Improper.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.node",
+      "bridge.Chapter07.widthBounds"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.nodeAnti",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.nodeAnti",
+    "readable_alias": null,
+    "purpose": "Supporting result for Improper: node Anti.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Improper.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.node",
+      "bridge.Chapter07.widthBounds"
+    ]
+  },
+  {
+    "id": "bridge.Chapter07.rippleNode",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.rippleNode",
+    "readable_alias": null,
+    "purpose": "Supporting result for Improper: ripple Node.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Improper.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter07.node",
+      "bridge.Chapter07.ripple",
+      "bridge.Chapter07.width",
+      "bridge.Chapter07.widthBounds"
+    ]
   }
 ]

@@ -342,3 +342,45 @@ multiplication even for the identity function squared. The interpolation
 remark also depends on the choice of grids. The grid example proves
 persistence of a node for grids with 4(n + 1) equal subdivisions, without asserting the
 divergence theorem for the full sequence of even degrees.
+
+## Chapter 7
+
+The chapter reuses the partition, tagged sum and Darboux sum definitions
+in Bruckner’s Elementary Real Analysis. A partition has a positive number
+of strictly increasing cells. The tagged definition of HasRiemannIntegral
+therefore uses a < b. The Darboux criterion and the arbitrarily small
+upper-minus-lower sum criterion give Abbott’s equivalent formulations.
+Theorem 8.17 of the Bruckner development identifies the resulting value
+with Mathlib’s interval integral. The latter also handles reversed and
+coincident endpoints. Lebesgue integrability alone does not imply
+Riemann integrability, as the example of Dirichlet’s function shows.
+
+The bounded-function convention applies to Exercise 7.3.5(b). For
+Exercise 7.4.7, a sequence of shrinking closed intervals visits each
+point of [0,1] infinitely often. The indexing uses pairs of natural
+numbers with zero functions at unused indices. Bounded convergence
+follows from dominated convergence. The power substitution proof
+uses change of variables to show that positive integer powers pull
+null sets back to null sets on [0,1].
+
+Continuity and oscillation on a closed interval use relative
+neighborhoods. The disjoint cover consists of finitely many connected
+components of an open set, with length measured by volume. For
+Exercise 7.6.13(b), continuity on the range suffices when the composition
+is bounded. The reciprocal counterexample shows why this condition
+matters when the range omits a limit point.
+
+The construction in Exercises 7.6.15–17 uses a smooth oscillating
+function on each gap from the Bruckner development. Stages activate
+successive gaps in a listing. The square bound gives zero derivative at
+Cantor points. For Abbott’s modified deletion lengths, the remaining
+length tends to 2/3. The separate existence proof for a bounded
+nonintegrable derivative uses a positive-measure Cantor set from the
+same development.
+
+In the epilogue, finite rational prefixes converge pointwise to
+Dirichlet’s function and the Lebesgue integral of the limit is zero.
+For the improper integral example, the primitive is x² cos(π/x²)
+extended by zero. Sampling at 1/√(n+1) produces alternating values of
+magnitude 1/(n+1). Absolute summability of integrals on the disjoint
+intervals between these points would contradict harmonic divergence.

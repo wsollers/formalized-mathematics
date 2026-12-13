@@ -1,10 +1,10 @@
 # Stephen Abbott: Understanding Analysis
 
-Chapters 2 through 6 have verified entries for all numbered exercises.
-Chapter 6 has 205 verified source items, including 138 exercise entries
-covering all 64 numbered exercises, and 132 supporting declarations.
-All 45 rendered pages (PDF 179–223) have complete audits. The next
-section is 7.1.
+Chapters 2 through 7 have verified entries for all numbered exercises.
+Chapter 7 has 153 verified source items, including 112 exercise entries
+covering all 57 numbered exercises, and 59 supporting declarations.
+All 34 rendered pages (PDF 224–257) have complete audits. The next
+section is 8.1.
 
 Chapter 1 contains 360 verified source items and 61 supporting declarations.
 All Chapter 1 exercises are verified. All 37 source pages (PDF 14-50) have
@@ -25,12 +25,12 @@ Neither report is assumed as an axiom or counted as verified. See coverage/issue
 | 4 | 213 | 0 | 0 | 34 |
 | 5 | 109 | 0 | 0 | 23 |
 | 6 | 205 | 0 | 0 | 45 |
-| 7 | 0 | 0 | 521 | 0 |
+| 7 | 153 | 0 | 0 | 34 |
 | 8 | 0 | 0 | 691 | 0 |
 
-The scoped build and axiom audit pass for 2,124 declarations (3,516 constants
+The scoped build and axiom audit pass for 2,336 declarations (3,881 constants
 including aliases). Only propext, Classical.choice, and Quot.sound occur as
-axiom dependencies. The full repository lake build passes (4,103 jobs), and
+axiom dependencies. The full repository lake build passes (5,094 jobs), and
 all 19 checker regression tests pass. The saved verification record matches
 the current manifest and Lean source hashes.
 Remaining text blocks are review units, not mathematical item counts.
@@ -59,4 +59,11 @@ them in hinges. The issue register records the moving pole in Exercise
 6.3.5(c), the dependence on grid choice after Exercise 6.7.3 and a
 counterexample to the epilogue's claim about polygonal products. The
 grid result does not establish divergence for the full sequence of
-even-degree interpolants. Chapters 7 and 8 remain pending.
+even-degree interpolants.
+
+Chapter 7 covers Darboux sums, Riemann integrability, uniform and bounded
+convergence, both parts of the Fundamental Theorem of Calculus, and
+Lebesgue’s criterion. Exercise 7.6.13(b) includes a proof with a bounded
+composition and a counterexample to the unrestricted statement. The
+epilogue includes a derivative whose improper integral converges although
+the derivative is not Lebesgue integrable. Chapter 8 remains pending.

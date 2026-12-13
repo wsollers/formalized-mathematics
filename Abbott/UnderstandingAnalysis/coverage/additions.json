@@ -34040,5 +34040,3770 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Density.lean",
     "mathlib_reference": "DifferentiableOn.analyticAt",
     "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P224L035",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 224,
+      "printed_page": "215",
+      "line_start": 34,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Jump Obstruction.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P224L035",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.JumpObstruction",
+    "dependencies": [
+      "C05.theorem.P178L023",
+      "bridge.Chapter04.jump"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Comparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P225L014",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 225,
+      "printed_page": "216",
+      "line_start": 14,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Step Without Primitive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P225L014",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.StepWithoutPrimitive",
+    "dependencies": [
+      "C05.theorem.5.2.7",
+      "C07.exercise.7.2.7",
+      "bridge.Chapter07.introStep"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Primitives.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P225L044",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 225,
+      "printed_page": "216",
+      "line_start": 36,
+      "line_end": 58
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Rectangle Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P225L044",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.RectangleSum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.definition.7.2.1",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 227,
+      "printed_page": "218",
+      "line_start": 18,
+      "line_end": 51
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 7.2.1",
+    "summary": "Partition And Sums.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.definition_7_2_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PartitionAndSums",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.definition.7.2.2",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 227,
+      "printed_page": "218",
+      "line_start": 52,
+      "line_end": 53
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 7.2.2",
+    "summary": "Refinement.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.definition_7_2_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.Refinement",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.lemma.7.2.3",
+    "kind": "lemma",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 227,
+      "printed_page": "218",
+      "line_start": 54,
+      "line_end": 57
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Lemma 7.2.3",
+    "summary": "Refinement Bounds.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.lemma_7_2_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.RefinementBounds",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.lemma.7.2.4",
+    "kind": "lemma",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 228,
+      "printed_page": "219",
+      "line_start": 47,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Lemma 7.2.4",
+    "summary": "Cross Partition Bounds.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.lemma_7_2_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CrossPartitionBounds",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.definition.7.2.5",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 229,
+      "printed_page": "220",
+      "line_start": 14,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 7.2.5",
+    "summary": "Darboux Bounds.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.definition_7_2_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DarbouxBounds",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.lemma.7.2.6",
+    "kind": "lemma",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 229,
+      "printed_page": "220",
+      "line_start": 20,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Lemma 7.2.6",
+    "summary": "Ordered Integrals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.lemma_7_2_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.OrderedIntegrals",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.definition.7.2.7",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 229,
+      "printed_page": "220",
+      "line_start": 23,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 7.2.7",
+    "summary": "Darboux Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.definition_7_2_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DarbouxCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.2.8",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 230,
+      "printed_page": "221",
+      "line_start": 8,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.2.8",
+    "summary": "Gap Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_2_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.GapCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.2.9",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 231,
+      "printed_page": "222",
+      "line_start": 5,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.2.9",
+    "summary": "Continuous Integrable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_2_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ContinuousIntegrable",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.1",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 231,
+      "printed_page": "222",
+      "line_start": 66,
+      "line_end": 67
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.1",
+    "summary": "Integral Sandwich.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IntegralSandwich",
+    "dependencies": [
+      "C07.definition.7.2.5",
+      "C07.lemma.7.2.6"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.2.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 231,
+      "printed_page": "222",
+      "line_start": 68,
+      "line_end": 70
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.2",
+    "summary": "Reciprocal Bounds.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ReciprocalBounds",
+    "dependencies": [
+      "bridge.Chapter07.cuts",
+      "bridge.Chapter07.reciprocalSums"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Computations.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.2.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.2",
+    "summary": "Insert Three.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.InsertThree",
+    "dependencies": [
+      "bridge.Chapter07.cuts",
+      "bridge.Chapter07.extra",
+      "bridge.Chapter07.reciprocalSums"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Computations.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.2.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 8,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.2",
+    "summary": "Finer Grid.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.FinerGrid",
+    "dependencies": [
+      "bridge.Chapter07.reciprocalSums"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Computations.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.3.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 9,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.3",
+    "summary": "Sequential Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.SequentialCriterion",
+    "dependencies": [
+      "C07.definition.7.2.1",
+      "C07.theorem.7.2.8"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Criterion.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.3.a.limits",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 9,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.3",
+    "summary": "Sum Limits.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_3_a_limits",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.SumLimits",
+    "dependencies": [
+      "bridge.Chapter07.sumBounds"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Criterion.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.3.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 21,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.3",
+    "summary": "Identity Grid.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IdentityGrid",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Computations.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.3.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 27,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.3",
+    "summary": "Identity Integral.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_3_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IdentityIntegral",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Criterion.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.4",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 31,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.4",
+    "summary": "Exact Partition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ExactPartition",
+    "dependencies": [
+      "C07.theorem.7.2.8",
+      "bridge.Chapter07.sumBounds"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Criterion.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.5",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 36,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.5",
+    "summary": "Uniform Closure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.UniformClosure",
+    "dependencies": [
+      "C07.theorem.7.6.5",
+      "bridge.Chapter06.persists",
+      "bridge.Chapter07.badNull",
+      "bridge.Chapter07.riemannFacts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.6",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 41,
+      "line_end": 61
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.6",
+    "summary": "Tagged Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.TaggedCriterion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.2.7",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 62,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.2.7",
+    "summary": "Increasing Integrable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_2_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IncreasingIntegrable",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Darboux.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.example.7.3.1",
+    "kind": "example",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 233,
+      "printed_page": "224",
+      "line_start": 15,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 7.3.1",
+    "summary": "Isolated Hole.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.example_7_3_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IsolatedHole",
+    "dependencies": [
+      "bridge.Chapter07.changeOne",
+      "bridge.Chapter07.hole"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.3.2",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 233,
+      "printed_page": "224",
+      "line_start": 51,
+      "line_end": 63
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.3.2",
+    "summary": "Endpoint Extension.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_3_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.EndpointExtension",
+    "dependencies": [
+      "C07.theorem.7.6.5",
+      "bridge.Chapter06.badSet",
+      "bridge.Chapter07.badNull"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P234L031",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 234,
+      "printed_page": "225",
+      "line_start": 31,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Finite Discontinuities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P234L031",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.FiniteDiscontinuities",
+    "dependencies": [
+      "bridge.Chapter06.badSet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Comparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.example.7.3.3",
+    "kind": "example",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 234,
+      "printed_page": "225",
+      "line_start": 37,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 7.3.3",
+    "summary": "Dirichlet Obstruction.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.example_7_3_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DirichletObstruction",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.example.7.3.3.bounds",
+    "kind": "example",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 234,
+      "printed_page": "225",
+      "line_start": 37,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 7.3.3",
+    "summary": "Dirichlet Sums.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.example_7_3_3_bounds",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DirichletSums",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter07.charBound"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/DenseValues.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P235L001",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 235,
+      "printed_page": "226",
+      "line_start": 1,
+      "line_end": 5
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Popcorn Integral.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P235L001",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PopcornIntegral",
+    "dependencies": [
+      "C04.theorem.P126L036",
+      "bridge.Chapter04.thomae",
+      "bridge.Chapter07.nullSupport",
+      "bridge.Chapter07.popcornBounds",
+      "bridge.Chapter07.popcornZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.1.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 235,
+      "printed_page": "226",
+      "line_start": 15,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.1",
+    "summary": "Raised Lower.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.RaisedLower",
+    "dependencies": [
+      "bridge.Chapter07.raised"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.1.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 235,
+      "printed_page": "226",
+      "line_start": 22,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.1",
+    "summary": "Raised Tenth.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.RaisedTenth",
+    "dependencies": [
+      "C07.exercise.7.3.1.c",
+      "bridge.Chapter07.raised"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.1.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 235,
+      "printed_page": "226",
+      "line_start": 23,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.1",
+    "summary": "Raised Upper.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_1_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.RaisedUpper",
+    "dependencies": [
+      "C07.exercise.7.3.1.a",
+      "C07.theorem.7.2.8",
+      "bridge.Chapter07.raised",
+      "bridge.Chapter07.raisedValue",
+      "bridge.Chapter07.riemannFacts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.2.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 235,
+      "printed_page": "226",
+      "line_start": 24,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.2",
+    "summary": "Popcorn Lower.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PopcornLower",
+    "dependencies": [
+      "bridge.Chapter04.thomae",
+      "bridge.Chapter07.popcornBounds",
+      "bridge.Chapter07.popcornZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.2.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 235,
+      "printed_page": "226",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.2",
+    "summary": "Finite Peaks.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.FinitePeaks",
+    "dependencies": [
+      "C04.exercise.4.2.3.c",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.2.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 235,
+      "printed_page": "226",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.2",
+    "summary": "Popcorn Upper.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PopcornUpper",
+    "dependencies": [
+      "C07.theorem.P235L001",
+      "bridge.Chapter04.thomae",
+      "bridge.Chapter07.zeroSmall"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.3",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 235,
+      "printed_page": "226",
+      "line_start": 43,
+      "line_end": 59
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.3",
+    "summary": "Reciprocal Spikes.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ReciprocalSpikes",
+    "dependencies": [
+      "bridge.Chapter07.charRI"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.4.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 5,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.4",
+    "summary": "Composition Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CompositionFailure",
+    "dependencies": [
+      "C07.exercise.7.2.7",
+      "C07.exercise.7.3.4.c"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Composition.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.4.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 9,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.4",
+    "summary": "Increasing Inner Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IncreasingInnerFailure",
+    "dependencies": [
+      "C06.exercise.6.5.11.b",
+      "C07.example.7.3.3",
+      "C07.exercise.7.6.4",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter07.charRI",
+      "bridge.Chapter07.transferRI"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Composition.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.4.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 10,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.4",
+    "summary": "Increasing Outer Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_4_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IncreasingOuterFailure",
+    "dependencies": [
+      "C04.theorem.P125L054",
+      "C07.example.7.3.3",
+      "C07.theorem.P235L001",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter04.thomae",
+      "bridge.Chapter07.popcornBounds",
+      "bridge.Chapter07.popcornZero",
+      "bridge.Chapter07.transferRI"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Composition.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.5.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 11,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.5",
+    "summary": "Finite Jumps Pointwise.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.FiniteJumpsPointwise",
+    "dependencies": [
+      "C07.example.7.3.3",
+      "C07.theorem.P256L005",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter07.enumerated"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Enumeration.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.5.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 14,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.5",
+    "summary": "Uniform Finite Jumps.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.UniformFiniteJumps",
+    "dependencies": [
+      "C07.exercise.7.2.5",
+      "bridge.Chapter04.discontinuities"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Enumeration.lean",
+    "mathlib_reference": null,
+    "representation_note": "As in the chapter’s bounded-function setting, each approximant is bounded. A finite set of discontinuities alone would allow an unbounded singularity."
+  },
+  {
+    "id": "C07.exercise.7.3.5.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 16,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.5",
+    "summary": "Vanishing Dirichlet.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_5_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.VanishingDirichlet",
+    "dependencies": [
+      "C07.example.7.3.3",
+      "C07.theorem.7.2.9",
+      "C07.theorem.7.4.2.ii",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter06.byMajorant",
+      "bridge.Chapter07.charBound"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Enumeration.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.6.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 18,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.6",
+    "summary": "Enumerated Dirichlet.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.EnumeratedDirichlet",
+    "dependencies": [
+      "C07.example.7.3.3",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter07.transferRI"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Enumeration.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.6.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.6",
+    "summary": "Weighted Enumeration.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.WeightedEnumeration",
+    "dependencies": [
+      "C04.exercise.4.6.2"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Enumeration.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.7.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 29,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.7",
+    "summary": "Finite Modification.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.FiniteModification",
+    "dependencies": [
+      "bridge.Chapter07.finiteChange"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.7.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.7",
+    "summary": "Countable Change.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CountableChange",
+    "dependencies": [
+      "C07.example.7.3.3",
+      "C07.theorem.7.2.9",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.8",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 35,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.8",
+    "summary": "Dense Step Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DenseStepSum",
+    "dependencies": [
+      "C04.theorem.P155L043",
+      "C07.exercise.7.2.7",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter04.series",
+      "bridge.Chapter04.steps"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Enumeration.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.9.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 237,
+      "printed_page": "228",
+      "line_start": 5,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.9",
+    "summary": "Content Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ContentCriterion",
+    "dependencies": [
+      "C07.theorem.7.6.5",
+      "bridge.Chapter06.badSet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.9.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 237,
+      "printed_page": "228",
+      "line_start": 29,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.9",
+    "summary": "Finite Content.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.FiniteContent",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.9.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 237,
+      "printed_page": "228",
+      "line_start": 30,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.9",
+    "summary": "Cantor Content.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_9_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CantorContent",
+    "dependencies": [
+      "C03.theorem.P098L102"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.3.9.d",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 237,
+      "printed_page": "228",
+      "line_start": 31,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.3.9",
+    "summary": "Cantor Integral.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_3_9_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CantorIntegral",
+    "dependencies": [
+      "C03.theorem.P098L102",
+      "bridge.Chapter07.charRI"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.4.1",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 237,
+      "printed_page": "228",
+      "line_start": 53,
+      "line_end": 95
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.4.1",
+    "summary": "Adjacent Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_4_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.AdjacentIntervals",
+    "dependencies": [
+      "bridge.Chapter07.restrictRI"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.4.2.i",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 238,
+      "printed_page": "229",
+      "line_start": 92,
+      "line_end": 96
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.4.2",
+    "summary": "Integral Addition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_4_2_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IntegralAddition",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.4.2.ii",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 238,
+      "printed_page": "229",
+      "line_start": 97,
+      "line_end": 98
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.4.2",
+    "summary": "Integral Scaling.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_4_2_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IntegralScaling",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.4.2.iii",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 238,
+      "printed_page": "229",
+      "line_start": 99,
+      "line_end": 99
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.4.2",
+    "summary": "Integral Bounds.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_4_2_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IntegralBounds",
+    "dependencies": [
+      "C07.theorem.7.2.9",
+      "bridge.Chapter07.riemannFacts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.4.2.iv",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 238,
+      "printed_page": "229",
+      "line_start": 100,
+      "line_end": 123
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.4.2",
+    "summary": "Integral Order.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_4_2_iv",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IntegralOrder",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.4.2.v",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 238,
+      "printed_page": "229",
+      "line_start": 124,
+      "line_end": 125
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.4.2",
+    "summary": "Absolute Integral.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_4_2_v",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.AbsoluteIntegral",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.definition.7.4.3",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 239,
+      "printed_page": "230",
+      "line_start": 55,
+      "line_end": 72
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 7.4.3",
+    "summary": "Orientation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.definition_7_4_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.Orientation",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P240L044",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 240,
+      "printed_page": "231",
+      "line_start": 44,
+      "line_end": 66
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Unit Area Pulses.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P240L044",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.UnitAreaPulses",
+    "dependencies": [
+      "bridge.Chapter07.pulse",
+      "bridge.Chapter07.pulses",
+      "bridge.Chapter07.width"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.4.4",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 240,
+      "printed_page": "231",
+      "line_start": 69,
+      "line_end": 83
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.4.4",
+    "summary": "Integral Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_4_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IntegralLimit",
+    "dependencies": [
+      "C07.exercise.7.2.5",
+      "bridge.Chapter07.riemannFacts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.1.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 66,
+      "line_end": 76
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.1",
+    "summary": "Absolute Oscillation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.AbsoluteOscillation",
+    "dependencies": [
+      "bridge.Chapter07.imageBounds"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/SumBounds.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.1.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 77,
+      "line_end": 78
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.1",
+    "summary": "Absolute Closure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.AbsoluteClosure",
+    "dependencies": [
+      "C07.theorem.7.4.2.v"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.1.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 79,
+      "line_end": 83
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.1",
+    "summary": "Integral Triangle.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_1_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IntegralTriangle",
+    "dependencies": [
+      "C07.theorem.7.4.2.v"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.2.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 84,
+      "line_end": 111
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.2",
+    "summary": "Cubic Signs.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CubicSigns",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.2.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 112,
+      "line_end": 117
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.2",
+    "summary": "Arbitrary Order.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ArbitraryOrder",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.3.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 118,
+      "line_end": 121
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.3",
+    "summary": "Absolute Converse.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.AbsoluteConverse",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.3.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.3",
+    "summary": "Infinitely Often Positive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.InfinitelyOftenPositive",
+    "dependencies": [
+      "C04.theorem.P125L054",
+      "C07.theorem.P235L001",
+      "bridge.Chapter04.thomae",
+      "bridge.Chapter07.popcornBounds"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.3.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 8,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.3",
+    "summary": "Positive At One Point.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_3_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PositiveAtOnePoint",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.4",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 13,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.4",
+    "summary": "Strict Positivity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.StrictPositivity",
+    "dependencies": [
+      "bridge.Chapter07.riemannFacts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.5.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 16,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.5",
+    "summary": "Sum Subadditivity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.SumSubadditivity",
+    "dependencies": [
+      "bridge.Chapter07.cellExtrema"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/SumBounds.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.5.a.strict",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 19,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.5",
+    "summary": "Cancellation Strict.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_5_a_strict",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CancellationStrict",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/SumBounds.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.5.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 21,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.5",
+    "summary": "Additive Proof.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.AdditiveProof",
+    "dependencies": [
+      "C07.theorem.7.4.2.i"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.6.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 23,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.6",
+    "summary": "Square Difference.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.SquareDifference",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.6.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 28,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.6",
+    "summary": "Integral Square.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IntegralSquare",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.6.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 29,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.6",
+    "summary": "Integral Product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IntegralProduct",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.7.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 31,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.7",
+    "summary": "Diverging Pulse Areas.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DivergingPulseAreas",
+    "dependencies": [
+      "bridge.Chapter07.pulse",
+      "bridge.Chapter07.pulses",
+      "bridge.Chapter07.width"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.7.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 35,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.7",
+    "summary": "Sweeping Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.SweepingIntervals",
+    "dependencies": [
+      "bridge.Chapter07.sweep",
+      "bridge.Chapter07.tile",
+      "bridge.Chapter07.tileFacts",
+      "bridge.Chapter07.width",
+      "bridge.Chapter07.widthLimits"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Rectangles.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.8",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 39,
+      "line_end": 56
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.8",
+    "summary": "Stair Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.StairSeries",
+    "dependencies": [
+      "C06.corollary.6.4.5",
+      "C07.theorem.7.2.9",
+      "C07.theorem.7.4.2.i",
+      "C07.theorem.7.4.4",
+      "bridge.Chapter04.weight",
+      "bridge.Chapter04.weightPositive",
+      "bridge.Chapter04.weightSummable",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter07.stair",
+      "bridge.Chapter07.stairArea"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Staircase.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.9",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 243,
+      "printed_page": "234",
+      "line_start": 5,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.9",
+    "summary": "Bounded Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.BoundedConvergence",
+    "dependencies": [
+      "bridge.Chapter07.riemannFacts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Powers.lean",
+    "mathlib_reference": null,
+    "representation_note": "Bounded convergence is proved using the dominated convergence theorem for the interval integral. Change of variables controls preimages of null sets under positive integer powers."
+  },
+  {
+    "id": "C07.exercise.7.4.10",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 243,
+      "printed_page": "234",
+      "line_start": 12,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.10",
+    "summary": "Power Substitution Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PowerSubstitutionLimit",
+    "dependencies": [
+      "C07.exercise.7.4.9",
+      "bridge.Chapter07.powerMaps",
+      "bridge.Chapter07.powerRI",
+      "bridge.Chapter07.riemannFacts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Powers.lean",
+    "mathlib_reference": null,
+    "representation_note": "Bounded convergence is proved using the dominated convergence theorem for the interval integral. Change of variables controls preimages of null sets under positive integer powers."
+  },
+  {
+    "id": "C07.exercise.7.4.11",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 243,
+      "printed_page": "234",
+      "line_start": 20,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.11",
+    "summary": "Upper Integral Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_11",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.UpperIntegralFailure",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Properties.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.4.11.neg",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 243,
+      "printed_page": "234",
+      "line_start": 20,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.4.11",
+    "summary": "Upper Negation Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_4_11_neg",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.UpperNegationFailure",
+    "dependencies": [
+      "C07.example.7.3.3.bounds",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter07.charBound"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/DenseValues.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.5.1.i",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 243,
+      "printed_page": "234",
+      "line_start": 44,
+      "line_end": 53
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.5.1",
+    "summary": "Integral Of Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_5_1_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.IntegralOfDerivative",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.7.5.1.ii",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 243,
+      "printed_page": "234",
+      "line_start": 54,
+      "line_end": 62
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.5.1",
+    "summary": "Derivative Of Integral.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_5_1_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DerivativeOfIntegral",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.1.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 53,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.1",
+    "summary": "Absolute Primitive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.AbsolutePrimitive",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Primitives.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.1.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 55,
+      "line_end": 65
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.1",
+    "summary": "Step Primitive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.StepPrimitive",
+    "dependencies": [
+      "C07.exercise.7.2.7",
+      "C07.exercise.7.5.11.a",
+      "bridge.Chapter07.jumpStep",
+      "bridge.Chapter07.riemannFacts",
+      "bridge.Chapter07.stepJump",
+      "bridge.Chapter07.stepMono"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Jumps.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.1.b.slope",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 55,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.1",
+    "summary": "Step Slope.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_1_b_slope",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.StepSlope",
+    "dependencies": [
+      "bridge.Chapter07.jumpStep",
+      "bridge.Chapter07.stepMono"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Primitives.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.2.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 66,
+      "line_end": 68
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.2",
+    "summary": "Discontinuous Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DiscontinuousDerivative",
+    "dependencies": [
+      "C05.theorem.P158L013",
+      "bridge.Chapter05.powerSin"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Jumps.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.2.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 69,
+      "line_end": 70
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.2",
+    "summary": "Continuous Primitive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ContinuousPrimitive",
+    "dependencies": [
+      "C07.theorem.7.2.9",
+      "C07.theorem.7.5.1.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.2.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 71,
+      "line_end": 72
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.2",
+    "summary": "Primitive Masks Jump.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PrimitiveMasksJump",
+    "dependencies": [
+      "bridge.Chapter07.raised"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.3",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 73,
+      "line_end": 77
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.3",
+    "summary": "Exceptional Primitive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ExceptionalPrimitive",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.4.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 78,
+      "line_end": 81
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.4",
+    "summary": "Zero Primitive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ZeroPrimitive",
+    "dependencies": [
+      "C07.theorem.7.2.9",
+      "C07.theorem.7.5.1.ii"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.4.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 79,
+      "line_end": 81
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.4",
+    "summary": "Null Primitive Example.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.NullPrimitiveExample",
+    "dependencies": [
+      "bridge.Chapter07.nullSupport",
+      "bridge.Chapter07.raised"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Changes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.5",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 5,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.5",
+    "summary": "Differentiation By Integration.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DifferentiationByIntegration",
+    "dependencies": [
+      "C06.theorem.6.3.1",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter06.Pointwise"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.6.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 15,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.6",
+    "summary": "Parts Continuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PartsContinuous",
+    "dependencies": [
+      "C07.exercise.7.5.6.b",
+      "C07.theorem.7.2.9"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.6.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 26,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.6",
+    "summary": "Parts Integrable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PartsIntegrable",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.7",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 28,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.7",
+    "summary": "Continuous Fundamental.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ContinuousFundamental",
+    "dependencies": [
+      "C07.theorem.7.2.9",
+      "C07.theorem.7.5.1.i"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.8.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 32,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.8",
+    "summary": "Log Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.LogDerivative",
+    "dependencies": [
+      "bridge.Chapter07.logValue"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.8.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.8",
+    "summary": "Log Product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.LogProduct",
+    "dependencies": [
+      "bridge.Chapter07.logValue"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.8.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 43,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.8",
+    "summary": "Log Quotient.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_8_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.LogQuotient",
+    "dependencies": [
+      "bridge.Chapter07.logValue"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.8.d",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 44,
+      "line_end": 56
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.8",
+    "summary": "Euler Constant.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_8_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.EulerConstant",
+    "dependencies": [
+      "bridge.Chapter07.logValue"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.8.e",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 57,
+      "line_end": 62
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.8",
+    "summary": "Alternating Log.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_8_e",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.AlternatingLog",
+    "dependencies": [
+      "C06.exercise.6.6.4",
+      "bridge.Chapter06.altH",
+      "bridge.Chapter07.logValue"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Fundamental.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.9.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 5,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.9",
+    "summary": "Variation Upper.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.VariationUpper",
+    "dependencies": [
+      "C07.theorem.7.2.9",
+      "C07.theorem.7.5.1.i",
+      "bridge.Chapter07.riemannFacts",
+      "bridge.Chapter07.variationSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Variation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.9.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 20,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.9",
+    "summary": "Variation Integral.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.VariationIntegral",
+    "dependencies": [
+      "C07.exercise.7.5.9.a",
+      "bridge.Chapter07.variationSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Variation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.10.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 23,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.10",
+    "summary": "Chain Primitive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_10_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ChainPrimitive",
+    "dependencies": [
+      "C07.exercise.7.5.2.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Variation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.10.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 28,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.10",
+    "summary": "Substitution.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_10_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.Substitution",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Variation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.11.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 43,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.11",
+    "summary": "Jump Primitive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_11_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.JumpPrimitive",
+    "dependencies": [
+      "bridge.Chapter04.jump",
+      "bridge.Chapter07.restrictRI",
+      "bridge.Chapter07.riemannFacts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Jumps.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.5.11.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 55,
+      "line_end": 58
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.5.11",
+    "summary": "Dense Corners.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_5_11_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DenseCorners",
+    "dependencies": [
+      "C04.exercise.4.6.5",
+      "C04.theorem.P155L043",
+      "C07.exercise.7.2.7",
+      "C07.exercise.7.5.11.a",
+      "C07.theorem.7.5.1.ii",
+      "bridge.Chapter04.pulseBounds",
+      "bridge.Chapter04.series",
+      "bridge.Chapter04.steps",
+      "bridge.Chapter07.riemannFacts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Jumps.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.1.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 248,
+      "printed_page": "239",
+      "line_start": 27,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.1",
+    "summary": "Popcorn Lower Again.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PopcornLowerAgain",
+    "dependencies": [
+      "C07.exercise.7.3.2.a",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.1.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 248,
+      "printed_page": "239",
+      "line_start": 31,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.1",
+    "summary": "Popcorn Peaks Again.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PopcornPeaksAgain",
+    "dependencies": [
+      "C07.exercise.7.3.2.b",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.1.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 248,
+      "printed_page": "239",
+      "line_start": 32,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.1",
+    "summary": "Popcorn Upper Again.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_1_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.PopcornUpperAgain",
+    "dependencies": [
+      "C07.exercise.7.3.2.c",
+      "bridge.Chapter04.thomae"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.2.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 248,
+      "printed_page": "239",
+      "line_start": 36,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.2",
+    "summary": "Cantor Jumps.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CantorJumps",
+    "dependencies": [
+      "C03.theorem.P098L102"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.2.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 248,
+      "printed_page": "239",
+      "line_start": 49,
+      "line_end": 50
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.2",
+    "summary": "Cantor Integrable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CantorIntegrable",
+    "dependencies": [
+      "C07.exercise.7.3.9.d"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.definition.7.6.1",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 249,
+      "printed_page": "240",
+      "line_start": 5,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 7.6.1",
+    "summary": "Null Cover.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.definition_7_6_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.NullCover",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.example.7.6.2",
+    "kind": "example",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 249,
+      "printed_page": "240",
+      "line_start": 28,
+      "line_end": 56
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 7.6.2",
+    "summary": "Finite Null.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.example_7_6_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.FiniteNull",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.3",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 249,
+      "printed_page": "240",
+      "line_start": 57,
+      "line_end": 57
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.3",
+    "summary": "Countable Null.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CountableNull",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.4",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 249,
+      "printed_page": "240",
+      "line_start": 58,
+      "line_end": 58
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.4",
+    "summary": "Cantor Null.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CantorNull",
+    "dependencies": [
+      "C03.theorem.P098L102"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.5",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 249,
+      "printed_page": "240",
+      "line_start": 59,
+      "line_end": 65
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.5",
+    "summary": "Union Null.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.UnionNull",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.definition.7.6.3",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 249,
+      "printed_page": "240",
+      "line_start": 66,
+      "line_end": 78
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 7.6.3",
+    "summary": "Relative Alpha Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.definition_7_6_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.RelativeAlphaContinuity",
+    "dependencies": [
+      "bridge.Chapter07.quiet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.exercise.7.6.6",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 249,
+      "printed_page": "240",
+      "line_start": 79,
+      "line_end": 84
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.6",
+    "summary": "Nested Levels.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.NestedLevels",
+    "dependencies": [
+      "bridge.Chapter07.loud"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.exercise.7.6.7.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.7",
+    "summary": "Loud Discontinuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.LoudDiscontinuity",
+    "dependencies": [
+      "C07.definition.7.6.3",
+      "bridge.Chapter06.badSet",
+      "bridge.Chapter07.loud"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.exercise.7.6.7.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 8,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.7",
+    "summary": "Level Union.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.LevelUnion",
+    "dependencies": [
+      "C07.definition.7.6.3",
+      "C07.exercise.7.6.7.a",
+      "bridge.Chapter06.badSet",
+      "bridge.Chapter07.loud",
+      "bridge.Chapter07.quiet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.exercise.7.6.8",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 21,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.8",
+    "summary": "Closed Levels.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ClosedLevels",
+    "dependencies": [
+      "bridge.Chapter07.loud",
+      "bridge.Chapter07.quiet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.theorem.7.6.4",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 33,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.6.4",
+    "summary": "Compact Equivalences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_6_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CompactEquivalences",
+    "dependencies": [
+      "C03.theorem.3.3.8",
+      "bridge.Chapter03.FiniteCoverOf",
+      "bridge.Chapter03.OpenCoverOf"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.theorem.7.6.5",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 5,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 7.6.5",
+    "summary": "Lebesgue Criterion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_7_6_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.LebesgueCriterion",
+    "dependencies": [
+      "bridge.Chapter06.badSet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Limits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.9",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 17,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.9",
+    "summary": "Small Level Cover.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.SmallLevelCover",
+    "dependencies": [
+      "C07.exercise.7.6.7.a",
+      "C07.exercise.7.6.8",
+      "bridge.Chapter06.badSet",
+      "bridge.Chapter07.loud"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.exercise.7.6.9.disjoint",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 17,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.9",
+    "summary": "Disjoint Level Cover.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_9_disjoint",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DisjointLevelCover",
+    "dependencies": [
+      "C07.exercise.7.6.7.a",
+      "C07.exercise.7.6.8",
+      "bridge.Chapter06.badSet",
+      "bridge.Chapter07.loud"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Covers.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.exercise.7.6.10",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 29,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.10",
+    "summary": "Uniform Alpha.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.UniformAlpha",
+    "dependencies": [
+      "bridge.Chapter07.loud",
+      "bridge.Chapter07.quiet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.exercise.7.6.11",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 33,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.11",
+    "summary": "Small Gap From Null.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_11",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.SmallGapFromNull",
+    "dependencies": [
+      "C07.theorem.7.2.8",
+      "C07.theorem.7.6.5",
+      "bridge.Chapter06.badSet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.exercise.7.6.12.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 50,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.12",
+    "summary": "Null Levels.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_12_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.NullLevels",
+    "dependencies": [
+      "C07.exercise.7.6.9",
+      "bridge.Chapter07.badNull",
+      "bridge.Chapter07.loud"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.exercise.7.6.12.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 53,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.12",
+    "summary": "Null Discontinuities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_12_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.NullDiscontinuities",
+    "dependencies": [
+      "C07.exercise.7.6.12.a",
+      "C07.exercise.7.6.7.b",
+      "bridge.Chapter06.badSet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Oscillation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Oscillation is relative to the domain. Open intervals are open order-connected sets and their lengths are Lebesgue measures."
+  },
+  {
+    "id": "C07.exercise.7.6.13.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 57,
+      "line_end": 60
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.13",
+    "summary": "Product Via Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_13_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ProductViaContinuity",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Composition.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.13.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 5,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.13",
+    "summary": "Continuous Composition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_13_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ContinuousComposition",
+    "dependencies": [
+      "C07.theorem.7.6.5",
+      "bridge.Chapter07.badNull",
+      "bridge.Chapter07.riemannFacts"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Composition.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md.",
+    "issue_id": "composition-range-boundedness"
+  },
+  {
+    "id": "C07.exercise.7.6.13.b.exception",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 5,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.13",
+    "summary": "Unbounded Composition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_13_b_exception",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.UnboundedComposition",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Composition.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md.",
+    "issue_id": "composition-range-boundedness"
+  },
+  {
+    "id": "C07.exercise.7.6.14.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 40,
+      "line_end": 51
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.14",
+    "summary": "Half Wave Origin.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_14_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.HalfWaveOrigin",
+    "dependencies": [
+      "C05.theorem.P156L012",
+      "C05.theorem.P157L052",
+      "bridge.Chapter05.powerSin",
+      "bridge.Chapter07.halfWave"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/HalfWave.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.14.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 52,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.14",
+    "summary": "Half Wave Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_14_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.HalfWaveDerivative",
+    "dependencies": [
+      "C05.theorem.P157L059",
+      "bridge.Chapter07.halfWave"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/HalfWave.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.14.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 53,
+      "line_end": 55
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.14",
+    "summary": "Half Wave Oscillation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_14_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.HalfWaveOscillation",
+    "dependencies": [
+      "C05.theorem.5.2.7",
+      "C05.theorem.P157L059",
+      "C05.theorem.P158L013",
+      "C07.exercise.7.6.14.a",
+      "C07.exercise.7.6.14.b",
+      "bridge.Chapter07.halfSample",
+      "bridge.Chapter07.halfWave"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/HalfWave.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.exercise.7.6.15.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 254,
+      "printed_page": "245",
+      "line_start": 8,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.15",
+    "summary": "Cantor Values.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_15_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.CantorValues",
+    "dependencies": [
+      "C07.exercise.7.4.2.b",
+      "bridge.Chapter07.stage"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "mathlib_reference": null,
+    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+  },
+  {
+    "id": "C07.exercise.7.6.15.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 254,
+      "printed_page": "245",
+      "line_start": 13,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.15",
+    "summary": "Stabilizing Waves.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_15_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.StabilizingWaves",
+    "dependencies": [
+      "bridge.Chapter07.stage"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "mathlib_reference": null,
+    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+  },
+  {
+    "id": "C07.exercise.7.6.16.a",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 254,
+      "printed_page": "245",
+      "line_start": 18,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.16",
+    "summary": "Gap Differentiability.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_16_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.GapDifferentiability",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "mathlib_reference": null,
+    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+  },
+  {
+    "id": "C07.exercise.7.6.16.b",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 254,
+      "printed_page": "245",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.16",
+    "summary": "Flat On Cantor.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_16_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.FlatOnCantor",
+    "dependencies": [
+      "C07.exercise.7.4.2.b"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "mathlib_reference": null,
+    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+  },
+  {
+    "id": "C07.exercise.7.6.16.c",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 254,
+      "printed_page": "245",
+      "line_start": 25,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.16",
+    "summary": "Derivative Discontinuities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_16_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.DerivativeDiscontinuities",
+    "dependencies": [
+      "bridge.Chapter06.badSet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "mathlib_reference": null,
+    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+  },
+  {
+    "id": "C07.exercise.7.6.17",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 254,
+      "printed_page": "245",
+      "line_start": 30,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.17",
+    "summary": "Ordinary Cantor Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_17",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.OrdinaryCantorDerivative",
+    "dependencies": [
+      "C07.exercise.7.4.2.b",
+      "C07.exercise.7.6.4",
+      "C07.theorem.7.6.5",
+      "bridge.Chapter07.waveSmooth"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "mathlib_reference": null,
+    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+  },
+  {
+    "id": "C07.exercise.7.6.18",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 254,
+      "printed_page": "245",
+      "line_start": 52,
+      "line_end": 55
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.18",
+    "summary": "Remaining Length.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_18",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.RemainingLength",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "mathlib_reference": null,
+    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+  },
+  {
+    "id": "C07.theorem.P255L012",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 255,
+      "printed_page": "246",
+      "line_start": 5,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Nonintegrable Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P255L012",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.NonintegrableDerivative",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "mathlib_reference": null,
+    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+  },
+  {
+    "id": "C07.exercise.7.6.19",
+    "kind": "exercise",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 255,
+      "printed_page": "246",
+      "line_start": 21,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 7.6.19",
+    "summary": "Continuous Inner Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.exercise_7_6_19",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ContinuousInnerFailure",
+    "dependencies": [
+      "bridge.Chapter07.badNull",
+      "bridge.Chapter07.charRI"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
+    "mathlib_reference": null,
+    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+  },
+  {
+    "id": "C07.theorem.P256L005",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 5,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Rational Prefixes.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P256L005",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.RationalPrefixes",
+    "dependencies": [
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter07.charRI",
+      "bridge.Chapter07.enumerated"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Enumeration.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P256L043",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 30,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Lebesgue Dirichlet.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P256L043",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.LebesgueDirichlet",
+    "dependencies": [
+      "C07.exercise.7.6.3",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter07.nullSupport"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/NullSets.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P256L038",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 38,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Rational And Irrational Measures.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P256L038",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.RationalAndIrrationalMeasures",
+    "dependencies": [
+      "C07.exercise.7.6.3",
+      "bridge.Chapter03.RationalPoints"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Comparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P256L052",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 50,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Lebesgue Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P256L052",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.LebesgueLimit",
+    "dependencies": [
+      "C07.theorem.P256L005",
+      "C07.theorem.P256L043",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter07.enumerated"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Comparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P256L055",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 53,
+      "line_end": 58
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Lebesgue Agreement.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P256L055",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.LebesgueAgreement",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Comparison.lean",
+    "mathlib_reference": null,
+    "representation_note": "Riemann integrability uses tagged sums. Integral values use the interval integral via the Riemann comparison theorem. See REPRESENTATION.md."
+  },
+  {
+    "id": "C07.theorem.P257L010",
+    "kind": "theorem",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 257,
+      "printed_page": "248",
+      "line_start": 9,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Improper Without Lebesgue.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter07.theorem_P257L010",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter07.ImproperWithoutLebesgue",
+    "dependencies": [
+      "bridge.Chapter07.node",
+      "bridge.Chapter07.nodeAnti",
+      "bridge.Chapter07.nodePos",
+      "bridge.Chapter07.ripple",
+      "bridge.Chapter07.rippleDiff",
+      "bridge.Chapter07.rippleNode",
+      "bridge.Chapter07.rippleSegment",
+      "bridge.Chapter07.width",
+      "bridge.Chapter07.widthBounds"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Improper.lean",
+    "mathlib_reference": null,
+    "representation_note": "The derivative of x² cos(π/x²) is Riemann integrable away from zero. Its improper integral exists, but integrability at zero would imply convergence of the harmonic series."
   }
 ]
