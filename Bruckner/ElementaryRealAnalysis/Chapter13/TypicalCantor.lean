@@ -61,7 +61,7 @@ theorem p944_l12_iff (E : Set ℝ) :
     let U := (Subtype.val : Icc (0 : ℝ) 1 → ℝ) ⁻¹' E
     have hu : IsCompact U := (show IsClosed U from hc.preimage continuous_subtype_val).isCompact
     refine ⟨⟨⟨U, hu⟩, ⟨⟨x, hs hx⟩, hx⟩⟩, ?_⟩
-    exact (image_preimage_val _ E).trans (inter_eq_self_of_subset_right hs)
+    exact (Subtype.image_preimage_val _ E).trans (inter_eq_self_of_subset_right hs)
 
 abbrev HyperspaceRepresentsExactlyNonemptyClosedUnitSets := p944_l12_iff
 
@@ -116,10 +116,16 @@ abbrev UnitSetsContaining := p944_l18
 theorem p944_l19 (F : ClosedUnitHyperspace) (ε : ℝ) (hε : 0 < ε) :
     ∃ S : ClosedUnitHyperspace, (RealCarrier S).Finite ∧
       RealCarrier S ⊆ range ((↑) : ℚ → ℝ) ∧ dist S F < ε := by
-  obtain ⟨S, ⟨hf, hr⟩, hd⟩ := note_332.2.exists_dist_lt F hε
-  refine ⟨S, hf.image _, ?_, (dist_comm S F).trans_lt hd⟩
-  rintro _ ⟨x, hx, rfl⟩
-  exact hr hx
+  obtain ⟨hn, hc, hs⟩ := p944_l12_properties F
+  let F' : ClosedUnitFamily := ⟨⟨⟨RealCarrier F, hc⟩, hn⟩, hs⟩
+  obtain ⟨S, ⟨hf, hr⟩, hd⟩ := note_332.2.exists_dist_lt F' hε
+  obtain ⟨K, hK⟩ := (p944_l12_iff (S.val : Set ℝ)).mpr
+    ⟨S.val.nonempty, S.val.isCompact.isClosed, S.property⟩
+  refine ⟨K, hK ▸ hf, ?_, ?_⟩
+  · rw [hK]
+    exact fun x hx => (hr hx).2
+  · rw [dist_comm, p944_l13, hK]
+    exact hd
 
 abbrev ApproximationByFiniteRationalUnitSets := p944_l19
 

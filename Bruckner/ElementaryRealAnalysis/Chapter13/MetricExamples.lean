@@ -13,7 +13,7 @@ open Chapter11 Set
 theorem example_13_2 (A : Set ℝ) :
     MetricLaws (fun x y : A => |(x : ℝ) - y|) ∧
       ∀ x y : A, dist x y = |(x : ℝ) - y| := by
-  have h : (dist : A → A → ℝ) = fun x y => |(x : ℝ) - y| :=
+  have h : (dist : A → A → ℝ) = fun (x y : A) => |(x : ℝ) - y| :=
     funext fun x => funext fun y => Real.dist_eq x y
   exact ⟨h ▸ (p819_l09 (X := A)), fun x y => Real.dist_eq x y⟩
 
@@ -30,12 +30,14 @@ abbrev FourStandardSubsetsWithRestrictedRealDistance := example_13_2_subsets
 theorem example_13_3 (X : Type*) [DecidableEq X] :
     MetricLaws (fun x y : X => if x = y then (0 : ℝ) else 1) := by
   refine ⟨fun x y => ?_, fun x y => ?_, fun x y => ?_, fun x y z => ?_⟩
-  · split <;> norm_num
+  · dsimp only
+    split <;> norm_num
   · by_cases h : x = y <;> simp [h]
   · by_cases h : x = y
     · subst y; rfl
     · simp only [if_neg h, if_neg (Ne.symm h)]
-  · split_ifs <;> norm_num <;> grind
+  · dsimp only
+    split_ifs <;> norm_num <;> grind
 
 abbrev ZeroOneDistanceIsAMetric := example_13_3
 

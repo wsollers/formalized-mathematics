@@ -174,6 +174,7 @@ theorem p881_l09 {f : ℝ → ℝ} {α : ℝ} (hα : α ∈ Ioo 0 1)
     (hf : ∀ x y, |f x - f y| ≤ α * |x - y|) : ContractingWith ⟨α, hα.1.le⟩ f := by
   refine ⟨hα.2, LipschitzWith.of_dist_le_mul ?_⟩
   intro u v
+  change dist (f u) (f v) ≤ α * dist u v
   simpa only [Real.dist_eq] using hf u v
 
 abbrev RealDifferenceBoundDefinesAContraction := @p881_l09
@@ -206,7 +207,7 @@ abbrev HalvingAndSineOfHalfFixOnlyZero := example_13_69
 theorem exercise_13_9_6 :
     ¬ CompleteSpace (Ioi (0 : ℝ)) ∧
     ∃ f : Ioi (0 : ℝ) → Ioi (0 : ℝ), ContractingWith (1 / 2) f ∧ ¬ ∃ x, IsFixedPt f x := by
-  let f : Ioi (0 : ℝ) → Ioi (0 : ℝ) := fun x => ⟨x.val / 2, half_pos x.property⟩
+  let f : Ioi (0 : ℝ) → Ioi (0 : ℝ) := fun x => ⟨x.val / 2, mem_Ioi.mpr (half_pos (mem_Ioi.mp x.property))⟩
   have hh := (example_13_69 (fun t => t / 2) (mem_insert _ _))
   have hc : ContractingWith (1 / 2) f :=
     ⟨hh.1.1, LipschitzWith.of_dist_le_mul fun u v => hh.1.dist_le_mul u.val v.val⟩
@@ -216,7 +217,7 @@ theorem exercise_13_9_6 :
   refine ⟨?_, f, hc, hn⟩
   intro h
   letI : CompleteSpace (Ioi (0 : ℝ)) := h
-  letI : Nonempty (Ioi (0 : ℝ)) := ⟨⟨1, zero_lt_one⟩⟩
+  letI : Nonempty (Ioi (0 : ℝ)) := ⟨⟨1, mem_Ioi.mpr zero_lt_one⟩⟩
   exact hn (theorem_13_75 hc).exists
 
 abbrev PositiveRayLosesHalvingFixedPoint := exercise_13_9_6

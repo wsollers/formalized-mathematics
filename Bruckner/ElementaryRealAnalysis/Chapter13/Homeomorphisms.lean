@@ -226,7 +226,7 @@ theorem exercise_13_6_26 :
 abbrev RealLineVersusOpenAndClosedUnitIntervals := exercise_13_6_26
 
 theorem note_320 (h : Ici (0 : ℝ) ≃ₜ ℝ) : StrictMono h ∨ StrictAnti h := by
-  letI : Inhabited (Ici (0 : ℝ)) := ⟨⟨0, le_rfl⟩⟩
+  letI : Inhabited (Ici (0 : ℝ)) := ⟨⟨0, mem_Ici.mpr le_rfl⟩⟩
   exact h.continuous.strictMono_of_inj h.injective
 
 abbrev ClosedRayHomeomorphismWouldBeStrictlyMonotone := note_320
@@ -236,7 +236,7 @@ theorem exercise_13_6_27 :
   refine ⟨⟨Real.expOrderIso.toHomeomorph⟩, ?_⟩
   rintro ⟨e⟩
   let h := e.symm
-  let z : Ici (0 : ℝ) := ⟨0, le_rfl⟩
+  let z : Ici (0 : ℝ) := ⟨0, mem_Ici.mpr le_rfl⟩
   have hz (x : Ici (0 : ℝ)) : z ≤ x := x.property
   rcases note_320 h with hm | hm
   · obtain ⟨x, hx⟩ := h.surjective (h z - 1)
@@ -294,7 +294,7 @@ abbrev HyperbolaProjectionHomeomorphism := example_13_36
 theorem exercise_13_6_35 :
     TopologicallyEquivalent (Ioo (0 : ℝ) 1) {z : Rn 2 | z 1 = Real.sin (1 / z 0) ∧ 0 < z 0} := by
   let f : C(Ioi (0 : ℝ), ℝ) :=
-    ⟨fun x => Real.sin (reciprocalBranch x), reciprocalBranch.continuous.sin⟩
+    ⟨fun x => Real.sin (reciprocalBranch x), Real.continuous_sin.comp reciprocalBranch.continuous⟩
   have he : planeGraph f = {z : Rn 2 | z 1 = Real.sin (1 / z 0) ∧ 0 < z 0} := by
     ext z
     exact ⟨fun ⟨hp, he⟩ => ⟨he, hp⟩, fun h => ⟨h.2, h.1⟩⟩

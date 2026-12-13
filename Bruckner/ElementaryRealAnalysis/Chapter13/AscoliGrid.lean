@@ -220,8 +220,7 @@ theorem p921_l15 (hab : a < b) (hb : definition_13_98 (ascoliFamily K))
   refine ⟨n, M, m, x, hp, p920_l19 _ _ _ _ _ _, fun g hg => ?_⟩
   obtain ⟨y, hy, hy'⟩ := p920_l20 hab.le x n hpos g (hm g hg)
   refine ⟨_, hy, (ContinuousMap.dist_lt_iff hε).mpr fun t => ?_⟩
-  have ht := t.property
-  rw [(p268_l06 hp).1] at ht
+  have ht := Set.mem_of_mem_of_subset t.property (p268_l06 hp).1.subset
   obtain ⟨i, hi, hcell⟩ := mem_iUnion₂.mp ht
   let u : Icc a b := ⟨x i, cellSubset hp hi (leftTags hp i hi)⟩
   let v : Icc a b := ⟨x (i + 1), cellSubset hp hi (rightTags hp i hi)⟩

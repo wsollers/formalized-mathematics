@@ -58,6 +58,7 @@ theorem p901_l24 (hf : ContinuousOn (fun z : Rn 2 => f (z 0) (z 1)) D)
 
 abbrev PicardMaximumOnTheClosedSphere := @p901_l24
 
+set_option maxHeartbeats 800000 in
 theorem p901_l26 (x₀ y₀ : ℝ) (hr : 0 < r) (K M : ℝ≥0) :
     ∃ δ : ℝ≥0, 0 < δ ∧ M * δ < 1 ∧
       (0 < (M : ℝ) → (δ : ℝ) < 1 / (M : ℝ)) ∧
@@ -81,7 +82,8 @@ theorem p901_l26 (x₀ y₀ : ℝ) (hr : 0 < r) (K M : ℝ≥0) :
   · intro x y hx hy
     change |x - x₀| ≤ d at hx
     change |y - y₀| ≤ (K : ℝ) * d at hy
-    refine he (show (x, y) ∈ closedBall (x₀, y₀) ε from ?_)
+    change closedBall (x₀, y₀) ε ⊆ {p : ℝ × ℝ | (!₂[p.1, p.2] : Rn 2) ∈ closedBall (!₂[x₀, y₀] : Rn 2) r} at he
+    apply he (a := (x,y))
     rw [mem_closedBall, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
     exact max_le (hx.trans (by nlinarith [mul_nonneg K.coe_nonneg hd.le]))
       (hy.trans (by nlinarith))

@@ -113,7 +113,7 @@ theorem p927_l11 (h : Peano.Box f c y r M)
 
 abbrev BoundedEquicontinuousEulerFamilyHasCompactClosure := @p927_l11
 
-abbrev Peano.tolerance (n : ℕ) : Ioi (0 : ℝ) := ⟨1 / ((n : ℝ) + 1), by positivity⟩
+abbrev Peano.tolerance (n : ℕ) : Ioi (0 : ℝ) := ⟨1 / ((n : ℝ) + 1), mem_Ioi.mpr (by positivity)⟩
 
 theorem p927_l28 (h : Peano.Box f c y r M)
     (hK : ∀ ε : Ioi (0 : ℝ), Peano.Approx f c y r M ε (K ε)) :

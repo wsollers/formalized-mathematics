@@ -172,7 +172,9 @@ theorem note_371_net (hab : a < b) {δ : ℝ} (hd : 0 < δ) :
     change |x.val - (q : ℝ)| < δ
     exact abs_lt.mpr ⟨by linarith, by linarith⟩
   obtain ⟨S, hs⟩ := isCompact_univ.elim_finite_subcover U (fun _ => Metric.isOpen_ball) hcover
-  exact ⟨S, fun x => mem_iUnion₂.mp (hs (mem_univ x))⟩
+  refine ⟨S, fun x => ?_⟩
+  obtain ⟨q, hq, hx⟩ := mem_iUnion₂.mp (hs (mem_univ x))
+  exact ⟨q, hq, Metric.mem_ball.mp hx⟩
 
 abbrev FiniteRationalNetForNondegenerateInterval := @note_371_net
 

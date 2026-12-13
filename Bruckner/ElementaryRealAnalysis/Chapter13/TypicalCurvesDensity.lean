@@ -71,7 +71,7 @@ private theorem bracket13 (hh : 0 < h) (N : ℤ) (he : b - a = ((N : ℝ) + 1 / 
   let j := ⌈w - 1 / 2⌉
   have hw : w * h = x - a := div_mul_cancel₀ _ hh.ne'
   have hi : 0 ≤ (i : ℝ) :=
-    Int.cast_nonneg.mpr (Int.floor_nonneg.mpr (div_nonneg (sub_nonneg.mpr hx.1) hh.le))
+    by exact_mod_cast (Int.floor_nonneg.mpr (div_nonneg (sub_nonneg.mpr hx.1) hh.le) : 0 ≤ i)
   have hj : (j : ℝ) ≤ N := Int.cast_le.mpr (Int.ceil_le.mpr (by
     have hwb : w ≤ (N : ℝ) + 1 / 2 := (div_le_iff₀ hh).mpr (by linarith [hx.2])
     linarith))

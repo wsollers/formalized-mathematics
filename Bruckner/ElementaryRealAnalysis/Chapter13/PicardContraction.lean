@@ -61,7 +61,7 @@ abbrev FieldAlongStripCurve := @fieldAlong
 
 theorem trace_continuous (h : IsPicardLindelof f c y₀ r 0 K M)
     (u : ↥(PicardStrip c y₀ r)) : ContinuousOn (fieldAlong f u) (Icc a b) :=
-  ODE.continuousOn_comp h.continuousOn_uncurry (curve_continuous u).continuousOn
+  ODE.continuousOn_comp (f := f) (α := curve u) h.continuousOn_uncurry (curve_continuous u).continuousOn
     (fun _ ht => curve_mem u _ ht)
 
 abbrev ContinuousStripIntegrand := @trace_continuous
@@ -151,7 +151,7 @@ theorem p903_l06_corrected (h : IsPicardLindelof f c y₀ r 0 K M)
       (mul_le_mul_of_nonneg_left ?_ M.coe_nonneg)
     unfold curve
     rw [IccExtend_of_mem _ _ (hs ht), IccExtend_of_mem _ _ (hs ht)]
-    exact ContinuousMap.dist_apply_le_dist ⟨t, hs ht⟩)
+    exact ContinuousMap.dist_apply_le_dist (⟨t, hs ht⟩ : Icc a b))
   refine ⟨(example_13_10 (c.property.1.trans c.property.2)).2 u.val v.val, ?_,
     he.2.2.trans ?_⟩
   · change |(y₀ + ∫ t in (c : ℝ)..x, fieldAlong f u t) -

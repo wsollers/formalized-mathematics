@@ -121,6 +121,7 @@ def p929_l25 (f : IntervalSupMaps a b) (ε : ℝ) : IntervalSupMaps a b := by
   rintro _ ⟨t, rfl⟩
   have h := lp.norm_apply_le_norm (by simp) f t
   unfold u
+  dsimp only
   split
   · exact (norm_sub_le _ _).trans (add_le_add_left h _)
   · exact (norm_add_le _ _).trans (add_le_add_left h _)
@@ -267,7 +268,8 @@ theorem p930_l04_counterexample :
   refine ⟨f, (p929_l32 zero_lt_one z (by norm_num : (0 : ℝ) < 6)
     (hz.limsup_eq.trans hz.liminf_eq.symm)).2.2, fun hs => ?_⟩
   have hh := mem_ball.mp (hs (show f + u ∈ ball f (6 / 3) by rw [mem_ball, hd]; norm_num))
-  exact (lt_irrefl (1 : ℝ)) (hd ▸ hh)
+  rw [hd] at hh
+  exact (lt_irrefl (1 : ℝ)) hh
 
 abbrev UncappedThirdGapRadiusCanLeaveTheOriginalBall := p930_l04_counterexample
 

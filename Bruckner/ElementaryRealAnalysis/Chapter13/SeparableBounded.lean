@@ -172,7 +172,7 @@ theorem exercise_13_7_8_b :
     simp
   have hm (S : Set ℕ) : binarySequence (mark S) ∈ Metric.sphere (0 : BoundedRealSequences) 1 := by
     rw [Metric.mem_sphere, ← h0]
-    exact p870_l12 _ _ (by simp [mark])
+    exact p870_l12 _ _ (Set.insert_nonempty 0 _).ne_empty
   let F : Set ℕ → Metric.sphere (0 : BoundedRealSequences) 1 :=
     fun S => ⟨binarySequence (mark S), hm S⟩
   exact apartObstruction (F := F) fun S T hne => p870_l12 _ _ (hi.ne hne)

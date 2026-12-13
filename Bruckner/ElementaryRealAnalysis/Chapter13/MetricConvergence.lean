@@ -80,8 +80,8 @@ theorem p833_l22 (x z : Rn 2) :
   refine ⟨note_296 _ _ _, note_296 _ _ _, ?_⟩
   rw [PiLp.dist_eq_of_L2, Fin.sum_univ_two, Real.dist_eq, Real.dist_eq]
   apply Real.sqrt_le_iff.mpr
-  exact ⟨by positivity, by nlinarith [mul_nonneg (abs_nonneg (x 0 - z 0))
-    (abs_nonneg (x 1 - z 1))]⟩
+  refine ⟨by positivity, ?_⟩
+  nlinarith [mul_nonneg (abs_nonneg (x 0 - z 0)) (abs_nonneg (x 1 - z 1))]
 
 abbrev PlaneDistanceBoundsWithCorrectSecondCoordinate := p833_l22
 
@@ -206,7 +206,7 @@ theorem note_305_corrected :
     CauchySeq openFractions13 ∧ ¬ ∃ x, Tendsto openFractions13 atTop (𝓝 x) := by
   have h : Tendsto (fun k => (openFractions13 k : ℝ)) atTop (𝓝 0) :=
     unitFraction13_tendsto.comp (tendsto_add_atTop_nat 1)
-  exact ⟨Metric.cauchySeq_iff.mpr (Metric.cauchySeq_iff.mp h.cauchySeq), p834_l16_corrected⟩
+  exact ⟨Metric.cauchySeq_iff.mpr ((Metric.cauchySeq_iff (u := fun k => (openFractions13 k : ℝ))).mp h.cauchySeq), p834_l16_corrected⟩
 
 abbrev OpenIntervalCauchySequenceWithoutLimit := note_305_corrected
 

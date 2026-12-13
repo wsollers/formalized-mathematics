@@ -169,7 +169,8 @@ private def listImage (k : ℕ) (f : Fin (k + 1) → Icc (0 : ℝ) 1) : UnitHype
   ⟨⟨range f, (finite_range f).isCompact⟩, range_nonempty f⟩
 
 private theorem listImage_continuous (k : ℕ) : Continuous (listImage k) := by
-  apply NonemptyCompacts.isEmbedding_coe.continuous_iff.mpr
+  letI := TopologicalSpace.vietoris (α := Icc (0 : ℝ) 1)
+  apply (NonemptyCompacts.isEmbedding_coe (α := Icc (0 : ℝ) 1)).continuous_iff.mpr
   exact TopologicalSpace.vietoris.continuous_range_of_finite
 
 private theorem points_range (k : ℕ) : AtMostPoints (k + 1) = range (listImage k) := by
@@ -268,11 +269,13 @@ theorem exercise_13_5_21_h :
     exact univ_nonempty.ne_empty h
   · intro K hK
     obtain ⟨k, hk⟩ := mem_iUnion.mp hK
-    exact (points_preperfect k K hk).mono (principal_mono.mpr (subset_iUnion _ k))
+    exact (points_preperfect k K hk).mono (principal_mono.mpr (subset_iUnion (fun n => AtMostPoints (n + 1)) k))
   · intro hp
     obtain ⟨L, hL, _⟩ := infinite_neighbor (⊤ : UnitHyperspace) zero_lt_one
     have hm := hd L
-    rw [hp.closed.closure_eq, he] at hm
+    rw [hp.closed.closure_eq] at hm
+    change L ∈ A at hm
+    rw [he] at hm
     exact hL hm
 
 abbrev AllFiniteMembersDenseAndPreperfectButNotPerfect := exercise_13_5_21_h

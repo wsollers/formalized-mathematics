@@ -107,8 +107,10 @@ def rightMetric : MetricSpace SwapIntervals13 := MetricSpace.induced flip13 flip
 
 def swapHomeomorph : @Homeomorph SwapIntervals13 SwapIntervals13
     (topologyOf13 leftMetric) (topologyOf13 rightMetric) :=
-  (@Equiv.toHomeomorphOfIsInducing SwapIntervals13 SwapIntervals13
-    (topologyOf13 rightMetric) (topologyOf13 leftMetric) flip13 ⟨rfl⟩).symm
+  @Homeomorph.symm _ _ (topologyOf13 rightMetric) (topologyOf13 leftMetric)
+    (@Equiv.toHomeomorphOfIsInducing SwapIntervals13 SwapIntervals13
+      (topologyOf13 rightMetric) (topologyOf13 leftMetric) flip13
+      (@Topology.IsInducing.mk _ _ (topologyOf13 rightMetric) (topologyOf13 leftMetric) flip13 rfl))
 
 def mid : SwapIntervals13 := ⟨1/2, Or.inl (by norm_num [mem_Ioo])⟩
 
@@ -217,7 +219,7 @@ theorem exercise_13_6_30_metrics (x y : SwapIntervals13) (hne : x ≠ y) :
 abbrev TwoMetricsWithInterchangedDiscreteComponents := exercise_13_6_30_metrics
 
 theorem exercise_13_6_30 :
-    (∀ x, (swapHomeomorph.toEquiv x).val = 3 - x.val) ∧
+    (∀ x, ((@Homeomorph.toEquiv _ _ (topologyOf13 leftMetric) (topologyOf13 rightMetric) swapHomeomorph) x).val = 3 - x.val) ∧
     ¬ @IsHomeomorph SwapIntervals13 SwapIntervals13 (topologyOf13 leftMetric)
       (topologyOf13 rightMetric) id ∧
     (IsOpen[topologyOf13 leftMetric] {flip13 mid} ∧ ¬ IsOpen[topologyOf13 rightMetric] {flip13 mid}) ∧
@@ -239,11 +241,13 @@ theorem p859_l17 :
 abbrev HomeomorphicMetricsNeedNotHaveTheSameOpens := p859_l17
 
 theorem exercise_13_6_31 :
-    swapHomeomorph.trans swapHomeomorph.symm =
+    @Homeomorph.trans _ _ _ (topologyOf13 leftMetric) (topologyOf13 rightMetric)
+      (topologyOf13 leftMetric) swapHomeomorph
+      (@Homeomorph.symm _ _ (topologyOf13 leftMetric) (topologyOf13 rightMetric) swapHomeomorph) =
       @Homeomorph.refl SwapIntervals13 (topologyOf13 leftMetric) ∧
     ¬ @IsHomeomorph SwapIntervals13 SwapIntervals13 (topologyOf13 leftMetric)
       (topologyOf13 rightMetric) id :=
-  ⟨swapHomeomorph.self_trans_symm, exercise_13_6_30.2.1⟩
+  ⟨@Homeomorph.self_trans_symm _ _ (topologyOf13 leftMetric) (topologyOf13 rightMetric) swapHomeomorph, exercise_13_6_30.2.1⟩
 
 abbrev InverseCompositeReturnsToOriginalTopology := exercise_13_6_31
 

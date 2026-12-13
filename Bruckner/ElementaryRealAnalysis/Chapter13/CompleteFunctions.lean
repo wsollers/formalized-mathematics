@@ -105,6 +105,7 @@ theorem p874_l29 :
     ⟨fun t => min (f t) (n : ℝ), memℓp_infty (by
       refine ⟨n, ?_⟩
       rintro _ ⟨t, rfl⟩
+      dsimp only
       rw [Real.norm_eq_abs, abs_of_nonneg (le_min (inv_nonneg.mpr t.property.1)
         (Nat.cast_nonneg _))]
       exact min_le_right _ _)⟩
@@ -219,7 +220,7 @@ theorem p874_l08 (F : ℕ → ℝ → ℝ) (D : Set ℝ) :
   let e := orderIsoIooNegOneOne ℝ
   let u (x : ℝ) : Icc (-1 : ℝ) 1 := ⟨e x, Ioo_subset_Icc_self (e x).property⟩
   have hi : Function.Injective u := fun _ _ he =>
-    e.injective (Subtype.ext (congrArg Subtype.val he))
+    e.injective (Subtype.ext (congrArg (fun t : Icc (-1 : ℝ) 1 => t.val) he))
   let v := Function.invFun u
   have hv : ∀ x, v (u x) = x := Function.leftInverse_invFun hi
   have hc := Metric.uniformCauchySeqOn_iff.mp h
@@ -231,6 +232,7 @@ theorem p874_l08 (F : ℕ → ℝ → ℝ) (D : Set ℝ) :
     rintro _ ⟨t, rfl⟩
     by_cases ht : v t ∈ D
     · unfold G
+      dsimp only
       rw [if_pos ht, ← dist_eq_norm]
       exact (hN _ (Nat.le_add_left N n) N le_rfl _ ht).le
     · simp [G, ht]

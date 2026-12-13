@@ -41,7 +41,7 @@ private theorem truncate_near {x : SupSequences} (hx : Tendsto (fun i => x i) at
     (Set.finite_Iio N).subset fun i hi => by
       by_contra hn
       exact hi (if_neg (show ¬ i < N from hn))
-  let y : SupSequences := ⟨f, (memℓp_zero (f := f) hf).of_exponent_ge zero_le⟩
+  let y : SupSequences := ⟨f, show Memℓp f ∞ from (memℓp_zero (f := f) hf).of_exponent_ge (show (0 : ℝ≥0∞) ≤ ∞ from bot_le)⟩
   refine ⟨y, hf, ?_⟩
   rw [dist_eq_norm]
   refine lt_of_le_of_lt (lp.norm_le_of_forall_le (half_pos hε).le ?_) (half_lt_self hε)
@@ -54,7 +54,8 @@ private theorem truncate_near {x : SupSequences} (hx : Tendsto (fun i => x i) at
 private def rootTail (i : ℕ) : ℝ := √(1 / ((i : ℝ) + 1))
 
 private theorem rootTail_limit : Tendsto rootTail atTop (𝓝 0) := by
-  simpa only [rootTail, Real.sqrt_zero] using
+  unfold rootTail
+  simpa only [Real.sqrt_zero] using
     (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).sqrt
 
 private def rootSequence : SupSequences :=

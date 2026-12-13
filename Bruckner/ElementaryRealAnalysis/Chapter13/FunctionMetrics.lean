@@ -72,6 +72,7 @@ private theorem supLaws (X : Type*) [Nonempty X] :
   have swap (f g : ↥(BoundedRealMaps X)) : BoundedSupDistance f g ≤ BoundedSupDistance g f := by
     apply (p828_l29_lub f g).2
     rintro _ ⟨t, rfl⟩
+    dsimp only
     rw [abs_sub_comm]
     exact bound g f t
   refine ⟨nn, ?_, fun f g => le_antisymm (swap f g) (swap g f), ?_⟩
@@ -118,7 +119,7 @@ theorem p828_l28 :
   refine lt_of_lt_of_le ?_ ((p828_l29_lub f g).1 (mem_range_self t))
   change |F z - 0| < |F t - 0|
   rw [sub_zero, sub_zero, abs_of_nonneg (hF z).1, abs_of_nonneg (hF t).1]
-  exact hy.trans_eq (show y = F t by simp [F, t, hy'.ne])
+  exact hy.trans_eq (show y = F t by change y = (if y = 1 then 0 else y); rw [if_neg hy'.ne])
 
 abbrev BoundedVerticalSupremumNeedNotBeAttained := p828_l28
 
@@ -168,10 +169,11 @@ theorem note_294 (S : Set (ℝ → ℝ)) :
       S ⊆ BoundedRealMaps ℝ := by
   constructor
   · rintro ⟨i, _, hi, _⟩ f hf
-    exact (hi ⟨f, hf⟩) ▸ (i ⟨f, hf⟩).property
+    have he : (i ⟨f, hf⟩).val = f := hi ⟨f, hf⟩
+    exact he ▸ (i ⟨f, hf⟩).property
   · intro h
     let i (f : S) : ↥(BoundedRealMaps ℝ) := ⟨f.val, h f.property⟩
-    have hi : Function.Injective i := fun _ _ he => Subtype.ext (congrArg Subtype.val he)
+    have hi : Function.Injective i := fun _ _ he => Subtype.ext (congrArg (fun b : ↥(BoundedRealMaps ℝ) => b.val) he)
     obtain ⟨hn, he, hs, ht⟩ := exercise_13_3_7
     exact ⟨i, hi, fun _ => rfl, fun _ _ => hn _ _,
       fun f g => (he (i f) (i g)).trans hi.eq_iff, fun _ _ => hs _ _, fun _ _ _ => ht _ _ _⟩

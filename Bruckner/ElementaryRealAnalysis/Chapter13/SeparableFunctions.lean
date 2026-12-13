@@ -114,7 +114,7 @@ private theorem areaDistanceBound (hab : a < b) (f g : C(Icc a b, ℝ)) :
         ((hf.sub hg).abs.intervalIntegrable _ _) intervalIntegrable_const ?_
       intro t ht
       rw [IccExtend_of_mem hab.le _ ht, IccExtend_of_mem hab.le _ ht]
-      exact (p869_l15 hab.le f g).2 (mem_range_self ⟨t, ht⟩)
+      exact (p869_l15 hab.le f g).2 (mem_range_self (⟨t, ht⟩ : Icc a b))
     _ = _ := by rw [intervalIntegral.integral_const, smul_eq_mul]
 
 private theorem denseForDistance {Z : Type*} {d : Z → Z → ℝ}
@@ -137,7 +137,10 @@ theorem exercise_13_7_7 (hab : a < b) :
     exact ⟨g, hg, (areaDistanceBound hab f g).trans_lt
       ((lt_div_iff₀' hba).mp hfg)⟩
   obtain ⟨hc, hd, _⟩ := example_13_51 a b
-  exact ⟨transfer, ⟨⟨_, hc, transfer _ hd⟩⟩⟩
+  constructor
+  · exact transfer
+  · exact @TopologicalSpace.SeparableSpace.mk _ (metricOfLaws (example_13_14 hab)).toUniformSpace.toTopologicalSpace
+      ⟨_, hc, transfer _ hd⟩
 
 abbrev UniformDensityImpliesAreaMetricDensity := @exercise_13_7_7
 

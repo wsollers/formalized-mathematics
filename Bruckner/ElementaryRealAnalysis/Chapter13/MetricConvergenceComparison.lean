@@ -34,10 +34,12 @@ theorem note_301 [MetricSpace X] :
       · simp [h]
       · exact iff_of_false (lt_min zero_lt_one (dist_pos.mpr h)).ne' h
     · intro x y
+      dsimp only
       rw [dist_comm x y]
     · intro x y z
       have hx : 0 ≤ min 1 (dist x z) := le_min zero_le_one dist_nonneg
       have hy : 0 ≤ min 1 (dist z y) := le_min zero_le_one dist_nonneg
+      dsimp only
       rcases le_total 1 (dist x z) with h | h
       · rw [min_eq_left h]
         exact (min_le_left _ _).trans (le_add_of_nonneg_right hy)
@@ -51,6 +53,7 @@ theorem note_301 [MetricSpace X] :
       have h : 1 + dist x y ≠ 0 := by positivity
       simp [div_eq_zero_iff, h]
     · intro x y
+      dsimp only
       rw [dist_comm x y]
     · intro x y z
       refine (compressed_mono dist_nonneg (dist_triangle x z y)).trans ?_

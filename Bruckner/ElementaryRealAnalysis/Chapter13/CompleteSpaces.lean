@@ -197,7 +197,7 @@ abbrev AbsolutelyClosed := p880_l15
 
 theorem note_347 (A : Type u) [MetricSpace A] :
     CompleteSpace A ↔ IsClosed (range ((↑) : A → Completion A)) := by
-  have hi : Isometry ((↑) : A → Completion A) := (theorem_13_66 A).1.2.1
+  have hi : Isometry ((↑) : A → Completion A) := (theorem_13_66.{u, u} A).1.2.1
   exact hi.isometryEquivOnRange.completeSpace_iff.trans (theorem_13_64 _)
 
 abbrev ClosedInCanonicalCompletionSuffices := note_347

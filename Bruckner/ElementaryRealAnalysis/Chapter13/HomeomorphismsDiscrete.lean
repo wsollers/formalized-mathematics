@@ -144,9 +144,8 @@ abbrev FractionalMetricComparisonForBoundedRemetrization := @note_321
 theorem exercise_13_6_28 (X : Type*) [m : MetricSpace X] :
     ∃ e : MetricSpace X, @IsHomeomorph X X (topologyOf13 m) (topologyOf13 e) id ∧
       (letI := e; Metric.ediam (Set.univ : Set X) ≠ ⊤) := by
-  let e := compressedMetric13 X
-  have bound : ∀ x y, distanceOf13 e x y ≤ 1 := fun x y => (note_321 x y).2.2
-  refine ⟨e, (p856_l19 m e).mp fun A => ?_, ?_⟩
+  have bound : ∀ x y, distanceOf13 (@compressedMetric13 X m) x y ≤ 1 := fun x y => (@note_321 X m x y).2.2
+  refine ⟨@compressedMetric13 X m, (p856_l19 m (@compressedMetric13 X m)).mp fun A => ?_, ?_⟩
   · rw [openCriterion13, openCriterion13]
     constructor
     · intro h x hx
@@ -159,7 +158,7 @@ theorem exercise_13_6_28 (X : Type*) [m : MetricSpace X] :
     · intro h x hx
       obtain ⟨r, hr, hb⟩ := h x hx
       exact ⟨r, hr, fun y hy => hb ((exercise_13_2_7_le_dist y x).trans_lt hy)⟩
-  · letI := e
+  · letI := @compressedMetric13 X m
     exact Metric.isBounded_iff_ediam_ne_top.mp
       (Metric.isBounded_iff.mpr ⟨1, fun x _ y _ => bound x y⟩)
 
@@ -280,7 +279,9 @@ private theorem alternatingBands13 (x : X) (hx : ¬ IsOpen ({x} : Set X)) :
     by_contra hn
     apply hx
     refine Metric.isOpen_iff.mpr ?_
-    rintro y (rfl : y = x)
+    intro y hy
+    have hxy : y = x := hy
+    subst y
     refine ⟨ε, hε, fun z hz => ?_⟩
     exact by_contradiction fun hne =>
       hn ⟨dist x z, ⟨z, dist_pos.mpr (Ne.symm hne), rfl⟩, Metric.mem_ball'.mp hz⟩

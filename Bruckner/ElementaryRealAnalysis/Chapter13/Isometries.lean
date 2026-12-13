@@ -178,18 +178,18 @@ abbrev IsometricSpacesTransitive := @exercise_13_6_46_c
 abbrev tailFromTwo : Set ℝ := range fun n : ℕ => (n : ℝ) + 2
 
 theorem note_330 :
-    (∃ f : tailFromTwo → insert 0 tailFromTwo, Isometry f) ∧
-    (∃ g : insert 0 tailFromTwo → tailFromTwo, Isometry g) ∧
-    ¬ Nonempty (tailFromTwo ≃ᵢ insert 0 tailFromTwo) := by
+    (∃ f : tailFromTwo → (insert (0 : ℝ) tailFromTwo : Set ℝ), Isometry f) ∧
+    (∃ g : (insert (0 : ℝ) tailFromTwo : Set ℝ) → tailFromTwo, Isometry g) ∧
+    ¬ Nonempty (tailFromTwo ≃ᵢ (insert (0 : ℝ) tailFromTwo : Set ℝ)) := by
   refine ⟨⟨fun x => ⟨x.val, Or.inr x.property⟩, fun _ _ => rfl⟩, ?_, ?_⟩
-  · have shift (x : insert 0 tailFromTwo) : x.val + 2 ∈ tailFromTwo := by
+  · have shift (x : (insert (0 : ℝ) tailFromTwo : Set ℝ)) : x.val + 2 ∈ tailFromTwo := by
       rcases x.property with hx | ⟨n, hn⟩
       · exact ⟨0, by rw [hx] <;> simp⟩
       · exact ⟨n + 2, by rw [← hn]; push_cast <;> ring⟩
     exact ⟨fun x => ⟨x.val + 2, shift x⟩,
       isometry_iff_dist_eq.mpr fun x y => dist_add_right x.val y.val 2⟩
   · rintro ⟨e⟩
-    let z : insert 0 tailFromTwo := ⟨0, Or.inl rfl⟩
+    let z : (insert (0 : ℝ) tailFromTwo : Set ℝ) := ⟨0, Or.inl rfl⟩
     obtain ⟨x, hx⟩ := e.surjective z
     obtain ⟨n, hn⟩ := x.property
     let y : tailFromTwo := ⟨((n + 1 : ℕ) : ℝ) + 2, n + 1, rfl⟩
@@ -214,7 +214,7 @@ theorem exercise_13_6_47 :
     ∃ A B : Set ℝ, (∃ S : Set B, Nonempty (A ≃ᵢ S)) ∧
       (∃ T : Set A, Nonempty (B ≃ᵢ T)) ∧ ¬ Nonempty (A ≃ᵢ B) := by
   obtain ⟨⟨f, hf⟩, ⟨g, hg⟩, hn⟩ := note_330
-  exact ⟨tailFromTwo, insert 0 tailFromTwo, ⟨range f, ⟨hf.isometryEquivOnRange⟩⟩,
+  exact ⟨tailFromTwo, (insert (0 : ℝ) tailFromTwo : Set ℝ), ⟨range f, ⟨hf.isometryEquivOnRange⟩⟩,
     ⟨range g, ⟨hg.isometryEquivOnRange⟩⟩, hn⟩
 
 abbrev MutualMetricEmbeddingsDoNotGiveAnIsometry := exercise_13_6_47

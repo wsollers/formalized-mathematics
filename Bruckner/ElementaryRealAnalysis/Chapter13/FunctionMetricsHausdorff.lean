@@ -127,17 +127,17 @@ def p832_l15 (A B : ClosedUnitFamily) := MutualCoverDistance A.val B.val
 abbrev ClosedUnitHausdorffDistance := p832_l15
 
 private theorem coverEq (A B : ClosedUnitFamily) :
-    ClosedUnitHausdorffDistance A B = hausdorffDist A.val B.val :=
+    ClosedUnitHausdorffDistance A B = hausdorffDist (A.val : Set ℝ) (B.val : Set ℝ) :=
   p832_l16_eq A.val.nonempty B.val.nonempty A.property B.property
 
 theorem exercise_13_3_9_a (A B : ClosedUnitFamily) :
     IsGreatest ((fun x => infDist x B.val) '' (A.val : Set ℝ) ∪
       (fun y => infDist y A.val) '' (B.val : Set ℝ)) (ClosedUnitHausdorffDistance A B) := by
   rw [coverEq]
-  have ha (x) (hx : x ∈ A.val) : infDist x B.val ≤ hausdorffDist A.val B.val :=
+  have ha (x) (hx : x ∈ A.val) : infDist x B.val ≤ hausdorffDist (A.val : Set ℝ) (B.val : Set ℝ) :=
     infDist_le_hausdorffDist_of_mem hx
       (finiteHausdorff A.val.nonempty B.val.nonempty A.property B.property)
-  have hb (y) (hy : y ∈ B.val) : infDist y A.val ≤ hausdorffDist A.val B.val := by
+  have hb (y) (hy : y ∈ B.val) : infDist y A.val ≤ hausdorffDist (A.val : Set ℝ) (B.val : Set ℝ) := by
     rw [hausdorffDist_comm]
     exact infDist_le_hausdorffDist_of_mem hy
       (finiteHausdorff B.val.nonempty A.val.nonempty B.property A.property)
@@ -274,7 +274,7 @@ def p832_l24 (A B : NonemptyUnitFamily) := MutualCoverDistance A.val B.val
 abbrev ArbitraryUnitHausdorffDistance := p832_l24
 
 private theorem arbitraryEq (A B : NonemptyUnitFamily) :
-    ArbitraryUnitHausdorffDistance A B = hausdorffDist A.val B.val :=
+    ArbitraryUnitHausdorffDistance A B = hausdorffDist (A.val : Set ℝ) (B.val : Set ℝ) :=
   p832_l16_eq A.property.1 B.property.1 A.property.2 B.property.2
 
 theorem exercise_13_3_9_d_rationals :

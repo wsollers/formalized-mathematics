@@ -145,7 +145,7 @@ theorem exercise_13_14_5 (a b : ℝ) :
   by_contra h
   obtain ⟨q, hq⟩ := (Rat.denseRange_cast (𝕜 := ℝ)).exists_mem_open isOpen_interior
     (Set.nonempty_iff_ne_empty.mpr h)
-  exact hf (mem_iUnion.mpr ⟨q, interior_subset hq⟩)
+  exact hf (mem_iUnion.mpr ⟨q, show (q : ℝ) ∈ closure (range ⇑f) from interior_subset hq⟩)
 
 abbrev TypicalBoundedIntervalFunctionHasNowhereDenseRange := exercise_13_14_5
 

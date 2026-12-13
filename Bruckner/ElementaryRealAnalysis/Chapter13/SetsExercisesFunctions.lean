@@ -58,6 +58,7 @@ theorem exercise_13_5_12_a (hab : a ≤ b) :
   have hc := theorem_9_22_on ((note_308 hab u f).mp ht)
     (fun n => (continuous_IccExtend_iff.mpr (hu n)).continuousOn)
   have h := continuousOn_iff_continuous_restrict.mp hc
+  change Continuous (fun t => f t)
   simpa only [Set.restrict_def, IccExtend_val] using h
 
 abbrev ContinuousFunctionsClosedInBoundedFunctions := @exercise_13_5_12_a
@@ -217,6 +218,7 @@ theorem exercise_13_5_13_a_corrected (f : UnitGraph) {r : ℝ} (hr : 0 < r) :
     apply intervalIntegral.integral_congr
     intro t ht'
     rw [uIcc_of_le zero_le_one] at ht'
+    dsimp only
     rw [IccExtend_of_mem zero_le_one _ ht', IccExtend_of_mem zero_le_one _ ht']
     exact hv ⟨t, ht'⟩
   have hsmall : ContinuousAreaDistance zero_lt_one g f < δ := by

@@ -24,14 +24,14 @@ theorem note_382 (hX : IsCompact (Set.univ : Set X)) {f : X → X} (hf : Isometr
     induction m with
     | zero => simp
     | succ m ih =>
-      rw [Nat.add_succ, iterate_succ_apply', iterate_succ_apply', hf.dist_eq]
+      rw [Nat.add_succ n m, iterate_succ_apply' f m x, iterate_succ_apply' f (n + m) x, hf.dist_eq]
       exact ih
   let u := fun n : ℕ => f^[n + 1] x
   obtain ⟨a, _, φ, hφ, hu⟩ := hX.tendsto_subseq (x := u) fun _ => mem_univ _
   refine ⟨shift, ⟨a, φ, hφ, hu⟩, le_antisymm ?_ infDist_nonneg⟩
   by_contra h
   obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.mp hu.cauchySeq _ (lt_of_not_ge h)
-  have hlt := hφ (Nat.lt_succ_self N)
+  have hlt : φ N < φ (N + 1) := hφ (Nat.lt_succ_self N)
   let n := φ (N + 1) - (φ N + 1)
   have he : (n + 1) + (φ N + 1) = φ (N + 1) + 1 := by
     dsimp [n]

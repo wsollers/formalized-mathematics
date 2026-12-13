@@ -100,6 +100,7 @@ private theorem areaOfFormula (hab : a < b) (f g : ContinuousIntervalMaps a b)
   apply intervalIntegral.integral_congr
   intro t ht
   rw [uIcc_of_le hab.le] at ht
+  dsimp only
   rw [IccExtend_of_mem hab.le _ ht, IccExtend_of_mem hab.le _ ht]
   exact hu ⟨t, ht⟩
 
@@ -229,6 +230,7 @@ theorem note_292 :
     refine Eq.trans ?_ (show (∫ _ in (0 : ℝ)..1, (0 : ℝ)) = 0 from intervalIntegral.integral_zero)
     apply intervalIntegral.integral_congr_Ioo_of_le zero_le_one
     intro t ht
+    dsimp only
     rw [hF t (Ioo_subset_Icc_self ht), if_neg ht.1.ne']
     simp
 

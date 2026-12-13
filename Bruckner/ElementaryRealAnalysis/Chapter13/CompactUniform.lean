@@ -168,7 +168,7 @@ theorem exercise_13_12_16_counterexample :
   have hg : Continuous g := continuous_subtype_val.inv₀ (fun x => ne_of_gt x.property)
   have hu : CauchySeq (fun n => (u n : ℝ)) :=
     (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).cauchySeq
-  have hu' : CauchySeq u := Metric.cauchySeq_iff.mpr (Metric.cauchySeq_iff.mp hu)
+  have hu' : CauchySeq u := Metric.cauchySeq_iff.mpr ((Metric.cauchySeq_iff (u := fun n => (u n : ℝ))).mp hu)
   refine ⟨g, u, hg, hu', ?_⟩
   intro hc
   have he (n : ℕ) : (g ∘ u) n = (n : ℝ) + 1 := by simp [g, u, one_div]

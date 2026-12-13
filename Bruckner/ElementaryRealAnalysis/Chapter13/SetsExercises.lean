@@ -91,7 +91,9 @@ theorem exercise_13_5_11_e (S : Set ReciprocalSpace) :
     (frontier S).Nonempty ↔ (reciprocalOrigin ∈ S ∧ Sᶜ.Infinite) ∨
       (reciprocalOrigin ∉ S ∧ S.Infinite) := by
   rw [Set.nonempty_iff_ne_empty, Ne, ← isClopen_iff_frontier_eq_empty, exercise_13_5_11_c]
-  by_cases h : reciprocalOrigin ∈ S <;> simp [h, Set.Infinite]
+  change (¬ ((reciprocalOrigin ∈ S ∧ Sᶜ.Finite) ∨ (reciprocalOrigin ∉ S ∧ S.Finite))) ↔ _
+  unfold Set.Infinite
+  tauto
 
 abbrev ReciprocalSpaceNonemptyBoundary := exercise_13_5_11_e
 

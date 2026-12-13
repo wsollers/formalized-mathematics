@@ -141,7 +141,7 @@ theorem example_13_62 :
       ¬ CompleteSpace ↥(polynomialInterval13 0 1) := by
   refine ⟨p873_l17.1, (p875_l30 zero_le_one).1.uniformContinuous.comp_cauchySeq
     expPolynomialLimit13.cauchySeq, ?_, ?_, exercise_13_8_11_a⟩
-  · exact Metric.cauchySeq_iff.mpr (Metric.cauchySeq_iff.mp expPolynomialLimit13.cauchySeq)
+  · exact Metric.cauchySeq_iff.mpr ((Metric.cauchySeq_iff (u := fun k => (expPolynomialMap13 k).val)).mp expPolynomialLimit13.cauchySeq)
   · rintro ⟨f, hf⟩
     have he : f.val = expOnInterval13 0 1 :=
       tendsto_nhds_unique (tendsto_subtype_rng.mp hf) expPolynomialLimit13
@@ -229,7 +229,7 @@ theorem p877_l07 (h : ¬ CompleteSpace X) :
   have hn : ¬ ∀ u : ℕ → X, CauchySeq u → ∃ x, Tendsto u atTop (𝓝 x) :=
     fun hall => h ((definition_13_60_iff X).mpr hall)
   obtain ⟨u, hu⟩ := not_forall.mp hn
-  obtain ⟨hc, hnc⟩ := not_imp.mp hu
+  obtain ⟨hc, hnc⟩ := Classical.not_imp.mp hu
   obtain ⟨y, hy, hmem⟩ := p877_l04 hc
   exact ⟨u, y, hc, hy, fun h' => hnc (hmem.mp h')⟩
 

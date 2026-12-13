@@ -119,7 +119,7 @@ theorem p906_l10 (h : IsSeqCompact K) (hv : ∀ n, v n ∈ K)
 abbrev SequentiallyCompactSetRetainsLimits := @p906_l10
 
 theorem p906_l12 (h : ¬ Bornology.IsBounded K) (x : X) :
-    ∃ a : ℕ → X, (∀ n, a n ∈ K) ∧ (∀ n, (n : ℝ) + 1 < dist x (a n)) ∧
+    ∃ a : ℕ → X, (∀ n, a n ∈ K) ∧ (∀ n : ℕ, (n : ℝ) + 1 < dist x (a n)) ∧
       ∀ φ : ℕ → ℕ, StrictMono φ →
         ¬ Bornology.IsBounded (range (a ∘ φ)) ∧ ∀ y, ¬ Tendsto (a ∘ φ) atTop (𝓝 y) := by
   have far (n : ℕ) : ∃ y ∈ K, (n : ℝ) + 1 < dist x y := by
@@ -220,7 +220,7 @@ abbrev FourNecessaryConditionsForMetricCompactness := @theorem_13_90
 
 theorem p907_l09 (h : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ T ⊆ K, p907_l18 K T ε :=
-  Metric.finite_cover_balls_of_compact h hε
+  h.finite_cover_balls hε
 
 abbrev CompactSetsAdmitInternalFiniteNets := @p907_l09
 

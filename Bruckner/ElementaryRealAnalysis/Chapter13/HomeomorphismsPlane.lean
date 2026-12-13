@@ -38,10 +38,11 @@ theorem p856_l19 (m n : MetricSpace X) :
   constructor
   · exact fun ho => metricId13 (TopologicalSpace.ext_iff.mpr ho)
   · intro h A
-    have he := (h.homeomorph id).isOpen_image (s := A)
-    change IsOpen[topologyOf13 n] (id '' A) ↔ IsOpen[topologyOf13 m] A at he
-    rw [image_id] at he
-    exact he.symm
+    constructor
+    · intro hA
+      have ho := @IsHomeomorph.isOpenMap X X (topologyOf13 m) (topologyOf13 n) id h A hA
+      rwa [image_id] at ho
+    · exact fun hA => @Continuous.isOpen_preimage X X (topologyOf13 m) (topologyOf13 n) id (@IsHomeomorph.continuous X X (topologyOf13 m) (topologyOf13 n) id h) A hA
 
 abbrev SameOpensIffIdentityIsHomeomorphism := @p856_l19
 
@@ -192,7 +193,7 @@ abbrev ThreePlanarMetricsHomeomorphicByIdentity := @example_13_37
 theorem p857_l35 {m n : MetricSpace (Rn 2)} (hm : threePlaneMetrics13 m)
     (hn : threePlaneMetrics13 n) (P : (T : Type) → [MetricSpace T] → Prop)
     (hP : TopologicalProperty P) : @P (Rn 2) m ↔ @P (Rn 2) n :=
-  @hP (Rn 2) (Rn 2) m n ((example_13_37 hm hn).1.homeomorph id)
+  @hP (Rn 2) (Rn 2) m n (@IsHomeomorph.homeomorph _ _ (topologyOf13 m) (topologyOf13 n) id (example_13_37 hm hn).1)
 
 abbrev ThreePlaneMetricsAgreeOnTopologicalProperties := @p857_l35
 

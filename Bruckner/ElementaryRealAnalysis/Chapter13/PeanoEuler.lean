@@ -62,11 +62,11 @@ private theorem eulerPrefix (f : ℝ × ℝ → ℝ) (y : ℝ) (u : ℕ → ℝ)
     · intro t ht
       change t = u n at ht
       simp [l, ht, k]
-    · rw [hleft _ (hs.monotoneOn (Nat.zero_le n) le_rfl (Nat.zero_le n))]
+    · rw [hleft _ (hs.monotoneOn (Nat.zero_le n) (mem_Iic.mpr le_rfl) (Nat.zero_le n))]
       exact h0
     · intro j hj t ht
       rcases (Nat.le_of_lt_succ hj).lt_or_eq with hj' | hj'
-      · have hjn : u (j + 1) ≤ u n := hs.monotoneOn hj' le_rfl hj'
+      · have hjn : u (j + 1) ≤ u n := hs.monotoneOn hj' (mem_Iic.mpr le_rfl) hj'
         rw [hleft _ (ht.2.trans hjn), hleft _ (ht.1.trans (ht.2.trans hjn))]
         exact he j hj' t ht
       · subst j

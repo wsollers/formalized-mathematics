@@ -128,12 +128,14 @@ private lemma flat_zero (σ : ι → Grid ι → ZMod 2) (l : List ι) (i : ι) 
           rw [mul_sum]
           apply sum_congr rfl
           intro j hj
+          dsimp only
           rw [h (move x j 1) (upper_corner hj (fun _ => Or.inl rfl)),
             h x (fun _ => Or.inl rfl), mul_sub]
         _ = 0 := by rw [closed_weight, mul_zero]
     · unfold cob
       apply sum_eq_zero
       intro j hj
+      dsimp only
       rw [ih (s.erase j) (move x j 1) hi (fun y hy => h y (upper_corner hj hy)),
         ih (s.erase j) x hi (fun y hy => h y (lower_corner hy))]
       simp only [mul_zero, sub_self]

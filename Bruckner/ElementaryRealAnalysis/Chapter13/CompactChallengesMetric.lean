@@ -41,7 +41,7 @@ private theorem realizeCompatible (δ : X → X → ℝ) (hδ : MetricLaws δ)
 
 theorem note_383_bounded :
     ∃ b : MetricSpace X, b.toUniformSpace.toTopologicalSpace = d.toUniformSpace.toTopologicalSpace ∧
-      ∀ x y, @dist X b.toDist x y = min 1 (dist x y) := by
+      ∀ x y, @dist X b.toDist x y = min 1 (@dist X d.toDist x y) := by
   refine realizeCompatible _ (note_301 (X := X)).1 ?_ ?_
   · exact fun _ ε hε => ⟨ε, hε, fun _ h => (min_le_right _ _).trans_lt h⟩
   · refine fun x ε hε => ⟨min 1 ε, lt_min zero_lt_one hε, fun y h => ?_⟩
@@ -59,7 +59,7 @@ theorem note_383_closed (hnc : ¬ IsCompact (Set.univ : Set X)) :
   intro u _
   let C := fun n : ℕ => closure (u '' Ici n)
   have hC : Antitone C := fun _ _ hmn => closure_mono (image_mono (Ici_subset_Ici.mpr hmn))
-  have he (n : ℕ) : (C n).Nonempty := ⟨u n, subset_closure ⟨n, le_rfl, rfl⟩⟩
+  have he (n : ℕ) : (C n).Nonempty := ⟨u n, subset_closure ⟨n, mem_Ici.mpr le_rfl, rfl⟩⟩
   have hn : (⋂ n, C n).Nonempty := by
     by_contra hempty
     exact h ⟨C, hC, fun _ => isClosed_closure, he, not_nonempty_iff_eq_empty.mp hempty⟩
@@ -223,7 +223,7 @@ theorem note_383_corrected (hb : ∀ x y : X, dist x y ≤ 1) (hnc : ¬ IsCompac
     ∃ C : ℕ → Set X, Antitone C ∧ (∀ n, IsClosed (C n)) ∧
       (∀ n, (C n).Nonempty) ∧ (⋂ n, C n) = ∅ ∧
       ∃ ρ : MetricSpace X, ρ.toUniformSpace.toTopologicalSpace = d.toUniformSpace.toTopologicalSpace ∧
-        (∀ x y, @dist X ρ.toDist x y = note383Distance C x y) ∧
+        (∀ x y, @dist X ρ.toDist x y = @note383Distance X d C x y) ∧
         Tendsto (fun n => @Metric.diam X ρ.toPseudoMetricSpace (C n)) atTop (𝓝 0) ∧
         ¬ @CompleteSpace X ρ.toUniformSpace := by
   obtain ⟨C, ha, hc, he, hempty⟩ := note_383_closed hnc
@@ -246,7 +246,7 @@ theorem note_383_corrected (hb : ∀ x y : X, dist x y ≤ 1) (hnc : ¬ IsCompac
   refine @shrinkingObstruction X ρ C hcρ he ha hempty ?_
   intro n x hx y hy
   rw [hdist]
-  exact seriesTail hb he ha n x hx y hy
+  exact @seriesTail X d C hb he ha n x hx y hy
 
 abbrev WeightedMetricShrinksClosedSetsAndLosesCompleteness := @note_383_corrected
 
@@ -283,7 +283,7 @@ private theorem largeDiscreteScale [Infinite X] (hd : ∀ a b : X, a ≠ b → d
     have hsum : HasSum (note383Term S a z) 7 := by
       apply (hasSum_nat_add_iff' 2).mp
       rw [htail, hfirst]
-      convert (hasSum_geometric_two.mul_right (2 : ℝ)) using 1 <;> norm_num
+      convert (hasSum_geometric_two.mul_right (2 : ℝ)) using 1 <;> norm_num <;> rfl
     exact hsum.tsum_eq
   intro h
   have htri := h.2.2.2 x y z
@@ -301,15 +301,17 @@ theorem note_383_counterexample :
       ¬ MetricLaws (@note383Distance ℕ m S) := by
   have laws : MetricLaws (fun a b : ℕ => if a = b then (0 : ℝ) else 4) := by
     refine ⟨fun a b => ?_, fun a b => ?_, fun a b => ?_, fun a b c => ?_⟩
-    · split <;> norm_num
+    · dsimp only
+      split <;> norm_num
     · by_cases h : a = b <;> simp [h]
     · by_cases h : a = b
       · simp [h]
       · simp [h, Ne.symm h]
-    · split_ifs <;> norm_num <;> grind
+    · dsimp only
+      split_ifs <;> norm_num <;> grind
   let m := metricOfLaws laws
   let S := fun n : ℕ => Ici (n + 2)
-  have he (n : ℕ) : (S n).Nonempty := ⟨n + 2, le_rfl⟩
+  have he (n : ℕ) : (S n).Nonempty := ⟨n + 2, mem_Ici.mpr le_rfl⟩
   refine ⟨m, S, fun _ _ => rfl, fun _ _ h => Ici_subset_Ici.mpr (Nat.add_le_add_right h 2),
     he, ?_, ?_⟩
   · apply eq_empty_of_forall_notMem

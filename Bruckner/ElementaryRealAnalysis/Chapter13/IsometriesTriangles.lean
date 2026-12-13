@@ -23,9 +23,10 @@ private theorem triangleImage (e : Rn 2 ≃ᵢ Rn 2) (a b c : Rn 2) :
 
 -- Align two vectors by one reflection, then fix the first vector
 -- while reflecting the second into place.
-private theorem alignPair (x y x' y' : Rn 2) (hx : ‖x‖ = ‖x'‖) (hy : ‖y‖ = ‖y'‖)
+private theorem alignPair {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (x y x' y' : E) (hx : ‖x‖ = ‖x'‖) (hy : ‖y‖ = ‖y'‖)
     (hd : ‖x - y‖ = ‖x' - y'‖) :
-    ∃ e : Rn 2 ≃ₗᵢ[ℝ] Rn 2, e x = x' ∧ e y = y' := by
+    ∃ e : E ≃ₗᵢ[ℝ] E, e x = x' ∧ e y = y' := by
   let r := Submodule.reflection (ℝ ∙ (x - x'))ᗮ
   have hr : r x = x' := Submodule.reflection_sub hx
   have hnorm : ‖r y‖ = ‖y'‖ := (r.norm_map y).trans hy

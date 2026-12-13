@@ -161,6 +161,7 @@ theorem exercise_13_6_7 :
     have h := (exercise_11_7_12_a_param !₂[1, m]).div_const (2 : ℝ)
     rw [exercise_11_7_12_separate.1, zero_div] at h
     refine h.congr' (Eventually.of_forall fun x => ?_)
+    dsimp only
     rw [halfParabolic]
     have e : x • (!₂[1, m] : Rn 2) = !₂[x, m * x] := by
       apply PiLp.ext

@@ -84,7 +84,7 @@ theorem example_13_74 :
     have hc : ContractingWith K (stepMaps.restrict _ _ _) :=
       ⟨hK, LipschitzWith.of_dist_le_mul fun x y => hk.dist_le_mul x.val x.2 y.val y.2⟩
     obtain ⟨x, hx, hf, _⟩ := ContractingWith.exists_fixedPoint' isClosed_Ici.isComplete
-      stepMaps hc (show (2 : ℝ) ∈ Ici 2 from le_rfl) (edist_ne_top _ _)
+      stepMaps hc (show (2 : ℝ) ∈ Ici 2 from mem_Ici.mpr le_rfl) (edist_ne_top _ _)
     exact stepNotFixed hx hf
 
 abbrev StrictDistanceDecreaseDoesNotEnsureExistence := example_13_74
@@ -117,7 +117,7 @@ private theorem cosBounded : LipschitzOnWith ‖sin 1‖₊ cos (Icc (-1) 1) := 
   intro x hx
   change ‖deriv cos x‖ ≤ ‖sin 1‖
   have h : |x| ≤ 1 := abs_le.mpr hx
-  rw [deriv_cos, norm_neg, Real.norm_eq_abs, Real.norm_eq_abs,
+  rw [Real.deriv_cos, norm_neg, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_sin_eq_sin_abs_of_abs_le_pi (by linarith [two_le_pi])]
   exact (sin_le_sin_of_le_of_le_pi_div_two (by linarith [abs_nonneg x, two_le_pi])
     (by linarith [two_le_pi]) h).trans (le_abs_self _)
@@ -225,9 +225,9 @@ theorem figure_13_5 {x : ℝ} (hx : x ∈ Icc (1 / 2 : ℝ) 1) (hf : IsFixedPt c
     | zero => simpa using hx.2
     | succ n ih =>
       have h₁ := antitoneOn_cos hx' (h (2 * n)) ih
-      rw [hf.eq, ← iterate_succ_apply'] at h₁
+      rw [hf.eq, ← iterate_succ_apply' cos (2 * n) 1] at h₁
       have h₂ := antitoneOn_cos (h (2 * n + 1)) hx' h₁
-      rw [hf.eq, ← iterate_succ_apply'] at h₂
+      rw [hf.eq, ← iterate_succ_apply' cos (2 * n + 1) 1] at h₂
       rw [Nat.mul_succ]
       exact h₂
   exact ⟨by rw [iterate_succ_apply']; exact (antitoneOn_cos hx' (h _) he).trans_eq hf.eq, he⟩

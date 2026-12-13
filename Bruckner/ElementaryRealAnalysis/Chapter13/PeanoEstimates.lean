@@ -97,6 +97,7 @@ theorem p926_l32_counterexample :
     exact hz.1.1
   · intro x hx
     refine ⟨(x, 0), ⟨⟨hx, by norm_num [Set.mem_Icc]⟩, ?_⟩, rfl⟩
+    change |(0 : ℝ) - 0| ≤ 1 * |x - 0|
     simpa only [sub_zero, abs_zero, one_mul] using abs_nonneg x
   · intro n u hp hw
     let k := EulerPolygon F 0 u n

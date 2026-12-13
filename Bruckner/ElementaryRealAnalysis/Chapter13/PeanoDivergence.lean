@@ -51,7 +51,7 @@ private theorem switch_continuous : Continuous switch := by
 
 private theorem switch_axis (n : ℕ) : switch (1 / (n : ℝ), 0) = 1 / (n : ℝ) * (-1) ^ n := by
   have hc : clip (1 / (n : ℝ), 0) = 0 := by norm_num [clip]
-  simp [switch, hc, Real.cos_nat_mul_pi]
+  simp [switch, clip, Real.cos_nat_mul_pi]
 
 private theorem switch_saturated {t z σ : ℝ} (ht : 0 < t) (hs : σ ^ 2 = 1)
     (hz : t ^ 2 ≤ 4 * (σ * z)) : switch (t, z) = t * σ := by
@@ -67,7 +67,8 @@ private theorem switch_saturated {t z σ : ℝ} (ht : 0 < t) (hs : σ ^ 2 = 1)
 private def mesh (n j : ℕ) : ℝ := (j : ℝ) * (1 / n)
 
 private theorem mesh_partition {n : ℕ} (hn : 0 < n) : IntervalPartition 0 1 n (mesh n) := by
-  simpa only [mesh, sub_zero, zero_add] using (p924_l09 zero_lt_one hn).1
+  change IntervalPartition 0 1 n (fun j => (j : ℝ) * (1 / n))
+  simpa only [sub_zero, zero_add] using (p924_l09 zero_lt_one hn).1
 
 private theorem endpoint {n : ℕ} (hn : 2 ≤ n) :
     1 ≤ 4 * ((-1 : ℝ) ^ n * EulerPolygon switch 0 (mesh n) n 1) := by

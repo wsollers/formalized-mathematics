@@ -117,7 +117,7 @@ private theorem onlyLimitOfSequence {u : ℕ → ℝ} (h : Tendsto u atTop (𝓝
   have he : ∀ᶠ n in atTop, u n ∈ V := h.eventually (eventually_mem_set.mpr hV)
   rw [← Nat.cofinite_eq_atTop, eventually_cofinite] at he
   refine Set.Infinite.of_accPt (hz.nhds_inter hU) ?_
-  refine (he.image u).mono ?_
+  refine (he.image u).subset ?_
   rintro x ⟨hx, rfl | ⟨n, rfl⟩⟩
   · exact (Set.disjoint_left.mp hd hx (mem_of_mem_nhds hV)).elim
   · exact ⟨n, fun hn => Set.disjoint_left.mp hd hx hn, rfl⟩
@@ -155,7 +155,7 @@ theorem exercise_13_6_44_b :
   · intro h
     obtain ⟨z, ⟨_, hz, hz'⟩, _⟩ := accPt_iff_nhds.mp h univ univ_mem
     rcases hz with rfl | ⟨n, rfl⟩
-    · exact lt_irrefl _ hz'
+    · exact lt_irrefl (0 : ℝ) (Set.mem_Iio.mp hz')
     · exact (hp n).not_ge (le_of_lt hz')
   · exact limitOfTermsIn hv (fun n => (hn n).ne)
       (fun n => ⟨Or.inr (Or.inr (mem_range_self n)), hn n⟩)

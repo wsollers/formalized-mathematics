@@ -103,7 +103,10 @@ theorem exercise_13_12_47 {E : Set (lp (fun _ : ℕ => ℝ) 2)}
     IsCompact E ↔ TendstoUniformlyOn
       (fun (n : ℕ) (x : lp (fun _ : ℕ => ℝ) 2) => ∑' k : ℕ, (x (k + n)) ^ 2)
       (fun _ => (0 : ℝ)) atTop E := by
-  simpa only [tailEnergy13, ENNReal.toReal_ofNat, Real.rpow_two, Real.norm_eq_abs, sq_abs] using
+  have he : tailEnergy13 2 = fun (n : ℕ) (x : lp (fun _ : ℕ => ℝ) 2) => ∑' k : ℕ, (x (k + n)) ^ 2 := by
+    funext n x
+    simp only [tailEnergy13, ENNReal.toReal_ofNat, Real.rpow_two, Real.norm_eq_abs, sq_abs]
+  simpa only [he, ENNReal.toReal_ofNat, Real.rpow_two, Real.norm_eq_abs, sq_abs] using
     compactIffUniformTails13 (p := 2) (by norm_num) hc hb
 
 abbrev HilbertCompactnessByUniformSquareTails := @exercise_13_12_47
@@ -113,7 +116,10 @@ theorem exercise_13_12_47_one {E : Set (lp (fun _ : ℕ => ℝ) 1)}
     IsCompact E ↔ TendstoUniformlyOn
       (fun (n : ℕ) (x : lp (fun _ : ℕ => ℝ) 1) => ∑' k : ℕ, |x (k + n)|)
       (fun _ => (0 : ℝ)) atTop E := by
-  simpa only [tailEnergy13, ENNReal.toReal_one, Real.rpow_one, Real.norm_eq_abs] using
+  have he : tailEnergy13 1 = fun (n : ℕ) (x : lp (fun _ : ℕ => ℝ) 1) => ∑' k : ℕ, |x (k + n)| := by
+    funext n x
+    simp only [tailEnergy13, ENNReal.toReal_one, Real.rpow_one, Real.norm_eq_abs]
+  simpa only [he, ENNReal.toReal_one, Real.rpow_one, Real.norm_eq_abs] using
     compactIffUniformTails13 (p := 1) (by norm_num) hc hb
 
 abbrev AbsoluteSequenceCompactnessByUniformAbsoluteTails := @exercise_13_12_47_one

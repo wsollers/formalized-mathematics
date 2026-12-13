@@ -101,6 +101,7 @@ theorem note_339 :
   change (sqrtPositions (n + 1) + sqrtPositions n)⁻¹ = _
   have hle : sqrtPositions n ≤ sqrtPositions (n + 1) :=
     Real.sqrt_le_sqrt (by exact_mod_cast Nat.le_succ (n + 1))
+  dsimp only
   rw [dist_comm, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hle)]
   have hpos : 0 < sqrtPositions (n + 1) + sqrtPositions n := by
     unfold sqrtPositions
@@ -139,7 +140,7 @@ abbrev PairedDistancesConverge := @exercise_13_8_4
 theorem note_341 (hu : CauchySeq u) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ k, ∀ m ≥ φ k, ∀ n ≥ φ k,
       dist (u m) (u n) < (1 / 2 : ℝ) ^ k := by
-  apply extraction_forall_of_eventually'
+  apply extraction_forall_of_eventually' (P := fun k N => ∀ m ≥ N, ∀ n ≥ N, dist (u m) (u n) < (1 / 2 : ℝ) ^ k)
   intro k
   obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.mp hu ((1 / 2 : ℝ) ^ k) (by positivity)
   exact ⟨N, fun _ ht m hm n hn => hN m (ht.trans hm) n (ht.trans hn)⟩
@@ -267,7 +268,7 @@ private theorem ballDiametersShrink (x : ℕ → X) {r : ℕ → ℝ} (ht : Tend
   have h : Tendsto (fun n => ENNReal.ofReal (r n + r n)) atTop (𝓝 0) := by
     simpa using ENNReal.tendsto_ofReal (ht.add ht)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h
-    (fun _ => zero_le _) (fun n => ediam_le_of_forall_dist_le fun a ha b hb => ?_)
+    (fun _ => bot_le) (fun n => ediam_le_of_forall_dist_le fun a ha b hb => ?_)
   exact (dist_triangle_right a b (x n)).trans
     (add_le_add (mem_closedBall.mp ha) (mem_closedBall.mp hb))
 
@@ -312,7 +313,9 @@ theorem p876_l25_empty :
   refine ⟨inferInstance, fun _ _ _ => le_rfl, fun _ => isClosed_empty, ?_, ?_⟩
   · simpa only [ediam_empty] using
       (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ≥0∞)) atTop (𝓝 0))
-  · simp
+  · rintro ⟨x, he⟩
+    have hx : x ∈ ⋂ _ : ℕ, (∅ : Set ℝ) := he ▸ mem_singleton x
+    exact (mem_iInter.mp hx 0).elim
 
 abbrev EmptySetsObstructExtendedCantorCriterion := p876_l25_empty
 

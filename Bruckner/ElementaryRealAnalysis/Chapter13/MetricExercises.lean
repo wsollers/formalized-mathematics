@@ -25,7 +25,7 @@ abbrev FractionalCompressionStrictlyIncreasing := note_290_increasing
 
 theorem note_290_inequality (x y z : ℝ) :
     |x - y| / (1 + |x - y|) ≤ (|x - y| + |y - z|) / (1 + (|x - y| + |y - z|)) :=
-  note_290_increasing.monotoneOn (abs_nonneg _) (add_nonneg (abs_nonneg _) (abs_nonneg _))
+  note_290_increasing.monotoneOn (Set.mem_Ici.mpr (abs_nonneg _)) (Set.mem_Ici.mpr (add_nonneg (abs_nonneg _) (abs_nonneg _)))
     (le_add_of_nonneg_right (abs_nonneg _))
 
 abbrev CompressionOfOneLegIsAtMostCompressionOfBoth := note_290_inequality
@@ -40,6 +40,7 @@ theorem exercise_13_2_7 : MetricLaws (fun x y : X => dist x y / (1 + dist x y)) 
   · intro x y
     rw [div_eq_zero_iff, or_iff_left (pos x y).ne', dist_eq_zero]
   · intro x y
+    dsimp only
     rw [dist_comm x y]
   · intro x y z
     calc
@@ -78,10 +79,13 @@ theorem exercise_13_2_8 : MetricLaws (fun x y : X => min 1 (dist x y)) := by
       by_contra hne
       exact (lt_min zero_lt_one (dist_pos.mpr hne)).ne' h
     · rintro rfl
+      dsimp only
       rw [dist_self, min_eq_right zero_le_one]
   · intro x y
+    dsimp only
     rw [dist_comm x y]
   · intro x y z
+    dsimp only
     rcases le_total 1 (dist x z) with h | h
     · rw [min_eq_left h]
       exact (min_le_left _ _).trans (le_add_of_nonneg_right (nn z y))
@@ -124,6 +128,7 @@ theorem exercise_13_2_1_c : MetricLaws (fun x y : ℝ => Real.sqrt |x - y|) := b
   · intro x y
     exact (Real.sqrt_eq_zero dist_nonneg).trans dist_eq_zero
   · intro x y
+    dsimp only
     rw [dist_comm x y]
   · intro x y z
     refine Real.sqrt_le_iff.mpr ⟨add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _),
@@ -147,6 +152,7 @@ abbrev FractionalRealDistanceIsAMetric := exercise_13_2_1_e
 theorem exercise_13_2_1_f : MetricLaws (fun x y : ℝ => if x = y then 0 else 1) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro x y
+    dsimp only
     split <;> norm_num
   · intro x y
     by_cases h : x = y <;> simp [h]
@@ -161,6 +167,7 @@ theorem exercise_13_2_1_f : MetricLaws (fun x y : ℝ => if x = y then 0 else 1)
     by_cases k : z = y
     · subst y
       simp
+    dsimp only
     rw [if_neg h, if_neg k]
     split <;> norm_num
 
@@ -260,6 +267,7 @@ theorem exercise_13_2_9_a [MetricSpace X] [MetricSpace Y] :
     rw [add_eq_zero_iff_of_nonneg dist_nonneg dist_nonneg, dist_eq_zero, dist_eq_zero]
     exact Prod.ext_iff.symm
   · intro u v
+    dsimp only
     rw [dist_comm u.1 v.1, dist_comm u.2 v.2]
   · intro u v w
     rw [add_add_add_comm (dist u.1 w.1) (dist u.2 w.2) (dist w.1 v.1) (dist w.2 v.2)]

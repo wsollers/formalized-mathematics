@@ -100,7 +100,7 @@ theorem exercise_13_6_11_h (hE : IsClosed E) (hF : IsClosed F) (hd : Disjoint E 
     ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ Disjoint U V ∧ E ⊆ U ∧ F ⊆ V := by
   obtain ⟨g, hg, h₀, h₁⟩ := exercise_13_6_11_g hE hF hd
   refine ⟨g ⁻¹' Iio (1 / 2), g ⁻¹' Ioi (1 / 2), isOpen_Iio.preimage hg,
-    isOpen_Ioi.preimage hg, Set.disjoint_left.mpr (fun _ hu hv => lt_asymm hu hv), ?_, ?_⟩
+    isOpen_Ioi.preimage hg, Set.disjoint_left.mpr (fun x hu hv => lt_asymm (show g x < 1 / 2 from hu) (show 1 / 2 < g x from hv)), ?_, ?_⟩
   · intro x hx
     change g x < 1 / 2
     rw [h₀ x hx]

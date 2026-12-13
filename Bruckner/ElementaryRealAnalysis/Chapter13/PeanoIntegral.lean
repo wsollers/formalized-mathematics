@@ -122,7 +122,7 @@ theorem slope_error (hε : 0 < ε) (f : ℝ × ℝ → ℝ) (k : ℝ → ℝ)
 
 theorem Approx.tagged (ha : Approx f c y r M ε k) (h : Box f c y r M)
     (hx : x ∈ Ioc c (c + r)) :
-    HasRiemannIntegral (slope f c r ε k) c x (k x - y) := by
+    HasRiemannIntegral (Peano.slope f c r ε k) c x (k x - y) := by
   obtain ⟨S, hs, hr⟩ := ha.regular
   exact p927_l26 h ha hx hs fun t ht =>
     if_neg fun he => he.2 (hr t he.1 ht).2.2

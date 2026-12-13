@@ -83,6 +83,7 @@ private def discreteFinMetric (n : ℕ) : MetricSpace (Fin n) := by
   apply metricOfLaws (d := fun i j : Fin n => if i = j then 0 else 1)
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro i j
+    dsimp only
     split <;> norm_num
   · intro i j
     by_cases h : i = j <;> simp [h]
@@ -95,6 +96,7 @@ private def discreteFinMetric (n : ℕ) : MetricSpace (Fin n) := by
     by_cases h' : k = j
     · subst k
       simp
+    dsimp only
     rw [if_neg h, if_neg h']
     split <;> norm_num
 
@@ -147,7 +149,7 @@ theorem exercise_13_6_49 :
     change dist (f i) (f j) = if i = j then 0 else 1
     rw [if_neg h, ← sq_eq_sq₀ dist_nonneg zero_le_one, planeDistanceSquared]
     have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)
-    fin_cases i <;> fin_cases j <;> norm_num [f] at h ⊢ <;> nlinarith
+    fin_cases i <;> fin_cases j <;> first | contradiction | norm_num [f] <;> nlinarith
   · rintro ⟨g, hg⟩
     have he (i j : Fin 4) (h : i ≠ j) : dist (g i) (g j) = 1 :=
       (hg.dist_eq i j).trans (if_neg h)
@@ -161,7 +163,7 @@ def halfSquare : Fin 4 → ℝ × ℝ :=
   ![(1 / 2, 1 / 2), (1 / 2, -1 / 2), (-1 / 2, 1 / 2), (-1 / 2, -1 / 2)]
 
 theorem p866_l25 (i j : Fin 4) (h : i ≠ j) : dist (halfSquare i) (halfSquare j) = 1 := by
-  fin_cases i <;> fin_cases j <;> norm_num [halfSquare, Prod.dist_eq, Real.dist_eq, max_def] at h ⊢
+  fin_cases i <;> fin_cases j <;> first | contradiction | norm_num [halfSquare, Prod.dist_eq, Real.dist_eq, max_def]
 
 abbrev MaximumMetricUnitSquareHasSixUnitDistances := p866_l25
 
@@ -216,9 +218,7 @@ private theorem changeMetrics {A B : Type*} [m : MetricSpace B] (e : A ≃ B) :
 theorem exercise_13_6_51 :
     ¬ Nonempty (ℝ ≃ᵢ Rn 2) ∧
     ∃ m₁ : MetricSpace ℝ, ∃ m₂ : MetricSpace (Rn 2),
-      letI := m₁
-      letI := m₂
-      Nonempty (ℝ ≃ᵢ Rn 2) := by
+      Nonempty (@IsometryEquiv ℝ (Rn 2) m₁.toPseudoEMetricSpace m₂.toPseudoEMetricSpace) := by
   constructor
   · rintro ⟨e⟩
     have h := lineIdentity e.symm.isometry (planePoint 0 0) (planePoint 1 0) (planePoint 0 1)

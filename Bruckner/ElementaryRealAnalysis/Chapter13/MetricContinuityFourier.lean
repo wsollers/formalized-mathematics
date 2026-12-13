@@ -146,6 +146,7 @@ theorem p849_l22_finite {f : ℝ → ℝ} (hf : Continuous f) (n : ℕ) :
   rw [intervalIntegral.integral_sub hi hj, intervalIntegral.integral_const_mul] at h
   unfold P at h
   rw [(projectionEnergy hf n).1, (projectionEnergy hf n).2] at h
+  simp only [Pi.pow_apply] at h
   rw [div_mul_eq_mul_div₀, le_div_iff₀ pi_pos]
   linarith
 
@@ -183,8 +184,10 @@ theorem note_317 (f g : ContinuousIntervalMaps 0 π) :
     change p849_l13 F k - p849_l13 G k = _
     unfold p849_l13
     simp_rw [sub_mul]
-    rw [intervalIntegral.integral_sub ((hf.mul (modeContinuous k)).intervalIntegrable _ _)
-      ((hg.mul (modeContinuous k)).intervalIntegrable _ _), mul_sub]
+    have h := intervalIntegral.integral_sub (μ := volume) ((hf.mul (modeContinuous k)).intervalIntegrable 0 π)
+      ((hg.mul (modeContinuous k)).intervalIntegrable 0 π)
+    simp only [Pi.mul_apply] at h
+    rw [h, mul_sub]
   have hi : (∫ t in (0 : ℝ)..π, (F t - G t) ^ 2) ≤ π * dist f g ^ 2 := by
     calc
       _ ≤ ∫ _t in (0 : ℝ)..π, dist f g ^ 2 := by

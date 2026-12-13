@@ -26,6 +26,7 @@ abbrev DifferentiationUsesTheRelativeDerivative := @p848_l39
 
 theorem p849_l04 (hab : a < b) : Function.Injective (fun f : COneInterval13 hab => f.value) := by
   intro f g h
+  change f.value = g.value at h
   have hd : f.slope = g.slope := by
     apply ContinuousMap.ext
     intro t

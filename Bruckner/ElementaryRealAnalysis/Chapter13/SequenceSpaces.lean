@@ -332,6 +332,7 @@ private theorem restrictSequenceMetric {X Y : Type} {d : Y → Y → ℝ} (h : M
   ⟨fun _ _ => h.1 _ _, fun _ _ => (h.2.1 _ _).trans hi.eq_iff,
     fun _ _ => h.2.2.1 _ _, fun _ _ _ => h.2.2.2 _ _ _⟩
 
+set_option maxHeartbeats 1600000 in
 theorem p828_l04_metrics :
     MetricLaws AbsoluteSequenceDistance ∧ MetricLaws SquareDistanceOnAbsoluteSequences ∧
     MetricLaws SupDistanceOnAbsoluteSequences := by
@@ -382,6 +383,7 @@ theorem p828_l09 :
     change IsLUB (Set.range fun k => |ThreeFourSequence k - 0|) 4
     constructor
     · rintro _ ⟨k, rfl⟩
+      dsimp only
       rw [p828_l06]
       split_ifs <;> norm_num
     · intro M hM

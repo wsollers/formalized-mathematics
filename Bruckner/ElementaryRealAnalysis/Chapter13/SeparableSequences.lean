@@ -56,6 +56,7 @@ private theorem approximateTail {x : BoundedRealSequences} {L ε : ℝ}
   rw [← p827_l29_value]
   apply (p827_l29_lub x (rationalTail q r)).2
   rintro _ ⟨k, rfl⟩
+  dsimp only
   rw [← Real.dist_eq]
   change dist (x k) (tailValues q r k) ≤ ε / 2
   by_cases hk : k < n

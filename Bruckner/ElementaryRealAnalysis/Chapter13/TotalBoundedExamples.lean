@@ -47,8 +47,8 @@ private theorem discreteObstruction [Infinite X] (hd : ∀ x y : X, x ≠ y → 
   · exact (hd _ _ h).le
 
 theorem exercise_13_12_40_counterexample :
-    ∃ m : MetricSpace ℝ, letI := m;
-      Bornology.IsBounded (Set.univ : Set ℝ) ∧ ¬ TotallyBounded (Set.univ : Set ℝ) := by
+    ∃ m : MetricSpace ℝ, @Bornology.IsBounded ℝ m.toBornology univ ∧
+      ¬ @TotallyBounded ℝ m.toUniformSpace univ := by
   let m := metricOfLaws exercise_13_2_1_f
   refine ⟨m, @discreteObstruction ℝ m inferInstance ?_⟩
   intro x y h
@@ -70,9 +70,9 @@ private theorem closedBoundedNoncompact13 (h : Bornology.IsBounded (Set.univ : S
   ⟨isClosed_univ, h.1, fun hc => h.2 hc.totallyBounded⟩
 
 theorem p914_l08 :
-    ∃ m : MetricSpace ℝ, letI := m;
-      IsClosed (Set.univ : Set ℝ) ∧ Bornology.IsBounded (Set.univ : Set ℝ) ∧
-        ¬ IsCompact (Set.univ : Set ℝ) := by
+    ∃ m : MetricSpace ℝ, @IsClosed ℝ m.toUniformSpace.toTopologicalSpace univ ∧
+      @Bornology.IsBounded ℝ m.toBornology univ ∧
+      ¬ @IsCompact ℝ m.toUniformSpace.toTopologicalSpace univ := by
   obtain ⟨m, h⟩ := exercise_13_12_40_counterexample
   exact ⟨m, @closedBoundedNoncompact13 ℝ m h⟩
 

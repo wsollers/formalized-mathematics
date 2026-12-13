@@ -106,6 +106,7 @@ theorem p900_l08 : IsGreatest (range fun z => |K z|) ‖K‖ := by
   rw [he]
   refine ⟨⟨z, (Real.norm_eq_abs _).symm⟩, ?_⟩
   rintro _ ⟨w, rfl⟩
+  dsimp only
   rw [← Real.norm_eq_abs]
   exact h w
 

@@ -125,6 +125,7 @@ theorem exercise_13_12_54_d_concave (hσ : IsContinuityModulus σ)
       abs_of_nonneg (sub_nonneg.mpr h)]
     exact step _ _ hx h
   intro x y
+  change |σ x.val - σ y.val| ≤ σ |x.val - y.val|
   rcases le_total x.val y.val with h | h
   · exact ordered x y h
   · simpa only [abs_sub_comm (σ y.val), abs_sub_comm y.val] using ordered y x h

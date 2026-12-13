@@ -220,7 +220,7 @@ abbrev NestedTailsNeedNotAdmitACommonSubsequence := note_366_counterexample
 theorem note_366_corrected (hs : TotallyBounded S) {u : ℕ → X} (hu : ∀ n, u n ∈ S) :
     ∃ row : ℕ → ℕ → ℕ, (∀ n, StrictMono (row n)) ∧
       (∀ n, ∃ g : ℕ → ℕ, StrictMono g ∧ row (n + 1) = row n ∘ g) ∧
-      (∀ n, ∃ c, ∀ k, u (row n k) ∈ ball c (1 / ((n : ℝ) + 1))) ∧
+      (∀ n : ℕ, ∃ c, ∀ k, u (row n k) ∈ ball c (1 / ((n : ℝ) + 1))) ∧
       StrictMono (fun n => row n n) ∧
       (∀ n, ∃ g : ℕ → ℕ, StrictMono g ∧ ∀ k, row (n + k) (n + k) = row n (g k)) ∧
       CauchySeq (fun n => u (row n n)) := by
@@ -235,7 +235,7 @@ theorem note_366_corrected (hs : TotallyBounded S) {u : ℕ → X} (hu : ∀ n, 
     induction n with
     | zero => exact hg 0 id
     | succ n ih => rw [succ]; exact ih.comp (hg _ _)
-  have hb (n) : ∃ c, ∀ k, u (row n k) ∈ ball c (1 / ((n : ℝ) + 1)) := by
+  have hb (n : ℕ) : ∃ c, ∀ k, u (row n k) ∈ ball c (1 / ((n : ℝ) + 1)) := by
     cases n with
     | zero => exact hball 0 id
     | succ n => exact hball (n + 1) (row n)

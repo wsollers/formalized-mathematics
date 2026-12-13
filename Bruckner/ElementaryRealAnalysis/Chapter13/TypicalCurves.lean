@@ -79,7 +79,7 @@ abbrev SubtractingALinearFunctionPreservesContinuity := @p938_l27
 
 theorem p938_l28 :
     CrossesAt13 S f x m c ↔ CrossesAt13 S (SubtractLineSlope f m) x 0 c := by
-  simp only [CrossesAt13, SubtractLineSlope, p938_l25, zero_mul, zero_add,
+  simp only [CrossesAt13, SubtractLineSlope, p938_l25, zero_mul, add_zero,
     sub_eq_iff_eq_add, sub_le_iff_le_add, le_sub_iff_add_le, add_comm]
 
 abbrev CrossingIffHorizontalCrossingAfterTilting := @p938_l28

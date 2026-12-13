@@ -115,7 +115,7 @@ private theorem remLeftCauchy (u : ℕ → ReciprocalInterval) :
 
 private theorem remRealLimit {u : ℕ → ReciprocalInterval} (hu : CauchySeq u) :
     ∃ a : ℝ, Tendsto (fun n => (u n : ℝ)) atTop (𝓝 a) :=
-  cauchySeq_tendsto_of_complete (Metric.cauchySeq_iff.mpr (Metric.cauchySeq_iff.mp hu))
+  cauchySeq_tendsto_of_complete (Metric.cauchySeq_iff.mpr ((Metric.cauchySeq_iff (u := u)).mp hu))
 
 private theorem remPositiveLimit {v : ℕ → ℝ} {a : ℝ} (hv : ∀ n, 0 < v n)
     (ha : Tendsto v atTop (𝓝 a)) (hc : CauchySeq (fun n => 1 / v n)) : 0 < a := by
@@ -153,7 +153,7 @@ theorem note_385_counterexample :
     rw [sub_zero] at h
     exact h
   have hc : CauchySeq approachOne13 :=
-    Metric.cauchySeq_iff.mpr (Metric.cauchySeq_iff.mp h₁.cauchySeq)
+    Metric.cauchySeq_iff.mpr ((Metric.cauchySeq_iff (u := fun n => (approachOne13 n : ℝ))).mp h₁.cauchySeq)
   exact ⟨hc, fun h => (lt_irrefl (1 : ℝ)) ((p834_l10 h₁).mp h).2, remCauchyAtOne hc h₁⟩
 
 abbrev ApproachToOneIsCauchyInBothMetrics := note_385_counterexample
@@ -225,21 +225,21 @@ abbrev BothEndpointMetricExcludesNonconvergentCauchySequences := note_385_correc
 abbrev p949_l17 (X : Type*) [MetricSpace X] := IsCompletelyMetrizableSpace X
 abbrev TopologicallyCompleteMetricSpace := p949_l17
 
-theorem p949_l17_iff (X : Type*) [MetricSpace X] :
+theorem p949_l17_iff (X : Type*) [d : MetricSpace X] :
     TopologicallyCompleteMetricSpace X ↔ ∃ m : MetricSpace X,
-      @IsHomeomorph X X inferInstance m.toUniformSpace.toTopologicalSpace id ∧
+      @IsHomeomorph X X d.toUniformSpace.toTopologicalSpace m.toUniformSpace.toTopologicalSpace id ∧
       @CompleteSpace X m.toUniformSpace := by
   constructor
   · intro h
     obtain ⟨m, ht, hc⟩ := h.complete
     refine ⟨m, ?_, hc⟩
     rw [ht]
-    exact IsHomeomorph.id
+    exact @IsHomeomorph.id X d.toUniformSpace.toTopologicalSpace
   · rintro ⟨m, hi, hc⟩
-    refine ⟨⟨m, TopologicalSpace.ext_iff.mpr ?_, hc⟩⟩
+    refine @IsCompletelyMetrizableSpace.mk X d.toUniformSpace.toTopologicalSpace ⟨m, (@TopologicalSpace.ext_iff X m.toUniformSpace.toTopologicalSpace d.toUniformSpace.toTopologicalSpace).mpr ?_, hc⟩
     intro s
-    refine ⟨fun hs => hi.continuous.isOpen_preimage s hs, fun hs => ?_⟩
-    have ho := hi.isOpenMap s hs
+    refine ⟨fun hs => @Continuous.isOpen_preimage X X d.toUniformSpace.toTopologicalSpace m.toUniformSpace.toTopologicalSpace id (@IsHomeomorph.continuous X X d.toUniformSpace.toTopologicalSpace m.toUniformSpace.toTopologicalSpace id hi) s hs, fun hs => ?_⟩
+    have ho := @IsHomeomorph.isOpenMap X X d.toUniformSpace.toTopologicalSpace m.toUniformSpace.toTopologicalSpace id hi s hs
     rwa [image_id] at ho
 
 abbrev CompleteMetrizabilityByIdentityHomeomorphism := p949_l17_iff

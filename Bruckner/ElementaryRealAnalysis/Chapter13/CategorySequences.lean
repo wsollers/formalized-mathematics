@@ -267,6 +267,7 @@ theorem exercise_13_13_19 :
       ⟨⟨constantSup13 0, 0, tendsto_const_nhds⟩, mem_univ _⟩).ne_empty
   · have he : RationalLimitSequences = ⋃ q : ℚ, limitFiber13 q := by
       ext x
+      change (∃ q : ℚ, x ∈ limitFiber13 q) ↔ x ∈ ⋃ q : ℚ, limitFiber13 q
       exact mem_iUnion.symm
     rw [he]
     exact isMeagre_iUnion fun q => (limitFiberNowhere13 q).isMeagre

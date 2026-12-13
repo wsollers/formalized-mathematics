@@ -55,7 +55,7 @@ theorem p832_l27 (f g : ContinuousOpenUnitMaps) :
 abbrev DisagreementDecomposesIntoDisjointOpenIntervals := p832_l27
 
 def p832_l27_distance (f g : ContinuousOpenUnitMaps) : ℝ :=
-  ∑' I : ↥(ComponentIntervals (DisagreementSet f g)), sSup I.val - sInf I.val
+  ∑' I : ↥(ComponentIntervals (DisagreementSet f g)), (sSup I.val - sInf I.val)
 
 abbrev DisagreementLength := p832_l27_distance
 

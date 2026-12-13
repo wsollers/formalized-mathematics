@@ -181,7 +181,10 @@ theorem p843_l06_distinct :
   have hxy : dist x y = 1 / 2 := by
     rw [Subtype.dist_eq, Real.dist_eq]
     norm_num [x, y, unitFraction13]
-  have hn : x ≠ y := dist_pos.mp (by rw [hxy]; norm_num)
+  have hn : x ≠ y := by
+    intro he
+    rw [he, dist_self] at hxy
+    norm_num at hxy
   refine ⟨m, ⟨x, y, ?_⟩, fun G => ⟨fun _ => (@example_13_18_4 _ m hd G).1,
     fun _ => (exercise_13_5_3_b G).1⟩⟩
   rw [hd x y hn, hxy]

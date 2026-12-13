@@ -161,7 +161,8 @@ theorem example_13_115_away {x : ℝ} (hx : x ≠ 0) :
       CrossesAt13 univ RootSineCurve x m (RootSineCurve x - m * x) ∧
       CrossesAt13 univ AbsoluteRootSineCurve x m (AbsoluteRootSineCurve x - m * x) := by
   have hd : DifferentiableAt ℝ RootSineCurve x := by
-    simp only [RootSineCurve, example_13_115_function, one_div]
+    change DifferentiableAt ℝ (fun t : ℝ => √|t| * sin (1 / t)) x
+    simp only [one_div]
     exact ((differentiableAt_abs hx).sqrt (abs_pos.mpr hx).ne').mul
       (hasDerivAt_inv hx).sin.differentiableAt
   let M := |deriv RootSineCurve x| + 1
