@@ -5,3 +5,11 @@ import Tao.Analysis1.Chapter01.IteratedLimits
 import Tao.Analysis1.Chapter01.MixedPartials
 import Tao.Analysis1.Chapter01.LHopital
 import Tao.Analysis1.Chapter01.Staircase
+import Tao.Analysis1.Chapter02.Peano
+import Tao.Analysis1.Chapter02.Illustrations
+import Tao.Analysis1.Chapter02.Addition
+import Tao.Analysis1.Chapter02.Order
+import Tao.Analysis1.Chapter02.Induction
+import Tao.Analysis1.Chapter02.Multiplication
+import Tao.Analysis1.Chapter02.Division
+import Tao.Analysis1.Chapter02.Powers

@@ -22,6 +22,17 @@
     {"pdf":[26,26],"lines":[22,24],"reason":"The invitation to study sufficient conditions for differentiating a limit does not state the referenced theorem."},
     {"pdf":[27,27],"lines":[7,10],"reason":"The later mixed-derivative theorem and exercise are referenced without stating their hypotheses."},
     {"pdf":[28,28],"lines":[5,17],"reason":"The pedagogical recollection of area and length approximations specifies no curve, partitions or convergence hypotheses. The actual polygonal construction begins at line 19."},
-    {"pdf":[28,29],"lines":[38,11],"reason":"Closing motivation and questions about hypothetical alternative domains and function classes give no further propositions or exercises."}
+    {"pdf":[28,29],"lines":[38,11],"reason":"Closing motivation and questions about hypothetical alternative domains and function classes give no further propositions or exercises."},
+    {"pdf":[30,31],"lines":[21,36],"reason":"The road map to later constructions and advice against circular reasoning impose no extra construction here. The inclusions and the two opening algebra questions have individual records."},
+    {"pdf":[32,32],"lines":[35,40],"reason":"The metamathematical caveat on set notation anticipates Chapter 3, without specifying additional axioms."},
+    {"pdf":[33,33],"lines":[29,34],"reason":"The comparison with mutable program variables is a notation warning, not a further arithmetic law."},
+    {"pdf":[36,37],"lines":[35,8],"reason":"The metatheoretic distinction between an axiom schema and second-order quantification is commentary. The full predicate principle and all three instances are recorded."},
+    {"pdf":[37,37],"lines":[37,42],"reason":"The list of induction variants points to later items, with no separate statements here."},
+    {"pdf":[38,38],"lines":[26,32],"reason":"The general account of what analysis can develop from set theory and arithmetic gives no specific theorem to formalize."},
+    {"pdf":[39,40],"lines":[31,9],"reason":"Historical and philosophical remarks add no further claims about the examples in remark_2_1_15."},
+    {"pdf":[40,40],"lines":[35,38],"reason":"The footnote previews the formal definition of function and a later exercise on recursion."},
+    {"pdf":[42,42],"lines":[31,39],"reason":"Terminology for lemma, proposition, theorem and corollary suggests purpose, not a mathematical distinction."},
+    {"pdf":[48,48],"lines":[22,24],"reason":"The general reference to familiar algebraic rules specifies only the square identity in Exercise 2.3.4."},
+    {"pdf":[49,49],"lines":[14,16],"reason":"The reference to Proposition 4.3.10 postpones further power rules without stating any here."}
   ]
 }
