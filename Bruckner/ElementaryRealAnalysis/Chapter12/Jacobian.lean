@@ -79,6 +79,7 @@ theorem p801_l19 (hf : DifferentiableAt ℝ f x) :
 
 abbrev TotalDerivativeRepresentedByJacobian := @p801_l19
 
+set_option maxHeartbeats 800000 in
 theorem exercise_12_8_5 {A : Matrix (Fin m) (Fin n) ℝ} (hf : HasFDerivAt f L x)
     (hA : ∀ h : Rn n, ∀ i, L h i = ∑ j, A i j * h j) (i : Fin m) (j : Fin n) :
     Tendsto (fun t : ℝ => (f (x + t • Axis j) i - f x i) / t) (𝓝[≠] 0) (𝓝 (A i j)) ∧
@@ -215,12 +216,14 @@ theorem p804_l04 :
   · intro ht
     refine ⟨fun h => (oneNorm h)⁻¹ • (f (x + h) - f x - L h), by simp,
       ht.congr' (Eventually.of_forall fun h => ?_), fun h => ?_⟩
-    · rw [jacNormSmul, abs_inv, abs_of_nonneg (jacNormNonneg h), div_eq_inv_mul]
+    · dsimp only
+      rw [jacNormSmul, abs_inv, abs_of_nonneg (jacNormNonneg h), div_eq_inv_mul]
     · by_cases hh : h = 0
       · simp [hh]
       rw [smul_smul, mul_inv_cancel₀ (jacNormPos hh).ne', one_smul, add_sub_cancel]
   · rintro ⟨E, _, ht, he⟩
     refine ht.congr' (eventually_nhdsWithin_of_forall fun h hh => ?_)
+    dsimp only
     rw [he h, add_sub_cancel_left, jacNormSmul, abs_of_nonneg (jacNormNonneg h),
       mul_div_cancel_left₀ _ (jacNormPos (show h ≠ 0 from hh)).ne']
 

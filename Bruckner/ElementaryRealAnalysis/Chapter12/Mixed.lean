@@ -266,12 +266,12 @@ theorem p722_l13 :
     simpa only [add_zero] using (hu (z 0)).hasDerivAt
   have h₁ (z : Rn 2) : HasPartialAt F 0 z (deriv u (z 0) * z 1) := by
     simpa only [HasPartialAt, p713_l10, HasLineDerivAt, F, p713_l08,
-      if_pos (rfl : (0 : Fin 2) = 0), if_neg hne] using
+      if_true, if_pos (rfl : (0 : Fin 2) = 0), if_neg hne] using
       (hline z).mul_const (z 1)
   have hy (v : ℝ → ℝ) (z : Rn 2) :
       HasPartialAt (fun w : Rn 2 => v (w 0) * w 1) 1 z (v (z 0)) := by
     simpa only [HasPartialAt, p713_l10, HasLineDerivAt, p713_l08,
-      if_pos (rfl : (1 : Fin 2) = 1), if_neg hne.symm, mul_one] using
+      if_true, if_pos (rfl : (1 : Fin 2) = 1), if_neg hne.symm, mul_one] using
       ((hasDerivAt_id' (0 : ℝ)).const_add (z 1)).const_mul (v (z 0))
   have e₁ : Partial F 0 = fun z => deriv u (z 0) * z 1 := funext fun z => p713_l18 (h₁ z)
   have e₂ : Partial F 1 = fun z => u (z 0) := funext fun z => p713_l18 (hy u z)
@@ -281,14 +281,14 @@ theorem p722_l13 :
   have h₂₁ (z : Rn 2) : HasPartialAt (Partial F 1) 0 z (deriv u (z 0)) := by
     rw [e₂]
     simpa only [HasPartialAt, p713_l10, HasLineDerivAt, p713_l08,
-      if_pos (rfl : (0 : Fin 2) = 0)] using hline z
+      if_true, if_pos (rfl : (0 : Fin 2) = 0)] using hline z
   have hbad : ¬ ContinuousAt (fun z : Rn 2 => deriv u (z 0)) 0 := by
     intro hc
     have hl : Tendsto (fun t : ℝ => (0 : Rn 2) + t • Axis 0) (𝓝 0) (𝓝 0) := by
       have h : Continuous (fun t : ℝ => (0 : Rn 2) + t • Axis 0) := by fun_prop
       simpa using h.tendsto 0
     have hl' := hc.tendsto.comp hl
-    simp only [Function.comp_def, p713_l08, if_pos (rfl : (0 : Fin 2) = 0), PiLp.zero_apply] at hl'
+    simp only [Function.comp_def, p713_l08, if_true, if_pos (rfl : (0 : Fin 2) = 0), PiLp.zero_apply] at hl'
     apply hn
     simpa only [ContinuousAt, zero_add] using hl'
   refine ⟨F, fun z => ⟨deriv u (z 0), ⟨Eventually.of_forall fun y => ⟨_, h₁ y⟩, h₁₂ z⟩,

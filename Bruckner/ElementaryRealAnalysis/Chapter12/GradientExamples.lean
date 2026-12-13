@@ -31,6 +31,7 @@ theorem p741_l23 :
   have h (t : ℝ) : x + t • Axis 0 = !₂[x 0 + t] := by
     ext i
     fin_cases i
+    change ((x + t • Axis (0 : Fin 1)) : Rn 1) 0 = _
     rw [p713_l08, if_pos rfl] <;> rfl
   have hx : f x = f !₂[x 0] := by
     apply congrArg f
@@ -138,6 +139,7 @@ theorem p741_l19 :
     refine exercise_12_2_6.mpr ⟨hv, tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall ?_)⟩
     intro t ht
     have ht₀ : t ≠ 0 := ht
+    dsimp only
     rw [h₀, sub_zero, zero_add]
     by_cases he : v 0 = v 1
     · simp [g, p667_l09, he]
@@ -202,7 +204,7 @@ theorem exercise_12_4_13 :
   change Tendsto (fun t : ℝ => (t * a) ^ 2 * (t * b) / ((t * a) ^ 4 + (t * b) ^ 2) / t)
     (𝓝[≠] 0) (𝓝 (if b = 0 then 0 else a ^ 2 / b))
   by_cases hb : b = 0
-  · simpa only [hb, if_pos rfl, mul_zero, zero_div] using
+  · simpa only [hb, if_pos rfl, if_true, mul_zero, zero_div] using
       (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝[≠] 0) (𝓝 0))
   rw [if_neg hb]
   have hd : Continuous (fun t : ℝ => t ^ 2 * a ^ 4 + b ^ 2) :=
@@ -221,6 +223,7 @@ theorem exercise_12_4_13 :
     add_pos_of_nonneg_of_pos (by positivity) (sq_pos_of_ne_zero hb)
   have hq : 0 < (t * a) ^ 4 + (t * b) ^ 2 :=
     add_pos_of_nonneg_of_pos (by positivity) (sq_pos_of_ne_zero (mul_ne_zero ht₀ hb))
+  dsimp only
   rw [div_div]
   apply (div_eq_div_iff hp.ne' (mul_ne_zero hq.ne' ht₀)).mpr
   ring

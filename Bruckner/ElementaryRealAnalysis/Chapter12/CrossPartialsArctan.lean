@@ -30,6 +30,7 @@ private theorem boundedFactor (y : ℝ) :
   refine squeeze_zero' (Eventually.of_forall fun _ => abs_nonneg _) ?_ hb
   have hn : ∀ᶠ s : ℝ in 𝓝[≠] 0, s ≠ 0 := self_mem_nhdsWithin
   filter_upwards [hn] with s hs
+  simp only [Function.comp_apply]
   rw [← mul_assoc, sq, ← mul_assoc, inv_mul_cancel₀ hs, one_mul, abs_mul]
   exact mul_le_mul_of_nonneg_left
     (abs_le.mpr ⟨(neg_pi_div_two_lt_arctan _).le, (arctan_lt_pi_div_two _).le⟩) (abs_nonneg s)

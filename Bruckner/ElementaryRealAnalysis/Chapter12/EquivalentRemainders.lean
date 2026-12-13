@@ -65,8 +65,9 @@ theorem exercise_12_4_2_counterexample :
       (comap (@oneNorm 1) (𝓝 0)) (𝓝 0) ∧ ¬ CoordinateDifferentiableAt g 0 := by
   intro g
   constructor
-  · simpa [oneNorm, g, Fin.sum_univ_one] using
-      (tendsto_comap : Tendsto (@oneNorm 1) (comap (@oneNorm 1) (𝓝 0)) (𝓝 0))
+  · apply (tendsto_comap (f := @oneNorm 1)).congr
+    intro v
+    simp [oneNorm, g, Fin.sum_univ_one]
   · intro h
     obtain ⟨d, hd⟩ := h.1 0
     have ha : HasDerivAt (abs : ℝ → ℝ) d 0 := by
@@ -105,7 +106,7 @@ theorem exercise_12_4_3_max :
         ∀ h, f (x + h) - f x = (∑ i, Partial f i x * h i) + ε h * maxNorm h := by
   have h (v : Rn n) : ‖v‖ ≤ n * maxNorm v :=
     (note_277 v).2.1.trans (note_277 v).2.2
-  apply changeScale maxNorm (by simp [maxNorm])
+  apply changeScale maxNorm (by simp [maxNorm]; rfl)
   · exact fun v hv => norm_le_zero_iff.mp (by simpa [hv] using h v)
   · refine isBigO_iff.mpr ⟨n, Eventually.of_forall fun v => ?_⟩
     simpa only [maxNorm, norm_norm] using h v

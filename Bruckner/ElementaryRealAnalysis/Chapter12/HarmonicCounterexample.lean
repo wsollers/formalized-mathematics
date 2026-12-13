@@ -120,7 +120,7 @@ theorem discontinuous : ¬ ContinuousAt (realPart G) 0 := by
   have hpos : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
   obtain ⟨t, ht, hlt, hts⟩ :=
     (hpos.and ((hsmall.and hs).filter_mono nhdsWithin_le_nhds)).exists
-  unfold realPart at hlt
+  unfold HarmonicCalculus.realPart at hlt
   rw [he] at hlt
   exact (diagonal ht hts).not_gt hlt
 

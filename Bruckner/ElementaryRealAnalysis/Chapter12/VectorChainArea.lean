@@ -92,15 +92,15 @@ theorem p807_l24_corrected (a b : ℝ) (S : Set (Rn 2)) :
     rw [Measure.addHaar_image_continuousLinearMap]
     change ENNReal.ofReal |(DiagonalPlanarStretch a b).det| * volume S = _
     rw [hd]
-  refine ⟨he, fun h₀ h∞ => ?_⟩
-  rw [he, ENNReal.mul_div_cancel_right h₀ h∞, ENNReal.toReal_ofReal (abs_nonneg _)]
+  refine ⟨he, fun h₀ hfin => ?_⟩
+  rw [he, ENNReal.mul_div_cancel_right h₀ hfin, ENNReal.toReal_ofReal (abs_nonneg _)]
 
 abbrev UnsignedAreaFactorAndItsPositiveFiniteRatio := p807_l24_corrected
 
 theorem p807_l27 {a b : ℝ} (hab : 0 ≤ a * b) {S : Set (Rn 2)}
-    (h₀ : volume S ≠ 0) (h∞ : volume S ≠ ∞) :
+    (h₀ : volume S ≠ 0) (hfin : volume S ≠ ∞) :
     (volume (DiagonalPlanarStretch a b '' S) / volume S).toReal = a * b :=
-  ((p807_l24_corrected a b S).2 h₀ h∞).trans (abs_of_nonneg hab)
+  ((p807_l24_corrected a b S).2 h₀ hfin).trans (abs_of_nonneg hab)
 
 abbrev NonnegativeDeterminantGivesThePrintedAreaRatio := @p807_l27
 

@@ -33,7 +33,7 @@ theorem p761_l08 (hF : DifferentiableAt ℝ F z) :
         ε w * (|w 0 - z 0| / d + |w 1 - z 1| / d) := by
   obtain ⟨e, he, h⟩ := p740_l05 hF
   have ht : Tendsto (fun w => w - z) (𝓝 z) (𝓝 0) := by
-    simpa only [sub_self] using (tendsto_id (x := 𝓝 z)).sub_const z
+    simpa only [id_eq, sub_self] using (tendsto_id (x := 𝓝 z)).sub_const z
   refine ⟨fun w => e (w - z), he.comp ht, fun w => ?_⟩
   have hw := h (w - z)
   rw [add_comm z, sub_add_cancel] at hw
@@ -92,6 +92,7 @@ theorem p762_l35 (hf : HasDerivAt f a t₀) (hg : HasDerivAt g b t₀)
   rw [abs_zero, zero_mul] at h
   refine tendsto_zero_iff_norm_tendsto_zero.mpr (h.congr' (Eventually.of_forall ?_))
   intro t
+  dsimp only
   rw [Real.norm_eq_abs, abs_mul, hbound t]
   by_cases hp : (!₂[f t, g t] : Rn 2) = p
   · have hx : f t = f t₀ := congrArg (fun q : Rn 2 => q 0) hp
@@ -241,7 +242,7 @@ abbrev PlanarMeanValueAtOnePointOfTheSegment := @theorem_12_35
 
 theorem exercise_12_5_10_counterexample :
     ∃ (H : Rn 2 → ℝ) (P₁ P₂ : Rn 2), Differentiable ℝ H ∧ P₁ ≠ P₂ ∧
-      ∀ P₀ : Rn 2, H P₂ - H P₁ ≠ ⟪gradient H P₀, P₁ - P₂⟫_ℝ := by
+      ∀ P₀ : Rn 2, H P₂ - H P₁ ≠ ⟪gradient H P₀, P₁ - P₂⟫ := by
   let X : Rn 2 →L[ℝ] ℝ := EuclideanSpace.proj 0
   let e : Rn 2 := !₂[1, 0]
   have he : X e = 1 := rfl
@@ -258,7 +259,7 @@ abbrev FirstProjectionRefutesTheReversedDisplacement := exercise_12_5_10_counter
 theorem exercise_12_5_10_corrected {P₁ P₂ : Rn 2} (hD : IsOpen D)
     (hs : segment ℝ P₁ P₂ ⊆ D)
     (hF : ∀ q ∈ segment ℝ P₁ P₂, DifferentiableWithinAt ℝ F D q) :
-    ∃ P₀ ∈ openSegment ℝ P₁ P₂, F P₂ - F P₁ = ⟪gradient F P₀, P₂ - P₁⟫_ℝ := by
+    ∃ P₀ ∈ openSegment ℝ P₁ P₂, F P₂ - F P₁ = ⟪gradient F P₀, P₂ - P₁⟫ := by
   have he : P₁ + (P₂ - P₁) = P₂ := by rw [add_comm, sub_add_cancel]
   have h := theorem_12_35 (x := P₁) (v := P₂ - P₁) (F := F) hD
     (by rw [he]; exact hs) (by rw [he]; exact hF)
@@ -408,11 +409,11 @@ private theorem secondInputOnly (hg : HasDerivAt g c (z 1)) :
     HasPartialAt (fun p : Rn 2 => g (p 1)) 0 z 0 ∧
     HasPartialAt (fun p : Rn 2 => g (p 1)) 1 z c := by
   constructor
-  · change HasDerivAt (fun r : ℝ => g ((z + r • Axis 0) 1)) 0 0
+  · change HasDerivAt (fun r : ℝ => g (((z + r • Axis (0 : Fin 2)) : Rn 2) 1)) 0 0
     simp only [p713_l08, if_neg (show (1 : Fin 2) ≠ 0 by decide)]
     exact hasDerivAt_const _ _
-  · change HasDerivAt (fun r : ℝ => g ((z + r • Axis 1) 1)) c 0
-    simp only [p713_l08, if_pos rfl]
+  · change HasDerivAt (fun r : ℝ => g (((z + r • Axis (1 : Fin 2)) : Rn 2) 1)) c 0
+    simp only [p713_l08, if_true]
     have h := hg.comp_of_eq 0 ((hasDerivAt_id' (0 : ℝ)).const_add (z 1)) (add_zero _).symm
     simpa only [Function.comp_def, mul_one] using h
 
@@ -427,12 +428,12 @@ theorem exercise_12_5_13_a (hs : HasPartialAt f 0 z a) (ht : HasPartialAt f 1 z 
   constructor
   · apply p713_l12.mpr
     have h := p762_l44 (F := F) (t₀ := 0) (a := a) (b := 0)
-      (f := fun r : ℝ => f (z + r • Axis 0)) (g := fun r : ℝ => g ((z + r • Axis 0) 1))
+      (f := fun r : ℝ => f (z + r • Axis 0)) (g := fun r : ℝ => g (((z + r • Axis (0 : Fin 2)) : Rn 2) 1))
       hs hy₀ (by simpa only [zero_smul, add_zero] using hF)
     simpa only [zero_smul, add_zero, sub_zero, mul_zero] using h
   · apply p713_l12.mpr
     have h := p762_l44 (F := F) (t₀ := 0) (a := b) (b := c)
-      (f := fun r : ℝ => f (z + r • Axis 1)) (g := fun r : ℝ => g ((z + r • Axis 1) 1))
+      (f := fun r : ℝ => f (z + r • Axis 1)) (g := fun r : ℝ => g (((z + r • Axis (1 : Fin 2)) : Rn 2) 1))
       ht hy₁ (by simpa only [zero_smul, add_zero] using hF)
     simpa only [zero_smul, add_zero, sub_zero] using h
 

@@ -158,9 +158,10 @@ theorem exercise_12_3_2_c (y : ℝ) :
     HasDerivAt (fun t => ∫ x in (0 : ℝ)..t ^ 3, exp (-(x ^ 2) * t ^ 2))
       ((∫ x in (0 : ℝ)..y ^ 3, -2 * x ^ 2 * y * exp (-(x ^ 2) * y ^ 2)) +
         exp (-(y ^ 8)) * (3 * y ^ 2)) y := by
-  simpa only [gaussian, gaussianPartial, show -((y ^ 3) ^ 2) * y ^ 2 = -(y ^ 8) by ring]
-    using (gaussianRule (v := fun t => t ^ 3) (dv := fun t => 3 * t ^ 2)
+  have H := (gaussianRule (v := fun t => t ^ 3) (dv := fun t => 3 * t ^ 2)
       (fun t => by simpa using hasDerivAt_pow 3 t) y).2.2
+  dsimp only [gaussian, gaussianPartial] at H
+  rwa [show -((y ^ 3) ^ 2) * y ^ 2 = -(y ^ 8) by ring] at H
 
 abbrev GaussianIntegralWithCubicUpperLimit := exercise_12_3_2_c
 

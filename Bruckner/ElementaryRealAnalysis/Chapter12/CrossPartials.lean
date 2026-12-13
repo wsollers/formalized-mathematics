@@ -37,14 +37,14 @@ variable {U : ℝ → ℝ → ℝ} {z : Rn 2} {a : ℝ}
 
 theorem horizontal (h : HasDerivAt (fun s => U s (z 1)) a (z 0)) :
     HasPartialAt (fun w => U (w 0) (w 1)) 0 z a := by
-  change HasDerivAt (fun s : ℝ => U ((z + s • Axis 0) 0) ((z + s • Axis 0) 1)) a 0
+  change HasDerivAt (fun s : ℝ => U (((z + s • Axis (0 : Fin 2)) : Rn 2) 0) (((z + s • Axis (0 : Fin 2)) : Rn 2) 1)) a 0
   simp only [p713_l08, if_pos rfl, if_neg (by decide : (1 : Fin 2) ≠ 0)]
   apply HasDerivAt.comp_const_add (f := fun s => U s (z 1)) (z 0) 0
   simpa only [add_zero] using h
 
 theorem vertical (h : HasDerivAt (fun t => U (z 0) t) a (z 1)) :
     HasPartialAt (fun w => U (w 0) (w 1)) 1 z a := by
-  change HasDerivAt (fun t : ℝ => U ((z + t • Axis 1) 0) ((z + t • Axis 1) 1)) a 0
+  change HasDerivAt (fun t : ℝ => U (((z + t • Axis (1 : Fin 2)) : Rn 2) 0) (((z + t • Axis (1 : Fin 2)) : Rn 2) 1)) a 0
   simp only [p713_l08, if_pos rfl, if_neg (by decide : (0 : Fin 2) ≠ 1)]
   apply HasDerivAt.comp_const_add (f := fun t => U (z 0) t) (z 1) 0
   simpa only [add_zero] using h
@@ -190,16 +190,26 @@ theorem p720_l43 :
 
 abbrev OppositeOrdersOfIterationGiveMinusOneAndOne := p720_l43
 
+private theorem incompatibleIteratedLimits {F : Filter ℝ} [F.NeBot]
+    (q : ℝ → ℝ → ℝ) (u v : ℝ → ℝ)
+    (hrows : (∀ᶠ k in F, Tendsto (fun h => q h k) F (𝓝 (u k))) ∧
+      Tendsto u F (𝓝 (-1)) ∧ (∀ᶠ h in F, Tendsto (q h) F (𝓝 (v h))) ∧
+      Tendsto v F (𝓝 1)) :
+    ¬ ∃ L : ℝ, Tendsto (fun p : ℝ × ℝ => q p.1 p.2) (F ×ˢ F) (𝓝 L) := by
+  rintro ⟨L, h⟩
+  have hswap : Tendsto (fun p : ℝ × ℝ => q p.2 p.1) (F ×ˢ F) (𝓝 L) :=
+    h.comp (tendsto_prod_swap (f := F) (g := F))
+  have hu := CrossProof.iterated (q := fun k h => q h k) (u := u) hswap hrows.1
+  have hv := CrossProof.iterated (q := q) (u := v) h hrows.2.2.1
+  have e₁ := tendsto_nhds_unique hu hrows.2.1
+  have e₂ := tendsto_nhds_unique hv hrows.2.2.2
+  exact (by norm_num : (-1 : ℝ) ≠ 1) (e₁.symm.trans e₂)
+
 open CrossProof in
 theorem p720_l49 :
     ¬ ∃ L : ℝ, Tendsto (fun p : ℝ × ℝ => rationalQuotient p.1 p.2)
-      (𝓝[≠] 0 ×ˢ 𝓝[≠] 0) (𝓝 L) := by
-  rintro ⟨L, h⟩
-  obtain ⟨hu, hminus, hv, hplus⟩ := p720_l43
-  have e₁ := tendsto_nhds_unique (iterated (q := fun k h => rationalQuotient h k)
-    (h.comp tendsto_prod_swap) hu) hminus
-  have e₂ := tendsto_nhds_unique (iterated (q := rationalQuotient) h hv) hplus
-  linarith
+      (𝓝[≠] 0 ×ˢ 𝓝[≠] 0) (𝓝 L) :=
+  incompatibleIteratedLimits (F := 𝓝[≠] (0 : ℝ)) rationalQuotient _ _ p720_l43
 
 abbrev NoJointLimitEvenWhenBothIncrementsAreNonzero := p720_l49
 
@@ -222,8 +232,8 @@ theorem p722_l20 (z : Rn 2) :
   refine ⟨CrossProof.horizontal (z := z) (U := fun x y => y * Chapter07.QuadraticSineWave x)
     ((p722_l19.2.1 (z 0)).hasDerivAt.const_mul (z 1)), ?_⟩
   exact CrossProof.vertical (z := z) (U := fun x y => y * Chapter07.QuadraticSineWave x)
-    (by simpa only [one_mul] using (hasDerivAt_id' (z 1)).mul_const
-      (Chapter07.QuadraticSineWave (z 0)))
+    (by
+      simpa only [one_mul] using (hasDerivAt_id' (z 1)).mul_const (Chapter07.QuadraticSineWave (z 0)))
 
 abbrev FirstPartialsOfTheVerticalMultiple := p722_l20
 
@@ -240,8 +250,8 @@ theorem p722_l23 (z : Rn 2) :
     ⟨Eventually.of_forall fun w => ⟨_, (p722_l20 w).2⟩, ?_⟩⟩
   · rw [hx]
     exact CrossProof.vertical (z := z) (U := fun x y => y * deriv Chapter07.QuadraticSineWave x)
-      (by simpa only [one_mul] using (hasDerivAt_id' (z 1)).mul_const
-        (deriv Chapter07.QuadraticSineWave (z 0)))
+      (by
+      simpa only [one_mul] using (hasDerivAt_id' (z 1)).mul_const (deriv Chapter07.QuadraticSineWave (z 0)))
   · rw [hy]
     exact CrossProof.horizontal (z := z) (U := fun x _ => Chapter07.QuadraticSineWave x)
       (p722_l19.2.1 (z 0)).hasDerivAt
@@ -262,9 +272,9 @@ theorem example_12_6 :
     apply p722_l19.2.2.2
     change Tendsto (deriv Chapter07.QuadraticSineWave) (𝓝 0)
       (𝓝 (deriv Chapter07.QuadraticSineWave 0))
-    simpa only [Function.comp_def, CrossProof.xAxis] using hc.tendsto.comp ht
-  have h₁₂ := funext fun z => p714_l54 (p722_l23 z).1
-  have h₂₁ := funext fun z => p714_l54 (p722_l23 z).2
+    simpa only [Function.comp_def, CrossProof.xAxis, Matrix.cons_val_zero, PiLp.zero_apply] using hc.tendsto.comp ht
+  have h₁₂ : Partial (Partial VerticalMultipleOfQuadraticSine 0) 1 = fun z => deriv Chapter07.QuadraticSineWave (z 0) := funext fun z => p714_l54 (p722_l23 z).1
+  have h₂₁ : Partial (Partial VerticalMultipleOfQuadraticSine 1) 0 = fun z => deriv Chapter07.QuadraticSineWave (z 0) := funext fun z => p714_l54 (p722_l23 z).2
   have hz : deriv Chapter07.QuadraticSineWave ((0 : Rn 2) 0) = 0 := p722_l19.2.2.1.deriv
   refine ⟨?_, by simpa only [hz] using (p722_l23 0).1,
     by simpa only [hz] using (p722_l23 0).2, by rw [h₁₂]; exact hn, by rw [h₂₁]; exact hn⟩

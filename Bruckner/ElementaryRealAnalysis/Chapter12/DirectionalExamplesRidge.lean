@@ -67,7 +67,7 @@ theorem note_280_figure :
   intro x s hx hs
   change ParabolicTent (max x 0) ((2 + s) * x ^ 2 - 2 * x ^ 2) = _
   rw [max_eq_left hx.le, show (2 + s) * x ^ 2 - 2 * x ^ 2 = s * x ^ 2 by ring]
-  have he : |s * x ^ 2| = |s| * x ^ 2 := by rw [abs_mul, abs_of_nonneg (sq_nonneg _)]
+  have he : |s * x ^ 2| = |s| * x ^ 2 := by rw [abs_mul, abs_of_nonneg (sq_nonneg x)]
   rw [tent_inside (he.le.trans (mul_le_of_le_one_left (sq_nonneg _) hs)), he]
   have hx' := hx.ne'
   field_simp <;> ring
@@ -116,7 +116,7 @@ theorem crest_norm {t : ℝ} (ht : 0 < t) :
 
 theorem small_positive {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t ∧ t < δ :=
-  (self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Ioi 0).and
+  Filter.Eventually.and (self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Ioi 0)
     ((eventually_lt_nhds hδ).filter_mono nhdsWithin_le_nhds)
 
 end DirectionalExamples

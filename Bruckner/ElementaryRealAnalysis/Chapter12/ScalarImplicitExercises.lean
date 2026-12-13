@@ -41,7 +41,7 @@ theorem chartPartial {F : Rn 3 → ℝ} {D : Set (Rn 3)} {p : Rn 3}
   have hpc (s : Fin 3) :=
     (((continuousPartials_iff hD).mpr hF).2 s).continuousAt (hD.mem_nhds hp)
   have hu : Tendsto (fun h : ℝ => u + h • Axis l) (𝓝 0) (𝓝 u) := by
-    simpa only [zero_smul, add_zero] using (tendsto_const_nhds (x := u)).add
+    simpa only [id_eq, Pi.add_apply, Pi.smul_apply, zero_smul, add_zero] using (tendsto_const_nhds (x := u)).add
       ((tendsto_id (x := 𝓝 (0 : ℝ))).smul (tendsto_const_nhds (x := Axis l)))
   have hk : Tendsto (fun h : ℝ => T (u + h • Axis l) - T u) (𝓝 0) (𝓝 0) := by
     simpa only [Function.comp_def, sub_self] using
@@ -60,7 +60,8 @@ theorem planePartial (p : Rn 3) (i : Fin 3) :
     HasPartialAt planeEq i p (if i = 1 then -2 else 1) := by
   have h := partAdd (partSub (coordPart p 0 i)
     (partMul (partConst p i 2) (coordPart p 1 i))) (coordPart p 2 i)
-  fin_cases i <;> simpa [planeEq, show (1 : Fin 3) ≠ 2 by decide,
+  unfold planeEq
+  fin_cases i <;> simpa [show (1 : Fin 3) ≠ 2 by decide,
     show (2 : Fin 3) ≠ 1 by decide, show (2 : Fin 3) ≠ 0 by decide,
     show (0 : Fin 3) ≠ 2 by decide] using h
 

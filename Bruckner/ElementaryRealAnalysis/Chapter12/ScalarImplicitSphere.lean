@@ -137,7 +137,8 @@ abbrev UnrestrictedUniquenessFailsBySwitchingSphereSheets := p777_l22_counterexa
 theorem p780_l07 (p : Rn 3) (i : Fin 3) : HasPartialAt sphereEq i p (2 * p i) := by
   have h := partSub (partAdd (partAdd (partPow (coordPart p 0 i) 2)
     (partPow (coordPart p 1 i) 2)) (partPow (coordPart p 2 i) 2)) (partConst p i 9)
-  fin_cases i <;> simpa [sphereEq, show (1 : Fin 3) ≠ 2 by decide,
+  unfold sphereEq
+  fin_cases i <;> simpa [show (1 : Fin 3) ≠ 2 by decide,
     show (2 : Fin 3) ≠ 1 by decide, show (2 : Fin 3) ≠ 0 by decide,
     show (0 : Fin 3) ≠ 2 by decide] using h
 

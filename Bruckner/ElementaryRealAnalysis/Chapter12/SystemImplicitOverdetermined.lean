@@ -73,7 +73,7 @@ theorem exercise_12_6_9_necessary (hD : IsOpen D) (hp : (a, b) ∈ D)
   have hkj : k ⁻¹' J ∈ 𝓝 a := hc.preimage_mem_nhds (hJ.mem_nhds (by rwa [hk]))
   have hrect := prod_mem_nhds (inter_mem (hI.mem_nhds ha) hkj) (hJ.mem_nhds hb)
   have he' : ∀ᶠ p in 𝓝 (a, b), sysFour F G H K (p.1, k p.1) :=
-    continuousAt_fst.eventually he
+    (continuousAt_fst (p := (a,b))).eventually (p := fun x => sysFour F G H K (x, k x)) he
   unfold sysCompatible
   filter_upwards [hrect, he'] with p h₁ h₂
   intro hf hg

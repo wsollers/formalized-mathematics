@@ -33,7 +33,7 @@ theorem p791_l05 (hx : HasDerivWithinAt x u (Icc a b) t)
     (hasDerivWithinAt_iff_tendsto_slope.mp hx) hu
   refine h.congr' (eventually_nhdsWithin_of_forall ?_)
   intro r hr
-  rw [slope_def_field, slope_def_field]
+  rw [Pi.div_apply, slope_def_field, slope_def_field]
   exact div_div_div_cancel_right₀ (sub_ne_zero.mpr (show r ≠ t from hr.2)) _ _
 
 abbrev ParametricSecantLimitForNonzeroHorizontalVelocity := @p791_l05

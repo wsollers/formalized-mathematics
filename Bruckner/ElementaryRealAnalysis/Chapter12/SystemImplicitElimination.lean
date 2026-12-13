@@ -120,7 +120,7 @@ theorem p785_l19_corrected {F G : (Rn 2 × ℝ) × ℝ → ℝ} {a : Rn 2} {u v 
   obtain ⟨g, hga, hcg, heg⟩ := p784_l72 hF hf hd
   let H (t : Rn 2 × ℝ) := G (t, g t)
   have hG' : ContDiffAt ℝ 1 G ((a, u), g (a, u)) := by rwa [hga]
-  have hcH : ContDiffAt ℝ 1 H (a, u) := hG'.comp _ (contDiffAt_id.prodMk hcg)
+  have hcH : ContDiffAt ℝ 1 H (a, u) := hG'.comp (f := fun t => (t, g t)) _ (contDiffAt_id.prodMk hcg)
   have hzH : H (a, u) = 0 := by simp only [H, hga, hg]
   have h3 : sysLast H (a, u) ≠ 0 := by
     have h₁ := heg.self_of_nhds
@@ -133,7 +133,7 @@ theorem p785_l19_corrected {F G : (Rn 2 × ℝ) × ℝ → ℝ} {a : Rn 2} {u v 
   have hgraph : ContDiffAt ℝ 1 (fun x => (x, φ x)) a := contDiffAt_id.prodMk hcφ
   have hgφ : ContDiffAt ℝ 1 g (a, φ a) := by rwa [hφa]
   refine ⟨g, φ, fun x => g (x, φ x), hga, hφa, by simp [hφa, hga], rfl, hcφ,
-    hgφ.comp _ hgraph, ?_, ?_⟩
+    hgφ.comp (f := fun x => (x, φ x)) _ hgraph, ?_, ?_⟩
   · have hc : ContinuousAt (sysLast H) (a, u) :=
       (hcH.continuousAt_fderiv one_ne_zero).clm_apply continuousAt_const
     have ht : ContinuousAt (fun t => (t, g t)) (a, u) :=

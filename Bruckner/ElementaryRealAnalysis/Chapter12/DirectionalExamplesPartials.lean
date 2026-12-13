@@ -174,7 +174,7 @@ theorem exercise_12_4_14_b :
       h.tendsto.comp (tendsto_nhdsWithin_iff.mpr ⟨hp, hd.mono fun t h => ⟨-1 / t, h⟩⟩)
     rw [p713_l18 tent_partials.2] at hl
     have ht : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t ∧ t < 1 :=
-      (self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Ioi 0).and
+      Filter.Eventually.and (self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Ioi 0)
         ((eventually_lt_nhds zero_lt_one).filter_mono nhdsWithin_le_nhds)
     obtain ⟨t, h₁, h₂, h₃⟩ :=
       (hd.and ((hl.eventually_const_lt (by norm_num : (-1 : ℝ) < 0)).and ht)).exists
@@ -189,7 +189,7 @@ theorem p744_l31 (i : Fin 2) :
   have hp : Tendsto (fun t : ℝ => (!₂[t, t ^ 2] : Rn 2)) (𝓝[>] 0) (𝓝 0) :=
     path_zero (a := fun t => t) (b := fun t => t ^ 2) continuous_id
       (continuous_id.pow 2) rfl (by norm_num)
-  obtain ⟨t, ht, hd⟩ := ((self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Ioi 0).and
+  obtain ⟨t, ht, hd⟩ := (Filter.Eventually.and (self_mem_nhdsWithin : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Ioi 0)
     (hp.eventually h)).exists
   change 0 < t at ht
   have he := abs_of_nonneg (sq_nonneg t)

@@ -29,7 +29,9 @@ theorem example_12_14 {z : Rn 2} (hz : 4 * z 0 ^ 2 + z 1 ^ 2 < 36) :
     exact (differentiableAt_const 36 |>.sub
       ((differentiableAt_const 4).mul ((hd 0).pow 2))).sub ((hd 1).pow 2)
   apply definition_12_16_iff.mpr
-  exact (h.sqrt (ne_of_gt (by dsimp; linarith))).div_const 3
+  unfold EllipsoidHeight p711_l14
+  simp only [div_eq_mul_inv]
+  exact (h.sqrt (ne_of_gt (by dsimp; linarith))).mul_const _
 
 abbrev UpperEllipsoidIsDifferentiableInTheInterior := @example_12_14
 
@@ -75,7 +77,7 @@ theorem figure_12_4 :
     ContinuousAt FoldedSurface 0 ∧ ¬ DifferentiableAt ℝ FoldedSurface 0 := by
   refine ⟨fun t => ?_, exercise_12_4_1.continuousAt, p739_l21.2⟩
   change √|t * 0| = 0 ∧ √|0 * t| = 0 ∧ √|t * -t| = |t|
-  simp [abs_mul, Real.sqrt_mul_self (abs_nonneg t)]
+  simp [abs_mul, ← sq, Real.sqrt_sq_eq_abs]
 
 abbrev CoordinateFoldsAndAntidiagonalSection := figure_12_4
 

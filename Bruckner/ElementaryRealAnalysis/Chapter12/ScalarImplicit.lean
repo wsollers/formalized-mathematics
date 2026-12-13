@@ -116,7 +116,7 @@ theorem p779_l34_corrected (hd : ∀ᶠ q in 𝓝 p, DifferentiableAt ℝ G q)
     Tendsto (fun h => k h / h) (𝓝[≠] 0) (𝓝 (-Partial G i p / Partial G j p)) := by
   let v (h : ℝ) := h • Axis i + k h • Axis j
   have hv : Tendsto v (𝓝 0) (𝓝 0) := by
-    simpa only [zero_smul, add_zero] using
+    simpa only [v, id_eq, Pi.smul_apply, Pi.add_apply, zero_smul, add_zero] using
       ((tendsto_id (x := 𝓝 (0 : ℝ))).smul (tendsto_const_nhds (x := Axis i))).add
         (hk.smul (tendsto_const_nhds (x := Axis j)))
   have hq : ContinuousAt (fun q => -Partial G i q / Partial G j q) p :=
@@ -153,7 +153,7 @@ theorem exercise_12_6_3 (hD : IsOpen D) (hF : ContDiffOn ℝ 1 F D)
       (-Partial F i.castSucc (point a (φ a)) / Partial F (Fin.last n) (point a (φ a))) := by
   let k (h : ℝ) := φ (a + h • Axis i) - φ a
   have hu : Tendsto (fun h : ℝ => a + h • Axis i) (𝓝 0) (𝓝 a) := by
-    simpa only [zero_smul, add_zero] using (tendsto_const_nhds (x := a)).add
+    simpa only [id_eq, Pi.smul_apply, Pi.add_apply, zero_smul, add_zero] using (tendsto_const_nhds (x := a)).add
       ((tendsto_id (x := 𝓝 (0 : ℝ))).smul (tendsto_const_nhds (x := Axis i)))
   have hk : Tendsto k (𝓝 0) (𝓝 0) := by
     simpa only [Function.comp_def, sub_self] using

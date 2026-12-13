@@ -37,7 +37,7 @@ theorem continuous_point {X : Type*} [TopologicalSpace X] {u : X → Rn n} {v : 
     cases j using Fin.lastCases with
     | last => simpa only [Fin.snoc_last] using hv
     | cast i =>
-      simpa only [Fin.snoc_castSucc] using
+      simpa only [Fin.snoc_castSucc, Function.comp_def] using
         (PiLp.continuous_apply 2 (fun _ : Fin n => ℝ) i).comp hu
   exact (p666_l17 (n + 1)).symm.continuous.comp h
 
@@ -102,7 +102,7 @@ theorem horizontal_continuous (hD : IsOpen D) (hF : ContDiffOn ℝ 1 F D)
   have hc : Continuous (fun x : Rn n => point x b) :=
     continuous_point continuous_id continuous_const
   have ht : ContinuousAt (fun x => F (point x b)) a :=
-    (hF.continuousOn.continuousAt (hD.mem_nhds h)).comp (hc.continuousAt (x := a))
+    (hF.continuousOn.continuousAt (hD.mem_nhds h)).comp (f := fun x => point x b) (hc.continuousAt (x := a))
   exact (continuousAt_const (y := σ)).mul ht
 
 def good (F : Rn (n + 1) → ℝ) (D : Set (Rn (n + 1))) (σ : ℝ)

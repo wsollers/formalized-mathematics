@@ -131,7 +131,7 @@ theorem p746_l20 (a b h k : ℝ) :
   by_cases hd : |h| + |k| = 0
   · obtain ⟨hh, hk⟩ := (add_eq_zero_iff_of_nonneg (abs_nonneg h) (abs_nonneg k)).mp hd
     simp [abs_eq_zero.mp hh, abs_eq_zero.mp hk, add_nonneg (abs_nonneg a) (abs_nonneg b)]
-  have hp := lt_of_le_of_ne (add_nonneg (abs_nonneg h) (abs_nonneg k)) hd.symm
+  have hp := lt_of_le_of_ne (add_nonneg (abs_nonneg h) (abs_nonneg k)) (Ne.symm hd)
   refine ⟨(div_mul_cancel₀ _ hd).symm, ?_⟩
   rw [abs_div, abs_of_pos hp, div_le_iff₀ hp]
   refine (abs_add_le _ _).trans ?_

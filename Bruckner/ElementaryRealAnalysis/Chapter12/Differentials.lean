@@ -111,9 +111,9 @@ abbrev SquareTimesCube := p748_l22
 private theorem squareTimesCube_at_base :
     DifferentiableAt ℝ SquareTimesCube !₂[3, 1] ∧
     ∀ h : Rn 2, fderiv ℝ SquareTimesCube !₂[3, 1] h = 6 * h 0 + 27 * h 1 := by
-  have hx : HasFDerivAt (fun z : Rn 2 => z 0) (EuclideanSpace.proj 0) !₂[3, 1] :=
+  have hx : HasFDerivAt (fun z : Rn 2 => z 0) (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)) !₂[3, 1] :=
     (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).hasFDerivAt
-  have hy : HasFDerivAt (fun z : Rn 2 => z 1) (EuclideanSpace.proj 1) !₂[3, 1] :=
+  have hy : HasFDerivAt (fun z : Rn 2 => z 1) (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)) !₂[3, 1] :=
     (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).hasFDerivAt
   have hf := (hx.pow 2).mul (hy.pow 3)
   refine ⟨hf.differentiableAt, fun h => ?_⟩

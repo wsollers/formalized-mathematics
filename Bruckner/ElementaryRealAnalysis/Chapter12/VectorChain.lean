@@ -166,11 +166,11 @@ theorem p810_l22_counterexample :
       ¬ ‖f 1 - f 0‖ / ‖(1 : ℝ)‖ ≤ ‖ContinuousLinearMap.id ℝ ℝ‖ * e 1 + 0 := by
   refine ⟨fun t => -(t * t), fun t => -‖t‖, ?_, ?_, ?_, ?_⟩
   · have h := hasFDerivAt_id (𝕜 := ℝ) (0 : ℝ)
-    simpa only [id_eq, zero_smul, add_zero, neg_zero] using (h.mul h).neg
-  · simpa using (tendsto_id (α := ℝ) (f := 𝓝 0)).norm.neg
+    simpa only [Pi.neg_def, Pi.mul_def, id_eq, zero_smul, add_zero, neg_zero] using (h.mul h).neg
+  · simpa using (tendsto_id (α := ℝ) (x := 𝓝 0)).norm.neg
   · intro h
     simp only [zero_add, zero_mul, neg_zero, sub_zero, smul_eq_mul, Real.norm_eq_abs,
-      mul_neg, ← sq, sq_abs]
+      mul_neg, ← sq, sq_abs] <;> ring
   · norm_num [ContinuousLinearMap.norm_id]
 
 abbrev SignedFirstErrorDoesNotBoundEvenAScalarRemainder := p810_l22_counterexample
@@ -181,7 +181,7 @@ theorem p810_l24 (hf : ContinuousAt f x) (he : Tendsto e (𝓝 0) (𝓝 0))
     Tendsto k (𝓝 0) (𝓝 0) ∧ Tendsto (d ∘ k) (𝓝 0) (𝓝 0) ∧
     Tendsto (fun h => ‖B‖ * ‖e h‖ + ‖d (k h)‖ * (‖A‖ + ‖e h‖)) (𝓝 0) (𝓝 0) := by
   have ht : Tendsto (fun h : E => x + h) (𝓝 0) (𝓝 x) := by
-    simpa using (tendsto_id (α := E) (f := 𝓝 0)).const_add x
+    simpa using (tendsto_id (α := E) (x := 𝓝 0)).const_add x
   have hk : Tendsto (fun h => f (x + h) - f x) (𝓝 0) (𝓝 0) := by
     simpa [Function.comp_def] using (hf.tendsto.comp ht).sub_const (f x)
   refine ⟨hk, hd.comp hk, ?_⟩
@@ -222,11 +222,13 @@ theorem vectorChainAt (hf : HasFDerivAt f A x) (hg : HasFDerivAt g B (f x)) :
 
 end Proof
 
+set_option maxHeartbeats 800000 in
 theorem p809_l20 {f : Rn n → Rn m} {g : Rn m → Rn p} {x : Rn n}
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g (f x)) :
     Tendsto (fun h => oneNorm ((g ∘ f) (x + h) - (g ∘ f) x -
       fderiv ℝ g (f x) (fderiv ℝ f x h)) / oneNorm h) (𝓝[≠] 0) (𝓝 0) :=
-  p802_l51.mp (vectorChainAt hf.hasFDerivAt hg.hasFDerivAt)
+  (p802_l51 (f := g ∘ f) (x := x) (L := (fderiv ℝ g (f x)).comp (fderiv ℝ f x))).mp
+    (vectorChainAt hf.hasFDerivAt hg.hasFDerivAt)
 
 abbrev CompositeRemainderInTheBooksSumNorm := @p809_l20
 

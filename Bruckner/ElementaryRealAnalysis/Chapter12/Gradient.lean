@@ -148,14 +148,14 @@ theorem p740_l34_corrected (hg : DifferentiableAt ℝ g z) (hv : ‖v‖ = 1) :
 abbrev SecondCoefficientIsTheSecondPartial := @p740_l34_corrected
 
 theorem p740_l40 (hg : DifferentiableAt ℝ g z) (hv : ‖v‖ = 1) :
-    HasDirectionalAt g v z ⟪(!₂[Partial g 0 z, Partial g 1 z] : Rn 2), v⟫_ℝ := by
+    HasDirectionalAt g v z ⟪(!₂[Partial g 0 z, Partial g 1 z] : Rn 2), v⟫ := by
   rw [p668_l05, Fin.sum_univ_two]
   exact theorem_12_18 hg hv
 
 abbrev PlanarRateAsDotProductOfPartials := @p740_l40
 
 theorem p741_l08 (hf : DifferentiableAt ℝ f x) (hu : ‖u‖ = 1) :
-    HasDirectionalAt f u x ⟪gradient f x, u⟫_ℝ := by
+    HasDirectionalAt f u x ⟪gradient f x, u⟫ := by
   rw [inner_gradient_left]
   exact ⟨hu, hf.hasFDerivAt.hasLineDerivAt u⟩
 
@@ -163,9 +163,9 @@ abbrev DirectionalDerivativeIsGradientDotDirection := @p741_l08
 
 theorem p741_l07 (hf : DifferentiableAt ℝ f x) (hg : gradient f x ≠ 0) (hu : ‖u‖ = 1) :
     0 < ‖gradient f x‖ * ‖u‖ ∧
-    ⟪gradient f x, u⟫_ℝ = ‖gradient f x‖ * ‖u‖ * Real.cos (angle (gradient f x) u) ∧
+    ⟪gradient f x, u⟫ = ‖gradient f x‖ * ‖u‖ * Real.cos (angle (gradient f x) u) ∧
     HasDirectionalAt f u x (‖gradient f x‖ * Real.cos (angle (gradient f x) u)) := by
-  have he : ⟪gradient f x, u⟫_ℝ = ‖gradient f x‖ * ‖u‖ * Real.cos (angle (gradient f x) u) :=
+  have he : ⟪gradient f x, u⟫ = ‖gradient f x‖ * ‖u‖ * Real.cos (angle (gradient f x) u) :=
     (cos_angle_mul_norm_mul_norm _ _).symm.trans (mul_comm _ _)
   refine ⟨by rw [hu, mul_one]; exact norm_pos_iff.mpr hg, he, ?_⟩
   rw [hu, mul_one] at he

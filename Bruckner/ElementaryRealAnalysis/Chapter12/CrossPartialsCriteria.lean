@@ -139,6 +139,7 @@ theorem differentiablePartials
   have he := tendsto_nhds_unique_of_eventuallyEq (square hi di j) (square hj dj i)
     (Eventually.of_forall fun t => by
       unfold rect
+      dsimp only
       rw [add_right_comm z (t • Axis i)]
       ring)
   refine ⟨fderiv ℝ (Partial f i) z (Axis j), ⟨hi, di.hasFDerivAt.hasLineDerivAt (Axis j)⟩,

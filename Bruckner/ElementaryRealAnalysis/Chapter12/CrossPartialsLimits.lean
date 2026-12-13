@@ -85,6 +85,7 @@ theorem exercise_12_2_11_a :
       refine squeeze_zero (fun _ => abs_nonneg _) (g := fun z : Rn 2 => |z 0|) ?_
         (by simpa only [abs_zero] using (hc 0).abs)
       intro z
+      simp only [Function.comp_apply]
       rw [abs_mul]
       exact mul_le_of_le_one_right (abs_nonneg _) (Real.abs_sin_le_one _)
     change Tendsto (fun z : Rn 2 => z 1 + z 0 * Real.sin (1 / z 1)) (𝓝[≠] 0) (𝓝 0)

@@ -88,16 +88,26 @@ theorem Row.continuousPartials (h : Row f p q) (hp : Row p r s) (hq : Row q s t)
     (ct : Continuous t) : ContinuousPlanarPartialsOn f univ := by
   intro i
   fin_cases i
-  · rw [h.left]
+  · change ContinuousOn (Partial f 0) univ ∧ ∀ j, ContinuousOn (Partial (Partial f 0) j) univ
+    rw [h.left]
     refine ⟨cp.continuousOn, fun j => ?_⟩
-    fin_cases j
-    · rw [hp.left]; exact cr.continuousOn
-    · rw [hp.right]; exact cs.continuousOn
-  · rw [h.right]
+    fin_cases j <;> dsimp only
+    · change ContinuousOn (Partial p 0) univ
+      rw [hp.left]
+      exact cr.continuousOn
+    · change ContinuousOn (Partial p 1) univ
+      rw [hp.right]
+      exact cs.continuousOn
+  · change ContinuousOn (Partial f 1) univ ∧ ∀ j, ContinuousOn (Partial (Partial f 1) j) univ
+    rw [h.right]
     refine ⟨cq.continuousOn, fun j => ?_⟩
-    fin_cases j
-    · rw [hq.left]; exact cs.continuousOn
-    · rw [hq.right]; exact ct.continuousOn
+    fin_cases j <;> dsimp only
+    · change ContinuousOn (Partial q 0) univ
+      rw [hq.left]
+      exact cs.continuousOn
+    · change ContinuousOn (Partial q 1) univ
+      rw [hq.right]
+      exact ct.continuousOn
 
 theorem Row.mixed (h : Row f p q) (hp : Row p r s) (hq : Row q s t)
     {b : Rn 2 → ℝ} (hr : ∀ x, HasPartialAt r 1 x (b x))
@@ -231,10 +241,10 @@ theorem exercise_12_2_1 :
 abbrev FirstAndMixedPartialsOfXSineY := exercise_12_2_1
 
 private theorem rotatedCube :
-    realPart (fun z => Complex.I * z ^ 3) = (fun x => x 1 ^ 3 - 3 * x 0 ^ 2 * x 1) ∧
-    imagPart (fun z => Complex.I * z ^ 3) = (fun x => x 0 ^ 3 - 3 * x 0 * x 1 ^ 2) := by
+    HarmonicCalculus.realPart (fun z => Complex.I * z ^ 3) = (fun x => x 1 ^ 3 - 3 * x 0 ^ 2 * x 1) ∧
+    HarmonicCalculus.imagPart (fun z => Complex.I * z ^ 3) = (fun x => x 0 ^ 3 - 3 * x 0 * x 1 ^ 2) := by
   constructor <;> funext x <;>
-    simp [realPart, imagPart, plane, pow_succ, Complex.mul_re, Complex.mul_im] <;> ring
+    simp [HarmonicCalculus.realPart, HarmonicCalculus.imagPart, plane, pow_succ, Complex.mul_re, Complex.mul_im] <;> ring
 
 theorem exercise_12_2_2_a :
     PlanarLaplaceOn (fun x => x 1 ^ 3 - 3 * x 0 ^ 2 * x 1) univ := by
@@ -245,9 +255,9 @@ abbrev RotatedCubicSolvesLaplace := exercise_12_2_2_a
 
 theorem exercise_12_2_2_b :
     PlanarLaplaceOn (fun x => x 0 ^ 3 - 3 * x 0 * x 1 ^ 2) univ := by
-  have e : realPart (fun z => z ^ 3) = (fun x => x 0 ^ 3 - 3 * x 0 * x 1 ^ 2) := by
+  have e : HarmonicCalculus.realPart (fun z => z ^ 3) = (fun x => x 0 ^ 3 - 3 * x 0 * x 1 ^ 2) := by
     funext x
-    simp [realPart, plane, pow_succ, Complex.mul_re, Complex.mul_im] <;> ring
+    simp [HarmonicCalculus.realPart, plane, pow_succ, Complex.mul_re, Complex.mul_im] <;> ring
   rw [← e]
   exact (entireRealPart (F := fun z => z ^ 3) (by fun_prop)).1.2.2
 
@@ -264,7 +274,7 @@ abbrev RotatedCubicCauchyRiemann := exercise_12_2_2_c
 theorem exercise_12_2_3_a :
     let f := fun x : Rn 2 => Real.exp (x 0) * Real.cos (x 1)
     PlanarHarmonicOn f univ ∧ MixedOrdersAgree f := by
-  have e : realPart Complex.exp = (fun x => Real.exp (x 0) * Real.cos (x 1)) :=
+  have e : HarmonicCalculus.realPart Complex.exp = (fun x => Real.exp (x 0) * Real.cos (x 1)) :=
     funext fun x => Complex.exp_re (plane x)
   rw [← e]
   exact entireRealPart Complex.differentiable_exp
@@ -281,7 +291,7 @@ private theorem printedRows :
     apply (alongX (g := fun a b => b ^ 2 - 3 * a ^ 2 * b)).2
     have hd := (hasDerivAt_id' (0 : ℝ)).const_add (x 0)
     convert! (((hd.pow 2).const_mul 3).mul_const (x 1)).const_sub (x 1 ^ 2) using 1 <;>
-      norm_num <;> ring
+      norm_num <;> ring <;> simp
   · intro x
     apply (alongY (g := fun a b => b ^ 2 - 3 * a ^ 2 * b)).2
     have hd := (hasDerivAt_id' (0 : ℝ)).const_add (x 1)
@@ -358,10 +368,10 @@ abbrev CorrectedCubicHarmonicAndMixed := exercise_12_2_3_b_corrected
 theorem exercise_12_2_3_c :
     let f := fun x : Rn 2 => x 0 ^ 2 - x 1 ^ 2 + 2 * x 1
     PlanarHarmonicOn f univ ∧ MixedOrdersAgree f := by
-  have e : realPart (fun z => z ^ 2 - 2 * Complex.I * z) =
+  have e : HarmonicCalculus.realPart (fun z => z ^ 2 - 2 * Complex.I * z) =
       (fun x => x 0 ^ 2 - x 1 ^ 2 + 2 * x 1) := by
     funext x
-    simp [realPart, plane, sq, Complex.mul_re, Complex.mul_im] <;> ring
+    simp [HarmonicCalculus.realPart, plane, sq, Complex.mul_re, Complex.mul_im] <;> ring
   rw [← e]
   exact entireRealPart (F := fun z => z ^ 2 - 2 * Complex.I * z) (by fun_prop)
 
@@ -379,7 +389,7 @@ theorem p716_l17 (u v : Rn 2 → ℝ) (z : ℂ) :
 abbrev ComplexNotationForTwoComponents := p716_l17
 
 theorem p716_l14_necessary {F : ℂ → ℂ} {N : Set ℂ} (h : AnalyticOnNhd ℂ F N) :
-    PlanarCauchyRiemannOn (realPart F) (imagPart F) (plane ⁻¹' N) := by
+    PlanarCauchyRiemannOn (HarmonicCalculus.realPart F) (HarmonicCalculus.imagPart F) (plane ⁻¹' N) := by
   intro x hx
   have ha := axesAt (h (plane x) hx).differentiableAt.hasDerivAt
   have hp := coordinates (x := x) ha.1 ha.2
@@ -392,7 +402,7 @@ abbrev AnalyticFunctionsSatisfyBothCauchyRiemannEquations := @p716_l14_necessary
 For the converse with continuity instead, see `p716_l14_sufficient` in `Looman`. -/
 theorem p716_l14_sufficient_real {F : ℂ → ℂ} {N : Set ℂ} (ho : IsOpen N)
     (hd : ∀ z ∈ N, DifferentiableAt ℝ F z)
-    (hc : PlanarCauchyRiemannOn (realPart F) (imagPart F) (plane ⁻¹' N)) :
+    (hc : PlanarCauchyRiemannOn (HarmonicCalculus.realPart F) (HarmonicCalculus.imagPart F) (plane ⁻¹' N)) :
     AnalyticOnNhd ℂ F N := by
   refine DifferentiableOn.analyticOnNhd ?_ ho
   intro z hz

@@ -84,7 +84,7 @@ theorem exercise_12_5_1 (r s u : ℝ) :
   obtain ⟨_, hr, hs⟩ := hA r s
   obtain ⟨_, hs', ht⟩ := hA s (u ^ 2)
   obtain ⟨hd, hx, hy⟩ := hA (A !₂[r, s]) (A !₂[s, u ^ 2])
-  have h := example_12_32 hr hs hs' ht (square u) hd
+  have h := example_12_32 (t := fun u : ℝ => u ^ 2) hr hs hs' ht (square u) hd
   dsimp only at h
   rw [p713_l18 hx, p713_l18 hy] at h
   simp only [one_mul, show (1 : ℝ) + 1 = 2 by norm_num] at h

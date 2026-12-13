@@ -161,6 +161,7 @@ theorem example_12_31_corrected (s t : ℝ) :
   have hy := example_12_26 hx (Real.hasDerivAt_exp (s * t))
   obtain ⟨hP, h₁, h₂⟩ := polynomial (s * t) (exp (s * t))
   have h := example_12_30 hx hy hP
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h
   rw [p713_l18 h₁, p713_l18 h₂] at h
   refine ⟨by funext q; exact congrArg ((q 0 * q 1) ^ 2 + ·) (hexp (q 0) (q 1)).symm, ?_, ?_⟩
   · rw [mul_comm t (exp (s * t))]

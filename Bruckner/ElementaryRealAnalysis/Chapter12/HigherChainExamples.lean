@@ -72,8 +72,10 @@ theorem example_12_37 (t : ℝ) :
     have X := coordDiff 0 (PlaneTrajectory x y t)
     have Y := coordDiff 1 (PlaneTrajectory x y t)
     fin_cases i
-    · rw [squareCubeRows.1]; exact (X.const_mul 2).mul (Y.pow 3)
-    · rw [squareCubeRows.2]; exact (X.pow 2).mul ((Y.pow 2).const_mul 3)
+    · change DifferentiableAt ℝ (Partial SquareTimesCube 0) _
+      rw [squareCubeRows.1]; exact (X.const_mul 2).mul (Y.pow 3)
+    · change DifferentiableAt ℝ (Partial SquareTimesCube 1) _
+      rw [squareCubeRows.2]; exact (X.pow 2).mul ((Y.pow 2).const_mul 3)
   have H := symmetric_rule h hr (squareCubeMixed _)
   exact ⟨H, H.unique (p769_l14 t).2⟩
 

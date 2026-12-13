@@ -104,7 +104,8 @@ private theorem normalOnRay {a b c : ℝ} (hc : |c| = 1)
     refine tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall ?_)
     intro t ht
     have hp : 0 < t := ht
-    rw [oneNorm, Fin.sum_univ_two]
+    dsimp only
+    simp only [oneNorm, Fin.sum_univ_two]
     change (a * c + b) / 2 = (a * (t * c) + b * (t * 1)) / (|t * c| + |t * 1|)
     rw [mul_one, abs_mul, hc, abs_of_pos hp, mul_one,
       show a * (t * c) + b * t = t * (a * c + b) by ring, ← mul_two,

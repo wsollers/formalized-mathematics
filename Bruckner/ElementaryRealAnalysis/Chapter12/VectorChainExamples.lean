@@ -17,7 +17,7 @@ open scoped Matrix Topology ENNReal
 variable {n m : ℕ}
 
 private theorem vcCoordinate (x : Rn n) (i : Fin n) :
-    HasFDerivAt (fun y : Rn n => y i) (EuclideanSpace.proj i) x := by
+    HasFDerivAt (fun y : Rn n => y i) (EuclideanSpace.proj (𝕜 := ℝ) i) x := by
   rw [hasFDerivAt_iff_isLittleO_nhds_zero]
   refine (isLittleO_zero _ _).congr_left fun h => ?_
   change 0 = x i + h i - x i - h i
@@ -28,8 +28,8 @@ private theorem vcProjection (x : Rn n) (i : Fin n) :
 
 private theorem vcLift (x : Rn n) (i : Fin n) {u : ℝ → ℝ} {a : ℝ}
     (hu : HasDerivAt u a (x i)) :
-    HasFDerivAt (fun y : Rn n => u (y i)) (a • EuclideanSpace.proj i) x := by
-  let P : Rn n →L[ℝ] ℝ := EuclideanSpace.proj i
+    HasFDerivAt (fun y : Rn n => u (y i)) (a • EuclideanSpace.proj (𝕜 := ℝ) i) x := by
+  let P : Rn n →L[ℝ] ℝ := EuclideanSpace.proj (𝕜 := ℝ) i
   have ht : Tendsto P (𝓝 0) (𝓝 0) := by simpa using P.continuous.tendsto 0
   have he := (hasDerivAt_iff_isLittleO_nhds_zero.mp hu).comp_tendsto ht
   rw [hasFDerivAt_iff_isLittleO_nhds_zero]
@@ -45,7 +45,7 @@ private theorem vcProduct {u v : Rn n → ℝ} {U V : Rn n →L[ℝ] ℝ} {x : R
     (hu : HasFDerivAt u U x) (hv : HasFDerivAt v V x) :
     HasFDerivAt (fun z => u z * v z) (v x • U + u x • V) x := by
   have ht : Tendsto (fun h : Rn n => x + h) (𝓝 0) (𝓝 x) := by
-    simpa using (tendsto_id (α := Rn n) (f := 𝓝 0)).const_add x
+    simpa using (tendsto_id (α := Rn n) (x := 𝓝 0)).const_add x
   have hu₀ : Tendsto (fun h => u (x + h) - u x) (𝓝 0) (𝓝 0) := by
     simpa [Function.comp_def] using (hu.continuousAt.tendsto.comp ht).sub_const (u x)
   have hv₁ : (fun h => v (x + h) - v x) =O[𝓝 0] fun h => ‖h‖ := by

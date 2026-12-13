@@ -183,10 +183,13 @@ private theorem areaInPerimeterCoordinates (x P : ℝ) :
   intro B
   have h (i : Fin 2) : DifferentiableAt ℝ (fun q : Rn 2 => q i) !₂[x, P] :=
     (EuclideanSpace.proj (𝕜 := ℝ) i).differentiableAt
-  refine ⟨(h 0).mul (((h 1).div_const 2).sub (h 0)), sliceX.mpr ?_, sliceY.mpr ?_⟩
+  have hB : DifferentiableAt ℝ B !₂[x, P] := by
+    dsimp only [B, div_eq_mul_inv]
+    exact (h 0).mul (((h 1).mul_const (2 : ℝ)⁻¹).sub (h 0))
+  refine ⟨hB, sliceX.mpr ?_, sliceY.mpr ?_⟩
   · exact ((hasDerivAt_id' x).fun_mul ((hasDerivAt_id' x).const_sub (P / 2))).congr_deriv
       (by ring)
-  · exact ((((hasDerivAt_id' P).div_const 2).sub_const x).const_mul x).congr_deriv
+  · exact ((((hasDerivAt_id' P).div_const (2 : ℝ)).sub_const x).const_mul x).congr_deriv
       (by ring)
 
 theorem exercise_12_5_8_a {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :

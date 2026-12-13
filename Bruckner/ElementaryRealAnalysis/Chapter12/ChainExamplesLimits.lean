@@ -34,7 +34,7 @@ theorem p756_l26 (hx : HasDerivAt x a t) (hy : HasDerivAt y b t)
   intro γ Δ A B
   have hγ : ContinuousAt γ t := (ChainExamples.pair hx hy).continuousAt
   have ht : Tendsto (fun h : ℝ => t + h) (𝓝 0) (𝓝 t) := by
-    simpa only [add_zero] using (continuous_const.add continuous_id :
+    simpa only [Pi.add_def, add_zero] using (continuous_const.add continuous_id :
       Continuous (fun h : ℝ => t + h)).tendsto 0
   have hΔ : Tendsto Δ (𝓝 0) (𝓝 0) := by
     simpa only [sub_self, Function.comp_def, Δ] using

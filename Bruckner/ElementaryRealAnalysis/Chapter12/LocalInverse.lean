@@ -58,7 +58,7 @@ theorem example_12_49_local {x : ℝ} (hx : x ≠ 0) :
     · ext u
       constructor
       · rintro ⟨t, ht, rfl⟩
-        exact sq_pos_of_ne_zero (ne_of_lt ht)
+        exact sq_pos_of_ne_zero (ne_of_lt (mem_Iio.mp ht))
       · intro hu
         exact ⟨-Real.sqrt u, neg_lt_zero.mpr (Real.sqrt_pos.2 hu),
           (neg_sq _).trans (Real.sq_sqrt (le_of_lt hu))⟩
@@ -70,7 +70,7 @@ theorem example_12_49_local {x : ℝ} (hx : x ≠ 0) :
     · ext u
       constructor
       · rintro ⟨t, ht, rfl⟩
-        exact sq_pos_of_ne_zero (ne_of_gt ht)
+        exact sq_pos_of_ne_zero (ne_of_gt (mem_Ioi.mp ht))
       · intro hu
         exact ⟨Real.sqrt u, Real.sqrt_pos.2 hu, Real.sq_sqrt (le_of_lt hu)⟩
     · exact fun _ ha _ hb => (sq_eq_sq₀ (le_of_lt ha) (le_of_lt hb)).mp
@@ -145,7 +145,7 @@ theorem p788_l38 (h : ∀ i, DifferentiableAt ℝ (fun z => F z i) p) (y : Rn 2)
     (residual F 0 (y, p) = 0 ∧ residual F 1 (y, p) = 0 ↔ F p = y) ∧
     sysJ (residual F 0) (residual F 1) (y, p) = (Jac F p).det := by
   constructor
-  · simp only [residual, sub_eq_zero]
+  · simp only [PlanarInverse.residual, sub_eq_zero]
     constructor
     · rintro ⟨h₀, h₁⟩
       ext i
@@ -280,7 +280,9 @@ theorem theorem_12_50_counterexample (p : Rn 2) :
   refine ⟨isOpen_univ, mem_univ _, (regular_iff isOpen_univ).mpr contDiffOn_id,
     by simp [hj], fun S hS => ?_⟩
   have h : Jac S p = 1 := jacIdentity hS
-  norm_num [h, hj, Matrix.one_apply]
+  dsimp only
+  rw [h, hj]
+  norm_num [Matrix.one_apply]
 
 abbrev IdentityRefutesBothPrintedDiagonalSigns := theorem_12_50_counterexample
 
@@ -293,7 +295,9 @@ theorem p789_l07_counterexample (p : Rn 2) :
     A.det ≠ 0 ∧ X.det ≠ X'.det ∧
       A 1 1 ≠ -X.det / A.det ∧ A 1 1 ≠ -X'.det / A.det := by
   have hj : Jac id p = 1 := jacIdentity EventuallyEq.rfl
-  norm_num [hj, Matrix.det_fin_two_of, Matrix.one_apply]
+  dsimp only
+  rw [hj]
+  norm_num [Matrix.det_fin_two_of, Matrix.one_apply]
 
 abbrev WrongColumnAndRepeatedFirstEntryGiveDifferentWrongAnswers := p789_l07_counterexample
 

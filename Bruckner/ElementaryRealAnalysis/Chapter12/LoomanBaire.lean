@@ -114,6 +114,7 @@ private theorem anchorX {a b y : ℝ} (hw : ∀ p ∈ Icc a b, ∀ q ∈ Icc a b
     simpa only [mem_ball, Real.dist_eq, sub_zero] using hw t ht x hx
   have e : xy x y + (t-x) • (1 : ℂ) = xy t y := by
     apply Complex.ext <;> simp [xy, Complex.real_smul] <;> ring
+  dsimp only
   rw [← e, Real.dist_eq]
   exact hs ⟨t-x,h⟩
 
@@ -126,6 +127,7 @@ private theorem anchorY {c d x : ℝ} (hw : ∀ p ∈ Icc c d, ∀ q ∈ Icc c d
     simpa only [mem_ball, Real.dist_eq, sub_zero] using hw t ht y hy
   have e : xy x y + (t-y) • I = xy x t := by
     apply Complex.ext <;> simp [xy, Complex.real_smul] <;> ring
+  dsimp only
   rw [← e, Real.dist_eq]
   exact hs ⟨t-y,h⟩
 

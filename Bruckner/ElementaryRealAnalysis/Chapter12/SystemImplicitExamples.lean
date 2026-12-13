@@ -24,7 +24,7 @@ theorem example_12_46 (x y : ℝ) :
     √(x ^ 2 + y ^ 2) * cos (Complex.arg ⟨x, y⟩) = x ∧
     √(x ^ 2 + y ^ 2) * sin (Complex.arg ⟨x, y⟩) = y := by
   have h : √(x ^ 2 + y ^ 2) = ‖(⟨x, y⟩ : ℂ)‖ :=
-    (Complex.norm_eq_sqrt_sq_add_sq _).symm
+    (Complex.norm_eq_sqrt_sq_add_sq (⟨x, y⟩ : ℂ)).symm
   rw [h]
   exact ⟨Complex.norm_mul_cos_arg _, Complex.norm_mul_sin_arg _⟩
 
@@ -105,7 +105,8 @@ theorem example_12_47 (A B C D E K : Rn 2 → ℝ) (x y : Rn 2)
     · linear_combination A x * h₂ - D x * h₁
   · rintro ⟨hu, hv⟩
     rw [hu, hv]
-    constructor <;> field_simp <;> ring
+    generalize he : A x * E x - D x * B x = den at h ⊢
+    constructor <;> field_simp [h] <;> rw [← he] <;> ring
 
 abbrev SolveBothAffineEquationsByCramersRule := example_12_47
 

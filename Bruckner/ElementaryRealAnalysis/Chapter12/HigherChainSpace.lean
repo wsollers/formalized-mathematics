@@ -179,8 +179,10 @@ theorem note_284_counterexample :
     unfold D₂
     rw [hf]
     have hn : HasPartialAt (fun x : Rn 3 => -sin (x 0)) 0 p (-cos (p 0)) := by
-      have hsin : HasDerivAt (fun t : ℝ => sin ((p + t • Axis 0) 0)) (cos (p 0)) 0 := by
-        simpa using! partSin p 0 0
+      have hsin : HasDerivAt (fun t : ℝ => sin (((p + t • Axis (0 : Fin 3)) : Rn 3) 0)) (cos (p 0)) 0 := by
+        have h := partSin p 0 0
+        change HasDerivAt (fun t : ℝ => sin (((p + t • Axis (0 : Fin 3)) : Rn 3) 0)) _ 0 at h
+        simpa using h
       exact hsin.neg
     simpa using p713_l18 (partMul (coordPart p 2 0) hn)
   refine ⟨hz, hr, hs, ?_⟩
@@ -189,6 +191,7 @@ theorem note_284_counterexample :
   change (1 / p 2 - 1 / p 2 ^ 2) * D₂ u 0 0 p +
     (cos (p 0) / p 2 ^ 2 - cos (p 0) / (p 2 ^ 2 * sin (p 0))) * Partial u 0 p ≠ 0
   rw [hf', hf]
+  dsimp only
   have hc : cos (π / 6) ≠ 0 := by rw [cos_pi_div_six]; positivity
   rw [show p 0 = π / 6 from rfl, show p 2 = 2 from rfl, sin_pi_div_six]
   calc
@@ -275,7 +278,7 @@ theorem exercise_12_5_14_singular :
   intro g p
   have H := flatLine (g := g ∘ PolarSubstitution) (p := p) (i := 0) (by
     intro s
-    change ((p + s • Axis 0) 0 * sin ((p + s • Axis 0) 1)) ^ 2 = 0
+    change (((p + s • Axis (0 : Fin 2)) : Rn 2) 0 * sin (((p + s • Axis (0 : Fin 2)) : Rn 2) 1)) ^ 2 = 0
     rw [p713_l08 p 0 1]
     simp [p])
   refine ⟨squareCoordRegular _, ?_, ?_⟩
@@ -294,7 +297,7 @@ theorem exercise_12_5_15_singular :
   intro g p v
   have H := flatLine (g := v) (p := p) (i := 0) (by
     intro s
-    change ((p + s • Axis 0) 0 * sin ((p + s • Axis 0) 1)) ^ 2 = 0
+    change (((p + s • Axis (0 : Fin 3)) : Rn 3) 0 * sin (((p + s • Axis (0 : Fin 3)) : Rn 3) 1)) ^ 2 = 0
     rw [p713_l08 p 0 1]
     simp [p])
   refine ⟨squareCoordRegular _, ?_, ?_⟩

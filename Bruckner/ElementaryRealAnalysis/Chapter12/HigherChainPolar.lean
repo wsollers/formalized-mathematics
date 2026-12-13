@@ -63,11 +63,11 @@ theorem turnChain (hij : i ≠ j) (hk : k = i ∨ k = j)
     intro l
     by_cases hi : l = i
     · subst l
-      simp only [turn_apply, ve, if_pos (rfl : i = i), if_neg hij, mul_one, mul_zero, add_zero]
+      simp only [turn_apply, ve, if_true, if_neg hij, mul_one, mul_zero, add_zero]
       exact hx
     by_cases hj : l = j
     · subst l
-      simp only [turn_apply, ve, if_neg hij.symm, if_pos (rfl : j = j), mul_zero, zero_add, mul_one]
+      simp only [turn_apply, ve, if_neg hij.symm, if_true, mul_zero, zero_add, mul_one]
       exact hy
     have hl : l ≠ k := by rcases hk with rfl | rfl <;> assumption
     simp only [turn_apply, ve, if_neg hi, if_neg hj, p713_l08, if_neg hl, mul_zero, add_zero]
@@ -100,7 +100,7 @@ theorem da (hij : i ≠ j) (hf : DifferentiableAt ℝ f (turn i j q)) :
     unfold angular
     ring
   rw [e]
-  simpa only [if_neg hij, if_pos (rfl : j = j)] using h
+  simpa only [if_neg hij, if_true] using h
 
 theorem fixedPart (hi : k ≠ i) (hj : k ≠ j) (f : Rn n → ℝ) (q : Rn n) :
     Partial (f ∘ turn i j) k q = Partial f k (turn i j q) := by
@@ -209,7 +209,7 @@ theorem rotatedEntries (h : Regular f (turn i j q)) (hij : i ≠ j) :
     p713_l18 (dr hij h.near.self_of_nhds), p713_l18 (da hij h.near.self_of_nhds),
     p713_l18 (dr hij (h.row i)), p713_l18 (dr hij (h.row j)),
     p713_l18 (da hij (h.row i)), p713_l18 (da hij (h.row j))]
-  simp only [radial, angular, D₂, if_pos (rfl : i = i), if_pos (rfl : j = j),
+  simp only [radial, angular, D₂, if_true, if_true,
     if_neg hij, if_neg hij.symm]
   constructor
   · ring

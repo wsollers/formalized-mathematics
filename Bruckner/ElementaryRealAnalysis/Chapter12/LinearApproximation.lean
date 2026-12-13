@@ -16,7 +16,7 @@ open scoped Topology RealInnerProductSpace
 theorem p731_l04 {g : ℝ → ℝ} {a b c : ℝ} (hg : ContinuousAt g c) (h : a * c + b = g c) :
     Tendsto (fun y => |g y - (a * y + b)|) (𝓝 c) (𝓝 0) := by
   have hl : ContinuousAt (fun y => a * y + b) c := by fun_prop
-  simpa only [h, sub_self, abs_zero] using (hg.sub hl).abs.tendsto
+  simpa only [Pi.sub_apply, h, sub_self, abs_zero] using (hg.sub hl).abs.tendsto
 
 abbrev AnyIncidentAffineLineHasVanishingAbsoluteError := @p731_l04
 
@@ -24,7 +24,7 @@ theorem p731_l11 {g : ℝ → ℝ} {c d : ℝ} :
     HasDerivAt g d c ↔
       Tendsto (fun y => |(g y - (g c + d * (y - c))) / (y - c)|) (𝓝 c) (𝓝 0) := by
   rw [hasDerivAt_iff_tendsto]
-  simp only [abs_div, Real.norm_eq_abs, sub_add_eq_sub_sub, smul_eq_mul, div_eq_inv_mul,
+  simp only [abs_div, abs_mul, abs_inv, Real.norm_eq_abs, sub_add_eq_sub_sub, smul_eq_mul, div_eq_inv_mul,
     mul_comm]
 
 abbrev TangentLineHasVanishingRelativeError := @p731_l11

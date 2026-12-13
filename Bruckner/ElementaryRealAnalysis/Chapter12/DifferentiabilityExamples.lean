@@ -28,8 +28,12 @@ private theorem cubicOffOrigin {z : Rn 2} (hz : z ≠ 0) :
   have hn : z 0 ^ 2 + z 1 ^ 2 ≠ 0 := by
     simpa only [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two] using
       pow_ne_zero 2 (norm_ne_zero_iff.mpr hz)
-  exact (((hd 0).pow 3).sub ((hd 0).mul ((hd 1).pow 2))).div
-    (((hd 0).pow 2).add ((hd 1).pow 2)) hn
+  have hden : DifferentiableAt ℝ (fun y : Rn 2 => y 0 ^ 2 + y 1 ^ 2) z :=
+    ((hd 0).pow 2).add ((hd 1).pow 2)
+  have hnum : DifferentiableAt ℝ (fun y : Rn 2 => y 0 ^ 3 - y 0 * y 1 ^ 2) z :=
+    ((hd 0).pow 3).sub ((hd 0).mul ((hd 1).pow 2))
+  unfold CubicOverSquaredRadius p737_l32
+  simpa only [div_eq_mul_inv, Pi.mul_def, Pi.inv_def] using hnum.mul (hden.inv hn)
 
 theorem exercise_12_4_4 :
     Continuous CubicOverSquaredRadius ∧
@@ -59,7 +63,7 @@ theorem exercise_12_4_4 :
       change ‖CubicOverSquaredRadius y‖ ≤ ‖y 0‖
       rw [Real.norm_eq_abs, Real.norm_eq_abs, CubicOverSquaredRadius, p737_l32,
         show y 0 ^ 3 - y 0 * y 1 ^ 2 = y 0 * (y 0 ^ 2 - y 1 ^ 2) by ring,
-        abs_div, abs_mul, abs_of_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _))]
+        abs_div, abs_mul, abs_of_nonneg (add_nonneg (sq_nonneg (y 0)) (sq_nonneg (y 1)))]
       have hb : |y 0 ^ 2 - y 1 ^ 2| ≤ y 0 ^ 2 + y 1 ^ 2 :=
         abs_le.mpr ⟨by linarith [sq_nonneg (y 0)], by linarith [sq_nonneg (y 1)]⟩
       rcases (add_nonneg (sq_nonneg (y 0)) (sq_nonneg (y 1))).eq_or_lt with he | hp
@@ -77,6 +81,7 @@ theorem exercise_12_4_4 :
     have hdiag : HasLineDerivAt ℝ CubicOverSquaredRadius 0 0 v := by
       apply (hasDerivAt_const (0 : ℝ) (0 : ℝ)).congr_of_eventuallyEq
       refine Eventually.of_forall fun t => ?_
+      dsimp only
       rw [zero_add]
       change ((t * 1) ^ 3 - (t * 1) * (t * 1) ^ 2) / ((t * 1) ^ 2 + (t * 1) ^ 2) = 0
       rw [pow_succ, mul_comm ((t * 1) ^ 2), sub_self, zero_div]
@@ -125,10 +130,14 @@ theorem exercise_12_4_8 :
     rw [← note_278_coefficients (hd z) i, ContinuousLinearMap.smul_apply, he, smul_eq_mul, mul_one]
   refine ⟨g ∘ L, fun z => (hd z).differentiableAt, fun i hc => ?_⟩
   have ht : Tendsto (fun t : ℝ => t • Axis (0 : Fin 2)) (𝓝 0) (𝓝 0) := by
-    simpa using (continuous_id.smul (continuous_const (y := Axis (0 : Fin 2)))).tendsto (0 : ℝ)
+    change Tendsto ((id : ℝ → ℝ) • fun _ : ℝ => Axis (0 : Fin 2)) _ _
+    simpa [Pi.smul_def, id_eq] using (continuous_id.smul (continuous_const (y := Axis (0 : Fin 2)))).tendsto (0 : ℝ)
   have hw : ContinuousAt (deriv g) 0 := by
     change Tendsto (deriv g) (𝓝 0) (𝓝 (deriv g 0))
-    simpa [Function.comp_def, hp, map_smul, he] using hc.tendsto.comp ht
+    have H := hc.tendsto.comp ht
+    simp only [Function.comp_apply, Function.comp_def] at H
+    simp only [Function.comp_def] at hp
+    simpa [hp, map_smul, he] using H
   exact (Chapter07.example_7_17.2 0).mp hw rfl
 
 abbrev BothPartialFunctionsCanBeDiscontinuousAtTheOrigin := exercise_12_4_8

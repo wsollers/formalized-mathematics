@@ -142,7 +142,7 @@ theorem along_rule (hx : DifferentiableAt ℝ x t) (hy : DifferentiableAt ℝ y 
   have he (k : Fin 2) : Partial F k (PlaneTrajectory x y t) = L (Axis k) :=
     ((hL.hasLineDerivWithinAt (Axis k)).hasLineDerivAt' (ha k)).lineDeriv
   have hv' : v = deriv x t • Axis 0 + deriv y t • Axis 1 := by
-    have H := SufficientProof.expand v
+    have H := expandAxes v
     rw [Fin.sum_univ_two] at H
     exact H.symm
   refine (hL.comp_hasDerivAt t hv hγ).congr_deriv ?_
@@ -229,8 +229,10 @@ theorem p768_l63_counterexample :
     (coordDiff 1 w).pow 2, ?_⟩, fun s => ⟨differentiableAt_const _, differentiableAt_id⟩, ?_, ?_⟩
   · intro i
     fin_cases i
-    · rw [h₀]; exact differentiableAt_const _
-    · rw [h₁]; exact (coordDiff 1 z).const_mul _
+    · change DifferentiableAt ℝ (Partial f 0) z
+      rw [h₀]; exact differentiableAt_const _
+    · change DifferentiableAt ℝ (Partial f 1) z
+      rw [h₁]; exact (coordDiff 1 z).const_mul _
   · rw [h₀]; exact hasDerivAt_const (0 : ℝ) 0
   · rw [h₁₁]
     norm_num

@@ -6,6 +6,8 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.Order.IntermediateValue
 
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
 /-! §12.6. An omitted value would give a continuous logarithm of the
 antipodal chord map on a small circle. No Jacobian hypothesis is needed. -/
 
@@ -59,6 +61,7 @@ private theorem noOddPlaneExp {r : ℝ} (hr : 0 < r)
   rw [he] at h
   exact Complex.exp_ne_zero _ (CharZero.eq_neg_self_iff.mp h)
 
+set_option maxHeartbeats 800000 in
 private theorem openImagePlane {D : Set (Rn 2)} {T : Rn 2 → Rn 2}
     (hD : IsOpen D) (hc : ContinuousOn T D) (hi : InjOn T D) : IsOpen (T '' D) := by
   let e : Rn 2 ≃L[ℝ] ℂ := ContinuousLinearEquiv.ofFinrankEq
@@ -66,8 +69,8 @@ private theorem openImagePlane {D : Set (Rn 2)} {T : Rn 2 → Rn 2}
   apply isOpen_iff_forall_mem_open.mpr
   rintro _ ⟨x, hx, rfl⟩
   obtain ⟨r, hr, hsub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (hD.mem_nhds hx)
-  let S := ↥(sphere (0 : Rn 2) r)
-  let P : I × S → Rn 2 := fun p => x + (p.1 : ℝ) • p.2.val
+  let S : Type := ↥(sphere (0 : Rn 2) r)
+  let P : I × S → Rn 2 := fun p => x + (p.1 : ℝ) • (show ↥(sphere (0 : Rn 2) r) from p.2).val
   have hP : Continuous P := by unfold P; fun_prop
   have hPD (p : I × S) : P p ∈ D := by
     apply hsub
