@@ -67,7 +67,7 @@ theorem p450_l22 :
   · let S := {c ∈ Ioo 0 (1 / π) | HasDerivAt f 0 c}
     have below (b : ℝ) (hp : 0 < b) (hle : b ≤ 1 / π) : ∃ c ∈ S, c < b := by
       obtain ⟨x, hx, he⟩ := nearPhase hp π
-      have he' : f 0 = f x := by simp [f, he, sin_pi]
+      have he' : f 0 = f x := by dsimp only [f]; rw [he, sin_pi]; simp
       obtain ⟨c, hc', hz⟩ := theorem_7_19 hx.1
         (hc.mono (Icc_subset_Icc le_rfl (hx.2.le.trans hle)))
         (fun t ht => (hd t ht.1).differentiableWithinAt) he'

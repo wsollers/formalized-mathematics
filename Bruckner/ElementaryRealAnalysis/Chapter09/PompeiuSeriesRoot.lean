@@ -26,6 +26,7 @@ def cube : ℝ ≃o ℝ :=
     rcases le_total 0 t with ht | ht
     · exact ⟨_, Real.rpow_inv_natCast_pow ht (by decide : (3 : ℕ) ≠ 0)⟩
     · refine ⟨-((-t) ^ (((3 : ℕ) : ℝ)⁻¹)), ?_⟩
+      dsimp only
       rw [oddThree.neg_pow, Real.rpow_inv_natCast_pow (neg_nonneg.mpr ht) (by decide : (3 : ℕ) ≠ 0),
         neg_neg])
 

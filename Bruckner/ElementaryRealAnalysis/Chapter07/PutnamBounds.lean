@@ -208,7 +208,7 @@ private theorem putnam_taylor_bound (hI : OrdConnected I) (hd : DifferentiableOn
     rw [he2, putnam_linear_eval, he left_mem_uIcc] at hr
     norm_num [Nat.factorial] at hr
     exact hr
-  rw [hr', abs_div, abs_mul, abs_of_nonneg (sq_nonneg _), abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+  rw [hr', abs_div, abs_mul, abs_of_nonneg (sq_nonneg (y - x)), abs_of_pos (by norm_num : (0 : ℝ) < 2)]
   exact div_le_div_of_nonneg_right
     (by simpa only [one_mul] using
       mul_le_mul_of_nonneg_right (h2 z (hJ hzJ)) (sq_nonneg (y - x))) (by norm_num)

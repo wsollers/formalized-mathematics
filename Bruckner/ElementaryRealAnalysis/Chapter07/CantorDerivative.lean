@@ -34,7 +34,7 @@ theorem cantorGapListing_exists (hP : IsRealCantorSet P) (hs : P ⊆ Icc 0 1) :
   have hu : ¬ (closure (Ioo (0 : ℝ) 1 \ P) \ (Ioo (0 : ℝ) 1 \ P)).Countable := by
     rw [CantorArithmeticProof.gapClosure hc hP.2.2.2]
     intro h
-    exact exercise_6_5_5 P hP (h.mono fun _ hx => ⟨hs hx, fun hy => hy.2 hx⟩)
+    exact exercise_6_5_5 P hP (h.mono (show P ⊆ Icc 0 1 \ (Ioo 0 1 \ P) from fun _ hx => ⟨hs hx, fun hy => hy.2 hx⟩))
   obtain ⟨a, b, hl, hd, he, _⟩ := CantorArithmeticProof.gapListing
     (isOpen_Ioo.sdiff hc) (sdiff_subset.trans Ioo_subset_Icc_self) hu
   exact ⟨⟨a, b, hl, hd, he⟩⟩

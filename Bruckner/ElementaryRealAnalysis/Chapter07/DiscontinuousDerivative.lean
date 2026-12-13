@@ -42,7 +42,8 @@ theorem p444_l04 {x : ℝ} (hx : x ≠ 0) : ContinuousAt (deriv QuadraticSineWav
   have hi : ContinuousAt (fun y : ℝ => 1 / y) x :=
     continuousAt_const.div continuousAt_id hx
   have hc : ContinuousAt (fun y => -cos (1 / y) + 2 * y * sin (1 / y)) x :=
-    hi.cos.neg.add ((continuousAt_const.mul continuousAt_id).mul hi.sin)
+    (Real.continuous_cos.continuousAt.comp hi).neg.add
+      ((continuousAt_const.mul continuousAt_id).mul (Real.continuous_sin.continuousAt.comp hi))
   apply hc.congr
   filter_upwards [isOpen_ne.mem_nhds hx] with y hy
   exact (p443_l32 hy).deriv.symm
@@ -63,7 +64,7 @@ theorem p444_l06 :
   · apply tendsto_nhdsWithin_iff.mpr
     refine ⟨(tendsto_add_atTop_iff_nat (f := fun n : ℕ => 1 / ((n : ℝ) * π)) 1).mpr ?_,
       Eventually.of_forall fun n => (hp n).ne'⟩
-    simpa only [one_div] using
+    simpa only [one_div, Pi.inv_def] using
       ((tendsto_natCast_atTop_atTop (R := ℝ)).atTop_mul_const pi_pos).inv_tendsto_atTop
   · intro n
     rw [(p443_l32 (hp n).ne').deriv]

@@ -55,7 +55,7 @@ theorem note_187 (hc : ContinuousOn f (Icc a b)) (hd : DifferentiableOn ℝ f (I
   · intro h x hx y hy
     by_cases hxy : x = y
     · simp [hxy]
-    obtain ⟨c, hcin, he⟩ := MeanApplications.chord hc hd hy hx hxy.symm
+    obtain ⟨c, hcin, he⟩ := MeanApplications.chord hc hd hy hx (Ne.symm hxy)
     have hb := h c hcin
     rw [he, slope_def_field, abs_div] at hb
     exact (div_le_iff₀ (abs_pos.mpr (sub_ne_zero.mpr hxy))).mp hb

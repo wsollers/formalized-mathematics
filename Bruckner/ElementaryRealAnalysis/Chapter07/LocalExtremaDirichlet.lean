@@ -92,9 +92,10 @@ theorem exercise_7_5_4 {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) :
   have he : 𝓝[Icc (0 : ℝ) 1 \ {x}] x = 𝓝[≠] x :=
     nhdsWithin_inter_of_mem (mem_nhdsWithin_of_mem_nhds hI)
   rw [he] at hs
-  simp only [hx.1.ne', not_false_eq_true, and_true, or_false] at hM hm hs
-  exact ⟨⟨fun h => hM.mp (h.on _), fun h => (hM.mpr h).isLocalMax hI⟩,
-    ⟨fun h => hm.mp (h.on _), fun h => (hm.mpr h).isLocalMin hI⟩, hs⟩
+  have hx₀ : x ≠ 0 := hx.1.ne'
+  simp only [hx₀, not_false_eq_true, and_true, or_false] at hm
+  exact ⟨⟨fun h => (hM.mp (h.on _)).1, fun h => (hM.mpr ⟨h, hx₀⟩).isLocalMax hI⟩,
+    ⟨fun h => hm.mp (h.on _), fun h => (hm.mpr h).isLocalMin hI⟩, ⟨fun h => (hs.mp h).1, fun h => hs.mpr ⟨h, hx₀⟩⟩⟩
 
 abbrev DirichletPeaksAtRationalsAndValleysAtIrrationals := @exercise_7_5_4
 

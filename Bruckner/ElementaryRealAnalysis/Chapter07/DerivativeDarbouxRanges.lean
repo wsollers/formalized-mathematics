@@ -39,7 +39,7 @@ theorem note_203 : ∃ f : ℝ → ℝ, f 0 = 0 ∧ HasDerivAt f 0 0 ∧
     rcases eq_or_ne x 0 with rfl | hx
     · exact continuousAt_const.mul Chapter05.exercise_5_4_25_application.2
     have hi : ContinuousAt (fun t : ℝ => 1 / t) x := continuousAt_const.div continuousAt_id hx
-    exact continuousAt_const.mul (continuousAt_id.mul hi.sin)
+    exact continuousAt_const.mul (continuousAt_id.mul (Real.continuous_sin.continuousAt.comp hi))
   let P := fun y => ∫ x in (0 : ℝ)..y, u x
   have hp (y : ℝ) : HasDerivAt P (u y) y :=
     intervalIntegral.integral_hasDerivAt_right (hu.intervalIntegrable _ _)
@@ -89,6 +89,7 @@ theorem exercise_7_9_1_b : ∃ g : ℝ → ℝ, Differentiable ℝ g ∧
     rw [(hg x).deriv]
     rcases eq_or_ne x 0 with rfl | hn
     · norm_num [h₀.deriv]
+    dsimp only
     rw [(h x hn).deriv]
     have hpos := hx.1.lt_of_ne hn.symm
     have hlt : |(1 - x) * cos (1 / x)| < 1 := by
@@ -105,7 +106,9 @@ theorem exercise_7_9_1_b : ∃ g : ℝ → ℝ, Differentiable ℝ g ∧
     have hz1 := lt_min_iff.mp hz.2
     refine hs.out (mem_image_of_mem (deriv g) (show x ∈ Icc 0 1 from ⟨hx.1.le, hx1.1.le⟩))
       (mem_image_of_mem (deriv g) (show z ∈ Icc 0 1 from ⟨hz.1.le, hz1.1.le⟩)) ?_
-    rw [mem_Icc, (hg x).deriv, (hg z).deriv, (h x hx.1.ne').deriv, (h z hz.1.ne').deriv,
+    rw [mem_Icc, (hg x).deriv, (hg z).deriv]
+    dsimp only
+    rw [(h x hx.1.ne').deriv, (h z hz.1.ne').deriv,
       hx', hz']
     constructor <;> linarith [hx1.2, hz1.2]
 

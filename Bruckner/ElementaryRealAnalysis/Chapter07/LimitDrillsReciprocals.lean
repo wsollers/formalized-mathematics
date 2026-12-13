@@ -215,7 +215,7 @@ theorem exercise_7_11_3_d :
     exact Eventually.of_forall fun n => by simp [h₁]
   have hn : Tendsto (ReciprocalDampedWave ∘ v) atTop atBot := by
     refine (tendsto_neg_atTop_atBot.comp (phase_top (-(π / 2)))).congr' ?_
-    exact Eventually.of_forall fun n => by simp [h₂]
+    exact Eventually.of_forall fun n => by simp [h₂, div_neg]
   refine ⟨⟨u, v, hu, hv, hp, hn⟩, ?_,
     fun h => hn.not_tendsto disjoint_atBot_atTop (h.comp hv),
     fun h => hp.not_tendsto disjoint_atTop_atBot (h.comp hu)⟩

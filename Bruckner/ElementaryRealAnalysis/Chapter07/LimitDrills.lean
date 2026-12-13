@@ -137,7 +137,7 @@ theorem exercise_7_11_1_b :
   change x ≠ 0 at hx
   rw [slope_def_field]
   simp only [FilledPowerDifferenceQuotient, exercise_7_11_1_function, powerGap,
-    if_neg hx, if_pos rfl, sub_zero]
+    if_neg hx, if_true, if_pos rfl, sub_zero]
   field_simp <;> ring
 
 abbrev FilledPowerQuotientDerivativeBySlopes := exercise_7_11_1_b

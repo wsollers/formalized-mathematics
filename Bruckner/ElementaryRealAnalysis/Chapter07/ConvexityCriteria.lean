@@ -33,17 +33,20 @@ theorem figure_7_10 :
   let E : ℝ → ℝ := fun x => 12 * x ^ 2 - 12
   have hd (x : ℝ) : HasDerivAt F (D x) x := by
     have h := (hasDerivAt_id' x).pow 4
-    convert h.sub (((hasDerivAt_id' x).pow 2).const_mul 6) using 1 <;> norm_num [F, D] <;> ring
+    apply (h.sub (((hasDerivAt_id' x).pow 2).const_mul 6)).congr_deriv
+    dsimp [D]
+    ring
   have he (x : ℝ) : HasDerivAt D (E x) x := by
-    convert (((hasDerivAt_id' x).pow 3).const_mul 4).sub ((hasDerivAt_id' x).const_mul 12)
-      using 1 <;> norm_num [D, E] <;> ring
+    apply ((((hasDerivAt_id' x).pow 3).const_mul 4).sub ((hasDerivAt_id' x).const_mul 12)).congr_deriv
+    dsimp [E]
+    ring
   have shape (J : Set ℝ) (hJ : J.OrdConnected) :=
     p470_l15 (f := F) (D := D) (E := E) hJ (fun x _ => (hd x).continuousAt.continuousWithinAt)
       (fun x _ => (hd x).hasDerivWithinAt) (fun x _ => (he x).hasDerivWithinAt)
   have hmin (t : ℝ) (ht : t ^ 2 = 3) : IsLocalMin F t := by
     have hm : IsMinOn F univ t := by
       intro u _
-      dsimp only [F]
+      change t ^ 4 - 6 * t ^ 2 ≤ u ^ 4 - 6 * u ^ 2
       rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, ht]
       nlinarith [sq_nonneg (u ^ 2 - 3)]
     exact hm.isLocalMin Filter.univ_mem
@@ -51,7 +54,7 @@ theorem figure_7_10 :
     intro u hu
     have hu' : u ^ 2 ≤ 1 := by
       nlinarith [mul_nonneg (sub_nonneg.mpr hu.1) (sub_nonneg.mpr hu.2)]
-    dsimp only [F]
+    change (0 : ℝ) ^ 4 - 6 * 0 ^ 2 ≥ u ^ 4 - 6 * u ^ 2
     nlinarith [mul_le_mul_of_nonneg_left hu' (sq_nonneg u)]
   have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
   refine ⟨(shape (Iic (-1)) ordConnected_Iic).1 ?_,
@@ -59,7 +62,7 @@ theorem figure_7_10 :
     hmin _ (by rw [neg_sq, hs]), hmax.isLocalMax (Icc_mem_nhds (by norm_num) zero_lt_one),
     hmin _ hs⟩
   · intro x hx
-    have hx' : x ≤ -1 := interior_subset hx
+    have hx' : x ≤ -1 := mem_Iic.mp (interior_subset hx)
     dsimp only [E]
     nlinarith [sq_nonneg (x + 1)]
   · intro x hx
@@ -67,7 +70,7 @@ theorem figure_7_10 :
     dsimp only [E]
     nlinarith [mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hr)]
   · intro x hx
-    have hx' : 1 ≤ x := interior_subset hx
+    have hx' : 1 ≤ x := mem_Ici.mp (interior_subset hx)
     dsimp only [E]
     nlinarith [sq_nonneg (x - 1)]
 

@@ -66,7 +66,7 @@ theorem exercise_7_2_9 (c : ℕ → ℝ) :
     let u := fun n : ℕ => 1 / ((n : ℝ) + 1)
     let f := Function.extend u c (fun _ => 0)
     (∀ n, f (u n) = c n) ∧ (∀ x ∉ range u, f x = 0) ∧
-      (DifferentiableAt ℝ f 0 ↔ Tendsto (fun n => ((n : ℝ) + 1) * c n) atTop (𝓝 0)) ∧
+      (DifferentiableAt ℝ f 0 ↔ Tendsto (fun n : ℕ => ((n : ℝ) + 1) * c n) atTop (𝓝 0)) ∧
       (∀ d, HasDerivAt f d 0 → d = 0) := by
   refine reciprocalSpikes c (fun n => (n : ℝ) + 1) (fun n => n.cast_add_one_pos) ?_
     (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
@@ -79,7 +79,7 @@ theorem exercise_7_2_10 (c : ℕ → ℝ) :
     let u := fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2
     let f := Function.extend u c (fun _ => 0)
     (∀ n, f (u n) = c n) ∧ (∀ x ∉ range u, f x = 0) ∧
-      (DifferentiableAt ℝ f 0 ↔ Tendsto (fun n => ((n : ℝ) + 1) ^ 2 * c n) atTop (𝓝 0)) ∧
+      (DifferentiableAt ℝ f 0 ↔ Tendsto (fun n : ℕ => ((n : ℝ) + 1) ^ 2 * c n) atTop (𝓝 0)) ∧
       (∀ d, HasDerivAt f d 0 → d = 0) := by
   refine reciprocalSpikes c (fun n => ((n : ℝ) + 1) ^ 2) (fun n => by positivity) ?_
     ((tendsto_pow_atTop (by decide : (2 : ℕ) ≠ 0)).comp

@@ -61,7 +61,7 @@ theorem exercise_7_13_10_b_infinite :
     exact tendsto_order.mpr ⟨hlarge, fun _ h => (not_top_lt h).elim⟩
   · intro hd
     have ht := (hasDerivAt_iff_tendsto_slope_left_right.mp hd.hasDerivAt).2
-    have he : UpperRightDini f 0 = (deriv f 0 : EReal) := (EReal.tendsto_coe.mpr ht).limsup_eq
+    have he : UpperRightDini f 0 = ((deriv f 0 : ℝ) : EReal) := (EReal.tendsto_coe.mpr ht).limsup_eq
     exact EReal.coe_ne_top _ (he.symm.trans htop)
 
 abbrev ContinuousInfiniteDiniDerivateNeedNotGiveDifferentiability :=
@@ -97,7 +97,8 @@ theorem exercise_7_13_10_c :
     norm_num [f] at he
   refine ⟨f, fun hc => hn (hc.continuousAt (Ioo_mem_nhds (by norm_num) (by norm_num))),
     ?_, ?_, ?_, ?_, fun hd => hn hd.continuousAt⟩
-  · simp [hD]
+  · rw [hD]
+    simp
   · refine ⟨-1 / 2, by norm_num [mem_Ioo], 0, by norm_num [mem_Ioo], by norm_num, ?_⟩
     rw [EReal.coe_pos]
     norm_num [slope_def_field, f]

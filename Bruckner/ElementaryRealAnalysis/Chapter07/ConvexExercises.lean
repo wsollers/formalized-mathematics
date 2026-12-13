@@ -158,7 +158,7 @@ abbrev ConvexValleyAttainsItsMinimumUnlessMonotone := @note_209
 
 theorem exercise_7_10_10_below (hf : ConvexOn ℝ (Ioo a b) f) : BddBelow (f '' Ioo a b) := by
   rcases le_or_gt b a with h | h
-  · simp [Ioo_eq_empty h]
+  · simp [Ioo_eq_empty_of_le h]
   obtain ⟨u, hu, hub⟩ := exists_between h
   obtain ⟨v, huv, hv⟩ := exists_between hub
   have hU : u ∈ Ioo a b := ⟨hu, hub⟩

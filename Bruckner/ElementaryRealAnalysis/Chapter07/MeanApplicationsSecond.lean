@@ -146,7 +146,7 @@ theorem exercise_7_6_17 (f : ℝ → ℝ) :
     let D := (deriv f 1 - deriv f (-1)) / 2
     have hD : HasDerivAt (deriv f) D 0 := by
       apply ((shift 1).div_const 2).congr_of_eventuallyEq
-      exact Eventually.of_forall fun t => by rw [chord t 1]; ring
+      exact Eventually.of_forall fun t => by dsimp only; rw [chord t 1]; ring
     have affine (x : ℝ) : deriv f x = D * x + deriv f 0 := by
       have hdiff : deriv f x - deriv f (-x) = D * (2 * x) :=
         (shift x).unique ((hD.mul_const (2 * x)).congr_of_eventuallyEq

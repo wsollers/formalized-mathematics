@@ -76,7 +76,7 @@ theorem example_7_13_endpoint :
   have hi : RightInvOn Real.sqrt (fun t => t ^ 2) (Ici 0) := fun _ ht => Real.sq_sqrt ht
   have hf : HasDerivWithinAt (fun t : ℝ => t ^ 2) 0 (Ici 0) (Real.sqrt 0) := by
     simpa using (example_7_2 0).2.hasDerivWithinAt (s := Ici 0)
-  have hv := exercise_7_3_19_vertical (show (0 : ℝ) ∈ Ici 0 from le_rfl) (uniqueDiffWithinAt_Ici 0)
+  have hv := exercise_7_3_19_vertical (show (0 : ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl) (uniqueDiffWithinAt_Ici 0)
     hm hi Real.continuous_sqrt.continuousAt.continuousWithinAt hf
   exact ⟨Real.sqrt_zero, hv.1, hv.2.1 Real.strictMonoOn_sqrt⟩
 

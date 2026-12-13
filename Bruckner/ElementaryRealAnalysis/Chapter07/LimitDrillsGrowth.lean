@@ -84,7 +84,7 @@ theorem exercise_7_11_10 :
   have bound (f : ℝ → ℝ) (hf : ∀ x, |f x| ≤ 1) :
       Tendsto (fun x => x * f x / exp x) atTop (𝓝 0) := by
     refine (bdd_le_mul_tendsto_zero' 1 (Eventually.of_forall hf) ht).congr' ?_
-    exact Eventually.of_forall fun x => by rw [← mul_div_assoc, mul_comm (f x) x]
+    exact Eventually.of_forall fun x => by dsimp only; rw [← mul_div_assoc, mul_comm (f x) x]
   have hn (x : ℝ) : deriv exp x ≠ 0 := by
     rw [(Real.hasDerivAt_exp x).deriv]
     exact Real.exp_ne_zero _
@@ -96,6 +96,7 @@ theorem exercise_7_11_10 :
     rw [zero_add] at h
     refine h.congr' ?_
     exact Eventually.of_forall fun x => by
+      dsimp only
       rw [(amplified_deriv x).deriv, (Real.hasDerivAt_exp x).deriv, add_div]
   refine ⟨amplified_deriv, fun x => ⟨Real.hasDerivAt_exp x, hn x⟩, Real.tendsto_exp_atTop,
     ?_, ?_, hd, ?_⟩

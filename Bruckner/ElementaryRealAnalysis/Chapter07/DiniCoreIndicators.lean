@@ -150,6 +150,7 @@ theorem example_7_26 (x : ℝ) :
     refine ⟨1 - IrrationalIndicator x, (tendsto_const_nhds.sub hc).congr' ?_⟩
     apply Eventually.of_forall
     intro y
+    dsimp only
     by_cases hy : y ∈ RationalPoints
     · rw [(p461_l44 y).1 hy, (Chapter05.p318_l33 y).1 hy, sub_zero]
     · rw [(p461_l44 y).2 hy, (Chapter05.p318_l33 y).2 hy, sub_self]

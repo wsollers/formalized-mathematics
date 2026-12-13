@@ -72,7 +72,8 @@ private theorem iteratedEval (p : ℝ[X]) (k : ℕ) :
 theorem exercise_7_3_23 (p : ℝ[X]) (k : ℕ) :
     iteratedDeriv k (fun t => p.eval t) 0 = (k.factorial : ℝ) * p.coeff k ∧
       (p.natDegree < k → iteratedDeriv k (fun t => p.eval t) 0 = 0) := by
-  rw [iteratedEval, ← coeff_zero_eq_eval_zero, coeff_iterate_derivative, zero_add,
+  simp only [iteratedEval]
+  rw [← coeff_zero_eq_eval_zero, coeff_iterate_derivative, zero_add,
     Nat.descFactorial_self, nsmul_eq_mul]
   exact ⟨rfl, fun hk => by rw [coeff_eq_zero_of_natDegree_lt hk, mul_zero]⟩
 
@@ -91,7 +92,9 @@ theorem note_180 (a : ℝ) (n k : ℕ) :
   have he : (fun t : ℝ => (a + t) ^ n) = fun t => ((X + C a) ^ n).eval t := by
     funext t
     simp [add_comm]
-  rw [he, iteratedEval, iterate_derivative_X_add_pow, eval_smul]
+  rw [he, iteratedEval, iterate_derivative_X_add_pow]
+  dsimp only
+  rw [eval_smul]
   simp [nsmul_eq_mul]
 
 abbrev RepeatedDerivativesOfAShiftedPowerAtZero := note_180

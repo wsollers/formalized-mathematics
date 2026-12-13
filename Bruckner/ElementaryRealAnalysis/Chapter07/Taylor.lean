@@ -187,15 +187,23 @@ theorem p490_l04 (ho : IsOpen I) (hf : Jet f n I) (hc : c ∈ I) (hne : c ≠ x)
     rw [div_mul_cancel₀ _ (pow_ne_zero _ (sub_ne_zero.mpr hne.symm)), sub_self]
   · intro t ht
     unfold TaylorRemainder p490_l29
-    rw [hg' (n + 1) le_rfl ht, hr' (n + 1) le_rfl ht, p490_l07,
-      iteratedDeriv_const_mul_field, iteratedDeriv_comp_sub_const _ (· ^ (n + 1)) c,
-      iteratedDeriv_pow, Nat.descFactorial_self, Nat.sub_self, pow_zero]
+    rw [hg' (n + 1) le_rfl ht]
+    dsimp only
+    rw [hr' (n + 1) le_rfl ht, p490_l07,
+      iteratedDeriv_const_mul_field, iteratedDeriv_comp_sub_const _ (· ^ (n + 1)) c]
+    dsimp only
+    rw [iteratedDeriv_pow, Nat.descFactorial_self, Nat.sub_self, pow_zero]
     ring
   · intro k hk
     unfold TaylorRemainder p490_l29
-    rw [hg' k (by omega) hc, hr' k (by omega) hc, p491_l04 f c hk,
-      iteratedDeriv_const_mul_field, iteratedDeriv_comp_sub_const _ (· ^ (n + 1)) c,
-      sub_self c, iteratedDeriv_fun_pow_zero, if_neg (by omega : k ≠ n + 1)]
+    rw [hg' k (by omega) hc]
+    dsimp only
+    rw [hr' k (by omega) hc]
+    dsimp only
+    rw [p491_l04 f c hk,
+      iteratedDeriv_const_mul_field, iteratedDeriv_comp_sub_const _ (· ^ (n + 1)) c]
+    dsimp only
+    rw [sub_self c, iteratedDeriv_fun_pow_zero, if_neg (by omega : k ≠ n + 1)]
     ring
 
 abbrev LagrangeAuxiliaryFunction := @p490_l04
@@ -264,7 +272,7 @@ theorem p491_l07 (ho : IsOpen I) (hI : OrdConnected I)
   have hj : Jet f 0 I := by
     intro k hk t ht
     obtain rfl := Nat.eq_zero_of_le_zero hk
-    simpa only [iteratedDeriv_zero, iteratedDeriv_one] using (hf t ht).hasDerivAt
+    simpa only [Nat.zero_add, iteratedDeriv_zero, iteratedDeriv_one] using (hf t ht).hasDerivAt
   simpa [TaylorRemainder, p490_l29, TaylorPolynomial, p490_l27] using
     theorem_7_43 ho hI hj hc hx
 
@@ -286,7 +294,7 @@ theorem p491_l10 (ho : IsOpen I) (hI : OrdConnected I) (hf : Jet f n I)
     (hb : ∀ z ∈ uIcc c x, |iteratedDeriv (n + 1) f z| ≤ B) :
     |TaylorRemainder f n c x| ≤ B * |x - c| ^ (n + 1) / ((n + 1).factorial : ℝ) := by
   obtain ⟨z, hz, he⟩ := theorem_7_43 ho hI hf hc hx
-  rw [he, abs_mul, abs_div, abs_pow, abs_of_nonneg (Nat.cast_nonneg _), div_mul_eq_mul_div]
+  rw [he, abs_mul, abs_div, abs_pow, abs_of_nonneg (show (0 : ℝ) ≤ ((n + 1).factorial : ℝ) from Nat.cast_nonneg _), div_mul_eq_mul_div]
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (hb z (location hz))
     (by positivity)) (by positivity)
 

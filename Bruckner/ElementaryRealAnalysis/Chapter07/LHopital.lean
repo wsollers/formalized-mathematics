@@ -266,7 +266,7 @@ theorem example_7_39 :
     (by simpa using ha.log one_ne_zero) hi ?_
   · filter_upwards [ha.eventually_ne one_ne_zero] with x hx
     exact ((hasDerivAt_id' x).const_add 1).log hx
-  · simpa using (tendsto_const_nhds (x := (1 : ℝ))).div ha one_ne_zero
+  · simpa [Pi.div_def] using (tendsto_const_nhds (x := (1 : ℝ))).div ha one_ne_zero
 
 abbrev LogOnePlusOverArgument := example_7_39
 

@@ -196,7 +196,7 @@ abbrev DerivativesDoNotPreserveProductsOrQuotients := p429_l30
 theorem exercise_7_3_3 (hf : HasDerivWithinAt f a I x) (hne : f x ≠ 0) :
     HasDerivWithinAt (fun y => 1 / f y) (-a / (f x) ^ 2) I x := by
   have hd := theorem_7_7_iv (hasDerivAt_const x (1 : ℝ)).hasDerivWithinAt hf hne
-  simpa only [mul_zero, one_mul, zero_sub] using hd
+  simpa only [Pi.div_def, mul_zero, one_mul, zero_sub] using hd
 
 abbrev ReciprocalDerivativeByQuotientRule := @exercise_7_3_3
 
@@ -208,6 +208,7 @@ theorem exercise_7_3_3_direct (hf : HasDerivWithinAt f a I x) (hne : f x ≠ 0) 
   refine ((deletedQuotient.mp hf).neg.div (hv.mul_const (f x)) (mul_ne_zero hne hne)).congr' ?_
   filter_upwards [hv.eventually_ne hne, self_mem_nhdsWithin] with y hy hI
   have hxy := sub_ne_zero.mpr (show y ≠ x from hI.2)
+  simp only [Pi.div_apply, Pi.neg_apply]
   field_simp <;> ring
 
 abbrev ReciprocalDerivativeFromDefinition := @exercise_7_3_3_direct

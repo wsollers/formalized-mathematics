@@ -61,10 +61,10 @@ private theorem blend_right {f g : ℝ → ℝ} {a b : EReal} (hab : a ≤ b)
     simpa only [Real.cos_zero, abs_one] using wave_hits 0
   have hA : MapClusterPt a (𝓝[>] 0) H :=
     Chapter05.LimitExtremes.cluster_of_frequent_equality ha (h₀.mono fun y hy => by
-      simp [H, blend_slope hf₀ hg₀, hy])
+      simp only [H, blend_slope hf₀ hg₀, hy, sub_zero, sub_self, zero_mul, one_mul, zero_add, add_zero])
   have hB : MapClusterPt b (𝓝[>] 0) H :=
     Chapter05.LimitExtremes.cluster_of_frequent_equality hb (h₁.mono fun y hy => by
-      simp [H, blend_slope hf₀ hg₀, hy])
+      simp only [H, blend_slope hf₀ hg₀, hy, sub_zero, sub_self, zero_mul, one_mul, zero_add, add_zero])
   have bounds (y : ℝ) : min (F y) (G y) ≤ H y ∧ H y ≤ max (F y) (G y) := by
     have hy : 0 ≤ wave y := abs_nonneg _
     have hz : 0 ≤ 1 - wave y := sub_nonneg.mpr (Real.abs_cos_le_one _)
@@ -173,7 +173,7 @@ theorem exercise_7_8_3_a :
   have hz : Tendsto (fun y => (slope (fun _ : ℝ => (0 : ℝ)) 0 y : EReal))
       (𝓝[>] 0) (𝓝 0) := by simpa only [mul_zero, EReal.coe_zero] using line_right 0
   have ho : Tendsto (fun y => (slope (id : ℝ → ℝ) 0 y : EReal))
-      (𝓝[>] 0) (𝓝 1) := by simpa only [id, mul_one, EReal.coe_one] using line_right 1
+      (𝓝[>] 0) (𝓝 1) := by change Tendsto (fun y => (slope (fun t : ℝ => t) 0 y : EReal)) _ _; simpa only [mul_one, EReal.coe_one] using line_right 1
   have hr : LowerRightDini f 0 = 0 ∧ UpperRightDini f 0 = 1 :=
     blend_right (f := fun _ => 0) (g := id) zero_le_one rfl rfl hz ho
   obtain ⟨h₁, h₂, h₃, h₄⟩ := join_sides (g := -f) h₀ hf₀ (by simp [hf₀])

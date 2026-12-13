@@ -102,7 +102,7 @@ theorem flat {x : ℝ} (hx : x ∉ CantorGapOpenSet) :
     rw [sub_self]
     exact (example_7_5 (f := fun t => patch D (rounded D) (t + x)) h).2
   simpa only [Function.comp_def, sub_add_cancel, zero_mul] using
-    hd.comp x ((hasDerivAt_id' x).sub_const x)
+    hd.comp (h := fun y : ℝ => y - x) x ((hasDerivAt_id' x).sub_const x)
 
 theorem smooth : Differentiable ℝ (patch D (rounded D)) := by
   intro x

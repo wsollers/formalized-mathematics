@@ -17,7 +17,7 @@ noncomputable section
 variable {I : Set ℝ} {f : ℝ → ℝ} {x y : ℝ}
 
 abbrev p495_l07 (f : ℝ → ℝ) (x : ℝ) : EReal :=
-  limsup (fun h : ℝ => (↑((f (x + h) + f (x - h) - 2 * f x) / h ^ 2) : EReal)) (𝓝[≠] 0)
+  limsup (fun h : ℝ => (↑(((f (x + h) + f (x - h) - 2 * f x) / h ^ 2) : ℝ) : EReal)) (𝓝[≠] 0)
 
 abbrev UpperSymmetricSecondQuotient := p495_l07
 

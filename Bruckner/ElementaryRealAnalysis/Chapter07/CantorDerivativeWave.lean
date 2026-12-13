@@ -54,7 +54,7 @@ private theorem wave_bounds {t : ℝ} (ht : 0 ≤ t) :
   · rw [wave, abs_div, abs_of_pos hd, abs_mul, abs_of_nonneg (sq_nonneg t)]
     exact (div_le_self (mul_nonneg (sq_nonneg t) (abs_nonneg _)) (by linarith)).trans
       (mul_le_of_le_one_right (sq_nonneg t) (abs_sin_le_one _))
-  · rw [(wave_pos h).deriv, abs_div, abs_of_nonneg (sq_nonneg _),
+  · rw [(wave_pos h).deriv, abs_div, abs_of_nonneg (sq_nonneg (1 + 2 * t)),
       div_le_one (sq_pos_of_pos hd)]
     refine (abs_sub _ _).trans ?_
     rw [abs_mul, abs_mul, abs_of_nonneg hu, abs_of_pos hd]
@@ -100,7 +100,7 @@ private theorem gap_bounds (hab : a < b) (hx : x ∈ Icc a b) :
   obtain ⟨_, hw, hd⟩ := wave_bounds (clock_nonneg hx)
   have hl := sub_pos.mpr hab
   constructor
-  · rw [gapWave, abs_div, abs_of_nonneg (sq_nonneg _), div_le_iff₀ (sq_pos_of_pos hl)]
+  · rw [gapWave, abs_div, abs_of_nonneg (sq_nonneg (b - a)), div_le_iff₀ (sq_pos_of_pos hl)]
     exact hw.trans_eq (by unfold clock; ring)
   · have ht : |tilt a b x| ≤ 1 := by
       rw [tilt, abs_div, abs_of_pos hl, div_le_one hl, abs_le]
@@ -152,7 +152,7 @@ private theorem slope_cluster {l : Filter ℝ} {z : ℝ} (hab : a < b)
     (hl : l ≤ 𝓝 z) (hi : Ioo a b ∈ l) (hm : 𝓝[>] (0 : ℝ) ≤ map (clock a b) l)
     (hz : clock a b z = 0) {θ : ℝ} (hθ : sin θ = 0) :
     MapClusterPt (↑(-cos θ * tilt a b z) : EReal) l
-      (fun x => (deriv (gapWave a b) x : EReal)) := by
+      (fun x => ((deriv (gapWave a b) x : ℝ) : EReal)) := by
   let v (x : ℝ) := -cos θ / (1 + 2 * clock a b x) * tilt a b x
   have hv : ContinuousAt v z := by
     have hn : 1 + 2 * clock a b z ≠ 0 := by simp [hz]
@@ -180,12 +180,12 @@ private theorem slope_cluster {l : Filter ℝ} {z : ℝ} (hab : a < b)
 private theorem slope_limits {l : Filter ℝ} {z : ℝ} (hab : a < b)
     (hl : l ≤ 𝓝 z) (hi : Ioo a b ∈ l) (hm : 𝓝[>] (0 : ℝ) ≤ map (clock a b) l)
     (hz : clock a b z = 0) (he : tilt a b z = 1 ∨ tilt a b z = -1) :
-    limsup (fun x => (deriv (gapWave a b) x : EReal)) l = 1 ∧
-    liminf (fun x => (deriv (gapWave a b) x : EReal)) l = -1 := by
+    limsup (fun x => ((deriv (gapWave a b) x : ℝ) : EReal)) l = 1 ∧
+    liminf (fun x => ((deriv (gapWave a b) x : ℝ) : EReal)) l = -1 := by
   have hp := slope_cluster hab hl hi hm hz sin_pi
   have hn := slope_cluster hab hl hi hm hz sin_zero
-  have hc : MapClusterPt (1 : EReal) l (fun x => (deriv (gapWave a b) x : EReal)) ∧
-      MapClusterPt (-1 : EReal) l (fun x => (deriv (gapWave a b) x : EReal)) := by
+  have hc : MapClusterPt (1 : EReal) l (fun x => ((deriv (gapWave a b) x : ℝ) : EReal)) ∧
+      MapClusterPt (-1 : EReal) l (fun x => ((deriv (gapWave a b) x : ℝ) : EReal)) := by
     rcases he with h | h
     · simpa [cos_pi, h] using And.intro hp hn
     · simpa [cos_pi, h] using And.intro hn hp
@@ -233,10 +233,10 @@ theorem exercise_7_4_2_a {a b : ℝ} (hab : a < b) :
     gapWave a b a = 0 ∧ gapWave a b b = 0 ∧
     HasDerivWithinAt (gapWave a b) 0 (Ioi a) a ∧
     HasDerivWithinAt (gapWave a b) 0 (Iio b) b ∧
-    (limsup (fun x => (deriv (gapWave a b) x : EReal)) (𝓝[>] a) = 1 ∧
-      liminf (fun x => (deriv (gapWave a b) x : EReal)) (𝓝[>] a) = -1) ∧
-    (limsup (fun x => (deriv (gapWave a b) x : EReal)) (𝓝[<] b) = 1 ∧
-      liminf (fun x => (deriv (gapWave a b) x : EReal)) (𝓝[<] b) = -1) ∧
+    (limsup (fun x => ((deriv (gapWave a b) x : ℝ) : EReal)) (𝓝[>] a) = 1 ∧
+      liminf (fun x => ((deriv (gapWave a b) x : ℝ) : EReal)) (𝓝[>] a) = -1) ∧
+    (limsup (fun x => ((deriv (gapWave a b) x : ℝ) : EReal)) (𝓝[<] b) = 1 ∧
+      liminf (fun x => ((deriv (gapWave a b) x : ℝ) : EReal)) (𝓝[<] b) = -1) ∧
     (∀ x ∈ Icc a b, |gapWave a b x| ≤ (x - a) ^ 2 * (x - b) ^ 2 ∧
       |deriv (gapWave a b) x| ≤ 1) := by
   have ha : clock a b a = 0 := by simp [clock]

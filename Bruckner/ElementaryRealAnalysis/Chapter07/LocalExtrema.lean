@@ -140,7 +140,7 @@ theorem p446_l42 :
     ⟨fun t => -t, continuous_id.neg.continuousOn, isMaxOn_iff.mpr fun _ h => neg_le_neg h.1⟩,
     id, continuous_id.continuousOn, isMaxOn_iff.mpr fun _ h => h.2⟩
   · exact isMaxOn_iff.mpr fun t _ => neg_le_neg (by simpa using sq_nonneg t)
-  · simpa [CriticalPoint, p445_l47] using (example_7_2 0).2.neg
+  · simpa [CriticalPoint, p445_l47, Pi.neg_def] using (example_7_2 0).2.neg
   · exact isMaxOn_iff.mpr fun t _ => neg_le_neg (by simpa using abs_nonneg t)
   · intro h
     apply not_differentiableAt_abs_zero

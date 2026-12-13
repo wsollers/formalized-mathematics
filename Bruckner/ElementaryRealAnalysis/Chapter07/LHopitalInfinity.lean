@@ -52,7 +52,7 @@ theorem p485_l15 [J.NeBot] [TendstoIxxClass Icc J J]
     (hr : ∀ᶠ x in J, f' x / g' x < r) (hrq : r < q) :
     ∀ᶠ x in J, f x / g x < q := by
   obtain ⟨T, hT, hchord⟩ := p485_l08 hf hg hn hr
-  obtain ⟨y, hy⟩ := nonempty_of_mem hT
+  obtain ⟨y, hy⟩ := Filter.nonempty_of_mem hT
   have hne : ∀ᶠ x in J, g x ≠ 0 :=
     hdivg.elim (fun h => h.eventually_ne_atTop 0) (fun h => h.eventually_ne_atBot 0)
   have hdiv (b : ℝ) : Tendsto (fun x => b / g x) J (𝓝 0) :=

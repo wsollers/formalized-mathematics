@@ -52,7 +52,7 @@ theorem exercise_7_2_23_zero :
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt hmin
   let q : ℚ := (↑(n + 1) : ℚ)⁻¹
   have hq : (q : ℝ) = 1 / ((n : ℝ) + 1) := by
-    simp only [q, Rat.cast_inv, Rat.cast_natCast, Nat.cast_add, Nat.cast_one, one_div]
+    simp only [q, Rat.cast_inv, Rat.cast_natCast, Nat.cast_add, Nat.cast_one, Rat.cast_add, Rat.cast_one, one_div]
   have hp : 0 < (q : ℝ) := by rw [hq]; positivity
   have hden : q.den = n + 1 := Rat.inv_natCast_den_of_pos (Nat.succ_pos n)
   have hvalue : DirichletOnUnitInterval q = (q : ℝ) := by
@@ -97,8 +97,7 @@ theorem exercise_7_2_23 {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) (hi : Irrational 
     exact (le_div_iff₀ (mul_pos hp hd)).mp hq
   have hnear : |(q : ℝ) - x| < r := by
     refine lt_of_le_of_lt (b := 1 / ((n : ℝ) + 1)) ?_ ((one_div_lt hp hr).mpr (by linarith))
-    exact (le_div_iff₀ hp).mpr (hprod.trans (by simpa using
-      one_div_le_one_div_of_le zero_lt_one hden))
+    exact (le_div_iff₀ hp).mpr (hprod.trans (by simpa using one_div_le_one_div_of_le zero_lt_one hden))
   obtain ⟨hnearδ, hnear'⟩ := lt_min_iff.mp hnear
   obtain ⟨hnear₀, hnear₁⟩ := lt_min_iff.mp hnear'
   have hq₀ : 0 < (q : ℝ) := by linarith [(abs_lt.mp hnear₀).1]

@@ -128,8 +128,9 @@ theorem exercise_7_12_2 (p : Polynomial ℝ) {n : ℕ} (hn : p.natDegree ≤ n) 
     exact (Polynomial.differentiableAt _).hasDerivAt
   obtain ⟨z, _, he⟩ := theorem_7_43 isOpen_univ ordConnected_univ hj (mem_univ 0) (mem_univ x)
   unfold TaylorRemainder p490_l29 at he
-  rw [iteratedEval, Polynomial.iterate_derivative_eq_zero (Nat.lt_succ_of_le hn),
-    Polynomial.eval_zero, zero_div, zero_mul] at he
+  rw [iteratedEval, Polynomial.iterate_derivative_eq_zero (Nat.lt_succ_of_le hn)] at he
+  dsimp only at he
+  rw [Polynomial.eval_zero, zero_div, zero_mul] at he
   exact (sub_eq_zero.mp he).symm
 
 abbrev PolynomialIsItsOwnMaclaurinPolynomial := @exercise_7_12_2
@@ -258,7 +259,9 @@ theorem exercise_7_12_5 (n : ℕ) (hx : -1 < x) :
       (show (0 : ℝ) ∈ Ioi (-1) by norm_num) (show x ∈ Ioi (-1) from hx) (location hz)
     exact ne_of_gt (by linarith [show -1 < z from h])
   unfold TaylorRemainder p490_l29 at he
-  rw [exercise_7_12_5_polynomial, iteratedDeriv_comp_const_add, logJetFormula, sub_zero,
+  rw [exercise_7_12_5_polynomial, iteratedDeriv_comp_const_add] at he
+  dsimp only at he
+  rw [logJetFormula, sub_zero,
     Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ] at he
   rw [← sub_eq_iff_eq_add', he, div_pow]
   field_simp <;> ring
@@ -275,7 +278,9 @@ theorem exercise_7_12_5_estimate (n : ℕ) (hx : x ∈ Icc (0 : ℝ) (1 / 10)) :
   have hq : x / (1 + z) ≤ 1 / 10 := (div_le_self hx.1 (by linarith)).trans hx.2
   have hq₀ : 0 ≤ x / (1 + z) := div_nonneg hx.1 (by linarith)
   unfold TaylorRemainder p490_l29
-  rw [exercise_7_12_5_polynomial, he, add_sub_cancel_left, abs_mul, abs_div, abs_pow,
+  rw [exercise_7_12_5_polynomial]
+  dsimp only
+  rw [he, add_sub_cancel_left, abs_mul, abs_div, abs_pow,
     abs_neg, abs_one, one_pow, abs_of_pos (by positivity : (0 : ℝ) < n + 1),
     abs_pow, abs_of_nonneg hq₀, div_mul_eq_mul_div, one_mul]
   exact div_le_div_of_nonneg_right (pow_le_pow_left₀ hq₀ hq _) (by positivity)

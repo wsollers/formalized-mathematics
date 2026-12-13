@@ -190,7 +190,9 @@ private theorem vertexResult {a c : ℕ → ℝ} (h : Summable (vertexTerm a c 0
     have he : leftWeight a x = rightWeight a x := by
       funext k
       have hn : a k ≠ x := fun h' => hx ⟨k, h'⟩
-      simp only [leftWeight, rightWeight, lt_iff_le_and_ne, hn, and_true]
+      by_cases hle : a k ≤ x
+      · simp [leftWeight, rightWeight, hle, lt_of_le_of_ne hle hn]
+      · simp [leftWeight, rightWeight, hle, not_lt_of_ge (le_of_not_ge hle)]
     rw [← he] at hr
     exact (hasDerivAt_iff_tendsto_slope_left_right.mpr
       ⟨(hasDerivWithinAt_iff_tendsto_slope' self_notMem_Iio).mp hl,

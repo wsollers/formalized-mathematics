@@ -67,7 +67,7 @@ theorem exercise_7_10_3 :
     exact hg.subset (subset_univ _) (convex_Ici _)
   · rw [he]
     intro hm
-    have h := hm (show (0 : ℝ) ∈ Ici 0 from le_rfl) (mem_Ici.mpr zero_le_one) zero_le_one
+    have h := hm (show (0 : ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) zero_le_one
     norm_num at h
   · intro hc
     have h := (equation_7_13 hc.1.ordConnected _).mp hc (-1) (mem_univ _) 1
@@ -121,10 +121,10 @@ theorem exercise_7_10_4 (hf : ConvexOn ℝ (Ioo a b) f) :
   intro t ht
   rcases lt_or_ge t u with htu | hut
   · exact (hmin (left_mem_Icc.mpr huw)).trans
-      ((hf.strictAntiOn hv huv hl) ⟨ht, htu.le⟩ ⟨hu, le_rfl⟩ htu).le
+      ((hf.strictAntiOn hv huv hl) ⟨ht, htu.le⟩ ⟨hu, mem_Iic.mpr le_rfl⟩ htu).le
   rcases lt_or_ge w t with hwt | htw
   · exact (hmin (right_mem_Icc.mpr huw)).trans
-      ((hf.strictMonoOn hv hvw hr) ⟨hw, le_rfl⟩ ⟨ht, hwt.le⟩ hwt).le
+      ((hf.strictMonoOn hv hvw hr) ⟨hw, mem_Ici.mpr le_rfl⟩ ⟨ht, hwt.le⟩ hwt).le
   exact hmin ⟨hut, htw⟩
 
 abbrev MonotoneOrNonincreasingThenNondecreasing := @exercise_7_10_4
@@ -156,9 +156,10 @@ theorem note_208_countable (ho : IsOpen I) (hf : ConvexOn ℝ I f) :
 abbrev CountablyManyDiscontinuitiesOfTheRightDerivative := @note_208_countable
 
 theorem exercise_7_10_5 (ho : IsOpen I) (hf : ConvexOn ℝ I f) :
-    {x ∈ I | ¬ DifferentiableAt ℝ f x}.Countable :=
-  (note_208_countable ho hf).mono fun _ hx =>
-    ⟨hx.1, fun hc => hx.2 (note_208 ho hf hx.1 hc).differentiableAt⟩
+    {x ∈ I | ¬ DifferentiableAt ℝ f x}.Countable := by
+  apply (note_208_countable ho hf).mono
+  intro x hx
+  exact ⟨hx.1, fun hc => hx.2 (note_208 ho hf hx.1 hc).differentiableAt⟩
 
 abbrev ConvexNondifferentiabilitySetIsCountable := @exercise_7_10_5
 

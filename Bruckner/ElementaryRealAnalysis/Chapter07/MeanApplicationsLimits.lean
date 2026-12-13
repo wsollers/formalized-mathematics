@@ -141,14 +141,14 @@ theorem exercise_7_6_15 (hd : ∀ x ∈ Ici (0 : ℝ), HasDerivWithinAt f (d x) 
   constructor
   · rintro ⟨M, hM⟩
     refine ⟨max (-f 0) (M + f 1), fun x hx => abs_le.mpr ⟨?_, ?_⟩⟩
-    · have hl := hf.monotoneOn (show (0 : ℝ) ∈ Ici 0 from le_rfl) hx hx
+    · have hl := hf.monotoneOn (show (0 : ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl) hx hx
       linarith [le_max_left (-f 0) (M + f 1)]
     · obtain ⟨n, hn⟩ := exists_nat_gt x
       have hu := hf hx (show 0 ≤ (n : ℝ) + 1 by positivity) (hn.trans (lt_add_one _))
       exact le_trans (by linarith [(hsum n).1.trans (hM n)] : f x ≤ M + f 1) (le_max_right _ _)
   · rintro ⟨M, hM⟩
     exact ⟨M - f 0, fun n => (hsum n).2.trans
-      (sub_le_sub ((le_abs_self _).trans (hM n (Nat.cast_nonneg _))) le_rfl)⟩
+      (sub_le_sub ((le_abs_self _).trans (hM n (mem_Ici.mpr (Nat.cast_nonneg _)))) le_rfl)⟩
 
 abbrev DerivativeSeriesIffBoundedOnHalfLine := @exercise_7_6_15
 

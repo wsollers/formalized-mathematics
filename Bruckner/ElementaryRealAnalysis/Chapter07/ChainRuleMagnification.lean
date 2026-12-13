@@ -78,7 +78,7 @@ theorem p434_l28_corrected (hx : x ∈ U) (hf : ContinuousOn f U) (hUV : MapsTo 
     (hg : HasDerivWithinAt g b V (f x)) :
     ∀ ε > 0, ∃ δ > 0, ∀ l r : ℝ, l < r → x ∈ Icc l r → Icc l r ⊆ U → r - l < δ →
       0 < Metric.diam (f '' Icc l r) →
-      |Metric.diam (g '' (f '' Icc l r)) / Metric.diam (f '' Icc l r) - |b|| < ε := by
+      |Metric.diam (g '' (f '' Icc l r)) / Metric.diam (f '' Icc l r) - (|b|)| < ε := by
   intro ε hε
   obtain ⟨η, hη, houter⟩ := p428_l12 hg ε hε
   obtain ⟨δ, hδ, hinner⟩ :=
@@ -185,6 +185,7 @@ theorem example_7_10 :
   have h := p434_l37 (U := univ) (V := univ) hf₁.hasDerivWithinAt
     hg₂.hasDerivWithinAt (mapsTo_univ _ _)
   norm_num at h
+  norm_num [f] at h ⊢
   exact h
 
 abbrev ThreefoldThenFourfoldGivesTwelvefold := example_7_10

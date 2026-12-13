@@ -76,7 +76,7 @@ theorem exercise_7_13_16 (hf : ContDiff ℝ ∞ f)
       sub_eq_zero, iteratedDeriv_fun_add hfm (hpm.mul hfm), iteratedDeriv_fun_mul hpm hfm] at hflat
     simp only [iteratedDeriv_fun_pow_zero] at hflat
     rw [Finset.sum_eq_single 2] at hflat
-    · simpa only [if_pos (show (2 : ℕ) = 2 from rfl)] using hflat
+    · simpa only [if_pos (show (2 : ℕ) = 2 from rfl), if_true] using hflat
     · intro i _ hi
       simp [hi]
     · intro h
