@@ -152,7 +152,7 @@ theorem theorem_11_16_ii (hu : Tendsto u atTop (𝓝 x)) (hv : Tendsto v atTop (
 abbrev LimitOfVectorSums := @theorem_11_16_ii
 
 theorem theorem_11_16_iii (hu : Tendsto u atTop (𝓝 x)) (hv : Tendsto v atTop (𝓝 y)) :
-    Tendsto (fun k => ⟪u k, v k⟫_ℝ) atTop (𝓝 ⟪x, y⟫_ℝ) :=
+    Tendsto (fun k => ⟪u k, v k⟫) atTop (𝓝 ⟪x, y⟫) :=
   hu.inner hv
 
 abbrev LimitOfDotProducts := @theorem_11_16_iii
@@ -160,7 +160,7 @@ abbrev LimitOfDotProducts := @theorem_11_16_iii
 theorem theorem_11_16 (a : ℝ) (hu : Tendsto u atTop (𝓝 x)) (hv : Tendsto v atTop (𝓝 y)) :
     Tendsto (fun k => a • u k) atTop (𝓝 (a • x)) ∧
     Tendsto (fun k => u k + v k) atTop (𝓝 (x + y)) ∧
-    Tendsto (fun k => ⟪u k, v k⟫_ℝ) atTop (𝓝 ⟪x, y⟫_ℝ) :=
+    Tendsto (fun k => ⟪u k, v k⟫) atTop (𝓝 ⟪x, y⟫) :=
   ⟨theorem_11_16_i a hu, theorem_11_16_ii hu hv, theorem_11_16_iii hu hv⟩
 
 abbrev EuclideanLimitAlgebra := @theorem_11_16

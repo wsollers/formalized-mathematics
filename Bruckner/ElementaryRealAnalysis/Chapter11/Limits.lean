@@ -23,7 +23,7 @@ theorem definition_11_29 (_hx : AccPt x (Filter.principal E)) (f : Rn n → Y) (
       ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
         ∀ w ∈ E, 0 < ‖w - x‖ → ‖w - x‖ < δ → ‖f w - y‖ < ε := by
   rw [Metric.tendsto_nhdsWithin_nhds]
-  simp only [mem_sdiff, mem_singleton_iff, dist_eq_norm, norm_pos_iff, sub_ne_zero, and_imp]
+  simp only [Set.mem_sdiff, mem_singleton_iff, dist_eq_norm, norm_pos_iff, sub_ne_zero, and_imp]
 
 abbrev EuclideanLimitByPuncturedNormBounds := @definition_11_29
 

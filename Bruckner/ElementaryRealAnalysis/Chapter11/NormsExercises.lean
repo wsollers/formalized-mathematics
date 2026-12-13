@@ -48,7 +48,7 @@ theorem exercise_11_2_1 (x y : Rn n) :
 abbrev LagrangeIdentityForFiniteCoordinates := @exercise_11_2_1
 
 theorem exercise_11_2_1_cauchy_schwarz (x y : Rn n) :
-    |⟪x, y⟫_ℝ| ≤ ‖x‖ * ‖y‖ := by
+    |⟪x, y⟫| ≤ ‖x‖ * ‖y‖ := by
   refine abs_le_of_sq_le_sq ?_ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
   rw [p668_l05, exercise_11_2_1, mul_pow, EuclideanSpace.real_norm_sq_eq,
     EuclideanSpace.real_norm_sq_eq]
@@ -68,7 +68,7 @@ theorem exercise_11_2_3 (x y : Rn n) : |‖x‖ - ‖y‖| ≤ ‖x - y‖ := ab
 abbrev EuclideanReverseTriangleInequality := @exercise_11_2_3
 
 theorem exercise_11_2_4 (x y : Rn 2) :
-    ⟪x, y⟫_ℝ = ‖x‖ * ‖y‖ * Real.cos (angle x y) := by
+    ⟪x, y⟫ = ‖x‖ * ‖y‖ * Real.cos (angle x y) := by
   have hc := norm_sub_sq_eq_norm_sq_add_norm_sq_sub_two_mul_norm_mul_norm_mul_cos_angle x y
   linear_combination (norm_sub_sq_real x y - hc) / 2
 
@@ -77,7 +77,7 @@ abbrev PlanarDotProductByCosineLaw := exercise_11_2_4
 theorem p673_l08 (x y : Rn 2) (hx : x ≠ 0) :
     let u := ‖x‖⁻¹ • x
     let s := ‖y‖ * Real.cos (angle x y)
-    ‖u‖ = 1 ∧ (Submodule.span ℝ {x}).starProjection y = s • u ∧ ⟪x, y⟫_ℝ = ‖x‖ * s := by
+    ‖u‖ = 1 ∧ (Submodule.span ℝ {x}).starProjection y = s • u ∧ ⟪x, y⟫ = ‖x‖ * s := by
   have hn := (norm_pos_iff.mpr hx).ne'
   dsimp only
   refine ⟨?_, ?_, ?_⟩
@@ -93,14 +93,14 @@ abbrev DotProductUsesSignedProjectionLength := p673_l08
 
 theorem p673_l10 (x y : Rn n) (hx : x ≠ 0) (hy : y ≠ 0) :
     0 < ‖x‖ * ‖y‖ ∧ 0 ≤ angle x y ∧ angle x y ≤ Real.pi ∧
-    Real.cos (angle x y) = ⟪x, y⟫_ℝ / (‖x‖ * ‖y‖) :=
+    Real.cos (angle x y) = ⟪x, y⟫ / (‖x‖ * ‖y‖) :=
   ⟨mul_pos (norm_pos_iff.mpr hx) (norm_pos_iff.mpr hy), angle_nonneg _ _, angle_le_pi _ _,
     cos_angle _ _⟩
 
 abbrev CosineOfTheAngleBetweenNonzeroVectors := @p673_l10
 
 theorem exercise_11_2_5 (x y : Rn n) (θ : ℝ)
-    (hθ : Real.cos θ = ⟪x, y⟫_ℝ / (‖x‖ * ‖y‖)) : |Real.cos θ| ≤ 1 := by
+    (hθ : Real.cos θ = ⟪x, y⟫ / (‖x‖ * ‖y‖)) : |Real.cos θ| ≤ 1 := by
   rw [hθ]
   exact abs_real_inner_div_norm_mul_norm_le_one x y
 

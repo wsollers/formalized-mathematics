@@ -144,7 +144,7 @@ private theorem stretch (P : Stage) (B : Set (Rn 2)) (i : Fin 3) :
   obtain ⟨e, hfix, hit⟩ := motion
   have he (j : Fin 3) : Disk (e '' W j) := by
     obtain ⟨g, hg⟩ := hw j
-    exact ⟨g.trans e, by rw [hg, image_image]⟩
+    exact ⟨g.trans e, by rw [hg, image_image]; rfl⟩
   have hin (j : Fin 3) : closure (e '' W j) ⊆ island := by
     rw [← e.image_closure]
     rintro _ ⟨z, hz, rfl⟩

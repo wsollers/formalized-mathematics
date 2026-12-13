@@ -110,7 +110,7 @@ theorem p699_l10 {f g : Rn n → Rn m} (a : ℝ)
     (hf : ContinuousWithinAt f E x) (hg : ContinuousWithinAt g E x) :
     ContinuousWithinAt (fun z => f z + g z) E x ∧
     ContinuousWithinAt (fun z => a • f z) E x ∧
-    ContinuousWithinAt (fun z => ⟪f z, g z⟫_ℝ) E x :=
+    ContinuousWithinAt (fun z => ⟪f z, g z⟫) E x :=
   ⟨(exercise_11_7_4 a hf hg).1, (exercise_11_7_4 a hf hg).2, hf.inner hg⟩
 
 abbrev EuclideanSumScalingAndDotProductContinuity := @p699_l10

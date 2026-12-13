@@ -182,7 +182,7 @@ abbrev UniformContinuityPreservesEuclideanBoundedness := @exercise_11_9_1
 radius smaller than every selected half-radius, even for an empty cover. -/
 theorem exercise_11_9_2 (hE : IsCompact E) (hf : ContinuousOn f E) :
     UniformContinuousOn f E := by
-  have hb := (exercise_11_8_2 E).mpr ((theorem_11_44 E).mp hE)
+  have hb : exercise_11_8_2_property E := (exercise_11_8_2 E).mpr ((theorem_11_44 E).mp hE)
   refine Metric.uniformContinuousOn_iff.mpr fun ε hε => ?_
   choose r hr hosc using fun a : E =>
     Metric.continuousOn_iff.mp hf a.val a.property (ε / 2) (half_pos hε)

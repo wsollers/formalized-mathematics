@@ -54,24 +54,24 @@ theorem p667_l36 (x : Rn n) {a : ℝ} (ha : a ≠ 0) :
 
 abbrev DivideVectorByANonzeroScalar := @p667_l36
 
-theorem p668_l05 (x y : Rn n) : ⟪x, y⟫_ℝ = ∑ i : Fin n, x i * y i := by
+theorem p668_l05 (x y : Rn n) : ⟪x, y⟫ = ∑ i : Fin n, x i * y i := by
   simp [PiLp.inner_apply, RCLike.inner_apply, mul_comm]
 
 abbrev DotProductByCoordinates := @p668_l05
 
 theorem theorem_11_2 (x y z : Rn n) (a : ℝ) :
-    ⟪x, y⟫_ℝ = ⟪y, x⟫_ℝ ∧ ⟪x, y + z⟫_ℝ = ⟪x, y⟫_ℝ + ⟪x, z⟫_ℝ ∧
-    ⟪a • x, y⟫_ℝ = a * ⟪x, y⟫_ℝ :=
+    ⟪x, y⟫ = ⟪y, x⟫ ∧ ⟪x, y + z⟫ = ⟪x, y⟫ + ⟪x, z⟫ ∧
+    ⟪a • x, y⟫ = a * ⟪x, y⟫ :=
   ⟨real_inner_comm _ _, inner_add_right _ _ _, real_inner_smul_left _ _ _⟩
 
 abbrev SymmetryAndLinearityOfTheDotProduct := @theorem_11_2
 
-abbrev p668_l19 (x y : Rn n) : Prop := x ≠ 0 ∧ y ≠ 0 ∧ ⟪x, y⟫_ℝ = 0
+abbrev p668_l19 (x y : Rn n) : Prop := x ≠ 0 ∧ y ≠ 0 ∧ ⟪x, y⟫ = 0
 
 abbrev OrthogonalNonzeroVectors := @p668_l19
 
 theorem p668_l18 (x : Rn n) :
-    ⟪(0 : Rn n), x⟫_ℝ = 0 ∧ OrthogonalNonzeroVectors (!₂[1, 1] : Rn 2) !₂[1, -1] := by
+    ⟪(0 : Rn n), x⟫ = 0 ∧ OrthogonalNonzeroVectors (!₂[1, 1] : Rn 2) !₂[1, -1] := by
   refine ⟨inner_zero_left _, ?_, ?_, ?_⟩
   · intro h
     have he := congrArg (fun v : Rn 2 => v 0) h
@@ -100,7 +100,7 @@ abbrev exercise_11_1_2 := @theorem_11_2
 
 abbrev VerifyDotProductIdentities := @exercise_11_1_2
 
-theorem exercise_11_1_3 (x : Rn n) : ⟪x, x⟫_ℝ = 0 ↔ x = 0 := inner_self_eq_zero
+theorem exercise_11_1_3 (x : Rn n) : ⟪x, x⟫ = 0 ↔ x = 0 := inner_self_eq_zero
 
 abbrev VanishingSelfProductCharacterizesZero := @exercise_11_1_3
 

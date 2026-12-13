@@ -125,8 +125,8 @@ theorem p705_l14_corrected (U : ℕ → Fin 3 → Set (Rn 2))
     obtain ⟨i, hi⟩ := mem_iUnion.mp hu
     exact (mem_ball.mp (hin k i hi)).ne (mem_sphere.mp hp)
   refine ⟨B, he, hc, shore, fun t => !₂[t, Real.sqrt (1 - t ^ 2)],
-    ConnectedAux.pair.comp
-      (continuous_id.prodMk ((continuous_const (y := (1 : ℝ))).sub (continuous_id.pow 2)).sqrt),
+    by simpa only [Function.comp_def, Pi.sub_apply, Pi.pow_apply, id_eq] using ConnectedAux.pair.comp
+         (continuous_id.prodMk ((continuous_const (y := (1 : ℝ))).sub (continuous_id.pow 2)).sqrt),
     fun _ _ h => congrArg (fun p : Rn 2 => p 0) h, ?_⟩
   intro t ht
   apply shore

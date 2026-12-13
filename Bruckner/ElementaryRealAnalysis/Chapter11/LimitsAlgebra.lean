@@ -51,7 +51,7 @@ abbrev ScalingTheOutputScalesTheLimit := @theorem_11_37_2_corrected
 
 theorem theorem_11_38 (hx : AccPt x (Filter.principal E))
     (hf : Tendsto f (𝓝[E \ {x}] x) (𝓝 y)) (hg : Tendsto g (𝓝[E \ {x}] x) (𝓝 z)) :
-    Tendsto (fun w => ⟪f w, g w⟫_ℝ) (𝓝[E \ {x}] x) (𝓝 ⟪y, z⟫_ℝ) := by
+    Tendsto (fun w => ⟪f w, g w⟫) (𝓝[E \ {x}] x) (𝓝 ⟪y, z⟫) := by
   apply (lemma_11_30 hx _ _).mpr
   intro u hE hne hu
   exact theorem_11_16_iii ((lemma_11_30 hx f y).mp hf u hE hne hu)

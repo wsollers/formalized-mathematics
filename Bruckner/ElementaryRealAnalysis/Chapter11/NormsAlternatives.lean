@@ -55,6 +55,7 @@ abbrev RealVectorNormLaws := @p673_l25
 theorem note_264 {E : Type*} [AddCommGroup E] [Module ℝ E] (N : E → ℝ) :
     p673_l25 N ↔ (∀ x, 0 ≤ N x ∧ (N x = 0 ↔ x = 0)) ∧
       (∀ (a : ℝ) x, N (a • x) = |a| * N x) ∧ (∀ x y, N (x + y) ≤ N x + N y) := by
+  letI : Norm E := ⟨N⟩
   constructor
   · intro h
     refine ⟨fun x => ⟨h.norm_nonneg x, h.norm_eq_zero_iff x⟩, ?_, h.norm_triangle⟩
@@ -135,7 +136,7 @@ private theorem smallDimension (hn : n ≤ 1) (x : Rn n) :
 
 private theorem twoCoordinates {i j : Fin n} (hij : i ≠ j) (x : Rn n) (t : ℝ)
     (ht : |t| ≤ 1) (hx : ∀ k, x k = (if k = i then 1 else 0) + (if k = j then t else 0)) :
-    oneNorm x = 1 + |t| ∧ maxNorm x = 1 ∧ ⟪x, x⟫_ℝ = 1 + t ^ 2 := by
+    oneNorm x = 1 + |t| ∧ maxNorm x = 1 ∧ ⟪x, x⟫ = 1 + t ^ 2 := by
   have habs (k : Fin n) :
       |x k| = (if k = i then 1 else 0) + (if k = j then |t| else 0) := by
     by_cases h : k = i
@@ -163,7 +164,7 @@ private theorem twoCoordinates {i j : Fin n} (hij : i ≠ j) (x : Rn n) (t : ℝ
 private theorem twoAxes (hn : 1 < n) :
     ∃ x y : Rn n, oneNorm x = 1 ∧ oneNorm y = 1 ∧ maxNorm x = 1 ∧ maxNorm y = 1 ∧
       oneNorm (x + y) = 2 ∧ oneNorm (x - y) = 2 ∧
-      maxNorm (x + y) = 1 ∧ maxNorm (x - y) = 1 ∧ ⟪x + y, x + y⟫_ℝ = 2 := by
+      maxNorm (x + y) = 1 ∧ maxNorm (x - y) = 1 ∧ ⟪x + y, x + y⟫ = 2 := by
   obtain ⟨i, j, hij⟩ := Fintype.one_lt_card_iff.mp
     (show 1 < Fintype.card (Fin n) by simpa using hn)
   let u (i : Fin n) : Rn n := WithLp.toLp 2 (fun k => if k = i then 1 else 0)
@@ -175,12 +176,12 @@ private theorem twoAxes (hn : 1 < n) :
     intro k
     by_cases h : k = j <;> simp [hu, h, sub_eq_add_neg])
   norm_num at hx hy hp hm
-  exact ⟨u i, u j, hx.1, hy.1, hx.2.1, hy.2.1, hp.1, hm.1, hp.2.1, hm.2.1, hp.2.2⟩
+  exact ⟨u i, u j, hx.1, hy.1, hx.2.1, hy.2.1, hp.1, hm.1, hp.2.1, hm.2.1, by simpa only [real_inner_self_eq_norm_sq] using hp.2.2⟩
 
 theorem exercise_11_2_7_b (n : ℕ) :
-    (∀ x y : Rn n, |⟪x, y⟫_ℝ| ≤ ‖x‖ * ‖y‖) ∧
-    (∀ x y : Rn n, |⟪x, y⟫_ℝ| ≤ oneNorm x * oneNorm y) ∧
-    ((∀ x y : Rn n, |⟪x, y⟫_ℝ| ≤ maxNorm x * maxNorm y) ↔ n ≤ 1) := by
+    (∀ x y : Rn n, |⟪x, y⟫| ≤ ‖x‖ * ‖y‖) ∧
+    (∀ x y : Rn n, |⟪x, y⟫| ≤ oneNorm x * oneNorm y) ∧
+    ((∀ x y : Rn n, |⟪x, y⟫| ≤ maxNorm x * maxNorm y) ↔ n ≤ 1) := by
   refine ⟨theorem_11_5, ?_, ?_⟩
   · intro x y
     exact (theorem_11_5 x y).trans (mul_le_mul (exercise_11_2_6_c x).1
@@ -190,7 +191,8 @@ theorem exercise_11_2_7_b (n : ℕ) :
       by_contra hn
       obtain ⟨x, y, _, _, _, _, _, _, hp, _, hd⟩ := twoAxes (lt_of_not_ge hn)
       have hh := h (x + y) (x + y)
-      norm_num [hd, hp] at hh
+      rw [hd, hp] at hh
+      norm_num at hh
     · intro hn x y
       rw [(smallDimension hn x).2, (smallDimension hn y).2]
       exact theorem_11_5 x y
@@ -198,24 +200,26 @@ theorem exercise_11_2_7_b (n : ℕ) :
 abbrev CauchySchwarzForThreeNorms := exercise_11_2_7_b
 
 theorem exercise_11_2_7_c (n : ℕ) :
-    (∀ x : Rn n, |⟪x, x⟫_ℝ| = ‖x‖ ^ 2) ∧
-    ((∀ x : Rn n, |⟪x, x⟫_ℝ| = oneNorm x ^ 2) ↔ n ≤ 1) ∧
-    ((∀ x : Rn n, |⟪x, x⟫_ℝ| = maxNorm x ^ 2) ↔ n ≤ 1) := by
-  have he (x : Rn n) : |⟪x, x⟫_ℝ| = ‖x‖ ^ 2 :=
+    (∀ x : Rn n, |⟪x, x⟫| = ‖x‖ ^ 2) ∧
+    ((∀ x : Rn n, |⟪x, x⟫| = oneNorm x ^ 2) ↔ n ≤ 1) ∧
+    ((∀ x : Rn n, |⟪x, x⟫| = maxNorm x ^ 2) ↔ n ≤ 1) := by
+  have he (x : Rn n) : |⟪x, x⟫| = ‖x‖ ^ 2 :=
     (real_inner_self_abs x).trans (real_inner_self_eq_norm_sq x)
   refine ⟨he, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
   · intro h
     by_contra hn
     obtain ⟨x, y, _, _, _, _, hp, _, _, _, hd⟩ := twoAxes (lt_of_not_ge hn)
     have hh := h (x + y)
-    norm_num [hd, hp] at hh
+    rw [hd, hp] at hh
+    norm_num at hh
   · intro hn x
     rw [(smallDimension hn x).1, he]
   · intro h
     by_contra hn
     obtain ⟨x, y, _, _, _, _, _, _, hp, _, hd⟩ := twoAxes (lt_of_not_ge hn)
     have hh := h (x + y)
-    norm_num [hd, hp] at hh
+    rw [hd, hp] at hh
+    norm_num at hh
   · intro hn x
     rw [(smallDimension hn x).2, he]
 

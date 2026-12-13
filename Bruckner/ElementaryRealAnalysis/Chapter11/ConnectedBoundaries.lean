@@ -317,7 +317,7 @@ theorem p705_l25 {B : Set (Rn 2)} {U : Fin 5 → Set (Rn 2)}
     simpa using Fintype.card_le_of_injective c hi
   · intro h
     exact ⟨fun i => ⟨i.val, i.isLt.trans_le h⟩,
-      fun _ _ hne _ he => hne (Fin.ext (congrArg Fin.val he))⟩
+      fun _ _ hne _ he => hne (Fin.ext (congrArg (fun z : Fin k => z.val) he))⟩
 
 abbrev FiveCommonBoundariesRequireExactlyFiveColors := @p705_l25
 

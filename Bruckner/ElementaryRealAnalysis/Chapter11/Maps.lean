@@ -144,7 +144,7 @@ theorem example_11_22 :
       exact Real.exp_pos t
     · exact fun h => ⟨_, Real.exp_log h⟩
   · ext p
-    exact mul_pos_iff
+    exact mul_pos_iff (a := p 0) (b := p 1)
   · exact (isOpen_lt continuous_const (hc 0)).inter (isOpen_lt continuous_const (hc 1))
   · exact (isOpen_lt (hc 0) continuous_const).inter (isOpen_lt (hc 1) continuous_const)
 
@@ -177,7 +177,7 @@ abbrev TriangleAreaFactorsThroughVertexCoordinates := example_11_23
 theorem exercise_11_5_2 (a b c d e f : ℝ) :
     p685_l10 !₂[a, b, c, d, e, f] = |(c - a) * (f - b) - (d - b) * (e - a)| / 2 := by
   have h (u v : Rn 2) :
-      ⟪u, u⟫_ℝ * ⟪v, v⟫_ℝ - ⟪u, v⟫_ℝ * ⟪u, v⟫_ℝ =
+      ⟪u, u⟫ * ⟪v, v⟫ - ⟪u, v⟫ * ⟪u, v⟫ =
         (u 0 * v 1 - u 1 * v 0) ^ 2 := by
     simp only [p668_l05, Fin.sum_univ_two]
     ring
@@ -202,16 +202,16 @@ theorem p685_l18 {V : Type*} [AddCommGroup V] [Module ℝ V] (f : Rn n → V) :
 abbrev LinearMapsPreserveTwoTermCombinations := @p685_l18
 
 theorem example_11_24 (a : Rn n) :
-    (∀ x : Rn n, ⟪a, x⟫_ℝ = ∑ i, a i * x i) ∧
+    (∀ x : Rn n, ⟪a, x⟫ = ∑ i, a i * x i) ∧
     (∀ (α β : ℝ) (x y : Rn n),
-      ⟪a, α • x + β • y⟫_ℝ = α * ⟪a, x⟫_ℝ + β * ⟪a, y⟫_ℝ) := by
+      ⟪a, α • x + β • y⟫ = α * ⟪a, x⟫ + β * ⟪a, y⟫) := by
   refine ⟨p668_l05 a, ?_⟩
   intro α β x y
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
 
 abbrev DotProductFunctionIsLinear := @example_11_24
 
-theorem p686_l05 (L : Rn n →ₗ[ℝ] ℝ) : ∃! a : Rn n, ∀ x, L x = ⟪a, x⟫_ℝ := by
+theorem p686_l05 (L : Rn n →ₗ[ℝ] ℝ) : ∃! a : Rn n, ∀ x, L x = ⟪a, x⟫ := by
   let b := EuclideanSpace.basisFun (Fin n) ℝ
   let a : Rn n := WithLp.toLp 2 (fun i => L (b i))
   refine ⟨a, ?_, ?_⟩
@@ -223,7 +223,7 @@ theorem p686_l05 (L : Rn n →ₗ[ℝ] ℝ) : ∃! a : Rn n, ∀ x, L x = ⟪a, 
         apply Finset.sum_congr rfl
         intro i _
         rw [map_smul, smul_eq_mul, mul_comm] <;> rfl
-      _ = ⟪a, x⟫_ℝ := (p668_l05 a x).symm
+      _ = ⟪a, x⟫ := (p668_l05 a x).symm
   · intro v hv
     apply PiLp.ext
     intro i
@@ -234,7 +234,7 @@ abbrev UniqueRepresentingVectorOfALinearFunctional := @p686_l05
 
 theorem exercise_11_5_3 (f : Rn n → ℝ) :
     (∀ (α β : ℝ) (x y : Rn n), f (α • x + β • y) = α * f x + β * f y) ↔
-      ∃! a : Rn n, ∀ x, f x = ⟪a, x⟫_ℝ := by
+      ∃! a : Rn n, ∀ x, f x = ⟪a, x⟫ := by
   constructor
   · intro h
     obtain ⟨L, hL⟩ := (p685_l18 f).mp h

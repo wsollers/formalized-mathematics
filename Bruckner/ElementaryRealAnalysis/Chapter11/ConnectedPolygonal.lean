@@ -48,7 +48,8 @@ theorem p706_l20 (x : Rn 2) {r : ℝ} (hr : 0 ≤ r) (f : ℝ → ℝ) :
     have he : v ⁻¹' ParabolicBand = {0} := by
       ext t
       change ((0 : ℝ) ^ 2 ≤ t ∧ t ≤ 2 * (0 : ℝ) ^ 2) ↔ t = 0
-      simp [le_antisymm_iff, and_comm]
+      norm_num only [zero_pow, zero_mul]
+      exact ⟨fun h => le_antisymm h.2 h.1, fun h => h ▸ ⟨le_rfl, le_rfl⟩⟩
     exact not_isOpen_singleton (0 : ℝ) (he ▸ ho.preimage cv)
 
 abbrev DiskGraphAndParabolicBandAreNotOpen := @p706_l20

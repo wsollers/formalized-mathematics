@@ -135,7 +135,8 @@ theorem exercise_11_10_2_iii : IsPreconnected ParabolicBand := by
     rw [mul_pow]
     exact ⟨mul_le_mul_of_nonneg_left hp.1 (sq_nonneg t),
       (mul_le_mul_of_nonneg_left hp.2 (sq_nonneg t)).trans_eq (by ring)⟩
-  · simpa only [γ, zero_mul, zero_pow (by decide : 2 ≠ 0)] using eta (0 : Rn 2)
+  · ext i
+    fin_cases i <;> simp [γ]
   · simpa only [γ, one_mul, one_pow] using eta p
 
 abbrev ParabolicBandIsConnected := exercise_11_10_2_iii

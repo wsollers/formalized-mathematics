@@ -106,7 +106,7 @@ theorem figure_11_4 :
   simp only [sub_zero, oneNorm, Fin.sum_univ_two] at h₁ h₂
   constructor
   · refine (Set.ssubset_iff_of_subset h₁).mpr ⟨!₂[3/5, 3/5], ?_, ?_⟩
-    · rw [Metric.mem_ball_zero_iff, ← sq_lt_sq₀ (norm_nonneg _) zero_le_one,
+    · rw [mem_ball_zero_iff, ← sq_lt_sq₀ (norm_nonneg _) zero_le_one,
         EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
       change (3/5 : ℝ) ^ 2 + (3/5 : ℝ) ^ 2 < 1 ^ 2
       norm_num
@@ -117,7 +117,7 @@ theorem figure_11_4 :
       rw [(p693_l29 _).2, max_lt_iff]
       change |(4/5 : ℝ)| < 1 ∧ |(4/5 : ℝ)| < 1
       norm_num
-    · rw [Metric.mem_ball_zero_iff, ← sq_lt_sq₀ (norm_nonneg _) zero_le_one,
+    · rw [mem_ball_zero_iff, ← sq_lt_sq₀ (norm_nonneg _) zero_le_one,
         EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
       change ¬ ((4/5 : ℝ) ^ 2 + (4/5 : ℝ) ^ 2 < 1 ^ 2)
       norm_num

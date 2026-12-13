@@ -24,7 +24,7 @@ private theorem continuousCoordinate (i : Fin n) : Continuous (fun z : Rn n => z
 private theorem ratioBound (x y : ℝ) : |(x ^ 2 - y ^ 2) / (x ^ 2 + y ^ 2)| ≤ 1 := by
   by_cases h : x ^ 2 + y ^ 2 = 0
   · simp [h]
-  have hp := lt_of_le_of_ne (add_nonneg (sq_nonneg x) (sq_nonneg y)) h.symm
+  have hp := lt_of_le_of_ne (add_nonneg (sq_nonneg x) (sq_nonneg y)) (Ne.symm h)
   rw [abs_div, abs_of_pos hp, div_le_one hp, abs_le]
   constructor <;> linarith [sq_nonneg x, sq_nonneg y]
 

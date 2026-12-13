@@ -127,11 +127,15 @@ private theorem gridDense : Dense PlaneRationalGrid := by
       (fun _ => range ((↑) : ℚ → ℝ)) : Set (Fin 2 → ℝ)) :=
     dense_pi _ fun _ _ => Rat.denseRange_cast
   have hd := h.preimage (PiLp.homeomorph 2 (fun _ : Fin 2 => ℝ)).isOpenMap
-  exact hd.mono fun _ hz i => hz i (mem_univ _)
+  apply hd.mono
+  intro z hz i
+  exact hz i (mem_univ _)
 
 private theorem gridComplementDense : Dense PlaneRationalGridᶜ := by
   have hd := dense_irrational.preimage (PiLp.isOpenMap_apply 2 (fun _ : Fin 2 => ℝ) 0)
-  exact hd.mono fun _ h hz => h (hz 0)
+  apply hd.mono
+  intro z h hz
+  exact h (hz 0)
 
 theorem example_11_10 :
     ¬ IsOpen PlaneRationalGrid ∧ ¬ IsClosed PlaneRationalGrid ∧
@@ -248,7 +252,7 @@ theorem example_11_11 :
     exact ⟨hlo, hhi⟩
   · rw [frontier, annulusClosure, annulusInterior]
     ext z
-    simp only [mem_sdiff, mem_setOf_eq]
+    simp only [Set.mem_sdiff, mem_setOf_eq]
     constructor
     · rintro ⟨⟨hl, hu⟩, hn⟩
       rcases hl.eq_or_lt with h | h

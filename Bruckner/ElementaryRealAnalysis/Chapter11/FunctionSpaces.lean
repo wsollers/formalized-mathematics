@@ -123,9 +123,11 @@ theorem exercise_11_1_6_b {f g : ℝ → ℝ} (hf : f ∈ PositiveTrigonometricM
   have hm {v : ℝ → ℝ} (hv : v ∈ PositiveTrigonometricModes) :
       Continuous v ∧ Function.Periodic v (2 * π) := by
     obtain ⟨n, _, rfl | rfl⟩ := hv
-    · refine ⟨(continuous_const.mul continuous_id).sin, fun t => ?_⟩
+    · refine ⟨Real.continuous_sin.comp (continuous_const.mul continuous_id), fun t => ?_⟩
+      dsimp only
       rw [mul_add, sin_add_nat_mul_two_pi]
-    · refine ⟨(continuous_const.mul continuous_id).cos, fun t => ?_⟩
+    · refine ⟨Real.continuous_cos.comp (continuous_const.mul continuous_id), fun t => ?_⟩
+      dsimp only
       rw [mul_add, cos_add_nat_mul_two_pi]
   refine ⟨(hm hf).1, (hm hg).1, note_263 (hm hf).2 (hm hg).2 ?_⟩
   obtain ⟨n, hn, rfl | rfl⟩ := hf <;> obtain ⟨m, hm', rfl | rfl⟩ := hg

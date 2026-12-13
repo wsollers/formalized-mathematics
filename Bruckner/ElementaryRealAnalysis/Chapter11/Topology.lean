@@ -41,7 +41,7 @@ theorem boundary (hb : (𝓝 x).HasBasis (0 < ·) (B x)) (E : Set X) :
 
 theorem isolated (hb : (𝓝 x).HasBasis (0 < ·) (B x)) (E : Set X) :
     x ∈ E \ derivedSet E ↔ x ∈ E ∧ ∃ r > 0, B x r ∩ E = {x} := by
-  rw [mem_sdiff, mem_derivedSet, accumulation (B := B) hb]
+  rw [Set.mem_sdiff, mem_derivedSet, accumulation (B := B) hb]
   constructor
   · rintro ⟨hx, h⟩
     by_contra hex

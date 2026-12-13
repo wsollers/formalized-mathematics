@@ -23,14 +23,14 @@ theorem p706_l08 (x y : Rn 3) :
 abbrev ThreeCoordinatesOfTheCrossProduct := p706_l08
 
 theorem exercise_11_10_8 (x y : Rn 3) :
-    ⟪VectorProduct x y, x⟫_ℝ = 0 ∧ ⟪VectorProduct x y, y⟫_ℝ = 0 := by
+    ⟪VectorProduct x y, x⟫ = 0 ∧ ⟪VectorProduct x y, y⟫ = 0 := by
   simp only [VectorProduct, p706_l07, EuclideanSpace.inner_eq_star_dotProduct,
     star_trivial, ofLp_toLp, dot_self_cross, dot_cross_self, and_self]
 
 abbrev CrossProductIsNormalToBothFactors := exercise_11_10_8
 
 theorem p706_l10 (x y : Rn 3) {z : Rn 3} (hz : z ∈ Submodule.span ℝ ({x, y} : Set (Rn 3))) :
-    ⟪VectorProduct x y, z⟫_ℝ = 0 := by
+    ⟪VectorProduct x y, z⟫ = 0 := by
   obtain ⟨a, b, rfl⟩ := Submodule.mem_span_pair.mp hz
   obtain ⟨hx, hy⟩ := exercise_11_10_8 x y
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, hx, hy, mul_zero, mul_zero,
@@ -54,7 +54,7 @@ theorem p706_l14 (x y : Rn 3) :
     rw [(p706_l12 x y).2.2, mul_comm (‖x‖ * ‖y‖), sin_angle_mul_norm_mul_norm]
     have hg := L.normDet_sq_eq_det_gram b
     rw [hb, Matrix.det_fin_two] at hg
-    have hg' : L.normDet ^ 2 = ⟪x, x⟫_ℝ * ⟪y, y⟫_ℝ - ⟪x, y⟫_ℝ * ⟪x, y⟫_ℝ := by
+    have hg' : L.normDet ^ 2 = ⟪x, x⟫ * ⟪y, y⟫ - ⟪x, y⟫ * ⟪x, y⟫ := by
       simpa [Matrix.gram_apply, real_inner_comm x y] using hg
     rw [← hg', Real.sqrt_sq L.normDet_nonneg]
   have h := L.euclideanHausdorffMeasure_image_eq_normDet_mul_volume (parallelepiped b)

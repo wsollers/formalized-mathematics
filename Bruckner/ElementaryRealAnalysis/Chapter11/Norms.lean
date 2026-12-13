@@ -48,25 +48,25 @@ theorem figure_11_1 (x y : Rn 2) :
 abbrev PlanarDisplacementAndTriangleLengths := figure_11_1
 
 theorem p670_l18 (x : Rn n) :
-    ‖x‖ ^ 2 = ⟪x, x⟫_ℝ ∧ ‖x‖ = Real.sqrt ⟪x, x⟫_ℝ := by
+    ‖x‖ ^ 2 = ⟪x, x⟫ ∧ ‖x‖ = Real.sqrt ⟪x, x⟫ := by
   rw [real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg x)]
   exact ⟨rfl, rfl⟩
 
 abbrev LengthFromSelfProduct := @p670_l18
 
-theorem theorem_11_5 (x y : Rn n) : |⟪x, y⟫_ℝ| ≤ ‖x‖ * ‖y‖ :=
+theorem theorem_11_5 (x y : Rn n) : |⟪x, y⟫| ≤ ‖x‖ * ‖y‖ :=
   abs_real_inner_le_norm x y
 
 abbrev EuclideanCauchySchwarz := @theorem_11_5
 
 theorem p670_l28 (x y : Rn n) (t : ℝ) :
-    0 ≤ ⟪x - t • y, x - t • y⟫_ℝ := real_inner_self_nonneg
+    0 ≤ ⟪x - t • y, x - t • y⟫ := real_inner_self_nonneg
 
 abbrev NonnegativeSquaredResidual := @p670_l28
 
 theorem p670_l31 (x y : Rn n) (t : ℝ) :
-    ⟪x - t • y, x - t • y⟫_ℝ =
-      ⟪x, x⟫_ℝ - 2 * ⟪x, y⟫_ℝ * t + ⟪y, y⟫_ℝ * t ^ 2 := by
+    ⟪x - t • y, x - t • y⟫ =
+      ⟪x, x⟫ - 2 * ⟪x, y⟫ * t + ⟪y, y⟫ * t ^ 2 := by
   rw [inner_sub_left, inner_sub_right, inner_sub_right, real_inner_smul_left,
     real_inner_smul_left, real_inner_smul_right, real_inner_smul_right, real_inner_comm x y]
   ring
@@ -76,15 +76,15 @@ abbrev ResidualQuadraticExpansion := @p670_l31
 -- At x = y = 0 the polynomial vanishes identically, not just at its vertex.
 theorem p670_l33_counterexample :
     ∃ x y : Rn 1, ∃ s t : ℝ, s ≠ t ∧
-      (∀ r : ℝ, 0 ≤ ⟪x - r • y, x - r • y⟫_ℝ) ∧
-      ⟪x - s • y, x - s • y⟫_ℝ = 0 ∧ ⟪x - t • y, x - t • y⟫_ℝ = 0 := by
+      (∀ r : ℝ, 0 ≤ ⟪x - r • y, x - r • y⟫) ∧
+      ⟪x - s • y, x - s • y⟫ = 0 ∧ ⟪x - t • y, x - t • y⟫ = 0 := by
   refine ⟨0, 0, 0, 1, zero_ne_one, p670_l28 _ _, ?_, ?_⟩ <;> simp
 
 abbrev ZeroResidualHasDistinctRoots := p670_l33_counterexample
 
 theorem p670_l33_corrected (x y : Rn n) (hy : y ≠ 0) :
-    0 < ⟪y, y⟫_ℝ ∧ ∀ s t : ℝ,
-      ⟪x - s • y, x - s • y⟫_ℝ = 0 → ⟪x - t • y, x - t • y⟫_ℝ = 0 → s = t := by
+    0 < ⟪y, y⟫ ∧ ∀ s t : ℝ,
+      ⟪x - s • y, x - s • y⟫ = 0 → ⟪x - t • y, x - t • y⟫ = 0 → s = t := by
   refine ⟨real_inner_self_pos.mpr hy, ?_⟩
   intro s t hs ht
   apply smul_left_injective ℝ hy
@@ -94,8 +94,8 @@ theorem p670_l33_corrected (x y : Rn n) (hy : y ≠ 0) :
 abbrev NonzeroDirectionGivesAtMostOneRoot := @p670_l33_corrected
 
 theorem p670_l35 (x y : Rn n) :
-    4 * ⟪x, y⟫_ℝ ^ 2 - 4 * ⟪x, x⟫_ℝ * ⟪y, y⟫_ℝ ≤ 0 := by
-  have hd : discrim ⟪y, y⟫_ℝ (-2 * ⟪x, y⟫_ℝ) ⟪x, x⟫_ℝ ≤ 0 := by
+    4 * ⟪x, y⟫ ^ 2 - 4 * ⟪x, x⟫ * ⟪y, y⟫ ≤ 0 := by
+  have hd : discrim ⟪y, y⟫ (-2 * ⟪x, y⟫) ⟪x, x⟫ ≤ 0 := by
     apply discrim_le_zero
     intro t
     have h := p670_l28 x y t
@@ -106,7 +106,7 @@ theorem p670_l35 (x y : Rn n) :
 
 abbrev ResidualDiscriminantNonpositive := @p670_l35
 
-theorem p671_l05 (x y : Rn n) : ⟪x, y⟫_ℝ ^ 2 ≤ ⟪x, x⟫_ℝ * ⟪y, y⟫_ℝ := by
+theorem p671_l05 (x y : Rn n) : ⟪x, y⟫ ^ 2 ≤ ⟪x, x⟫ * ⟪y, y⟫ := by
   linear_combination p670_l35 x y / 4
 
 abbrev SquaredCauchySchwarzByDiscriminant := @p671_l05
@@ -132,7 +132,7 @@ theorem theorem_11_6 (x y : Rn n) (a : ℝ) :
 abbrev EuclideanNormProperties := @theorem_11_6
 
 theorem p671_l19 (x y : Rn n) :
-    ‖x + y‖ ^ 2 = ‖x‖ ^ 2 + 2 * ⟪x, y⟫_ℝ + ‖y‖ ^ 2 := norm_add_sq_real x y
+    ‖x + y‖ ^ 2 = ‖x‖ ^ 2 + 2 * ⟪x, y⟫ + ‖y‖ ^ 2 := norm_add_sq_real x y
 
 abbrev SquaredNormOfSum := @p671_l19
 

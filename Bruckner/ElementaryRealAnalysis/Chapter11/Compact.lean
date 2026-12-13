@@ -64,7 +64,7 @@ theorem p702_l11 (hc : ¬ IsClosed E) :
         Tendsto (u ∘ φ) atTop (𝓝 x) ∧ ∀ y ∈ E, ¬ Tendsto (u ∘ φ) atTop (𝓝 y) := by
   rw [isClosed_iff_accPt] at hc
   obtain ⟨x, h⟩ := not_forall.mp hc
-  obtain ⟨ha, hx⟩ := not_imp.mp h
+  obtain ⟨ha, hx⟩ := Classical.not_imp.mp h
   obtain ⟨u, hu, ht⟩ := mem_closure_iff_seq_limit.mp ha.clusterPt.mem_closure
   refine ⟨x, hx, ha, u, hu, ht, fun φ hφ => ?_⟩
   have hsub := ht.comp hφ.tendsto_atTop

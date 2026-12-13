@@ -19,14 +19,14 @@ abbrev note_264_hilbert (E : Type*) [NormedAddCommGroup E] := InnerProductSpace 
 abbrev InnerProductSpaceInTheBooksTerminology := note_264_hilbert
 
 theorem note_264_self_product {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    (x : E) : ‖x‖ ^ 2 = ⟪x, x⟫_ℝ := (real_inner_self_eq_norm_sq _).symm
+    (x : E) : ‖x‖ ^ 2 = ⟪x, x⟫ := (real_inner_self_eq_norm_sq _).symm
 
 abbrev NormInducedByARealInnerProduct := @note_264_self_product
 
 -- The eventually zero sequences contain all finite truncations of the
 -- geometric sequence in ℓ² but do not contain their limit.
 theorem note_264_counterexample :
-    ∃ S : Submodule ℝ ℓ²(ℕ, ℝ), (∀ x : S, ‖x‖ ^ 2 = ⟪x, x⟫_ℝ) ∧ ¬ CompleteSpace S := by
+    ∃ S : Submodule ℝ ℓ²(ℕ, ℝ), (∀ x : S, ‖x‖ ^ 2 = ⟪x, x⟫) ∧ ¬ CompleteSpace S := by
   let S : Submodule ℝ ℓ²(ℕ, ℝ) :=
     { carrier := {x | ∀ᶠ i in atTop, x i = 0}
       zero_mem' := Eventually.of_forall fun _ => rfl
@@ -67,7 +67,7 @@ theorem note_264_counterexample :
 abbrev InnerProductAloneDoesNotGiveCompleteness := note_264_counterexample
 
 theorem note_264_euclidean (n : ℕ) :
-    (∀ x : Rn n, ‖x‖ ^ 2 = ⟪x, x⟫_ℝ) ∧ CompleteSpace (Rn n) :=
+    (∀ x : Rn n, ‖x‖ ^ 2 = ⟪x, x⟫) ∧ CompleteSpace (Rn n) :=
   ⟨note_264_self_product, inferInstance⟩
 
 abbrev EuclideanSpaceIsHilbertInTheCompleteSense := note_264_euclidean
@@ -127,7 +127,7 @@ theorem note_265_corrected (E : Type*) [NormedAddCommGroup E] [space : NormedSpa
 abbrev ParallelogramLawCharacterizesInnerProductNorms := @note_265_corrected
 
 theorem note_265_fixed_product {n : ℕ} (N : Rn n → ℝ) (hn : p673_l25 N)
-    (h : ∀ x, N x ^ 2 = ⟪x, x⟫_ℝ) : N = (fun x => ‖x‖) := by
+    (h : ∀ x, N x ^ 2 = ⟪x, x⟫) : N = (fun x => ‖x‖) := by
   funext x
   have hnonneg : 0 ≤ N x := (((note_264 N).mp hn).1 x).1
   exact (sq_eq_sq₀ hnonneg (norm_nonneg x)).mp ((h x).trans (real_inner_self_eq_norm_sq x))

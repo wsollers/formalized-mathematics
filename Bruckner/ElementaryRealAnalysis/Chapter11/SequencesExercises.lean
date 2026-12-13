@@ -82,7 +82,7 @@ theorem exercise_11_4_2 {v : ℕ → Rn n} {y : Rn n} (a : ℝ)
     (hu : Tendsto u atTop (𝓝 x)) (hv : Tendsto v atTop (𝓝 y)) :
     Tendsto (fun k => a • u k) atTop (𝓝 (a • x)) ∧
     Tendsto (fun k => u k + v k) atTop (𝓝 (x + y)) ∧
-    Tendsto (fun k => ⟪u k, v k⟫_ℝ) atTop (𝓝 ⟪x, y⟫_ℝ) :=
+    Tendsto (fun k => ⟪u k, v k⟫) atTop (𝓝 ⟪x, y⟫) :=
   theorem_11_16 a hu hv
 
 abbrev ProveEuclideanLimitAlgebra := @exercise_11_4_2
