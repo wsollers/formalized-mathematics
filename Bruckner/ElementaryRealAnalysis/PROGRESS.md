@@ -1,7 +1,11 @@
 # Formalization progress
 
-**Chapter 1 and Appendix A build with Lean 4.32.1.** Their 25 modules also
-import together. Chapters 2–13 remain unchecked.
+**Chapters 1–2 and Appendix A build with Lean 4.32.1.** Chapter 1 and
+Appendix A previously built together (25 modules). The Chapter 2 entry point
+built all 36 modules without warnings. An import of all 36 modules checked
+795 theorem declarations, including private helpers and generated theorems,
+with `#print axioms`. The only reported axioms were `propext`,
+`Classical.choice` and `Quot.sound`. Chapters 3–13 await verification.
 
 The table tracks source coverage. `implemented` means
 a definition or proof script was written, `referenced` a definition reused,

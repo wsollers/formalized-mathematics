@@ -95,7 +95,7 @@ theorem p073_l40 (n : ℕ) : 1 + (n : ℝ) / 2 ≤ (harmonic (2 ^ n) : ℝ) := b
         calc
           (1 : ℝ) / 2 = ∑ _k ∈ Finset.range m, 1 / (2 * (m : ℝ)) := by
             rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-            field_simp <;> ring
+            field_simp
           _ ≤ _ := by
             apply Finset.sum_le_sum
             intro k hk

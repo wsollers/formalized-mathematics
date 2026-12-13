@@ -211,7 +211,7 @@ private theorem piExpNeNegOne {K : Type*} [Field K] [Algebra ℚ K]
   have hτ : ∀ t, σ (r t) = r (τ t) := by
     intro t
     change σ (∑ η ∈ t, η x) = ∑ η ∈ t.map (Equiv.mulLeft σ).toEmbedding, η x
-    rw [map_sum, Finset.sum_map] <;> rfl
+    rw [map_sum, Finset.sum_map]; rfl
   refine ⟨τ, ?_, hτ⟩
   intro t
   simp only [s, Finset.mem_filter, hu, true_and, ← hτ, ne_eq,

@@ -123,7 +123,7 @@ theorem p086_l06 (x : ℝ) : |x| = max x (-x) := by
 
 abbrev AbsoluteValueInTermsOfOrder := p086_l06
 
-theorem p086_l26 (x S : ℝ) : | |x| - |S| | ≤ |x - S| := by
+theorem p086_l26 (x S : ℝ) : abs (|x| - |S|) ≤ |x - S| := by
   exact abs_abs_sub_abs_le_abs_sub _ _
 
 abbrev AbsoluteValueErrorBound := p086_l26
@@ -263,6 +263,7 @@ theorem exercise_2_8_9 (s : ℕ → ℝ) (L : ℝ) (hs : ∀ n, 0 < s n)
   apply (tendsto_add_atTop_iff_nat (N + 1)).mp
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hg (fun k => (hs _).le) ?_
   intro k
+  dsimp only
   rw [show k + (N + 1) = N + (k + 1) by omega]
   exact (bound k).le
 

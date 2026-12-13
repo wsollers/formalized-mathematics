@@ -54,7 +54,7 @@ theorem exercise_2_11_11 :
       ∃ k : ℕ, (k : ℝ) + 1 = z := by
   let S := range ((↑) : ℕ → ℝ) ∩ Ici (1 : ℝ)
   have hs : IsClosed S := Nat.isClosedEmbedding_coe_real.isClosed_range.inter isClosed_Ici
-  obtain ⟨s, h⟩ := realizeClosed S hs ⟨1, ⟨1, Nat.cast_one⟩, le_rfl⟩
+  obtain ⟨s, h⟩ := realizeClosed S hs ⟨1, ⟨1, Nat.cast_one⟩, (le_refl (1 : ℝ))⟩
   refine ⟨s, fun z => (h z).trans ?_⟩
   constructor
   · rintro ⟨⟨k, rfl⟩, hk⟩
@@ -62,7 +62,7 @@ theorem exercise_2_11_11 :
     | zero => norm_num at hk
     | succ n => exact ⟨n, (Nat.cast_succ n).symm⟩
   · rintro ⟨k, rfl⟩
-    exact ⟨⟨k + 1, Nat.cast_succ k⟩, le_add_of_nonneg_left (Nat.cast_nonneg k)⟩
+    exact ⟨⟨k + 1, Nat.cast_succ k⟩, (show (1 : ℝ) ≤ (k : ℝ) + 1 from le_add_of_nonneg_left (Nat.cast_nonneg k))⟩
 
 abbrev PositiveIntegerSubsequenceLimitSet := exercise_2_11_11
 

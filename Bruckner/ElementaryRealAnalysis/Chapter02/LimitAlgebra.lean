@@ -83,7 +83,7 @@ abbrev LimitOfReciprocal := p079_l18
 
 theorem p079_l45 (y T : ℝ) (hy : y ≠ 0) (hT : T ≠ 0) :
     |1 / y - 1 / T| = |y - T| / (|y| * |T|) := by
-  rw [show 1 / y - 1 / T = (T - y) / (y * T) by field_simp <;> ring,
+  rw [show 1 / y - 1 / T = (T - y) / (y * T) by field_simp,
     abs_div, abs_mul, abs_sub_comm T y]
 
 abbrev ExactReciprocalError := p079_l45
@@ -382,7 +382,6 @@ theorem exercise_2_7_8_scaled :
   rw [show (0 : ℝ) ^ 2 = 0 by norm_num, sub_zero] at h
   apply h.congr
   intro n
-  change (1 - (√((n : ℝ) + 1 + 1) - √((n : ℝ) + 1)) ^ 2) / 2 = _
   have h₁ := Real.sq_sqrt (show 0 ≤ (n : ℝ) + 1 by positivity)
   have h₂ := Real.sq_sqrt (show 0 ≤ (n : ℝ) + 1 + 1 by positivity)
   linarith

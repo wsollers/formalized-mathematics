@@ -65,7 +65,7 @@ private theorem smallRank (q : ℚ) (h : RationalRank q ≤ 3) :
   have hs := numeratorSign q.num
   have hz : q.num = 0 → q.den = 1 := by
     intro he
-    rw [Rat.zero_of_num_zero he] <;> rfl
+    rw [Rat.zero_of_num_zero he]; rfl
   have hc : (q.num = 0 ∧ q.den = 1) ∨ (q.num = -1 ∧ q.den = 1) ∨
       (q.num = 1 ∧ q.den = 1) ∨ (q.num = -2 ∧ q.den = 1) ∨
       (q.num = -1 ∧ q.den = 2) ∨ (q.num = 1 ∧ q.den = 2) ∨
@@ -81,14 +81,14 @@ theorem p060_l17 (q : ℚ) :
   refine ⟨⟨fun h => ?_, ?_⟩, ⟨fun h => ?_, ?_⟩, ⟨fun h => ?_, ?_⟩⟩
   · rcases smallRank q (by omega) with rfl | rfl | rfl | rfl | rfl | rfl | rfl
     · rfl
-    all_goals revert h; decide
-  · rintro rfl; decide
+    all_goals revert h; decide +kernel
+  · rintro rfl; decide +kernel
   · rcases smallRank q (by omega) with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      revert h <;> decide
-  · rintro (rfl | rfl) <;> decide
+      revert h <;> decide +kernel
+  · rintro (rfl | rfl) <;> decide +kernel
   · rcases smallRank q (by omega) with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      revert h <;> decide
-  · rintro (rfl | rfl | rfl | rfl) <;> decide
+      revert h <;> decide +kernel
+  · rintro (rfl | rfl | rfl | rfl) <;> decide +kernel
 
 abbrev FirstThreeRationalRanks := p060_l17
 
@@ -140,6 +140,7 @@ theorem example_2_3 :
   have hx (n : ℕ) : rankCode (x n) = (e n).val := Equiv.apply_ofInjective_symm hi (e n)
   have hm : StrictMono (fun n => rankCode (x n)) := by
     intro m n h
+    change rankCode (x m) < rankCode (x n)
     rw [hx, hx]
     exact e.strictMono h
   refine ⟨x, fun m n => ⟨fun h => ?_, fun h => hm.lt_iff_lt.mp (rankCode_lt h)⟩⟩

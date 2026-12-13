@@ -24,7 +24,7 @@ theorem exercise_2_11_9 (t : ℕ → ℝ) :
       split <;> split <;> omega
     · funext i
       rcases ht i with h | h
-      · simp [φ, alternatingBinary, h, show (2 * i + 1) % 2 ≠ 0 by omega]
+      · simp [φ, alternatingBinary, h]
       · simp [φ, alternatingBinary, h]
 
 abbrev BinarySubsequenceClassification := exercise_2_11_9
@@ -39,7 +39,7 @@ theorem exercise_2_11_9_convergent (t : ℕ → ℝ) (ht : definition_2_37 alter
     intro n hn
     have hd := hN n hn N le_rfl
     rcases h n with ha | ha <;> rcases h N with hb | hb <;>
-      norm_num [Real.dist_eq, ha, hb] at hd ⊢
+      simp_all [Real.dist_eq]
   · rintro ⟨c, _, hc⟩
     exact ⟨c, tendsto_nhds_of_eventually_eq hc⟩
 
@@ -125,7 +125,7 @@ theorem exercise_2_11_8_a :
     (∃ φ : ℕ → ℕ, StrictMono φ ∧ StrictMono (s ∘ φ)) ∧
       ∀ φ : ℕ → ℕ, StrictMono φ → ¬ ∃ l, Tendsto (s ∘ φ) atTop (𝓝 l) := by
   intro s
-  refine ⟨⟨fun n => 2 * n + 1, fun _ _ h => by omega, ?_⟩, ?_⟩
+  refine ⟨⟨fun n => 2 * n + 1, fun _ _ h => by dsimp only; omega, ?_⟩, ?_⟩
   · intro i j hij
     have even (k : ℕ) : (-1 : ℝ) ^ (2 * k + 1 + 1) = 1 := by
       rw [show 2 * k + 1 + 1 = 2 * (k + 1) by omega, pow_mul]
@@ -161,7 +161,7 @@ theorem exercise_2_11_8_b :
     let s (n : ℕ) := Real.sin ((n + 1 : ℝ) * Real.pi / 8)
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ Monotone (s ∘ φ) ∧ Tendsto (s ∘ φ) atTop (𝓝 0) := by
   intro s
-  exact selectConstant s (fun n => 8 * n + 7) (fun _ _ h => by omega) 0 eighthSineZero
+  exact selectConstant s (fun n => 8 * n + 7) (fun _ _ h => by dsimp only; omega) 0 eighthSineZero
 
 abbrev EighthAngleSineSelection := exercise_2_11_8_b
 
@@ -169,7 +169,7 @@ theorem exercise_2_11_8_c :
     let s (n : ℕ) := (n + 1 : ℝ) * Real.sin ((n + 1 : ℝ) * Real.pi / 8)
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ Monotone (s ∘ φ) ∧ Tendsto (s ∘ φ) atTop (𝓝 0) := by
   intro s
-  apply selectConstant s (fun n => 8 * n + 7) (fun _ _ h => by omega) 0
+  apply selectConstant s (fun n => 8 * n + 7) (fun _ _ h => by dsimp only; omega) 0
   intro n
   simp only [s, eighthSineZero, mul_zero]
 
@@ -179,7 +179,7 @@ theorem exercise_2_11_8_d :
     let s (n : ℕ) := ((n + 1 : ℝ) + 1) / (n + 1 : ℝ) * Real.sin ((n + 1 : ℝ) * Real.pi / 8)
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ Monotone (s ∘ φ) ∧ Tendsto (s ∘ φ) atTop (𝓝 0) := by
   intro s
-  apply selectConstant s (fun n => 8 * n + 7) (fun _ _ h => by omega) 0
+  apply selectConstant s (fun n => 8 * n + 7) (fun _ _ h => by dsimp only; omega) 0
   intro n
   simp only [s, eighthSineZero, mul_zero]
 
@@ -189,7 +189,7 @@ theorem exercise_2_11_8_e :
     let s (n : ℕ) := 1 + (-1 : ℝ) ^ (n + 1)
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ Monotone (s ∘ φ) ∧ Tendsto (s ∘ φ) atTop (𝓝 0) := by
   intro s
-  apply selectConstant s (fun n => 2 * n) (fun _ _ h => by omega) 0
+  apply selectConstant s (fun n => 2 * n) (fun _ _ h => by dsimp only; omega) 0
   intro n
   norm_num [s, pow_succ, pow_mul]
 

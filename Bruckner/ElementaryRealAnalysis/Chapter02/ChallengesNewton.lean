@@ -36,13 +36,15 @@ private def step214 (t : ℝ) := t - cubic214 t / deriv cubic214 t
 
 private theorem cubic214_deriv (t : ℝ) : deriv cubic214 t = 3 * t ^ 2 - 3 := by
   have h := ((hasDerivAt_pow 3 t).sub ((hasDerivAt_id' t).const_mul 3)).add_const 3
-  simpa only [cubic214, Pi.sub_apply, Nat.cast_ofNat, Nat.reduceSub, mul_one] using h.deriv
+  unfold cubic214
+  simpa only [Pi.sub_apply, Nat.cast_ofNat, Nat.reduceSub, mul_one] using h.deriv
 
 private theorem step214_eq (t : ℝ) (ht : 3 * t ^ 2 - 3 ≠ 0) :
     step214 t = (2 * t ^ 3 - 3) / (3 * t ^ 2 - 3) := by
   rw [step214, cubic214_deriv, cubic214]
-  field_simp
-  <;> ring
+  apply (eq_div_iff ht).2
+  rw [sub_mul, div_mul_cancel₀ _ ht]
+  ring
 
 private theorem right214_pos {x : ℝ} (hx : 1 < x) : 0 < 3 * x ^ 2 - 3 := by
   nlinarith

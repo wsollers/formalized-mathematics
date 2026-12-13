@@ -37,7 +37,7 @@ theorem note_2_14_13_a (s : ℕ → ℝ) (h₀ : s 0 = 1)
       (s n - s (n + 1)) / ((4 + s (n + 1)) * (4 + s n)) := by
     calc
       _ = (4 + s (n + 1))⁻¹ - (4 + s n)⁻¹ := congrArg₂ (· - ·) (h (n + 1)) (h n)
-      _ = _ := by field_simp <;> ring
+      _ = _ := by field_simp; ring
   rw [he, abs_div, abs_of_pos (mul_pos hq hp), abs_sub_comm (s n), div_eq_inv_mul, one_div]
   exact mul_le_mul_of_nonneg_right (inv_anti₀ (by norm_num) hd) (abs_nonneg _)
 
@@ -183,8 +183,8 @@ abbrev FibonacciRatiosApproachGoldenRatio := exercise_2_14_14_c
 
 theorem exercise_2_14_14_b :
     Tendsto (fun n => p119_l20 (2 * n + 1) - p119_l20 (2 * n)) atTop (𝓝 0) := by
-  have h₁ : StrictMono (fun n : ℕ => 2 * n + 1) := by intro i j h; omega
-  have h₂ : StrictMono (fun n : ℕ => 2 * n) := by intro i j h; omega
+  have h₁ : StrictMono (fun n : ℕ => 2 * n + 1) := by intro i j h; dsimp only; omega
+  have h₂ : StrictMono (fun n : ℕ => 2 * n) := by intro i j h; dsimp only; omega
   have ht := exercise_2_14_14_c.1
   simpa only [Function.comp_def, sub_self] using
     (ht.comp h₁.tendsto_atTop).sub (ht.comp h₂.tendsto_atTop)

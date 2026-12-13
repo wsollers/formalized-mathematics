@@ -33,7 +33,7 @@ theorem exercise_2_4_2 :
   refine ⟨N, ?_⟩
   intro n hn
   have h : (2 * (n + 1 : ℝ) + 3) / (3 * (n + 1 : ℝ) + 4) - 2 / 3 =
-      1 / (9 * (n + 1 : ℝ) + 12) := by field_simp <;> ring
+      1 / (9 * (n + 1 : ℝ) + 12) := by field_simp; ring
   rw [h, abs_of_pos (by positivity), one_div_lt (by positivity) he]
   linarith [show (N : ℝ) ≤ n by exact_mod_cast hn, show (0 : ℝ) ≤ n by positivity]
 
@@ -93,7 +93,7 @@ theorem exercise_2_4_6 :
   intro n hn
   rw [note_2_4_6, Nat.cast_add, Nat.cast_one]
   have h : (n + 1 : ℝ) * ((n + 1 : ℝ) + 1) / 2 / (n + 1 : ℝ) ^ 2 - 1 / 2 =
-      1 / (2 * (n + 1 : ℝ)) := by field_simp <;> ring
+      1 / (2 * (n + 1 : ℝ)) := by field_simp; ring
   rw [h, abs_of_pos (by positivity), one_div_lt (by positivity) he]
   linarith [show (N : ℝ) ≤ n by exact_mod_cast hn, show (0 : ℝ) ≤ n by positivity]
 
@@ -122,7 +122,7 @@ theorem exercise_2_4_7 :
   apply h.congr
   intro n
   rw [note_2_4_7, Nat.cast_add, Nat.cast_one]
-  field_simp <;> ring
+  field_simp
 
 abbrev NormalizedSumOfSquares := exercise_2_4_7
 

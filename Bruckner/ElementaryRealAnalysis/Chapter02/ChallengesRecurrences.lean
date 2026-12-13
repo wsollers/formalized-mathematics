@@ -48,7 +48,7 @@ theorem exercise_2_14_15 (x : ℕ → ℝ) (h : ∀ n, (2 - x n) * x (n + 1) = 1
 abbrev FractionalFixedPointLimit := exercise_2_14_15
 
 private theorem frequent214_ratio (a : ℕ → ℝ) (ha : ∀ n, 0 < a n) :
-    ∃ᶠ n in atTop, 1 + 1 / ((n : ℝ) + 1) ≤ (a 0 + a (n + 1)) / a n := by
+    ∃ᶠ (n : ℕ) in atTop, 1 + 1 / ((n : ℝ) + 1) ≤ (a 0 + a (n + 1)) / a n := by
   by_contra h
   obtain ⟨N, hN⟩ := eventually_atTop.1 (not_frequently.mp h)
   let H := fun n : ℕ => ∑ i ∈ range (n + 1), (1 / ((i : ℝ) + 1))
@@ -62,7 +62,7 @@ private theorem frequent214_ratio (a : ℕ → ℝ) (ha : ∀ n, 0 < a n) :
     rw [hh, Nat.cast_succ, mul_add, add_comm (a 0 * H n), ← add_assoc]
     apply add_le_add_left
     field_simp at hp ⊢
-    <;> linarith
+    linarith
   have hb (n : ℕ) (hn : N ≤ n) : b n ≤ b N := by
     induction n, hn using Nat.le_induction with
     | base => exact le_rfl
@@ -103,7 +103,7 @@ theorem exercise_2_14_17 (s : ℕ → ℝ) (L : ℝ)
     | succ k ih =>
       have hh := hN (N + k) (by omega)
       rw [Real.dist_eq, abs_lt] at hh
-      rw [pow_succ, abs_le]
+      rw [pow_succ, abs_le, ← Nat.add_assoc]
       constructor <;> linarith [(abs_le.mp ih).1, (abs_le.mp ih).2, hh.1, hh.2]
   have ht := (tendsto_pow_atTop_nhds_zero_of_lt_one (show (0 : ℝ) ≤ 1 / 2 by norm_num)
     (by norm_num)).const_mul C
@@ -124,8 +124,8 @@ private theorem pair214_limit (a : ℕ → ℝ) (L r : ℝ) (hr : 0 < r) (hr' : 
   have hc : 0 ≤ C := (abs_nonneg _).trans (le_max_left _ _)
   have hb (n : ℕ) : |a n - L| ≤ C * r ^ (n / 2) := by
     induction n using Nat.twoStepInduction with
-    | zero => simpa [C] using (le_max_left |a 0 - L| |a 1 - L|)
-    | one => simpa [C] using (le_max_right |a 0 - L| |a 1 - L|)
+    | zero => simp [C]
+    | one => simp [C]
     | more n h₀ h₁ =>
       have he : |a (n + 1) - L| ≤ C * r ^ (n / 2) := h₁.trans
         (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hr.le hr'.le (by omega)) hc)

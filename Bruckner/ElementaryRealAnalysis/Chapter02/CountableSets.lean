@@ -88,7 +88,7 @@ theorem note_2_3_4 (S : ℕ → Set ℝ) (h : ∀ n, (S n).Countable) :
   intro a ha
   obtain ⟨i, hi⟩ := mem_iUnion.mp ha
   obtain ⟨j, hj⟩ := subset_range_enumerate (h i) 0 hi
-  exact ⟨Nat.pair i j, by rw [Nat.unpair_pair]; exact hj⟩
+  exact ⟨Nat.pair i j, by simpa only [Nat.unpair_pair] using hj⟩
 
 abbrev InterleaveCountablyManyRows := note_2_3_4
 
@@ -111,7 +111,8 @@ theorem note_2_3_1 (a b : ℝ) (hab : a < b) :
     refine ⟨a + y * (b - a), ⟨lt_add_of_pos_right _ (mul_pos hy.1 hp), ?_⟩, ?_⟩
     · have ht := mul_lt_mul_of_pos_right hy.2 hp
       linarith
-    · rw [add_sub_cancel_left, mul_div_cancel_right₀ _ hp.ne']
+    · dsimp only
+      rw [add_sub_cancel_left, mul_div_cancel_right₀ _ hp.ne']
 
 abbrev NormalizeOpenInterval := note_2_3_1
 

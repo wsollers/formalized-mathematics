@@ -58,7 +58,7 @@ theorem note_2_2_3 (c : ℝ) :
     let f := fifthCorrection c
     [f 0, f 1, f 2, f 3, f 4] = [0, 0, 0, 0, c] := by
   norm_num [fifthCorrection]
-  <;> ring
+  ring
 
 abbrev FifthPlaceCorrection := note_2_2_3
 
@@ -78,7 +78,7 @@ abbrev TwoExtensionsOfEvenPrefix := exercise_2_2_3
 theorem exercise_2_2_4 :
     let x := adjustedEvens Real.pi
     [x 0, x 1, x 2, x 3, x 4] = [2, 4, 6, 8, Real.pi] := by
-  norm_num [adjustedEvens, fifthCorrection] <;> ring
+  norm_num [adjustedEvens, fifthCorrection]; ring
 
 abbrev EvenPrefixThenPi := exercise_2_2_4
 

@@ -88,8 +88,8 @@ theorem exercise_2_11_17 (a b : ℝ) (_ha : 0 < a) (_hb : 0 < b) :
     rw [hs]
     simpa only [mul_zero, add_zero, l, c] using
       (tendsto_const_nhds (x := l)).add (ht.const_mul c)
-  have he : StrictMono (fun n : ℕ => 2 * n + 1) := fun _ _ h => by omega
-  have ho : StrictMono (fun n : ℕ => 2 * n) := fun _ _ h => by omega
+  have he : StrictMono (fun n : ℕ => 2 * n + 1) := fun _ _ h => by dsimp only; omega
+  have ho : StrictMono (fun n : ℕ => 2 * n) := fun _ _ h => by dsimp only; omega
   refine ⟨?_, ?_, h.comp he.tendsto_atTop, h.comp ho.tendsto_atTop, h⟩
   · have heq : e = fun n => l + (c * (-1 / 2)) * (1 / 4 : ℝ) ^ n := by
       funext n

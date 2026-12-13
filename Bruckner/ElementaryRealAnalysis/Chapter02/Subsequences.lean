@@ -28,7 +28,7 @@ noncomputable def signedPairs (n : ℕ) : ℝ :=
 theorem example_2_38 :
     StrictMono (fun k : ℕ => 2 * k) ∧
     (fun k : ℕ => (k : ℝ) + 1) = signedPairs ∘ (fun k => 2 * k) := by
-  refine ⟨fun i j h => by omega, ?_⟩
+  refine ⟨fun i j h => by dsimp only; omega, ?_⟩
   funext k
   simp only [Function.comp_apply, signedPairs, show 2 * k % 2 = 0 by omega,
     if_true, show 2 * k / 2 = k by omega]
@@ -38,7 +38,7 @@ abbrev PositiveTermsOfSignedPairs := example_2_38
 theorem p100_l45 :
     definition_2_37 signedPairs (fun k => (k : ℝ) + 1) ∧
     definition_2_37 signedPairs (fun k => -((k : ℝ) + 1)) := by
-  refine ⟨⟨fun k => 2 * k, example_2_38⟩, fun k => 2 * k + 1, fun i j h => by omega, ?_⟩
+  refine ⟨⟨fun k => 2 * k, example_2_38⟩, fun k => 2 * k + 1, fun i j h => by dsimp only; omega, ?_⟩
   funext k
   simp only [Function.comp_apply, signedPairs, if_neg (show (2 * k + 1) % 2 ≠ 0 by omega),
     show (2 * k + 1) / 2 = k by omega]
@@ -181,7 +181,6 @@ theorem exercise_2_11_5 (s : ℕ → ℝ) :
     funext i
     by_cases hi : i < N
     · simp only [extend, dif_pos hi, Function.comp_apply]
-      change s (min (φ i) N) = s (φ i)
       rcases le_total (φ i) N with h | h
       · rw [min_eq_left h]
       · rw [min_eq_right h, hN N le_rfl, hN _ h]

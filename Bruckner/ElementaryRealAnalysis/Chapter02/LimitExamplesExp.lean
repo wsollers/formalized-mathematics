@@ -49,7 +49,7 @@ private theorem expTermHalf {x : ℝ} (hx : 0 < x) (n : ℕ) (hn : 2 * x < n) :
   have he : expTerm x (n + 1) = expTerm x n * (x / ((n : ℝ) + 1)) := by
     unfold expTerm
     rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ, pow_succ]
-    field_simp <;> ring
+    field_simp
   rw [he]
   exact mul_lt_mul_of_pos_left
     ((div_lt_iff₀ (by positivity : 0 < (n : ℝ) + 1)).mpr (by linarith)) (expTermPos hx n)
@@ -115,7 +115,7 @@ theorem p098_l54 (x : ℝ) (n : ℕ) (hn : 0 < n) :
   have hf : 0 < (k.factorial : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos k)
   rw [one_pow, mul_one, weightFormula n k hn (Nat.le_of_lt_succ (Finset.mem_range.mp hk)),
     expTerm, div_pow]
-  field_simp <;> ring
+  field_simp
 
 abbrev BinomialApproximationExpansion := p098_l54
 
@@ -268,7 +268,7 @@ theorem exercise_2_10_2 (α β : ℝ) (ha : 0 < α) (hb : 0 < β) :
       (tendsto_add_atTop_nat 1)
   · have hr₁ : r = 1 := div_eq_one_iff_eq hp.ne' |>.mpr h
     rw [hr₁]
-    exact ⟨fun _ => one_pow _, by simp [tendsto_const_nhds]⟩
+    exact ⟨fun _ => one_pow _, by simp⟩
   · exact (tendsto_pow_atTop_atTop_of_one_lt ((one_lt_div hp).mpr h)).comp
       (tendsto_add_atTop_nat 1)
 
@@ -292,7 +292,7 @@ abbrev HalfEulerIncrementLimit := exercise_2_10_4
 
 theorem p100_l21 (n : ℕ) (hn : 0 < n) :
     1 + 2 / (n : ℝ) = (1 + 1 / ((n : ℝ) + 1)) * (1 + 1 / (n : ℝ)) := by
-  field_simp <;> ring
+  field_simp; ring
 
 abbrev DoubleEulerIncrementFactorization := p100_l21
 

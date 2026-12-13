@@ -32,7 +32,7 @@ private theorem hermite_approximants (s : Finset ℕ) (hs : 0 ∉ s) (a : ℕ �
     ∃ (p : ℕ) (n : ℤ) (g : ℤ[X]) (δ : ℝ),
       p.Prime ∧ (a 0).natAbs < p ∧ ¬ (p : ℤ) ∣ n ∧
       (∑ i ∈ s, ‖(a i : ℂ)‖) * δ < 1 ∧
-      ∀ i ∈ s, ‖(n : ℂ) * Complex.exp (i : ℂ) - (p : ℂ) * (g.eval (i : ℤ) : ℂ)‖ ≤ δ := by
+      ∀ i ∈ s, ‖(n : ℂ) * Complex.exp (i : ℂ) - (p : ℂ) * ((g.eval (i : ℤ) : ℤ) : ℂ)‖ ≤ δ := by
   let f : ℤ[X] := ∏ i ∈ s, (X - C (i : ℤ))
   have hf : f.eval 0 ≠ 0 := by
     dsimp only [f]
@@ -64,7 +64,7 @@ private theorem hermite_approximants (s : Finset ℕ) (hs : 0 ∉ s) (a : ℕ �
     rw [map_prod]
     refine Finset.prod_eq_zero hi ?_
     rw [map_sub, aeval_X, aeval_C, eq_intCast (algebraMap ℤ ℂ), Int.cast_natCast, sub_self]
-  have heval : aeval (i : ℂ) g = (g.eval (i : ℤ) : ℂ) := by
+  have heval : aeval (i : ℂ) g = ((g.eval (i : ℤ) : ℤ) : ℂ) := by
     simpa only [eq_intCast (algebraMap ℤ ℂ), Int.cast_natCast] using
       (aeval_algebraMap_apply_eq_algebraMap_eval (A := ℂ) (i : ℤ) g)
   simpa only [zsmul_eq_mul, nsmul_eq_mul, heval] using hg hroot
@@ -85,12 +85,12 @@ private theorem hermite_integer_bound (a n b : ℤ) {p : ℕ} (hp : p.Prime)
 private theorem hermite_no_relation (s : Finset ℕ) (hs : 0 ∉ s) (a : ℕ → ℤ) (ha : a 0 ≠ 0)
     (hrel : (∑ i ∈ s, (a i : ℂ) * Complex.exp (i : ℂ)) = -(a 0 : ℂ)) : False := by
   obtain ⟨p, n, g, δ, hp, hap, hn, hδ, hg⟩ := hermite_approximants s hs a
-  let err (i : ℕ) := (n : ℂ) * Complex.exp (i : ℂ) - (p : ℂ) * (g.eval (i : ℤ) : ℂ)
+  let err (i : ℕ) := (n : ℂ) * Complex.exp (i : ℂ) - (p : ℂ) * ((g.eval (i : ℤ) : ℤ) : ℂ)
   let b := ∑ i ∈ s, a i * g.eval (i : ℤ)
   have hsum : (∑ i ∈ s, (a i : ℂ) * err i) = -((a 0 * n + (p : ℤ) * b : ℤ) : ℂ) := by
     calc
       _ = (n : ℂ) * (∑ i ∈ s, (a i : ℂ) * Complex.exp (i : ℂ)) -
-          (p : ℂ) * (∑ i ∈ s, (a i : ℂ) * (g.eval (i : ℤ) : ℂ)) := by
+          (p : ℂ) * (∑ i ∈ s, (a i : ℂ) * ((g.eval (i : ℤ) : ℤ) : ℂ)) := by
         rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun i _ => ?_
         dsimp only [err]

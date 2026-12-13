@@ -45,7 +45,8 @@ theorem p095_l04 (r : ℝ) (hr : 0 < r) (hr' : r < 1) :
     calc
       r ^ n = 1 / (1 + x) ^ n := by rw [he, one_div_pow]
       _ < _ := one_div_lt_one_div_of_lt (by positivity) h
-  · simpa only [one_div] using
+  · change Tendsto (fun n : ℕ => 1 / ((n : ℝ) * x)) atTop (𝓝 0)
+    simpa only [one_div, Pi.inv_def] using
       ((tendsto_natCast_atTop_atTop (R := ℝ)).atTop_mul_const hx).inv_tendsto_atTop
 
 abbrev PositiveGeometricSqueeze := p095_l04
@@ -133,6 +134,7 @@ theorem p095_l35 :
   · refine ((tendsto_const_div_atTop_nhds_zero_nat (2 : ℝ)).comp
       (tendsto_add_atTop_nat 1)).congr (fun n => ?_)
     rw [show ((n + 2 : ℕ) : ℝ) - 1 = ((n + 1 : ℕ) : ℝ) by push_cast; ring]
+    rfl
   · simpa only [sub_self] using example_2_33.sub_const 1
 
 abbrev RootExcessAndSquaredMajorantVanish := p095_l35
@@ -217,7 +219,7 @@ theorem p097_l06 (d : ℕ → Fin 10) (a p : ℕ) (hp : 0 < p)
   rw [Real.ofDigits_eq_sum_add_ofDigits d a, ← hu]
   change (u : ℝ) + (((10 : ℕ) : ℝ) ^ a)⁻¹ * Real.ofDigits t = _
   rw [he']
-  push_cast <;> rfl
+  push_cast; rfl
 
 abbrev EventuallyRepeatingDecimalIsRational := p097_l06
 

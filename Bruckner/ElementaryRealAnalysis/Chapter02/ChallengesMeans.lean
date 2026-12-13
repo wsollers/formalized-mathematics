@@ -170,20 +170,21 @@ theorem exercise_2_14_4 (θ : ℝ) :
       cases n with
       | zero => norm_num
       | succ n => exact h n
-    refine ⟨fun n => 2 * θ / (2 + (n : ℝ) * θ), by norm_num <;> ring, ?_, ?_⟩
+    refine ⟨fun n => 2 * θ / (2 + (n : ℝ) * θ), by norm_num, ?_, ?_⟩
     · intro n
       have hd : 1 + 2 * θ / (2 + (n : ℝ) * θ) / 2 =
           (2 + (↑(n + 1) : ℝ) * θ) / (2 + (n : ℝ) * θ) := by
         rw [Nat.cast_add, Nat.cast_one]
-        field_simp [hn n]
-        <;> ring
+        apply (eq_div_iff (hn n)).2
+        rw [add_mul, one_mul, div_right_comm, div_mul_cancel₀ _ (hn n)]
+        ring
       rw [hd]
-      exact ⟨div_ne_zero (h n) (hn n), by field_simp [hn n, h n] <;> ring⟩
+      exact ⟨div_ne_zero (h n) (hn n), (div_div_div_cancel_right₀ (hn n) _ _).symm⟩
     · by_cases ht : θ = 0
-      · simpa [ht] using (tendsto_const_nhds (x := (0 : ℝ)) (f := (atTop : Filter ℕ)))
+      · simp [ht]
       have ht' := (tendsto_mul_add_inv_atTop_nhds_zero θ 2 ht).comp
         (tendsto_natCast_atTop_atTop (R := ℝ))
-      simpa only [Function.comp_def, div_eq_mul_inv, mul_zero, mul_comm, add_comm]
+      simpa only [Function.comp_def, div_eq_mul_inv, mul_zero, zero_mul, mul_comm, add_comm]
         using ht'.const_mul (2 * θ)
 
 abbrev FractionalRecursionAdmissibleStarts := exercise_2_14_4
@@ -197,7 +198,7 @@ theorem exercise_2_14_5 (a : ℕ → ℝ) (ha : ∀ n, a n ∈ Set.Ioo (0 : ℝ)
       apply monotone_nat_of_le_succ
       intro n
       induction n with
-      | zero => simpa using hk
+      | zero => simpa [Nat.add_comm] using hk
       | succ n ih =>
         have hshift (i : ℕ) : i + 1 + k = i + k + 1 := by omega
         change a (n + k) ≤ a (n + 1 + k) at ih
@@ -235,10 +236,11 @@ theorem exercise_2_14_6_positive (a : ℕ → ℝ) (L : ℝ) (ha : ∀ n, 0 < a 
       (exercise_2_14_2 _ _ h) (fun n => Real.rpow_nonneg (hp n).le _) ?_
     intro n
     simpa using Real.geom_mean_le_arith_mean (range (n + 1)) (fun _ => 1) a
-      (fun _ _ => zero_le_one) (by simp) (fun i _ => (ha i).le)
+      (fun _ _ => zero_le_one) (by simp; positivity) (fun i _ => (ha i).le)
   · have ht := (exercise_2_14_2 _ _ (h.log hL.ne')).rexp
     rw [Real.exp_log hL] at ht
     refine ht.congr' (Eventually.of_forall fun n => ?_)
+    dsimp only
     rw [Real.rpow_def_of_pos (hp n), Real.log_prod (fun i _ => (ha i).ne'), div_eq_mul_inv]
 
 abbrev PositiveGeometricMeansPreserveLimits := exercise_2_14_6_positive
@@ -257,6 +259,7 @@ theorem exercise_2_14_6_example :
   · have hs := ht.rexp
     rw [Real.exp_zero] at hs
     refine hs.congr' (Eventually.of_forall fun n => ?_)
+    dsimp only
     rw [← Real.exp_sum, div_eq_mul_inv, Real.exp_mul]
 
 abbrev PositiveDivergentTermsWithGeometricMean := exercise_2_14_6_example

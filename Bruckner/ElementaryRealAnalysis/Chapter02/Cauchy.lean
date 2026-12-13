@@ -55,7 +55,8 @@ theorem p107_l07 :
     ∃ s : ℕ → Ioi (0 : ℝ), CauchySeq s ∧ ¬ ∃ l, Tendsto s atTop (𝓝 l) := by
   let s (n : ℕ) : Ioi (0 : ℝ) := ⟨1 / (n + 1 : ℝ), by show (0 : ℝ) < _; positivity⟩
   refine ⟨s, Metric.cauchySeq_iff.mpr ?_, ?_⟩
-  · exact Metric.cauchySeq_iff.mp exercise_2_12_1
+  · intro ε hε
+    exact (Metric.cauchySeq_iff.mp exercise_2_12_1) ε hε
   · rintro ⟨l, hl⟩
     have ht : Tendsto (fun n : ℕ => 1 / (n + 1 : ℝ)) atTop (𝓝 l.val) :=
       (continuous_subtype_val.tendsto l).comp hl

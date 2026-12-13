@@ -90,7 +90,9 @@ theorem p063_l13_zero :
     ¬ {x : ℝ | ∃ p : ℤ[X], aeval x p = 0}.Countable := by
   intro h
   apply Cardinal.not_countable_real
-  exact h.mono (fun x _ => ⟨0, map_zero (aeval x : ℤ[X] →ₐ[ℤ] ℝ)⟩)
+  apply h.mono
+  intro x _
+  exact ⟨0, map_zero (aeval x : ℤ[X] →ₐ[ℤ] ℝ)⟩
 
 abbrev ZeroPolynomialDefeatsCountability := p063_l13_zero
 

@@ -143,7 +143,7 @@ theorem example_2_29 :
   · have h : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop := by
       simpa only [Function.comp_def, Nat.cast_add, Nat.cast_one] using
         (tendsto_natCast_atTop_atTop (R := ℝ)).comp (tendsto_add_atTop_nat 1)
-    simpa only [one_div] using (Real.tendsto_sqrt_atTop.comp h).inv_tendsto_atTop
+    simpa only [one_div, Pi.inv_def, Function.comp_def] using (Real.tendsto_sqrt_atTop.comp h).inv_tendsto_atTop
 
 abbrev ReciprocalSquareRootsDecreaseToZero := example_2_29
 
@@ -243,7 +243,7 @@ theorem exercise_2_9_1_a_corrected (ha : 0 < α) (hb : 0 < β) (n : ℕ) :
       exercise_2_9_1 α β (n + 1) - Real.sqrt β := by
   have hp := (iteratePos ha hb n).ne'
   rw [exercise_2_9_1, sub_sq, Real.sq_sqrt hb.le]
-  field_simp <;> ring
+  field_simp; ring
 
 abbrev ExactNewtonSquareRootError := @exercise_2_9_1_a_corrected
 
@@ -309,7 +309,7 @@ theorem exercise_2_9_1_e (ha : 0 < α) (hb : 0 < β) (n : ℕ) :
   have hp := (iteratePos ha hb n).ne'
   dsimp only
   rw [exercise_2_9_1]
-  field_simp <;> ring
+  field_simp; ring
 
 abbrev NewtonUpdateForArbitraryRadicand := @exercise_2_9_1_e
 
@@ -404,9 +404,9 @@ private theorem oddEvenBounds (k : ℕ) :
     rw [step, Nat.cast_succ, mul_pow]
     constructor
     · refine le_trans ?_ (mul_le_mul_of_nonneg_right ih.1 (by positivity))
-      field_simp <;> nlinarith [Nat.cast_nonneg (α := ℝ) k]
+      field_simp; nlinarith [Nat.cast_nonneg (α := ℝ) k]
     · apply le_trans (mul_le_mul_of_nonneg_right ih.2 (sq_nonneg _))
-      field_simp <;> nlinarith [Nat.cast_nonneg (α := ℝ) k]
+      field_simp; nlinarith [Nat.cast_nonneg (α := ℝ) k]
 
 theorem exercise_2_9_4 :
     Tendsto (fun n : ℕ => ∏ i ∈ Finset.range (n + 1),
@@ -415,7 +415,7 @@ theorem exercise_2_9_4 :
   have h : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat
   have h' : Tendsto (fun n : ℕ => Real.sqrt (1 / ((n : ℝ) + 1))) atTop (𝓝 0) := by
-    simpa only [Real.sqrt_zero] using (Real.continuous_sqrt.tendsto (0 : ℝ)).comp h
+    simpa only [Function.comp_def, Real.sqrt_zero] using (Real.continuous_sqrt.tendsto (0 : ℝ)).comp h
   refine squeeze_zero ?_ ?_ h'
   · exact fun n => le_trans (by positivity) (oddEvenBounds n).1
   · intro n
@@ -445,7 +445,7 @@ theorem exercise_2_9_5 :
     rw [hinv]
     apply le_trans (div_le_div_of_nonneg_right (inv_anti₀ (by positivity) hb) (sq_nonneg _))
     rw [inv_div, div_one]
-    field_simp <;> linarith [Nat.cast_nonneg (α := ℝ) n]
+    field_simp; linarith [Nat.cast_nonneg (α := ℝ) n]
 
 abbrev ScaledEvenOverOddProductsVanish := exercise_2_9_5
 

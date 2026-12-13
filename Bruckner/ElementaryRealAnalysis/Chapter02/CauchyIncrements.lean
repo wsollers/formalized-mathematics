@@ -40,7 +40,7 @@ private theorem vanishingLag (s : ℕ → ℝ)
     (h : Tendsto (fun n => s (n + 1) - s n) atTop (𝓝 0)) (p : ℕ) :
     Tendsto (fun n => s (n + p) - s n) atTop (𝓝 0) := by
   induction p with
-  | zero => simpa using (tendsto_const_nhds (x := (0 : ℝ)) (f := atTop (α := ℕ)))
+  | zero => simp
   | succ p ih =>
     have he (n : ℕ) : s (n + p.succ) - s n =
         (s (n + p + 1) - s (n + p)) + (s (n + p) - s n) := by

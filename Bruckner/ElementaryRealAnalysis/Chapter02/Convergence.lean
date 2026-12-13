@@ -105,7 +105,8 @@ theorem p064_l09 :
       unfold s
       have hp := pow_right_strictAnti₀ (by norm_num : (0 : ℝ) < 1 / 10)
         (by norm_num) (Nat.succ_lt_succ hmn)
-      linarith
+      exact div_lt_div_of_pos_right (sub_lt_sub_left hp 1) (by norm_num)
+    change |s n - a| < |s m - a|
     rw [abs_of_neg (sub_neg.mpr hn), abs_of_neg (sub_neg.mpr (hmn'.trans hn))]
     linarith
   exact ⟨ha _ (by norm_num), ha _ le_rfl, hs,
@@ -139,14 +140,14 @@ theorem p065_l23 :
     simpa only [add_zero] using (tendsto_const_nhds (x := (2 : ℝ))).add h
   refine ⟨?_, h, h', tendsto_const_nhds.div h' (by norm_num)⟩
   intro n
-  field_simp <;> ring
+  field_simp
 
 abbrev NormalizingTheQuadraticQuotient := p065_l23
 
 theorem p066_l06 (x ε : ℝ) (he : 0 < ε) :
     |x ^ 2 / (2 * x ^ 2 + 1) - 1 / 2| < ε ↔ (1 / ε - 2) / 4 < x ^ 2 := by
   have h : x ^ 2 / (2 * x ^ 2 + 1) - 1 / 2 = -(1 / (4 * x ^ 2 + 2)) := by
-    field_simp <;> ring
+    field_simp; ring
   rw [h, abs_neg, abs_of_pos (by positivity), one_div_lt (by positivity) he]
   constructor <;> intro h' <;> linarith
 

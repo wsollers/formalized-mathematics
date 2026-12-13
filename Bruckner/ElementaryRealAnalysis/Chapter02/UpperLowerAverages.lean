@@ -79,7 +79,7 @@ theorem exercise_2_13_17_strict :
     refine (Nat.frequently_even.and_eventually (eventually_ge_atTop 1)).mono ?_
     rintro n ⟨he, hn⟩
     have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
-    simp only [signedStep, signedTotal, Nat.even_add_one, not_not, if_pos he,
+    simp only [signedStep, signedTotal, Nat.even_add_one, if_pos he,
       if_neg (not_not.mpr he), Nat.cast_add, Nat.cast_one]
     linarith
   have hu : ((2 : ℝ) : EReal) ≤ seqUpper signedStep := by

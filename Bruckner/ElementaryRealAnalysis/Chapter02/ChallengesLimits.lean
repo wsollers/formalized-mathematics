@@ -33,7 +33,7 @@ theorem exercise_2_14_8 (x : ℝ) :
     Tendsto (fun n : ℕ => ((1 - x ^ 2) / (1 + x ^ 2)) ^ (n + 1))
       atTop (𝓝 (if x = 0 then 1 else 0)) := by
   by_cases hx : x = 0
-  · simp [hx, tendsto_const_nhds]
+  · simp [hx]
   rw [if_neg hx]
   apply (tendsto_add_atTop_iff_nat (f := fun n => ((1 - x ^ 2) / (1 + x ^ 2)) ^ n) 1).mpr
   apply tendsto_pow_atTop_nhds_zero_of_abs_lt_one
@@ -51,7 +51,7 @@ private theorem smallReciprocalPower (z : ℝ) (hz : z ≠ 0) (hb : |z| < 1) :
   have hp := pow_ne_zero n hz
   have he : z ^ n + (z ^ n)⁻¹ = ((z ^ n) ^ 2 + 1) / z ^ n := by
     field_simp
-    <;> ring
+  simp only [Pi.div_apply]
   rw [he, div_div_eq_mul_div, one_mul]
 
 theorem exercise_2_14_9 (x : ℝ) :
@@ -84,7 +84,7 @@ theorem exercise_2_14_9 (x : ℝ) :
       nlinarith [sq_nonneg (x ^ (n + 1))]
     refine ⟨hx, hd, ?_⟩
     by_cases he : x = 1
-    · exact ⟨1 / 2, by simp [he, tendsto_const_nhds, one_add_one_eq_two]⟩
+    · exact ⟨1 / 2, by simp [he, one_add_one_eq_two]⟩
     refine ⟨0, ?_⟩
     rcases lt_trichotomy |x| 1 with hb | hb | hb
     · exact (smallReciprocalPower x hx hb).comp (tendsto_add_atTop_nat 1)

@@ -95,7 +95,6 @@ theorem exercise_2_13_2_d :
     unfold x w
     have hn : (n : ℝ) + 1 ≠ 0 := by positivity
     field_simp
-    <;> ring
   have hle : ∀ᶠ n in atTop, x n ≤ w n := Eventually.of_forall fun n => by
     rw [hx]
     exact mul_le_of_le_one_right (zero_le_one.trans (hw1 n)) (sin_le_one _)

@@ -37,7 +37,7 @@ abbrev PositiveThresholdsSuffice := p070_l04
 theorem p070_l14 (x M : ℝ) (hx : 0 < x) (hm : M + 1 ≤ x) :
     (x ^ 2 + 1) / (x + 1) = x + 1 / (x + 1) - x / (x + 1) ∧
     x / (x + 1) < 1 ∧ M ≤ (x ^ 2 + 1) / (x + 1) := by
-  refine ⟨by field_simp <;> ring, (div_lt_iff₀ (by positivity)).mpr (by linarith), ?_⟩
+  refine ⟨by field_simp; ring, (div_lt_iff₀ (by positivity)).mpr (by linarith), ?_⟩
   apply (le_div_iff₀ (by positivity)).mpr
   nlinarith [mul_le_mul_of_nonneg_right hm (show 0 ≤ x + 1 by positivity)]
 
@@ -114,7 +114,7 @@ theorem exercise_2_5_6 (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) :
   refine ⟨hpos, ht.congr' ?_⟩
   filter_upwards [hpos] with n hn
   change 1 - (x n + 1)⁻¹ = x n / (x n + 1)
-  field_simp <;> ring
+  field_simp; ring
 
 abbrev InfiniteGrowthGivesRatioLimitOne := exercise_2_5_6
 
@@ -123,7 +123,7 @@ theorem exercise_2_5_6_converse :
       Tendsto (fun n => x n / (x n + 1)) atTop (𝓝 0) ∧ ¬ Tendsto x atTop atTop := by
   refine ⟨fun n => 1 / (n + 1 : ℝ), fun _ => rfl, fun _ => by positivity, ?_,
     not_tendsto_atTop_of_tendsto_nhds exercise_2_4_1⟩
-  simpa only [zero_div] using
+  simpa only [zero_div, Pi.div_def] using
     exercise_2_4_1.div (exercise_2_4_1.add (tendsto_const_nhds (x := (1 : ℝ)))) (by norm_num)
 
 abbrev ConvergentRatioDoesNotImplyInfiniteGrowth := exercise_2_5_6_converse
@@ -150,7 +150,7 @@ theorem note_2_5_6 (x : ℕ → ℝ) (hpos : ∀ n, 0 < x n)
     apply h'.congr
     intro n
     have hn := hpos n
-    field_simp <;> ring
+    field_simp; ring
   have hs := exercise_2_5_7 (fun n => 1 / (x n + 1))
     (fun n => by have hn := hpos n; positivity) ht
   have hx : Tendsto (fun n => x n + 1) atTop atTop := by
@@ -219,7 +219,7 @@ theorem exercise_2_5_10 (p : ℕ) (hp : 0 < p) (a : ℕ → ℝ) :
   have he : (n + 1 : ℝ) ^ p = (n + 1 : ℝ) ^ (p - (i + 1)) * (n + 1 : ℝ) ^ (i + 1) := by
     rw [← pow_add, Nat.sub_add_cancel hle]
   rw [he, div_pow, one_pow]
-  field_simp <;> ring
+  field_simp
 
 abbrev PositiveDegreeMonicPolynomialGrowth := exercise_2_5_10
 
