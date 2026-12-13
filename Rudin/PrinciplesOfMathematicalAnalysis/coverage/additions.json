@@ -36469,11 +36469,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch07.helper_peano"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ScalarPeano",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+    "formal_statement": "theorem exercise_7_25 {φ : ℝ × ℝ → ℝ} (C : ContinuousOn φ (J ×ˢ (univ : Set ℝ))) (B : ∀ t ∈ J, ∀ y, |φ (t,y)| ≤ M) (c : ℝ) : ∃ f : ℝ → ℝ, f 0 = c ∧ ∀ t ∈ J, HasDerivAt f (φ (t,f t)) t"
   },
   {
     "id": "P180L007.exercise_7_26",
@@ -36490,11 +36493,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Existence for continuous bounded finite-dimensional systems on the strip.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch07.helper_peano"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_26",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.VectorPeano",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+    "formal_statement": "theorem exercise_7_26 {d : ℕ} {φ : ℝ × EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (C : ContinuousOn φ (J ×ˢ univ)) (B : ∀ t ∈ J, ∀ y, ‖φ (t,y)‖ ≤ M) (c : EuclideanSpace ℝ (Fin d)) : ∃ f : ℝ → EuclideanSpace ℝ (Fin d), f 0 = c ∧ ∀ t ∈ J, HasDerivAt f (φ (t,f t)) t"
   },
   {
     "id": "P152L014.definition_7_1_series",
@@ -37103,9 +37109,7 @@
     "source_review": "image-reviewed",
     "summary": "Uniform polynomial approximation on compact intervals with real or complex values.",
     "status": "verified",
-    "dependencies": [
-      "P066L038.squeeze_zero"
-    ],
+    "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.theorem_7_26_decay",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.KernelDecayAwayFromOrigin",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Kernel.lean",
@@ -37837,5 +37841,373 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CompletionByDistanceFunctions",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Distance.lean",
     "formal_statement": "theorem exercise_7_24_complete (a : X) : let Y := closure (range (DistanceFunction a)) CompleteSpace Y ∧ ∃ g : X → Y, Isometry g ∧ DenseRange g"
+  },
+  {
+    "id": "P179L018.exercise_7_25_lipschitz",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch07.helper_path",
+      "support.ch07.helper_slope_integrable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_lipschitz",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerPathLipschitz",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "formal_statement": "theorem exercise_7_25_lipschitz (V : StronglyMeasurable v) (B : ∀ t, ‖v t‖ ≤ M) (c : X) (a b : ℝ) : dist (EulerPath c v a) (EulerPath c v b) ≤ M * dist a b"
+  },
+  {
+    "id": "P179L018.exercise_7_25_construction",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch07.helper_path"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_construction",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerPolygonConstruction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "formal_statement": "theorem exercise_7_25_construction (B : ∀ t ∈ J, ∀ y, ‖F (t,y)‖ ≤ M) (c : X) (p : 0 < δ) (k : ℕ) (K : k*δ ≤ 1) : ∃ v : ℝ → X, StronglyMeasurable v ∧ (∀ t, ‖v t‖ ≤ M) ∧ v 0 = F (0,c) ∧ ∀ i : ℕ, i < k → ∀ t ∈ Ioc (i*δ) ((i+1:ℝ)*δ), v t = F (i*δ,EulerPath c v (i*δ))"
+  },
+  {
+    "id": "P179L018.exercise_7_25_bound",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P179L018.exercise_7_25_lipschitz",
+      "support.ch07.helper_path",
+      "support.ch07.helper_data"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerPathBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "formal_statement": "theorem exercise_7_25_bound (H : EulerData F c M n v) (hx : x ∈ J) : ‖EulerPath c v x‖ ≤ ‖c‖ + M"
+  },
+  {
+    "id": "P179L018.exercise_7_25_deriv",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch07.helper_slope_integrable",
+      "support.ch07.helper_path",
+      "support.ch07.helper_step",
+      "support.ch07.helper_data"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_deriv",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerInteriorDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "formal_statement": "theorem exercise_7_25_deriv (H : EulerData F c M n v) {i : ℕ} (l : i < n+1) (hx : x ∈ Ioo (i*EulerStep n) ((i+1:ℝ)*EulerStep n)) : HasDerivAt (EulerPath c v) (F (i*EulerStep n,EulerPath c v (i*EulerStep n))) x ∧ ‖deriv (EulerPath c v) x‖ ≤ M"
+  },
+  {
+    "id": "P179L018.exercise_7_25_selection",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P167L003.theorem_7_25",
+      "P179L018.exercise_7_25_lipschitz",
+      "P179L018.exercise_7_25_bound",
+      "support.ch06.helper_budget",
+      "support.ch07.helper_path",
+      "support.ch07.helper_data"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_selection",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerSelection",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/EulerLimit.lean",
+    "formal_statement": "theorem exercise_7_25_selection (H : ∀ n, EulerData F c M n (u n)) : let y := fun n (t : J) => EulerPath c (u n) t UniformEquicontinuous y ∧ ∃ (k : ℕ → ℕ) (g : J → X), StrictMono k ∧ Continuous g ∧ (∀ t, ‖g t‖ ≤ ‖c‖ + M) ∧ TendstoUniformly (fun n => y (k n)) g atTop"
+  },
+  {
+    "id": "P179L018.exercise_7_25_rhs",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P179L018.exercise_7_25_bound",
+      "support.ch07.helper_rhs_uniform",
+      "support.ch07.helper_path",
+      "support.ch07.helper_data"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_rhs",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerRightSideLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/EulerLimit.lean",
+    "formal_statement": "theorem exercise_7_25_rhs (C : ContinuousOn F (J ×ˢ (univ : Set X))) (H : ∀ n, EulerData F c M n (u n)) (B : ∀ t, ‖g t‖ ≤ ‖c‖ + M) (T : TendstoUniformly (fun n (t : J) => EulerPath c (u (k n)) t) g atTop) : TendstoUniformly (fun n (t : J) => F (t,EulerPath c (u (k n)) t)) (fun t : J => F (t,g t)) atTop"
+  },
+  {
+    "id": "P179L018.exercise_7_25_residual",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P179L018.exercise_7_25_lipschitz",
+      "P179L018.exercise_7_25_bound",
+      "support.ch07.helper_sample",
+      "support.ch07.helper_rhs_uniform",
+      "support.ch07.helper_path",
+      "support.ch07.helper_step",
+      "support.ch07.helper_data"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_residual",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerResidualLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/EulerLimit.lean",
+    "formal_statement": "theorem exercise_7_25_residual (C : ContinuousOn F (J ×ˢ (univ : Set X))) (H : ∀ n, EulerData F c M n (u n)) : TendstoUniformlyOn (fun n t => u n t - F (t,EulerPath c (u n) t)) (fun _ => 0) atTop J"
+  },
+  {
+    "id": "P179L018.exercise_7_25_delta",
+    "kind": "definition",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch07.helper_path",
+      "support.ch07.helper_nodes"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_delta",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.GridResidual",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+    "formal_statement": "def exercise_7_25_delta (F : ℝ × ℝ → ℝ) (c : ℝ) (n : ℕ) (v : ℝ → ℝ) (t : ℝ)"
+  },
+  {
+    "id": "P179L018.exercise_7_25_error",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P179L018.exercise_7_25_deriv",
+      "P179L018.exercise_7_25_delta",
+      "support.ch07.helper_interior",
+      "support.ch07.helper_path",
+      "support.ch07.helper_data",
+      "support.ch07.helper_nodes"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_error",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.OffGridResidual",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+    "formal_statement": "theorem exercise_7_25_error (H : EulerData F c M n v) (h : x ∈ J) (e : x ∉ EulerNodes n) : GridResidual F c n v x = deriv (EulerPath c v) x - F (x,EulerPath c v x)"
+  },
+  {
+    "id": "P179L018.exercise_7_25_riemann",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P135L044.theorem_6_10",
+      "P179L018.exercise_7_25_deriv",
+      "P179L018.exercise_7_25_delta",
+      "support.ch07.helper_interior",
+      "support.ch07.helper_path",
+      "support.ch07.helper_data",
+      "support.ch07.helper_nodes"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_riemann",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.GridResidualRiemann",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+    "formal_statement": "theorem exercise_7_25_riemann (C : ContinuousOn F (J ×ˢ univ)) (B : ∀ t ∈ J, ∀ y, |F (t,y)| ≤ M) (H : EulerData F c M n v) : (∀ t ∈ J, |GridResidual F c n v t| ≤ 2*M) ∧ RiemannIntegrable (GridResidual F c n v) 0 1"
+  },
+  {
+    "id": "P179L018.exercise_7_25_equation",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P179L018.exercise_7_25_delta",
+      "support.ch07.helper_path",
+      "support.ch07.helper_nodes"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_equation",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.PolygonIntegralEquation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+    "formal_statement": "theorem exercise_7_25_equation (F : ℝ × ℝ → ℝ) (c : ℝ) (n : ℕ) (v : ℝ → ℝ) (x : ℝ) : EulerPath c v x = c + ∫ t in (0:ℝ)..x, F (t,EulerPath c v t) + GridResidual F c n v t"
+  },
+  {
+    "id": "P179L018.exercise_7_25_zero",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P179L018.exercise_7_25_residual",
+      "P179L018.exercise_7_25_delta",
+      "support.ch07.helper_data"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.GridResidualUniformLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+    "formal_statement": "theorem exercise_7_25_zero (C : ContinuousOn F (J ×ˢ univ)) {u : ℕ → ℝ → ℝ} (H : ∀ n, EulerData F c M n (u n)) : TendstoUniformlyOn (fun n => GridResidual F c n (u n)) (fun _ => 0) atTop J"
+  },
+  {
+    "id": "P179L018.exercise_7_25_integral",
+    "kind": "claim",
+    "chapter": 7,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 179,
+      "printed_page": "170",
+      "line_start": 18,
+      "line_end": 6,
+      "pdf_page_end": 180
+    },
+    "original_identifier": "exercise 7 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+    "status": "verified",
+    "dependencies": [
+      "P179L018.exercise_7_25_rhs",
+      "P179L018.exercise_7_25_residual",
+      "support.ch07.helper_path",
+      "support.ch07.helper_slope_integrable",
+      "support.ch07.helper_extend_eq",
+      "support.ch07.helper_extend_cont",
+      "support.ch07.helper_data",
+      "support.ch07.helper_extend"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerIntegralLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+    "formal_statement": "theorem exercise_7_25_integral (C : ContinuousOn F (J ×ˢ (univ : Set X))) (H : ∀ n, EulerData F c M n (u n)) (K : StrictMono k) (G : Continuous g) (B : ∀ t, ‖g t‖ ≤ ‖c‖ + M) (T : TendstoUniformly (fun n (t : J) => EulerPath c (u (k n)) t) g atTop) (x : J) : g x = EulerPath c (ExtendedRightSide F g) x"
   }
 ]

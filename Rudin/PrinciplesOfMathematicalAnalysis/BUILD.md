@@ -114,3 +114,5 @@ cover 7.26–7.33.
 Operations through Families cover Exercises 1–19 in chapter import order.
 Moments, CirclePolynomials, Quadratic, AbsoluteIteration and Distance
 cover Exercises 20–24.
+Euler, EulerLimit, GridResidual and Peano cover the polygon estimates,
+scalar residual and scalar and vector existence theorems of Exercises 25–26.

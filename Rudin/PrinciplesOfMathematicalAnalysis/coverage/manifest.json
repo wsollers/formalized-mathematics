@@ -145988,9 +145988,7 @@
       "source_review": "image-reviewed",
       "summary": "Uniform polynomial approximation on compact intervals with real or complex values.",
       "status": "verified",
-      "dependencies": [
-        "P066L038.squeeze_zero"
-      ],
+      "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.theorem_7_26_decay",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.KernelDecayAwayFromOrigin",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Kernel.lean",
@@ -147748,11 +147746,382 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch07.helper_peano"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ScalarPeano",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+      "formal_statement": "theorem exercise_7_25 {\u03c6 : \u211d \u00d7 \u211d \u2192 \u211d} (C : ContinuousOn \u03c6 (J \u00d7\u02e2 (univ : Set \u211d))) (B : \u2200 t \u2208 J, \u2200 y, |\u03c6 (t,y)| \u2264 M) (c : \u211d) : \u2203 f : \u211d \u2192 \u211d, f 0 = c \u2227 \u2200 t \u2208 J, HasDerivAt f (\u03c6 (t,f t)) t"
+    },
+    {
+      "id": "P179L018.exercise_7_25_bound",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P179L018.exercise_7_25_lipschitz",
+        "support.ch07.helper_path",
+        "support.ch07.helper_data"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerPathBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "formal_statement": "theorem exercise_7_25_bound (H : EulerData F c M n v) (hx : x \u2208 J) : \u2016EulerPath c v x\u2016 \u2264 \u2016c\u2016 + M"
+    },
+    {
+      "id": "P179L018.exercise_7_25_construction",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch07.helper_path"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_construction",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerPolygonConstruction",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "formal_statement": "theorem exercise_7_25_construction (B : \u2200 t \u2208 J, \u2200 y, \u2016F (t,y)\u2016 \u2264 M) (c : X) (p : 0 < \u03b4) (k : \u2115) (K : k*\u03b4 \u2264 1) : \u2203 v : \u211d \u2192 X, StronglyMeasurable v \u2227 (\u2200 t, \u2016v t\u2016 \u2264 M) \u2227 v 0 = F (0,c) \u2227 \u2200 i : \u2115, i < k \u2192 \u2200 t \u2208 Ioc (i*\u03b4) ((i+1:\u211d)*\u03b4), v t = F (i*\u03b4,EulerPath c v (i*\u03b4))"
+    },
+    {
+      "id": "P179L018.exercise_7_25_delta",
+      "kind": "definition",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch07.helper_path",
+        "support.ch07.helper_nodes"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_delta",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.GridResidual",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+      "formal_statement": "def exercise_7_25_delta (F : \u211d \u00d7 \u211d \u2192 \u211d) (c : \u211d) (n : \u2115) (v : \u211d \u2192 \u211d) (t : \u211d)"
+    },
+    {
+      "id": "P179L018.exercise_7_25_deriv",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch07.helper_slope_integrable",
+        "support.ch07.helper_path",
+        "support.ch07.helper_step",
+        "support.ch07.helper_data"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_deriv",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerInteriorDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "formal_statement": "theorem exercise_7_25_deriv (H : EulerData F c M n v) {i : \u2115} (l : i < n+1) (hx : x \u2208 Ioo (i*EulerStep n) ((i+1:\u211d)*EulerStep n)) : HasDerivAt (EulerPath c v) (F (i*EulerStep n,EulerPath c v (i*EulerStep n))) x \u2227 \u2016deriv (EulerPath c v) x\u2016 \u2264 M"
+    },
+    {
+      "id": "P179L018.exercise_7_25_equation",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P179L018.exercise_7_25_delta",
+        "support.ch07.helper_path",
+        "support.ch07.helper_nodes"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_equation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.PolygonIntegralEquation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+      "formal_statement": "theorem exercise_7_25_equation (F : \u211d \u00d7 \u211d \u2192 \u211d) (c : \u211d) (n : \u2115) (v : \u211d \u2192 \u211d) (x : \u211d) : EulerPath c v x = c + \u222b t in (0:\u211d)..x, F (t,EulerPath c v t) + GridResidual F c n v t"
+    },
+    {
+      "id": "P179L018.exercise_7_25_error",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P179L018.exercise_7_25_deriv",
+        "P179L018.exercise_7_25_delta",
+        "support.ch07.helper_interior",
+        "support.ch07.helper_path",
+        "support.ch07.helper_data",
+        "support.ch07.helper_nodes"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_error",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.OffGridResidual",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+      "formal_statement": "theorem exercise_7_25_error (H : EulerData F c M n v) (h : x \u2208 J) (e : x \u2209 EulerNodes n) : GridResidual F c n v x = deriv (EulerPath c v) x - F (x,EulerPath c v x)"
+    },
+    {
+      "id": "P179L018.exercise_7_25_integral",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P179L018.exercise_7_25_rhs",
+        "P179L018.exercise_7_25_residual",
+        "support.ch07.helper_path",
+        "support.ch07.helper_slope_integrable",
+        "support.ch07.helper_extend_eq",
+        "support.ch07.helper_extend_cont",
+        "support.ch07.helper_data",
+        "support.ch07.helper_extend"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_integral",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerIntegralLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+      "formal_statement": "theorem exercise_7_25_integral (C : ContinuousOn F (J \u00d7\u02e2 (univ : Set X))) (H : \u2200 n, EulerData F c M n (u n)) (K : StrictMono k) (G : Continuous g) (B : \u2200 t, \u2016g t\u2016 \u2264 \u2016c\u2016 + M) (T : TendstoUniformly (fun n (t : J) => EulerPath c (u (k n)) t) g atTop) (x : J) : g x = EulerPath c (ExtendedRightSide F g) x"
+    },
+    {
+      "id": "P179L018.exercise_7_25_lipschitz",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch07.helper_path",
+        "support.ch07.helper_slope_integrable"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_lipschitz",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerPathLipschitz",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "formal_statement": "theorem exercise_7_25_lipschitz (V : StronglyMeasurable v) (B : \u2200 t, \u2016v t\u2016 \u2264 M) (c : X) (a b : \u211d) : dist (EulerPath c v a) (EulerPath c v b) \u2264 M * dist a b"
+    },
+    {
+      "id": "P179L018.exercise_7_25_residual",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P179L018.exercise_7_25_lipschitz",
+        "P179L018.exercise_7_25_bound",
+        "support.ch07.helper_sample",
+        "support.ch07.helper_rhs_uniform",
+        "support.ch07.helper_path",
+        "support.ch07.helper_step",
+        "support.ch07.helper_data"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_residual",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerResidualLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/EulerLimit.lean",
+      "formal_statement": "theorem exercise_7_25_residual (C : ContinuousOn F (J \u00d7\u02e2 (univ : Set X))) (H : \u2200 n, EulerData F c M n (u n)) : TendstoUniformlyOn (fun n t => u n t - F (t,EulerPath c (u n) t)) (fun _ => 0) atTop J"
+    },
+    {
+      "id": "P179L018.exercise_7_25_rhs",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P179L018.exercise_7_25_bound",
+        "support.ch07.helper_rhs_uniform",
+        "support.ch07.helper_path",
+        "support.ch07.helper_data"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_rhs",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerRightSideLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/EulerLimit.lean",
+      "formal_statement": "theorem exercise_7_25_rhs (C : ContinuousOn F (J \u00d7\u02e2 (univ : Set X))) (H : \u2200 n, EulerData F c M n (u n)) (B : \u2200 t, \u2016g t\u2016 \u2264 \u2016c\u2016 + M) (T : TendstoUniformly (fun n (t : J) => EulerPath c (u (k n)) t) g atTop) : TendstoUniformly (fun n (t : J) => F (t,EulerPath c (u (k n)) t)) (fun t : J => F (t,g t)) atTop"
+    },
+    {
+      "id": "P179L018.exercise_7_25_riemann",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P135L044.theorem_6_10",
+        "P179L018.exercise_7_25_deriv",
+        "P179L018.exercise_7_25_delta",
+        "support.ch07.helper_interior",
+        "support.ch07.helper_path",
+        "support.ch07.helper_data",
+        "support.ch07.helper_nodes"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_riemann",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.GridResidualRiemann",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+      "formal_statement": "theorem exercise_7_25_riemann (C : ContinuousOn F (J \u00d7\u02e2 univ)) (B : \u2200 t \u2208 J, \u2200 y, |F (t,y)| \u2264 M) (H : EulerData F c M n v) : (\u2200 t \u2208 J, |GridResidual F c n v t| \u2264 2*M) \u2227 RiemannIntegrable (GridResidual F c n v) 0 1"
+    },
+    {
+      "id": "P179L018.exercise_7_25_selection",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P167L003.theorem_7_25",
+        "P179L018.exercise_7_25_lipschitz",
+        "P179L018.exercise_7_25_bound",
+        "support.ch06.helper_budget",
+        "support.ch07.helper_path",
+        "support.ch07.helper_data"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_selection",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerSelection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/EulerLimit.lean",
+      "formal_statement": "theorem exercise_7_25_selection (H : \u2200 n, EulerData F c M n (u n)) : let y := fun n (t : J) => EulerPath c (u n) t UniformEquicontinuous y \u2227 \u2203 (k : \u2115 \u2192 \u2115) (g : J \u2192 X), StrictMono k \u2227 Continuous g \u2227 (\u2200 t, \u2016g t\u2016 \u2264 \u2016c\u2016 + M) \u2227 TendstoUniformly (fun n => y (k n)) g atTop"
+    },
+    {
+      "id": "P179L018.exercise_7_25_zero",
+      "kind": "claim",
+      "chapter": 7,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 179,
+        "printed_page": "170",
+        "line_start": 18,
+        "line_end": 6,
+        "pdf_page_end": 180
+      },
+      "original_identifier": "exercise 7 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Existence for continuous bounded scalar initial value problems via polygonal approximations and residual estimates.",
+      "status": "verified",
+      "dependencies": [
+        "P179L018.exercise_7_25_residual",
+        "P179L018.exercise_7_25_delta",
+        "support.ch07.helper_data"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_25_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.GridResidualUniformLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+      "formal_statement": "theorem exercise_7_25_zero (C : ContinuousOn F (J \u00d7\u02e2 univ)) {u : \u2115 \u2192 \u211d \u2192 \u211d} (H : \u2200 n, EulerData F c M n (u n)) : TendstoUniformlyOn (fun n => GridResidual F c n (u n)) (fun _ => 0) atTop J"
     },
     {
       "id": "P180L007.exercise_7_26",
@@ -147769,11 +148138,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Existence for continuous bounded finite-dimensional systems on the strip.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch07.helper_peano"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.exercise_7_26",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.VectorPeano",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+      "formal_statement": "theorem exercise_7_26 {d : \u2115} {\u03c6 : \u211d \u00d7 EuclideanSpace \u211d (Fin d) \u2192 EuclideanSpace \u211d (Fin d)} (C : ContinuousOn \u03c6 (J \u00d7\u02e2 univ)) (B : \u2200 t \u2208 J, \u2200 y, \u2016\u03c6 (t,y)\u2016 \u2264 M) (c : EuclideanSpace \u211d (Fin d)) : \u2203 f : \u211d \u2192 EuclideanSpace \u211d (Fin d), f 0 = c \u2227 \u2200 t \u2208 J, HasDerivAt f (\u03c6 (t,f t)) t"
     },
     {
       "id": "P181L001",
@@ -224919,7 +225291,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "c4a8fcb5ea246b51ee07e6dfe451e15310d11bf7efff955e4d498ea07af7e0ac",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P152L014.definition_7_1",
         "P152L014.definition_7_1_series"
@@ -224938,7 +225310,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "1ff5773935608f0e17bee2327f93b044d80dfb5de6b1b37cdfde13dc90436e61",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P152L014.definition_7_1",
         "P153L017.continuity_exchange",
@@ -224961,7 +225333,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "1bb3db9937d3ccfef5f1b048524ec66c871fcf63f2028a4c706515ce526480fb",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P153L034.example_7_2",
         "P154L010.example_7_3",
@@ -224994,7 +225366,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "cbcafb9f39fc9782439dafa01d8f161b6b65dd405cfa9809b8386f7d49bf52d0",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P155L003.example_7_5",
         "P155L022.example_7_6",
@@ -225033,7 +225405,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "64ebfc15f839e997878fe53f7833e0b1470ab594e4b4109d3037b0a4f7a7fb62",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P155L022.example_7_6",
         "P156L013.definition_7_7",
@@ -225066,7 +225438,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "e9711a9db0ad9068e014d1e801eb623d3a9c09deab787d85d95a09fafb3a0f43",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P156L036.theorem_7_8",
         "P157L017.theorem_7_9",
@@ -225099,7 +225471,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "d70ecfcad4dd0e4623b70c7db58ef6e783334be2d721bee1de43513fd7fe77e5",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P158L005.theorem_7_11"
       ],
@@ -225124,7 +225496,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "04a8e12e3235df3a711a185c9816bee15f15e905f52ef2d0e5b78c429bbebd41",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P159L003.theorem_7_12",
         "P159L008.continuity_converse",
@@ -225157,7 +225529,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "8e0a30ab05454cf62cc73344f1cc01fce35c0ee4454f522d2f7963fdd3249b02",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P159L038.definition_7_14",
         "P160L016.theorem_7_15",
@@ -225194,7 +225566,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "bba01229ae08f027298a916a460bb97fdee311c2ad6b831b5452486099047b90",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P160L030.theorem_7_16",
         "P161L014.integral_series",
@@ -225229,7 +225601,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "f7fbc78467a72a05684048ebeef9a3568fe3b56dd307057c7f319521664a3b52",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P161L030.theorem_7_17"
       ],
@@ -225266,7 +225638,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "af0fb93f84d777b07e5704bdc561f6c4728cd69c231a386f4d5c7d1f4f15ef0c",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P163L003.theorem_7_18",
         "P163L003.theorem_7_18_wave",
@@ -225300,7 +225672,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "838f4aa74cab1e674a719cc97fe601c13c896cab84284f5453db056cc3be243c",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P164L003.definition_7_19",
         "P164L015.countable_restriction",
@@ -225332,7 +225704,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "b088b210a5a26a91be85e376a16371756401bc10798d2f66e62fe6266115d0d4",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P165L003.uniform_boundedness",
         "P165L010.example_7_21",
@@ -225366,7 +225738,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "c1cba5cec8074bdfd6a65b5f948848dee3da920d5c56d7af66b51fb9ea142ecd",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P165L047.theorem_7_23",
         "P166L035.theorem_7_24"
@@ -225398,7 +225770,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "f384e1918549af68fe1ea10a5a0f880ba99d62297dfe5766bd98bb24a6201b8b",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P167L003.theorem_7_25",
         "P167L003.theorem_7_25_bound"
@@ -225433,7 +225805,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "046bbf7f4d9dcd4091c77433953db593eb5d392e7a6327ab8709a689607f9c89",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P168L005.theorem_7_26",
         "P168L028.approximation_kernel",
@@ -225465,7 +225837,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "1368d2d0ddfeb322100a6b5ba1f625d99349ccd701b291fe11a0af949e79558b",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P168L005.theorem_7_26",
         "P168L028.approximation_kernel",
@@ -225495,7 +225867,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "afbab80051e4f236d961d8a7387aa75d987a761094fc3f5b21d74e8ee7ec94e6",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P168L028.approximation_kernel",
         "P170L006.theorem_7_27",
@@ -225529,7 +225901,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "beac4951ace78137ae3f9fcb2af7eccc3d3e75b5628379ddf983cf0e08550930",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P171L003.definition_7_30",
         "P171L016.theorem_7_31",
@@ -225563,7 +225935,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "eaf53992c775edac766a6ff241742430a1deceacf0066164ba2138188b7abaeb",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P171L038.theorem_7_32",
         "P171L044.lattice_abs",
@@ -225598,7 +225970,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "a9b4eb0deb5c2c6ba4b26deaccb1f5f0ecfbf799aab9cf0e09555972123d1542",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P171L038.theorem_7_32",
         "P172L041.lattice_lower",
@@ -225623,7 +225995,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "e52540ada5afe43d0ec20e0addd933b286ec44bd7fcdb783cdd706b9b183f0ae",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P174L003.self_adjoint",
         "P174L011.theorem_7_33",
@@ -225661,7 +226033,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "ffdfbb45a32bd6953b9d981952579ac35ca3b2e46a865bc3d83c651c1d4d5302",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P174L045.exercise_7_4",
         "P175L011.exercise_7_5",
@@ -225709,7 +226081,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "853299dafe346f8400822209b4e7cc7fee26e3dabb998494bef87ed44c1df8e8",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P176L003.exercise_7_10",
         "P176L011.exercise_7_11",
@@ -225743,7 +226115,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "2b1ab6cf35bc44f3ee62ad55dacd27233b48905e313b907e8a0e6a17e1af5c5c",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P176L042.exercise_7_13",
         "P177L015.exercise_7_14",
@@ -225781,7 +226153,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "a6abbca227c389c8a7e97595ee1cfffd97bc03e0d8587709e35b10c2ba0c3c0b",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P178L003.exercise_7_20",
         "P178L017.exercise_7_21",
@@ -225827,13 +226199,26 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "0ae575e6c4e327cb232781ff71ee9c9c6ee93b35d19b51ba9bb67b4e852d0e71",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P179L003.exercise_7_24",
         "P179L018.exercise_7_25",
         "P179L003.exercise_7_24_bound",
         "P179L003.exercise_7_24_map",
-        "P179L003.exercise_7_24_complete"
+        "P179L003.exercise_7_24_complete",
+        "P179L018.exercise_7_25_lipschitz",
+        "P179L018.exercise_7_25_construction",
+        "P179L018.exercise_7_25_bound",
+        "P179L018.exercise_7_25_deriv",
+        "P179L018.exercise_7_25_selection",
+        "P179L018.exercise_7_25_rhs",
+        "P179L018.exercise_7_25_residual",
+        "P179L018.exercise_7_25_delta",
+        "P179L018.exercise_7_25_error",
+        "P179L018.exercise_7_25_riemann",
+        "P179L018.exercise_7_25_equation",
+        "P179L018.exercise_7_25_zero",
+        "P179L018.exercise_7_25_integral"
       ],
       "excluded_ids": [
         "P179L001",
@@ -225860,10 +226245,23 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "1e3ba3c9a3a88c54c5878a2f6d952dfcf6a75c70ada9d83df9c14c2ff2af97c8",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P179L018.exercise_7_25",
-        "P180L007.exercise_7_26"
+        "P180L007.exercise_7_26",
+        "P179L018.exercise_7_25_lipschitz",
+        "P179L018.exercise_7_25_construction",
+        "P179L018.exercise_7_25_bound",
+        "P179L018.exercise_7_25_deriv",
+        "P179L018.exercise_7_25_selection",
+        "P179L018.exercise_7_25_rhs",
+        "P179L018.exercise_7_25_residual",
+        "P179L018.exercise_7_25_delta",
+        "P179L018.exercise_7_25_error",
+        "P179L018.exercise_7_25_riemann",
+        "P179L018.exercise_7_25_equation",
+        "P179L018.exercise_7_25_zero",
+        "P179L018.exercise_7_25_integral"
       ],
       "excluded_ids": [
         "P180L001",
@@ -231468,6 +231866,179 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/CirclePolynomials.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CircleParam",
       "purpose": "Circle Param. Formal statement: def helper_param (t : \u211d) : Circle"
+    },
+    {
+      "id": "support.ch07.helper_path",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_path",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerPath",
+      "purpose": "Euler Path. Formal statement: def helper_path (c : X) (v : \u211d \u2192 X) (t : \u211d) := c + \u222b s in (0:\u211d)..t, v s"
+    },
+    {
+      "id": "support.ch07.helper_slope_integrable",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_slope_integrable",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.BoundedSlopeIntegrable",
+      "purpose": "Bounded Slope Integrable. Formal statement: theorem helper_slope_integrable (V : StronglyMeasurable v) (B : \u2200 t, \u2016v t\u2016 \u2264 M) (a b : \u211d) : IntervalIntegrable v volume a b"
+    },
+    {
+      "id": "support.ch07.helper_mesh",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_mesh",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerMeshCover",
+      "purpose": "Euler Mesh Cover. Formal statement: theorem helper_mesh (p : 0 < \u03b4) (k : \u2115) (hx : x \u2208 Ioc 0 (k*\u03b4)) : \u2203 i : \u2115, i < k \u2227 x \u2208 Ioc (i*\u03b4) ((i+1:\u211d)*\u03b4)"
+    },
+    {
+      "id": "support.ch07.helper_step",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_step",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerStep",
+      "purpose": "Euler Step. Formal statement: def helper_step (n : \u2115) : \u211d := 1/(n+1:\u211d)"
+    },
+    {
+      "id": "support.ch07.helper_step_end",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch07.helper_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_step_end",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerLastNode",
+      "purpose": "Euler Last Node. Formal statement: theorem helper_step_end (n : \u2115) : ((n+1:\u2115):\u211d)*EulerStep n = 1"
+    },
+    {
+      "id": "support.ch07.helper_data",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch07.helper_path",
+        "support.ch07.helper_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_data",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerData",
+      "purpose": "Euler Data. Formal statement: def helper_data (F : \u211d \u00d7 X \u2192 X) (c : X) (M : \u211d) (n : \u2115) (v : \u211d \u2192 X) : Prop"
+    },
+    {
+      "id": "support.ch07.helper_sample",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch07.helper_path",
+        "support.ch07.helper_mesh",
+        "support.ch07.helper_step",
+        "support.ch07.helper_step_end",
+        "support.ch07.helper_data"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_sample",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerSample",
+      "purpose": "Euler Sample. Formal statement: theorem helper_sample (H : EulerData F c M n v) (hx : x \u2208 J) : \u2203 r \u2208 J, dist r x \u2264 EulerStep n \u2227 v x = F (r,EulerPath c v r)"
+    },
+    {
+      "id": "support.ch07.helper_rhs_uniform",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_rhs_uniform",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/EulerLimit.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UniformContinuityOnEulerBox",
+      "purpose": "Uniform Continuity On Euler Box. Formal statement: theorem helper_rhs_uniform (C : ContinuousOn F (J \u00d7\u02e2 (univ : Set X))) (c : X) (M : \u211d) : UniformContinuousOn F (J \u00d7\u02e2 Metric.closedBall 0 (\u2016c\u2016+M))"
+    },
+    {
+      "id": "support.ch07.helper_nodes",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch07.helper_step"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_nodes",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerNodes",
+      "purpose": "Euler Nodes. Formal statement: def helper_nodes (n : \u2115) : Finset \u211d"
+    },
+    {
+      "id": "support.ch07.helper_interior",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch07.helper_mesh",
+        "support.ch07.helper_step",
+        "support.ch07.helper_step_end",
+        "support.ch07.helper_nodes"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_interior",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.OffGridInterior",
+      "purpose": "Off Grid Interior. Formal statement: theorem helper_interior (h : x \u2208 J) (e : x \u2209 EulerNodes n) : \u2203 i : \u2115, i < n+1 \u2227 x \u2208 Ioo (i*EulerStep n) ((i+1:\u211d)*EulerStep n)"
+    },
+    {
+      "id": "support.ch07.helper_extend",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_extend",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ExtendedRightSide",
+      "purpose": "Extended Right Side. Formal statement: def helper_extend (F : \u211d \u00d7 X \u2192 X) (g : J \u2192 X) (t : \u211d)"
+    },
+    {
+      "id": "support.ch07.helper_extend_eq",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch07.helper_extend"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_extend_eq",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ExtendedRightSideOnInterval",
+      "purpose": "Extended Right Side On Interval. Formal statement: theorem helper_extend_eq (F : \u211d \u00d7 X \u2192 X) (g : J \u2192 X) (t : J) : ExtendedRightSide F g t = F (t,g t)"
+    },
+    {
+      "id": "support.ch07.helper_extend_cont",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch07.helper_extend"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_extend_cont",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ContinuousExtendedRightSide",
+      "purpose": "Continuous Extended Right Side. Formal statement: theorem helper_extend_cont (C : ContinuousOn F (J \u00d7\u02e2 (univ : Set X))) (G : Continuous g) : Continuous (ExtendedRightSide F g)"
+    },
+    {
+      "id": "support.ch07.helper_peano",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P179L018.exercise_7_25_construction",
+        "P179L018.exercise_7_25_selection",
+        "P179L018.exercise_7_25_integral",
+        "support.ch07.helper_path",
+        "support.ch07.helper_step",
+        "support.ch07.helper_step_end",
+        "support.ch07.helper_extend_eq",
+        "support.ch07.helper_extend_cont",
+        "support.ch07.helper_data",
+        "support.ch07.helper_extend"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_peano",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.PeanoExistence",
+      "purpose": "Peano Existence. Formal statement: theorem helper_peano (C : ContinuousOn F (J \u00d7\u02e2 (univ : Set X))) (B : \u2200 t \u2208 J, \u2200 y, \u2016F (t,y)\u2016 \u2264 M) (c : X) : \u2203 f : \u211d \u2192 X, f 0 = c \u2227 \u2200 t \u2208 J, HasDerivAt f (F (t,f t)) t"
     }
   ],
   "source_issues": [

@@ -5593,5 +5593,178 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/CirclePolynomials.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CircleParam",
     "purpose": "Circle Param. Formal statement: def helper_param (t : ℝ) : Circle"
+  },
+  {
+    "id": "support.ch07.helper_path",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_path",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerPath",
+    "purpose": "Euler Path. Formal statement: def helper_path (c : X) (v : ℝ → X) (t : ℝ) := c + ∫ s in (0:ℝ)..t, v s"
+  },
+  {
+    "id": "support.ch07.helper_slope_integrable",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_slope_integrable",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.BoundedSlopeIntegrable",
+    "purpose": "Bounded Slope Integrable. Formal statement: theorem helper_slope_integrable (V : StronglyMeasurable v) (B : ∀ t, ‖v t‖ ≤ M) (a b : ℝ) : IntervalIntegrable v volume a b"
+  },
+  {
+    "id": "support.ch07.helper_mesh",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_mesh",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerMeshCover",
+    "purpose": "Euler Mesh Cover. Formal statement: theorem helper_mesh (p : 0 < δ) (k : ℕ) (hx : x ∈ Ioc 0 (k*δ)) : ∃ i : ℕ, i < k ∧ x ∈ Ioc (i*δ) ((i+1:ℝ)*δ)"
+  },
+  {
+    "id": "support.ch07.helper_step",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_step",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerStep",
+    "purpose": "Euler Step. Formal statement: def helper_step (n : ℕ) : ℝ := 1/(n+1:ℝ)"
+  },
+  {
+    "id": "support.ch07.helper_step_end",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch07.helper_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_step_end",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerLastNode",
+    "purpose": "Euler Last Node. Formal statement: theorem helper_step_end (n : ℕ) : ((n+1:ℕ):ℝ)*EulerStep n = 1"
+  },
+  {
+    "id": "support.ch07.helper_data",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch07.helper_path",
+      "support.ch07.helper_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_data",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerData",
+    "purpose": "Euler Data. Formal statement: def helper_data (F : ℝ × X → X) (c : X) (M : ℝ) (n : ℕ) (v : ℝ → X) : Prop"
+  },
+  {
+    "id": "support.ch07.helper_sample",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch07.helper_path",
+      "support.ch07.helper_mesh",
+      "support.ch07.helper_step",
+      "support.ch07.helper_step_end",
+      "support.ch07.helper_data"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_sample",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Euler.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerSample",
+    "purpose": "Euler Sample. Formal statement: theorem helper_sample (H : EulerData F c M n v) (hx : x ∈ J) : ∃ r ∈ J, dist r x ≤ EulerStep n ∧ v x = F (r,EulerPath c v r)"
+  },
+  {
+    "id": "support.ch07.helper_rhs_uniform",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_rhs_uniform",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/EulerLimit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UniformContinuityOnEulerBox",
+    "purpose": "Uniform Continuity On Euler Box. Formal statement: theorem helper_rhs_uniform (C : ContinuousOn F (J ×ˢ (univ : Set X))) (c : X) (M : ℝ) : UniformContinuousOn F (J ×ˢ Metric.closedBall 0 (‖c‖+M))"
+  },
+  {
+    "id": "support.ch07.helper_nodes",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch07.helper_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_nodes",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerNodes",
+    "purpose": "Euler Nodes. Formal statement: def helper_nodes (n : ℕ) : Finset ℝ"
+  },
+  {
+    "id": "support.ch07.helper_interior",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch07.helper_mesh",
+      "support.ch07.helper_step",
+      "support.ch07.helper_step_end",
+      "support.ch07.helper_nodes"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_interior",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/GridResidual.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.OffGridInterior",
+    "purpose": "Off Grid Interior. Formal statement: theorem helper_interior (h : x ∈ J) (e : x ∉ EulerNodes n) : ∃ i : ℕ, i < n+1 ∧ x ∈ Ioo (i*EulerStep n) ((i+1:ℝ)*EulerStep n)"
+  },
+  {
+    "id": "support.ch07.helper_extend",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_extend",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ExtendedRightSide",
+    "purpose": "Extended Right Side. Formal statement: def helper_extend (F : ℝ × X → X) (g : J → X) (t : ℝ)"
+  },
+  {
+    "id": "support.ch07.helper_extend_eq",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch07.helper_extend"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_extend_eq",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ExtendedRightSideOnInterval",
+    "purpose": "Extended Right Side On Interval. Formal statement: theorem helper_extend_eq (F : ℝ × X → X) (g : J → X) (t : J) : ExtendedRightSide F g t = F (t,g t)"
+  },
+  {
+    "id": "support.ch07.helper_extend_cont",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch07.helper_extend"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_extend_cont",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ContinuousExtendedRightSide",
+    "purpose": "Continuous Extended Right Side. Formal statement: theorem helper_extend_cont (C : ContinuousOn F (J ×ˢ (univ : Set X))) (G : Continuous g) : Continuous (ExtendedRightSide F g)"
+  },
+  {
+    "id": "support.ch07.helper_peano",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P179L018.exercise_7_25_construction",
+      "P179L018.exercise_7_25_selection",
+      "P179L018.exercise_7_25_integral",
+      "support.ch07.helper_path",
+      "support.ch07.helper_step",
+      "support.ch07.helper_step_end",
+      "support.ch07.helper_extend_eq",
+      "support.ch07.helper_extend_cont",
+      "support.ch07.helper_data",
+      "support.ch07.helper_extend"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_peano",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.PeanoExistence",
+    "purpose": "Peano Existence. Formal statement: theorem helper_peano (C : ContinuousOn F (J ×ˢ (univ : Set X))) (B : ∀ t ∈ J, ∀ y, ‖F (t,y)‖ ≤ M) (c : X) : ∃ f : ℝ → X, f 0 = c ∧ ∀ t ∈ J, HasDerivAt f (F (t,f t)) t"
   }
 ]

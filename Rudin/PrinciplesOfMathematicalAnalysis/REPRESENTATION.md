@@ -774,3 +774,30 @@ Euclidean spaces are complete and proper. The additional proof for 7.16
 passes to coordinates in Chapter 6's Stieltjes integral.
 Exercise 19 uses the complex bounded continuous function space and its
 supremum metric.
+
+### Chapter 7 exercises 20–26
+
+Exercises 20 and 22 use the real Riemann and Riemann–Stieltjes
+integrals from Chapter 6. In 21, restrictions of complex polynomials
+to the unit circle give exactly the finite sums of nonnegative Fourier
+modes. The first moment is a continuous functional by parametric
+integration. The complex mean-value theorem makes it zero on that
+algebra, while the reciprocal has nonzero moment. Exercise 23 uses
+actual polynomial recursion. Exercise 24 uses the full domain for
+distance differences, so it needs no separability hypothesis.
+
+In Exercises 25 and 26, J denotes [0,1]. The polygon with index n
+uses n+1 equal cells. Its auxiliary slope is constant on each cell
+open at the left and closed at the right. The interior derivative is
+proved separately. At a corner the two slopes can differ. The scalar
+residual is defined to be zero at all nodes, as in the book. Its
+Riemann integrability follows from the finite-exception criterion of
+Chapter 6. The polygon and limiting integral equations use Mathlib
+interval integrals, where finite changes preserve the integral.
+
+The compactness argument works in a proper real normed space. The
+scalar and Euclidean conclusions specialize the same proof. Uniform
+continuity on the compact strip cut out by the solution bound controls
+the residual. Extending the limiting right side constantly outside
+the time interval gives a primitive with ordinary endpoint derivatives.
+No Lipschitz condition on the field or uniqueness is assumed.

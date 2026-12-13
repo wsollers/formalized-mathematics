@@ -5559,7 +5559,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "c4a8fcb5ea246b51ee07e6dfe451e15310d11bf7efff955e4d498ea07af7e0ac",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P152L014.definition_7_1",
       "P152L014.definition_7_1_series"
@@ -5578,7 +5578,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "1ff5773935608f0e17bee2327f93b044d80dfb5de6b1b37cdfde13dc90436e61",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P152L014.definition_7_1",
       "P153L017.continuity_exchange",
@@ -5601,7 +5601,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "1bb3db9937d3ccfef5f1b048524ec66c871fcf63f2028a4c706515ce526480fb",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P153L034.example_7_2",
       "P154L010.example_7_3",
@@ -5634,7 +5634,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "cbcafb9f39fc9782439dafa01d8f161b6b65dd405cfa9809b8386f7d49bf52d0",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P155L003.example_7_5",
       "P155L022.example_7_6",
@@ -5673,7 +5673,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "64ebfc15f839e997878fe53f7833e0b1470ab594e4b4109d3037b0a4f7a7fb62",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P155L022.example_7_6",
       "P156L013.definition_7_7",
@@ -5706,7 +5706,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "e9711a9db0ad9068e014d1e801eb623d3a9c09deab787d85d95a09fafb3a0f43",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P156L036.theorem_7_8",
       "P157L017.theorem_7_9",
@@ -5739,7 +5739,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "d70ecfcad4dd0e4623b70c7db58ef6e783334be2d721bee1de43513fd7fe77e5",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P158L005.theorem_7_11"
     ],
@@ -5764,7 +5764,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "04a8e12e3235df3a711a185c9816bee15f15e905f52ef2d0e5b78c429bbebd41",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P159L003.theorem_7_12",
       "P159L008.continuity_converse",
@@ -5797,7 +5797,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "8e0a30ab05454cf62cc73344f1cc01fce35c0ee4454f522d2f7963fdd3249b02",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P159L038.definition_7_14",
       "P160L016.theorem_7_15",
@@ -5834,7 +5834,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "bba01229ae08f027298a916a460bb97fdee311c2ad6b831b5452486099047b90",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P160L030.theorem_7_16",
       "P161L014.integral_series",
@@ -5869,7 +5869,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "f7fbc78467a72a05684048ebeef9a3568fe3b56dd307057c7f319521664a3b52",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P161L030.theorem_7_17"
     ],
@@ -5906,7 +5906,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "af0fb93f84d777b07e5704bdc561f6c4728cd69c231a386f4d5c7d1f4f15ef0c",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P163L003.theorem_7_18",
       "P163L003.theorem_7_18_wave",
@@ -5940,7 +5940,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "838f4aa74cab1e674a719cc97fe601c13c896cab84284f5453db056cc3be243c",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P164L003.definition_7_19",
       "P164L015.countable_restriction",
@@ -5972,7 +5972,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "b088b210a5a26a91be85e376a16371756401bc10798d2f66e62fe6266115d0d4",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P165L003.uniform_boundedness",
       "P165L010.example_7_21",
@@ -6006,7 +6006,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "c1cba5cec8074bdfd6a65b5f948848dee3da920d5c56d7af66b51fb9ea142ecd",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P165L047.theorem_7_23",
       "P166L035.theorem_7_24"
@@ -6038,7 +6038,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "f384e1918549af68fe1ea10a5a0f880ba99d62297dfe5766bd98bb24a6201b8b",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P167L003.theorem_7_25",
       "P167L003.theorem_7_25_bound"
@@ -6073,7 +6073,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "046bbf7f4d9dcd4091c77433953db593eb5d392e7a6327ab8709a689607f9c89",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P168L005.theorem_7_26",
       "P168L028.approximation_kernel",
@@ -6105,7 +6105,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "1368d2d0ddfeb322100a6b5ba1f625d99349ccd701b291fe11a0af949e79558b",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P168L005.theorem_7_26",
       "P168L028.approximation_kernel",
@@ -6135,7 +6135,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "afbab80051e4f236d961d8a7387aa75d987a761094fc3f5b21d74e8ee7ec94e6",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P168L028.approximation_kernel",
       "P170L006.theorem_7_27",
@@ -6169,7 +6169,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "beac4951ace78137ae3f9fcb2af7eccc3d3e75b5628379ddf983cf0e08550930",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P171L003.definition_7_30",
       "P171L016.theorem_7_31",
@@ -6203,7 +6203,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "eaf53992c775edac766a6ff241742430a1deceacf0066164ba2138188b7abaeb",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P171L038.theorem_7_32",
       "P171L044.lattice_abs",
@@ -6238,7 +6238,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "a9b4eb0deb5c2c6ba4b26deaccb1f5f0ecfbf799aab9cf0e09555972123d1542",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P171L038.theorem_7_32",
       "P172L041.lattice_lower",
@@ -6263,7 +6263,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "e52540ada5afe43d0ec20e0addd933b286ec44bd7fcdb783cdd706b9b183f0ae",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P174L003.self_adjoint",
       "P174L011.theorem_7_33",
@@ -6301,7 +6301,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "ffdfbb45a32bd6953b9d981952579ac35ca3b2e46a865bc3d83c651c1d4d5302",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P174L045.exercise_7_4",
       "P175L011.exercise_7_5",
@@ -6349,7 +6349,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "853299dafe346f8400822209b4e7cc7fee26e3dabb998494bef87ed44c1df8e8",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P176L003.exercise_7_10",
       "P176L011.exercise_7_11",
@@ -6383,7 +6383,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "2b1ab6cf35bc44f3ee62ad55dacd27233b48905e313b907e8a0e6a17e1af5c5c",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P176L042.exercise_7_13",
       "P177L015.exercise_7_14",
@@ -6421,7 +6421,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "a6abbca227c389c8a7e97595ee1cfffd97bc03e0d8587709e35b10c2ba0c3c0b",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P178L003.exercise_7_20",
       "P178L017.exercise_7_21",
@@ -6467,13 +6467,26 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "0ae575e6c4e327cb232781ff71ee9c9c6ee93b35d19b51ba9bb67b4e852d0e71",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P179L003.exercise_7_24",
       "P179L018.exercise_7_25",
       "P179L003.exercise_7_24_bound",
       "P179L003.exercise_7_24_map",
-      "P179L003.exercise_7_24_complete"
+      "P179L003.exercise_7_24_complete",
+      "P179L018.exercise_7_25_lipschitz",
+      "P179L018.exercise_7_25_construction",
+      "P179L018.exercise_7_25_bound",
+      "P179L018.exercise_7_25_deriv",
+      "P179L018.exercise_7_25_selection",
+      "P179L018.exercise_7_25_rhs",
+      "P179L018.exercise_7_25_residual",
+      "P179L018.exercise_7_25_delta",
+      "P179L018.exercise_7_25_error",
+      "P179L018.exercise_7_25_riemann",
+      "P179L018.exercise_7_25_equation",
+      "P179L018.exercise_7_25_zero",
+      "P179L018.exercise_7_25_integral"
     ],
     "excluded_ids": [
       "P179L001",
@@ -6500,10 +6513,23 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "1e3ba3c9a3a88c54c5878a2f6d952dfcf6a75c70ada9d83df9c14c2ff2af97c8",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P179L018.exercise_7_25",
-      "P180L007.exercise_7_26"
+      "P180L007.exercise_7_26",
+      "P179L018.exercise_7_25_lipschitz",
+      "P179L018.exercise_7_25_construction",
+      "P179L018.exercise_7_25_bound",
+      "P179L018.exercise_7_25_deriv",
+      "P179L018.exercise_7_25_selection",
+      "P179L018.exercise_7_25_rhs",
+      "P179L018.exercise_7_25_residual",
+      "P179L018.exercise_7_25_delta",
+      "P179L018.exercise_7_25_error",
+      "P179L018.exercise_7_25_riemann",
+      "P179L018.exercise_7_25_equation",
+      "P179L018.exercise_7_25_zero",
+      "P179L018.exercise_7_25_integral"
     ],
     "excluded_ids": [
       "P180L001",

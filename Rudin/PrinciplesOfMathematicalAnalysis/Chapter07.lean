@@ -32,3 +32,7 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.CirclePolynomials
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Quadratic
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.AbsoluteIteration
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Distance
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Euler
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerLimit
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.GridResidual
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.Peano
