@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-12. Reviewed all 23 Chapter 6 pages and all 19 exercises.
-Verified through 6.27, including the length formula.
-Nineteen Chapter 6 exercises remain pending. Sixteen earlier disputed
+Verified through Chapter 6 Exercise 12.
+Seven Chapter 6 exercises remain pending. Sixteen earlier disputed
 originals remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -18,12 +18,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 151 (PDF 1–151) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,322 |
+| Verified source declarations | 1,359 |
 | Inventoried disputed source statements | 16 |
-| Total inventoried unverified source entries | 35 (16 disputed, 19 pending) |
-| Direct aliases checked | 1,686 |
-| Verified supporting declarations counted separately | 364 |
-| Chapter 6 verified source / supporting declarations | 94 / 59 |
+| Total inventoried unverified source entries | 23 (16 disputed, 7 pending) |
+| Direct aliases checked | 1,753 |
+| Verified supporting declarations counted separately | 394 |
+| Chapter 6 verified source / supporting declarations | 131 / 89 |
 | Chapter 5 verified source / supporting declarations | 119 / 24 |
 | Chapter 5 disputed printed originals | 2 |
 | Chapter 4 verified source / supporting declarations | 158 / 20 |
@@ -37,7 +37,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,322 verified entries include definitions, examples, identities, claims,
+1,359 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -370,11 +370,14 @@ substitution, primitive theorem, fundamental theorem, integration by
 parts, coordinate integrals, the vector norm inequality and length.
 All reviewed chapter-body entries are verified.
 
+Exercises 1–12 include jumps, dense values, the Cantor function, improper
+integrals, Hölder inequalities and continuous approximation.
+
 ## Validation
 
-PowerShell and Git Bash chapter/book/author cascades passed. The Rudin coverage
+PowerShell and Git Bash chapter/book/author cascades passed through 6.27. The Rudin coverage
 checker passed with external-cache regeneration comparison and compiler audit:
-1,686 declarations, 3,372 constants including aliases. All 17 acceptance regression
+1,753 declarations, 3,506 constants including aliases. All 17 acceptance regression
 tests passed. Strict full-book acceptance returned exit code 1 because the
 later chapters remain unaudited and disputed originals remain open.
 
@@ -386,5 +389,5 @@ statuses were promoted only after this report matched the current Lean files.
 
 ## Next source position and remaining work
 
-The next source position is Exercise 1, PDF 147 / printed 138.
+The next source position is Exercise 13, PDF 149 / printed 140.
 The PDF and OCR remain outside Git.

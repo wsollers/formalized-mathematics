@@ -4631,5 +4631,467 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/VectorNorm.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralOfFiniteSum",
     "purpose": "Integral Of Finite Sum. Formal statement: theorem helper_finite_sum {ι : Type*} (s : Finset ι) (F : ι → ℝ → ℝ) (hab : a ≤ b) (A : MonotoneOn α (Icc a b)) (H : ∀ i, RSIntegrable (F i) α a b) : RSIntegrable (fun t => ∑ i ∈ s, F i t) α a b ∧ RSIntegral (fun t => ∑ i ∈ s, F i t) α a b = ∑ i ∈ s, RSIntegral (F i) α a b"
+  },
+  {
+    "id": "support.ch06.helper_zero_samples",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_bounds",
+      "support.ch06.helper_compare",
+      "support.ch06.helper_telescoping",
+      "support.ch06.helper_extrema",
+      "support.ch06.helper_eq_of_sums",
+      "P131L003.definition_6_2",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_zero_samples",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ExercisesZero.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralVanishesFromDenseZeros",
+    "purpose": "Integral Vanishes From Dense Zeros. Formal statement: theorem helper_zero_samples (H : RSIntegrable f α a b) (Z : ∀ x y, a ≤ x → x < y → y ≤ b → ∃ t ∈ Icc x y, f t = 0) : RSIntegral f α a b = 0"
+  },
+  {
+    "id": "support.ch06.helper_integral_nonneg",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P137L005.theorem_6_12_b",
+      "support.ch06.helper_constant",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_integral_nonneg",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ExercisesZero.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.NonnegativeIntegral",
+    "purpose": "Nonnegative Integral. Formal statement: theorem helper_integral_nonneg (H : RSIntegrable f α a b) (B : ∀ t ∈ Icc a b, 0 ≤ f t) : 0 ≤ RSIntegral f α a b"
+  },
+  {
+    "id": "support.ch06.helper_jump_mono",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P147L020.exercise_6_3_jump"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_jump_mono",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpSums.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.MonotonicityOfJump",
+    "purpose": "Monotonicity Of Jump. Formal statement: theorem helper_jump_mono (hm : m ∈ Icc (0:ℝ) 1) : Monotone (JumpWithAssignedValue m)"
+  },
+  {
+    "id": "support.ch06.helper_flat_cells",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch06.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_flat_cells",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpSums.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.VanishingCellCosts",
+    "purpose": "Vanishing Cell Costs. Formal statement: theorem helper_flat_cells (P : List ℝ) (W : ℝ → ℝ → ℝ) (h : a ≤ b) (H : ∀ x y, a ≤ x → x ≤ y → y ≤ b → W x y = 0) : CellSum P W a b = 0"
+  },
+  {
+    "id": "support.ch06.helper_jump_left",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P147L020.exercise_6_3_jump",
+      "support.ch06.helper_sum",
+      "support.ch06.helper_cons",
+      "support.ch06.helper_flat_cells"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_jump_left",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpSums.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LeftNeighborAtJump",
+    "purpose": "Left Neighbor At Jump. Formal statement: theorem helper_jump_left (P : List ℝ) (h : a < 0) : ∃ l ∈ Ico a 0, ∀ W : ℝ → ℝ → ℝ, CellSum P (fun x y => W x y*(JumpWithAssignedValue m y-JumpWithAssignedValue m x)) a 0 = W l 0*m"
+  },
+  {
+    "id": "support.ch06.helper_jump_right",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P147L020.exercise_6_3_jump",
+      "support.ch06.helper_sum",
+      "support.ch06.helper_cons",
+      "support.ch06.helper_flat_cells"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_jump_right",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpSums.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.RightNeighborAtJump",
+    "purpose": "Right Neighbor At Jump. Formal statement: theorem helper_jump_right (P : List ℝ) (h : 0 < b) : ∃ r ∈ Ioc 0 b, ∀ W : ℝ → ℝ → ℝ, CellSum P (fun x y => W x y*(JumpWithAssignedValue m y-JumpWithAssignedValue m x)) 0 b = W 0 r*(1-m)"
+  },
+  {
+    "id": "support.ch06.helper_jump_formula",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P147L020.exercise_6_3_jump",
+      "support.ch06.helper_sum",
+      "support.ch06.helper_cons"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_jump_formula",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpContinuity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ThreeCutJumpFormula",
+    "purpose": "Three Cut Jump Formula. Formal statement: theorem helper_jump_formula (W : ℝ → ℝ → ℝ) (m : ℝ) (l : -1 < x) (p : x < 0) (q : 0 < y) (r : y < 1) : CellSum [0,x,y] (fun s t => W s t*(JumpWithAssignedValue m t-JumpWithAssignedValue m s)) (-1) 1 = W x 0*m + W 0 y*(1-m)"
+  },
+  {
+    "id": "support.ch06.helper_jump_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "P147L020.exercise_6_3_gap",
+      "support.ch06.helper_bracket",
+      "support.ch06.helper_weighted_extrema",
+      "support.ch06.helper_jump_mono",
+      "support.ch06.helper_jump_formula",
+      "P131L003.definition_6_2",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "P147L020.exercise_6_3_jump",
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_jump_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpContinuity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuityOnTheSidesCarryingMass",
+    "purpose": "Continuity On The Sides Carrying Mass. Formal statement: theorem helper_jump_iff (B : BoundedOnInterval f (-1) 1) (hm : m ∈ Icc (0:ℝ) 1) : RSIntegrable f (JumpWithAssignedValue m) (-1) 1 ↔ (0 < m → ContinuousWithinAt f (Iic 0) 0) ∧ (m < 1 → ContinuousWithinAt f (Ici 0) 0)"
+  },
+  {
+    "id": "support.ch06.helper_dense_obstruction",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_compare",
+      "support.ch06.helper_telescoping",
+      "support.ch06.helper_extrema",
+      "support.ch06.helper_gap",
+      "support.ch06.helper_gap_size",
+      "support.ch06.helper_gap_small",
+      "P129L014.definition_6_1_ordinary"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_dense_obstruction",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DenseValues.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DenseDistinctValuesPreventIntegration",
+    "purpose": "Dense Distinct Values Prevent Integration. Formal statement: theorem helper_dense_obstruction (hab : a < b) (h : m < M) (D : ∀ x y : ℝ, x < y → ∃ t ∈ Icc x y, f t = m) (E : ∀ x y : ℝ, x < y → ∃ t ∈ Icc x y, f t = M) : ¬RiemannIntegrable f a b"
+  },
+  {
+    "id": "support.ch06.helper_cantor_gap",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P135L044.theorem_6_10",
+      "support.ch06.helper_restrict",
+      "support.ch06.helper_gap_join",
+      "support.ch06.helper_gap_small",
+      "support.ch06.helper_short",
+      "P129L014.definition_6_1_ordinary",
+      "support.ch06.helper_bounded",
+      "support.ch06.helper_gap_size"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_cantor_gap",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/CantorIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.GeometricDarbouxBoundForCantorStages",
+    "purpose": "Geometric Darboux Bound For Cantor Stages. Formal statement: theorem helper_cantor_gap (n : ℕ) (hab : a < b) (hM : ∀ t ∈ Icc a b, |f t| ≤ M) (C : ∀ t ∈ Ioo a b, (¬∃ u ∈ cantorSet, t = a+(b-a)*u) → ContinuousAt f t) (he : 0 < ε) : ∃ P, Gap f id a b P < (2/3:ℝ)^n*(b-a)*(2*M)+ε"
+  },
+  {
+    "id": "support.ch06.helper_log_primitive",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_log_primitive",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperZero.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LogarithmicMinorantPrimitive",
+    "purpose": "Logarithmic Minorant Primitive. Formal statement: def helper_log_primitive (t : ℝ) := log t/2-t*sin (2/t)/4-2*t"
+  },
+  {
+    "id": "support.ch06.helper_log_density",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_log_density",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperZero.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LogarithmicMinorantDensity",
+    "purpose": "Logarithmic Minorant Density. Formal statement: def helper_log_density (t : ℝ) := cos (1/t)^2/t-sin (2/t)/4-2"
+  },
+  {
+    "id": "support.ch06.helper_log_derivative",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_log_density",
+      "support.ch06.helper_log_primitive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_log_derivative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperZero.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.DerivativeOfLogarithmicMinorant",
+    "purpose": "Derivative Of Logarithmic Minorant. Formal statement: theorem helper_log_derivative (ht : 0 < x) : HasDerivAt LogarithmicMinorantPrimitive (LogarithmicMinorantDensity x) x"
+  },
+  {
+    "id": "support.ch06.helper_log_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P147L046.exercise_6_7_function",
+      "support.ch06.helper_log_density"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_log_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperZero.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LogarithmicMinorantBound",
+    "purpose": "Logarithmic Minorant Bound. Formal statement: theorem helper_log_bound (x : ℝ) : LogarithmicMinorantDensity x ≤ |ConditionalIntegrandAtZero x|"
+  },
+  {
+    "id": "support.ch06.helper_nonneg_infinite",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P142L037.theorem_6_20_diff",
+      "support.ch06.helper_integral_nonneg",
+      "P129L014.definition_6_1_ordinary",
+      "P129L014.definition_6_1_value",
+      "P142L037.theorem_6_20_primitive",
+      "P147L058.exercise_6_8_infinite"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_nonneg_infinite",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralTest.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.NonnegativeImproperIntegralCriterion",
+    "purpose": "Nonnegative Improper Integral Criterion. Formal statement: theorem helper_nonneg_infinite (H : ∀ b ≥ a, RiemannIntegrable f a b) (p : ∀ t ≥ a, 0 ≤ f t) : (∃ L, HasImproperIntegralAtInfinity f a L) ↔ ∃ M, ∀ b ≥ a, RiemannIntegral f a b ≤ M"
+  },
+  {
+    "id": "support.ch06.helper_dominated_infinite",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P137L005.theorem_6_12",
+      "P137L005.theorem_6_12_b",
+      "P138L031.theorem_6_13_abs",
+      "support.ch06.helper_nonneg_infinite",
+      "P129L014.definition_6_1_ordinary",
+      "P129L014.definition_6_1_value",
+      "P147L058.exercise_6_8_infinite",
+      "P147L058.exercise_6_8_absolute"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_dominated_infinite",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralTest.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ImproperComparisonByPositiveMajorant",
+    "purpose": "Improper Comparison By Positive Majorant. Formal statement: theorem helper_dominated_infinite (H : ∀ b ≥ a, RiemannIntegrable f a b) (K : ∀ b ≥ a, RiemannIntegrable g a b) (D : ∀ t ≥ a, |f t| ≤ g t) (B : ∀ b ≥ a, RiemannIntegral g a b ≤ M) : AbsoluteConvergenceAtInfinity f a ∧ ∃ L, HasImproperIntegralAtInfinity f a L"
+  },
+  {
+    "id": "support.ch06.helper_reciprocal",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_reciprocal",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperParts.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ReciprocalShiftDerivative",
+    "purpose": "Reciprocal Shift Derivative. Formal statement: theorem helper_reciprocal (hx : 0 ≤ x) : HasDerivAt (fun t : ℝ => 1/(1+t)) (-(1/(1+x)^2)) x"
+  },
+  {
+    "id": "support.ch06.helper_rpow",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_continuous_transform",
+      "P131L003.definition_6_2"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_rpow",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Holder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrableRealPower",
+    "purpose": "Integrable Real Power. Formal statement: theorem helper_rpow (H : RSIntegrable f α a b) (hp : 0 < p) : RSIntegrable (fun t => f t ^ p) α a b"
+  },
+  {
+    "id": "support.ch06.helper_normalize",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P137L005.theorem_6_12_scale",
+      "P137L005.theorem_6_12_b",
+      "support.ch06.helper_integral_nonneg",
+      "support.ch06.helper_rpow",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_normalize",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Holder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.NormalizeWithPositiveRegularization",
+    "purpose": "Normalize With Positive Regularization. Formal statement: theorem helper_normalize (H : RSIntegrable f α a b) (F : ∀ t ∈ Icc a b, 0 ≤ f t) (hp : 0 < p) (he : 0 < ε) : let u := (RSIntegral (fun t => f t^p) α a b + ε)^p⁻¹ 0 < u ∧ RSIntegrable (fun t => f t/u) α a b ∧ RSIntegral (fun t => (f t/u)^p) α a b ≤ 1"
+  },
+  {
+    "id": "support.ch06.helper_complex_norm",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P026L018.remark_1_38_plane",
+      "P026L018.remark_1_38_plane_norm",
+      "P144L026.theorem_6_25",
+      "P144L026.theorem_6_25_norm",
+      "P131L003.definition_6_2",
+      "P144L005.definition_6_23",
+      "P131L003.definition_6_2_value",
+      "P148L021.exercise_6_10_complex",
+      "P148L021.exercise_6_10_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_complex_norm",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ComplexHolder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ComplexIntegralNormBound",
+    "purpose": "Complex Integral Norm Bound. Formal statement: theorem helper_complex_norm (H : ComplexIntegrable u α a b) : RSIntegrable (fun t => ‖u t‖) α a b ∧ ‖ComplexIntegral u α a b‖ ≤ RSIntegral (fun t => ‖u t‖) α a b"
+  },
+  {
+    "id": "support.ch06.helper_complex_product",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P137L005.theorem_6_12",
+      "P138L031.theorem_6_13",
+      "support.ch06.helper_sub_integral",
+      "P148L021.exercise_6_10_complex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_complex_product",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ComplexHolder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ComplexProductIntegrability",
+    "purpose": "Complex Product Integrability. Formal statement: theorem helper_complex_product (H : ComplexIntegrable u α a b) (K : ComplexIntegrable v α a b) : ComplexIntegrable (fun t => u t*v t) α a b"
+  },
+  {
+    "id": "support.ch06.helper_dominated_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_dominated_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperHolder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ConvergenceFromDominationOfIncrements",
+    "purpose": "Convergence From Domination Of Increments. Formal statement: theorem helper_dominated_limit {l : Filter ℝ} [l.NeBot] {z : ℝ → ℂ} {S : Set ℝ} (h : S ∈ l) (L : Tendsto f l (𝓝 a)) (D : ∀ x ∈ S, ∀ y ∈ S, dist (z x) (z y) ≤ dist (f x) (f y)) : ∃ w, Tendsto z l (𝓝 w)"
+  },
+  {
+    "id": "support.ch06.helper_complex_split",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P137L005.theorem_6_12_c",
+      "P148L021.exercise_6_10_complex",
+      "P148L021.exercise_6_10_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_complex_split",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperHolder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ComplexIntegralSubdivision",
+    "purpose": "Complex Integral Subdivision. Formal statement: theorem helper_complex_split (H : ComplexIntegrable u id a b) (l : a ≤ c) (r : c ≤ b) : ComplexIntegrable u id a c ∧ ComplexIntegrable u id c b ∧ ComplexIntegral u id a c + ComplexIntegral u id c b = ComplexIntegral u id a b"
+  },
+  {
+    "id": "support.ch06.helper_control",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_control",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperHolder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.YoungMajorantIntegral",
+    "purpose": "Young Majorant Integral. Formal statement: def helper_control (u v : ℝ → ℂ) (p q a b : ℝ)"
+  },
+  {
+    "id": "support.ch06.helper_control_split",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P129L014.definition_6_1_value",
+      "P137L005.theorem_6_12_c",
+      "support.ch06.helper_rpow",
+      "support.ch06.helper_complex_norm",
+      "support.ch06.helper_control",
+      "P148L021.exercise_6_10_complex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_control_split",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperHolder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.MajorantSubdivision",
+    "purpose": "Majorant Subdivision. Formal statement: theorem helper_control_split (H : ComplexIntegrable u id a b) (K : ComplexIntegrable v id a b) (h : p.HolderConjugate q) (l : a ≤ c) (r : c ≤ b) : YoungMajorantIntegral u v p q a c + YoungMajorantIntegral u v p q c b = YoungMajorantIntegral u v p q a b"
+  },
+  {
+    "id": "support.ch06.helper_control_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P148L021.exercise_6_10_young",
+      "support.ch06.helper_complex_norm",
+      "support.ch06.helper_complex_product",
+      "P148L021.exercise_6_10_complex",
+      "P148L021.exercise_6_10_integral",
+      "support.ch06.helper_control"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_control_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperHolder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ComplexYoungMajorization",
+    "purpose": "Complex Young Majorization. Formal statement: theorem helper_control_bound (H : ComplexIntegrable u id a b) (K : ComplexIntegrable v id a b) (h : p.HolderConjugate q) : ‖ComplexIntegral (fun t => u t*v t) id a b‖ ≤ YoungMajorantIntegral u v p q a b"
+  },
+  {
+    "id": "support.ch06.helper_square",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P138L031.theorem_6_13",
+      "P131L003.definition_6_2"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_square",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/QuadraticNorm.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrableSquare",
+    "purpose": "Integrable Square. Formal statement: theorem helper_square (H : RSIntegrable f α a b) : RSIntegrable (fun t => f t^2) α a b"
+  },
+  {
+    "id": "support.ch06.helper_square_norm",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_integral_nonneg",
+      "support.ch06.helper_square",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value",
+      "P149L003.exercise_6_11_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_square_norm",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/QuadraticNorm.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SquareOfQuadraticSeminorm",
+    "purpose": "Square Of Quadratic Seminorm. Formal statement: theorem helper_square_norm (H : RSIntegrable f α a b) : (QuadraticSeminorm f α a b)^2 = RSIntegral (fun t => f t^2) α a b"
+  },
+  {
+    "id": "support.ch06.helper_interpolate",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_extrema",
+      "P131L003.definition_6_2",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_interpolate",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Approximation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LinearInterpolationWithinCellBounds",
+    "purpose": "Linear Interpolation Within Cell Bounds. Formal statement: theorem helper_interpolate (H : RSIntegrable f α a b) : ∃ g : ℝ → ℝ, Continuous g ∧ g a = f a ∧ g b = f b ∧ ∀ t ∈ Icc a b, g t ∈ Icc (CellInf f a b) (CellSup f a b)"
+  },
+  {
+    "id": "support.ch06.helper_interpolation_error",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P137L005.theorem_6_12_b",
+      "P137L005.theorem_6_12_c",
+      "support.ch06.helper_cons",
+      "support.ch06.helper_cell_bounds",
+      "support.ch06.helper_extrema",
+      "support.ch06.helper_gap",
+      "support.ch06.helper_gap_size",
+      "support.ch06.helper_sub_integral",
+      "support.ch06.helper_constant",
+      "support.ch06.helper_square",
+      "support.ch06.helper_interpolate",
+      "P131L003.definition_6_2",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_interpolation_error",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Approximation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.PiecewiseLinearQuadraticError",
+    "purpose": "Piecewise Linear Quadratic Error. Formal statement: theorem helper_interpolation_error (H : RSIntegrable f α a b) (B : ∀ t ∈ Icc a b, |f t| ≤ M) (P : List ℝ) : ∃ u : ℝ → ℝ, Continuous u ∧ u a = f a ∧ u b = f b ∧ ∀ g : ℝ → ℝ, Continuous g → EqOn g u (Icc a b) → RSIntegral (fun t => (f t-g t)^2) α a b ≤ 2*M*Gap f α a b P"
   }
 ]

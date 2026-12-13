@@ -94,3 +94,7 @@ CommonJump and Composition cover 6.8–6.11 and the adjacent examples.
 IntegralAlgebra, Subdivision, IntegralProducts, UnitStep, AtomicSeries,
 DensityBounds, Density, Inertia, Transport and Primitive cover 6.12–6.22.
 VectorIntegral, VectorNorm, Curves and Length cover 6.23–6.27.
+
+ExercisesZero through CantorIntegral cover Exercises 1–6. ImproperZero,
+IntegralTest and ImproperParts cover 7–9. Holder, ComplexHolder,
+ImproperHolder, QuadraticNorm and Approximation cover 10–12.

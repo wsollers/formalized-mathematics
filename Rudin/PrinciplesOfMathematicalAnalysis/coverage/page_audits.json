@@ -5372,7 +5372,18 @@
       "P147L037.exercise_6_5",
       "P147L041.exercise_6_6",
       "P147L046.exercise_6_7",
-      "P147L058.exercise_6_8"
+      "P147L058.exercise_6_8",
+      "P147L020.exercise_6_3_jump",
+      "P147L020.exercise_6_3_gap",
+      "P147L020.exercise_6_3_value",
+      "P147L020.exercise_6_3_d",
+      "P147L037.exercise_6_5_cube",
+      "P147L046.exercise_6_7_improper",
+      "P147L046.exercise_6_7_function",
+      "P147L046.exercise_6_7_conditional",
+      "P147L058.exercise_6_8_infinite",
+      "P147L058.exercise_6_8_absolute",
+      "P147L058.exercise_6_8_comparison"
     ],
     "excluded_ids": [
       "P147L001",
@@ -5410,7 +5421,21 @@
     "item_ids": [
       "P147L058.exercise_6_8",
       "P148L012.exercise_6_9",
-      "P148L021.exercise_6_10"
+      "P148L021.exercise_6_10",
+      "P147L058.exercise_6_8_infinite",
+      "P147L058.exercise_6_8_absolute",
+      "P147L058.exercise_6_8_comparison",
+      "P148L012.exercise_6_9_sine",
+      "P148L012.exercise_6_9_equality",
+      "P148L012.exercise_6_9_not_absolute",
+      "P148L021.exercise_6_10_young",
+      "P148L021.exercise_6_10_b",
+      "P148L021.exercise_6_10_real",
+      "P148L021.exercise_6_10_complex",
+      "P148L021.exercise_6_10_integral",
+      "P148L021.exercise_6_10_c",
+      "P148L021.exercise_6_10_d",
+      "P148L021.exercise_6_10_improper"
     ],
     "excluded_ids": [
       "P148L001",
@@ -5441,7 +5466,10 @@
       "P149L003.exercise_6_11",
       "P149L012.exercise_6_12",
       "P149L025.exercise_6_13",
-      "P149L047.exercise_6_14"
+      "P149L047.exercise_6_14",
+      "P149L003.exercise_6_11_norm",
+      "P149L003.exercise_6_11_schwarz",
+      "P149L003.exercise_6_11_minkowski"
     ],
     "excluded_ids": [
       "P149L001",

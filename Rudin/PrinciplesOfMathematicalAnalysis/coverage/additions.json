@@ -31397,11 +31397,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Indicator of a point of continuity of the integrator has integral zero, endpoints included.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P135L044.theorem_6_10",
+      "support.ch06.helper_zero_samples",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value",
+      "support.ch06.helper_bounded"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_1",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SinglePointMass",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.PointIndicatorAtContinuousIntegrator",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ExercisesZero.lean",
+    "formal_statement": "theorem exercise_6_1 (hα : MonotoneOn α (Icc a b)) (hc : c ∈ Icc a b) (C : ContinuousWithinAt α (Icc a b) c) (E : f c = 1) (Z : ∀ t ∈ Icc a b, t ≠ c → f t = 0) : RSIntegrable f α a b ∧ RSIntegral f α a b = 0"
   },
   {
     "id": "P147L016.exercise_6_2",
@@ -31418,11 +31425,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Nonnegative continuous function of zero integral vanishes on a nondegenerate interval.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P137L005.theorem_6_12_c",
+      "P142L037.theorem_6_20_deriv",
+      "support.ch06.helper_integral_nonneg",
+      "P131L003.definition_6_2_value",
+      "P129L014.definition_6_1_value",
+      "P142L037.theorem_6_20_primitive"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_2",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuousZeroIntegral",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.NonnegativeContinuousZeroIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ExercisesZero.lean",
+    "formal_statement": "theorem exercise_6_2 (hab : a < b) (C : ContinuousOn f (Icc a b)) (B : ∀ t ∈ Icc a b, 0 ≤ f t) (E : RiemannIntegral f a b = 0) : ∀ t ∈ Icc a b, f t = 0"
   },
   {
     "id": "P147L020.exercise_6_3",
@@ -31439,11 +31455,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Three jump values give right, left and two-sided continuity criteria and evaluation at zero.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch06.helper_jump_iff",
+      "P131L003.definition_6_2",
+      "P147L020.exercise_6_3_jump",
+      "support.ch06.helper_bounded"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_3",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.JumpConventions",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ThreeJumpContinuityCriteria",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpContinuity.lean",
+    "formal_statement": "theorem exercise_6_3 (B : BoundedOnInterval f (-1) 1) : (RSIntegrable f (JumpWithAssignedValue 0) (-1) 1 ↔ ContinuousWithinAt f (Ici 0) 0) ∧ (RSIntegrable f (JumpWithAssignedValue 1) (-1) 1 ↔ ContinuousWithinAt f (Iic 0) 0) ∧ (RSIntegrable f (JumpWithAssignedValue (1/2)) (-1) 1 ↔ ContinuousAt f 0)"
   },
   {
     "id": "P147L034.exercise_6_4",
@@ -31460,11 +31482,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Dense rational and irrational values prevent Riemann integrability on any nondegenerate interval.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch06.helper_dense_obstruction",
+      "P129L014.definition_6_1_ordinary"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_4",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.RationalIndicator",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.RationalIndicatorIsNotRiemannIntegrable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DenseValues.lean",
+    "formal_statement": "theorem exercise_6_4 (hab : a < b) (h : ∀ t, Irrational t → f t = 0) (k : ∀ q : ℚ, f q = 1) : ¬RiemannIntegrable f a b"
   },
   {
     "id": "P147L037.exercise_6_5",
@@ -31481,11 +31507,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Square versus cube converse for bounded real functions.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch06.helper_constant",
+      "support.ch06.helper_dense_obstruction",
+      "P129L014.definition_6_1_ordinary",
+      "support.ch06.helper_bounded"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_5",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.PowersAndIntegrability",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SquareIntegrableWithoutRiemannIntegrability",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DenseValues.lean",
+    "formal_statement": "theorem exercise_6_5 (hab : a < b) : ∃ f : ℝ → ℝ, BoundedOnInterval f a b ∧ RiemannIntegrable (fun t => f t^2) a b ∧ ¬RiemannIntegrable f a b"
   },
   {
     "id": "P147L041.exercise_6_6",
@@ -31502,11 +31534,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Bounded function continuous outside Cantor set is Riemann integrable using finite covers of arbitrarily small total length.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P050L045.definition_2_44",
+      "P133L017.theorem_6_6",
+      "support.ch02.helper_cantor_eq",
+      "support.ch06.helper_cantor_gap",
+      "P129L014.definition_6_1_ordinary",
+      "support.ch06.helper_bounded",
+      "support.ch06.helper_gap_size"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_6",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CantorDiscontinuities",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.RiemannIntegrableOffCantorSet",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/CantorIntegral.lean",
+    "formal_statement": "theorem exercise_6_6 (B : BoundedOnInterval f 0 1) (C : ∀ t ∈ Icc (0:ℝ) 1, t ∉ Chapter02.definition_2_44 → ContinuousAt f t) : RiemannIntegrable f 0 1"
   },
   {
     "id": "P147L046.exercise_6_7",
@@ -31523,11 +31564,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Definition by truncation, agreement with proper integral and conditional example.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P142L037.theorem_6_20",
+      "P137L005.theorem_6_12_c",
+      "support.ch06.helper_singleton",
+      "P129L014.definition_6_1_ordinary",
+      "P129L014.definition_6_1_value",
+      "P142L037.theorem_6_20_primitive",
+      "P147L046.exercise_6_7_improper"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_7",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ImproperAtZero",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ProperImproperAgreement",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperZero.lean",
+    "formal_statement": "theorem exercise_6_7 (H : RiemannIntegrable f 0 1) : HasImproperIntegralAtZero f (RiemannIntegral f 0 1)"
   },
   {
     "id": "P147L058.exercise_6_8",
@@ -31545,11 +31595,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Improper integral at infinity and absolute convergence. Integral test for nonnegative decreasing functions.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P135L019.theorem_6_9",
+      "P137L005.theorem_6_12_c",
+      "P147L058.exercise_6_8_comparison",
+      "support.ch06.helper_integral_nonneg",
+      "support.ch06.helper_nonneg_infinite",
+      "P129L014.definition_6_1_ordinary",
+      "P147L058.exercise_6_8_infinite"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_8",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralTest",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.NonnegativeDecreasingIntegralTest",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralTest.lean",
+    "formal_statement": "theorem exercise_6_8 (p : ∀ t ≥ 1, 0 ≤ f t) (h : AntitoneOn f (Ici 1)) : (∃ L, HasImproperIntegralAtInfinity f 1 L) ↔ Summable (fun n : ℕ => f ((n:ℝ)+1))"
   },
   {
     "id": "P148L012.exercise_6_9",
@@ -31566,11 +31625,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Integration by parts with improper endpoints and trigonometric example distinguishing absolute convergence.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P143L045.theorem_6_22",
+      "P129L014.definition_6_1_ordinary",
+      "P129L014.definition_6_1_value"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_9",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ImproperParts",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrationByPartsWithMovingEndpoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperParts.lean",
+    "formal_statement": "theorem exercise_6_9 {L R : ℝ} {l : Filter ℝ} {u v : ℝ → ℝ} (h : ∀ᶠ t in l, RiemannIntegrable f (u t) (v t) ∧ RiemannIntegrable g (u t) (v t) ∧ ContinuousOn F (Icc (u t) (v t)) ∧ ContinuousOn G (Icc (u t) (v t)) ∧ (∀ x ∈ Ioo (u t) (v t), HasDerivAt F (f x) x) ∧ (∀ x ∈ Ioo (u t) (v t), HasDerivAt G (g x) x)) (B : Tendsto (fun t => F (v t)*G (v t)-F (u t)*G (u t)) l (𝓝 R)) (A : Tendsto (fun t => RiemannIntegral (fun x => f x*G x) (u t) (v t)) l (𝓝 L)) : Tendsto (fun t => RiemannIntegral (fun x => F x*g x) (u t) (v t)) l (𝓝 (R-L))"
   },
   {
     "id": "P148L021.exercise_6_10",
@@ -31587,11 +31651,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Young inequality with equality, normalized product bound, complex Holder inequality and improper versions.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_10",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralHolder",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.YoungInequalityAndEquality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Holder.lean",
+    "formal_statement": "theorem exercise_6_10 (hp : 0 < p) (hq : 0 < q) (e : 1/p+1/q = 1) (hx : 0 ≤ x) (hy : 0 ≤ y) : x*y ≤ x^p/p+y^q/q ∧ (x*y = x^p/p+y^q/q ↔ x^p = y^q)"
   },
   {
     "id": "P149L003.exercise_6_11",
@@ -31608,11 +31673,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Triangle inequality for quadratic integral seminorm via Schwarz.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P149L003.exercise_6_11_minkowski",
+      "support.ch06.helper_sub_integral",
+      "P131L003.definition_6_2",
+      "P149L003.exercise_6_11_norm"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_11",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralTriangle",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.QuadraticSeminormTriangleInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/QuadraticNorm.lean",
+    "formal_statement": "theorem exercise_6_11 (H : RSIntegrable f α a b) (K : RSIntegrable g α a b) {h : ℝ → ℝ} (J : RSIntegrable h α a b) : QuadraticSeminorm (fun t => f t-h t) α a b ≤ QuadraticSeminorm (fun t => f t-g t) α a b + QuadraticSeminorm (fun t => g t-h t) α a b"
   },
   {
     "id": "P149L012.exercise_6_12",
@@ -31629,11 +31700,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Approximation by continuous piecewise linear functions in integral seminorm.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch06.helper_budget",
+      "support.ch06.helper_gap_small",
+      "support.ch06.helper_interpolation_error",
+      "P131L003.definition_6_2",
+      "P149L003.exercise_6_11_norm"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_12",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuousApproximation",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuousApproximationInQuadraticSeminorm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Approximation.lean",
+    "formal_statement": "theorem exercise_6_12 (H : RSIntegrable f α a b) (he : 0 < ε) : ∃ g : ℝ → ℝ, Continuous g ∧ QuadraticSeminorm (fun t => f t-g t) α a b < ε"
   },
   {
     "id": "P149L025.exercise_6_13",
@@ -33545,5 +33623,715 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FinePolygonApproximatesSpeedIntegral",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Length.lean",
     "formal_statement": "theorem theorem_6_27_approx (hab : a ≤ b) (C : ContinuousOn u (Icc a b)) (D : ∀ t ∈ Ioo a b, HasDerivAt u (v t) t) (K : ContinuousOn v (Icc a b)) (he : 0 < ε) (P : List ℝ) : ∃ Q, Refines a b Q P ∧ |PolygonalLength u a b Q - RiemannIntegral (fun t => ‖v t‖) a b| < ε"
+  },
+  {
+    "id": "P147L020.exercise_6_3_jump",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 20,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 6 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Three jump values give right, left and two-sided continuity criteria and evaluation at zero.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_3_jump",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.JumpWithAssignedValue",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpSums.lean",
+    "formal_statement": "def exercise_6_3_jump (m t : ℝ) : ℝ := if t < 0 then 0 else if t = 0 then m else 1"
+  },
+  {
+    "id": "P147L020.exercise_6_3_gap",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 20,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 6 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Three jump values give right, left and two-sided continuity criteria and evaluation at zero.",
+    "status": "verified",
+    "dependencies": [
+      "P132L026.definition_6_3_common",
+      "P134L013.theorem_6_7_a",
+      "support.ch06.helper_cons",
+      "support.ch06.helper_extrema",
+      "support.ch06.helper_gap",
+      "support.ch06.helper_gap_small",
+      "support.ch06.helper_jump_left",
+      "support.ch06.helper_jump_right",
+      "P131L003.definition_6_2",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "P147L020.exercise_6_3_jump",
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_3_gap",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.OneSidedOscillationAtJump",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpSums.lean",
+    "formal_statement": "theorem exercise_6_3_gap (B : BoundedOnInterval f (-1) 1) (hm : m ∈ Icc (0:ℝ) 1) (H : RSIntegrable f (JumpWithAssignedValue m) (-1) 1) (he : 0 < ε) : ∃ l < (0:ℝ), ∃ r > (0:ℝ), (∀ t ∈ Icc l 0, |f t-f 0| * m < ε) ∧ (∀ t ∈ Icc 0 r, |f t-f 0| * (1-m) < ε)"
+  },
+  {
+    "id": "P147L020.exercise_6_3_value",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 20,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 6 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Three jump values give right, left and two-sided continuity criteria and evaluation at zero.",
+    "status": "verified",
+    "dependencies": [
+      "P147L020.exercise_6_3_jump",
+      "support.ch06.helper_compare",
+      "support.ch06.helper_telescoping",
+      "support.ch06.helper_extrema",
+      "support.ch06.helper_eq_of_sums",
+      "support.ch06.helper_jump_mono",
+      "P131L003.definition_6_2",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_3_value",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.JumpIntegralEqualsCentralValue",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpContinuity.lean",
+    "formal_statement": "theorem exercise_6_3_value (hm : m ∈ Icc (0:ℝ) 1) (H : RSIntegrable f (JumpWithAssignedValue m) (-1) 1) : RSIntegral f (JumpWithAssignedValue m) (-1) 1 = f 0"
+  },
+  {
+    "id": "P147L020.exercise_6_3_d",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 20,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 6 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Three jump values give right, left and two-sided continuity criteria and evaluation at zero.",
+    "status": "verified",
+    "dependencies": [
+      "P147L020.exercise_6_3_value",
+      "support.ch06.helper_jump_iff",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value",
+      "P147L020.exercise_6_3_jump",
+      "support.ch06.helper_bounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_3_d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AllJumpConventionsAgreeAtContinuity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/JumpContinuity.lean",
+    "formal_statement": "theorem exercise_6_3_d (B : BoundedOnInterval f (-1) 1) (C : ContinuousAt f 0) (hm : m ∈ Icc (0:ℝ) 1) : RSIntegrable f (JumpWithAssignedValue m) (-1) 1 ∧ RSIntegral f (JumpWithAssignedValue m) (-1) 1 = f 0"
+  },
+  {
+    "id": "P147L037.exercise_6_5_cube",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 37,
+      "line_end": 39
+    },
+    "original_identifier": "exercise 6 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Square versus cube converse for bounded real functions.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch05.helper_cube_root_exists",
+      "support.ch06.helper_continuous_transform",
+      "P129L014.definition_6_1_ordinary"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_5_cube",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrableCubeImpliesIntegrability",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/DenseValues.lean",
+    "formal_statement": "theorem exercise_6_5_cube (H : RiemannIntegrable (fun t => f t^3) a b) : RiemannIntegrable f a b"
+  },
+  {
+    "id": "P147L046.exercise_6_7_improper",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 46,
+      "line_end": 56
+    },
+    "original_identifier": "exercise 6 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Definition by truncation, agreement with proper integral and conditional example.",
+    "status": "verified",
+    "dependencies": [
+      "P129L014.definition_6_1_ordinary",
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_7_improper",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.HasImproperIntegralAtZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperZero.lean",
+    "formal_statement": "def exercise_6_7_improper (f : ℝ → ℝ) (L : ℝ) : Prop"
+  },
+  {
+    "id": "P147L046.exercise_6_7_function",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 46,
+      "line_end": 56
+    },
+    "original_identifier": "exercise 6 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Definition by truncation, agreement with proper integral and conditional example.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_7_function",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ConditionalIntegrandAtZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperZero.lean",
+    "formal_statement": "def exercise_6_7_function (t : ℝ) := sin (1/t)-cos (1/t)/t"
+  },
+  {
+    "id": "P147L046.exercise_6_7_conditional",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 46,
+      "line_end": 56
+    },
+    "original_identifier": "exercise 6 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Definition by truncation, agreement with proper integral and conditional example.",
+    "status": "verified",
+    "dependencies": [
+      "P115L003.example_5_6",
+      "P115L003.example_5_6_away",
+      "P115L003.example_5_6_cont",
+      "P134L038.theorem_6_8",
+      "P143L024.theorem_6_21",
+      "P137L005.theorem_6_12_b",
+      "P138L031.theorem_6_13_abs",
+      "P147L046.exercise_6_7_function",
+      "support.ch06.helper_log_primitive",
+      "support.ch06.helper_log_density",
+      "support.ch06.helper_log_derivative",
+      "support.ch06.helper_log_bound",
+      "P129L014.definition_6_1_ordinary",
+      "P129L014.definition_6_1_value",
+      "P147L046.exercise_6_7_improper"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_7_conditional",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ConditionalButNotAbsoluteAtZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperZero.lean",
+    "formal_statement": "theorem exercise_6_7_conditional : HasImproperIntegralAtZero ConditionalIntegrandAtZero (Real.sin 1) ∧ Tendsto (fun t => RiemannIntegral (fun x => |ConditionalIntegrandAtZero x|) t 1) (𝓝[>] 0) atTop"
+  },
+  {
+    "id": "P147L058.exercise_6_8_infinite",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 58,
+      "line_end": 11,
+      "pdf_page_end": 148
+    },
+    "original_identifier": "exercise 6 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Improper integral at infinity and absolute convergence. Integral test for nonnegative decreasing functions.",
+    "status": "verified",
+    "dependencies": [
+      "P129L014.definition_6_1_ordinary",
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_8_infinite",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.HasImproperIntegralAtInfinity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralTest.lean",
+    "formal_statement": "def exercise_6_8_infinite (f : ℝ → ℝ) (a L : ℝ) : Prop"
+  },
+  {
+    "id": "P147L058.exercise_6_8_absolute",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 58,
+      "line_end": 11,
+      "pdf_page_end": 148
+    },
+    "original_identifier": "exercise 6 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Improper integral at infinity and absolute convergence. Integral test for nonnegative decreasing functions.",
+    "status": "verified",
+    "dependencies": [
+      "P147L058.exercise_6_8_infinite"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_8_absolute",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AbsoluteConvergenceAtInfinity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralTest.lean",
+    "formal_statement": "def exercise_6_8_absolute (f : ℝ → ℝ) (a : ℝ) : Prop"
+  },
+  {
+    "id": "P147L058.exercise_6_8_comparison",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 147,
+      "printed_page": "138",
+      "line_start": 58,
+      "line_end": 11,
+      "pdf_page_end": 148
+    },
+    "original_identifier": "exercise 6 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Improper integral at infinity and absolute convergence. Integral test for nonnegative decreasing functions.",
+    "status": "verified",
+    "dependencies": [
+      "P135L019.theorem_6_9",
+      "P129L014.definition_6_1_value",
+      "P137L005.theorem_6_12_b",
+      "P137L005.theorem_6_12_c",
+      "support.ch06.helper_singleton",
+      "support.ch06.helper_constant",
+      "P131L003.definition_6_2_value",
+      "P129L014.definition_6_1_ordinary"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_8_comparison",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralTestRectangles",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/IntegralTest.lean",
+    "formal_statement": "theorem exercise_6_8_comparison (p : ∀ t ≥ 1, 0 ≤ f t) (h : AntitoneOn f (Ici 1)) (n : ℕ) : (∑ i ∈ Finset.range n, f ((i:ℝ)+2)) ≤ RiemannIntegral f 1 (n+1) ∧ RiemannIntegral f 1 (n+1) ≤ ∑ i ∈ Finset.range n, f ((i:ℝ)+1)"
+  },
+  {
+    "id": "P148L012.exercise_6_9_sine",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 12,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 6 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integration by parts with improper endpoints and trigonometric example distinguishing absolute convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P143L024.theorem_6_21",
+      "support.ch06.helper_dominated_infinite",
+      "support.ch06.helper_reciprocal",
+      "P129L014.definition_6_1_ordinary",
+      "P147L058.exercise_6_8_infinite",
+      "P147L058.exercise_6_8_absolute"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_9_sine",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.AbsoluteConvergenceOfSineIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperParts.lean",
+    "formal_statement": "theorem exercise_6_9_sine : AbsoluteConvergenceAtInfinity (fun t => sin t/(1+t)^2) 0 ∧ ∃ L, HasImproperIntegralAtInfinity (fun t => sin t/(1+t)^2) 0 L"
+  },
+  {
+    "id": "P148L012.exercise_6_9_equality",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 12,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 6 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integration by parts with improper endpoints and trigonometric example distinguishing absolute convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P143L045.theorem_6_22",
+      "P129L014.definition_6_1_value",
+      "P137L005.theorem_6_12_scale",
+      "P148L012.exercise_6_9_sine",
+      "support.ch06.helper_reciprocal",
+      "P129L014.definition_6_1_ordinary",
+      "P147L058.exercise_6_8_infinite"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_9_equality",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.EqualityOfImproperTrigonometricIntegrals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperParts.lean",
+    "formal_statement": "theorem exercise_6_9_equality : ∃ L, HasImproperIntegralAtInfinity (fun t => cos t/(1+t)) 0 L ∧ HasImproperIntegralAtInfinity (fun t => sin t/(1+t)^2) 0 L"
+  },
+  {
+    "id": "P148L012.exercise_6_9_not_absolute",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 12,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 6 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integration by parts with improper endpoints and trigonometric example distinguishing absolute convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P143L024.theorem_6_21",
+      "P137L005.theorem_6_12_b",
+      "P129L014.definition_6_1_ordinary",
+      "P147L058.exercise_6_8_absolute"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_9_not_absolute",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CosineIntegralFailsAbsoluteConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperParts.lean",
+    "formal_statement": "theorem exercise_6_9_not_absolute : ¬AbsoluteConvergenceAtInfinity (fun t => cos t/(1+t)) 0"
+  },
+  {
+    "id": "P148L021.exercise_6_10_young",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 21,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 6 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Young inequality with equality, normalized product bound, complex Holder inequality and improper versions.",
+    "status": "verified",
+    "dependencies": [
+      "P137L005.theorem_6_12",
+      "P138L031.theorem_6_13",
+      "P137L005.theorem_6_12_scale",
+      "P137L005.theorem_6_12_b",
+      "support.ch06.helper_rpow",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_10_young",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegratedYoungInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Holder.lean",
+    "formal_statement": "theorem exercise_6_10_young (H : RSIntegrable f α a b) (K : RSIntegrable g α a b) (F : ∀ t ∈ Icc a b, 0 ≤ f t) (G : ∀ t ∈ Icc a b, 0 ≤ g t) (h : p.HolderConjugate q) : RSIntegral (fun t => f t*g t) α a b ≤ p⁻¹*RSIntegral (fun t => f t^p) α a b + q⁻¹*RSIntegral (fun t => g t^q) α a b"
+  },
+  {
+    "id": "P148L021.exercise_6_10_b",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 21,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 6 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Young inequality with equality, normalized product bound, complex Holder inequality and improper versions.",
+    "status": "verified",
+    "dependencies": [
+      "P148L021.exercise_6_10_young",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_10_b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.NormalizedHolderBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Holder.lean",
+    "formal_statement": "theorem exercise_6_10_b (H : RSIntegrable f α a b) (K : RSIntegrable g α a b) (F : ∀ t ∈ Icc a b, 0 ≤ f t) (G : ∀ t ∈ Icc a b, 0 ≤ g t) (h : p.HolderConjugate q) (U : RSIntegral (fun t => f t^p) α a b = 1) (V : RSIntegral (fun t => g t^q) α a b = 1) : RSIntegral (fun t => f t*g t) α a b ≤ 1"
+  },
+  {
+    "id": "P148L021.exercise_6_10_real",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 21,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 6 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Young inequality with equality, normalized product bound, complex Holder inequality and improper versions.",
+    "status": "verified",
+    "dependencies": [
+      "P138L031.theorem_6_13",
+      "P137L005.theorem_6_12_scale",
+      "P148L021.exercise_6_10_young",
+      "support.ch06.helper_normalize",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_10_real",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.HolderIncludingZeroNormCases",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Holder.lean",
+    "formal_statement": "theorem exercise_6_10_real (H : RSIntegrable f α a b) (K : RSIntegrable g α a b) (F : ∀ t ∈ Icc a b, 0 ≤ f t) (G : ∀ t ∈ Icc a b, 0 ≤ g t) (h : p.HolderConjugate q) : RSIntegral (fun t => f t*g t) α a b ≤ RSIntegral (fun t => f t^p) α a b ^ p⁻¹ * RSIntegral (fun t => g t^q) α a b ^ q⁻¹"
+  },
+  {
+    "id": "P148L021.exercise_6_10_complex",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 21,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 6 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Young inequality with equality, normalized product bound, complex Holder inequality and improper versions.",
+    "status": "verified",
+    "dependencies": [
+      "P131L003.definition_6_2"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_10_complex",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ComplexIntegrable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ComplexHolder.lean",
+    "formal_statement": "def exercise_6_10_complex (u : ℝ → ℂ) (α : ℝ → ℝ) (a b : ℝ) : Prop"
+  },
+  {
+    "id": "P148L021.exercise_6_10_integral",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 21,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 6 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Young inequality with equality, normalized product bound, complex Holder inequality and improper versions.",
+    "status": "verified",
+    "dependencies": [
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_10_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ComplexIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ComplexHolder.lean",
+    "formal_statement": "def exercise_6_10_integral (u : ℝ → ℂ) (α : ℝ → ℝ) (a b : ℝ) : ℂ"
+  },
+  {
+    "id": "P148L021.exercise_6_10_c",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 21,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 6 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Young inequality with equality, normalized product bound, complex Holder inequality and improper versions.",
+    "status": "verified",
+    "dependencies": [
+      "P148L021.exercise_6_10_real",
+      "support.ch06.helper_complex_norm",
+      "support.ch06.helper_complex_product",
+      "P131L003.definition_6_2_value",
+      "P148L021.exercise_6_10_complex",
+      "P148L021.exercise_6_10_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_10_c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ComplexHolderInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ComplexHolder.lean",
+    "formal_statement": "theorem exercise_6_10_c (H : ComplexIntegrable u α a b) (K : ComplexIntegrable v α a b) (h : p.HolderConjugate q) : ‖ComplexIntegral (fun t => u t*v t) α a b‖ ≤ RSIntegral (fun t => ‖u t‖^p) α a b ^ p⁻¹ * RSIntegral (fun t => ‖v t‖^q) α a b ^ q⁻¹"
+  },
+  {
+    "id": "P148L021.exercise_6_10_d",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 21,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 6 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Young inequality with equality, normalized product bound, complex Holder inequality and improper versions.",
+    "status": "verified",
+    "dependencies": [
+      "P148L021.exercise_6_10_c",
+      "P129L014.definition_6_1_value",
+      "P148L021.exercise_6_10_complex",
+      "P148L021.exercise_6_10_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_10_d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ImproperHolderForEitherEndpoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ComplexHolder.lean",
+    "formal_statement": "theorem exercise_6_10_d {l : Filter ℝ} [l.NeBot] {s t : ℝ → ℝ} {z : ℂ} (H : ∀ᶠ x in l, ComplexIntegrable u id (s x) (t x) ∧ ComplexIntegrable v id (s x) (t x)) (h : p.HolderConjugate q) (A : Tendsto (fun x => RiemannIntegral (fun r => ‖u r‖^p) (s x) (t x)) l (𝓝 a)) (B : Tendsto (fun x => RiemannIntegral (fun r => ‖v r‖^q) (s x) (t x)) l (𝓝 b)) (C : Tendsto (fun x => ComplexIntegral (fun r => u r*v r) id (s x) (t x)) l (𝓝 z)) : ‖z‖ ≤ a^p⁻¹*b^q⁻¹"
+  },
+  {
+    "id": "P148L021.exercise_6_10_improper",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 148,
+      "printed_page": "139",
+      "line_start": 21,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 6 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Young inequality with equality, normalized product bound, complex Holder inequality and improper versions.",
+    "status": "verified",
+    "dependencies": [
+      "P148L021.exercise_6_10_d",
+      "support.ch06.helper_complex_product",
+      "support.ch06.helper_dominated_limit",
+      "support.ch06.helper_complex_split",
+      "support.ch06.helper_control_split",
+      "support.ch06.helper_control_bound",
+      "P129L014.definition_6_1_value",
+      "P148L021.exercise_6_10_complex",
+      "P148L021.exercise_6_10_integral",
+      "support.ch06.helper_control"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_10_improper",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ImproperProductConvergenceAndHolder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ImproperHolder.lean",
+    "formal_statement": "theorem exercise_6_10_improper {l : Filter ℝ} [l.NeBot] {s t : ℝ → ℝ} (fixed : (∀ x y, s x = s y) ∨ (∀ x y, t x = t y)) (H : ∀ᶠ x in l, ComplexIntegrable u id (s x) (t x) ∧ ComplexIntegrable v id (s x) (t x)) (h : p.HolderConjugate q) (A : Tendsto (fun x => RiemannIntegral (fun r => ‖u r‖^p) (s x) (t x)) l (𝓝 a)) (B : Tendsto (fun x => RiemannIntegral (fun r => ‖v r‖^q) (s x) (t x)) l (𝓝 b)) : ∃ z, Tendsto (fun x => ComplexIntegral (fun r => u r*v r) id (s x) (t x)) l (𝓝 z) ∧ ‖z‖ ≤ a^p⁻¹*b^q⁻¹"
+  },
+  {
+    "id": "P149L003.exercise_6_11_norm",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 149,
+      "printed_page": "140",
+      "line_start": 3,
+      "line_end": 11
+    },
+    "original_identifier": "exercise 6 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Triangle inequality for quadratic integral seminorm via Schwarz.",
+    "status": "verified",
+    "dependencies": [
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_11_norm",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.QuadraticSeminorm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/QuadraticNorm.lean",
+    "formal_statement": "def exercise_6_11_norm (f α : ℝ → ℝ) (a b : ℝ) := √(RSIntegral (fun t => f t^2) α a b)"
+  },
+  {
+    "id": "P149L003.exercise_6_11_schwarz",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 149,
+      "printed_page": "140",
+      "line_start": 3,
+      "line_end": 11
+    },
+    "original_identifier": "exercise 6 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Triangle inequality for quadratic integral seminorm via Schwarz.",
+    "status": "verified",
+    "dependencies": [
+      "P138L031.theorem_6_13",
+      "P137L005.theorem_6_12_b",
+      "P138L031.theorem_6_13_abs",
+      "P148L021.exercise_6_10_real",
+      "P149L003.exercise_6_11_norm",
+      "P131L003.definition_6_2",
+      "P131L003.definition_6_2_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_11_schwarz",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralSchwarz",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/QuadraticNorm.lean",
+    "formal_statement": "theorem exercise_6_11_schwarz (H : RSIntegrable f α a b) (K : RSIntegrable g α a b) : RSIntegral (fun t => f t*g t) α a b ≤ QuadraticSeminorm f α a b * QuadraticSeminorm g α a b"
+  },
+  {
+    "id": "P149L003.exercise_6_11_minkowski",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 149,
+      "printed_page": "140",
+      "line_start": 3,
+      "line_end": 11
+    },
+    "original_identifier": "exercise 6 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Triangle inequality for quadratic integral seminorm via Schwarz.",
+    "status": "verified",
+    "dependencies": [
+      "P137L005.theorem_6_12",
+      "P138L031.theorem_6_13",
+      "P137L005.theorem_6_12_scale",
+      "P149L003.exercise_6_11_schwarz",
+      "support.ch06.helper_square",
+      "support.ch06.helper_square_norm",
+      "P131L003.definition_6_2",
+      "P149L003.exercise_6_11_norm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_11_minkowski",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralMinkowski",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/QuadraticNorm.lean",
+    "formal_statement": "theorem exercise_6_11_minkowski (H : RSIntegrable f α a b) (K : RSIntegrable g α a b) : QuadraticSeminorm (fun t => f t+g t) α a b ≤ QuadraticSeminorm f α a b + QuadraticSeminorm g α a b"
   }
 ]

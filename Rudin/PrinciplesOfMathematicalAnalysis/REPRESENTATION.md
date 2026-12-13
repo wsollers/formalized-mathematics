@@ -687,3 +687,13 @@ finite lengths require boundedness. Infinite length means unbounded
 polygonal lengths. For continuously differentiable curves the vector
 mean-value estimate bounds chord error relative to any speed sample.
 Fine common refinements give both inequalities for the supremum.
+
+### Chapter 6 exercises through 12
+
+The jump tests use one-sided continuity and include a freely chosen central
+step value between zero and one. Improper integrals require integrability
+on every truncation and convergence of its ordinary integral at the moving
+endpoint. The product convergence proof applies the finite Hölder bound
+to tails. The quadratic seminorm uses the same Stieltjes integral, so no
+identification modulo null sets is needed. The approximant joins sampled
+endpoint values linearly and bounds squared error by a Darboux gap.
