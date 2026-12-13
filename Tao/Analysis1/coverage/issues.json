@@ -1,0 +1,27 @@
+{
+  "open": [
+    {"id":"p024_l49","pdf":[24,24],"lines":[49,58],"issue":"The zero value of the improper x integral holds for positive y, not at y = 0. The outer integral over (0,1] is independent of the assigned endpoint value.","counterexample":"p024_l49_counterexample","correction":"example_1_2_6_positive"},
+    {"id":"p025_l23","pdf":[25,25],"lines":[22,24],"issue":"Interpreted over the entire half-line x < 1, convergence to zero fails at −1. The needed local assertion holds for 0 < x < 1.","counterexample":"p025_l23_counterexample","correction":"example_1_2_8_inner"},
+    {"id":"p026_l60","pdf":[26,26],"lines":[60,61],"issue":"The assigned pair is ill-typed for the scalar quotient. The differentiable extension takes real value zero.","correction":"p026_l60_corrected"},
+    {"id":"p026_l62","pdf":[26,26],"lines":[62,65],"issue":"The first partials are continuous with coordinate derivatives everywhere, but neither is Fréchet differentiable at zero. Diagonal slopes violate additivity.","counterexample":"p026_l62_counterexample","correction":"p026_l62_corrected"},
+    {"id":"p027_l61","pdf":[27,27],"lines":[61,62],"issue":"The two-sided inverse cube does not tend to positive infinity. Its two one-sided limits have opposite signs.","counterexample":"p027_l61_corrected","correction":"p027_l61_corrected"},
+    {"id":"p027_l64","pdf":[27,27],"lines":[62,66],"issue":"The later expression uses an inverse square rather than the inverse cube in the derivative. It still diverges, but does not represent that derivative.","counterexample":"p027_l64_counterexample","correction":"example_1_2_12_derivative"}
+  ],
+  "exclusions": [
+    {"pdf":[18,18],"lines":[1,25],"reason":"Subject descriptions and the course overview give no theorem about Fourier synthesis or other fields of analysis. The concrete function-space structure is recorded at p018_l12."},
+    {"pdf":[18,18],"lines":[26,26],"reason":"The invitation to define the real numbers is a preview, not a definition or construction here. The concrete order, square-root and size questions are treated separately."},
+    {"pdf":[19,19],"lines":[6,13],"reason":"Requests for general convergence criteria and rearrangement theory preview later material without asserting a criterion. Bounded divergence and summation examples appear in example_1_2_3_counterexamples, example_1_2_2 and p019_l10."},
+    {"pdf":[19,19],"lines":[14,19],"reason":"The catalogue of notions and operations on function sequences asks what the course will establish; it specifies neither functions nor hypotheses. The actual endpoint data are treated in p019_l19."},
+    {"pdf":[19,20],"lines":[23,7],"reason":"Advice about calculus training and the motivation for checking hypotheses are not mathematical assertions. The cited definite integral is computed at p019_l26."},
+    {"pdf":[22,22],"lines":[61,63],"reason":"The historical bookkeeping observation is not a separate mathematical assertion."},
+    {"pdf":[23,23],"lines":[92,94],"reason":"The reference to a later summation theorem asks for sufficient hypotheses but states none here."},
+    {"pdf":[24,24],"lines":[56,59],"reason":"The question about later sufficient conditions for integral interchange is a forward reference. The example and the integrable case are recorded separately."},
+    {"pdf":[25,25],"lines":[11,14],"reason":"The follow-up on legitimate exchanges of two limits is a pointer to a later exercise, not a stated criterion."},
+    {"pdf":[25,25],"lines":[25,27],"reason":"The closing question requests circumstances allowing interchange; the later proposition is not stated here."},
+    {"pdf":[25,25],"lines":[61,63],"reason":"The pointer to a later limit-integral theorem gives no further assertion or hypotheses."},
+    {"pdf":[26,26],"lines":[22,24],"reason":"The invitation to study sufficient conditions for differentiating a limit does not state the referenced theorem."},
+    {"pdf":[27,27],"lines":[7,10],"reason":"The later mixed-derivative theorem and exercise are referenced without stating their hypotheses."},
+    {"pdf":[28,28],"lines":[5,17],"reason":"The pedagogical recollection of area and length approximations specifies no curve, partitions or convergence hypotheses. The actual polygonal construction begins at line 19."},
+    {"pdf":[28,29],"lines":[38,11],"reason":"Closing motivation and questions about hypothetical alternative domains and function classes give no further propositions or exercises."}
+  ]
+}
