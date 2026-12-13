@@ -4721,7 +4721,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "095f02c9f3f9a43a9ccbe8b41afacc3b5a091c8349e1c7ca401229532b85c31c",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P129L014.definition_6_1",
       "P129L014.definition_6_1_sup",
@@ -4744,7 +4744,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "f24faffe3c672dde1c7450c87639b057b666e7af1b733c27391ae7e2ee335a52",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P129L014.definition_6_1",
       "P129L014.definition_6_1_sup",
@@ -4776,7 +4776,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "f7dcd96f3cc79d8e6220f69605f9fb5f3b2aa3d8c1afa1b9409cc0c55de09528",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P131L003.definition_6_2",
       "P131L003.definition_6_2_increment",
@@ -4814,7 +4814,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "51551b45e09b5c5439ea4a7eddf635938b06af1cac7685768d723b385dfbeae2",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P131L003.definition_6_2",
       "P132L026.definition_6_3",
@@ -4857,7 +4857,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "078de4717652cc6cf340f61e6104baadd3b4349d4d482c7ce57ea3624ac0f0c3",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P133L003.theorem_6_5",
       "P133L017.theorem_6_6",
@@ -4886,7 +4886,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "f4b5aeda062bb669934ad6dd25947a95103091b83801cd7ff2c925da708a69dd",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P133L017.theorem_6_6",
       "P134L013.theorem_6_7",
@@ -4922,7 +4922,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "71ee1778a65f1176420bcb4a80fd4134be0b9bfed2fec8a1a8307c65c145f277",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P134L038.theorem_6_8",
       "P135L019.theorem_6_9",
@@ -4954,7 +4954,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "589a523b5c7bf7dcdce87cc5551c0463d2479db15cc8110617fbe629a60472bf",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P135L044.theorem_6_10",
       "P136L017.common_jump",
@@ -4994,7 +4994,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "1ce7a9dea23aca71ec19fe8314d7745ab878230648303c1b1a39acc386b7b083",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P137L005.theorem_6_12",
       "P137L005.theorem_6_12_sums",
@@ -5035,7 +5035,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "a60488603f2d99e4ad829a776b0fa88f48d8870f114ffc242866915e1e0e311a",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P137L005.theorem_6_12",
       "P138L031.theorem_6_13",
@@ -5078,7 +5078,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "3b640368e770b5a98ba9b526cc20cc8f4c9dc7ae17b4a5cb7cdcda91b20cbbf8",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P139L003.theorem_6_15",
       "P139L016.theorem_6_16",
@@ -5111,7 +5111,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "0c3113e3374b18f4bfb8f6e67e3b9b4e0e6586ba4350265c96ea0015abd6fe9c",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P139L016.theorem_6_16",
       "P140L011.theorem_6_17",
@@ -5142,7 +5142,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "78a10cd1b689b2ed385c0836a6ad86c1658886132e0028b16bcb850bbecb5bbf",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P140L011.theorem_6_17",
       "P141L016.remark_6_18",
@@ -5178,7 +5178,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "880bf5dc9dd3408a1f6a3b1c66add1e633fdae254beab3684ed31bc5c1245ca6",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P141L048.theorem_6_19",
       "P142L037.theorem_6_20",
@@ -5216,7 +5216,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "3ea945628eea353374ec8f21af88f7206185c3778281c5da964b179c874ef1a2",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P142L037.theorem_6_20",
       "P143L024.theorem_6_21",
@@ -5251,7 +5251,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "a9dfe1e6f37594e7198f16062f002b7471f2b69a2cb85395a9d0576f647bd5ce",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P144L005.definition_6_23",
       "P144L014.vector_rules",
@@ -5288,7 +5288,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "d7ecde7e2d0fd57026775f3252a170ad86b24431dc8f642bfdf075a5435915af",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P144L026.theorem_6_25",
       "P145L015.definition_6_26",
@@ -5324,7 +5324,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "c7c777c1f16bfb8a190369611369b01c12f95aeb3f5dd778fa2dc4c4d5a9ad93",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P146L003.theorem_6_27",
       "P146L003.theorem_6_27_chord",
@@ -5363,7 +5363,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "c4cdfcfc9d59e283d60ef93b95f1bfa6373c36f2e19fd00f6f8d99064c388c51",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P147L013.exercise_6_1",
       "P147L016.exercise_6_2",
@@ -5417,7 +5417,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "1be7f7f4a38ce5e6df789bd037d938876b2e7b371a795bde0fe2ca921730ca88",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P147L058.exercise_6_8",
       "P148L012.exercise_6_9",
@@ -5461,7 +5461,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "2db4b54576dcd870ea277c55a801b7861f4f48ebbf447b1eec42aa558fda2ab4",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P149L003.exercise_6_11",
       "P149L012.exercise_6_12",
@@ -5469,7 +5469,12 @@
       "P149L047.exercise_6_14",
       "P149L003.exercise_6_11_norm",
       "P149L003.exercise_6_11_schwarz",
-      "P149L003.exercise_6_11_minkowski"
+      "P149L003.exercise_6_11_minkowski",
+      "P149L025.exercise_6_13_window",
+      "P149L025.exercise_6_13_error",
+      "P149L025.exercise_6_13_convergence",
+      "P149L025.exercise_6_13_limits",
+      "P149L047.exercise_6_14_window"
     ],
     "excluded_ids": [
       "P149L001",
@@ -5500,12 +5505,19 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "065fa2c6b8347aa3187169ba09ddd93d34398cce59d572b8980127b72569dc9c",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P150L011.exercise_6_15",
       "P150L021.exercise_6_16",
       "P150L040.exercise_6_17",
-      "P150L050.exercise_6_18"
+      "P150L050.exercise_6_18",
+      "P150L021.exercise_6_16_zeta",
+      "P150L021.exercise_6_16_floor",
+      "P150L021.exercise_6_16_fraction",
+      "P150L021.exercise_6_16_convergence",
+      "P150L050.exercise_6_18_phase",
+      "P150L050.exercise_6_18_range",
+      "P150L050.exercise_6_18_lengths"
     ],
     "excluded_ids": [
       "P150L001",
@@ -5534,7 +5546,7 @@
     "status": "complete",
     "method": "image-reviewed",
     "source_text_sha256": "b1806ed783c740c650caa483df53209acbd6062b53ce2a4f26f0b64548e14caa",
-    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
     "item_ids": [
       "P151L003.exercise_6_19"
     ],

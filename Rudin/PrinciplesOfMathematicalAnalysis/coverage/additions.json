@@ -31025,7 +31025,6 @@
     "summary": "Nonnegative summable jumps at distinct interior points give increasing integrator, endpoints, series formula and tail estimate for continuous integrand.",
     "status": "verified",
     "dependencies": [
-      "P066L038.squeeze_zero",
       "P134L038.theorem_6_8",
       "P137L005.theorem_6_12_d",
       "P137L005.theorem_6_12_e",
@@ -31728,11 +31727,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Moving integral of sine squared phase. Decay, leading term, remainder, limit extrema and convergence of improper integral.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch06.helper_fresnel",
+      "P149L025.exercise_6_13_window"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_13",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.QuadraticPhase",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FresnelWindowDecay",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+    "formal_statement": "theorem exercise_6_13 (hx : 0 < x) : |FresnelWindow x| < 1/x"
   },
   {
     "id": "P149L047.exercise_6_14",
@@ -31749,11 +31752,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Moving integral of sine exponential phase, bound and first-order asymptotic with remainder.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch06.helper_phase_estimate",
+      "support.ch06.helper_phase_error",
+      "P129L014.definition_6_1_value",
+      "P149L047.exercise_6_14_window"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_14",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ExponentialPhase",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ExponentialPhaseDecayAndRemainder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ExponentialWindow.lean",
+    "formal_statement": "theorem exercise_6_14 (x : ℝ) : exp x * |ExponentialSineWindow x| < 2 ∧ |exp x * ExponentialSineWindow x - (cos (exp x) - exp (-1)*cos (exp (x+1)))| < 3*exp (-x)"
   },
   {
     "id": "P150L011.exercise_6_15",
@@ -31770,11 +31779,23 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Normalized differentiable function with zero endpoints. Weighted derivative integral and strict product inequality.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P128L011.exercise_5_26",
+      "P134L038.theorem_6_8",
+      "P137L005.theorem_6_12",
+      "P147L016.exercise_6_2",
+      "P137L005.theorem_6_12_scale",
+      "support.ch06.helper_zero_samples",
+      "support.ch06.helper_integral_nonneg",
+      "support.ch06.helper_integrate_sum",
+      "P131L003.definition_6_2_value",
+      "P129L014.definition_6_1_value"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_15",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StrictUncertainty",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StrictIntegralUncertaintyInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Uncertainty.lean",
+    "formal_statement": "theorem exercise_6_15 (h : a < b) (D : ∀ t ∈ Icc a b, HasDerivWithinAt f (g t) (Icc a b) t) (G : ContinuousOn g (Icc a b)) (A : f a = 0) (B : f b = 0) (N : RiemannIntegral (fun t => f t^2) a b = 1) : RiemannIntegral (fun t => t*f t*g t) a b = -1/2 ∧ 1/4 < RiemannIntegral (fun t => g t^2) a b * RiemannIntegral (fun t => t^2*f t^2) a b"
   },
   {
     "id": "P150L021.exercise_6_16",
@@ -31791,11 +31812,23 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Zeta as integral involving floor and fractional part. Remainder integral converges for positive exponents.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P137L005.theorem_6_12",
+      "P143L024.theorem_6_21",
+      "P150L021.exercise_6_16_floor",
+      "P150L021.exercise_6_16_fraction",
+      "P150L021.exercise_6_16_convergence",
+      "support.ch06.helper_zeta_proper",
+      "support.ch06.helper_zeta_partial",
+      "P129L014.definition_6_1_value",
+      "P147L058.exercise_6_8_infinite",
+      "P150L021.exercise_6_16_zeta"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_16",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaIntegrals",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaFloorAndFractionalIntegralFormulas",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+    "formal_statement": "theorem exercise_6_16 (hs : 1 < s) : HasImproperIntegralAtInfinity (ZetaFloorDensity s) 1 (RealZetaSeries s) ∧ HasImproperIntegralAtInfinity (ZetaFractionDensity s) 1 (s/(s-1)-RealZetaSeries s)"
   },
   {
     "id": "P150L040.exercise_6_17",
@@ -31812,11 +31845,31 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Integration by parts for monotone integrator and continuous antiderivative of integrable function.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P117L010.theorem_5_10",
+      "P134L038.theorem_6_8",
+      "P135L019.theorem_6_9",
+      "P138L031.theorem_6_13",
+      "support.ch06.helper_compare",
+      "support.ch06.helper_telescoping",
+      "support.ch06.helper_extrema",
+      "support.ch06.helper_pair",
+      "support.ch06.helper_add_sum",
+      "P131L003.definition_6_2",
+      "P129L014.definition_6_1_sup",
+      "P129L014.definition_6_1_inf",
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "P131L003.definition_6_2_value",
+      "P129L014.definition_6_1_ordinary",
+      "P129L014.definition_6_1_value",
+      "support.ch06.helper_sum"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_17",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StieltjesParts",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrationByPartsForMonotoneIntegrator",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/StieltjesParts.lean",
+    "formal_statement": "theorem exercise_6_17 {G : ℝ → ℝ} (A : MonotoneOn α (Icc a b)) (C : ContinuousOn G (Icc a b)) (H : RiemannIntegrable g a b) (D : ∀ t ∈ Ioo a b, HasDerivAt G (g t) t) : RiemannIntegrable (fun t => α t*g t) a b ∧ RSIntegrable G α a b ∧ RiemannIntegral (fun t => α t*g t) a b = G b*α b-G a*α a-RSIntegral G α a b"
   },
   {
     "id": "P150L050.exercise_6_18",
@@ -31833,11 +31886,23 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Three circle traversals with common image and lengths two pi, four pi and infinite.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P145L015.definition_6_26_polygon",
+      "support.ch06.helper_cons",
+      "support.ch06.helper_circle",
+      "support.ch06.helper_angle_continuous",
+      "support.ch06.helper_node",
+      "support.ch06.helper_peak",
+      "support.ch06.helper_chord_lower",
+      "P145L015.definition_6_26",
+      "P145L015.definition_6_26_rectifiable",
+      "P150L050.exercise_6_18_phase"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_18",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CircleParametrizations",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuousCurveWithUnboundedPolygonalLength",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/InfiniteLength.lean",
+    "formal_statement": "theorem exercise_6_18 : ParametrizedCurve (CirclePoint ∘ OscillatingAngle) 0 (2*π) ∧ ¬Rectifiable (CirclePoint ∘ OscillatingAngle) 0 (2*π)"
   },
   {
     "id": "P151L003.exercise_6_19",
@@ -31854,11 +31919,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Endpoint-preserving continuous bijective reparametrization preserves arcs, closure, rectifiability and length.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P145L015.definition_6_26_closed",
+      "P145L015.definition_6_26_rectifiable",
+      "support.ch06.helper_ranges",
+      "P145L015.definition_6_26",
+      "P145L015.definition_6_26_arc",
+      "P145L015.definition_6_26_polygon",
+      "P145L015.definition_6_26_length"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_19",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.Reparametrization",
-    "lean_file": null
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuousBijectiveReparametrizationPreservesLength",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Reparametrization.lean",
+    "formal_statement": "theorem exercise_6_19 {E : Type*} [NormedAddCommGroup E] {γ : ℝ → E} {φ : ℝ → ℝ} {d : ℝ} (H : ParametrizedCurve γ a b) (l : c ≤ d) (C : ContinuousOn φ (Icc c d)) (B : BijOn φ (Icc c d) (Icc a b)) (e : φ c = a) : ParametrizedCurve (γ ∘ φ) c d ∧ (SimpleArc (γ ∘ φ) c d ↔ SimpleArc γ a b) ∧ (ClosedCurve (γ ∘ φ) c d ↔ ClosedCurve γ a b) ∧ (Rectifiable (γ ∘ φ) c d ↔ Rectifiable γ a b) ∧ CurveLength (γ ∘ φ) c d = CurveLength γ a b"
   },
   {
     "id": "P129L014.definition_6_1_sup",
@@ -34333,5 +34407,306 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegralMinkowski",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/QuadraticNorm.lean",
     "formal_statement": "theorem exercise_6_11_minkowski (H : RSIntegrable f α a b) (K : RSIntegrable g α a b) : QuadraticSeminorm (fun t => f t+g t) α a b ≤ QuadraticSeminorm f α a b + QuadraticSeminorm g α a b"
+  },
+  {
+    "id": "P149L025.exercise_6_13_window",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 149,
+      "printed_page": "140",
+      "line_start": 25,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 6 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Moving integral of sine squared phase. Decay, leading term, remainder, limit extrema and convergence of improper integral.",
+    "status": "verified",
+    "dependencies": [
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_13_window",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FresnelWindow",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+    "formal_statement": "def exercise_6_13_window (x : ℝ) := RiemannIntegral (fun t => sin (t^2)) x (x+1)"
+  },
+  {
+    "id": "P149L025.exercise_6_13_error",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 149,
+      "printed_page": "140",
+      "line_start": 25,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 6 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Moving integral of sine squared phase. Decay, leading term, remainder, limit extrema and convergence of improper integral.",
+    "status": "verified",
+    "dependencies": [
+      "P149L025.exercise_6_13",
+      "support.ch06.helper_phase_error",
+      "support.ch06.helper_fresnel",
+      "P129L014.definition_6_1_value",
+      "P149L025.exercise_6_13_window"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_13_error",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FresnelFirstOrderRemainder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+    "formal_statement": "theorem exercise_6_13_error (hx : 0 < x) : |2*x*FresnelWindow x - (cos (x^2)-cos ((x+1)^2))| < 5/x"
+  },
+  {
+    "id": "P149L025.exercise_6_13_convergence",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 149,
+      "printed_page": "140",
+      "line_start": 25,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 6 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Moving integral of sine squared phase. Decay, leading term, remainder, limit extrema and convergence of improper integral.",
+    "status": "verified",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P137L005.theorem_6_12_c",
+      "support.ch06.helper_fresnel",
+      "P129L014.definition_6_1_ordinary",
+      "P129L014.definition_6_1_value",
+      "P147L058.exercise_6_8_infinite"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_13_convergence",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ConvergenceOfFresnelSineIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+    "formal_statement": "theorem exercise_6_13_convergence : ∃ L, HasImproperIntegralAtInfinity (fun t => sin (t^2)) 0 L"
+  },
+  {
+    "id": "P149L025.exercise_6_13_limits",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 149,
+      "printed_page": "140",
+      "line_start": 25,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 6 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Moving integral of sine squared phase. Decay, leading term, remainder, limit extrema and convergence of improper integral.",
+    "status": "verified",
+    "dependencies": [
+      "P149L025.exercise_6_13",
+      "support.ch06.helper_phase_sequence",
+      "P149L025.exercise_6_13_window"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_13_limits",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ScaledFresnelUpperAndLowerLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/PhaseLimits.lean",
+    "formal_statement": "theorem exercise_6_13_limits : limsup (fun x => x*FresnelWindow x) atTop = 1 ∧ liminf (fun x => x*FresnelWindow x) atTop = -1"
+  },
+  {
+    "id": "P149L047.exercise_6_14_window",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 149,
+      "printed_page": "140",
+      "line_start": 47,
+      "line_end": 57
+    },
+    "original_identifier": "exercise 6 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Moving integral of sine exponential phase, bound and first-order asymptotic with remainder.",
+    "status": "verified",
+    "dependencies": [
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_14_window",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ExponentialSineWindow",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ExponentialWindow.lean",
+    "formal_statement": "def exercise_6_14_window (x : ℝ) := RiemannIntegral (fun t => sin (exp t)) x (x+1)"
+  },
+  {
+    "id": "P150L021.exercise_6_16_zeta",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 150,
+      "printed_page": "141",
+      "line_start": 21,
+      "line_end": 39
+    },
+    "original_identifier": "exercise 6 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Zeta as integral involving floor and fractional part. Remainder integral converges for positive exponents.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_16_zeta",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.RealZetaSeries",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+    "formal_statement": "def exercise_6_16_zeta (s : ℝ) := ∑' n : ℕ, ((n:ℝ)+1)^(-s)"
+  },
+  {
+    "id": "P150L021.exercise_6_16_floor",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 150,
+      "printed_page": "141",
+      "line_start": 21,
+      "line_end": 39
+    },
+    "original_identifier": "exercise 6 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Zeta as integral involving floor and fractional part. Remainder integral converges for positive exponents.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_16_floor",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaFloorDensity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+    "formal_statement": "def exercise_6_16_floor (s t : ℝ) := (⌊t⌋:ℝ)*(s*t^(-s-1))"
+  },
+  {
+    "id": "P150L021.exercise_6_16_fraction",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 150,
+      "printed_page": "141",
+      "line_start": 21,
+      "line_end": 39
+    },
+    "original_identifier": "exercise 6 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Zeta as integral involving floor and fractional part. Remainder integral converges for positive exponents.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_16_fraction",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaFractionDensity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+    "formal_statement": "def exercise_6_16_fraction (s t : ℝ) := (t-(⌊t⌋:ℝ))*(s*t^(-s-1))"
+  },
+  {
+    "id": "P150L021.exercise_6_16_convergence",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 150,
+      "printed_page": "141",
+      "line_start": 21,
+      "line_end": 39
+    },
+    "original_identifier": "exercise 6 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Zeta as integral involving floor and fractional part. Remainder integral converges for positive exponents.",
+    "status": "verified",
+    "dependencies": [
+      "P143L024.theorem_6_21",
+      "P150L021.exercise_6_16_fraction",
+      "support.ch06.helper_dominated_infinite",
+      "support.ch06.helper_zeta_proper",
+      "P147L058.exercise_6_8_infinite"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_16_convergence",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FractionalRemainderConvergesForPositiveExponents",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+    "formal_statement": "theorem exercise_6_16_convergence (hs : 0 < s) : ∃ L, HasImproperIntegralAtInfinity (ZetaFractionDensity s) 1 L"
+  },
+  {
+    "id": "P150L050.exercise_6_18_phase",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 150,
+      "printed_page": "141",
+      "line_start": 50,
+      "line_end": 54
+    },
+    "original_identifier": "exercise 6 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Three circle traversals with common image and lengths two pi, four pi and infinite.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_18_phase",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.OscillatingAngle",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+    "formal_statement": "def exercise_6_18_phase (t : ℝ) := 2*π*(t*sin (1/t))"
+  },
+  {
+    "id": "P150L050.exercise_6_18_range",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 150,
+      "printed_page": "141",
+      "line_start": 50,
+      "line_end": 54
+    },
+    "original_identifier": "exercise 6 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Three circle traversals with common image and lengths two pi, four pi and infinite.",
+    "status": "verified",
+    "dependencies": [
+      "P150L050.exercise_6_18_phase",
+      "support.ch06.helper_circle_range",
+      "support.ch06.helper_angle_continuous",
+      "support.ch06.helper_circle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_18_range",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ThreeParametrizationsOfTheUnitCircle",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+    "formal_statement": "theorem exercise_6_18_range : CirclePoint '' Icc 0 (2*π) = Metric.sphere (0:ℂ) 1 ∧ (fun t : ℝ => CirclePoint (2*t)) '' Icc 0 (2*π) = Metric.sphere (0:ℂ) 1 ∧ (CirclePoint ∘ OscillatingAngle) '' Icc 0 (2*π) = Metric.sphere (0:ℂ) 1"
+  },
+  {
+    "id": "P150L050.exercise_6_18_lengths",
+    "kind": "claim",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 150,
+      "printed_page": "141",
+      "line_start": 50,
+      "line_end": 54
+    },
+    "original_identifier": "exercise 6 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Three circle traversals with common image and lengths two pi, four pi and infinite.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch06.helper_circle_length",
+      "P145L015.definition_6_26_rectifiable",
+      "P145L015.definition_6_26_length",
+      "support.ch06.helper_circle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_18_lengths",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LengthsOfSingleAndDoubleTraversals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+    "formal_statement": "theorem exercise_6_18_lengths : Rectifiable CirclePoint 0 (2*π) ∧ CurveLength CirclePoint 0 (2*π) = 2*π ∧ Rectifiable (fun t => CirclePoint (2*t)) 0 (2*π) ∧ CurveLength (fun t => CirclePoint (2*t)) 0 (2*π) = 4*π"
   }
 ]

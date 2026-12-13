@@ -5093,5 +5093,230 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Approximation.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.PiecewiseLinearQuadraticError",
     "purpose": "Piecewise Linear Quadratic Error. Formal statement: theorem helper_interpolation_error (H : RSIntegrable f α a b) (B : ∀ t ∈ Icc a b, |f t| ≤ M) (P : List ℝ) : ∃ u : ℝ → ℝ, Continuous u ∧ u a = f a ∧ u b = f b ∧ ∀ g : ℝ → ℝ, Continuous g → EqOn g u (Icc a b) → RSIntegral (fun t => (f t-g t)^2) α a b ≤ 2*M*Gap f α a b P"
+  },
+  {
+    "id": "support.ch06.helper_integrate_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P137L005.theorem_6_12",
+      "P143L024.theorem_6_21",
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_integrate_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Oscillation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrateSumByPrimitive",
+    "purpose": "Integrate Sum By Primitive. Formal statement: theorem helper_integrate_sum (h : a ≤ b) (C : ContinuousOn f (Icc a b)) (K : ContinuousOn g (Icc a b)) (L : ContinuousOn F (Icc a b)) (D : ∀ t ∈ Ioo a b, HasDerivAt F (f t + g t) t) : RiemannIntegral f a b + RiemannIntegral g a b = F b - F a"
+  },
+  {
+    "id": "support.ch06.helper_strict_cos",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P147L016.exercise_6_2",
+      "P138L031.theorem_6_13_abs",
+      "support.ch06.helper_sub_integral",
+      "support.ch06.helper_integral_nonneg",
+      "P131L003.definition_6_2_value",
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_strict_cos",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Oscillation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StrictOscillatoryComparison",
+    "purpose": "Strict Oscillatory Comparison. Formal statement: theorem helper_strict_cos (h : a < b) (C : ContinuousOn F (Icc a b)) (K : ContinuousOn B (Icc a b)) (p : ∀ t ∈ Icc a b, 0 < B t) (D : ∀ t ∈ Ioo a b, ∃ d : ℝ, d ≠ 0 ∧ HasDerivAt F d t) : |RiemannIntegral (fun t => cos (F t)*B t) a b| < RiemannIntegral B a b"
+  },
+  {
+    "id": "support.ch06.helper_phase_estimate",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P143L024.theorem_6_21",
+      "support.ch06.helper_integrate_sum",
+      "support.ch06.helper_strict_cos",
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_phase_estimate",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Oscillation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SineIntegralWithDecreasingReciprocalFrequency",
+    "purpose": "Sine Integral With Decreasing Reciprocal Frequency. Formal statement: theorem helper_phase_estimate (h : a < b) (C : ContinuousOn F (Icc a b)) (L : ContinuousOn A (Icc a b)) (K : ContinuousOn B (Icc a b)) (p : ∀ t ∈ Icc a b, 0 < B t) (q : ∀ t ∈ Icc a b, 0 < A t) (D : ∀ t ∈ Ioo a b, HasDerivAt F (1/A t) t) (E : ∀ t ∈ Ioo a b, HasDerivAt A (-B t) t) : |RiemannIntegral (fun t => sin (F t)) a b| < 2*A a ∧ RiemannIntegral (fun t => sin (F t)) a b + RiemannIntegral (fun t => cos (F t)*B t) a b = cos (F a)*A a - cos (F b)*A b"
+  },
+  {
+    "id": "support.ch06.helper_phase_error",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P143L024.theorem_6_21",
+      "P137L005.theorem_6_12_b",
+      "P138L031.theorem_6_13_abs",
+      "support.ch06.helper_integrate_sum",
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_phase_error",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Oscillation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SecondIntegrationOscillatoryError",
+    "purpose": "Second Integration Oscillatory Error. Formal statement: theorem helper_phase_error (h : a ≤ b) (C : ContinuousOn F (Icc a b)) (L : ContinuousOn A (Icc a b)) (K : ContinuousOn B (Icc a b)) (U : ContinuousOn f (Icc a b)) (p : ∀ t ∈ Icc a b, 0 ≤ B t) (q : ∀ t ∈ Icc a b, 0 ≤ A t) (D : ∀ t ∈ Ioo a b, HasDerivAt (fun s => sin (F s)*A s) (cos (F t)*f t + -(sin (F t)*B t)) t) (E : ∀ t ∈ Ioo a b, HasDerivAt A (-B t) t) : |RiemannIntegral (fun t => cos (F t)*f t) a b| ≤ 2*A a"
+  },
+  {
+    "id": "support.ch06.helper_frequency",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_frequency",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.QuadraticReciprocalFrequencyDerivative",
+    "purpose": "Quadratic Reciprocal Frequency Derivative. Formal statement: theorem helper_frequency (hx : 0 < x) : HasDerivAt (fun t : ℝ => 1/(2*t)) (-(1/(2*x^2))) x"
+  },
+  {
+    "id": "support.ch06.helper_fresnel",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_phase_estimate",
+      "support.ch06.helper_frequency",
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_fresnel",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.QuadraticPhaseIntegrationByParts",
+    "purpose": "Quadratic Phase Integration By Parts. Formal statement: theorem helper_fresnel (hx : 0 < x) (h : x < b) : |RiemannIntegral (fun t => sin (t^2)) x b| < 2*(1/(2*x)) ∧ RiemannIntegral (fun t => sin (t^2)) x b + RiemannIntegral (fun t => cos (t^2)*(1/(2*t^2))) x b = cos (x^2)*(1/(2*x))-cos (b^2)*(1/(2*b))"
+  },
+  {
+    "id": "support.ch06.helper_phase_sequence",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P149L025.exercise_6_13_error",
+      "P149L025.exercise_6_13_window"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_phase_sequence",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/PhaseLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.QuadraticPhaseLimitSequence",
+    "purpose": "Quadratic Phase Limit Sequence. Formal statement: theorem helper_phase_sequence (ha : 0 ≤ a) : ∃ u : ℕ → ℝ, Tendsto u atTop atTop ∧ Tendsto (fun n => u n * FresnelWindow (u n)) atTop (𝓝 (cos a))"
+  },
+  {
+    "id": "support.ch06.helper_zeta_proper",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P135L019.theorem_6_9",
+      "P138L031.theorem_6_13",
+      "support.ch06.helper_sub_integral",
+      "P129L014.definition_6_1_ordinary",
+      "P150L021.exercise_6_16_floor",
+      "P150L021.exercise_6_16_fraction"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_zeta_proper",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaProperTruncations",
+    "purpose": "Zeta Proper Truncations. Formal statement: theorem helper_zeta_proper (s : ℝ) (h : 1 ≤ a) (l : a ≤ b) : RiemannIntegrable (fun t => s*t^(-s-1)) a b ∧ RiemannIntegrable (ZetaFloorDensity s) a b ∧ RiemannIntegrable (ZetaFractionDensity s) a b"
+  },
+  {
+    "id": "support.ch06.helper_zeta_partial",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P143L024.theorem_6_21",
+      "P137L005.theorem_6_12_c",
+      "P150L021.exercise_6_16_floor",
+      "support.ch06.helper_singleton",
+      "support.ch06.helper_zeta_proper",
+      "P129L014.definition_6_1_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_zeta_partial",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaIntegralAtIntegerCutoffs",
+    "purpose": "Zeta Integral At Integer Cutoffs. Formal statement: theorem helper_zeta_partial (s : ℝ) (n : ℕ) : RiemannIntegral (ZetaFloorDensity s) 1 (n+1) = (∑ k ∈ Finset.range n, ((k:ℝ)+1)^(-s)) - (n:ℝ)*((n:ℝ)+1)^(-s)"
+  },
+  {
+    "id": "support.ch06.helper_circle",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_circle",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CirclePoint",
+    "purpose": "Circle Point. Formal statement: def helper_circle (t : ℝ) := Complex.exp (t*Complex.I)"
+  },
+  {
+    "id": "support.ch06.helper_circle_range",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_circle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_circle_range",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CircleImageFromOneTurn",
+    "purpose": "Circle Image From One Turn. Formal statement: theorem helper_circle_range (F : ℝ → ℝ) (C : ContinuousOn F (Icc 0 (2*π))) (u v : ℝ) (hu : 0 ≤ u) (l : u ≤ v) (hv : v ≤ 2*π) (h : F u+2*π ≤ F v) : (CirclePoint ∘ F) '' Icc 0 (2*π) = Metric.sphere (0:ℂ) 1"
+  },
+  {
+    "id": "support.ch06.helper_angle_continuous",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P150L050.exercise_6_18_phase"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_angle_continuous",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuityAtOscillatingEndpoint",
+    "purpose": "Continuity At Oscillating Endpoint. Formal statement: theorem helper_angle_continuous : Continuous OscillatingAngle"
+  },
+  {
+    "id": "support.ch06.helper_circle_length",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P146L003.theorem_6_27",
+      "support.ch06.helper_constant",
+      "support.ch06.helper_circle",
+      "P145L015.definition_6_26_rectifiable",
+      "P145L015.definition_6_26_length"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_circle_length",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ConstantSpeedCircleLength",
+    "purpose": "Constant Speed Circle Length. Formal statement: theorem helper_circle_length (m : ℝ) (p : 0 ≤ m) : Rectifiable (fun t => CirclePoint (m*t)) 0 (2*π) ∧ CurveLength (fun t => CirclePoint (m*t)) 0 (2*π) = m*(2*π)"
+  },
+  {
+    "id": "support.ch06.helper_node",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_node",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/InfiniteLength.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.OscillationZero",
+    "purpose": "Oscillation Zero. Formal statement: def helper_node (n : ℕ) := 1/(((n:ℝ)+1)*(2*π))"
+  },
+  {
+    "id": "support.ch06.helper_peak",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P150L050.exercise_6_18_phase",
+      "support.ch06.helper_circle",
+      "support.ch06.helper_node"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_peak",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/InfiniteLength.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.HarmonicLowerBoundForPeakChord",
+    "purpose": "Harmonic Lower Bound For Peak Chord. Formal statement: theorem helper_peak (n : ℕ) : ∃ t ∈ Ioo (OscillationZero (n+1)) (OscillationZero n), 1/((n:ℝ)+1) ≤ π * ‖(CirclePoint ∘ OscillatingAngle) (OscillationZero n) - (CirclePoint ∘ OscillatingAngle) t‖"
+  },
+  {
+    "id": "support.ch06.helper_chord_lower",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P145L015.definition_6_26_refine",
+      "P145L015.definition_6_26_polygon"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_chord_lower",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/InfiniteLength.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ChordBelowPolygonalLength",
+    "purpose": "Chord Below Polygonal Length. Formal statement: theorem helper_chord_lower (γ : ℝ → ℂ) (a b : ℝ) (P : List ℝ) : ‖γ b-γ a‖ ≤ PolygonalLength γ a b P"
   }
 ]

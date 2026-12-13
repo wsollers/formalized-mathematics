@@ -141932,7 +141932,6 @@
       "summary": "Nonnegative summable jumps at distinct interior points give increasing integrator, endpoints, series formula and tail estimate for continuous integrand.",
       "status": "verified",
       "dependencies": [
-        "P066L038.squeeze_zero",
         "P134L038.theorem_6_8",
         "P137L005.theorem_6_12_d",
         "P137L005.theorem_6_12_e",
@@ -144139,11 +144138,122 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Moving integral of sine squared phase. Decay, leading term, remainder, limit extrema and convergence of improper integral.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch06.helper_fresnel",
+        "P149L025.exercise_6_13_window"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_13",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.QuadraticPhase",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FresnelWindowDecay",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+      "formal_statement": "theorem exercise_6_13 (hx : 0 < x) : |FresnelWindow x| < 1/x"
+    },
+    {
+      "id": "P149L025.exercise_6_13_convergence",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 149,
+        "printed_page": "140",
+        "line_start": 25,
+        "line_end": 46
+      },
+      "original_identifier": "exercise 6 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Moving integral of sine squared phase. Decay, leading term, remainder, limit extrema and convergence of improper integral.",
+      "status": "verified",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P137L005.theorem_6_12_c",
+        "support.ch06.helper_fresnel",
+        "P129L014.definition_6_1_ordinary",
+        "P129L014.definition_6_1_value",
+        "P147L058.exercise_6_8_infinite"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_13_convergence",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ConvergenceOfFresnelSineIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+      "formal_statement": "theorem exercise_6_13_convergence : \u2203 L, HasImproperIntegralAtInfinity (fun t => sin (t^2)) 0 L"
+    },
+    {
+      "id": "P149L025.exercise_6_13_error",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 149,
+        "printed_page": "140",
+        "line_start": 25,
+        "line_end": 46
+      },
+      "original_identifier": "exercise 6 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Moving integral of sine squared phase. Decay, leading term, remainder, limit extrema and convergence of improper integral.",
+      "status": "verified",
+      "dependencies": [
+        "P149L025.exercise_6_13",
+        "support.ch06.helper_phase_error",
+        "support.ch06.helper_fresnel",
+        "P129L014.definition_6_1_value",
+        "P149L025.exercise_6_13_window"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_13_error",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FresnelFirstOrderRemainder",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+      "formal_statement": "theorem exercise_6_13_error (hx : 0 < x) : |2*x*FresnelWindow x - (cos (x^2)-cos ((x+1)^2))| < 5/x"
+    },
+    {
+      "id": "P149L025.exercise_6_13_limits",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 149,
+        "printed_page": "140",
+        "line_start": 25,
+        "line_end": 46
+      },
+      "original_identifier": "exercise 6 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Moving integral of sine squared phase. Decay, leading term, remainder, limit extrema and convergence of improper integral.",
+      "status": "verified",
+      "dependencies": [
+        "P149L025.exercise_6_13",
+        "support.ch06.helper_phase_sequence",
+        "P149L025.exercise_6_13_window"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_13_limits",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ScaledFresnelUpperAndLowerLimits",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/PhaseLimits.lean",
+      "formal_statement": "theorem exercise_6_13_limits : limsup (fun x => x*FresnelWindow x) atTop = 1 \u2227 liminf (fun x => x*FresnelWindow x) atTop = -1"
+    },
+    {
+      "id": "P149L025.exercise_6_13_window",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 149,
+        "printed_page": "140",
+        "line_start": 25,
+        "line_end": 46
+      },
+      "original_identifier": "exercise 6 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Moving integral of sine squared phase. Decay, leading term, remainder, limit extrema and convergence of improper integral.",
+      "status": "verified",
+      "dependencies": [
+        "P129L014.definition_6_1_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_13_window",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FresnelWindow",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+      "formal_statement": "def exercise_6_13_window (x : \u211d) := RiemannIntegral (fun t => sin (t^2)) x (x+1)"
     },
     {
       "id": "P149L047.exercise_6_14",
@@ -144160,11 +144270,41 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Moving integral of sine exponential phase, bound and first-order asymptotic with remainder.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch06.helper_phase_estimate",
+        "support.ch06.helper_phase_error",
+        "P129L014.definition_6_1_value",
+        "P149L047.exercise_6_14_window"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_14",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ExponentialPhase",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ExponentialPhaseDecayAndRemainder",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ExponentialWindow.lean",
+      "formal_statement": "theorem exercise_6_14 (x : \u211d) : exp x * |ExponentialSineWindow x| < 2 \u2227 |exp x * ExponentialSineWindow x - (cos (exp x) - exp (-1)*cos (exp (x+1)))| < 3*exp (-x)"
+    },
+    {
+      "id": "P149L047.exercise_6_14_window",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 149,
+        "printed_page": "140",
+        "line_start": 47,
+        "line_end": 57
+      },
+      "original_identifier": "exercise 6 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Moving integral of sine exponential phase, bound and first-order asymptotic with remainder.",
+      "status": "verified",
+      "dependencies": [
+        "P129L014.definition_6_1_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_14_window",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ExponentialSineWindow",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/ExponentialWindow.lean",
+      "formal_statement": "def exercise_6_14_window (x : \u211d) := RiemannIntegral (fun t => sin (exp t)) x (x+1)"
     },
     {
       "id": "P150L011.exercise_6_15",
@@ -144181,11 +144321,23 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Normalized differentiable function with zero endpoints. Weighted derivative integral and strict product inequality.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P128L011.exercise_5_26",
+        "P134L038.theorem_6_8",
+        "P137L005.theorem_6_12",
+        "P147L016.exercise_6_2",
+        "P137L005.theorem_6_12_scale",
+        "support.ch06.helper_zero_samples",
+        "support.ch06.helper_integral_nonneg",
+        "support.ch06.helper_integrate_sum",
+        "P131L003.definition_6_2_value",
+        "P129L014.definition_6_1_value"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_15",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StrictUncertainty",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StrictIntegralUncertaintyInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Uncertainty.lean",
+      "formal_statement": "theorem exercise_6_15 (h : a < b) (D : \u2200 t \u2208 Icc a b, HasDerivWithinAt f (g t) (Icc a b) t) (G : ContinuousOn g (Icc a b)) (A : f a = 0) (B : f b = 0) (N : RiemannIntegral (fun t => f t^2) a b = 1) : RiemannIntegral (fun t => t*f t*g t) a b = -1/2 \u2227 1/4 < RiemannIntegral (fun t => g t^2) a b * RiemannIntegral (fun t => t^2*f t^2) a b"
     },
     {
       "id": "P150L021.exercise_6_16",
@@ -144202,11 +144354,117 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Zeta as integral involving floor and fractional part. Remainder integral converges for positive exponents.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P137L005.theorem_6_12",
+        "P143L024.theorem_6_21",
+        "P150L021.exercise_6_16_floor",
+        "P150L021.exercise_6_16_fraction",
+        "P150L021.exercise_6_16_convergence",
+        "support.ch06.helper_zeta_proper",
+        "support.ch06.helper_zeta_partial",
+        "P129L014.definition_6_1_value",
+        "P147L058.exercise_6_8_infinite",
+        "P150L021.exercise_6_16_zeta"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_16",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaIntegrals",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaFloorAndFractionalIntegralFormulas",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+      "formal_statement": "theorem exercise_6_16 (hs : 1 < s) : HasImproperIntegralAtInfinity (ZetaFloorDensity s) 1 (RealZetaSeries s) \u2227 HasImproperIntegralAtInfinity (ZetaFractionDensity s) 1 (s/(s-1)-RealZetaSeries s)"
+    },
+    {
+      "id": "P150L021.exercise_6_16_convergence",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 150,
+        "printed_page": "141",
+        "line_start": 21,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 6 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Zeta as integral involving floor and fractional part. Remainder integral converges for positive exponents.",
+      "status": "verified",
+      "dependencies": [
+        "P143L024.theorem_6_21",
+        "P150L021.exercise_6_16_fraction",
+        "support.ch06.helper_dominated_infinite",
+        "support.ch06.helper_zeta_proper",
+        "P147L058.exercise_6_8_infinite"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_16_convergence",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.FractionalRemainderConvergesForPositiveExponents",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+      "formal_statement": "theorem exercise_6_16_convergence (hs : 0 < s) : \u2203 L, HasImproperIntegralAtInfinity (ZetaFractionDensity s) 1 L"
+    },
+    {
+      "id": "P150L021.exercise_6_16_floor",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 150,
+        "printed_page": "141",
+        "line_start": 21,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 6 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Zeta as integral involving floor and fractional part. Remainder integral converges for positive exponents.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_16_floor",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaFloorDensity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+      "formal_statement": "def exercise_6_16_floor (s t : \u211d) := (\u230at\u230b:\u211d)*(s*t^(-s-1))"
+    },
+    {
+      "id": "P150L021.exercise_6_16_fraction",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 150,
+        "printed_page": "141",
+        "line_start": 21,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 6 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Zeta as integral involving floor and fractional part. Remainder integral converges for positive exponents.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_16_fraction",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaFractionDensity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+      "formal_statement": "def exercise_6_16_fraction (s t : \u211d) := (t-(\u230at\u230b:\u211d))*(s*t^(-s-1))"
+    },
+    {
+      "id": "P150L021.exercise_6_16_zeta",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 150,
+        "printed_page": "141",
+        "line_start": 21,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 6 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Zeta as integral involving floor and fractional part. Remainder integral converges for positive exponents.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_16_zeta",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.RealZetaSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+      "formal_statement": "def exercise_6_16_zeta (s : \u211d) := \u2211' n : \u2115, ((n:\u211d)+1)^(-s)"
     },
     {
       "id": "P150L040.exercise_6_17",
@@ -144223,11 +144481,31 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Integration by parts for monotone integrator and continuous antiderivative of integrable function.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P117L010.theorem_5_10",
+        "P134L038.theorem_6_8",
+        "P135L019.theorem_6_9",
+        "P138L031.theorem_6_13",
+        "support.ch06.helper_compare",
+        "support.ch06.helper_telescoping",
+        "support.ch06.helper_extrema",
+        "support.ch06.helper_pair",
+        "support.ch06.helper_add_sum",
+        "P131L003.definition_6_2",
+        "P129L014.definition_6_1_sup",
+        "P129L014.definition_6_1_inf",
+        "P131L003.definition_6_2_upper",
+        "P131L003.definition_6_2_lower",
+        "P131L003.definition_6_2_value",
+        "P129L014.definition_6_1_ordinary",
+        "P129L014.definition_6_1_value",
+        "support.ch06.helper_sum"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_17",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StieltjesParts",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrationByPartsForMonotoneIntegrator",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/StieltjesParts.lean",
+      "formal_statement": "theorem exercise_6_17 {G : \u211d \u2192 \u211d} (A : MonotoneOn \u03b1 (Icc a b)) (C : ContinuousOn G (Icc a b)) (H : RiemannIntegrable g a b) (D : \u2200 t \u2208 Ioo a b, HasDerivAt G (g t) t) : RiemannIntegrable (fun t => \u03b1 t*g t) a b \u2227 RSIntegrable G \u03b1 a b \u2227 RiemannIntegral (fun t => \u03b1 t*g t) a b = G b*\u03b1 b-G a*\u03b1 a-RSIntegral G \u03b1 a b"
     },
     {
       "id": "P150L050.exercise_6_18",
@@ -144244,11 +144522,99 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Three circle traversals with common image and lengths two pi, four pi and infinite.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P145L015.definition_6_26_polygon",
+        "support.ch06.helper_cons",
+        "support.ch06.helper_circle",
+        "support.ch06.helper_angle_continuous",
+        "support.ch06.helper_node",
+        "support.ch06.helper_peak",
+        "support.ch06.helper_chord_lower",
+        "P145L015.definition_6_26",
+        "P145L015.definition_6_26_rectifiable",
+        "P150L050.exercise_6_18_phase"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_18",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CircleParametrizations",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuousCurveWithUnboundedPolygonalLength",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/InfiniteLength.lean",
+      "formal_statement": "theorem exercise_6_18 : ParametrizedCurve (CirclePoint \u2218 OscillatingAngle) 0 (2*\u03c0) \u2227 \u00acRectifiable (CirclePoint \u2218 OscillatingAngle) 0 (2*\u03c0)"
+    },
+    {
+      "id": "P150L050.exercise_6_18_lengths",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 150,
+        "printed_page": "141",
+        "line_start": 50,
+        "line_end": 54
+      },
+      "original_identifier": "exercise 6 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Three circle traversals with common image and lengths two pi, four pi and infinite.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch06.helper_circle_length",
+        "P145L015.definition_6_26_rectifiable",
+        "P145L015.definition_6_26_length",
+        "support.ch06.helper_circle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_18_lengths",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.LengthsOfSingleAndDoubleTraversals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+      "formal_statement": "theorem exercise_6_18_lengths : Rectifiable CirclePoint 0 (2*\u03c0) \u2227 CurveLength CirclePoint 0 (2*\u03c0) = 2*\u03c0 \u2227 Rectifiable (fun t => CirclePoint (2*t)) 0 (2*\u03c0) \u2227 CurveLength (fun t => CirclePoint (2*t)) 0 (2*\u03c0) = 4*\u03c0"
+    },
+    {
+      "id": "P150L050.exercise_6_18_phase",
+      "kind": "definition",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 150,
+        "printed_page": "141",
+        "line_start": 50,
+        "line_end": 54
+      },
+      "original_identifier": "exercise 6 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Three circle traversals with common image and lengths two pi, four pi and infinite.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_18_phase",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.OscillatingAngle",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+      "formal_statement": "def exercise_6_18_phase (t : \u211d) := 2*\u03c0*(t*sin (1/t))"
+    },
+    {
+      "id": "P150L050.exercise_6_18_range",
+      "kind": "claim",
+      "chapter": 6,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 150,
+        "printed_page": "141",
+        "line_start": 50,
+        "line_end": 54
+      },
+      "original_identifier": "exercise 6 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Three circle traversals with common image and lengths two pi, four pi and infinite.",
+      "status": "verified",
+      "dependencies": [
+        "P150L050.exercise_6_18_phase",
+        "support.ch06.helper_circle_range",
+        "support.ch06.helper_angle_continuous",
+        "support.ch06.helper_circle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_18_range",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ThreeParametrizationsOfTheUnitCircle",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+      "formal_statement": "theorem exercise_6_18_range : CirclePoint '' Icc 0 (2*\u03c0) = Metric.sphere (0:\u2102) 1 \u2227 (fun t : \u211d => CirclePoint (2*t)) '' Icc 0 (2*\u03c0) = Metric.sphere (0:\u2102) 1 \u2227 (CirclePoint \u2218 OscillatingAngle) '' Icc 0 (2*\u03c0) = Metric.sphere (0:\u2102) 1"
     },
     {
       "id": "P151L003.exercise_6_19",
@@ -144265,11 +144631,20 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Endpoint-preserving continuous bijective reparametrization preserves arcs, closure, rectifiability and length.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P145L015.definition_6_26_closed",
+        "P145L015.definition_6_26_rectifiable",
+        "support.ch06.helper_ranges",
+        "P145L015.definition_6_26",
+        "P145L015.definition_6_26_arc",
+        "P145L015.definition_6_26_polygon",
+        "P145L015.definition_6_26_length"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.exercise_6_19",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.Reparametrization",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuousBijectiveReparametrizationPreservesLength",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Reparametrization.lean",
+      "formal_statement": "theorem exercise_6_19 {E : Type*} [NormedAddCommGroup E] {\u03b3 : \u211d \u2192 E} {\u03c6 : \u211d \u2192 \u211d} {d : \u211d} (H : ParametrizedCurve \u03b3 a b) (l : c \u2264 d) (C : ContinuousOn \u03c6 (Icc c d)) (B : BijOn \u03c6 (Icc c d) (Icc a b)) (e : \u03c6 c = a) : ParametrizedCurve (\u03b3 \u2218 \u03c6) c d \u2227 (SimpleArc (\u03b3 \u2218 \u03c6) c d \u2194 SimpleArc \u03b3 a b) \u2227 (ClosedCurve (\u03b3 \u2218 \u03c6) c d \u2194 ClosedCurve \u03b3 a b) \u2227 (Rectifiable (\u03b3 \u2218 \u03c6) c d \u2194 Rectifiable \u03b3 a b) \u2227 CurveLength (\u03b3 \u2218 \u03c6) c d = CurveLength \u03b3 a b"
     },
     {
       "id": "P152L001",
@@ -226638,7 +227013,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "095f02c9f3f9a43a9ccbe8b41afacc3b5a091c8349e1c7ca401229532b85c31c",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P129L014.definition_6_1",
         "P129L014.definition_6_1_sup",
@@ -226661,7 +227036,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "f24faffe3c672dde1c7450c87639b057b666e7af1b733c27391ae7e2ee335a52",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P129L014.definition_6_1",
         "P129L014.definition_6_1_sup",
@@ -226693,7 +227068,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "f7dcd96f3cc79d8e6220f69605f9fb5f3b2aa3d8c1afa1b9409cc0c55de09528",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P131L003.definition_6_2",
         "P131L003.definition_6_2_increment",
@@ -226731,7 +227106,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "51551b45e09b5c5439ea4a7eddf635938b06af1cac7685768d723b385dfbeae2",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P131L003.definition_6_2",
         "P132L026.definition_6_3",
@@ -226774,7 +227149,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "078de4717652cc6cf340f61e6104baadd3b4349d4d482c7ce57ea3624ac0f0c3",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P133L003.theorem_6_5",
         "P133L017.theorem_6_6",
@@ -226803,7 +227178,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "f4b5aeda062bb669934ad6dd25947a95103091b83801cd7ff2c925da708a69dd",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P133L017.theorem_6_6",
         "P134L013.theorem_6_7",
@@ -226839,7 +227214,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "71ee1778a65f1176420bcb4a80fd4134be0b9bfed2fec8a1a8307c65c145f277",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P134L038.theorem_6_8",
         "P135L019.theorem_6_9",
@@ -226871,7 +227246,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "589a523b5c7bf7dcdce87cc5551c0463d2479db15cc8110617fbe629a60472bf",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P135L044.theorem_6_10",
         "P136L017.common_jump",
@@ -226911,7 +227286,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "1ce7a9dea23aca71ec19fe8314d7745ab878230648303c1b1a39acc386b7b083",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P137L005.theorem_6_12",
         "P137L005.theorem_6_12_sums",
@@ -226952,7 +227327,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "a60488603f2d99e4ad829a776b0fa88f48d8870f114ffc242866915e1e0e311a",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P137L005.theorem_6_12",
         "P138L031.theorem_6_13",
@@ -226995,7 +227370,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "3b640368e770b5a98ba9b526cc20cc8f4c9dc7ae17b4a5cb7cdcda91b20cbbf8",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P139L003.theorem_6_15",
         "P139L016.theorem_6_16",
@@ -227028,7 +227403,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "0c3113e3374b18f4bfb8f6e67e3b9b4e0e6586ba4350265c96ea0015abd6fe9c",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P139L016.theorem_6_16",
         "P140L011.theorem_6_17",
@@ -227059,7 +227434,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "78a10cd1b689b2ed385c0836a6ad86c1658886132e0028b16bcb850bbecb5bbf",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P140L011.theorem_6_17",
         "P141L016.remark_6_18",
@@ -227095,7 +227470,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "880bf5dc9dd3408a1f6a3b1c66add1e633fdae254beab3684ed31bc5c1245ca6",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P141L048.theorem_6_19",
         "P142L037.theorem_6_20",
@@ -227133,7 +227508,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "3ea945628eea353374ec8f21af88f7206185c3778281c5da964b179c874ef1a2",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P142L037.theorem_6_20",
         "P143L024.theorem_6_21",
@@ -227168,7 +227543,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "a9dfe1e6f37594e7198f16062f002b7471f2b69a2cb85395a9d0576f647bd5ce",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P144L005.definition_6_23",
         "P144L014.vector_rules",
@@ -227205,7 +227580,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "d7ecde7e2d0fd57026775f3252a170ad86b24431dc8f642bfdf075a5435915af",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P144L026.theorem_6_25",
         "P145L015.definition_6_26",
@@ -227241,7 +227616,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "c7c777c1f16bfb8a190369611369b01c12f95aeb3f5dd778fa2dc4c4d5a9ad93",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P146L003.theorem_6_27",
         "P146L003.theorem_6_27_chord",
@@ -227280,7 +227655,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "c4cdfcfc9d59e283d60ef93b95f1bfa6373c36f2e19fd00f6f8d99064c388c51",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P147L013.exercise_6_1",
         "P147L016.exercise_6_2",
@@ -227334,7 +227709,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "1be7f7f4a38ce5e6df789bd037d938876b2e7b371a795bde0fe2ca921730ca88",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P147L058.exercise_6_8",
         "P148L012.exercise_6_9",
@@ -227378,7 +227753,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "2db4b54576dcd870ea277c55a801b7861f4f48ebbf447b1eec42aa558fda2ab4",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P149L003.exercise_6_11",
         "P149L012.exercise_6_12",
@@ -227386,7 +227761,12 @@
         "P149L047.exercise_6_14",
         "P149L003.exercise_6_11_norm",
         "P149L003.exercise_6_11_schwarz",
-        "P149L003.exercise_6_11_minkowski"
+        "P149L003.exercise_6_11_minkowski",
+        "P149L025.exercise_6_13_window",
+        "P149L025.exercise_6_13_error",
+        "P149L025.exercise_6_13_convergence",
+        "P149L025.exercise_6_13_limits",
+        "P149L047.exercise_6_14_window"
       ],
       "excluded_ids": [
         "P149L001",
@@ -227417,12 +227797,19 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "065fa2c6b8347aa3187169ba09ddd93d34398cce59d572b8980127b72569dc9c",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P150L011.exercise_6_15",
         "P150L021.exercise_6_16",
         "P150L040.exercise_6_17",
-        "P150L050.exercise_6_18"
+        "P150L050.exercise_6_18",
+        "P150L021.exercise_6_16_zeta",
+        "P150L021.exercise_6_16_floor",
+        "P150L021.exercise_6_16_fraction",
+        "P150L021.exercise_6_16_convergence",
+        "P150L050.exercise_6_18_phase",
+        "P150L050.exercise_6_18_range",
+        "P150L050.exercise_6_18_lengths"
       ],
       "excluded_ids": [
         "P150L001",
@@ -227451,7 +227838,7 @@
       "status": "complete",
       "method": "image-reviewed",
       "source_text_sha256": "b1806ed783c740c650caa483df53209acbd6062b53ce2a4f26f0b64548e14caa",
-      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. The registered Chapter 6 entries passed the Lean declaration, alias and axiom checks.",
       "item_ids": [
         "P151L003.exercise_6_19"
       ],
@@ -232556,6 +232943,231 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Approximation.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.PiecewiseLinearQuadraticError",
       "purpose": "Piecewise Linear Quadratic Error. Formal statement: theorem helper_interpolation_error (H : RSIntegrable f \u03b1 a b) (B : \u2200 t \u2208 Icc a b, |f t| \u2264 M) (P : List \u211d) : \u2203 u : \u211d \u2192 \u211d, Continuous u \u2227 u a = f a \u2227 u b = f b \u2227 \u2200 g : \u211d \u2192 \u211d, Continuous g \u2192 EqOn g u (Icc a b) \u2192 RSIntegral (fun t => (f t-g t)^2) \u03b1 a b \u2264 2*M*Gap f \u03b1 a b P"
+    },
+    {
+      "id": "support.ch06.helper_integrate_sum",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P137L005.theorem_6_12",
+        "P143L024.theorem_6_21",
+        "P129L014.definition_6_1_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_integrate_sum",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Oscillation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.IntegrateSumByPrimitive",
+      "purpose": "Integrate Sum By Primitive. Formal statement: theorem helper_integrate_sum (h : a \u2264 b) (C : ContinuousOn f (Icc a b)) (K : ContinuousOn g (Icc a b)) (L : ContinuousOn F (Icc a b)) (D : \u2200 t \u2208 Ioo a b, HasDerivAt F (f t + g t) t) : RiemannIntegral f a b + RiemannIntegral g a b = F b - F a"
+    },
+    {
+      "id": "support.ch06.helper_strict_cos",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P147L016.exercise_6_2",
+        "P138L031.theorem_6_13_abs",
+        "support.ch06.helper_sub_integral",
+        "support.ch06.helper_integral_nonneg",
+        "P131L003.definition_6_2_value",
+        "P129L014.definition_6_1_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_strict_cos",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Oscillation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.StrictOscillatoryComparison",
+      "purpose": "Strict Oscillatory Comparison. Formal statement: theorem helper_strict_cos (h : a < b) (C : ContinuousOn F (Icc a b)) (K : ContinuousOn B (Icc a b)) (p : \u2200 t \u2208 Icc a b, 0 < B t) (D : \u2200 t \u2208 Ioo a b, \u2203 d : \u211d, d \u2260 0 \u2227 HasDerivAt F d t) : |RiemannIntegral (fun t => cos (F t)*B t) a b| < RiemannIntegral B a b"
+    },
+    {
+      "id": "support.ch06.helper_phase_estimate",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P143L024.theorem_6_21",
+        "support.ch06.helper_integrate_sum",
+        "support.ch06.helper_strict_cos",
+        "P129L014.definition_6_1_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_phase_estimate",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Oscillation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SineIntegralWithDecreasingReciprocalFrequency",
+      "purpose": "Sine Integral With Decreasing Reciprocal Frequency. Formal statement: theorem helper_phase_estimate (h : a < b) (C : ContinuousOn F (Icc a b)) (L : ContinuousOn A (Icc a b)) (K : ContinuousOn B (Icc a b)) (p : \u2200 t \u2208 Icc a b, 0 < B t) (q : \u2200 t \u2208 Icc a b, 0 < A t) (D : \u2200 t \u2208 Ioo a b, HasDerivAt F (1/A t) t) (E : \u2200 t \u2208 Ioo a b, HasDerivAt A (-B t) t) : |RiemannIntegral (fun t => sin (F t)) a b| < 2*A a \u2227 RiemannIntegral (fun t => sin (F t)) a b + RiemannIntegral (fun t => cos (F t)*B t) a b = cos (F a)*A a - cos (F b)*A b"
+    },
+    {
+      "id": "support.ch06.helper_phase_error",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P143L024.theorem_6_21",
+        "P137L005.theorem_6_12_b",
+        "P138L031.theorem_6_13_abs",
+        "support.ch06.helper_integrate_sum",
+        "P129L014.definition_6_1_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_phase_error",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Oscillation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.SecondIntegrationOscillatoryError",
+      "purpose": "Second Integration Oscillatory Error. Formal statement: theorem helper_phase_error (h : a \u2264 b) (C : ContinuousOn F (Icc a b)) (L : ContinuousOn A (Icc a b)) (K : ContinuousOn B (Icc a b)) (U : ContinuousOn f (Icc a b)) (p : \u2200 t \u2208 Icc a b, 0 \u2264 B t) (q : \u2200 t \u2208 Icc a b, 0 \u2264 A t) (D : \u2200 t \u2208 Ioo a b, HasDerivAt (fun s => sin (F s)*A s) (cos (F t)*f t + -(sin (F t)*B t)) t) (E : \u2200 t \u2208 Ioo a b, HasDerivAt A (-B t) t) : |RiemannIntegral (fun t => cos (F t)*f t) a b| \u2264 2*A a"
+    },
+    {
+      "id": "support.ch06.helper_frequency",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_frequency",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.QuadraticReciprocalFrequencyDerivative",
+      "purpose": "Quadratic Reciprocal Frequency Derivative. Formal statement: theorem helper_frequency (hx : 0 < x) : HasDerivAt (fun t : \u211d => 1/(2*t)) (-(1/(2*x^2))) x"
+    },
+    {
+      "id": "support.ch06.helper_fresnel",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_phase_estimate",
+        "support.ch06.helper_frequency",
+        "P129L014.definition_6_1_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_fresnel",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Fresnel.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.QuadraticPhaseIntegrationByParts",
+      "purpose": "Quadratic Phase Integration By Parts. Formal statement: theorem helper_fresnel (hx : 0 < x) (h : x < b) : |RiemannIntegral (fun t => sin (t^2)) x b| < 2*(1/(2*x)) \u2227 RiemannIntegral (fun t => sin (t^2)) x b + RiemannIntegral (fun t => cos (t^2)*(1/(2*t^2))) x b = cos (x^2)*(1/(2*x))-cos (b^2)*(1/(2*b))"
+    },
+    {
+      "id": "support.ch06.helper_phase_sequence",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P149L025.exercise_6_13_error",
+        "P149L025.exercise_6_13_window"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_phase_sequence",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/PhaseLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.QuadraticPhaseLimitSequence",
+      "purpose": "Quadratic Phase Limit Sequence. Formal statement: theorem helper_phase_sequence (ha : 0 \u2264 a) : \u2203 u : \u2115 \u2192 \u211d, Tendsto u atTop atTop \u2227 Tendsto (fun n => u n * FresnelWindow (u n)) atTop (\ud835\udcdd (cos a))"
+    },
+    {
+      "id": "support.ch06.helper_zeta_proper",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P134L038.theorem_6_8",
+        "P135L019.theorem_6_9",
+        "P138L031.theorem_6_13",
+        "support.ch06.helper_sub_integral",
+        "P129L014.definition_6_1_ordinary",
+        "P150L021.exercise_6_16_floor",
+        "P150L021.exercise_6_16_fraction"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_zeta_proper",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaProperTruncations",
+      "purpose": "Zeta Proper Truncations. Formal statement: theorem helper_zeta_proper (s : \u211d) (h : 1 \u2264 a) (l : a \u2264 b) : RiemannIntegrable (fun t => s*t^(-s-1)) a b \u2227 RiemannIntegrable (ZetaFloorDensity s) a b \u2227 RiemannIntegrable (ZetaFractionDensity s) a b"
+    },
+    {
+      "id": "support.ch06.helper_zeta_partial",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P143L024.theorem_6_21",
+        "P137L005.theorem_6_12_c",
+        "P150L021.exercise_6_16_floor",
+        "support.ch06.helper_singleton",
+        "support.ch06.helper_zeta_proper",
+        "P129L014.definition_6_1_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_zeta_partial",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Zeta.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ZetaIntegralAtIntegerCutoffs",
+      "purpose": "Zeta Integral At Integer Cutoffs. Formal statement: theorem helper_zeta_partial (s : \u211d) (n : \u2115) : RiemannIntegral (ZetaFloorDensity s) 1 (n+1) = (\u2211 k \u2208 Finset.range n, ((k:\u211d)+1)^(-s)) - (n:\u211d)*((n:\u211d)+1)^(-s)"
+    },
+    {
+      "id": "support.ch06.helper_circle",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_circle",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CirclePoint",
+      "purpose": "Circle Point. Formal statement: def helper_circle (t : \u211d) := Complex.exp (t*Complex.I)"
+    },
+    {
+      "id": "support.ch06.helper_circle_range",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch06.helper_circle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_circle_range",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.CircleImageFromOneTurn",
+      "purpose": "Circle Image From One Turn. Formal statement: theorem helper_circle_range (F : \u211d \u2192 \u211d) (C : ContinuousOn F (Icc 0 (2*\u03c0))) (u v : \u211d) (hu : 0 \u2264 u) (l : u \u2264 v) (hv : v \u2264 2*\u03c0) (h : F u+2*\u03c0 \u2264 F v) : (CirclePoint \u2218 F) '' Icc 0 (2*\u03c0) = Metric.sphere (0:\u2102) 1"
+    },
+    {
+      "id": "support.ch06.helper_angle_continuous",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P150L050.exercise_6_18_phase"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_angle_continuous",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ContinuityAtOscillatingEndpoint",
+      "purpose": "Continuity At Oscillating Endpoint. Formal statement: theorem helper_angle_continuous : Continuous OscillatingAngle"
+    },
+    {
+      "id": "support.ch06.helper_circle_length",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P146L003.theorem_6_27",
+        "support.ch06.helper_constant",
+        "support.ch06.helper_circle",
+        "P145L015.definition_6_26_rectifiable",
+        "P145L015.definition_6_26_length"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_circle_length",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/Circles.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ConstantSpeedCircleLength",
+      "purpose": "Constant Speed Circle Length. Formal statement: theorem helper_circle_length (m : \u211d) (p : 0 \u2264 m) : Rectifiable (fun t => CirclePoint (m*t)) 0 (2*\u03c0) \u2227 CurveLength (fun t => CirclePoint (m*t)) 0 (2*\u03c0) = m*(2*\u03c0)"
+    },
+    {
+      "id": "support.ch06.helper_node",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_node",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/InfiniteLength.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.OscillationZero",
+      "purpose": "Oscillation Zero. Formal statement: def helper_node (n : \u2115) := 1/(((n:\u211d)+1)*(2*\u03c0))"
+    },
+    {
+      "id": "support.ch06.helper_peak",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P150L050.exercise_6_18_phase",
+        "support.ch06.helper_circle",
+        "support.ch06.helper_node"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_peak",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/InfiniteLength.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.HarmonicLowerBoundForPeakChord",
+      "purpose": "Harmonic Lower Bound For Peak Chord. Formal statement: theorem helper_peak (n : \u2115) : \u2203 t \u2208 Ioo (OscillationZero (n+1)) (OscillationZero n), 1/((n:\u211d)+1) \u2264 \u03c0 * \u2016(CirclePoint \u2218 OscillatingAngle) (OscillationZero n) - (CirclePoint \u2218 OscillatingAngle) t\u2016"
+    },
+    {
+      "id": "support.ch06.helper_chord_lower",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P145L015.definition_6_26_refine",
+        "P145L015.definition_6_26_polygon"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.helper_chord_lower",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/InfiniteLength.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ChordBelowPolygonalLength",
+      "purpose": "Chord Below Polygonal Length. Formal statement: theorem helper_chord_lower (\u03b3 : \u211d \u2192 \u2102) (a b : \u211d) (P : List \u211d) : \u2016\u03b3 b-\u03b3 a\u2016 \u2264 PolygonalLength \u03b3 a b P"
     }
   ],
   "source_issues": [

@@ -697,3 +697,31 @@ endpoint. The product convergence proof applies the finite Hölder bound
 to tails. The quadratic seminorm uses the same Stieltjes integral, so no
 identification modulo null sets is needed. The approximant joins sampled
 endpoint values linearly and bounds squared error by a Darboux gap.
+
+### Chapter 6 exercises 13–19
+
+For the moving integrals, the residual is the difference between the
+scaled integral and the leading cosine terms. Two integrations by parts
+give explicit bounds of 5/x and 3 exp(−x). The Fresnel limit sequences
+round squared phases up to multiples of 2π and add a phase of 0 or π.
+The improper sine integral converges by a uniform Cauchy tail bound.
+
+The derivative in Exercise 15 is relative to the closed interval. Equality
+in the quadratic estimate would force a zero solution by Exercise 5.26.
+In Exercise 16 the zeta series starts at n + 1 for natural n starting at
+zero. Both densities absorb the factor s. The powers use real exponents
+on [1, ∞). The fractional remainder converges for every positive s, while
+the series and its two integral identities require s > 1.
+
+Exercise 17 compares simultaneous Darboux sums using a mean-value point
+in each cell. Monotonicity splits each integrator increment there, with
+the two parts weighted by opposite endpoint values of G. This allows
+jumps of the integrator.
+
+The third angle in Exercise 18 is 2π t sin(1/t), with the factor t
+confirmed on PDF 150. Its continuous extension at zero has angle zero.
+The imaginary parts of successive peak chords give a harmonic lower
+bound on polygonal lengths. Reparametrization preserves the entire set
+of polygonal lengths, including in the unbounded case. Equality of
+conditional suprema then gives equality of finite lengths whenever
+either curve is rectifiable.

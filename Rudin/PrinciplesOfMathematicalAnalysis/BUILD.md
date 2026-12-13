@@ -98,3 +98,7 @@ VectorIntegral, VectorNorm, Curves and Length cover 6.23–6.27.
 ExercisesZero through CantorIntegral cover Exercises 1–6. ImproperZero,
 IntegralTest and ImproperParts cover 7–9. Holder, ComplexHolder,
 ImproperHolder, QuadraticNorm and Approximation cover 10–12.
+
+Oscillation, Fresnel, PhaseLimits and ExponentialWindow cover Exercises
+13–14. Uncertainty, Zeta and StieltjesParts cover 15–17. Circles,
+InfiniteLength and Reparametrization cover 18–19.
