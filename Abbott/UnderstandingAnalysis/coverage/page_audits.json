@@ -4733,5 +4733,1237 @@
       "P178L003",
       "P178L005"
     ]
+  },
+  "179": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "14ba1ecbd74e53baedfdf61a64267ad932027afd3733dad4195d7555f5eb3ba6",
+    "item_ids": [
+      "C06.theorem.P179L021",
+      "C06.theorem.P179L055"
+    ],
+    "excluded_ids": [
+      "P179L001",
+      "P179L003",
+      "P179L007",
+      "P179L009",
+      "P179L015",
+      "P179L027",
+      "P179L057",
+      "P179L062",
+      "P179L066"
+    ]
+  },
+  "180": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "5e033ce80a1238252b6e66223fbd73ed47bbca0d158480eb5304215066776ab8",
+    "item_ids": [
+      "C06.theorem.P180L006",
+      "C06.theorem.P180L017",
+      "C06.theorem.P180L025",
+      "C06.theorem.P180L046",
+      "C06.theorem.P180L055",
+      "C06.theorem.P180L068",
+      "C06.theorem.P180L080"
+    ],
+    "excluded_ids": [
+      "P180L001",
+      "P180L003",
+      "P180L005",
+      "P180L017",
+      "P180L021",
+      "P180L025",
+      "P180L028",
+      "P180L040",
+      "P180L046",
+      "P180L050",
+      "P180L056",
+      "P180L058",
+      "P180L061",
+      "P180L063",
+      "P180L065",
+      "P180L068",
+      "P180L070",
+      "P180L080",
+      "P180L083",
+      "P180L089"
+    ]
+  },
+  "181": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "69cf7fa9933c8eefc5dc60f9d54039a19841aa739080dc87a18b10b9e7f13886",
+    "item_ids": [
+      "C06.theorem.P181L019",
+      "C06.theorem.P181L040",
+      "C06.theorem.P181L051",
+      "C06.theorem.P181L063"
+    ],
+    "excluded_ids": [
+      "P181L001",
+      "P181L003",
+      "P181L005",
+      "P181L009",
+      "P181L042",
+      "P181L048",
+      "P181L053",
+      "P181L059"
+    ]
+  },
+  "182": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "690be9fd5c43cb98d5790490d6745775c02efe9bcda7419a3a6bde8ba023b06c",
+    "item_ids": [
+      "C06.theorem.P182L044",
+      "C06.theorem.P182L056",
+      "C06.theorem.P182L096"
+    ],
+    "excluded_ids": [
+      "P182L001",
+      "P182L003",
+      "P182L005",
+      "P182L011",
+      "P182L027",
+      "P182L037",
+      "P182L069",
+      "P182L071",
+      "P182L081",
+      "P182L098",
+      "P182L129"
+    ]
+  },
+  "183": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "dc9c96b8be8b93ed8c7eef23927a052b462f4cb9f469665ff8558b82bac6203a",
+    "item_ids": [
+      "C06.theorem.P183L045"
+    ],
+    "excluded_ids": [
+      "P183L001",
+      "P183L003",
+      "P183L005",
+      "P183L013",
+      "P183L024",
+      "P183L038",
+      "P183L041",
+      "P183L051",
+      "P183L053",
+      "P183L076",
+      "P183L078",
+      "P183L081"
+    ]
+  },
+  "184": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "b7fbc571e7ab59a4fae4076c09592f6dd5bb8fa5c01053c326dee74f4d46aa7e",
+    "item_ids": [
+      "C06.definition.6.2.1",
+      "C06.example.6.2.2.i",
+      "C06.example.6.2.2.ii",
+      "C06.example.6.2.2.iii"
+    ],
+    "excluded_ids": [
+      "P184L001",
+      "P184L003",
+      "P184L005",
+      "P184L007",
+      "P184L009",
+      "P184L018",
+      "P184L021",
+      "P184L031",
+      "P184L033",
+      "P184L035",
+      "P184L041",
+      "P184L046",
+      "P184L052"
+    ]
+  },
+  "185": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "d3fdbab90d540ecf971b76729a5f84c29ab039460027b0bb6196865459d62df4",
+    "item_ids": [
+      "C06.theorem.P185L017"
+    ],
+    "excluded_ids": [
+      "P185L001",
+      "P185L003",
+      "P185L005",
+      "P185L007",
+      "P185L009",
+      "P185L011",
+      "P185L013",
+      "P185L015",
+      "P185L017",
+      "P185L023"
+    ]
+  },
+  "186": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "289246c547b17c6b530a2cb6e493f783b5da502007606338b1c4174db2e7cee4",
+    "item_ids": [
+      "C06.theorem.P186L048"
+    ],
+    "excluded_ids": [
+      "P186L001",
+      "P186L003",
+      "P186L005",
+      "P186L010",
+      "P186L012",
+      "P186L014",
+      "P186L017",
+      "P186L019",
+      "P186L026",
+      "P186L030",
+      "P186L039",
+      "P186L042",
+      "P186L044",
+      "P186L058",
+      "P186L061",
+      "P186L063"
+    ]
+  },
+  "187": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "1d2cf6cf22e7ae3c6a227d76e5e74d5c7b2b9371e310b4df626a021b5e11107f",
+    "item_ids": [
+      "C06.definition.6.2.3",
+      "C06.definition.6.2.1.B",
+      "C06.example.6.2.4.i",
+      "C06.example.6.2.4.ii"
+    ],
+    "excluded_ids": [
+      "P187L001",
+      "P187L003",
+      "P187L005",
+      "P187L022",
+      "P187L025",
+      "P187L029",
+      "P187L034",
+      "P187L036",
+      "P187L038",
+      "P187L047",
+      "P187L049",
+      "P187L051",
+      "P187L056",
+      "P187L060",
+      "P187L066"
+    ]
+  },
+  "188": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "92cb4e35fda235b3e1fe5c7495b0e8200652d755fd1431303edab789c1ca1bcb",
+    "item_ids": [
+      "C06.theorem.P188L007",
+      "C06.theorem.6.2.5",
+      "C06.theorem.6.2.6"
+    ],
+    "excluded_ids": [
+      "P188L001",
+      "P188L003",
+      "P188L016",
+      "P188L019",
+      "P188L026",
+      "P188L039"
+    ]
+  },
+  "189": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "538ea8e196b436e3d613704f71afa19bd9a38482784dbd8663e6808ee518921e",
+    "item_ids": [],
+    "excluded_ids": [
+      "P189L001",
+      "P189L003",
+      "P189L005",
+      "P189L007",
+      "P189L011",
+      "P189L013",
+      "P189L015",
+      "P189L017",
+      "P189L019",
+      "P189L024",
+      "P189L026",
+      "P189L028",
+      "P189L030",
+      "P189L033",
+      "P189L036",
+      "P189L039",
+      "P189L042",
+      "P189L045",
+      "P189L053"
+    ]
+  },
+  "190": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "ba290e758e945f76bcb5dc88a1074a50f9ec8497f0c5c075a88f562e990c477b",
+    "item_ids": [
+      "C06.exercise.6.2.1.a",
+      "C06.exercise.6.2.1.b",
+      "C06.exercise.6.2.1.c",
+      "C06.exercise.6.2.1.d",
+      "C06.exercise.6.2.2.a",
+      "C06.exercise.6.2.2.b",
+      "C06.exercise.6.2.2.c",
+      "C06.exercise.6.2.3.a",
+      "C06.exercise.6.2.3.b",
+      "C06.exercise.6.2.3.c"
+    ],
+    "excluded_ids": [
+      "P190L001",
+      "P190L003",
+      "P190L005",
+      "P190L009",
+      "P190L013",
+      "P190L019",
+      "P190L021",
+      "P190L025",
+      "P190L030",
+      "P190L042",
+      "P190L045",
+      "P190L047"
+    ]
+  },
+  "191": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "4b0fe55bca53ce02e2b98fe81bf49a5e930d9476be3a0cb396e9fcf0bede161b",
+    "item_ids": [
+      "C06.exercise.6.2.4",
+      "C06.exercise.6.2.5",
+      "C06.exercise.6.2.6.a",
+      "C06.exercise.6.2.6.a.pointwise",
+      "C06.exercise.6.2.6.b",
+      "C06.exercise.6.2.6.b.pointwise",
+      "C06.exercise.6.2.6.c",
+      "C06.exercise.6.2.6.d",
+      "C06.exercise.6.2.6.d.pointwise",
+      "C06.exercise.6.2.6.e",
+      "C06.exercise.6.2.6.e.pointwise",
+      "C06.exercise.6.2.7.a",
+      "C06.exercise.6.2.7.b",
+      "C06.exercise.6.2.8",
+      "C06.exercise.6.2.9.a",
+      "C06.exercise.6.2.9.b",
+      "C06.exercise.6.2.9.c",
+      "C06.exercise.6.2.10"
+    ],
+    "excluded_ids": [
+      "P191L001",
+      "P191L003",
+      "P191L005"
+    ]
+  },
+  "192": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "15b4d3eb0083fdf2888b8922aec3d0764b941e1aa9c54305e6aecfd3eb356864",
+    "item_ids": [
+      "C06.exercise.6.2.11.a",
+      "C06.exercise.6.2.11.b",
+      "C06.exercise.6.2.12.a",
+      "C06.exercise.6.2.12.b",
+      "C06.exercise.6.2.12.c"
+    ],
+    "excluded_ids": [
+      "P192L001",
+      "P192L003",
+      "P192L005",
+      "P192L026",
+      "P192L029",
+      "P192L040",
+      "P192L043"
+    ]
+  },
+  "193": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "8a008d02cfc4d75f834e8d9c14e3fe1ed835720bb9d3f9b761e78baa188b011e",
+    "item_ids": [
+      "C06.exercise.6.2.13.a",
+      "C06.exercise.6.2.13.b",
+      "C06.exercise.6.2.13.c",
+      "C06.exercise.6.2.14.a",
+      "C06.exercise.6.2.14.b",
+      "C06.exercise.6.2.14.b.equi",
+      "C06.exercise.6.2.15.a",
+      "C06.exercise.6.2.15.b",
+      "C06.exercise.6.2.15.c"
+    ],
+    "excluded_ids": [
+      "P193L001",
+      "P193L003",
+      "P193L005",
+      "P193L030",
+      "P193L033"
+    ]
+  },
+  "194": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "941d4af62c9c616a1ccc352a56f5b8dca51004f027ca841bedfbb4e3432aabf9",
+    "item_ids": [
+      "C06.theorem.6.3.1"
+    ],
+    "excluded_ids": [
+      "P194L001",
+      "P194L003",
+      "P194L005",
+      "P194L007",
+      "P194L009",
+      "P194L031",
+      "P194L033",
+      "P194L037",
+      "P194L040",
+      "P194L043",
+      "P194L046",
+      "P194L054",
+      "P194L060",
+      "P194L063",
+      "P194L069",
+      "P194L074"
+    ]
+  },
+  "195": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "5b03b5a057b85de3e278dc474f5b67bedf1d216ef408f8e7b0a3c779448dbd15",
+    "item_ids": [],
+    "excluded_ids": [
+      "P195L001",
+      "P195L003",
+      "P195L009",
+      "P195L011",
+      "P195L014",
+      "P195L020",
+      "P195L023",
+      "P195L025",
+      "P195L029",
+      "P195L033",
+      "P195L036",
+      "P195L039",
+      "P195L050",
+      "P195L054",
+      "P195L061",
+      "P195L065",
+      "P195L068",
+      "P195L070",
+      "P195L073",
+      "P195L077",
+      "P195L081",
+      "P195L083",
+      "P195L095",
+      "P195L097",
+      "P195L102",
+      "P195L105",
+      "P195L110",
+      "P195L112"
+    ]
+  },
+  "196": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "40491b4f049ae1913702c56ef6e02f99f5e76c25603b3b3719ae37e291514195",
+    "item_ids": [
+      "C06.theorem.6.3.2",
+      "C06.theorem.6.3.3",
+      "C06.exercise.6.3.1.a",
+      "C06.exercise.6.3.1.b",
+      "C06.exercise.6.3.2.a",
+      "C06.exercise.6.3.2.b"
+    ],
+    "excluded_ids": [
+      "P196L001",
+      "P196L003",
+      "P196L005",
+      "P196L022",
+      "P196L026",
+      "P196L030",
+      "P196L047"
+    ]
+  },
+  "197": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "364638e5f05ec8305a808f31e35459572446fa8f1eeebcf4b3cdbcfc111a3bd7",
+    "item_ids": [
+      "C06.exercise.6.3.3.a",
+      "C06.exercise.6.3.3.b",
+      "C06.exercise.6.3.4",
+      "C06.exercise.6.3.5.a",
+      "C06.exercise.6.3.5.b",
+      "C06.exercise.6.3.5.c",
+      "C06.exercise.6.3.6.a",
+      "C06.exercise.6.3.6.b",
+      "C06.exercise.6.3.6.c",
+      "C06.exercise.6.3.7"
+    ],
+    "excluded_ids": [
+      "P197L001",
+      "P197L003",
+      "P197L005",
+      "P197L013",
+      "P197L018",
+      "P197L023",
+      "P197L027"
+    ]
+  },
+  "198": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "df101ec0b8e3045ddb57bbdb23d76da0d146885adb6f068a4cdf3ae824cabb3d",
+    "item_ids": [
+      "C06.definition.6.4.1",
+      "C06.theorem.6.4.2",
+      "C06.theorem.6.4.3"
+    ],
+    "excluded_ids": [
+      "P198L001",
+      "P198L003",
+      "P198L005",
+      "P198L007",
+      "P198L009",
+      "P198L014",
+      "P198L016",
+      "P198L018",
+      "P198L027",
+      "P198L046",
+      "P198L054",
+      "P198L057",
+      "P198L059",
+      "P198L061",
+      "P198L063",
+      "P198L065",
+      "P198L067",
+      "P198L070",
+      "P198L072",
+      "P198L074"
+    ]
+  },
+  "199": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "9c8287975adaf568beb1bd78c85cce129664dbf648ce9e8b455b7a768715ba0d",
+    "item_ids": [
+      "C06.theorem.6.4.4",
+      "C06.corollary.6.4.5",
+      "C06.exercise.6.4.1",
+      "C06.exercise.6.4.2.a",
+      "C06.exercise.6.4.2.b",
+      "C06.exercise.6.4.2.c",
+      "C06.exercise.6.4.3.a",
+      "C06.exercise.6.4.3.b"
+    ],
+    "excluded_ids": [
+      "P199L001",
+      "P199L003",
+      "P199L005",
+      "P199L021",
+      "P199L023",
+      "P199L025",
+      "P199L027",
+      "P199L029",
+      "P199L031",
+      "P199L037",
+      "P199L049",
+      "P199L051",
+      "P199L053",
+      "P199L055",
+      "P199L057",
+      "P199L059",
+      "P199L061"
+    ]
+  },
+  "200": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "d9efcc062ad2573ecb0c66ac4a2c41b683380c5cca932e8153779700390c5430",
+    "item_ids": [
+      "C06.exercise.6.4.4",
+      "C06.exercise.6.4.5.a",
+      "C06.exercise.6.4.5.b",
+      "C06.exercise.6.4.6",
+      "C06.exercise.6.4.7.a",
+      "C06.exercise.6.4.7.b",
+      "C06.exercise.6.4.8"
+    ],
+    "excluded_ids": [
+      "P200L001",
+      "P200L003",
+      "P200L005",
+      "P200L008",
+      "P200L011",
+      "P200L016",
+      "P200L020",
+      "P200L023",
+      "P200L025",
+      "P200L027",
+      "P200L029",
+      "P200L031",
+      "P200L034",
+      "P200L044",
+      "P200L048",
+      "P200L050",
+      "P200L052",
+      "P200L054",
+      "P200L056",
+      "P200L058",
+      "P200L068",
+      "P200L074",
+      "P200L086",
+      "P200L091",
+      "P200L093",
+      "P200L095",
+      "P200L097",
+      "P200L099",
+      "P200L101",
+      "P200L106",
+      "P200L108",
+      "P200L111",
+      "P200L113",
+      "P200L115",
+      "P200L119",
+      "P200L122",
+      "P200L124",
+      "P200L127"
+    ]
+  },
+  "201": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "c8b19d2ffca04ec269a137c79cc342b97d2dde04baf60316692d4375b8d90c5f",
+    "item_ids": [
+      "C06.exercise.6.4.9.a",
+      "C06.exercise.6.4.9.b",
+      "C06.exercise.6.4.10",
+      "C06.theorem.6.5.1"
+    ],
+    "excluded_ids": [
+      "P201L001",
+      "P201L003",
+      "P201L007",
+      "P201L010",
+      "P201L015",
+      "P201L019",
+      "P201L021",
+      "P201L023",
+      "P201L027",
+      "P201L030",
+      "P201L032",
+      "P201L034",
+      "P201L048",
+      "P201L055",
+      "P201L063",
+      "P201L068"
+    ]
+  },
+  "202": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "16e6bef287fdd6c9ec7734138f84bab41bafda2d1d2315ce58e717d84c4229b9",
+    "item_ids": [
+      "C06.theorem.6.5.2"
+    ],
+    "excluded_ids": [
+      "P202L001",
+      "P202L003",
+      "P202L005",
+      "P202L013",
+      "P202L021",
+      "P202L040",
+      "P202L042",
+      "P202L048",
+      "P202L052"
+    ]
+  },
+  "203": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "d0bcbb65b32d156c49921a15f95abadd5210326f31ef4089bbf036e09fd1f302",
+    "item_ids": [
+      "C06.theorem.6.5.3",
+      "C06.theorem.6.5.4",
+      "C06.theorem.6.5.4.left"
+    ],
+    "excluded_ids": [
+      "P203L001",
+      "P203L003",
+      "P203L005",
+      "P203L021",
+      "P203L032",
+      "P203L039",
+      "P203L041",
+      "P203L043",
+      "P203L046",
+      "P203L048",
+      "P203L050",
+      "P203L052",
+      "P203L054",
+      "P203L056",
+      "P203L058",
+      "P203L060",
+      "P203L073",
+      "P203L076",
+      "P203L078",
+      "P203L080",
+      "P203L083",
+      "P203L085",
+      "P203L087",
+      "P203L090",
+      "P203L092",
+      "P203L097",
+      "P203L100",
+      "P203L109",
+      "P203L113"
+    ]
+  },
+  "204": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "1446b0dfe5ae3d1fa69c1052f9cf5939db9514494fe25168b46a246ffe63acd3",
+    "item_ids": [
+      "C06.theorem.6.5.5",
+      "C06.theorem.6.5.6"
+    ],
+    "excluded_ids": [
+      "P204L001",
+      "P204L003",
+      "P204L005",
+      "P204L010",
+      "P204L013",
+      "P204L020",
+      "P204L023",
+      "P204L032",
+      "P204L037",
+      "P204L043"
+    ]
+  },
+  "205": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "b7ca097593a85d0575a7ec083562c8e1cb3d9128b29b8baab38a61564a24a2ba",
+    "item_ids": [
+      "C06.theorem.6.5.7",
+      "C06.theorem.6.5.7.continuity",
+      "C06.exercise.6.5.1.a",
+      "C06.exercise.6.5.1.a.iff",
+      "C06.exercise.6.5.1.b",
+      "C06.exercise.6.5.2.a",
+      "C06.exercise.6.5.2.b",
+      "C06.exercise.6.5.2.c"
+    ],
+    "excluded_ids": [
+      "P205L001",
+      "P205L003",
+      "P205L005",
+      "P205L012",
+      "P205L015",
+      "P205L017",
+      "P205L019",
+      "P205L023",
+      "P205L026",
+      "P205L028",
+      "P205L030",
+      "P205L040",
+      "P205L044",
+      "P205L057",
+      "P205L065",
+      "P205L068"
+    ]
+  },
+  "206": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "77ad027c7e9d7650f772f5987a9a855d92c0eb3c1885b5313f51e2a9b84f7b32",
+    "item_ids": [
+      "C06.exercise.6.5.2.d",
+      "C06.exercise.6.5.2.e",
+      "C06.exercise.6.5.3",
+      "C06.exercise.6.5.4.a",
+      "C06.exercise.6.5.4.b",
+      "C06.exercise.6.5.5.a",
+      "C06.exercise.6.5.5.b",
+      "C06.exercise.6.5.6",
+      "C06.exercise.6.5.7.a",
+      "C06.exercise.6.5.7.b",
+      "C06.exercise.6.5.7.c"
+    ],
+    "excluded_ids": [
+      "P206L001",
+      "P206L003",
+      "P206L005",
+      "P206L010",
+      "P206L015",
+      "P206L017",
+      "P206L019",
+      "P206L025",
+      "P206L031",
+      "P206L033",
+      "P206L041",
+      "P206L043",
+      "P206L047",
+      "P206L056",
+      "P206L060",
+      "P206L062",
+      "P206L067",
+      "P206L074",
+      "P206L080"
+    ]
+  },
+  "207": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "4d276a205cf1ae364f0dcb06e47f5877b17799589b8376fdbb41a23794af8009",
+    "item_ids": [
+      "C06.exercise.6.5.8.a",
+      "C06.exercise.6.5.8.b",
+      "C06.exercise.6.5.9",
+      "C06.exercise.6.5.10",
+      "C06.exercise.6.5.11.a",
+      "C06.exercise.6.5.11.b"
+    ],
+    "excluded_ids": [
+      "P207L001",
+      "P207L003",
+      "P207L007",
+      "P207L011",
+      "P207L013",
+      "P207L015",
+      "P207L018",
+      "P207L020",
+      "P207L022",
+      "P207L033",
+      "P207L035",
+      "P207L041",
+      "P207L046",
+      "P207L058",
+      "P207L062",
+      "P207L064",
+      "P207L069",
+      "P207L071",
+      "P207L073"
+    ]
+  },
+  "208": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "bff05533345e3111c5b94c521dee0839e6cd20352ed7992cfbef7a9abf3535eb",
+    "item_ids": [
+      "C06.example.6.6.1"
+    ],
+    "excluded_ids": [
+      "P208L001",
+      "P208L003",
+      "P208L005",
+      "P208L024",
+      "P208L029",
+      "P208L033",
+      "P208L035",
+      "P208L042",
+      "P208L044",
+      "P208L050"
+    ]
+  },
+  "209": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "35cd2b7a5a8d3b61c2e2b0440219d93f1df5289115534f1e655b72ecdce6d641",
+    "item_ids": [
+      "C06.theorem.P209L012",
+      "C06.theorem.6.6.2"
+    ],
+    "excluded_ids": [
+      "P209L001",
+      "P209L003",
+      "P209L005",
+      "P209L009",
+      "P209L017",
+      "P209L021",
+      "P209L034",
+      "P209L036",
+      "P209L039",
+      "P209L043",
+      "P209L064"
+    ]
+  },
+  "210": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "dcb3b9f57f007971099fda57894a33df7972f38213bd13d90ce03515a0cdb18d",
+    "item_ids": [
+      "C06.theorem.6.6.3"
+    ],
+    "excluded_ids": [
+      "P210L001",
+      "P210L003",
+      "P210L005",
+      "P210L007",
+      "P210L014",
+      "P210L017",
+      "P210L020",
+      "P210L024",
+      "P210L026",
+      "P210L028",
+      "P210L039",
+      "P210L041",
+      "P210L043",
+      "P210L054"
+    ]
+  },
+  "211": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "9c8e436d0af53724d470bbe42fbe0f233362681b137f3776825c96a00f27af6e",
+    "item_ids": [
+      "C06.example.6.6.4"
+    ],
+    "excluded_ids": [
+      "P211L001",
+      "P211L003",
+      "P211L005",
+      "P211L025",
+      "P211L029",
+      "P211L033",
+      "P211L037",
+      "P211L041",
+      "P211L046",
+      "P211L051",
+      "P211L054",
+      "P211L060",
+      "P211L068",
+      "P211L070",
+      "P211L072"
+    ]
+  },
+  "212": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "443c80dd1b1bd4a5e4d697de127f144093ae78119181d0d3f5ce6fd6f84d9f8d",
+    "item_ids": [
+      "C06.theorem.P212L070"
+    ],
+    "excluded_ids": [
+      "P212L001",
+      "P212L003",
+      "P212L005",
+      "P212L043",
+      "P212L046",
+      "P212L054",
+      "P212L060",
+      "P212L062",
+      "P212L066",
+      "P212L068",
+      "P212L075",
+      "P212L077",
+      "P212L079",
+      "P212L081",
+      "P212L085",
+      "P212L089",
+      "P212L093"
+    ]
+  },
+  "213": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "20d9fde4d0e808e6f4b24f1bca3a0ca59a13f7092509aa456c86313e985b113c",
+    "item_ids": [
+      "C06.theorem.P213L005",
+      "C06.theorem.P213L053",
+      "C06.exercise.6.6.1"
+    ],
+    "excluded_ids": [
+      "P213L001",
+      "P213L003",
+      "P213L005",
+      "P213L016",
+      "P213L026",
+      "P213L038",
+      "P213L040",
+      "P213L048",
+      "P213L050",
+      "P213L061"
+    ]
+  },
+  "214": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "f3257ccf4b3d28058111fe7e6f7893e23b773bf918ed84714d936af43edd9941",
+    "item_ids": [
+      "C06.exercise.6.6.2.a",
+      "C06.exercise.6.6.2.b",
+      "C06.exercise.6.6.2.c",
+      "C06.exercise.6.6.2.c.value",
+      "C06.exercise.6.6.3",
+      "C06.exercise.6.6.4",
+      "C06.exercise.6.6.5.a",
+      "C06.exercise.6.6.5.b",
+      "C06.exercise.6.6.5.c",
+      "C06.exercise.6.6.6.a",
+      "C06.exercise.6.6.6.b",
+      "C06.exercise.6.6.6.c",
+      "C06.exercise.6.6.7.a",
+      "C06.exercise.6.6.7.b",
+      "C06.exercise.6.6.7.c"
+    ],
+    "excluded_ids": [
+      "P214L001",
+      "P214L003",
+      "P214L005",
+      "P214L022"
+    ]
+  },
+  "215": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "f1eb942fe7de70f64bbf9e7699f60f7c45034e1f329103ee1e661e7097059477",
+    "item_ids": [
+      "C06.exercise.6.6.8.a",
+      "C06.exercise.6.6.8.b",
+      "C06.exercise.6.6.9.a",
+      "C06.exercise.6.6.9.b",
+      "C06.exercise.6.6.9.c",
+      "C06.exercise.6.6.10.a",
+      "C06.exercise.6.6.10.b"
+    ],
+    "excluded_ids": [
+      "P215L001",
+      "P215L003",
+      "P215L005",
+      "P215L013",
+      "P215L017",
+      "P215L022",
+      "P215L025",
+      "P215L027",
+      "P215L029",
+      "P215L031",
+      "P215L033",
+      "P215L037",
+      "P215L045",
+      "P215L049",
+      "P215L059",
+      "P215L064",
+      "P215L067",
+      "P215L069",
+      "P215L071"
+    ]
+  },
+  "216": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "d966c545b867b46ec314ba3c692f6b9f61460db5a3f87c62333eb5faa27814ac",
+    "item_ids": [
+      "C06.theorem.6.7.1",
+      "C06.exercise.6.7.1"
+    ],
+    "excluded_ids": [
+      "P216L001",
+      "P216L003",
+      "P216L005",
+      "P216L038"
+    ]
+  },
+  "217": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "eb46ed2c094ea929a3bb4deb784a2c5c0c8edfc6f3b9f4fc75e61492d47b0127",
+    "item_ids": [
+      "C06.definition.6.7.2",
+      "C06.theorem.6.7.3",
+      "C06.exercise.6.7.2"
+    ],
+    "excluded_ids": [
+      "P217L001",
+      "P217L003",
+      "P217L005",
+      "P217L007",
+      "P217L010",
+      "P217L012",
+      "P217L015",
+      "P217L024"
+    ]
+  },
+  "218": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "e8b20c40040bd1cecbd6f006ea3a7855c556115145edff02c7a9710a62ccec2c",
+    "item_ids": [
+      "C06.exercise.6.7.3.a",
+      "C06.exercise.6.7.3.b",
+      "C06.theorem.P218L016"
+    ],
+    "excluded_ids": [
+      "P218L001",
+      "P218L003",
+      "P218L005",
+      "P218L021",
+      "P218L039"
+    ]
+  },
+  "219": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "f126f21a8b365551c815d64ccedc007fb07d5aab1d628b6acb12512b68fb7e86",
+    "item_ids": [
+      "C06.exercise.6.7.4",
+      "C06.exercise.6.7.5.a",
+      "C06.exercise.6.7.5.b"
+    ],
+    "excluded_ids": [
+      "P219L001",
+      "P219L003",
+      "P219L005",
+      "P219L013",
+      "P219L016",
+      "P219L018",
+      "P219L020",
+      "P219L023",
+      "P219L025",
+      "P219L027",
+      "P219L030",
+      "P219L032",
+      "P219L037",
+      "P219L046",
+      "P219L054",
+      "P219L062",
+      "P219L064",
+      "P219L072",
+      "P219L076"
+    ]
+  },
+  "220": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "548c1598cd903af023f1e977ea9e3769c353adc172cf4eee698ddf97b06d4913",
+    "item_ids": [
+      "C06.exercise.6.7.6.a",
+      "C06.exercise.6.7.6.b",
+      "C06.exercise.6.7.6.c",
+      "C06.exercise.6.7.7.a",
+      "C06.exercise.6.7.7.b",
+      "C06.exercise.6.7.8.a",
+      "C06.exercise.6.7.8.b",
+      "C06.exercise.6.7.8.c"
+    ],
+    "excluded_ids": [
+      "P220L001",
+      "P220L003",
+      "P220L005",
+      "P220L007",
+      "P220L010",
+      "P220L013",
+      "P220L020",
+      "P220L035",
+      "P220L040",
+      "P220L043",
+      "P220L047"
+    ]
+  },
+  "221": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "f64a33ed01ecd87d70335593d5a2fd57bcd88a5f23e94d823ff1e091016cdd74",
+    "item_ids": [
+      "C06.exercise.6.7.8.d",
+      "C06.exercise.6.7.9.a",
+      "C06.exercise.6.7.9.b",
+      "C06.exercise.6.7.10",
+      "C06.exercise.6.7.11"
+    ],
+    "excluded_ids": [
+      "P221L001",
+      "P221L003",
+      "P221L005",
+      "P221L017",
+      "P221L019",
+      "P221L021",
+      "P221L023",
+      "P221L025"
+    ]
+  },
+  "222": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "420dbf5e2be864b96236b295943130a7c87c0f14e43505713124f77289a5e54d",
+    "item_ids": [
+      "C06.theorem.P222L005",
+      "C06.theorem.P222L015",
+      "C06.theorem.P222L019",
+      "C06.theorem.P222L023",
+      "C06.theorem.P222L025",
+      "C06.theorem.P222L029"
+    ],
+    "excluded_ids": [
+      "P222L001",
+      "P222L003",
+      "P222L005",
+      "P222L043"
+    ]
+  },
+  "223": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "scope_note": "Reviewed the rendered page against the text layer, including displays, figures and exercise subparts. Proof continuations are linked to their source results.",
+    "source_text_sha256": "f5093eae12e23ee8859069df66544803dd565e1fab8aa583a56d88c3d82c3c62",
+    "item_ids": [
+      "C06.theorem.P223L005",
+      "C06.theorem.P223L025"
+    ],
+    "excluded_ids": [
+      "P223L001",
+      "P223L003",
+      "P223L005"
+    ]
   }
 }

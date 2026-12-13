@@ -97,3 +97,12 @@ exponents and the exceptions at zero are particularly important. The
 denominator in the exponential in 5.3.10 is x² in both functions. The
 review includes the historical cosine series on PDF 174 and 177 and the
 epilogue on PDF 177–178. Chapter 6 starts on PDF 179.
+
+Chapter 6, Sequences and Series of Functions, occupies printed pages
+169–213 (PDF 179–223). All 45 rendered pages were checked against the
+numbered text. The figures distinguish uniform and pointwise convergence
+and give the nodes of the interpolation examples. The review includes
+the sign of the exponential in the flat example, the endpoint conventions
+for power series and the product claim in the epilogue. See the issue
+register for the qualifications on PDF 197, 218 and 222. Chapter 7
+starts on PDF 224, following the omitted blank printed page 214.

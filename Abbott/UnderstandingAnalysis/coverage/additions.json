@@ -28839,5 +28839,5206 @@
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter05/Epilogue.lean",
     "mathlib_reference": null,
     "representation_note": "Real derivatives use Mathlib filters, with relative derivatives at interval endpoints. See REPRESENTATION.md for conventions."
+  },
+  {
+    "id": "C06.theorem.P179L021",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 179,
+      "printed_page": "169",
+      "line_start": 7,
+      "line_end": 51
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Basel Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P179L021",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.BaselBound",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P179L055",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 179,
+      "printed_page": "169",
+      "line_start": 52,
+      "line_end": 60
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Geometric Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P179L055",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.GeometricSeries",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P180L006",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 180,
+      "printed_page": "170",
+      "line_start": 5,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Geometric Values.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P180L006",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.GeometricValues",
+    "dependencies": [
+      "C06.theorem.P179L055"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P180L017",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 180,
+      "printed_page": "170",
+      "line_start": 8,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Differentiated Geometric.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P180L017",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DifferentiatedGeometric",
+    "dependencies": [
+      "bridge.Chapter06.scalarSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P180L025",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 180,
+      "printed_page": "170",
+      "line_start": 23,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Geometric Moment.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P180L025",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.GeometricMoment",
+    "dependencies": [
+      "C06.theorem.P180L017"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P180L046",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 180,
+      "printed_page": "170",
+      "line_start": 42,
+      "line_end": 50
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Negative Square Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P180L046",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.NegativeSquareSeries",
+    "dependencies": [
+      "C06.theorem.P179L055"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P180L055",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 180,
+      "printed_page": "170",
+      "line_start": 51,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Arctangent Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P180L055",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ArctangentDerivative",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P180L068",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 180,
+      "printed_page": "170",
+      "line_start": 65,
+      "line_end": 76
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Arctangent Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P180L068",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ArctangentSeries",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": "Real.hasSum_arctan",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P180L080",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 180,
+      "printed_page": "170",
+      "line_start": 77,
+      "line_end": 92
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Leibniz Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P180L080",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LeibnizSeries",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": "Real.tendsto_sum_pi_div_four",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P181L019",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 181,
+      "printed_page": "171",
+      "line_start": 5,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Basel Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P181L019",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.BaselSum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": "hasSum_zeta_two",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P181L040",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 181,
+      "printed_page": "171",
+      "line_start": 35,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Finite Binomial.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P181L040",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FiniteBinomial",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P181L051",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 181,
+      "printed_page": "171",
+      "line_start": 47,
+      "line_end": 60
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Newton Binomial.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P181L051",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.NewtonBinomial",
+    "dependencies": [
+      "bridge.Chapter06.scalarSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": "Real.one_add_rpow_hasFPowerSeriesOnBall_zero",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P181L063",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 181,
+      "printed_page": "171",
+      "line_start": 61,
+      "line_end": 68
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Root Expansion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P181L063",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RootExpansion",
+    "dependencies": [
+      "C06.theorem.P181L051"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P182L044",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 182,
+      "printed_page": "172",
+      "line_start": 39,
+      "line_end": 55
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Sine Expansion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P182L044",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SineExpansion",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P182L056",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 182,
+      "printed_page": "172",
+      "line_start": 56,
+      "line_end": 74
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Divided Sine.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P182L056",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DividedSine",
+    "dependencies": [
+      "C06.theorem.P182L044"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P182L096",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 182,
+      "printed_page": "172",
+      "line_start": 93,
+      "line_end": 135
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Euler Product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P182L096",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.EulerProduct",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P183L045",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 183,
+      "printed_page": "173",
+      "line_start": 5,
+      "line_end": 74
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Quadratic Coefficient.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P183L045",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.QuadraticCoefficient",
+    "dependencies": [
+      "C06.theorem.P181L019"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.definition.6.2.1",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 184,
+      "printed_page": "174",
+      "line_start": 10,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 6.2.1",
+    "summary": "Pointwise Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.definition_6_2_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PointwiseLimit",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.example.6.2.2.i",
+    "kind": "example",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 184,
+      "printed_page": "174",
+      "line_start": 16,
+      "line_end": 35
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 6.2.2",
+    "summary": "Parabola Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.example_6_2_2_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ParabolaLimit",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.overNat",
+      "bridge.Chapter06.parabola",
+      "bridge.Chapter06.parabolaError"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.example.6.2.2.ii",
+    "kind": "example",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 184,
+      "printed_page": "174",
+      "line_start": 36,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 6.2.2",
+    "summary": "Power Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.example_6_2_2_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PowerLimit",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.spike"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.example.6.2.2.iii",
+    "kind": "example",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 184,
+      "printed_page": "174",
+      "line_start": 46,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 6.2.2",
+    "summary": "Odd Root Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.example_6_2_2_iii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.OddRootLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P185L017",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 185,
+      "printed_page": "175",
+      "line_start": 5,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Discontinuous Power Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P185L017",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DiscontinuousPowerLimit",
+    "dependencies": [
+      "bridge.Chapter06.spike"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P186L048",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 186,
+      "printed_page": "176",
+      "line_start": 40,
+      "line_end": 62
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Power Thresholds.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P186L048",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PowerThresholds",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.definition.6.2.3",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 187,
+      "printed_page": "177",
+      "line_start": 5,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 6.2.3",
+    "summary": "Uniform Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.definition_6_2_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.definition.6.2.1.B",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 187,
+      "printed_page": "177",
+      "line_start": 11,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 6.2.1B",
+    "summary": "Pointwise Epsilon.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.definition_6_2_1_B",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PointwiseEpsilon",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.example.6.2.4.i",
+    "kind": "example",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 187,
+      "printed_page": "177",
+      "line_start": 20,
+      "line_end": 51
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 6.2.4",
+    "summary": "Uniform Reciprocal.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.example_6_2_4_i",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformReciprocal",
+    "dependencies": [
+      "bridge.Chapter06.byMajorant",
+      "bridge.Chapter06.overNat"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.example.6.2.4.ii",
+    "kind": "example",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 187,
+      "printed_page": "177",
+      "line_start": 52,
+      "line_end": 71
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 6.2.4",
+    "summary": "Parabola Nonuniform.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.example_6_2_4_ii",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ParabolaNonuniform",
+    "dependencies": [
+      "C06.definition.6.2.3",
+      "bridge.Chapter06.parabola",
+      "bridge.Chapter06.parabolaError"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P188L007",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 188,
+      "printed_page": "178",
+      "line_start": 5,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Bounded Parabola.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P188L007",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.BoundedParabola",
+    "dependencies": [
+      "bridge.Chapter06.byMajorant",
+      "bridge.Chapter06.overNat",
+      "bridge.Chapter06.parabola",
+      "bridge.Chapter06.parabolaError"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.2.5",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 188,
+      "printed_page": "178",
+      "line_start": 34,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.2.5",
+    "summary": "Uniform convergence to some real function is equivalent to the uniform Cauchy condition.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_2_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformCauchy",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.2.6",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 188,
+      "printed_page": "178",
+      "line_start": 40,
+      "line_end": 45
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.2.6",
+    "summary": "A uniform limit of continuous functions is continuous.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_2_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ContinuousLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.1.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 190,
+      "printed_page": "180",
+      "line_start": 6,
+      "line_end": 13
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.1",
+    "summary": "Fraction Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FractionLimit",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.frac",
+      "bridge.Chapter06.fracDiff"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Fractions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.1.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 190,
+      "printed_page": "180",
+      "line_start": 14,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.1",
+    "summary": "Fraction On Ray.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FractionOnRay",
+    "dependencies": [
+      "C06.exercise.6.2.1.c",
+      "bridge.Chapter06.frac"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Fractions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.1.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 190,
+      "printed_page": "180",
+      "line_start": 15,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.1",
+    "summary": "Fraction Near Zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_1_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FractionNearZero",
+    "dependencies": [
+      "bridge.Chapter06.frac",
+      "bridge.Chapter06.fracDiff"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Fractions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.1.d",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 190,
+      "printed_page": "180",
+      "line_start": 16,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.1",
+    "summary": "Fraction Away.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_1_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FractionAway",
+    "dependencies": [
+      "bridge.Chapter06.byMajorant",
+      "bridge.Chapter06.frac",
+      "bridge.Chapter06.fracDiff",
+      "bridge.Chapter06.overNat"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Fractions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.2.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 190,
+      "printed_page": "180",
+      "line_start": 17,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.2",
+    "summary": "Constant Spikes.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ConstantSpikes",
+    "dependencies": [
+      "C06.theorem.6.2.6",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.pt",
+      "bridge.Chapter06.ptZero",
+      "bridge.Chapter06.signal",
+      "bridge.Chapter06.signalLimit",
+      "bridge.Chapter06.signalOrigin",
+      "bridge.Chapter06.zeroOutside"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.2.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 190,
+      "printed_page": "180",
+      "line_start": 28,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.2",
+    "summary": "Shrinking Spikes.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ShrinkingSpikes",
+    "dependencies": [
+      "C06.theorem.6.2.6",
+      "bridge.Chapter06.byMajorant",
+      "bridge.Chapter06.initial",
+      "bridge.Chapter06.pt",
+      "bridge.Chapter06.ptDec",
+      "bridge.Chapter06.ptPos",
+      "bridge.Chapter06.ptZero",
+      "bridge.Chapter06.signal",
+      "bridge.Chapter06.signalOrigin"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.2.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 190,
+      "printed_page": "180",
+      "line_start": 33,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.2",
+    "summary": "Moving Spikes.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.MovingSpikes",
+    "dependencies": [
+      "C06.exercise.6.2.2.b",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.avoidInitial",
+      "bridge.Chapter06.moving",
+      "bridge.Chapter06.pt",
+      "bridge.Chapter06.ptDec",
+      "bridge.Chapter06.ptZero",
+      "bridge.Chapter06.signalLimit",
+      "bridge.Chapter06.signalOrigin"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.3.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 190,
+      "printed_page": "180",
+      "line_start": 45,
+      "line_end": 58
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.3",
+    "summary": "Ray Limits.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RayLimits",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.edge",
+      "bridge.Chapter06.ramp",
+      "bridge.Chapter06.roll",
+      "bridge.Chapter06.step"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ramps.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.3.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 190,
+      "printed_page": "180",
+      "line_start": 59,
+      "line_end": 59
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.3",
+    "summary": "Ray Jumps.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RayJumps",
+    "dependencies": [
+      "C06.theorem.6.2.6",
+      "bridge.Chapter06.edge",
+      "bridge.Chapter06.ramp",
+      "bridge.Chapter06.roll",
+      "bridge.Chapter06.step"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ramps.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.3.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 190,
+      "printed_page": "180",
+      "line_start": 60,
+      "line_end": 61
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.3",
+    "summary": "Uniform Subray.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_3_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformSubray",
+    "dependencies": [
+      "bridge.Chapter06.byMajorant",
+      "bridge.Chapter06.edge",
+      "bridge.Chapter06.ramp",
+      "bridge.Chapter06.roll",
+      "bridge.Chapter06.step"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ramps.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.4",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.4",
+    "summary": "Uniform Derivative Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformDerivativeLimit",
+    "dependencies": [
+      "C05.exercise.5.2.8.b",
+      "bridge.Chapter05.UniformDerivative"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.5",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 8,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.5",
+    "summary": "Uniform Cauchy Epsilon.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformCauchyEpsilon",
+    "dependencies": [
+      "C06.theorem.6.2.5"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.6.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 11,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.6",
+    "summary": "Uniform Continuity Preserved.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformContinuityPreserved",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.6.a.pointwise",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 11,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.6",
+    "summary": "Lost Uniform Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_6_a_pointwise",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LostUniformContinuity",
+    "dependencies": [
+      "C06.example.6.2.2.ii",
+      "C06.exercise.6.2.14.b",
+      "C06.theorem.P185L017",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.spike"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Inheritance.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.6.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 18,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.6",
+    "summary": "Boundedness Preserved.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.BoundednessPreserved",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.6.b.pointwise",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 18,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.6",
+    "summary": "Lost Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_6_b_pointwise",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LostBound",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Inheritance.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.6.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 19,
+      "line_end": 20
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.6",
+    "summary": "Infinite Discontinuities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.InfiniteDiscontinuities",
+    "dependencies": [
+      "C06.exercise.6.2.2.b",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter06.initial",
+      "bridge.Chapter06.pt",
+      "bridge.Chapter06.ptDec",
+      "bridge.Chapter06.ptPos",
+      "bridge.Chapter06.signal"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Inheritance.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.6.d",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 21,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.6",
+    "summary": "Fixed Discontinuity Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_6_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FixedDiscontinuityBound",
+    "dependencies": [
+      "bridge.Chapter06.badSet",
+      "bridge.Chapter06.persists"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Inheritance.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.6.d.pointwise",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 21,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.6",
+    "summary": "Lost Fixed Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_6_d_pointwise",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LostFixedBound",
+    "dependencies": [
+      "C06.example.6.2.2.ii",
+      "C06.theorem.P185L017",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.badSet",
+      "bridge.Chapter06.spike"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Inheritance.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.6.e",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.6",
+    "summary": "Countable Discontinuities.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_6_e",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CountableDiscontinuities",
+    "dependencies": [
+      "bridge.Chapter06.badSet",
+      "bridge.Chapter06.persists"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Inheritance.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.6.e.pointwise",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.6",
+    "summary": "Lost Countability.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_6_e_pointwise",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LostCountability",
+    "dependencies": [
+      "C04.theorem.P152L009",
+      "bridge.Chapter03.RationalPoints",
+      "bridge.Chapter04.dirichlet",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter06.Pointwise"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Inheritance.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.7.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 25,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.7",
+    "summary": "Uniform Translations.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformTranslations",
+    "dependencies": [
+      "bridge.Chapter06.overNat",
+      "bridge.Chapter06.shift"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Fractions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.7.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 25,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.7",
+    "summary": "Square Translations.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SquareTranslations",
+    "dependencies": [
+      "bridge.Chapter06.shift"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Fractions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.8",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 28,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.8",
+    "summary": "Reciprocal Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ReciprocalLimit",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.9.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 31,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.9",
+    "summary": "Uniform Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformSum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.9.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 34,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.9",
+    "summary": "Product Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ProductFailure",
+    "dependencies": [
+      "bridge.Chapter06.byMajorant",
+      "bridge.Chapter06.overNat"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Fractions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.9.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 35,
+      "line_end": 36
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.9",
+    "summary": "Uniform Product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_9_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformProduct",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.10",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 191,
+      "printed_page": "181",
+      "line_start": 37,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.10",
+    "summary": "Monotone Arguments.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.MonotoneArguments",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Compact.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.11.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 192,
+      "printed_page": "182",
+      "line_start": 5,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.11",
+    "summary": "Dini Differences.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_11_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DiniDifferences",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.11.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 192,
+      "printed_page": "182",
+      "line_start": 11,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.11",
+    "summary": "Dini.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_11_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.Dini",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.12.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 192,
+      "printed_page": "182",
+      "line_start": 13,
+      "line_end": 28
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.12",
+    "summary": "First Stair.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_12_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FirstStair",
+    "dependencies": [
+      "bridge.Chapter06.stair",
+      "bridge.Chapter06.stairEnds",
+      "bridge.Chapter06.stairReg"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Staircase.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.12.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 192,
+      "printed_page": "182",
+      "line_start": 29,
+      "line_end": 42
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.12",
+    "summary": "Uniform Staircase.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_12_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformStaircase",
+    "dependencies": [
+      "C06.exercise.6.2.5",
+      "bridge.Chapter06.stair",
+      "bridge.Chapter06.stairDistance"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Staircase.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.12.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 192,
+      "printed_page": "182",
+      "line_start": 43,
+      "line_end": 47
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.12",
+    "summary": "Cantor Staircase.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_12_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CantorStaircase",
+    "dependencies": [
+      "bridge.Chapter06.stair",
+      "bridge.Chapter06.stairEnds",
+      "bridge.Chapter06.stairFlat",
+      "bridge.Chapter06.stairReg"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Staircase.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.13.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 193,
+      "printed_page": "183",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.13",
+    "summary": "First Subsequence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_13_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FirstSubsequence",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.13.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 193,
+      "printed_page": "183",
+      "line_start": 8,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.13",
+    "summary": "Nested Subsequence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_13_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.NestedSubsequence",
+    "dependencies": [
+      "C06.exercise.6.2.13.a"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.13.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 193,
+      "printed_page": "183",
+      "line_start": 9,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.13",
+    "summary": "Countable Diagonal.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_13_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CountableDiagonal",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.14.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 193,
+      "printed_page": "183",
+      "line_start": 12,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.14",
+    "summary": "Common Modulus.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_14_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CommonModulus",
+    "dependencies": [
+      "bridge.Chapter06.Equi"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.14.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 193,
+      "printed_page": "183",
+      "line_start": 17,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.14",
+    "summary": "Powers Not Uniform.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_14_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PowersNotUniform",
+    "dependencies": [
+      "C06.theorem.6.2.6",
+      "C06.theorem.P185L017",
+      "bridge.Chapter06.spike"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.14.b.equi",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 193,
+      "printed_page": "183",
+      "line_start": 17,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.14",
+    "summary": "Power Family Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_14_b_equi",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PowerFamilyFailure",
+    "dependencies": [
+      "C06.example.6.2.2.ii",
+      "C06.exercise.6.2.14.b",
+      "bridge.Chapter06.Equi",
+      "bridge.Chapter06.denseUniformCauchy"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.15.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 193,
+      "printed_page": "183",
+      "line_start": 19,
+      "line_end": 26
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.15",
+    "summary": "Rational Subsequence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_15_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RationalSubsequence",
+    "dependencies": [
+      "C06.exercise.6.2.13.c",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.ratUnit"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.15.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 193,
+      "printed_page": "183",
+      "line_start": 27,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.15",
+    "summary": "Finite Cauchy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_15_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FiniteCauchy",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.2.15.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 193,
+      "printed_page": "183",
+      "line_start": 42,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.2.15",
+    "summary": "Arzela Ascoli.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_2_15_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ArzelaAscoli",
+    "dependencies": [
+      "C06.exercise.6.2.15.a",
+      "C06.theorem.6.2.5",
+      "bridge.Chapter06.Equi",
+      "bridge.Chapter06.denseUniformCauchy",
+      "bridge.Chapter06.ratUnitDense"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.3.1",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 194,
+      "printed_page": "184",
+      "line_start": 23,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.3.1",
+    "summary": "Differentiable Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_3_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DifferentiableLimit",
+    "dependencies": [
+      "C05.definition.5.2.1",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.differenceBound"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.3.2",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 196,
+      "printed_page": "186",
+      "line_start": 5,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.3.2",
+    "summary": "Single Anchor.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_3_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SingleAnchor",
+    "dependencies": [
+      "C06.exercise.6.3.7",
+      "C06.theorem.6.2.5",
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.3.3",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 196,
+      "printed_page": "186",
+      "line_start": 15,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.3.3",
+    "summary": "Strong Derivative Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_3_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.StrongDerivativeLimit",
+    "dependencies": [
+      "C06.theorem.6.3.1",
+      "C06.theorem.6.3.2",
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.1.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 196,
+      "printed_page": "186",
+      "line_start": 23,
+      "line_end": 31
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.1",
+    "summary": "Vanishing Powers.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.VanishingPowers",
+    "dependencies": [
+      "bridge.Chapter06.byMajorant"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.1.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 196,
+      "printed_page": "186",
+      "line_start": 32,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.1",
+    "summary": "Endpoint Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.EndpointDerivative",
+    "dependencies": [
+      "C06.example.6.2.2.ii",
+      "C06.exercise.6.2.14.b",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.spike"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.2.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 196,
+      "printed_page": "186",
+      "line_start": 34,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.2",
+    "summary": "Smooth Absolute Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SmoothAbsoluteLimit",
+    "dependencies": [
+      "bridge.Chapter06.byMajorant",
+      "bridge.Chapter06.overNat",
+      "bridge.Chapter06.smoothAbs"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.2.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 196,
+      "printed_page": "186",
+      "line_start": 41,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.2",
+    "summary": "Sign Derivative Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SignDerivativeLimit",
+    "dependencies": [
+      "C06.exercise.6.3.2.a",
+      "C06.theorem.6.2.6",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.signLimit",
+      "bridge.Chapter06.smoothAbs",
+      "bridge.Chapter06.smoothD"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.3.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 197,
+      "printed_page": "187",
+      "line_start": 5,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.3",
+    "summary": "Bump Extrema.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.BumpExtrema",
+    "dependencies": [
+      "bridge.Chapter06.bump",
+      "bridge.Chapter06.bumpBound",
+      "bridge.Chapter06.byMajorant",
+      "bridge.Chapter06.rootInv"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Frequencies.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.3.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 197,
+      "printed_page": "187",
+      "line_start": 8,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.3",
+    "summary": "Bump Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.BumpDerivative",
+    "dependencies": [
+      "bridge.Chapter06.bump",
+      "bridge.Chapter06.bumpD"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Frequencies.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.4",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 197,
+      "printed_page": "187",
+      "line_start": 10,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.4",
+    "summary": "Divergent Frequencies.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DivergentFrequencies",
+    "dependencies": [
+      "bridge.Chapter06.byMajorant",
+      "bridge.Chapter06.high",
+      "bridge.Chapter06.highD",
+      "bridge.Chapter06.rootInv"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Frequencies.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.5.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 197,
+      "printed_page": "187",
+      "line_start": 20,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.5",
+    "summary": "Quadratic Limit.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.QuadraticLimit",
+    "dependencies": [
+      "bridge.Chapter06.overNat",
+      "bridge.Chapter06.quad"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Parameters.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.5.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 197,
+      "printed_page": "187",
+      "line_start": 30,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.5",
+    "summary": "Quadratic Slopes.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.QuadraticSlopes",
+    "dependencies": [
+      "bridge.Chapter06.parameterLimit",
+      "bridge.Chapter06.quad"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Parameters.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.5.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 197,
+      "printed_page": "187",
+      "line_start": 33,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.5",
+    "summary": "The rational functions converge to x²/2 and their derivatives converge locally uniformly to x.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_5_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RationalLimitAndSlopes",
+    "dependencies": [
+      "bridge.Chapter06.overNat",
+      "bridge.Chapter06.paramD",
+      "bridge.Chapter06.parameterLimit",
+      "bridge.Chapter06.rational",
+      "bridge.Chapter06.rationalD"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Parameters.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md.",
+    "issue_id": "moving-rational-poles"
+  },
+  {
+    "id": "C06.exercise.6.3.6.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 197,
+      "printed_page": "187",
+      "line_start": 34,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.6",
+    "summary": "Rough Approximants.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RoughApproximants",
+    "dependencies": [
+      "C05.exercise.5.4.7.b",
+      "bridge.Chapter05.peakBound",
+      "bridge.Chapter05.takagi",
+      "bridge.Chapter05.tentBounds",
+      "bridge.Chapter06.byMajorant"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.6.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 197,
+      "printed_page": "187",
+      "line_start": 38,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.6",
+    "summary": "Drifting Constants.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DriftingConstants",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.6.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 197,
+      "printed_page": "187",
+      "line_start": 39,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.6",
+    "summary": "Impossible Uniform Pair.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ImpossibleUniformPair",
+    "dependencies": [
+      "C06.theorem.6.3.1",
+      "bridge.Chapter05.OnInterval"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.3.7",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 197,
+      "printed_page": "187",
+      "line_start": 41,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.3.7",
+    "summary": "Anchor Estimate.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_3_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AnchorEstimate",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter06.differenceBound"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeLimits.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.definition.6.4.1",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 198,
+      "printed_page": "188",
+      "line_start": 9,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 6.4.1",
+    "summary": "Function Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.definition_6_4_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FunctionSeries",
+    "dependencies": [
+      "C06.definition.6.2.3",
+      "bridge.Chapter06.UniformSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.4.2",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 198,
+      "printed_page": "188",
+      "line_start": 25,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.4.2",
+    "summary": "Continuous Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_4_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ContinuousSeries",
+    "dependencies": [
+      "bridge.Chapter06.UniformSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.4.3",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 198,
+      "printed_page": "188",
+      "line_start": 42,
+      "line_end": 77
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.4.3",
+    "summary": "Differentiable Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_4_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DifferentiableSeries",
+    "dependencies": [
+      "C06.theorem.6.3.3",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.partialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.4.4",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 199,
+      "printed_page": "189",
+      "line_start": 5,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.4.4",
+    "summary": "Series Cauchy.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_4_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SeriesCauchy",
+    "dependencies": [
+      "C06.exercise.6.2.5",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.partialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.corollary.6.4.5",
+    "kind": "corollary",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 199,
+      "printed_page": "189",
+      "line_start": 16,
+      "line_end": 29
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Corollary 6.4.5",
+    "summary": "Weierstrass Test.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.corollary_6_4_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.WeierstrassTest",
+    "dependencies": [
+      "bridge.Chapter06.UniformSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "mathlib_reference": "tendstoUniformlyOn_tsum_nat",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.1",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 199,
+      "printed_page": "189",
+      "line_start": 32,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.1",
+    "summary": "Majorant Proof.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.MajorantProof",
+    "dependencies": [
+      "C06.theorem.6.4.4",
+      "bridge.Chapter06.UniformSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.2.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 199,
+      "printed_page": "189",
+      "line_start": 34,
+      "line_end": 40
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.2",
+    "summary": "Uniform Terms Vanish.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformTermsVanish",
+    "dependencies": [
+      "C06.definition.6.2.3",
+      "C06.theorem.6.4.4",
+      "bridge.Chapter06.UniformSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.2.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 199,
+      "printed_page": "189",
+      "line_start": 41,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.2",
+    "summary": "Series Comparison.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SeriesComparison",
+    "dependencies": [
+      "C06.theorem.6.4.4",
+      "bridge.Chapter06.UniformSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.2.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 199,
+      "printed_page": "189",
+      "line_start": 44,
+      "line_end": 46
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.2",
+    "summary": "No Summable Majorant.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.NoSummableMajorant",
+    "dependencies": [
+      "C06.definition.6.4.1",
+      "bridge.Chapter06.UniformSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.3.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 199,
+      "printed_page": "189",
+      "line_start": 47,
+      "line_end": 61
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.3",
+    "summary": "Cosine Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CosineContinuity",
+    "dependencies": [
+      "C05.theorem.P174L027",
+      "bridge.Chapter05.weierstrass"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SeriesExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.3.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 199,
+      "printed_page": "189",
+      "line_start": 62,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.3",
+    "summary": "Cosine Obstruction.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CosineObstruction",
+    "dependencies": [
+      "C05.theorem.P177L031",
+      "C06.definition.6.2.3",
+      "C06.exercise.6.4.2.a",
+      "bridge.Chapter05.weierstrass",
+      "bridge.Chapter06.UniformSeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SeriesExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.4",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 200,
+      "printed_page": "190",
+      "line_start": 5,
+      "line_end": 17
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.4",
+    "summary": "Even Fraction Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.EvenFractionSeries",
+    "dependencies": [
+      "C06.theorem.6.4.2",
+      "bridge.Chapter06.evenBound",
+      "bridge.Chapter06.evenPos",
+      "bridge.Chapter06.evenTerm"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SeriesExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.5.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 200,
+      "printed_page": "190",
+      "line_start": 18,
+      "line_end": 44
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.5",
+    "summary": "Dilogarithm Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DilogarithmContinuity",
+    "dependencies": [
+      "C06.corollary.6.4.5",
+      "C06.theorem.6.4.2",
+      "bridge.Chapter06.pSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SeriesExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.5.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 200,
+      "printed_page": "190",
+      "line_start": 45,
+      "line_end": 70
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.5",
+    "summary": "Logarithmic Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LogarithmicSeries",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SeriesExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.6",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 200,
+      "printed_page": "190",
+      "line_start": 71,
+      "line_end": 87
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.6",
+    "summary": "Alternating Reciprocal.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AlternatingReciprocal",
+    "dependencies": [
+      "C06.theorem.6.3.1",
+      "bridge.Chapter05.OnInterval",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.altD",
+      "bridge.Chapter06.altDerivativeSeries",
+      "bridge.Chapter06.altExists",
+      "bridge.Chapter06.alternate",
+      "bridge.Chapter06.partialSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.7.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 200,
+      "printed_page": "190",
+      "line_start": 88,
+      "line_end": 101
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.7",
+    "summary": "Smooth Sine Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SmoothSineSum",
+    "dependencies": [
+      "C06.theorem.P181L019",
+      "bridge.Chapter06.cosineMajorant",
+      "bridge.Chapter06.cosines",
+      "bridge.Chapter06.harmonics"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SineSums.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.7.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 200,
+      "printed_page": "190",
+      "line_start": 102,
+      "line_end": 102
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.7",
+    "summary": "Second Derivative Fails.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SecondDerivativeFails",
+    "dependencies": [
+      "C05.theorem.P156L012",
+      "C06.exercise.6.4.7.a",
+      "bridge.Chapter06.cosinePolynomial",
+      "bridge.Chapter06.cosines",
+      "bridge.Chapter06.harmonics"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SineSums.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.8",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 200,
+      "printed_page": "190",
+      "line_start": 103,
+      "line_end": 115
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.8",
+    "summary": "Twice Smooth Sine.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_8",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.TwiceSmoothSine",
+    "dependencies": [
+      "C06.theorem.P181L019",
+      "bridge.Chapter06.softCos",
+      "bridge.Chapter06.softSine"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SineSums.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.9.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 201,
+      "printed_page": "191",
+      "line_start": 4,
+      "line_end": 4
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.9",
+    "summary": "Kernel Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.KernelContinuity",
+    "dependencies": [
+      "bridge.Chapter06.kernelBound",
+      "bridge.Chapter06.kernelTerm",
+      "bridge.Chapter06.shiftedSquares"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.9.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 201,
+      "printed_page": "191",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.9",
+    "summary": "Kernel Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.KernelDerivative",
+    "dependencies": [
+      "bridge.Chapter06.kernelBound",
+      "bridge.Chapter06.kernelSlope",
+      "bridge.Chapter06.kernelTerm",
+      "bridge.Chapter06.shiftedSquares"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.4.10",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 201,
+      "printed_page": "191",
+      "line_start": 7,
+      "line_end": 21
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.4.10",
+    "summary": "Rational Step Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_4_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RationalStepSeries",
+    "dependencies": [
+      "C04.theorem.P155L043",
+      "bridge.Chapter04.discontinuities",
+      "bridge.Chapter04.series",
+      "bridge.Chapter04.steps"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SeriesExamples.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.5.1",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 201,
+      "printed_page": "191",
+      "line_start": 38,
+      "line_end": 71
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.5.1",
+    "summary": "Interior Absolute.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_5_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.InteriorAbsolute",
+    "dependencies": [
+      "bridge.Chapter06.Converges"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "mathlib_reference": "summable_powerSeries_of_norm_lt",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.5.2",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 202,
+      "printed_page": "192",
+      "line_start": 15,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.5.2",
+    "summary": "Uniform Absolute.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_5_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformAbsolute",
+    "dependencies": [
+      "C06.corollary.6.4.5",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.powers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.5.3",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 203,
+      "printed_page": "193",
+      "line_start": 5,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.5.3",
+    "summary": "Abel Lemma.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_5_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AbelLemma",
+    "dependencies": [
+      "bridge.Chapter06.abelTail"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.5.4",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 203,
+      "printed_page": "193",
+      "line_start": 67,
+      "line_end": 75
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.5.4",
+    "summary": "Abel Uniform.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_5_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AbelUniform",
+    "dependencies": [
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.radialCauchy"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.5.4.left",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 203,
+      "printed_page": "193",
+      "line_start": 67,
+      "line_end": 75
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.5.4",
+    "summary": "Abel Negative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_5_4_left",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AbelNegative",
+    "dependencies": [
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.radialCauchy"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.5.5",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 204,
+      "printed_page": "194",
+      "line_start": 44,
+      "line_end": 52
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.5.5",
+    "summary": "Compact Power Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_5_5",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CompactPowerConvergence",
+    "dependencies": [
+      "C06.theorem.6.2.5",
+      "C06.theorem.6.5.4",
+      "C06.theorem.6.5.4.left",
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.5.6",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 204,
+      "printed_page": "194",
+      "line_start": 53,
+      "line_end": 64
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.5.6",
+    "summary": "Differentiated Power Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_5_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DifferentiatedPowerSeries",
+    "dependencies": [
+      "C06.exercise.6.5.5.b",
+      "C06.theorem.6.5.5",
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.convergesOfSum",
+      "bridge.Chapter06.nextCoeff",
+      "bridge.Chapter06.powers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.5.7",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 205,
+      "printed_page": "195",
+      "line_start": 5,
+      "line_end": 38
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.5.7",
+    "summary": "Smooth Power Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_5_7",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SmoothPowerSeries",
+    "dependencies": [
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.nextCoeff",
+      "bridge.Chapter06.powerAnalytic",
+      "bridge.Chapter06.powerDerivative",
+      "bridge.Chapter06.value"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.5.7.continuity",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 205,
+      "printed_page": "195",
+      "line_start": 9,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.5.7",
+    "summary": "Power Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_5_7_continuity",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PowerContinuity",
+    "dependencies": [
+      "C06.theorem.6.4.2",
+      "C06.theorem.6.5.5",
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Primitives.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.1.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 205,
+      "printed_page": "195",
+      "line_start": 41,
+      "line_end": 60
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.1",
+    "summary": "The alternating logarithm series converges to log(1+x) on (−1,1] and the sum is continuous there.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_1_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LogarithmDomain",
+    "dependencies": [
+      "C06.exercise.6.6.4",
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.altBoundary",
+      "bridge.Chapter06.altH",
+      "bridge.Chapter06.convergesOfSum",
+      "bridge.Chapter06.logInterior",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Logarithm.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.1.a.iff",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 205,
+      "printed_page": "195",
+      "line_start": 57,
+      "line_end": 60
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.1",
+    "summary": "The logarithm series converges exactly on (−1,1].",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_1_a_iff",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ExactLogInterval",
+    "dependencies": [
+      "C06.exercise.6.5.1.a",
+      "bridge.Chapter06.altBoundary",
+      "bridge.Chapter06.altH",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Boundary.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.1.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 205,
+      "printed_page": "195",
+      "line_start": 61,
+      "line_end": 61
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.1",
+    "summary": "Logarithm Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_1_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LogarithmDerivative",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Logarithm.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.2.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 205,
+      "printed_page": "195",
+      "line_start": 62,
+      "line_end": 66
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.2",
+    "summary": "Entire Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.EntireSeries",
+    "dependencies": [
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.convergesOfSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Endpoints.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.2.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 205,
+      "printed_page": "195",
+      "line_start": 68,
+      "line_end": 68
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.2",
+    "summary": "Always At Center.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AlwaysAtCenter",
+    "dependencies": [
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.convergesOfSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Endpoints.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.2.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 205,
+      "printed_page": "195",
+      "line_start": 69,
+      "line_end": 69
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.2",
+    "summary": "Closed Radius.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ClosedRadius",
+    "dependencies": [
+      "C06.theorem.6.5.1",
+      "bridge.Chapter06.Converges"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Endpoints.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.2.d",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 5,
+      "line_end": 5
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.2",
+    "summary": "Equal Endpoint Norms.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_2_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.EqualEndpointNorms",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Endpoints.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.2.e",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 6,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.2",
+    "summary": "A series with only even powers converges conditionally at both ends of its convergence interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_2_e",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.TwoConditionalEndpoints",
+    "dependencies": [
+      "C06.exercise.6.6.4",
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.altAbs",
+      "bridge.Chapter06.altH",
+      "bridge.Chapter06.evenPrefix",
+      "bridge.Chapter06.evenTerms",
+      "bridge.Chapter06.harmonicFailure"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Endpoints.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.3",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 7,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.3",
+    "summary": "Power Majorant.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PowerMajorant",
+    "dependencies": [
+      "C06.theorem.6.5.2",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.powers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.4.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 8,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.4",
+    "summary": "Power Primitive.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_4_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PowerPrimitive",
+    "dependencies": [
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.innerSum",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.primitive",
+      "bridge.Chapter06.value"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Primitives.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.4.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 26,
+      "line_end": 27
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.4",
+    "summary": "All Primitives.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_4_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AllPrimitives",
+    "dependencies": [
+      "C05.corollary.5.3.4",
+      "C06.exercise.6.5.4.a",
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.primitive",
+      "bridge.Chapter06.value"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Primitives.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.5.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 28,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.5",
+    "summary": "Bounded Geometric Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.BoundedGeometricDerivative",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.5.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.5",
+    "summary": "Derivative Summable.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DerivativeSummable",
+    "dependencies": [
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.innerSum",
+      "bridge.Chapter06.nextCoeff",
+      "bridge.Chapter06.scalarSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.6",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 35,
+      "line_end": 55
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.6",
+    "summary": "Geometric Moments.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_6",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.GeometricMoments",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Primitives.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.7.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 56,
+      "line_end": 68
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.7",
+    "summary": "Ratio Radius.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RatioRadius",
+    "dependencies": [
+      "bridge.Chapter06.ratioControl"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ratio.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.7.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 69,
+      "line_end": 69
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.7",
+    "summary": "Zero Ratio.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ZeroRatio",
+    "dependencies": [
+      "bridge.Chapter06.ratioControl"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ratio.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.7.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 206,
+      "printed_page": "196",
+      "line_start": 70,
+      "line_end": 80
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.7",
+    "summary": "Upper Ratio.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_7_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UpperRatio",
+    "dependencies": [
+      "bridge.Chapter06.ratioControl"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ratio.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.8.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 207,
+      "printed_page": "197",
+      "line_start": 4,
+      "line_end": 23
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.8",
+    "summary": "Unique Coefficients.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniqueCoefficients",
+    "dependencies": [
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.powerExpansion",
+      "bridge.Chapter06.value"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.8.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 207,
+      "printed_page": "197",
+      "line_start": 24,
+      "line_end": 25
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.8",
+    "summary": "Exponential Coefficients.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ExponentialCoefficients",
+    "dependencies": [
+      "C06.exercise.6.5.8.a",
+      "C06.exercise.6.6.3",
+      "C06.theorem.6.5.6",
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.nextCoeff",
+      "bridge.Chapter06.powerDerivative",
+      "bridge.Chapter06.value"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Coefficients.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.9",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 207,
+      "printed_page": "197",
+      "line_start": 26,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.9",
+    "summary": "Conditional Cauchy Product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_9",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ConditionalCauchyProduct",
+    "dependencies": [
+      "C06.exercise.6.5.11.a",
+      "bridge.Chapter06.convolution",
+      "bridge.Chapter06.multiplySeries"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Coefficients.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.10",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 207,
+      "printed_page": "197",
+      "line_start": 49,
+      "line_end": 53
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.10",
+    "summary": "Accumulating Analytic Zeros.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AccumulatingAnalyticZeros",
+    "dependencies": [
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.powerAnalytic",
+      "bridge.Chapter06.value"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Coefficients.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.11.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 207,
+      "printed_page": "197",
+      "line_start": 54,
+      "line_end": 66
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.11",
+    "summary": "The left limit of a power series at one equals the ordinary sum of the coefficients when it exists.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_11_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AbelSummable",
+    "dependencies": [
+      "C06.theorem.6.5.1",
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ratio.lean",
+    "mathlib_reference": "Real.tendsto_tsum_powerSeries_nhdsWithin_lt",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.5.11.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 207,
+      "printed_page": "197",
+      "line_start": 67,
+      "line_end": 69
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.5.11",
+    "summary": "Grandi Sum.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_5_11_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.GrandiSum",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ratio.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.example.6.6.1",
+    "kind": "example",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 208,
+      "printed_page": "198",
+      "line_start": 37,
+      "line_end": 50
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 6.6.1",
+    "summary": "Arctangent Expansion.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.example_6_6_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ArctangentExpansion",
+    "dependencies": [
+      "C06.theorem.P180L046",
+      "C06.theorem.P180L068"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Expansions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P209L012",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 209,
+      "printed_page": "199",
+      "line_start": 5,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Negative Arctangent Endpoint.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P209L012",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.NegativeArctangentEndpoint",
+    "dependencies": [
+      "C06.theorem.P180L080"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Boundary.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.6.2",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 209,
+      "printed_page": "199",
+      "line_start": 15,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.6.2",
+    "summary": "A scalar power series at zero has coefficients given by the iterated derivatives divided by factorials.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_6_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.TaylorCoefficients",
+    "dependencies": [
+      "bridge.Chapter06.coeff"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Coefficients.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.6.3",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 210,
+      "printed_page": "200",
+      "line_start": 47,
+      "line_end": 57
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.6.3",
+    "summary": "Lagrange Remainder.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_6_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LagrangeRemainder",
+    "dependencies": [
+      "C06.theorem.P212L070"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Remainders.lean",
+    "mathlib_reference": "taylor_mean_remainder_lagrange",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.example.6.6.4",
+    "kind": "example",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 211,
+      "printed_page": "201",
+      "line_start": 14,
+      "line_end": 60
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Example 6.6.4",
+    "summary": "Sine Taylor.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.example_6_6_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SineTaylor",
+    "dependencies": [
+      "C06.theorem.P223L005",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.smoothBound"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Remainders.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P212L070",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 212,
+      "printed_page": "202",
+      "line_start": 70,
+      "line_end": 94
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Centered Lagrange.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P212L070",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CenteredLagrange",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Remainders.lean",
+    "mathlib_reference": "taylor_mean_remainder_lagrange",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P213L005",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 213,
+      "printed_page": "203",
+      "line_start": 5,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Smooth Flat.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P213L005",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SmoothFlat",
+    "dependencies": [
+      "bridge.Chapter06.flat",
+      "bridge.Chapter06.jet",
+      "bridge.Chapter06.jetStep"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Flat.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P213L053",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 213,
+      "printed_page": "203",
+      "line_start": 50,
+      "line_end": 59
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The Taylor series of the smooth flat example vanishes uniformly on the real line and equals the function only at zero.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P213L053",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FlatTaylor",
+    "dependencies": [
+      "C06.exercise.6.6.6.c",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.flat",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Flat.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.1",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 213,
+      "printed_page": "203",
+      "line_start": 62,
+      "line_end": 66
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.1",
+    "summary": "Arctangent Endpoint.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ArctangentEndpoint",
+    "dependencies": [
+      "C06.theorem.P180L080"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Expansions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.2.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 5,
+      "line_end": 5
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.2",
+    "summary": "Cosine Substitution.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_2_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CosineSubstitution",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Expansions.lean",
+    "mathlib_reference": "Real.hasSum_cos",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.2.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 6,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.2",
+    "summary": "Rational Substitution.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_2_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RationalSubstitution",
+    "dependencies": [
+      "C06.theorem.P180L017"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Expansions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.2.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 7,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.2",
+    "summary": "Logarithm Substitution.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_2_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LogarithmSubstitution",
+    "dependencies": [
+      "C06.exercise.6.5.1.a",
+      "bridge.Chapter06.altBoundary",
+      "bridge.Chapter06.altH",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Expansions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.2.c.value",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 7,
+      "line_end": 7
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.2",
+    "summary": "Logarithm Square Value.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_2_c_value",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LogarithmSquareValue",
+    "dependencies": [
+      "C06.exercise.6.5.1.a",
+      "bridge.Chapter06.altH"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Boundary.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.3",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 8,
+      "line_end": 9
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.3",
+    "summary": "Series Determines Coefficients.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SeriesDeterminesCoefficients",
+    "dependencies": [
+      "C06.theorem.6.6.2",
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.powerExpansion",
+      "bridge.Chapter06.value"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Coefficients.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.4",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 10,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.4",
+    "summary": "Alternating Harmonic.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AlternatingHarmonic",
+    "dependencies": [
+      "C06.exercise.6.5.11.a",
+      "bridge.Chapter06.altH",
+      "bridge.Chapter06.logInterior"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Logarithm.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.5.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 15,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.5",
+    "summary": "Uniform Exponential.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.UniformExponential",
+    "dependencies": [
+      "C06.corollary.6.4.5",
+      "C06.exercise.6.6.3",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.convergesOfSum",
+      "bridge.Chapter06.expC",
+      "bridge.Chapter06.expExpansion",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.value"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Expansions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.5.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 16,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.5",
+    "summary": "Exponential Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ExponentialDerivative",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Expansions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.5.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 17,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.5",
+    "summary": "Exponential Product.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_5_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ExponentialProduct",
+    "dependencies": [
+      "bridge.Chapter06.convolution",
+      "bridge.Chapter06.expC",
+      "bridge.Chapter06.expExpansion",
+      "bridge.Chapter06.multiplySeries",
+      "bridge.Chapter06.value"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Expansions.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.6.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 20,
+      "line_end": 30
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.6",
+    "summary": "First Flat Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.FirstFlatDerivative",
+    "dependencies": [
+      "bridge.Chapter06.flat",
+      "bridge.Chapter06.jet",
+      "bridge.Chapter06.jetStep"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Flat.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.6.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 31,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.6",
+    "summary": "Higher Flat Derivatives.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.HigherFlatDerivatives",
+    "dependencies": [
+      "bridge.Chapter06.flat",
+      "bridge.Chapter06.jet",
+      "bridge.Chapter06.jetStep"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Flat.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.6.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 33,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.6",
+    "summary": "All Flat Derivatives Vanish.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AllFlatDerivativesVanish",
+    "dependencies": [
+      "C06.exercise.6.6.6.b",
+      "bridge.Chapter06.flat",
+      "bridge.Chapter06.jet"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Flat.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.7.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 34,
+      "line_end": 37
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.7",
+    "summary": "Exact Taylor Interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ExactTaylorInterval",
+    "dependencies": [
+      "C06.exercise.6.6.3",
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.evenSigns",
+      "bridge.Chapter06.evenTerms",
+      "bridge.Chapter06.innerSum",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.reciprocalLimit",
+      "bridge.Chapter06.reciprocalSquare"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/GeometricTaylor.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.7.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 38,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.7",
+    "summary": "Sine Impostor.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SineImpostor",
+    "dependencies": [
+      "C06.exercise.6.6.6.c",
+      "C06.theorem.P213L005",
+      "C06.theorem.P213L053",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.flat"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Flat.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.7.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 214,
+      "printed_page": "204",
+      "line_start": 40,
+      "line_end": 41
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.7",
+    "summary": "A smooth function agrees with its Taylor series exactly on the nonpositive half-line.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_7_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.HalfLineAgreement",
+    "dependencies": [
+      "bridge.Chapter06.coeff"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Flat.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.8.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 215,
+      "printed_page": "205",
+      "line_start": 5,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.8",
+    "summary": "Derivative Comparison.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.DerivativeComparison",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Remainders.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.8.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 215,
+      "printed_page": "205",
+      "line_start": 9,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.8",
+    "summary": "Lagrange Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.LagrangeBound",
+    "dependencies": [
+      "C06.theorem.6.6.3"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Remainders.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.9.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 215,
+      "printed_page": "205",
+      "line_start": 17,
+      "line_end": 39
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.9",
+    "summary": "Zero Diagonal Error.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ZeroDiagonalError",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Remainders.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.9.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 215,
+      "printed_page": "205",
+      "line_start": 40,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.9",
+    "summary": "Center Derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CenterDerivative",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Remainders.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.9.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 215,
+      "printed_page": "205",
+      "line_start": 49,
+      "line_end": 54
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.9",
+    "summary": "Cauchy Remainder.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_9_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CauchyRemainder",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Remainders.lean",
+    "mathlib_reference": "taylor_mean_remainder_cauchy",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.10.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 215,
+      "printed_page": "205",
+      "line_start": 56,
+      "line_end": 63
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.10",
+    "summary": "Half Interval Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_10_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.HalfIntervalBound",
+    "dependencies": [
+      "C06.exercise.6.6.10.b",
+      "bridge.Chapter06.invC"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.6.10.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 215,
+      "printed_page": "205",
+      "line_start": 64,
+      "line_end": 65
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.6.10",
+    "summary": "Inverse Root Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_6_10_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.InverseRootSeries",
+    "dependencies": [
+      "bridge.Chapter06.binExpansion",
+      "bridge.Chapter06.invC"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.7.1",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 216,
+      "printed_page": "206",
+      "line_start": 10,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.7.1",
+    "summary": "Weierstrass Approximation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_7_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.WeierstrassApproximation",
+    "dependencies": [
+      "bridge.Chapter06.Near"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "mathlib_reference": "exists_polynomial_near_of_continuousOn",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.1",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 216,
+      "printed_page": "206",
+      "line_start": 17,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.1",
+    "summary": "Polynomial Sequence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_1",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PolynomialSequence",
+    "dependencies": [
+      "C06.theorem.6.7.1",
+      "bridge.Chapter06.byMajorant"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.definition.6.7.2",
+    "kind": "definition",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 217,
+      "printed_page": "207",
+      "line_start": 15,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Definition 6.7.2",
+    "summary": "Polygonal Continuity.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.definition_6_7_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PolygonalContinuity",
+    "dependencies": [
+      "bridge.Chapter06.Polygonal"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Polygonal.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.6.7.3",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 217,
+      "printed_page": "207",
+      "line_start": 40,
+      "line_end": 43
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Theorem 6.7.3",
+    "summary": "Polygonal Approximation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_6_7_3",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PolygonalApproximation",
+    "dependencies": [
+      "bridge.Chapter06.Polygonal",
+      "bridge.Chapter06.interpolate"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Polygonal.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.2",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 217,
+      "printed_page": "207",
+      "line_start": 44,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.2",
+    "summary": "Interpolation Proof.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_2",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.InterpolationProof",
+    "dependencies": [
+      "C06.theorem.6.7.3",
+      "bridge.Chapter06.Polygonal"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Polygonal.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.3.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 218,
+      "printed_page": "208",
+      "line_start": 9,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.3",
+    "summary": "Quadratic Interpolation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_3_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.QuadraticInterpolation",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.3.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 218,
+      "printed_page": "208",
+      "line_start": 12,
+      "line_end": 14
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.3",
+    "summary": "Quartic Interpolation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_3_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.QuarticInterpolation",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P218L016",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 218,
+      "printed_page": "208",
+      "line_start": 15,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "With 4(n+1) equally spaced subintervals the interpolants of |x| always take value 1/2 at 1/2.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P218L016",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PersistentInterpolationNode",
+    "dependencies": [
+      "bridge.Chapter06.grid",
+      "bridge.Chapter06.interpolant"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Grids.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md.",
+    "issue_id": "equally-spaced-interpolation"
+  },
+  {
+    "id": "C06.exercise.6.7.4",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 219,
+      "printed_page": "209",
+      "line_start": 6,
+      "line_end": 15
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.4",
+    "summary": "Square Root Coefficients.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_4",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SquareRootCoefficients",
+    "dependencies": [
+      "bridge.Chapter06.binC",
+      "bridge.Chapter06.binCoefficients",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.invC",
+      "bridge.Chapter06.invStep",
+      "bridge.Chapter06.rootC",
+      "bridge.Chapter06.rootStep"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.5.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 219,
+      "printed_page": "209",
+      "line_start": 68,
+      "line_end": 76
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.5",
+    "summary": "Root Remainder Formula.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_5_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RootRemainderFormula",
+    "dependencies": [
+      "C06.exercise.6.6.9.c"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.5.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 219,
+      "printed_page": "209",
+      "line_start": 77,
+      "line_end": 80
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.5",
+    "summary": "Root Interior.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_5_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RootInterior",
+    "dependencies": [
+      "bridge.Chapter06.binExpansion",
+      "bridge.Chapter06.rootC"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.6.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 220,
+      "printed_page": "210",
+      "line_start": 5,
+      "line_end": 16
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.6",
+    "summary": "Odd Even Product Bound.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_6_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.OddEvenProductBound",
+    "dependencies": [
+      "bridge.Chapter06.invBounds",
+      "bridge.Chapter06.invC"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.6.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 220,
+      "printed_page": "210",
+      "line_start": 17,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.6",
+    "summary": "Absolute Root Series.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_6_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AbsoluteRootSeries",
+    "dependencies": [
+      "bridge.Chapter06.invBounds",
+      "bridge.Chapter06.invC",
+      "bridge.Chapter06.invStep",
+      "bridge.Chapter06.rootC",
+      "bridge.Chapter06.rootStep"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.6.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 220,
+      "printed_page": "210",
+      "line_start": 20,
+      "line_end": 22
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.6",
+    "summary": "The binomial series of √(1−x) sums to the function throughout [−1,1].",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_6_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.RootEndpoints",
+    "dependencies": [
+      "C06.exercise.6.7.5.b",
+      "C06.exercise.6.7.6.b",
+      "C06.theorem.6.4.2",
+      "C06.theorem.6.5.2",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.rootC",
+      "bridge.Chapter06.value"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.7.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 220,
+      "printed_page": "210",
+      "line_start": 29,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.7",
+    "summary": "Absolute Via Root.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_7_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AbsoluteViaRoot",
+    "dependencies": [
+      "C06.definition.6.4.1",
+      "C06.exercise.6.7.6.b",
+      "C06.exercise.6.7.6.c",
+      "C06.theorem.6.5.2",
+      "bridge.Chapter06.Near",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.rootC"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.7.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 220,
+      "printed_page": "210",
+      "line_start": 33,
+      "line_end": 33
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.7",
+    "summary": "Absolute On Intervals.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_7_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.AbsoluteOnIntervals",
+    "dependencies": [
+      "C06.exercise.6.7.7.a",
+      "bridge.Chapter06.Near"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.8.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 220,
+      "printed_page": "210",
+      "line_start": 38,
+      "line_end": 48
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.8",
+    "summary": "Hinge Segments.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_8_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.HingeSegments",
+    "dependencies": [
+      "bridge.Chapter06.Polygonal",
+      "bridge.Chapter06.hinge",
+      "bridge.Chapter06.hingeSlope",
+      "bridge.Chapter06.hingeZero"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.8.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 220,
+      "printed_page": "210",
+      "line_start": 49,
+      "line_end": 49
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.8",
+    "summary": "Hinge Approximation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_8_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.HingeApproximation",
+    "dependencies": [
+      "bridge.Chapter06.Near",
+      "bridge.Chapter06.approxHinge",
+      "bridge.Chapter06.hinge"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.8.c",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 220,
+      "printed_page": "210",
+      "line_start": 50,
+      "line_end": 56
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.8",
+    "summary": "Every polygonal function on [−1,1] is a constant plus a finite linear combination of hinges.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_8_c",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.HingeBasis",
+    "dependencies": [
+      "bridge.Chapter06.Polygonal",
+      "bridge.Chapter06.hingeRepresentation",
+      "bridge.Chapter06.hingeSum"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.8.d",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 221,
+      "printed_page": "211",
+      "line_start": 5,
+      "line_end": 6
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.8",
+    "summary": "Approximate by segments, express the polygonal function as a finite hinge sum and approximate each hinge by polynomials.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_8_d",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.IntervalApproximation",
+    "dependencies": [
+      "C06.theorem.6.7.3",
+      "bridge.Chapter06.Near",
+      "bridge.Chapter06.approxSum",
+      "bridge.Chapter06.hingeRepresentation"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.9.a",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 221,
+      "printed_page": "211",
+      "line_start": 7,
+      "line_end": 8
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.9",
+    "summary": "Open Interval Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_9_a",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.OpenIntervalFailure",
+    "dependencies": [
+      "bridge.Chapter06.Near"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.9.b",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 221,
+      "printed_page": "211",
+      "line_start": 9,
+      "line_end": 10
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.9",
+    "summary": "Closed Ray Failure.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_9_b",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.ClosedRayFailure",
+    "dependencies": [
+      "bridge.Chapter06.Near"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.10",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 221,
+      "printed_page": "211",
+      "line_start": 11,
+      "line_end": 12
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.10",
+    "summary": "A countable family of polynomials is uniformly dense on a fixed compact interval.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_10",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CountableApproximants",
+    "dependencies": [
+      "bridge.Chapter06.Near"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Density.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.exercise.6.7.11",
+    "kind": "exercise",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 221,
+      "printed_page": "211",
+      "line_start": 13,
+      "line_end": 18
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": "Exercise 6.7.11",
+    "summary": "A polynomial and its derivative can simultaneously approximate a function and its continuous derivative.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.exercise_6_7_11",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.SimultaneousApproximation",
+    "dependencies": [
+      "C06.theorem.6.7.1",
+      "bridge.Chapter06.Near",
+      "bridge.Chapter06.polynomialPrimitive"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "mathlib_reference": "norm_image_sub_le_of_norm_deriv_le_segment'",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P222L005",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 222,
+      "printed_page": "212",
+      "line_start": 5,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Stone Weierstrass.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P222L005",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.StoneWeierstrass",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "mathlib_reference": "ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P222L015",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 222,
+      "printed_page": "212",
+      "line_start": 12,
+      "line_end": 19
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "The identity on [0,1] is polygonal but its square is not.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P222L015",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.PolygonalProductObstruction",
+    "dependencies": [
+      "bridge.Chapter06.Polygonal"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md.",
+    "issue_id": "polygonal-product"
+  },
+  {
+    "id": "C06.theorem.P222L019",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 222,
+      "printed_page": "212",
+      "line_start": 19,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Even Approximation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P222L019",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.EvenApproximation",
+    "dependencies": [
+      "C06.theorem.6.7.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Density.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P222L023",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 222,
+      "printed_page": "212",
+      "line_start": 21,
+      "line_end": 24
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Even Separation Fails.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P222L023",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.EvenSeparationFails",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Density.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P222L025",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 222,
+      "printed_page": "212",
+      "line_start": 25,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Cosine Approximation.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P222L025",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CosineApproximation",
+    "dependencies": [
+      "C06.theorem.6.7.1"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Density.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P222L029",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 222,
+      "printed_page": "212",
+      "line_start": 25,
+      "line_end": 34
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Every polynomial in cos(x) belongs to the linear span of the functions cos(nx).",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P222L029",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.CosinePolynomialSpan",
+    "dependencies": [
+      "bridge.Chapter06.cosMember",
+      "bridge.Chapter06.cosMul",
+      "bridge.Chapter06.cosTerm",
+      "bridge.Chapter06.cosineSpan"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Boundary.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P223L005",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 223,
+      "printed_page": "213",
+      "line_start": 5,
+      "line_end": 11
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "Bounded Taylor Convergence.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P223L005",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.BoundedTaylorConvergence",
+    "dependencies": [
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.smoothBound"
+    ],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Remainders.lean",
+    "mathlib_reference": null,
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
+  },
+  {
+    "id": "C06.theorem.P223L025",
+    "kind": "theorem",
+    "chapter": 6,
+    "source": {
+      "source_id": "SRC-000367",
+      "pdf_page": 223,
+      "printed_page": "213",
+      "line_start": 24,
+      "line_end": 32
+    },
+    "status": "verified",
+    "source_review": "image-reviewed",
+    "original_identifier": null,
+    "summary": "A complex function differentiable on an open set is analytic at each point.",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.theorem_P223L025",
+    "readable_alias": "Abbott.UnderstandingAnalysis.Chapter06.HolomorphicTaylor",
+    "dependencies": [],
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Density.lean",
+    "mathlib_reference": "DifferentiableOn.analyticAt",
+    "representation_note": "Real series use finite partial sums for conditional limits and HasSum for absolute sums. See REPRESENTATION.md."
   }
 ]

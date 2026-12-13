@@ -6788,5 +6788,1419 @@
       "bridge.Chapter05.rescaledRemainder",
       "bridge.Chapter05.weierstrass"
     ]
+  },
+  {
+    "id": "bridge.Chapter06.scalarSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.scalarSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for Opening: scalar Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Opening.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.Pointwise",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.Pointwise",
+    "readable_alias": null,
+    "purpose": "Supporting result for Uniform: Pointwise.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.byMajorant",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.byMajorant",
+    "readable_alias": null,
+    "purpose": "Supporting result for Uniform: by Majorant.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.definition.6.2.3"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.overNat",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.overNat",
+    "readable_alias": null,
+    "purpose": "Supporting result for Uniform: over Nat.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Uniform.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.parabola",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.parabola",
+    "readable_alias": null,
+    "purpose": "Supporting result for Examples: parabola.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.spike",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.spike",
+    "readable_alias": null,
+    "purpose": "Supporting result for Examples: spike.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.parabolaError",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.parabolaError",
+    "readable_alias": null,
+    "purpose": "Supporting result for Examples: parabola Error.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Examples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.parabola"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.frac",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.frac",
+    "readable_alias": null,
+    "purpose": "Supporting result for Fractions: frac.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Fractions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.fracDiff",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.fracDiff",
+    "readable_alias": null,
+    "purpose": "Supporting result for Fractions: frac Diff.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Fractions.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.frac"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.shift",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.shift",
+    "readable_alias": null,
+    "purpose": "Supporting result for Fractions: shift.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Fractions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.pt",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.pt",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: pt.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.initial",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.initial",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: initial.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.pt"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.signal",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.signal",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: signal.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.initial"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.moving",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.moving",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: moving.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.pt",
+      "bridge.Chapter06.signal"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.ptPos",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.ptPos",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: pt Pos.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.pt"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.ptDec",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.ptDec",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: pt Dec.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.pt"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.ptZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.ptZero",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: pt Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.pt"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.initialEvent",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.initialEvent",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: initial Event.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.initial",
+      "bridge.Chapter06.pt"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.signalLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.signalLimit",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: signal Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.Pointwise",
+      "bridge.Chapter06.initialEvent",
+      "bridge.Chapter06.pt",
+      "bridge.Chapter06.signal"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.avoidInitial",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.avoidInitial",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: avoid Initial.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.initial",
+      "bridge.Chapter06.pt",
+      "bridge.Chapter06.ptPos"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.signalOrigin",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.signalOrigin",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: signal Origin.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.avoidInitial",
+      "bridge.Chapter06.signal"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.zeroOutside",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.zeroOutside",
+    "readable_alias": null,
+    "purpose": "Supporting result for Spikes: zero Outside.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Spikes.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.pt",
+      "bridge.Chapter06.ptPos"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.roll",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.roll",
+    "readable_alias": null,
+    "purpose": "Supporting result for Ramps: roll.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ramps.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.edge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.edge",
+    "readable_alias": null,
+    "purpose": "Supporting result for Ramps: edge.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ramps.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.ramp",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.ramp",
+    "readable_alias": null,
+    "purpose": "Supporting result for Ramps: ramp.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ramps.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.step",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.step",
+    "readable_alias": null,
+    "purpose": "Supporting result for Ramps: step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ramps.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.Equi",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.Equi",
+    "readable_alias": null,
+    "purpose": "Supporting result for Ascoli: Equi.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.ratUnit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.ratUnit",
+    "readable_alias": null,
+    "purpose": "Supporting result for Ascoli: rat Unit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.ratUnitDense",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.ratUnitDense",
+    "readable_alias": null,
+    "purpose": "Supporting result for Ascoli: rat Unit Dense.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.ratUnit"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.denseUniformCauchy",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.denseUniformCauchy",
+    "readable_alias": null,
+    "purpose": "Supporting result for Ascoli: dense Uniform Cauchy.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ascoli.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.exercise.6.2.15.b",
+      "bridge.Chapter06.Equi",
+      "bridge.Chapter06.Pointwise"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.badSet",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.badSet",
+    "readable_alias": null,
+    "purpose": "Supporting result for Inheritance: bad Set.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Inheritance.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.persists",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.persists",
+    "readable_alias": null,
+    "purpose": "Supporting result for Inheritance: persists.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Inheritance.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.badSet"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.stair",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.stair",
+    "readable_alias": null,
+    "purpose": "Supporting result for Staircase: stair.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Staircase.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.stairEnds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.stairEnds",
+    "readable_alias": null,
+    "purpose": "Supporting result for Staircase: stair Ends.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Staircase.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.stair"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.stairReg",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.stairReg",
+    "readable_alias": null,
+    "purpose": "Supporting result for Staircase: stair Reg.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Staircase.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.stair"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.stairDistance",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.stairDistance",
+    "readable_alias": null,
+    "purpose": "Supporting result for Staircase: stair Distance.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Staircase.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.stair",
+      "bridge.Chapter06.stairEnds",
+      "bridge.Chapter06.stairReg"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.stairFlat",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.stairFlat",
+    "readable_alias": null,
+    "purpose": "Supporting result for Staircase: stair Flat.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Staircase.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.stair",
+      "bridge.Chapter06.stairEnds"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.differenceBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.differenceBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for DerivativeLimits: difference Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeLimits.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter05.OnInterval"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.smoothAbs",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.smoothAbs",
+    "readable_alias": null,
+    "purpose": "Supporting result for DerivativeExamples: smooth Abs.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeExamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.signLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.signLimit",
+    "readable_alias": null,
+    "purpose": "Supporting result for DerivativeExamples: sign Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeExamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.smoothD",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.smoothD",
+    "readable_alias": null,
+    "purpose": "Supporting result for DerivativeExamples: smooth D.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/DerivativeExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.smoothAbs"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.high",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.high",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequencies: high.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Frequencies.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.highD",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.highD",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequencies: high D.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Frequencies.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.high"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.rootInv",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.rootInv",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequencies: root Inv.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Frequencies.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.bump",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.bump",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequencies: bump.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Frequencies.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.bumpBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.bumpBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequencies: bump Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Frequencies.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.bump"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.bumpD",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.bumpD",
+    "readable_alias": null,
+    "purpose": "Supporting result for Frequencies: bump D.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Frequencies.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.bump"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.parameterLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.parameterLimit",
+    "readable_alias": null,
+    "purpose": "Supporting result for Parameters: parameter Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Parameters.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.overNat"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.quad",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.quad",
+    "readable_alias": null,
+    "purpose": "Supporting result for Parameters: quad.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Parameters.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.rational",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.rational",
+    "readable_alias": null,
+    "purpose": "Supporting result for Parameters: rational.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Parameters.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.paramD",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.paramD",
+    "readable_alias": null,
+    "purpose": "Supporting result for Parameters: param D.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Parameters.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.rationalD",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.rationalD",
+    "readable_alias": null,
+    "purpose": "Supporting result for Parameters: rational D.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Parameters.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.paramD",
+      "bridge.Chapter06.rational"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.partialSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.partialSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: partial Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.UniformSeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.UniformSeries",
+    "readable_alias": null,
+    "purpose": "Supporting result for Series: Uniform Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Series.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.partialSum"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.pSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.pSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for SeriesExamples: p Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SeriesExamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.evenTerm",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.evenTerm",
+    "readable_alias": null,
+    "purpose": "Supporting result for SeriesExamples: even Term.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SeriesExamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.evenPos",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.evenPos",
+    "readable_alias": null,
+    "purpose": "Supporting result for SeriesExamples: even Pos.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SeriesExamples.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.evenBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.evenBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for SeriesExamples: even Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SeriesExamples.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.corollary.6.4.5",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.evenPos",
+      "bridge.Chapter06.evenTerm"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.harmonics",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.harmonics",
+    "readable_alias": null,
+    "purpose": "Supporting result for SineSums: harmonics.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SineSums.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.cosines",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.cosines",
+    "readable_alias": null,
+    "purpose": "Supporting result for SineSums: cosines.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SineSums.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.cosineMajorant",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.cosineMajorant",
+    "readable_alias": null,
+    "purpose": "Supporting result for SineSums: cosine Majorant.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SineSums.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.cosinePolynomial",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.cosinePolynomial",
+    "readable_alias": null,
+    "purpose": "Supporting result for SineSums: cosine Polynomial.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SineSums.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.cosines"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.softSine",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.softSine",
+    "readable_alias": null,
+    "purpose": "Supporting result for SineSums: soft Sine.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SineSums.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.softCos",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.softCos",
+    "readable_alias": null,
+    "purpose": "Supporting result for SineSums: soft Cos.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/SineSums.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.alternate",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.alternate",
+    "readable_alias": null,
+    "purpose": "Supporting result for Reciprocals: alternate.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.altD",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.altD",
+    "readable_alias": null,
+    "purpose": "Supporting result for Reciprocals: alt D.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.altExists",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.altExists",
+    "readable_alias": null,
+    "purpose": "Supporting result for Reciprocals: alt Exists.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.alternate",
+      "bridge.Chapter06.partialSum"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.altDerivativeSeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.altDerivativeSeries",
+    "readable_alias": null,
+    "purpose": "Supporting result for Reciprocals: alt Derivative Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.corollary.6.4.5",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.altD"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.kernelTerm",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.kernelTerm",
+    "readable_alias": null,
+    "purpose": "Supporting result for Reciprocals: kernel Term.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.kernelSlope",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.kernelSlope",
+    "readable_alias": null,
+    "purpose": "Supporting result for Reciprocals: kernel Slope.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.shiftedSquares",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.shiftedSquares",
+    "readable_alias": null,
+    "purpose": "Supporting result for Reciprocals: shifted Squares.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.kernelBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.kernelBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for Reciprocals: kernel Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Reciprocals.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.kernelTerm"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.powers",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.powers",
+    "readable_alias": null,
+    "purpose": "Supporting result for Abel: powers.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.Converges",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.Converges",
+    "readable_alias": null,
+    "purpose": "Supporting result for Abel: Converges.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.convergesOfSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.convergesOfSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for Abel: converges Of Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.Converges"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.abelTail",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.abelTail",
+    "readable_alias": null,
+    "purpose": "Supporting result for Abel: abel Tail.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.radialCauchy",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.radialCauchy",
+    "readable_alias": null,
+    "purpose": "Supporting result for Abel: radial Cauchy.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Abel.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.theorem.6.4.4",
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.UniformSeries",
+      "bridge.Chapter06.abelTail",
+      "bridge.Chapter06.powers"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.value",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.value",
+    "readable_alias": null,
+    "purpose": "Supporting result for Power: value.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.nextCoeff",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.nextCoeff",
+    "readable_alias": null,
+    "purpose": "Supporting result for Power: next Coeff.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.Inside",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.Inside",
+    "readable_alias": null,
+    "purpose": "Supporting result for Power: Inside.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.Converges"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.innerSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.innerSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for Power: inner Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.theorem.6.5.1",
+      "bridge.Chapter06.Inside"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.powerExpansion",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.powerExpansion",
+    "readable_alias": null,
+    "purpose": "Supporting result for Power: power Expansion.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.theorem.6.5.1",
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.value"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.powerAnalytic",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.powerAnalytic",
+    "readable_alias": null,
+    "purpose": "Supporting result for Power: power Analytic.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.powerExpansion",
+      "bridge.Chapter06.value"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.powerDerivative",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.powerDerivative",
+    "readable_alias": null,
+    "purpose": "Supporting result for Power: power Derivative.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Power.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.exercise.6.5.5.b",
+      "C06.theorem.6.5.2",
+      "bridge.Chapter06.Inside",
+      "bridge.Chapter06.innerSum",
+      "bridge.Chapter06.nextCoeff",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.value"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.ratioControl",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.ratioControl",
+    "readable_alias": null,
+    "purpose": "Supporting result for Ratio: ratio Control.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Ratio.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.coeff",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.coeff",
+    "readable_alias": null,
+    "purpose": "Supporting result for Coefficients: coeff.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Coefficients.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.convolution",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.convolution",
+    "readable_alias": null,
+    "purpose": "Supporting result for Coefficients: convolution.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Coefficients.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.multiplySeries",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.multiplySeries",
+    "readable_alias": null,
+    "purpose": "Supporting result for Coefficients: multiply Series.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Coefficients.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.convolution",
+      "bridge.Chapter06.value"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.primitive",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.primitive",
+    "readable_alias": null,
+    "purpose": "Supporting result for Primitives: primitive.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Primitives.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.altH",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.altH",
+    "readable_alias": null,
+    "purpose": "Supporting result for Logarithm: alt H.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Logarithm.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.harmonicFailure",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.harmonicFailure",
+    "readable_alias": null,
+    "purpose": "Supporting result for Logarithm: harmonic Failure.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Logarithm.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.logInterior",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.logInterior",
+    "readable_alias": null,
+    "purpose": "Supporting result for Logarithm: log Interior.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Logarithm.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.altH"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.altAbs",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.altAbs",
+    "readable_alias": null,
+    "purpose": "Supporting result for Logarithm: alt Abs.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Logarithm.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.altH"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.altBoundary",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.altBoundary",
+    "readable_alias": null,
+    "purpose": "Supporting result for Logarithm: alt Boundary.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Logarithm.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.theorem.6.5.1",
+      "bridge.Chapter06.Converges",
+      "bridge.Chapter06.altAbs",
+      "bridge.Chapter06.altH",
+      "bridge.Chapter06.harmonicFailure",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.evenTerms",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.evenTerms",
+    "readable_alias": null,
+    "purpose": "Supporting result for Endpoints: even Terms.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Endpoints.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.evenPrefix",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.evenPrefix",
+    "readable_alias": null,
+    "purpose": "Supporting result for Endpoints: even Prefix.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Endpoints.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.evenTerms",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.expC",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.expC",
+    "readable_alias": null,
+    "purpose": "Supporting result for Expansions: exp C.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Expansions.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.expExpansion",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.expExpansion",
+    "readable_alias": null,
+    "purpose": "Supporting result for Expansions: exp Expansion.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Expansions.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.expC"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.smoothBound",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.smoothBound",
+    "readable_alias": null,
+    "purpose": "Supporting result for Remainders: smooth Bound.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Remainders.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.theorem.6.6.3",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.flat",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.flat",
+    "readable_alias": null,
+    "purpose": "Supporting result for Flat: flat.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Flat.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.jet",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.jet",
+    "readable_alias": null,
+    "purpose": "Supporting result for Flat: jet.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Flat.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.flat"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.jetStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.jetStep",
+    "readable_alias": null,
+    "purpose": "Supporting result for Flat: jet Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Flat.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.flat",
+      "bridge.Chapter06.jet"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.reciprocalSquare",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.reciprocalSquare",
+    "readable_alias": null,
+    "purpose": "Supporting result for GeometricTaylor: reciprocal Square.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/GeometricTaylor.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.evenSigns",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.evenSigns",
+    "readable_alias": null,
+    "purpose": "Supporting result for GeometricTaylor: even Signs.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/GeometricTaylor.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.evenTerms"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.reciprocalLimit",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.reciprocalLimit",
+    "readable_alias": null,
+    "purpose": "Supporting result for GeometricTaylor: reciprocal Limit.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/GeometricTaylor.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.theorem.P180L046",
+      "bridge.Chapter06.evenPrefix",
+      "bridge.Chapter06.evenSigns",
+      "bridge.Chapter06.partialSum",
+      "bridge.Chapter06.powers",
+      "bridge.Chapter06.reciprocalSquare"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.binC",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.binC",
+    "readable_alias": null,
+    "purpose": "Supporting result for Roots: bin C.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.rootC",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.rootC",
+    "readable_alias": null,
+    "purpose": "Supporting result for Roots: root C.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.binC"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.invC",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.invC",
+    "readable_alias": null,
+    "purpose": "Supporting result for Roots: inv C.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.binC"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.binExpansion",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.binExpansion",
+    "readable_alias": null,
+    "purpose": "Supporting result for Roots: bin Expansion.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.theorem.P181L051",
+      "bridge.Chapter06.binC"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.binCoefficients",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.binCoefficients",
+    "readable_alias": null,
+    "purpose": "Supporting result for Roots: bin Coefficients.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.exercise.6.6.3",
+      "bridge.Chapter06.binC",
+      "bridge.Chapter06.binExpansion",
+      "bridge.Chapter06.coeff",
+      "bridge.Chapter06.convergesOfSum"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.invStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.invStep",
+    "readable_alias": null,
+    "purpose": "Supporting result for Roots: inv Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.binC",
+      "bridge.Chapter06.invC"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.rootStep",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.rootStep",
+    "readable_alias": null,
+    "purpose": "Supporting result for Roots: root Step.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.binC",
+      "bridge.Chapter06.invC",
+      "bridge.Chapter06.rootC"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.invBounds",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.invBounds",
+    "readable_alias": null,
+    "purpose": "Supporting result for Roots: inv Bounds.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Roots.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.binC",
+      "bridge.Chapter06.invC",
+      "bridge.Chapter06.invStep"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.Near",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.Near",
+    "readable_alias": null,
+    "purpose": "Supporting result for Approximation: Near.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.polynomialPrimitive",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.polynomialPrimitive",
+    "readable_alias": null,
+    "purpose": "Supporting result for Approximation: polynomial Primitive.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Approximation.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.segments",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.segments",
+    "readable_alias": null,
+    "purpose": "Supporting result for Polygonal: segments.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Polygonal.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.Polygonal",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.Polygonal",
+    "readable_alias": null,
+    "purpose": "Supporting result for Polygonal: Polygonal.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Polygonal.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.segments"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.segmentsAgree",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.segmentsAgree",
+    "readable_alias": null,
+    "purpose": "Supporting result for Polygonal: segments Agree.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Polygonal.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.segments"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.interpolate",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.interpolate",
+    "readable_alias": null,
+    "purpose": "Supporting result for Polygonal: interpolate.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Polygonal.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.Polygonal",
+      "bridge.Chapter06.segmentsAgree"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.hinge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.hinge",
+    "readable_alias": null,
+    "purpose": "Supporting result for Hinges: hinge.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.hingeZero",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.hingeZero",
+    "readable_alias": null,
+    "purpose": "Supporting result for Hinges: hinge Zero.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.hinge"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.hingeSlope",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.hingeSlope",
+    "readable_alias": null,
+    "purpose": "Supporting result for Hinges: hinge Slope.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.hinge"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.approxHinge",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.approxHinge",
+    "readable_alias": null,
+    "purpose": "Supporting result for Hinges: approx Hinge.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "status": "verified",
+    "dependencies": [
+      "C06.exercise.6.7.7.b",
+      "bridge.Chapter06.Near",
+      "bridge.Chapter06.hinge"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.hingeSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.hingeSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for Hinges: hinge Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.hinge"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.hingeRepresentation",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.hingeRepresentation",
+    "readable_alias": null,
+    "purpose": "Supporting result for Hinges: hinge Representation.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.hinge",
+      "bridge.Chapter06.hingeSlope",
+      "bridge.Chapter06.hingeSum",
+      "bridge.Chapter06.hingeZero",
+      "bridge.Chapter06.segments"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.approxSum",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.approxSum",
+    "readable_alias": null,
+    "purpose": "Supporting result for Hinges: approx Sum.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Hinges.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.Near",
+      "bridge.Chapter06.approxHinge",
+      "bridge.Chapter06.hinge",
+      "bridge.Chapter06.hingeSum"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.cosTerm",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.cosTerm",
+    "readable_alias": null,
+    "purpose": "Supporting result for Boundary: cos Term.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Boundary.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.cosineSpan",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.cosineSpan",
+    "readable_alias": null,
+    "purpose": "Supporting result for Boundary: cosine Span.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Boundary.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.cosTerm"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.cosMember",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.cosMember",
+    "readable_alias": null,
+    "purpose": "Supporting result for Boundary: cos Member.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Boundary.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.cosTerm",
+      "bridge.Chapter06.cosineSpan"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.cosMul",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.cosMul",
+    "readable_alias": null,
+    "purpose": "Supporting result for Boundary: cos Mul.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Boundary.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.cosMember",
+      "bridge.Chapter06.cosTerm",
+      "bridge.Chapter06.cosineSpan"
+    ]
+  },
+  {
+    "id": "bridge.Chapter06.grid",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.grid",
+    "readable_alias": null,
+    "purpose": "Supporting result for Grids: grid.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Grids.lean",
+    "status": "verified",
+    "dependencies": []
+  },
+  {
+    "id": "bridge.Chapter06.interpolant",
+    "lean_declaration": "Abbott.UnderstandingAnalysis.Chapter06.interpolant",
+    "readable_alias": null,
+    "purpose": "Supporting result for Grids: interpolant.",
+    "lean_file": "Abbott/UnderstandingAnalysis/Chapter06/Grids.lean",
+    "status": "verified",
+    "dependencies": [
+      "bridge.Chapter06.grid",
+      "bridge.Chapter06.interpolate"
+    ]
   }
 ]

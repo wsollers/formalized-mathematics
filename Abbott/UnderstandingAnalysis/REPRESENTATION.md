@@ -303,3 +303,42 @@ corners at every prescribed sequence element after adding the identity.
 Lebesgue's theorem is expressed as almost-everywhere differentiability
 for real volume. Integrating a step function gives the absolute value
 example.
+
+## Chapter 6
+
+Pointwise convergence uses a separate filter limit at each point.
+Uniform convergence and the uniform Cauchy condition use Mathlib's
+uniform structures restricted to the stated domain. A series is tracked
+by the sum over `Finset.range n`, so the partial sum with highest power
+N has N + 1 terms. Series starting at one use a shift or a vanishing
+zeroth term. Conditional convergence uses limits or the Cauchy property
+of these ordered partial sums. `HasSum` and `Summable` over the naturals
+are used for unconditional sums. This distinction matters at the
+endpoints in Abel's theorem and for the alternating harmonic series.
+
+Derivatives on closed intervals are relative to the interval. Taylor's
+remainder formulas use the unordered segment between the center and
+the argument. For smooth functions, uniqueness of derivatives on a
+nondegenerate segment identifies the coefficients with ordinary
+iterated derivatives. The proof handles a zero-length segment separately.
+The function flat at the origin is Mathlib's expNegInvGlue applied to
+x². A pair of polynomials describes each derivative, including at zero.
+The binomial expansion supplies the inverse square root and square root
+inside the radius. At the boundary the absolute values of the square
+root coefficients telescope.
+
+A polygonal function is described by finitely many consecutive affine
+segments. The zero-segment case represents a singleton. Continuity is
+proved from agreement at the joins. The direct approximation proof
+uses uniform continuity to construct an interpolant, writes it as a
+constant plus finitely many hinge functions and approximates each
+hinge using the square-root series. The independent library proof uses
+Mathlib's Weierstrass theorem. Graph questions are represented by
+formulas, node equalities, extrema and error comparisons.
+
+The epilogue's polynomial algebra and its family of polygonal functions
+have different closure properties. The latter fails closure under
+multiplication even for the identity function squared. The interpolation
+remark also depends on the choice of grids. The grid example proves
+persistence of a node for grids with 4(n + 1) equal subdivisions, without asserting the
+divergence theorem for the full sequence of even degrees.

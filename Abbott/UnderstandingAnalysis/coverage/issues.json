@@ -142,5 +142,23 @@
     "status": "resolved",
     "issue": "The geometric-series convergence iff |r|<1 needs a nonzero coefficient; the zero series converges for every ratio.",
     "resolution": "The iff theorem explicitly assumes a != 0. The sum formula holds for all a when |r|<1; ZeroGeometricSeries proves the degenerate exception for every r."
+  },
+  {
+    "id": "moving-rational-poles",
+    "status": "resolved",
+    "issue": "Exercise 6.3.5(c) has a pole at x = −2n, so its terms are not all differentiable everywhere.",
+    "resolution": "The denominator is nonzero eventually on each bounded interval. RationalLimitAndSlopes proves the local uniform convergence of derivatives using only that tail. No differentiability at a pole is asserted."
+  },
+  {
+    "id": "equally-spaced-interpolation",
+    "status": "resolved",
+    "issue": "The remark after Exercise 6.7.3 leaves the sequence of equally spaced grids implicit. The three-point convergence claim cannot hold for every increasing choice of grid sizes.",
+    "resolution": "PersistentInterpolationNode uses 4(n+1) equal subdivisions. The interpolant always agrees with absolute value at 1/2. The stronger divergence question for the sequence of all even degrees is separate and is not claimed."
+  },
+  {
+    "id": "polygonal-product",
+    "status": "resolved",
+    "issue": "The epilogue on printed page 212 calls polygonal functions an algebra.",
+    "resolution": "PolygonalProductObstruction proves that the identity is polygonal on [0,1] and its square is not. Polygonal approximation follows by interpolation. Stone–Weierstrass applies to separating subalgebras."
   }
 ]
