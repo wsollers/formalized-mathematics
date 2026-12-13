@@ -5,7 +5,10 @@
     {"id":"p026_l60","pdf":[26,26],"lines":[60,61],"issue":"The assigned pair is ill-typed for the scalar quotient. The differentiable extension takes real value zero.","correction":"p026_l60_corrected"},
     {"id":"p026_l62","pdf":[26,26],"lines":[62,65],"issue":"The first partials are continuous with coordinate derivatives everywhere, but neither is Fréchet differentiable at zero. Diagonal slopes violate additivity.","counterexample":"p026_l62_counterexample","correction":"p026_l62_corrected"},
     {"id":"p027_l61","pdf":[27,27],"lines":[61,62],"issue":"The two-sided inverse cube does not tend to positive infinity. Its two one-sided limits have opposite signs.","counterexample":"p027_l61_corrected","correction":"p027_l61_corrected"},
-    {"id":"p027_l64","pdf":[27,27],"lines":[62,66],"issue":"The later expression uses an inverse square rather than the inverse cube in the derivative. It still diverges, but does not represent that derivative.","counterexample":"p027_l64_counterexample","correction":"example_1_2_12_derivative"}
+    {"id":"p027_l64","pdf":[27,27],"lines":[62,66],"issue":"The later expression uses an inverse square rather than the inverse cube in the derivative. It still diverges, but does not represent that derivative.","counterexample":"p027_l64_counterexample","correction":"example_1_2_12_derivative"},
+    {"id":"p072_l05","pdf":[72,72],"lines":[4,6],"issue":"A second successor chain can start at a nonzero point without predecessor. The natural-number result uses the induction-based predecessor lemma.","counterexample":"p072_l05_counterexample","correction":"example_3_3_22"},
+    {"id":"p072_l22","pdf":[72,72],"lines":[22,24],"issue":"Successor onto the nonzero naturals is bijective. The two finite maps of Example 3.3.21, not the two successor maps, illustrate the intended point.","counterexample":"p072_l22_counterexample","correction":"p072_l22_corrected"},
+    {"id":"exercise_3_6_8","pdf":[89,89],"lines":[37,40],"issue":"The empty set injects into a singleton with no reverse map. Under an injection it suffices and is necessary that the source be inhabited or the target empty. The converse uses choice.","counterexample":"exercise_3_6_8_counterexample","correction":"exercise_3_6_8_corrected"}
   ],
   "exclusions": [
     {"pdf":[18,18],"lines":[1,25],"reason":"Subject descriptions and the course overview give no theorem about Fourier synthesis or other fields of analysis. The concrete function-space structure is recorded at p018_l12."},
@@ -33,6 +36,30 @@
     {"pdf":[40,40],"lines":[35,38],"reason":"The footnote previews the formal definition of function and a later exercise on recursion."},
     {"pdf":[42,42],"lines":[31,39],"reason":"Terminology for lemma, proposition, theorem and corollary suggests purpose, not a mathematical distinction."},
     {"pdf":[48,48],"lines":[22,24],"reason":"The general reference to familiar algebraic rules specifies only the square identity in Exercise 2.3.4."},
-    {"pdf":[49,49],"lines":[14,16],"reason":"The reference to Proposition 4.3.10 postpones further power rules without stating any here."}
+    {"pdf":[49,49],"lines":[14,16],"reason":"The reference to Proposition 4.3.10 postpones further power rules without stating any here."},
+    {"pdf":[50,50],"lines":[3,29],"reason":"Subject overview, source conventions and a preview of later topics. The stated redundancy of constructors is witnessed in p054_l09, p054_l10, exercise_3_1_11, exercise_3_4_8 and exercise_3_5_11."},
+    {"pdf":[51,51],"lines":[31,37],"reason":"The informal comparison of pure and impure foundations gives no specific translations or formal systems. The initial pure numerals and the mixed examples are recorded."},
+    {"pdf":[52,52],"lines":[35,42],"reason":"The analogy between starting with zero and starting with the empty set is motivational; the actual empty-set principle follows."},
+    {"pdf":[53,53],"lines":[18,25],"reason":"The necessity of a choice principle for general families concerns independence from other axioms. Finite and unrestricted selection themselves are formalized separately."},
+    {"pdf":[55,56],"lines":[36,6],"reason":"The discussion of what can be defined at this stage does not fix a proof calculus. Finite iteration is treated in p055_l37, and infinite sets and unions in Axioms 3.7 and 3.11."},
+    {"pdf":[58,58],"lines":[8,11],"reason":"An alternative punctuation convention for separation has the same semantics."},
+    {"pdf":[58,59],"lines":[33,9],"reason":"The question about English grammar is linguistic. The union, intersection and arithmetic readings are formalized in remark_3_1_26."},
+    {"pdf":[60,60],"lines":[6,8],"reason":"Remark 3.1.29 is historical attribution only. Both De Morgan identities are in proposition_3_1_28_h."},
+    {"pdf":[60,60],"lines":[21,28],"reason":"The motivation for adding general replacement is not a formal independence assertion. The specified increment example is proved in example_3_1_31."},
+    {"pdf":[63,63],"lines":[36,38],"reason":"Historical attribution of the paradox; its logical content is recorded at p064_l11 and p064_l13."},
+    {"pdf":[64,64],"lines":[34,37],"reason":"No construction of the full cumulative hierarchy is specified. The level condition and its consequences are treated at p064_l23 and axiom_3_9_levels."},
+    {"pdf":[65,65],"lines":[13,21],"reason":"The remarks on the role of foundation in analysis and advanced set theory specify no theory for a relative consistency or eliminability claim."},
+    {"pdf":[66,66],"lines":[22,26],"reason":"Terminology for maps and morphisms is not a definition of a specific category."},
+    {"pdf":[68,68],"lines":[41,42],"reason":"The footnote only previews a weaker equality relation."},
+    {"pdf":[70,70],"lines":[20,27],"reason":"The appeal of alternative notation is editorial; composition order is recorded at remark_3_3_13."},
+    {"pdf":[72,72],"lines":[13,15],"reason":"The informal reference to h points to Example 3.3.21, the only displayed h. Its three matches are in example_3_3_21_h."},
+    {"pdf":[77,77],"lines":[36,42],"reason":"Remark 3.4.12 names axiom systems and previews choice. The individual principles and the refutation of the excluded scheme have their own records."},
+    {"pdf":[77,77],"lines":[48,49],"reason":"The footnote names no alternative formulation to compare. The concrete alternative power set schemes are related in exercise_3_4_6 and exercise_3_5_11."},
+    {"pdf":[78,78],"lines":[59,61],"reason":"The comparison with binary De Morgan rules is methodological. Both unrestricted family identities are proved for a nonempty index type."},
+    {"pdf":[79,79],"lines":[25,29],"reason":"Remark 3.5.3 discusses overloading of parentheses, not an additional law of ordered pairs."},
+    {"pdf":[82,82],"lines":[29,32],"reason":"The metatheoretic independence of arbitrary choice is not asserted as a theorem in Lean. The selection principle with choice is remark_3_5_13."},
+    {"pdf":[84,85],"lines":[41,17],"reason":"The philosophical comparison of ordinals with cardinals does not introduce infinite ordinal arithmetic. The finite counting characterization is in definition_3_6_10."},
+    {"pdf":[89,89],"lines":[5,16],"reason":"The alternative foundation and later discussion of infinite cardinals are previews. The three operations and the requested arithmetic applications are formalized."},
+    {"pdf":[89,89],"lines":[39,40],"reason":"The converse is proved using a chosen section in exercise_3_6_8_converse. The aside about the necessity of choice is not a specified independence problem."}
   ]
 }

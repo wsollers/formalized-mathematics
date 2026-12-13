@@ -50,3 +50,47 @@ source-labelled declaration; helpers and aliases do not add records.
   first) and limits of ordered truncations. For the aside on infinity,
   a p-adic number can have an unending digit expansion, not infinite
   norm. Induction by adding one fails on the full p-adic field.
+
+## Chapter 3
+
+- `Tao.Analysis1.Chapter03` uses `Set α` for subsets of a fixed type,
+  subtypes for their elements and `ZFSet.{0}` for pure nested sets.
+  Tagged sums distinguish atoms from sets in mixed examples. An object
+  that is not a container gives `none`, not a negative membership test.
+  The four number systems in the size example carry four distinct labels.
+- The set axioms are properties of these representations. In particular,
+  replacement in the pure model ranges over the small subtype of inputs
+  having an output. Axiom 3.8 is a **hypothetical** comprehension scheme
+  on a common object type with a membership relation. Its consequences
+  are conditional and the Russell argument refutes it. Regularity uses
+  `ZFSet.regularity` or, in a graded model, the least occupied level.
+- “Range” in a function signature means codomain, not `Set.range`. A
+  total single-valued relation determines a map by unique choice. A
+  partial function retains both the chosen source and target subsets.
+  The finite maps in Example 3.3.21 decode target labels by adding 3,
+  2 and 3 respectively. “Two-to-one” in Remark 3.3.16 records a collision,
+  not a claim about the exact size of every fiber.
+- The power set is obtained from binary maps by replacing each with its
+  fiber over one. In the reverse direction Exercise 3.5.11 starts with
+  the ordinary subset construction on the product, separates functional
+  graphs, then replaces them by the corresponding maps. It does not
+  invoke the forward derivation. A family intersection starts from a
+  chosen member, and its independence of that choice is proved.
+- Position `i : Fin n` represents position `i.val + 1`. `ShiftCountingLabels`
+  gives the equivalence with the inclusive interval from one through `n`.
+  Tuples are functions, or surjections to their bundled exact range in
+  Exercise 3.5.2. Flat and nested triples have different shapes connected
+  by equivalences. Finite choice appends a final entry by induction;
+  arbitrary choice uses `Classical.choose`.
+- Exercise 3.5.12 assembles compatible finite traces. The stronger
+  version constructs a least closed graph using only the Peano laws,
+  without natural order or prior recursion. The complementary cut
+  conditions (a)–(f), uniqueness of the cut and uniqueness of the
+  restricted trace are separate results. The alternative numerals
+  exercise uses this order-free construction.
+- `Equinumerous` is existence of a bijection, even for infinite types.
+  `HasCardinality X n` counts against one-based labels. Its bridge to
+  `Nat.card` requires `Finite X`: zero by itself would also be returned
+  for infinite types. Deletion closes the missing label explicitly;
+  the counting laws for products, functions and disjoint sums give
+  arithmetic identities by transporting counts through bijections.

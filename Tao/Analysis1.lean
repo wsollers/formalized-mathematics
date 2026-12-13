@@ -13,3 +13,17 @@ import Tao.Analysis1.Chapter02.Induction
 import Tao.Analysis1.Chapter02.Multiplication
 import Tao.Analysis1.Chapter02.Division
 import Tao.Analysis1.Chapter02.Powers
+import Tao.Analysis1.Chapter03.Fundamentals
+import Tao.Analysis1.Chapter03.Boolean
+import Tao.Analysis1.Chapter03.Replacement
+import Tao.Analysis1.Chapter03.Russell
+import Tao.Analysis1.Chapter03.Functions
+import Tao.Analysis1.Chapter03.Composition
+import Tao.Analysis1.Chapter03.Images
+import Tao.Analysis1.Chapter03.Families
+import Tao.Analysis1.Chapter03.Products
+import Tao.Analysis1.Chapter03.Tuples
+import Tao.Analysis1.Chapter03.Graphs
+import Tao.Analysis1.Chapter03.Recursion
+import Tao.Analysis1.Chapter03.Counting
+import Tao.Analysis1.Chapter03.CardinalArithmetic
