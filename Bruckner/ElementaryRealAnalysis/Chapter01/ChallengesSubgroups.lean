@@ -106,7 +106,7 @@ theorem p050_l28 (G : AddSubgroup ℝ) (r s g : ℝ) (hr : 0 < r) (hrs : r < s)
     rw [Nat.cast_succ, add_mul, one_mul] at htop
     rw [Nat.cast_succ, add_sub_cancel_right]
     refine ⟨?_, by linarith, ?_⟩
-    · simpa only [nsmul_eq_mul] using G.nsmul_mem hg n
+    · simpa only [nsmul_eq_mul] using! G.nsmul_mem hg n
     · by_cases hn : n = 0
       · subst n
         simpa using hr.trans hrs

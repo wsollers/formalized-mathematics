@@ -197,8 +197,9 @@ private theorem signedGridGap (d : ℝ) (hd : 0 < d) :
         refine ⟨1, one_ne_zero, ?_, ?_⟩ <;> rw [Int.cast_one] <;> linarith [hk.1, hk.2]
       · exact ⟨k, hk0, hk.1, by linarith [hk.2]⟩
     obtain ⟨z, hz, haz, hzb⟩ := hgrid
-    apply Set.disjoint_left.mp hdisj (a := (z : ℝ) / d)
+    have hzab : (z : ℝ) / d ∈ Set.Ioo a b :=
       ⟨(lt_div_iff₀ hd).mpr haz, (div_lt_iff₀ hd).mpr hzb⟩
+    apply Set.disjoint_left.mp hdisj hzab
     obtain ⟨m, hm | hm⟩ := signedMagnitude z hz
     · exact ⟨m, Or.inl (by rw [hm])⟩
     · exact ⟨m, Or.inr (by rw [hm])⟩

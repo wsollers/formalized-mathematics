@@ -54,7 +54,6 @@ theorem exercise_A_2_4_c :
   rintro ⟨f, hf⟩
   have h₀ := (hf (fun i => if i = 0 then 5 else 0)).2 (by
     intro i
-    change (if i = 0 then (5 : Fin 10) else 0) ≠ 9
     split <;> decide)
   have h₁ := (hf (fun i => if i = 0 then 4 else 9)).1 ⟨1, rfl⟩
   rw [note_387.1] at h₀
@@ -70,7 +69,6 @@ theorem exercise_A_2_4_d :
   have h₁ := (hf (fun i => if i = 0 then 7 else 0)).1 ⟨0, rfl⟩
   have h₀ := (hf (fun i => if i = 0 then 6 else 9)).2 (by
     intro i
-    change (if i = 0 then (6 : Fin 10) else 9) ≠ 7
     split <;> decide)
   have h :
       Real.ofDigits (fun i : ℕ => if i = 0 then (7 : Fin 10) else 0) =

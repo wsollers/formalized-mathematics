@@ -39,7 +39,8 @@ private theorem scaled_atOne (n : ℕ) :
     have hf : (0 : ℝ) < (n + 1).factorial := by exact_mod_cast Nat.factorial_pos _
     rw [atOne_step, mul_add, mul_one_div, div_self hf.ne',
       Nat.factorial_succ, Nat.cast_mul, mul_assoc, hz]
-    push_cast <;> rfl
+    push_cast
+    rfl
 
 private theorem scaled_remainder (n : ℕ) (hn : 1 ≤ n) :
     (n.factorial : ℝ) * (Real.exp 1 - atOne n) ∈ Set.Ioo (0 : ℝ) 1 := by

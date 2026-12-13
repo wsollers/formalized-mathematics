@@ -146,7 +146,7 @@ abbrev NotEveryPairMissesOne := exercise_A_9_2_g
 theorem exercise_A_9_3_a {α : Type*} (S : Set α) (P : α → Prop) :
     ((∀ s ∈ S, P s) ↔ ∀ s : S, P s) ∧
     ((¬ ∀ s ∈ S, P s) ↔ ∃ s ∈ S, ¬ P s) := by
-  exact ⟨SetCoe.forall.symm, p988_l16 S P⟩
+  exact ⟨by simp only [SetCoe.forall], p988_l16 S P⟩
 
 abbrev ProveOrDisproveBoundedUniversal := @exercise_A_9_3_a
 

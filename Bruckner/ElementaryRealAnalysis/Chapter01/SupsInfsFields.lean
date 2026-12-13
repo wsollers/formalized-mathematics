@@ -11,7 +11,7 @@ namespace Bruckner.ElementaryRealAnalysis.Chapter01
 open Set
 
 theorem p035_l26 (K : Type*) [Field K] [ConditionallyCompleteLinearOrder K]
-    [IsStrictOrderedRing K] : ∃! e : K ≃+*o ℝ, True := by
+    [IsStrictOrderedRing K] : ∃! _ : K ≃+*o ℝ, True := by
   exact ⟨ConditionallyCompleteLinearOrderedField.inducedOrderRingIso K ℝ,
     trivial, fun _ _ => Subsingleton.elim _ _⟩
 

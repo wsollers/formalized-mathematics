@@ -197,6 +197,8 @@ theorem exercise_1_3_2_c {S : Type*} (B C : p030_l16 S) :
       ∀ a b c : S, B (C (a, b), c) = C (B (a, c), B (b, c))) ∧
     (@LeftDistribClass S ⟨Function.curry B⟩ ⟨Function.curry C⟩ ↔
       ∀ a b c : S, B (a, C (b, c)) = C (B (a, b), B (a, c))) := by
+  letI : Mul S := ⟨Function.curry B⟩
+  letI : Add S := ⟨Function.curry C⟩
   refine ⟨?_, ?_, ?_, ?_⟩
   all_goals
     constructor

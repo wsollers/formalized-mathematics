@@ -1,6 +1,9 @@
 # Formalization progress
 
-**Lean was not run and the proofs remain unverified.** `implemented` means
+**Chapter 1 and Appendix A build with Lean 4.32.1.** Their 25 modules also
+import together. Chapters 2–13 remain unchecked.
+
+The table tracks source coverage. `implemented` means
 a definition or proof script was written, `referenced` a definition reused,
 and `open` an original claim not established as stated. Counts are source
 records, not independent theorems. The 1,593 numbered exercises and problems

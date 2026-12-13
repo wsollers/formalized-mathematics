@@ -616,7 +616,7 @@ theorem exercise_1_6_23_a : RealSetDistance CountingNumbers CountingNumbersᶜ =
   have hb : 1 - ε / 2 ∈ CountingNumbersᶜ := by
     intro h
     linarith [counting_min.2 h]
-  refine ⟨_, ⟨1, counting_min.1, 1 - ε / 2, hb, rfl⟩, ?_⟩
+  refine ⟨|1 - (1 - ε / 2)|, ⟨1, counting_min.1, 1 - ε / 2, hb, rfl⟩, ?_⟩
   rw [abs_of_nonneg (by linarith : 0 ≤ 1 - (1 - ε / 2))]
   linarith
 

@@ -99,7 +99,7 @@ section UnitInterval
 open BoxIntegral
 
 -- One coordinate gives the ordinary tagged Riemann sums on the unit interval.
-local notation "unitIntervalBox" => (⟨0, 1, fun _ => zero_lt_one⟩ : Box (Fin 1))
+local notation "unitIntervalBox" => (Box.mk 0 1 (fun _ => zero_lt_one) : Box (Fin 1))
 
 theorem p981_l29 (f : ℝ → ℝ) (hz : ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = 0) :
     integral unitIntervalBox IntegrationParams.Riemann
@@ -137,7 +137,7 @@ theorem note_391 (x : ℝ) (h : ∃ r q : ℚ, x + r = q) : ∃ s : ℚ, x = s :
 abbrev RationalTranslateRecoversRational := note_391
 
 theorem exercise_A_6_1 (x : ℝ) : Irrational x → ∀ r : ℚ, Irrational (x + r) := by
-  apply (p981_l10 _ _).mpr
+  refine (p981_l10 _ _).mpr ?_
   intro h
   obtain ⟨r, hr⟩ := not_forall.mp h
   obtain ⟨q, hq⟩ := exists_rat_of_not_irrational hr

@@ -71,9 +71,8 @@ theorem p970_l27 :
   constructor
   · rw [p970_l23]
     norm_num [QuadraticExample, p969_l24]
-  · have h := ((hasDerivAt_pow 2 (-1 / 2 : ℝ)).add (hasDerivAt_id' _)).add_const (1 : ℝ)
-    norm_num at h
-    exact h
+  · convert! ((hasDerivAt_pow 2 (-1 / 2 : ℝ)).add (hasDerivAt_id' _)).add_const (1 : ℝ) using 1
+    norm_num
 abbrev HorizontalQuadraticTangent := p970_l27
 
 theorem p971_l7 :

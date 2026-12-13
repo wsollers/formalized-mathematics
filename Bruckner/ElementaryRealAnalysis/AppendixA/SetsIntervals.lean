@@ -60,7 +60,7 @@ abbrev QuadraticSetBuilderCriterion := p967_l12
 theorem p973_l11 (A : ℕ → Set α) (N : ℕ) (x : α) :
     ((x ∈ ⋃ n ∈ Icc 1 N, A n) ↔ ∃ n ∈ Icc 1 N, x ∈ A n) ∧
     ((x ∈ ⋂ n ∈ Icc 1 N, A n) ↔ ∀ n ∈ Icc 1 N, x ∈ A n) := by
-  exact ⟨Set.mem_iUnion₂, Set.mem_iInter₂⟩
+  simp
 abbrev InitialSegmentSetOperations := @p973_l11
 
 private theorem extremalSets (A : ℕ → Set ℝ) (I : Set ℕ) (i j : ℕ)
@@ -150,7 +150,7 @@ abbrev FiniteAdjacentClosedIntervals := exercise_A_2_2_c
 theorem p973_l43 (A : ℕ → Set α) (x : α) :
     ((x ∈ ⋃ n ∈ Ici 1, A n) ↔ ∃ n : ℕ, 1 ≤ n ∧ x ∈ A n) ∧
     ((x ∈ ⋂ n ∈ Ici 1, A n) ↔ ∀ n : ℕ, 1 ≤ n → x ∈ A n) := by
-  exact ⟨Set.mem_iUnion₂, Set.mem_iInter₂⟩
+  simp
 abbrev PositiveIndexSetOperations := @p973_l43
 
 theorem exercise_A_2_3_a :
@@ -163,7 +163,7 @@ theorem exercise_A_2_3_a :
     · rintro ⟨n, hn, hx⟩
       simpa only [Nat.cast_one, div_one] using smallerReciprocalInterval (m := 1) le_rfl hn hx
     · intro hx
-      exact ⟨1, le_rfl, by simpa only [Nat.cast_one, div_one] using hx⟩
+      exact ⟨1, self_mem_Ici, by simpa only [Nat.cast_one, div_one] using hx⟩
   · ext x
     rw [Set.mem_iInter₂, Set.mem_singleton_iff]
     constructor
@@ -191,7 +191,7 @@ theorem exercise_A_2_3_b :
     rw [Set.mem_iInter₂]
     constructor
     · intro h
-      simpa only [Nat.cast_one] using h 1 le_rfl
+      simpa only [Nat.cast_one] using h 1 self_mem_Ici
     · intro hx n hn
       exact largerIntegerInterval (m := 1) hn (by simpa only [Nat.cast_one] using hx)
 abbrev CountablyExpandingIntervals := exercise_A_2_3_b
@@ -206,7 +206,7 @@ theorem exercise_A_2_3_c :
     · rintro ⟨n, hn, hx⟩
       exact (show (1 : ℝ) ≤ n by exact_mod_cast (show 1 ≤ n from hn)).trans hx.1
     · intro hx
-      exact ⟨⌊x⌋₊, unitBlock hx⟩
+      exact ⟨⌊x⌋₊, (unitBlock hx).1, (unitBlock hx).2⟩
   · apply Set.eq_empty_iff_forall_notMem.mpr
     intro x hx
     obtain ⟨n, hn⟩ := exists_nat_gt x

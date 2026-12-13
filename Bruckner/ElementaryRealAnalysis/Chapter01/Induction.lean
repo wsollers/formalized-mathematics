@@ -33,7 +33,7 @@ theorem p040_l31 :
     exact hm.1 (hs j hjS)
   · intro hi S hS
     by_contra h
-    have h1 : (1 : ℕ+) ∈ lowerBounds S := fun m _ => m.one_le
+    have h1 : (1 : ℕ+) ∈ lowerBounds S := fun _ _ => one_le
     have hstep : ∀ n ∈ lowerBounds S, n + 1 ∈ lowerBounds S := by
       intro n hn m hm
       apply PNat.add_one_le_iff.mpr

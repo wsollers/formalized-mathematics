@@ -168,7 +168,8 @@ theorem exercise_1_7_6_b (x : ℝ) (y : ℚ) (hx : 0 < x) (hsq : x ^ 2 = (y : �
     ∃ n : ℕ, 1 / ((n : ℝ) + 1) < x := by
   have hy : 0 < (y : ℝ) := hsq ▸ pow_pos hx 2
   obtain ⟨n, hn⟩ := exercise_1_7_6_a y (by exact_mod_cast hy)
-  have hlt : 1 / ((n : ℝ) + 1) < (y : ℝ) := by exact_mod_cast hn
+  have hlt : 1 / ((n : ℝ) + 1) < (y : ℝ) := by
+    simpa using (Rat.cast_lt (K := ℝ)).mpr hn
   have hpos : 0 < 1 / ((n : ℝ) + 1) := by positivity
   have hle : 1 / ((n : ℝ) + 1) ≤ 1 :=
     div_le_self zero_le_one (le_add_of_nonneg_left (Nat.cast_nonneg n))

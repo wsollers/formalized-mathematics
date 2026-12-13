@@ -122,7 +122,7 @@ abbrev FirstFiveOddSums := exercise_A_8_2_values
 theorem exercise_A_8_2 (n : ℕ) (hn : 1 ≤ n) :
     (∑ i ∈ range n, (2 * i + 1)) = n ^ 2 := by
   induction n, hn using Nat.le_induction with
-  | base => simp [sum_range_one]
+  | base => simp
   | succ n _ ih =>
     rw [sum_range_succ, ih]
     ring
@@ -173,7 +173,7 @@ abbrev GeometricSumThroughExponentN := exercise_A_8_5
 theorem exercise_A_8_6 (n : ℕ) (hn : 1 ≤ n) :
     (∑ i ∈ range n, ((i : ℝ) + 1) ^ 3) = (∑ i ∈ range n, ((i : ℝ) + 1)) ^ 2 := by
   induction n, hn using Nat.le_induction with
-  | base => simp [sum_range_one]
+  | base => simp
   | succ n _ ih =>
     rw [sum_range_succ, sum_range_succ, ih, p983_l24 n]
     ring
