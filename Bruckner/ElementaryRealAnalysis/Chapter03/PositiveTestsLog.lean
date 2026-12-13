@@ -62,7 +62,6 @@ theorem exercise_3_6_2_a :
     have := index_pos n
     simp only [f, Function.comp_apply]
     field_simp
-    <;> ring
   exact one_ne_zero (tendsto_nhds_unique ht h)
 
 abbrev QuadraticQuotientDiverges := exercise_3_6_2_a
@@ -180,7 +179,7 @@ theorem exercise_3_6_2_d {a : ℝ} (ha : 0 ≤ a) :
     rcases lt_trichotomy a 1 with hlt | he | hgt
     · have hl := Real.log_neg hp hlt
       apply False.elim
-      refine scaled_harmonic (scale h (-1)) (c := a * (-Real.log a)) (by positivity) ?_
+      refine scaled_harmonic (scale h (-1)) (c := a * (-Real.log a)) (mul_pos hp (neg_pos.mpr hl)) ?_
       intro n
       let x := Real.log a * (index n)⁻¹
       have hx : x ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hl.le (inv_pos.mpr (index_pos n)).le

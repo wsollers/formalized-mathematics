@@ -149,7 +149,7 @@ theorem p216_l35_corrected {a : ℕ → ℝ} {A x : ℝ} (ha : OrderedSum a A)
     rw [hs.tsum_eq, mul_div_cancel₀ _ hn]
   · change AbelTransform a x = A + (1 - x) * ∑' k, (InclusivePrefix a k - A) * x ^ k
     rw [he.tsum_eq]
-    field_simp <;> ring
+    field_simp; ring
 
 abbrev AbelCenteredIdentityCorrected := @p216_l35_corrected
 

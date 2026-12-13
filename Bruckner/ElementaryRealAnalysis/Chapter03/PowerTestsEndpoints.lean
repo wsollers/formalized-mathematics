@@ -21,14 +21,14 @@ private def endpointCoeff (R : ℝ) (p : ℕ) (u : ℕ → ℝ) (n : ℕ) : ℝ 
 
 private theorem endpointRight {R : ℝ} (hR : 0 < R) (p : ℕ) (u : ℕ → ℝ) :
     PowerSeriesTerms (endpointCoeff R p u) R =
-      fun n => 1 / ((n : ℝ) + 1) ^ p * u n := by
+      fun n : ℕ => 1 / ((n : ℝ) + 1) ^ p * u n := by
   funext n
   unfold PowerSeriesTerms p193_l22 endpointCoeff
   rw [div_mul_cancel₀ _ (pow_ne_zero n hR.ne'), one_div, div_eq_mul_inv, mul_comm]
 
 private theorem endpointLeft {R : ℝ} (hR : 0 < R) (p : ℕ) (u : ℕ → ℝ) :
     PowerSeriesTerms (endpointCoeff R p u) (-R) =
-      fun n => 1 / ((n : ℝ) + 1) ^ p * (u n * (-1) ^ n) := by
+      fun n : ℕ => 1 / ((n : ℝ) + 1) ^ p * (u n * (-1) ^ n) := by
   funext n
   have h := congrFun (endpointRight hR p u) n
   change endpointCoeff R p u n * R ^ n = _ at h
@@ -52,9 +52,10 @@ private theorem endpointRadius {R : ℝ} (hR : 0 < R) (p : ℕ) {u : ℕ → ℝ
     (ne_of_gt (show 0 < (⟨R, hR.le⟩ : ℝ≥0) from hR))
   refine hr.congr' (Eventually.of_forall fun n => ?_)
   have hs : 1 + 1 / ((n : ℝ) + 1) = ((n : ℝ) + 1 + 1) / ((n : ℝ) + 1) := by
-    field_simp <;> ring
+    field_simp
+  dsimp only
   rw [hnorm, hnorm, Nat.cast_succ, hs, div_pow, pow_succ R]
-  field_simp <;> ring
+  field_simp
 
 private theorem endpointAbsolute {R : ℝ} (hR : 0 < R) (p : ℕ) {u : ℕ → ℝ}
     (hu : ∀ n, |u n| = 1) : PowerAbsolutely (endpointCoeff R p u) R ↔ 1 < p := by

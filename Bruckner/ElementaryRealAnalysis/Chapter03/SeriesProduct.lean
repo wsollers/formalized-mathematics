@@ -258,9 +258,9 @@ end SeriesProduct
 theorem p208_l18 {a b : ℕ → ℝ} {x y : ℝ} (ha : OrderedSum a x) (hb : OrderedSum b y)
     (hs : Summable a ∨ Summable b) : OrderedSum (FormalProduct a b) (x * y) := by
   rcases hs with hs | hs
-  · exact SeriesProduct.mertens ((hasSum_iff_tendsto_nat hs).mpr ha) hb
+  · exact SeriesProduct.mertens (hs.hasSum_iff_tendsto_nat.mpr ha) hb
   · rw [SeriesProduct.comm, mul_comm]
-    exact SeriesProduct.mertens ((hasSum_iff_tendsto_nat hs).mpr hb) ha
+    exact SeriesProduct.mertens (hs.hasSum_iff_tendsto_nat.mpr hb) ha
 
 abbrev OneAbsoluteFactorSuffices := @p208_l18
 

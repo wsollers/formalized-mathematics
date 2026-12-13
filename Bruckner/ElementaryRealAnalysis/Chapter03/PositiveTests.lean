@@ -216,7 +216,6 @@ theorem example_3_25 :
     have hp := index_pos n
     simp only [Function.comp_apply, f, cubicTerm]
     field_simp
-    <;> ring
   exact ⟨h, theorem_3_23 (fun n => by have := index_pos n; unfold cubicTerm; positivity)
     (fun n => by have := index_pos n; positivity) h square⟩
 
@@ -237,7 +236,6 @@ theorem example_3_26 :
     rw [← Real.sqrt_mul (by positivity)]
     congr 1
     field_simp
-    <;> ring
   exact ⟨h, theorem_3_24 (fun n => by have := index_pos n; unfold radicalTerm; positivity)
     (fun n => by have := index_pos n; positivity) h zero_lt_one half⟩
 
@@ -245,7 +243,7 @@ abbrev RadicalDenominatorLimit := example_3_26
 
 theorem p167_l40 {a r : ℝ} (ha : 0 < a) (hr : 0 < r) (n : ℕ) :
     ratio (fun k => a * r ^ k) n = r := by
-  unfold ratio
+  simp only [ratio]
   rw [pow_succ]
   field_simp
 
@@ -272,7 +270,7 @@ theorem p168_l33 {a : ℕ → ℝ} {r : ℝ} (ha : ∀ n, 0 < a n)
     (of_summable ((summable_nat_add_iff 1).mpr (summable_geometric_of_lt_one hr.le hr')))
   filter_upwards [h] with n hn
   have he : ratio (fun k => r ^ (k+1)) n = r := by
-    unfold ratio
+    simp only [ratio]
     rw [pow_succ r (n+1)]
     field_simp
   exact hn.trans_eq he.symm

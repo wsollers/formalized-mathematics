@@ -84,7 +84,7 @@ abbrev NonnegativeOrderedAndAbsolute := @p196_l32
 theorem theorem_3_50 (a : ℕ → ℝ) (x : ℝ) :
     HasSum a x ↔ (∃ t, OrderedSum (fun n => |a n|) t) ∧ OrderedSum a x := by
   rw [Rearrange.absolute]
-  exact ⟨fun h => ⟨h.summable, h.tendsto_sum_nat⟩, fun h => (hasSum_iff_tendsto_nat h.1).2 h.2⟩
+  exact ⟨fun h => ⟨h.summable, h.tendsto_sum_nat⟩, fun h => h.1.hasSum_iff_tendsto_nat.2 h.2⟩
 
 abbrev UnorderedSumIffAbsoluteAndOrdered := theorem_3_50
 

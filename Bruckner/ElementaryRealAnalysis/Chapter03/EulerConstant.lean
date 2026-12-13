@@ -25,14 +25,16 @@ private def increment (a x : ℝ) :=
 
 private theorem correctionLimit (a : ℝ) : Tendsto (correction a) atTop (𝓝 0) := by
   have hi : Tendsto (fun x : ℝ => x⁻¹) atTop (𝓝 0) := tendsto_id.inv_tendsto_atTop
-  simpa [correction] using ((hi.div_const 2).sub ((hi.pow 2).div_const 12)).add
+  unfold correction
+  simpa using ((hi.div_const 2).sub ((hi.pow 2).div_const 12)).add
     (((hi.pow 4).const_mul a).div_const 120)
 
 private theorem incrementLimit (a : ℝ) : Tendsto (increment a) atTop (𝓝 0) := by
   have hs : Tendsto (fun x : ℝ => x + 1) atTop atTop :=
     tendsto_atTop_add_const_right _ _ tendsto_id
   have hc := correctionLimit a
-  simpa only [increment, Function.comp_def, add_zero, sub_zero] using
+  unfold increment
+  simpa only [Pi.inv_def, Function.comp_def, add_zero, sub_zero] using
     (((hs.inv_tendsto_atTop.add hc).sub (hc.comp hs)).sub (tendsto_log_comp_add_sub_log 1))
 
 private theorem correctionDeriv (a x : ℝ) (hx : 0 < x) :
@@ -41,7 +43,7 @@ private theorem correctionDeriv (a x : ℝ) (hx : 0 < x) :
   have h := hasDerivAt_inv hx.ne'
   convert! ((h.div_const 2).sub ((h.pow 2).div_const 12)).add
     (((h.pow 4).const_mul a).div_const 120) using 1
-  norm_num <;> field_simp <;> ring
+  norm_num; field_simp; ring
 
 private def slope (a x : ℝ) :=
   (5 * x ^ 2 * (x + 1) ^ 2 - a * ((x + 1) ^ 5 - x ^ 5)) /
@@ -56,7 +58,7 @@ private theorem incrementDeriv (a x : ℝ) (hx : 0 < x) :
     ((hs.log hp.ne').sub (hasDerivAt_log hx.ne'))
   convert! h using 1
   dsimp only [slope]
-  field_simp <;> ring
+  field_simp; ring
 
 private theorem incrementSigns (x : ℝ) (hx : 0 < x) :
     increment 0 x ≤ 0 ∧ 0 ≤ increment 1 x := by
@@ -95,7 +97,8 @@ private theorem adjustedBounds (n : ℕ) :
     eulerMascheroniConstant ≤ adjusted 0 (n + 1) := by
   have ht (a : ℝ) : Tendsto (fun k : ℕ => adjusted a (k + 1)) atTop (𝓝 eulerMascheroniConstant) := by
     apply (tendsto_add_atTop_iff_nat (f := adjusted a) 1).mpr
-    simpa only [adjusted, Function.comp_def, sub_zero] using
+    unfold adjusted
+    simpa only [Function.comp_def, sub_zero] using
       tendsto_harmonic_sub_log.sub ((correctionLimit a).comp tendsto_natCast_atTop_atTop)
   have h₁ : Monotone (fun k : ℕ => adjusted 1 (k + 1)) := by
     apply monotone_nat_of_le_succ

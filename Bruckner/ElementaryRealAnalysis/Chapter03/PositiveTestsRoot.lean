@@ -35,7 +35,7 @@ lemma central_ratio (n : ℕ) :
     Nat.factorial_succ (2*n), Nat.factorial_succ n]
   push_cast
   field_simp
-  <;> ring
+  ring
 
 lemma root_pow {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (n : ℕ) :
     root a n ^ (n+1) = a n := by
@@ -138,7 +138,7 @@ theorem p172_l08 :
   · have h := (index_root.pow 2).inv₀ (by norm_num)
     rw [one_pow, inv_one] at h
     refine h.congr' (Eventually.of_forall fun n => ?_)
-    unfold root
+    simp only [root]
     rw [one_div, Real.inv_rpow (sq_nonneg _) _, sq (index n),
       Real.mul_rpow (index_pos n).le (index_pos n).le, sq]
   · unfold root
@@ -162,7 +162,7 @@ theorem example_3_31 {x : ℝ} (hx : 0 < x) :
     rw [one_mul] at h
     refine h.congr' (Eventually.of_forall fun n => ?_)
     have := index_pos n
-    unfold ratio
+    simp only [ratio]
     rw [pow_succ x (n+1)]
     field_simp
   refine ⟨ht, hr, ?_⟩

@@ -28,7 +28,7 @@ private theorem scaled_prefix_null {a : ℕ → ℝ} {A : ℝ} (ha : CesaroSum a
   rw [he, Nat.cast_add, Nat.cast_one, show (n : ℝ) + 1 + 1 = n + 2 by ring]
   have h1 : (↑n + 1 : ℝ) ≠ 0 := by positivity
   have h2 : (↑n + 2 : ℝ) ≠ 0 := by positivity
-  field_simp <;> ring
+  field_simp; ring
 
 private theorem no_cesaro_of_large_prefix (a : ℕ → ℝ)
     (h : ∀ n : ℕ, ∃ k ≥ n, (k : ℝ) + 1 ≤ 3 * InclusivePrefix a k) :
@@ -163,7 +163,7 @@ private theorem prefix_mean_correction (a : ℕ → ℝ) (n : ℕ) :
 sum with a side condition. Here the side condition kills the correction
 between a prefix and its mean. -/
 theorem exercise_3_9_6 {a : ℕ → ℝ} {A : ℝ} (ha : CesaroSum a A)
-    (h : Tendsto (fun n => (n : ℝ) * a n) atTop (𝓝 0)) : OrderedSum a A := by
+    (h : Tendsto (fun n : ℕ => (n : ℝ) * a n) atTop (𝓝 0)) : OrderedSum a A := by
   change Tendsto (CesaroMean a) atTop (𝓝 A) at ha
   have hl := ha.add (p214_l08 h)
   rw [add_zero] at hl

@@ -53,7 +53,7 @@ private theorem harmonicBlock (m : ℕ) (hm : 0 < m) :
   calc
     (1 / 2 : ℝ) = ∑ _k ∈ range m, 1 / (2 * (m : ℝ)) := by
       rw [sum_const, card_range, nsmul_eq_mul]
-      field_simp <;> ring
+      field_simp
     _ ≤ _ := by
       apply sum_le_sum
       intro k hk

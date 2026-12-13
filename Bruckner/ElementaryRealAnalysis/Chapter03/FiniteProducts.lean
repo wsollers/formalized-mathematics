@@ -17,7 +17,7 @@ theorem exercise_3_2_15 (n : ℕ) :
       refine sum_congr rfl fun k _ => ?_
       simp only [f, Nat.cast_succ]
       field_simp
-      <;> ring
+      ring
     _ = _ := by
       rw [sum_range_sub']
       simp only [f, Nat.cast_zero, zero_add]
@@ -35,7 +35,7 @@ theorem exercise_3_2_16_index (n : ℕ) (a b : ℝ) :
       refine sum_congr rfl fun k _ => ?_
       simp only [f, Nat.cast_succ]
       field_simp
-      <;> ring
+      ring
     _ = _ := by rw [sum_range_sub']; simp [f]
 
 /-- The printed `r` is free, so the numerator is constant in `k`. -/
@@ -57,7 +57,7 @@ theorem exercise_3_2_18 (p r : ℝ) (hr : r ≠ 0) (hd : 1 + r ≠ 0) (n : ℕ) 
   | succ n ih =>
     rw [sum_range_succ, ih, pow_succ]
     field_simp
-    <;> ring
+    ring
 
 abbrev PresentValueOfAnnuity := exercise_3_2_18
 

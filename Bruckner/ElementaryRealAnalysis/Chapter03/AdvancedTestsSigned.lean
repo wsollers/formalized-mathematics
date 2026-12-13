@@ -103,7 +103,7 @@ theorem theorem_3_43 {a : ℕ → ℝ} (ha : Antitone a) (h0 : Tendsto a atTop (
   obtain ⟨s, hs⟩ := (exercise_3_6_17 ha h0).2
   refine ⟨s, hs, fun n => ?_⟩
   rw [Set.mem_uIcc]
-  rcases even_or_odd n with h | h
+  rcases Nat.even_or_odd n with h | h
   · obtain ⟨k, rfl⟩ := even_iff_exists_two_mul.mp h
     exact .inl ⟨ha.alternating_series_le_tendsto hs k, ha.tendsto_le_alternating_series hs k⟩
   · obtain ⟨k, rfl⟩ := odd_iff_exists_bit1.mp h
@@ -261,7 +261,7 @@ theorem exercise_3_6_18 (p : ℝ) :
         exact one_div_le_one_div_of_le (Real.rpow_pos_of_pos (index_pos i) p)
           (Real.rpow_le_rpow (index_pos i).le (add_le_add (Nat.cast_le.mpr hij) le_rfl) hp.le)
       refine (exercise_3_6_17 hm ?_).2
-      simpa only [one_div, Function.comp_def] using
+      simpa only [one_div, Function.comp_def, Pi.inv_def] using
         ((tendsto_rpow_atTop hp).comp index_top).inv_tendsto_atTop
   exact ⟨H, K, by rw [K, H, not_lt]⟩
 
@@ -303,12 +303,13 @@ lemma squareBound_step (n : ℕ) :
   have hp := index_pos n
   simp only [squareBound, squareTerm, squareDefect, index_succ]
   field_simp
-  <;> ring
+  ring
 
 lemma squareBound_zero : Tendsto squareBound atTop (𝓝 0) := by
   have h2 := ((tendsto_pow_atTop (α := ℝ) (by decide : (2 : ℕ) ≠ 0)).comp index_top).const_div_atTop 1
   have h3 := ((tendsto_pow_atTop (α := ℝ) (by decide : (3 : ℕ) ≠ 0)).comp index_top).const_div_atTop 1
-  simpa [squareBound, Function.comp_def] using (h2.add h3).div_const 2
+  unfold squareBound
+  simpa [Function.comp_def] using (h2.add h3).div_const 2
 
 lemma squareDefect_mono : Antitone squareDefect := by
   intro i j hij
@@ -365,7 +366,7 @@ theorem exercise_3_6_19_minimum :
     have hp := index_pos n
     simp only [squareTerm, squareBound, index_succ]
     field_simp
-    <;> nlinarith [sq_nonneg (index n)]
+    nlinarith [sq_nonneg (index n)]
   have hm : Antitone r := antitone_nat_of_succ_le fun n => by linarith [step n, hhalf n]
   have he (n : ℕ) : |s - altPrefix squareTerm n| = r n := by
     have hn : 0 ≤ r n := by
@@ -382,7 +383,11 @@ theorem exercise_3_6_19_minimum :
     have hq : 1 / (10 : ℝ) ^ 10 < squareTerm 70710 - squareBound 70711 := by
       norm_num [squareTerm, squareBound, index]
     have hs' : r 70710 + r 70711 = squareTerm 70710 := step 70710
-    linarith [hu 70711, hm (show n ≤ 70710 by omega)]
+    have hle : r 70710 ≤ r n := hm (show n ≤ 70710 by omega)
+    have hb : squareTerm 70710 - squareBound 70711 ≤ r 70710 := by
+      rw [← hs', sub_le_iff_le_add]
+      exact add_le_add le_rfl (hu 70711)
+    exact (hq.trans_le (hb.trans hle)).asymm h
   · intro hn
     exact lt_of_le_of_lt ((hm hn).trans (hu 70711)) (by norm_num [squareBound, index])
 

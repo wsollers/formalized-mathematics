@@ -64,7 +64,7 @@ theorem exercise_3_12_1_b :
     have dm : StrictMono d := by
       intro i j hij
       have hlt : (2 : ℕ) ^ i < 2 ^ j := pow_right_strictMono₀ (by decide : 1 < (2 : ℕ)) hij
-      have := Nat.one_le_two_pow i
+      have : 1 ≤ 2 ^ i := Nat.one_le_two_pow
       unfold d
       omega
     let S := Set.range d
@@ -77,7 +77,7 @@ theorem exercise_3_12_1_b :
       apply (dm.injective.summable_iff hz).mp
       have he (k : ℕ) : (u ∘ d) k = (1 / 2 : ℝ) ^ k := by
         have hk : (d k : ℝ) + 1 = 2 ^ k := by
-          have hdk : d k + 1 = 2 ^ k := Nat.sub_add_cancel (Nat.one_le_two_pow k)
+          have hdk : d k + 1 = 2 ^ k := Nat.sub_add_cancel Nat.one_le_two_pow
           exact_mod_cast hdk
         rw [Function.comp_apply, show u (d k) = 1 / ((d k : ℝ) + 1) from
           Set.indicator_of_mem (show d k ∈ S from Set.mem_range_self k) _, hk, div_pow, one_pow]
@@ -179,8 +179,7 @@ theorem exercise_3_12_3 {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hm : Antitone
   have hi : StrictMono m := by
     apply strictMono_nat_of_lt_succ
     intro j
-    unfold m
-    nlinarith
+    exact Nat.pow_lt_pow_left (Nat.lt_succ_self _) (by decide : 2 ≠ 0)
   have he (j : ℕ) : (m (j + 1) : ℝ) - m j = 2 * ((j : ℝ) + 1) + 1 := by
     unfold m
     push_cast

@@ -38,6 +38,7 @@ lemma prefix_limit (h : OrderedProduct b p) :
   obtain ⟨N, t, _, _, ht, rfl⟩ := h
   apply (tendsto_add_atTop_iff_nat N).mp
   refine (ht.const_mul (ProductPrefix b N)).congr' (Eventually.of_forall fun n => ?_)
+  dsimp only
   rw [Nat.add_comm n N]
   exact (prod_range_add b N n).symm
 
@@ -133,6 +134,7 @@ theorem theorem_3_63 {b : ℕ → ℝ} {p : ℝ} (h : OrderedProduct b p) :
   obtain ⟨he, hs⟩ := p225_l13_corrected hb ht hl
   apply (tendsto_add_atTop_iff_nat N).mp
   refine hs.congr' (Eventually.of_forall fun n => ?_)
+  dsimp only
   rw [Nat.add_comm n N]
   exact he n
 

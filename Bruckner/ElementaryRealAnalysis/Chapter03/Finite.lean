@@ -1,3 +1,4 @@
+import Mathlib.Data.Rat.BigOperators
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Module
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -45,7 +46,7 @@ theorem p127_l20 (a : ℕ → ℝ) (n : ℕ) :
     ∑ i ∈ Icc 1 n, a i = ∑ k ∈ range n, a (k + 1) := by
   have h : Icc 1 n = Ico 1 (n + 1) := by
     ext k
-    simp [Nat.lt_succ_iff]
+    simp
   rw [h, sum_Ico_eq_sum_range, Nat.add_sub_cancel]
   exact sum_congr rfl fun k _ => congrArg a (Nat.add_comm 1 k)
 
@@ -96,7 +97,7 @@ theorem p129_l33 (x : ℝ) (hx : 0 < x) :
     1 / (x * (x + 1)) = 1 / x - 1 / (x + 1) := by
   have hx' : 0 < x + 1 := by positivity
   field_simp
-  <;> ring
+  ring
 
 abbrev ConsecutiveReciprocalDifference := p129_l33
 
@@ -210,7 +211,7 @@ theorem exercise_3_2_3 (I : Finset ι) (a b : ι → ℝ) (c : ℝ) :
     (∑ i ∈ I, (a i + b i)) = (∑ i ∈ I, a i) + (∑ i ∈ I, b i) ∧
     (∑ i ∈ I, c * a i) = c * (∑ i ∈ I, a i) ∧
     (∑ i ∈ I, (a i - b i)) = (∑ i ∈ I, a i) - (∑ i ∈ I, b i) := by
-  exact ⟨(p128_l08 I a b).symm, p128_l17 I a c, sum_sub_distrib⟩
+  exact ⟨(p128_l08 I a b).symm, p128_l17 I a c, sum_sub_distrib a b⟩
 
 abbrev FiniteLinearSumLaws := @exercise_3_2_3
 

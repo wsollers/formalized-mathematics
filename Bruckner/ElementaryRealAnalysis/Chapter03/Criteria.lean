@@ -138,10 +138,12 @@ theorem p157_l09 {a : ℕ → ℝ} (hp : ∃ i, 0 < a i) (hn : ∃ j, a j < 0) :
   constructor
   · intro h
     have he := h (Nat.le_succ j)
+    dsimp only at he
     rw [sum_range_succ] at he
     exact (add_lt_of_neg_right _ hj).not_ge he
   · intro h
     have he := h (Nat.le_succ i)
+    dsimp only at he
     rw [sum_range_succ] at he
     exact (lt_add_of_pos_right _ hi).not_ge he
 

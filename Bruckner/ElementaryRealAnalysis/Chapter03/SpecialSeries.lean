@@ -187,8 +187,9 @@ theorem p148_l04 :
     exact (harmonicStrictAnti.antitone.tendsto_le_alternating_series hx 1).trans_lt
       (ha (show 0 < (1 : ℕ) by decide))
   · intro n
+    dsimp only
     rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega, sum_range_succ, add_sub_cancel_left]
-    simp [AlternatingHarmonicTerm, p147_l32, HarmonicTerm, p147_l14, pow_succ,
+    simp [AlternatingHarmonicTerm, p147_l32, HarmonicTerm, p147_l14, pow_succ, div_eq_mul_inv,
       show 2 * (n : ℝ) + 1 + 1 = 2 * (n + 1) by ring]
   · simpa only [Function.comp_def, sub_self] using he.sub ho
 

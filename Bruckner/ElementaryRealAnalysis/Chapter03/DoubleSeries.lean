@@ -58,7 +58,8 @@ private theorem rectangleExhaustion :
 
 private theorem squareExhaustion :
     Tendsto (fun n => range n ×ˢ range n) atTop atTop := by
-  exact rectangleExhaustion.comp tendsto_atTop_diagonal
+  have h := rectangleExhaustion.comp (tendsto_atTop_diagonal (α := ℕ))
+  simpa only [Function.comp_def] using h
 
 private theorem mem_doubleSeriesDisk (first : ℕ) (p : ℕ × ℕ) {r : ℝ} (hr : 0 ≤ r) :
     p ∈ doubleSeriesDisk first r ↔

@@ -164,7 +164,7 @@ theorem exercise_3_6_26_d (m : ℝ) (hm : 0 < m) :
   simp only [he]
   rw [tendsto_zero_iff_abs_tendsto_zero, ← tendsto_add_atTop_iff_nat N]
   refine hlim.congr' (Eventually.of_forall fun n => ?_)
-  rw [Nat.add_comm N n]
+  simp only [Function.comp_apply, Nat.add_comm N n]
 
 abbrev BinomialSeriesAtNegativeOne := exercise_3_6_26_d
 

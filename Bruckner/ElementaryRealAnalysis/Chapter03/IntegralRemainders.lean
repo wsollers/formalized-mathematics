@@ -48,7 +48,7 @@ private theorem discrepancyBounds {f : ℝ → ℝ} (hf : AntitoneOn f (Ici 1))
   have hm : AntitoneOn f (Icc 1 (1 + (n : ℝ))) := hf.mono Icc_subset_Ici_self
   have he := Finset.sum_range_sub' (fun k : ℕ => f (1 + k)) n
   rw [Finset.sum_sub_distrib, Nat.cast_zero, add_zero] at he
-  have hn := hp (1 + n) (le_add_of_nonneg_right (Nat.cast_nonneg n))
+  have hn := hp (1 + n) (show (1 : ℝ) ≤ 1 + n from le_add_of_nonneg_right (Nat.cast_nonneg n))
   exact ⟨sub_nonneg.mpr hm.integral_le_sum, by
     unfold discrepancy
     linarith [hm.sum_le_integral]⟩
@@ -84,6 +84,7 @@ theorem exercise_3_6_21 (f : ℝ → ℝ) (hf : StrictAntiOn f (Ici 1))
   refine ⟨hm, hb, _, isClosed_Icc.mem_of_tendsto ht (Eventually.of_forall hb), ht, fun s => ?_⟩
   have hi : MonotoneOn (fun x => ∫ t in (1 : ℝ)..x, f t) (Ici 1) := by
     intro a ha b _ hab
+    dsimp only
     rw [← intervalIntegral.integral_add_adjacent_intervals
       (rayIntegrable hf.antitoneOn le_rfl ha) (rayIntegrable hf.antitoneOn ha hab)]
     exact le_add_of_nonneg_right (intervalIntegral.integral_nonneg hab fun t ht =>
@@ -108,6 +109,7 @@ theorem exercise_3_6_22 :
     eulerMascheroniConstant_lt_two_thirds.trans (by norm_num), ?_⟩
   apply tendsto_harmonic_sub_log_add_one.congr'
   exact Eventually.of_forall fun n => by
+    dsimp only
     rw [p128_l64, integral_one_div_of_pos zero_lt_one (by positivity), div_one]
 
 abbrev HarmonicIntegralErrorLimit := exercise_3_6_22

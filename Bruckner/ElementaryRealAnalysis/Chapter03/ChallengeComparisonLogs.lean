@@ -230,7 +230,7 @@ theorem exercise_3_12_5_f_corrected {d N : ℕ} (hN : 2 ≤ N) (h : Good (d + 1)
     rw [div_div_div_cancel_left' _ _ one_ne_zero]
     have hk := hx k
     have hl := goodAt h k (d + 1) le_rfl
-    field_simp <;> ring
+    field_simp
   · intro h'
     refine (isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp ht).congr fun k => ?_
     change log (L (d + 1) (X N k)) / L (d + 1) (X N k) =
@@ -240,7 +240,7 @@ theorem exercise_3_12_5_f_corrected {d N : ℕ} (hN : 2 ≤ N) (h : Good (d + 1)
     have hk := hx k
     have hl := goodAt h k (d + 1) le_rfl
     have hl' := goodAt h' k (d + 2) le_rfl
-    field_simp <;> ring
+    field_simp
 
 abbrev NestedLogDenominatorsDivergeInIncreasingOrder := @exercise_3_12_5_f_corrected
 
@@ -259,7 +259,7 @@ theorem exercise_3_12_5_g_corrected {p : ℝ} (hp : 1 < p) {d N : ℕ} (h : Good
   have hl' := goodAt h' k (d + 1) le_rfl
   unfold tier
   rw [div_div_div_cancel_left' _ _ one_ne_zero, productStep, ← step, rpow_sub_one hl.ne']
-  field_simp <;> ring
+  field_simp
 
 abbrev SuccessiveLogPowerTiersConvergeMoreSlowly := @exercise_3_12_5_g_corrected
 

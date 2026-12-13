@@ -27,7 +27,8 @@ lemma log_index_step (k : ℕ) : log (index (k + 1)) = log (index k) + logStep k
 
 lemma log_step_zero : Tendsto logStep atTop (𝓝 0) := by
   have ht := (index_top.const_div_atTop 1).const_add 1
-  simpa [logStep] using ht.log (by norm_num)
+  unfold logStep
+  simpa using ht.log (by norm_num)
 
 lemma log_series (p : ℕ) : Summable (logTerm p) ↔ 1 < p := by
   have hn (k : ℕ) : 0 ≤ logTerm p k :=
@@ -125,7 +126,7 @@ theorem p181_l12 {a φ : ℕ → ℝ} {l M : ℝ} (hb : ∀ᶠ k in atTop, |φ k
     have hp := index_pos k
     rw [raabe, hk]
     field_simp
-    <;> ring
+    ring
   constructor
   · have ht := (bdd_le_mul_tendsto_zero' M hb index_top.inv_tendsto_atTop).const_add l
     rw [add_zero] at ht
@@ -175,7 +176,7 @@ theorem p183_l14 {a φ : ℕ → ℝ} {l M : ℝ} (ha : ∀ k, 0 < a k)
     unfold v
     rw [hk]
     field_simp
-    <;> ring
+    ring
   have hv : Tendsto v atTop (𝓝 l) := by
     have ht := (bdd_le_mul_tendsto_zero' M hb index_top.inv_tendsto_atTop).const_sub l
     rw [sub_zero] at ht
@@ -192,7 +193,6 @@ theorem p183_l14 {a φ : ℕ → ℝ} {l M : ℝ} (ha : ∀ k, 0 < a k)
     have hq := ha (k + 1)
     unfold v raabe ratio
     field_simp
-    <;> ring
   have hR : Tendsto (raabe a) atTop (𝓝 l) := by
     have ht := hv.div hr one_ne_zero
     rw [div_one] at ht
@@ -214,8 +214,8 @@ theorem p183_l14 {a φ : ℕ → ℝ} {l M : ℝ} (ha : ∀ k, 0 < a k)
       _ = (l * (v k / index k) - φ k * (index k)⁻¹) * log (index k) := by ring
       _ = _ := by rw [hv', hk]; ring
   rw [← hr', hid]
+  generalize ratio a k = q at hq ⊢
   field_simp
-  <;> ring
 
 abbrev GaussForwardRatioTest := @p183_l14
 
@@ -254,8 +254,9 @@ theorem theorem_3_39_boundary :
       simp [a, logTerm, index]
     rw [raabe, hk1, hk2, hstep]
     field_simp
-    <;> rw [index_succ]
-    <;> ring
+    rw [index_succ]
+    push_cast
+    ring
   refine ⟨⟨a, ha, hr, _, hs.hasSum.tendsto_sum_nat⟩,
     ⟨fun n => 1 / index n, fun n => one_div_pos.mpr (index_pos n), ?_, harmonic⟩⟩
   apply tendsto_const_nhds.congr'
@@ -263,7 +264,7 @@ theorem theorem_3_39_boundary :
   have hp := index_pos n
   rw [raabe, index_succ]
   field_simp
-  <;> ring
+  ring
 
 abbrev RaabeBoundaryWitnesses := theorem_3_39_boundary
 

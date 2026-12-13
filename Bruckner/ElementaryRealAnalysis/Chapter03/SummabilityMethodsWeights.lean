@@ -140,7 +140,7 @@ theorem cesaroToAbel {a : ℕ → ℝ} {A : ℝ} (ha : CesaroSum a A) : AbelSum 
     have h : Tendsto (fun x : ℝ => 1 - x) (𝓝[<] 1) (𝓝 (1 - 1)) :=
       tendsto_const_nhds.sub fromLeft
     simpa only [w, sub_self, zero_pow (by decide : 2 ≠ 0), zero_mul] using
-      (h.pow 2).mul ((fromLeft.pow i).const_mul (↑i + 1))
+      (h.pow 2).mul ((fromLeft.pow i).const_mul ((i : ℝ) + 1))
   · intro x hx
     have hx0 := hx.1
     have hn := (sub_pos.mpr hx.2).ne'

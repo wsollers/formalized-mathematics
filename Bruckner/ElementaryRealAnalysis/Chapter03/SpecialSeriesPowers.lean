@@ -89,7 +89,6 @@ theorem note_3_4_24 {p : ℝ} (hp : 1 < p) :
     rw [show 1 - p = -(p - 1) by ring, Real.rpow_neg (by norm_num)]
     have ht' := zero_lt_one.trans ht
     field_simp
-    <;> ring
   have hs := (p146_l47 q _).mpr ⟨hq, he⟩
   refine ⟨?_, hs, he, fun n => (p148_l35 hp n).trans ?_⟩
   · simp_rw [dyadicRatio]

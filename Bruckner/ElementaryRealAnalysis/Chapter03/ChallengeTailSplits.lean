@@ -145,7 +145,7 @@ private theorem accounting {p l r : ℕ → ℝ} (hp : ∀ n, p n ∈ Set.Ioo (0
       · exact Or.inr le_rfl
     · rintro ⟨ha, hb, h, _⟩
       simp only [mem_insert, mem_singleton] at ha hb
-      rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> norm_num at h ⊢
+      rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> simp_all; norm_num at h
   | succ n ih =>
     obtain ⟨S, hS, hw, hc⟩ := ih
     obtain ⟨hg, hl, hr⟩ := hs n

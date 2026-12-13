@@ -204,7 +204,7 @@ theorem exercise_3_4_10 :
   · have he : (HarmonicTerm ∘ fun k : ℕ => 2 ^ k - 1) = fun k => ((1 : ℝ) / 2) ^ k := by
       funext k
       have hk : 1 ≤ (2 : ℕ) ^ k := one_le_pow₀ (by decide)
-      simp [Function.comp_def, HarmonicTerm, p147_l14, Nat.cast_sub hk, div_pow]
+      simp [HarmonicTerm, p147_l14, Nat.cast_sub hk]
     rw [he]
     exact hasSum_geometric_two.tendsto_sum_nat
 

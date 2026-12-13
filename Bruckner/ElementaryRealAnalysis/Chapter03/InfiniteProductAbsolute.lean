@@ -116,6 +116,7 @@ theorem exercise_3_11_7_f :
       ring
     refine ⟨1, 1, ?_, one_ne_zero, ?_, ?_⟩
     · intro k
+      dsimp only
       rw [he]
       intro hk
       have hn : ProductPrefix pairedTail (k + 1) = 0 :=

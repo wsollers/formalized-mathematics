@@ -78,7 +78,8 @@ theorem exercise_3_8_2_corrected (x s : ℝ) :
       rw [tendsto_zero_iff_abs_tendsto_zero]
       refine squeeze_zero (fun _ => abs_nonneg _) (fun k => ?_)
         ((tendsto_zero_iff_abs_tendsto_zero _).mp (p149_l27 h))
-      rw [abs_mul, abs_of_pos (Nat.cast_add_one_pos k)]
+      simp only [Function.comp_apply]
+      rw [abs_mul, abs_of_pos (show 0 < (k : ℝ) + 1 by positivity)]
       exact le_mul_of_one_le_left (abs_nonneg _) (by simp)
     have hx := tendsto_pow_atTop_nhds_zero_iff.mp ht
     exact ⟨hx, theorem_3_7 h (hv hx)⟩

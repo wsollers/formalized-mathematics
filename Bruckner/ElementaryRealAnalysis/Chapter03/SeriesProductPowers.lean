@@ -138,6 +138,7 @@ theorem alt_product_sum {p q x y : ℝ} (hp : 0 < p) (hq : 0 < q) (hs : 1 < p + 
       (∑ i ∈ range n, alt p i) * y) atTop (𝓝 0) := by
     rw [tendsto_zero_iff_abs_tendsto_zero]
     refine squeeze_zero (fun _ => abs_nonneg _) (fun n => ?_) (diagonal_limit hp hq hs)
+    simp only [Function.comp_apply]
     rw [trianglePrefix, sum_mul, ← sum_sub_distrib]
     refine (abs_sum_le_sum_abs _ _).trans ?_
     unfold FormalProduct definition_3_51

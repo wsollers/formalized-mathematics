@@ -43,7 +43,7 @@ lemma log_quadratic :
     apply h.congr'
     filter_upwards [hp] with x hx
     field_simp
-    <;> ring
+    ring
 
 noncomputable abbrev factorialLog (n : ℕ) : ℝ := 1 - index n * logStep n
 
@@ -62,7 +62,6 @@ lemma factorialLog_half :
   have hp := index_pos n
   simp only [Function.comp_apply, factorialLog, logStep, one_div]
   field_simp
-  <;> ring
 
 lemma factorialLog_zero : Tendsto factorialLog atTop (𝓝 0) := by
   apply (factorialLog_half.div_atTop index_top).congr'
@@ -85,7 +84,6 @@ lemma factorialLog_ratio (n : ℕ) :
     show ((n + 1 : ℕ) : ℝ) = index n by simp [index], pow_succ (index n + 1) (n + 1),
     pow_succ (exp 1) (n + 1)]
   field_simp
-  <;> ring
 
 end Advanced
 
@@ -97,7 +95,7 @@ theorem example_3_40 :
     tendsto_nhdsWithin_iff.mpr ⟨factorialLog_zero, .of_forall factorialLog_pos⟩
   have hs : Tendsto (fun n => (factorialLog n)⁻¹ * (exp (factorialLog n) - 1))
       atTop (𝓝 1) := by
-    simpa only [Function.comp_apply, zero_add, exp_zero, smul_eq_mul] using
+    simpa only [Function.comp_def, zero_add, exp_zero, smul_eq_mul] using
       (Real.hasDerivAt_exp 0).tendsto_slope_zero_right.comp hz
   have hr : Tendsto (raabe (fun n => factorialTerm (n + 1))) atTop (𝓝 (1 / 2)) := by
     have ht := factorialLog_half.mul hs
@@ -110,7 +108,7 @@ theorem example_3_40 :
   refine ⟨?_, ?_, ?_⟩
   · apply (tendsto_add_atTop_iff_nat 1).mp
     have ht : Tendsto (fun n => exp (factorialLog n)) atTop (𝓝 1) := by
-      simpa using (Real.continuous_exp.tendsto 0).comp factorialLog_zero
+      simpa [Function.comp_def] using (Real.continuous_exp.tendsto 0).comp factorialLog_zero
     have ht' := ht.inv₀ one_ne_zero
     rw [inv_one] at ht'
     apply ht'.congr'

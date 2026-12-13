@@ -23,7 +23,7 @@ theorem exercise_3_12_6_a (x : ℝ) :
     refine Summable.of_nonneg_of_le (fun _ => abs_nonneg _) (fun k => ?_)
       ChallengeComparison.squares
     unfold u
-    rw [abs_div, abs_of_nonneg (sq_nonneg _)]
+    rw [abs_div, abs_of_nonneg (sq_nonneg ((k : ℝ) + 1))]
     exact div_le_div_of_nonneg_right (abs_sin_le_one _) (sq_nonneg _)
   have hs : Summable u := Summable.of_norm_bounded hu fun k => (Real.norm_eq_abs _).le
   exact ⟨⟨_, hs.hasSum.tendsto_sum_nat⟩, ⟨_, hu.hasSum.tendsto_sum_nat⟩⟩
@@ -97,7 +97,7 @@ theorem exercise_3_12_7 {a : ℕ → ℝ} (ha : Antitone a) (hp : ∀ k, 0 < a k
     unfold d
     linarith [hb k]
   have hdz : Tendsto d atTop (𝓝 0) := by
-    simpa only [sub_zero] using hz.sub (hz.comp (tendsto_add_atTop_nat 1))
+    simpa only [d, Function.comp_def, sub_zero] using hz.sub (hz.comp (tendsto_add_atTop_nat 1))
   have he (n : ℕ) : s n = a 0 - a n - n * d n := by
     induction n with
     | zero => simp [s]

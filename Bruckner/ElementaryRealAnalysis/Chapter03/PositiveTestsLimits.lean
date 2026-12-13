@@ -21,7 +21,7 @@ def spikes : ℕ → ℝ := (Set.range dyad).indicator (fun n => 1 / Real.sqrt (
 lemma dyad_mono : StrictMono dyad := by
   intro m n h
   have hlt : (2 : ℕ)^m < 2^n := pow_right_strictMono₀ (by decide : 1 < (2 : ℕ)) h
-  have hp := Nat.one_le_two_pow m
+  have hp : 1 ≤ 2 ^ m := Nat.one_le_two_pow
   unfold dyad
   omega
 
@@ -36,7 +36,7 @@ lemma spike_nonneg (n : ℕ) : 0 ≤ spikes n := by
   · simp [spikes, Set.indicator_of_notMem h]
 
 lemma half_weight (n : ℕ) : weighted (fun k => 1 / Real.sqrt (index k)) n = 1 := by
-  unfold weighted
+  simp only [weighted]
   rw [one_div, mul_inv_cancel₀ (Real.sqrt_pos.mpr (index_pos n)).ne', EReal.coe_one]
 
 end PositiveTest
@@ -216,9 +216,9 @@ theorem exercise_3_6_9 {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     · rw [ratio, paired_odd, show 2*m+1+1 = 2*(m+1) by omega, paired_even]
       field_simp
   have h0 : Tendsto (fun n : ℕ => 2*n) atTop atTop :=
-    tendsto_atTop_mono (fun _ => by omega) tendsto_id
+    tendsto_atTop_mono (fun n => by simp only [id_eq]; omega) tendsto_id
   have h1 : Tendsto (fun n : ℕ => 2*n+1) atTop atTop :=
-    tendsto_atTop_mono (fun _ => by omega) tendsto_id
+    tendsto_atTop_mono (fun n => by simp only [id_eq]; omega) tendsto_id
   refine ⟨hr, he, ?_, ?_⟩
   · intro l
     constructor

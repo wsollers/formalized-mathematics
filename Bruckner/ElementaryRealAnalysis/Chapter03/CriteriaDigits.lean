@@ -126,9 +126,8 @@ theorem note_3_5_5 {d : ℕ} (h0 : d ≠ 0) (hd : d < 10) :
       (by norm_num)).mul_left 8
     norm_num at h
     exact h.tendsto_sum_nat
-  · have hb := Criteria.allBlocks d hd
-    norm_num [h0] at hb
-    exact hb
+  · obtain ⟨x, hx, hb⟩ := Criteria.allBlocks d hd
+    exact ⟨x, hx, by norm_num [h0] at hb ⊢; exact hb⟩
 
 abbrev NonzeroDigitDeletionCountAndBound := @note_3_5_5
 

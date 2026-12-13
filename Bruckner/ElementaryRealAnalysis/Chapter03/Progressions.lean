@@ -89,7 +89,8 @@ theorem exercise_3_2_10 (m : ℕ) (hm : 1 ≤ m) :
   · rw [pow_mul, hs]
   · have hend : 2 * m - 1 = (2 * m - 2) + 1 := by omega
     rw [hend]
-    simp_rw [pow_add (Real.sqrt 2) _ 2, hs]
+    simp_rw [show ∀ k : ℕ, Real.sqrt 2 ^ (k + 2) = Real.sqrt 2 ^ k * 2 from
+      fun k => by rw [pow_add, hs]]
     rw [← sum_mul, geom_sum_eq hr]
     ring
 

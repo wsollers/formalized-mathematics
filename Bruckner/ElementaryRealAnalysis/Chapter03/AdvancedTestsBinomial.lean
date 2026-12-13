@@ -22,7 +22,7 @@ lemma choose_step (m : ℝ) (n : ℕ) :
     Ring.choose m (n + 1) = Ring.choose m n * (m - n) / index n := by
   rw [eq_div_iff (index_pos n).ne', mul_comm]
   simpa only [Nat.choose_succ_self_right, nsmul_eq_mul, Nat.cast_add, Nat.cast_one,
-    Nat.add_sub_cancel_left, Nat.add_sub_cancel, Ring.choose_one_right, index] using
+    show n.succ - n = 1 by omega, Ring.choose_one_right, index] using
     Ring.choose_smul_choose m (Nat.le_succ n)
 
 lemma binSize_pos {m : ℝ} (hm : ∀ n : ℕ, m ≠ n) (n : ℕ) : 0 < binSize m n := by
@@ -44,7 +44,7 @@ lemma binSize_identity {m : ℝ} (hm : m < 0) (n : ℕ) :
   rw [binSize_step (hm.trans_le (Nat.cast_nonneg _))]
   unfold index
   field_simp
-  <;> ring
+  ring
 
 lemma negative_not_nat {m : ℝ} (hm : m < 0) (n : ℕ) : m ≠ n :=
   (hm.trans_le (Nat.cast_nonneg n)).ne
@@ -55,7 +55,7 @@ theorem p183_l23 (m x : ℝ) (n : ℕ) :
     BinomialSeriesTerm m x n = (∏ i ∈ range n, (m - i)) / (n.factorial : ℝ) * x ^ n := by
   have he : Ring.choose m n = (∏ i ∈ range n, (m - i)) / (n.factorial : ℝ) := by
     induction n with
-    | zero => simp [Ring.choose_zero_right]
+    | zero => simp
     | succ n ih =>
       have hf : 0 < (n.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos n
       rw [choose_step, ih, prod_range_succ, Nat.factorial_succ]
@@ -91,7 +91,7 @@ theorem p183_l50 {m : ℝ} (hm : ∀ n : ℕ, m ≠ n) :
   rw [ratio, binSize_step hn]
   unfold index
   field_simp
-  <;> ring
+  ring
 
 abbrev BinomialTailRatio := @p183_l50
 
@@ -122,7 +122,7 @@ abbrev BinomialAbsoluteEndpoint := example_3_42
 
 theorem p184_l07 : BinomialSeriesTerm 0 1 0 = 1 ∧
     (∀ n, BinomialSeriesTerm 0 1 (n + 1) = 0) ∧ OrderedSum (BinomialSeriesTerm 0 1) 1 := by
-  refine ⟨by simp [BinomialSeriesTerm, p183_l22, Ring.choose_zero_right],
+  refine ⟨by simp [BinomialSeriesTerm, p183_l22],
     fun n => by simp [BinomialSeriesTerm, p183_l22], ?_⟩
   simpa only [Nat.cast_zero, pow_zero] using (p183_l31 0 1).2
 
@@ -135,7 +135,7 @@ theorem p184_l08 {m : ℝ} (hm : m < 0) :
   have hp := binSize_pos (negative_not_nat hm)
   have he (n : ℕ) : Ring.choose m n = (-1 : ℝ) ^ n * binSize m n := by
     induction n with
-    | zero => simp [binSize, Ring.choose_zero_right]
+    | zero => simp [binSize]
     | succ n ih =>
       rw [choose_step, ih, binSize_step (hm.trans_le (Nat.cast_nonneg n)), pow_succ]
       ring
@@ -147,7 +147,7 @@ theorem p184_l08 {m : ℝ} (hm : m < 0) :
     by_contra! h
     have hle (n : ℕ) : 1 ≤ binSize m n := by
       induction n with
-      | zero => simp [binSize, Ring.choose_zero_right]
+      | zero => simp [binSize]
       | succ n ih =>
         have hn := div_nonpos_of_nonpos_of_nonneg
           (mul_nonpos_of_nonpos_of_nonneg (by linarith : m + 1 ≤ 0) (hp n).le) (index_pos n).le
@@ -177,7 +177,7 @@ theorem p184_l08 {m : ℝ} (hm : m < 0) :
         intro n
         rw [sum_range_sub']
         exact sub_le_self _ (hp n).le
-      apply harmonic
+      apply Advanced.harmonic
       rw [nonneg_iff (fun n => (one_div_pos.mpr (index_pos n)).le)]
       apply compare_sum (fun n => (one_div_pos.mpr (index_pos n)).le)
         (hd.div_const ((m + 1) * (⨅ n, binSize m n)))

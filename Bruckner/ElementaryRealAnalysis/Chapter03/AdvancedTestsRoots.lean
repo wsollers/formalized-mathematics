@@ -20,7 +20,7 @@ lemma root_pow {a : ℕ → ℝ} (ha : ∀ k, 0 < a k) (n : ℕ) :
 lemma geometric_root {c r : ℝ} (hc : 0 < c) (hr : 0 < r) :
     Tendsto (root (fun n => c * r ^ (n + 1))) atTop (𝓝 r) := by
   have ht : Tendsto (fun n => c ^ (index n)⁻¹) atTop (𝓝 1) := by
-    simpa only [Real.rpow_zero] using
+    simpa only [Real.rpow_zero, Pi.inv_apply] using
       (tendsto_const_nhds (x := c)).rpow index_top.inv_tendsto_atTop (.inl hc.ne')
   have he (n : ℕ) : (r ^ (n + 1)) ^ (index n)⁻¹ = r := by
     simpa [index] using Real.pow_rpow_inv_natCast hr.le (Nat.succ_ne_zero n)
@@ -45,7 +45,7 @@ lemma root_lower_bound {a : ℕ → ℝ} (ha : ∀ n, 0 < a n) {r : ℝ} (hr : 0
         _ ≤ r * a k := mul_le_mul_of_nonneg_left ih hr.le
         _ ≤ _ := hs
   rw [← lower_eq (geometric_root hc hr)]
-  apply liminf_le_liminf
+  refine liminf_le_liminf ?_
   filter_upwards [eventually_ge_atTop N] with n hn
   exact EReal.coe_le_coe_iff.mpr (Real.rpow_le_rpow (by positivity) (hb n hn)
     (inv_nonneg.mpr (index_pos _).le))
@@ -65,13 +65,13 @@ lemma root_upper_bound {a : ℕ → ℝ} (ha : ∀ n, 0 < a n) {r : ℝ} (hr : 0
         _ ≤ r * (c * r ^ (k + 1)) := mul_le_mul_of_nonneg_left ih hr.le
         _ = _ := by rw [pow_succ r (k + 1)]; ring
   rw [← upper_eq (geometric_root hc hr)]
-  apply limsup_le_limsup
+  refine limsup_le_limsup ?_
   filter_upwards [eventually_ge_atTop N] with n hn
   exact EReal.coe_le_coe_iff.mpr (Real.rpow_le_rpow (ha n).le (hb n hn)
     (inv_nonneg.mpr (index_pos _).le))
 
 lemma nonnegative_lower {a : ℕ → ℝ} (ha : ∀ n, 0 < a n) : 0 ≤ lower a := by
-  apply le_liminf_of_le
+  refine le_liminf_of_le (by isBoundedDefault) ?_
   exact .of_forall fun n => EReal.coe_le_coe_iff.mpr (ha n).le
 
 lemma nonnegative_upper {a : ℕ → ℝ} (ha : ∀ n, 0 < a n) : 0 ≤ upper a :=
@@ -156,7 +156,6 @@ theorem p176_l51 :
     have hn := index_pos n
     simp only [ratio, b, index_succ]
     field_simp
-    <;> ring
   have hs : Summable (fun n => b n ^ 2) := by
     simpa [b, index, div_pow] using
       (summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ) ^ 2) 1).mpr
@@ -206,7 +205,7 @@ theorem exercise_3_6_14 :
     refine lt_of_le_of_lt ?_ (show ((1 / 2 : ℝ) : EReal) < 1 by exact_mod_cast
       (show (1 / 2 : ℝ) < 1 by norm_num))
     rw [← upper_eq ht]
-    apply limsup_le_limsup
+    refine limsup_le_limsup ?_
     filter_upwards with n
     have hb : a n ≤ 4 * (1 / 2 : ℝ) ^ (n + 1) := by
       unfold a

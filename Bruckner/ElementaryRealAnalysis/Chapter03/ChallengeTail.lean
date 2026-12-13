@@ -19,7 +19,7 @@ private theorem weightedDecreases {a : ℕ → ℝ} {s : ℝ} (ha : Antitone a)
     ∃ y, OrderedSum (fun k => ((k : ℝ) + 1) * (a k - a (k + 1))) y := by
   have hp := ha.le_of_tendsto (p149_l27 hs)
   have hsum := (hasSum_iff_tendsto_nat_of_nonneg hp s).mpr hs
-  suffices h : Summable (fun k => ((k : ℝ) + 1) * (a k - a (k + 1))) from
+  suffices h : Summable (fun k : ℕ => ((k : ℝ) + 1) * (a k - a (k + 1))) from
     ⟨_, h.hasSum.tendsto_sum_nat⟩
   apply summable_of_sum_range_le (c := s)
   · intro k
@@ -79,7 +79,7 @@ private theorem unitFractionTail (a b m : ℕ) (hb : 0 < b) (hab : a ≤ b) (hm 
       have hb' : (b : ℚ) ≠ 0 := by positivity
       have ht'' : (t : ℚ) ≠ 0 := by positivity
       field_simp
-      <;> ring
+      ring
 
 theorem exercise_3_12_9 (q : ℚ) (hq : 0 < q) :
     ∃ S : Finset ℕ, (∀ i ∈ S, 0 < i) ∧ (∑ i ∈ S, (i : ℚ)⁻¹) = q := by
@@ -87,8 +87,7 @@ theorem exercise_3_12_9 (q : ℚ) (hq : 0 < q) :
     obtain ⟨n, hn⟩ := ((Real.tendsto_sum_range_one_div_nat_succ_atTop.comp
       (tendsto_add_atTop_nat 1)).eventually (eventually_ge_atTop (q : ℝ))).exists
     have h : (q : ℝ) ≤ (harmonic (n + 1) : ℝ) := by
-      simpa only [Function.comp_apply, harmonic, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast,
-        Nat.cast_add, Nat.cast_one, one_div] using hn
+      simpa only [Function.comp_apply, p128_l64] using hn
     exact ⟨n, by exact_mod_cast h⟩
   let m := Nat.find hex
   have hu : q ≤ harmonic (m + 1) := Nat.find_spec hex
@@ -198,6 +197,7 @@ theorem exercise_3_12_10 {x : ℕ → ℝ} {s : ℝ} (hp : ∀ i, 0 < x i)
           exact ⟨ih.1, (lt_of_not_ge hn).le.trans (cover n)⟩
     refine ⟨fun i => r i - r (i + 1), ?_, ?_⟩
     · intro i
+      dsimp only
       rw [step]
       split <;> simp
     · have ht : Tendsto T atTop (𝓝 0) := by

@@ -24,7 +24,7 @@ theorem p135_l20 (a : ι → ℝ) (x : ℝ) :
     HasSum a x ↔ ∀ ε : ℝ, 0 < ε → ∃ I : Finset ι, ∀ J : Finset ι, I ⊆ J →
       |(∑ i ∈ J, a i) - x| < ε := by
   change Tendsto (fun J : Finset ι => ∑ i ∈ J, a i) atTop (𝓝 x) ↔ _
-  simp only [Metric.tendsto_nhds, eventually_atTop, Real.dist_eq, Finset.le_eq_subset]
+  simp only [Metric.tendsto_nhds, eventually_atTop, Real.dist_eq]
 
 abbrev UnorderedSumEpsilonCriterion := @p135_l20
 
@@ -174,7 +174,7 @@ abbrev UnorderedSumUnderBijection := @exercise_3_3_8
 
 theorem note_44 (x : ℝ) :
     x = max x 0 - max (-x) 0 ∧ |x| = max x 0 + max (-x) 0 := by
-  simpa only [posPart_def, negPart_def, sup_eq_max] using
+  simpa only [posPart_def, negPart_def] using
     And.intro (posPart_sub_negPart x).symm (posPart_add_negPart x).symm
 
 abbrev SignedAndAbsolutePartIdentities := note_44

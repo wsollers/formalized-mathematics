@@ -167,7 +167,7 @@ theorem note_62 {b : ℕ → ℝ} (hb : ∀ n, 0 < b n) (hd : ¬ ∃ y, OrderedS
     rw [hu]
     have hk := hb k
     have hp' := partialPos hb (Nat.succ_pos k)
-    field_simp <;> ring
+    field_simp
   have hd' : ¬ ∃ x, OrderedSum u x := by
     rintro ⟨x, hx⟩
     have hx' : Tendsto (prefixValue u) atTop (𝓝 x) := hx

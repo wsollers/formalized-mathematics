@@ -166,7 +166,7 @@ theorem geometricPowerRadius (R : ℝ) (hR : 0 < R) :
   change R = ‖1 / R ^ n‖ / ‖1 / R ^ (n + 1)‖
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (one_div_pos.mpr (pow_pos hR n)),
     abs_of_pos (one_div_pos.mpr (pow_pos hR (n + 1))), pow_succ]
-  field_simp <;> ring
+  field_simp
 
 theorem exercise_3_6_25_d :
     PowerRadius (fun n => (n.factorial : ℝ)) = 0 ∧
@@ -180,6 +180,7 @@ theorem exercise_3_6_25_d :
     have h : Tendsto (fun n : ℕ => ((n + 1 : ℕ) : ℝ)) atTop atTop :=
       tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 1)
     refine h.congr' (Eventually.of_forall fun n => ?_)
+    dsimp only
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (hf _), abs_of_pos (hf _),
       Nat.factorial_succ, Nat.cast_mul]
     exact (mul_div_cancel_right₀ _ (hf n).ne').symm
@@ -187,10 +188,11 @@ theorem exercise_3_6_25_d :
     · exact Eventually.of_forall fun n => one_div_ne_zero (hf n).ne'
     · refine (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).congr'
         (Eventually.of_forall fun n => ?_)
+      dsimp only
       rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (one_div_pos.mpr (hf _)),
         abs_of_pos (one_div_pos.mpr (hf _)), Nat.factorial_succ, Nat.cast_mul, Nat.cast_add,
         Nat.cast_one]
-      field_simp [(hf n).ne'] <;> ring
+      field_simp [(hf n).ne']
   · simpa using geometricPowerRadius 1 zero_lt_one
   · simpa using geometricPowerRadius 2 (by positivity)
 

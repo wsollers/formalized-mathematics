@@ -82,8 +82,8 @@ theorem exercise_3_6_24_b (p : ℝ) (hdiv : ¬ ∃ s, OrderedSum (fun k => g (1 
     (∃ s, OrderedSum (fun k => g (1 + k) / F (1 + k) ^ p) s) ↔ 1 < p := by
   have hF : Tendsto F atTop atTop := by
     let G := fun x : ℝ => F (max 1 x)
-    have hG : Monotone G := fun _ _ h => primitiveMono F g hd hg
-      (le_max_left _ _) (le_max_left _ _) (max_le_max le_rfl h)
+    have hG : Monotone G := fun x y h => primitiveMono F g hd hg
+      (mem_Ici.mpr (le_max_left 1 x)) (mem_Ici.mpr (le_max_left 1 y)) (max_le_max le_rfl h)
     have he : G =ᶠ[atTop] F :=
       (eventually_ge_atTop (1 : ℝ)).mono fun _ hx => congrArg F (max_eq_right hx)
     by_cases hb : BddAbove (range G)

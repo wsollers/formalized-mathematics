@@ -79,9 +79,7 @@ theorem p136_l36_counterexample :
   let I := Icc (-1 : ℤ) 1
   let J : Finset ℤ := insert 2 I
   have h : J \ I = {2} := by
-    ext i
-    simp only [J, I, mem_sdiff, mem_Icc, mem_insert, mem_singleton]
-    omega
+    exact insert_sdiff_cancel (by norm_num [I])
   have hs : (∑ i ∈ I, (1 / 2 : ℝ) ^ i.natAbs) = 2 := by
     have h1 := p136_l10 1
     norm_num at h1

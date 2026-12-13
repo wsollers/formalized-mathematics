@@ -170,7 +170,7 @@ theorem example_3_56 :
         1 / 2 + InclusivePrefix a n / (↑n + 1) / 2
       rw [hs]
       have hn : (↑n + 1 : ℝ) ≠ 0 := by positivity
-      field_simp <;> ring
+      field_simp
     have hl := (hz.div_const 2).const_add (1 / 2)
     rw [zero_div, add_zero] at hl
     exact hl.congr fun n => (he n).symm

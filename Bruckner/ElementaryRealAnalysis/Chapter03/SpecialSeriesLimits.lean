@@ -22,6 +22,7 @@ theorem exercise_3_4_22 (b : ℕ) (hb : 0 < b) :
     have h : (b : ℝ) / (n + 1) < 1 := by
       rw [div_lt_one (by positivity)]
       exact_mod_cast Nat.lt_succ_of_le hn
+    dsimp only
     rw [sum_range_succ, Nat.floor_eq_zero.mpr h, Nat.cast_zero, zero_div, add_zero]
 
 abbrev FinitePrecisionHarmonicStagnation := exercise_3_4_22
@@ -52,10 +53,10 @@ abbrev ExactValueForSignedShift := exercise_3_4_23_integer
 
 theorem exercise_3_4_27_necessary :
     ∃ (a : ℕ → ℝ) (x : ℝ), OrderedSum a x ∧
-      ¬ Tendsto (fun k => ((k : ℝ) + 1) * a k) atTop (𝓝 0) := by
+      ¬ Tendsto (fun k : ℕ => ((k : ℝ) + 1) * a k) atTop (𝓝 0) := by
   obtain ⟨x, _, hx, _⟩ := p148_l04
   refine ⟨AlternatingHarmonicTerm, x, hx, ?_⟩
-  have he : (fun k => ((k : ℝ) + 1) * AlternatingHarmonicTerm k) =
+  have he : (fun k : ℕ => ((k : ℝ) + 1) * AlternatingHarmonicTerm k) =
       fun k : ℕ => (-1 : ℝ) ^ k := by
     funext k
     unfold AlternatingHarmonicTerm p147_l32 HarmonicTerm p147_l14
@@ -67,7 +68,7 @@ abbrev WeightedTermDecayIsNotNecessary := exercise_3_4_27_necessary
 
 theorem exercise_3_4_27_sufficient :
     ∃ a : ℕ → ℝ, (∀ k, 0 ≤ a k) ∧
-      Tendsto (fun k => ((k : ℝ) + 1) * a k) atTop (𝓝 0) ∧
+      Tendsto (fun k : ℕ => ((k : ℝ) + 1) * a k) atTop (𝓝 0) ∧
       Tendsto (fun n => ∑ k ∈ range n, a k) atTop atTop := by
   let H (n : ℕ) := 1 + ∑ k ∈ range n, HarmonicTerm k
   let a (k : ℕ) := Real.log (H (k + 1) / H k)
@@ -96,7 +97,7 @@ theorem exercise_3_4_27_sufficient :
         rw [hs]
         have := hp k
         field_simp
-        <;> ring
+        ring
   · have he (n : ℕ) : ∑ k ∈ range n, a k = Real.log (H n) := by
       calc
         _ = ∑ k ∈ range n, (Real.log (H (k + 1)) - Real.log (H k)) :=

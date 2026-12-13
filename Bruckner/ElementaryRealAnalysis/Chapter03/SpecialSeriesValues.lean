@@ -112,7 +112,7 @@ theorem note_3_4_16 {r : ℝ} (hr : 1 < r) :
   have h₂ : 0 < r + 1 := by linarith
   rw [show r ^ 2 - 1 = (r - 1) * (r + 1) by ring]
   field_simp
-  <;> ring
+  ring
 
 abbrev DifferenceOfReciprocalsAtNeighbors := @note_3_4_16
 
@@ -129,6 +129,7 @@ private theorem vanishingDyadicTail {r : ℝ} (hr : 1 < r) :
     apply h.congr
     intro n
     have hn : r ^ n ≠ 0 := pow_ne_zero n (by linarith)
+    simp only [Pi.div_apply]
     rw [show 1 - 1 / r ^ n = (r ^ n - 1) / r ^ n by
       rw [← div_sub_div_same, div_self hn], div_div_div_cancel_right₀ hn]
   simpa only [Function.comp_def, Nat.cast_pow, Nat.cast_ofNat] using
@@ -161,7 +162,7 @@ theorem exercise_3_4_17 :
   have he : (4 + 2 * Real.sqrt 2) = 2 * (1 / (1 - 1 / Real.sqrt 2)) := by
     rw [mul_one_div, eq_div_iff (sub_pos.mpr (lt_of_le_of_lt (le_abs_self _) hr)).ne']
     field_simp
-    <;> nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   rw [he]
   exact scaledGeometric _ _ hr
 
@@ -206,7 +207,6 @@ theorem exercise_3_4_19_index (a b : ℝ) :
     apply h.congr
     intro n
     field_simp
-    <;> ring
   unfold OrderedSum definition_3_6
   simp_rw [exercise_3_2_16_index]
   simpa only [sub_zero] using (tendsto_const_nhds (x := (a + b / 2) / 2)).sub ht
@@ -219,7 +219,7 @@ theorem exercise_3_4_20 (x s : ℝ) :
   by_cases hx : x = 0
   · subst x
     have hz : OrderedSum (fun k => (0 : ℝ) / (1 + 0) ^ k) 0 := by
-      simp [OrderedSum, definition_3_6, tendsto_const_nhds]
+      simp [OrderedSum, definition_3_6]
     constructor
     · exact fun h => Or.inl ⟨rfl, theorem_3_7 h.2 hz⟩
     · rintro (⟨_, rfl⟩ | ⟨h, _⟩)
@@ -244,7 +244,7 @@ theorem exercise_3_4_20 (x s : ℝ) :
       rw [mul_one_div, eq_div_iff (sub_pos.mpr (lt_of_le_of_lt (le_abs_self _) h)).ne']
       unfold r
       field_simp
-      <;> ring
+      ring
     exact H.symm ▸ scaledGeometric x r h
   rw [he]
   constructor

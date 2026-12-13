@@ -27,7 +27,7 @@ lemma block_iff {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hm : Antitone a) :
 
 lemma cast_block (j : ℕ) : index (2^j - 1) = (2 : ℝ)^j := by
   unfold index
-  rw [Nat.cast_sub (Nat.one_le_two_pow j)]
+  rw [Nat.cast_sub (Nat.one_le_two_pow : 1 ≤ 2 ^ j)]
   simp
 
 end PositiveTest
@@ -46,7 +46,7 @@ theorem p173_l13 {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hm : Antitone a) (p 
         Finset.sum_condensed_le (f := f) (fun _ _ _ h => hf h) p
     have he : (∑ k ∈ Ico 1 (2^p+1), f k) = f 1 + ∑ k ∈ Ico 2 (2^p+1), f k := by
       rw [← sum_Ico_consecutive f (show 1 ≤ 2 by decide)
-        (show 2 ≤ 2^p+1 from Nat.succ_le_succ (Nat.one_le_two_pow p))]
+        (show 2 ≤ 2^p+1 from Nat.succ_le_succ (Nat.one_le_two_pow : 1 ≤ 2 ^ p))]
       simp
     change _ ≤ ∑ k ∈ Ico 1 (2^p+1), f k
     rw [he]
@@ -63,7 +63,9 @@ theorem p172_l37 (p : ℕ) :
     exact one_div_le_one_div_of_le (index_pos m) (by unfold index; gcongr)
   have he (j : ℕ) : block (fun n => 1 / index n) j = 1 := by
     rw [block, cast_block, one_div, mul_inv_cancel₀ (by positivity)]
-  simpa [he] using (p173_l13 h hm p).2
+  have hb := (p173_l13 h hm p).2
+  simp_rw [he] at hb
+  simpa using hb
 
 abbrev DyadicHarmonicLowerBound := p172_l37
 
@@ -126,7 +128,7 @@ theorem corollary_3_34 {a : ℕ → ℝ} (hm : Antitone a) (h : Conv a) :
       exact (Nat.lt_pow_succ_log_self (by decide : 1 < 2) (n+1)).le
     unfold index
     exact_mod_cast hn
-  unfold block
+  simp only [block]
   rw [← mul_assoc]
   exact mul_le_mul h2 (hm (by omega)) (ha n) (by positivity)
 
@@ -199,9 +201,11 @@ theorem example_3_36 :
       apply intervalIntegral.integral_congr
       intro x hx
       rw [Set.uIcc_of_le hy] at hx
+      dsimp only
       rw [Real.rpow_neg (zero_le_one.trans hx.1), one_div]
     rw [he, integral_rpow (r := -p) (Or.inr ⟨by linarith, h0⟩), Real.one_rpow,
       show -p + 1 = -(p-1) by ring, div_neg_eq_neg_div, ← neg_div, neg_sub]
+    ring
 
 abbrev HarmonicAndPowerIntegrals := example_3_36
 
@@ -212,7 +216,7 @@ theorem p176_l04 :
   refine ⟨?_, x, hx, ?_⟩
   · have ht := (example_3_36.2 2 (by norm_num)).1
     norm_num [Real.rpow_two] at ht
-    exact ht
+    simpa only [one_div] using ht
   · have h := p162_l49 (a := fun n => 1 / index n ^ 2) (fun _ => by positivity)
       (fun _ => le_rfl) hx 2
     norm_num [sum_range_succ, index] at h

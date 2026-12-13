@@ -21,6 +21,7 @@ private theorem sincIntegral {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
   apply intervalIntegral.integral_congr_Ioo_of_le hab
   intro x hx
   have h := ha.trans_lt hx.1
+  dsimp only
   rw [sinc_of_ne_zero h.ne', abs_div, abs_of_pos h]
 
 private theorem centralSineBound (k : ℕ) (x : ℝ)
@@ -80,7 +81,7 @@ private theorem wholePeriodBound (k : ℕ) :
       simp only [a, b, d, periodStart, Nat.cast_succ, HarmonicTerm, p147_l14]
       have hπ := pi_pos
       field_simp
-      <;> ring
+      ring
     _ ≤ 1 / √2 * (∫ x in a..b, 1 / x) := by
       refine mul_le_mul_of_nonneg_left ?_ (by positivity)
       exact intervalIntegral.integral_mono_on hab intervalIntegrable_const
