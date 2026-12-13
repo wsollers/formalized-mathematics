@@ -78,7 +78,7 @@ private lemma gap_cons (b : Bool) (w : List Bool) (x : ℝ) :
 
 private lemma loss_zero (x : ℝ) :
     x ∈ preCantorSet 0 \ preCantorSet 1 ↔ x ∈ CantorGapInterval [] := by
-  rw [mem_sdiff, preCantorSet_zero, preCantorSet_succ 0, preCantorSet_zero]
+  rw [Set.mem_sdiff, preCantorSet_zero, preCantorSet_succ 0, preCantorSet_zero]
   change x ∈ Icc (0 : ℝ) 1 ∧ _ ↔ x ∈ Ioo (1 / 3 : ℝ) (2 / 3)
   constructor
   · rintro ⟨⟨h₀, h₁⟩, hout⟩
@@ -313,9 +313,10 @@ private lemma start_iff (a : ℕ → Fin 3) (d : Fin 3) (u : ℕ → Fin 3) :
 
 private lemma first_value (a : ℕ → Fin 3) :
     ofDigits a = ((a 0).val + ofDigits (rest a)) / 3 := by
+  unfold rest
   rw [ofDigits_eq_sum_add_ofDigits a 1]
   simp only [Finset.range_one, Finset.sum_singleton, ofDigitsTerm, zero_add,
-    Nat.cast_ofNat, pow_one, rest]
+    Nat.cast_ofNat, pow_one]
   ring
 
 private lemma first_cases (a : ℕ → Fin 3) :
@@ -324,9 +325,9 @@ private lemma first_cases (a : ℕ → Fin 3) :
     (a 0 = 2 ∧ ofDigits a = (2 + ofDigits (rest a)) / 3) := by
   have digits3 (d : Fin 3) : d = 0 ∨ d = 1 ∨ d = 2 := by fin_cases d <;> simp
   rcases digits3 (a 0) with h | h | h
-  · exact Or.inl ⟨h, by rw [first_value a, h] <;> norm_num⟩
-  · exact Or.inr (Or.inl ⟨h, by rw [first_value a, h] <;> norm_num⟩)
-  · exact Or.inr (Or.inr ⟨h, by rw [first_value a, h] <;> norm_num⟩)
+  · exact Or.inl ⟨h, by rw [first_value a, h]; norm_num⟩
+  · exact Or.inr (Or.inl ⟨h, by rw [first_value a, h]; norm_num⟩)
+  · exact Or.inr (Or.inr ⟨h, by rw [first_value a, h]; norm_num⟩)
 
 private lemma all_zero : ofDigits (fun _ => (0 : Fin 3)) = 0 := by
   simp [ofDigits, ofDigitsTerm]
@@ -406,8 +407,9 @@ theorem note_4_3_23 :
     obtain ⟨a, _, he⟩ := ofDigits_SurjOn (b := 3) (by decide) hx
     refine ⟨a, he, ?_⟩
     rw [← he]
-    simpa only [ofDigits, ofDigitsTerm, Nat.cast_ofNat, div_eq_mul_inv] using
-      (summable_ofDigitsTerm (digits := a)).hasSum
+    have h := (summable_ofDigitsTerm (digits := a)).hasSum
+    unfold ofDigitsTerm at h
+    simpa only [ofDigits, ofDigitsTerm, Nat.cast_ofNat, div_eq_mul_inv] using h
   · rintro a ⟨hl, hr⟩
     rcases first_cases a with ⟨_, he⟩ | ⟨hd, _⟩ | ⟨_, he⟩
     · linarith [ofDigits_le_one (rest a)]
@@ -555,7 +557,7 @@ theorem exercise_4_3_23_d :
       {Ioo (19 / 27) (20 / 27), Ioo (25 / 27) (26 / 27)} := by
   refine ⟨?_, ?_, ?_⟩
   · ext J
-    rw [stage_mem, words_zero, mem_singleton_iff] <;> rfl
+    rw [stage_mem, words_zero, mem_singleton_iff]; rfl
   · ext J
     rw [stage_mem, words_succ 0, words_zero, words_zero, mem_insert_iff, mem_singleton_iff]
     norm_num [CantorGapInterval, cantorGapInterval, cantorGapPoint]

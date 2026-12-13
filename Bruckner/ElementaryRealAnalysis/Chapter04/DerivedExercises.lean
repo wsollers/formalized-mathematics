@@ -394,10 +394,10 @@ abbrev AdjoiningAccumulationPointsNeedNotGivePerfectSet := exercise_4_2_24_f
 /-- Note 73's least index exists for any choice of neighborhoods, including
 arbitrary isolating intervals. Index zero denotes the first rational. -/
 theorem note_73 (E : Set ℝ) (q : ℕ → ℚ) (hq : Function.Surjective q)
-    (U : (E \ derivedSet E) → Set ℝ) (hU : ∀ x, U x ∈ 𝓝 x.1) :
-    ∃ k : (E \ derivedSet E) → ℕ, ∀ x, IsLeast {n : ℕ | (q n : ℝ) ∈ U x} (k x) := by
+    (U : ↥(E \ derivedSet E) → Set ℝ) (hU : ∀ x, U x ∈ 𝓝 x.1) :
+    ∃ k : ↥(E \ derivedSet E) → ℕ, ∀ x, IsLeast {n : ℕ | (q n : ℝ) ∈ U x} (k x) := by
   classical
-  have hits (x : (E \ derivedSet E)) : ∃ n : ℕ, (q n : ℝ) ∈ U x := by
+  have hits (x : ↥(E \ derivedSet E)) : ∃ n : ℕ, (q n : ℝ) ∈ U x := by
     obtain ⟨d, hd, hsub⟩ := Metric.mem_nhds_iff.mp (hU x)
     rw [Real.ball_eq_Ioo] at hsub
     obtain ⟨a, ha⟩ := exists_rat_btwn (show x.1 - d < x.1 + d by linarith)
@@ -438,7 +438,7 @@ the two points strictly smaller than the mean of their original radii,
 although that distance is at least each original radius. The first rational
 in the enumeration is `q 0`, and `k x` records the zero-based index. -/
 theorem note_73_shrunk (E : Set ℝ) (q : ℕ → ℚ) (hq : Function.Surjective q) :
-    ∃ (r : (E \ derivedSet E) → ℝ) (k : (E \ derivedSet E) → ℕ),
+    ∃ (r : ↥(E \ derivedSet E) → ℝ) (k : ↥(E \ derivedSet E) → ℕ),
       (∀ x, 0 < r x ∧ Ioo (x.1 - r x) (x.1 + r x) ∩ E = {x.1} ∧
         IsLeast {n : ℕ | (q n : ℝ) ∈ Ioo (x.1 - r x) (x.1 + r x)} (k x)) ∧
       Function.Injective k := by
@@ -448,7 +448,7 @@ theorem note_73_shrunk (E : Set ℝ) (q : ℕ → ℚ) (hq : Function.Surjective
     have h : ¬ ∀ U ∈ 𝓝 x.1, ∃ y ∈ U ∩ E, y ≠ x.1 :=
       fun h => x.property.2 (mem_derivedSet.mpr (accPt_iff_nhds.mpr h))
     obtain ⟨U, hU⟩ := not_forall.mp h
-    obtain ⟨hu, hnot⟩ := not_imp.mp hU
+    obtain ⟨hu, hnot⟩ := Classical.not_imp.mp hU
     obtain ⟨d, hd, hsub⟩ := Metric.mem_nhds_iff.mp hu
     exact ⟨d, hd, fun y hy hne => le_of_not_gt fun hlt =>
       hnot ⟨y, ⟨hsub (Metric.mem_ball.mpr hlt), hy⟩, hne⟩⟩
@@ -474,7 +474,7 @@ theorem note_73_shrunk (E : Set ℝ) (q : ℕ → ℚ) (hq : Function.Surjective
     have hx := hk x
     rw [he] at hx
     have hy := hk y
-    have h₁ := hsep x y.1 y.property.1 hne.symm
+    have h₁ := hsep x y.1 y.property.1 (Ne.symm hne)
     have h₂ := hsep y x.1 x.property.1 hne
     rw [dist_comm x.1 y.1] at h₂
     have ht := dist_triangle y.1 (q (k y) : ℝ) x.1

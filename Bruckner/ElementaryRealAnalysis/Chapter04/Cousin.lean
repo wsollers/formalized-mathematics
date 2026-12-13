@@ -35,7 +35,7 @@ private theorem partitionUnion {n : ℕ} {x : ℕ → ℝ} (hn : 0 < n)
     · rw [ih hn' (hx.mono (Iic_subset_Iic.mpr (Nat.le_succ n)))]
       exact Icc_union_Icc_eq_Icc
         (hx (Nat.zero_le _) (Nat.le_succ n) hn').le
-        (hx (Nat.le_succ n) le_rfl (Nat.lt_succ_self n)).le
+        (hx (Nat.le_succ n) (mem_Iic.mpr le_rfl) (Nat.lt_succ_self n)).le
 
 theorem p268_l06 {n : ℕ} {x : ℕ → ℝ} (hp : IntervalPartition a b n x) :
     Icc a b = (⋃ i < n, Icc (x i) (x (i + 1))) ∧
@@ -125,9 +125,11 @@ theorem p269_l06 (hab : a < b) (hbad : ¬ ContainsIntervalPartition C a b) :
   refine ⟨fun n => (p n).val.1, fun n => (p n).val.2, rfl, rfl,
     fun n => (p n).property.1, ?_, ?_, fun n => (p n).property.2⟩
   · intro n
+    dsimp only
     rw [hs]
     exact (hF (p n)).1
   · intro n
+    dsimp only
     induction n with
     | zero => simp only [pow_zero, div_one, p, Function.iterate_zero_apply]
     | succ n ih => rw [hs, (hF (p n)).2, ih, div_div, pow_succ]

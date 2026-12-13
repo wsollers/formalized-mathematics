@@ -101,7 +101,7 @@ theorem definition_4_3 (E : Set ℝ) (x : ℝ) :
   · rintro ⟨hx, ha⟩
     rw [p244_l18] at ha
     obtain ⟨c, h⟩ := not_forall.mp ha
-    obtain ⟨hc, h⟩ := not_imp.mp h
+    obtain ⟨hc, h⟩ := Classical.not_imp.mp h
     refine ⟨c, hc, Subset.antisymm (fun y hy =>
       mem_singleton_iff.mpr (Classical.byContradiction fun hne => h ⟨y, hy, hne⟩)) ?_⟩
     exact singleton_subset_iff.mpr ⟨⟨sub_lt_self x hc, lt_add_of_pos_right x hc⟩, hx⟩

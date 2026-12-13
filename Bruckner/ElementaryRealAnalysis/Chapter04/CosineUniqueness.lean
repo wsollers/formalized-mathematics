@@ -47,8 +47,7 @@ private lemma sinc_increase {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) :
       _ ≤ 2 * (y - x) := by
         rw [abs_mul]
         refine mul_le_mul ?_ ?_ (abs_nonneg _) (by norm_num)
-        · exact (abs_add_le _ _).trans (by linarith [Real.abs_sin_le_one x,
-            Real.abs_sin_le_one y])
+        · exact (abs_add_le _ _).trans (by linarith [Real.abs_sin_le_one x, Real.abs_sin_le_one y])
         · simpa only [abs_of_nonneg (sub_nonneg.mpr hxy)] using Real.abs_sin_sub_sin_le y x
   have hd : (1 + x) * (1 + y) ≤ 4 * y ^ 2 := by
     calc
@@ -313,7 +312,7 @@ private lemma integrated_majorant {a : ℕ → ℝ} (ha : Tendsto a atTop (𝓝 
   refine ⟨_, hs.mul_left M, fun n x => ?_⟩
   unfold cosineTerm
   refine (norm_mul_cos_le _ _).trans ?_
-  rw [Real.norm_eq_abs, abs_div, abs_of_nonneg (sq_nonneg _), ← mul_div_assoc, mul_one]
+  rw [Real.norm_eq_abs, abs_div, abs_of_nonneg (sq_nonneg ((n : ℝ) + 1)), ← mul_div_assoc, mul_one]
   exact div_le_div_of_nonneg_right (hM (Set.mem_range_self n)) (sq_nonneg _)
 
 private lemma integrated_coefficients {a u : ℕ → ℝ} {C : ℝ} (hu : Summable u)

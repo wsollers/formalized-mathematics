@@ -87,7 +87,7 @@ theorem exercise_4_3_20 :
     constructor
     · rintro h ⟨n, hn⟩
       change (n : ℝ) + 1 = 1 / x at hn
-      exact h (mem_insert_iff.mpr (Or.inr ⟨n, by rw [hn, one_div_one_div]⟩))
+      exact h (mem_insert_iff.mpr (Or.inr ⟨n, by dsimp only; rw [hn, one_div_one_div]⟩))
     · intro h hmem
       rcases mem_insert_iff.mp hmem with he | ⟨n, rfl⟩
       · exact hx.ne' he
@@ -146,7 +146,7 @@ theorem exercise_4_3_20 :
   intro J hJ _
   rcases mem_insert_iff.mp hJ with rfl | ⟨n, rfl⟩
   · exact Set.disjoint_left.mpr fun _ hx hy =>
-      (not_lt_of_ge (le_of_lt (lt_trans zero_lt_one hy))) hx
+      (not_lt_of_ge (le_of_lt (lt_trans zero_lt_one (mem_Ioi.mp hy)))) (mem_Iio.mp hx)
   · exact Set.disjoint_left.mpr fun _ hx hy => (hI n hy).1.not_ge (le_of_lt hx)
 
 abbrev ClosedReciprocalsAndComplementComponents := exercise_4_3_20

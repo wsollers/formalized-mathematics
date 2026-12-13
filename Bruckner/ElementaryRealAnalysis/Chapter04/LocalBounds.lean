@@ -35,6 +35,7 @@ theorem example_4_19 :
     have hpos : 0 < |M| + 2 := zero_lt_one.trans h
     have ht : 1 / (|M| + 2) < 1 := (div_lt_iff₀ hpos).mpr (by simpa using h)
     have hb := hM _ ⟨one_div_pos.mpr hpos, ht⟩
+    dsimp only at hb
     rw [one_div_one_div, abs_of_pos hpos] at hb
     linarith [le_abs_self M]
 

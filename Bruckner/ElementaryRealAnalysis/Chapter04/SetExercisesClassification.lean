@@ -88,7 +88,7 @@ private theorem classifyProperOpen {E : Set ℝ} {x y : ℝ}
 theorem exercise_4_3_5_a :
     IsOpen (Iio (0 : ℝ) ∪ Ioi 0) ∧ ¬ IsClosed (Iio (0 : ℝ) ∪ Ioi 0) := by
   exact classifyProperOpen (x := 1) (y := 0) (isOpen_Iio.union isOpen_Ioi)
-    (Or.inr zero_lt_one) (by simp)
+    (Or.inr (mem_Ioi.mpr zero_lt_one)) (by simp)
 
 abbrev PuncturedLineOpenNotClosed := exercise_4_3_5_a
 

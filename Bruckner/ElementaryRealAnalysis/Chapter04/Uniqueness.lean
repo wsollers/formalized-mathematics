@@ -42,7 +42,8 @@ theorem p239_l17_reduction :
   constructor
   · intro hu a s h
     have hz := hu (-2 * s) a (fun _ => 0) (fun x _ => by
-      simpa only [TrigonometricTerm, p239_l09, zero_mul, add_zero,
+      unfold TrigonometricTerm p239_l09
+      simpa only [zero_mul, add_zero,
         show -(-2 * s / 2) = s by ring] using h x)
     exact ⟨by linarith [hz.1], hz.2.1⟩
   · intro hu c a b h

@@ -86,7 +86,7 @@ theorem example_4_6_3 : derivedSet CountingPoints = ∅ := by
 abbrev CountingPointsHaveNoAccumulation := example_4_6_3
 
 theorem example_4_6_4 : derivedSet (Set.univ : Set ℝ) = univ := by
-  exact (perfect_iff_eq_derivedSet.mp PerfectSpace.univ_perfect).symm
+  exact (perfect_iff_eq_derivedSet.mp (PerfectSpace.univ_perfect ℝ)).symm
 
 abbrev DerivedRealLine := example_4_6_4
 

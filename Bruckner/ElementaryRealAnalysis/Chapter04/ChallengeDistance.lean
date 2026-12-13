@@ -146,7 +146,7 @@ theorem exercise_4_7_10_unbounded :
   · intro hb
     obtain ⟨b, h⟩ := hb.bddAbove
     exact (lt_add_of_pos_right b zero_lt_one).not_ge
-      ((le_max_right (1 : ℝ) (b + 1)).trans (h (le_max_left _ _)))
+      ((le_max_right (1 : ℝ) (b + 1)).trans (h (mem_Ici.mpr (le_max_left _ _))))
   · intro e
     have he : 0 < (e : ℝ) := zero_lt_one.trans_le e.property
     refine ⟨min 1 (1 / ((e : ℝ) + 1)), lt_min zero_lt_one (by positivity), ?_⟩
@@ -157,7 +157,7 @@ theorem exercise_4_7_10_unbounded :
       (one_div_lt_one_div_of_lt (zero_lt_one.trans_le x.property) hx')
   · rintro ⟨c, hc, h⟩
     obtain ⟨n, hn⟩ := exists_nat_one_div_lt hc
-    exact hn.not_ge (h ⟨(n : ℝ) + 1, le_add_of_nonneg_left (Nat.cast_nonneg n)⟩).le
+    exact hn.not_ge (h ⟨(n : ℝ) + 1, mem_Ici.mpr (le_add_of_nonneg_left (Nat.cast_nonneg n))⟩).le
 
 abbrev LocalPositiveBoundsFailWithoutBoundedness := exercise_4_7_10_unbounded
 

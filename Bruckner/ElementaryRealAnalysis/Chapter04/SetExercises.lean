@@ -33,9 +33,9 @@ theorem exercise_4_3_6_d :
     ∃ E₁ E₂ : Set ℝ, closure (E₁ ∩ E₂) ≠ closure E₁ ∩ closure E₂ := by
   refine ⟨Iio 0, Ioi 0, ?_⟩
   have he : Iio (0 : ℝ) ∩ Ioi 0 = ∅ :=
-    eq_empty_iff_forall_notMem.mpr fun _ h => lt_asymm h.1 h.2
+    eq_empty_iff_forall_notMem.mpr fun _ h => lt_asymm (mem_Iio.mp h.1) (mem_Ioi.mp h.2)
   rw [he, closure_empty, closure_Iio, closure_Ioi]
-  exact (show (Iic (0 : ℝ) ∩ Ici 0).Nonempty from ⟨0, le_rfl, le_rfl⟩).ne_empty.symm
+  exact (show (Iic (0 : ℝ) ∩ Ici 0).Nonempty from ⟨0, mem_Iic.mpr le_rfl, mem_Ici.mpr le_rfl⟩).ne_empty.symm
 
 abbrev ClosureOfIntersectionCanBeStrictlySmaller := exercise_4_3_6_d
 
@@ -122,7 +122,7 @@ theorem exercise_4_3_14_open :
   refine ⟨Ioo 0 2, Ioo 1 3, isOpen_Ioo, isOpen_Ioo, ?_⟩
   have h₁ : Ioo (0 : ℝ) 2 \ Ioo 1 3 = Ioc 0 1 := by
     ext x
-    rw [mem_sdiff, mem_Ioo, mem_Ioo, mem_Ioc]
+    rw [Set.mem_sdiff, mem_Ioo, mem_Ioo, mem_Ioc]
     constructor
     · rintro ⟨⟨h0, h2⟩, h⟩
       exact ⟨h0, le_of_not_gt fun h1 => h ⟨h1, by linarith⟩⟩
@@ -130,7 +130,7 @@ theorem exercise_4_3_14_open :
       exact ⟨⟨h0, by linarith⟩, fun h => h1.not_gt h.1⟩
   have h₂ : Ioo (1 : ℝ) 3 \ Ioo 0 2 = Ico 2 3 := by
     ext x
-    rw [mem_sdiff, mem_Ioo, mem_Ioo, mem_Ico]
+    rw [Set.mem_sdiff, mem_Ioo, mem_Ioo, mem_Ico]
     constructor
     · rintro ⟨⟨h1, h3⟩, h⟩
       exact ⟨le_of_not_gt fun h2 => h ⟨by linarith, h2⟩, h3⟩

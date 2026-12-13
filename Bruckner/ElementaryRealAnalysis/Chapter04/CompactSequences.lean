@@ -239,7 +239,7 @@ theorem p267_l13 {P : ℝ → ℝ → Prop} {a b : ℝ} (hab : a ≤ b) (hp : P 
     antitone_nat_of_succ_le (fun n => hsub (I n)), fun n => ⟨(I n).property.2, ?_⟩⟩
   change (I n).val.2 - (I n).val.1 = (b - a) / 2 ^ n
   induction n with
-  | zero => simpa only [pow_zero, div_one] using (rfl : b - a = b - a)
+  | zero => simp [I]
   | succ n ih =>
     exact (hlen (I n)).trans (by rw [ih, div_div, pow_succ])
 

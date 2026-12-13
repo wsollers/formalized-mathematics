@@ -115,7 +115,7 @@ theorem exercise_4_5_10_unbounded :
         (show x + 1 < e + 2 by linarith [hx.2.2]))
   · rintro ⟨c, hc, h⟩
     obtain ⟨n, hn⟩ := exists_nat_one_div_lt hc
-    exact hn.not_ge (h n (Nat.cast_nonneg n)).le
+    exact hn.not_ge (h n (show 0 ≤ (n : ℝ) from Nat.cast_nonneg n)).le
 
 abbrev ReciprocalOnClosedRayHasNoUniformPositiveFloor := exercise_4_5_10_unbounded
 

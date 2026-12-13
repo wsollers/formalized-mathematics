@@ -53,7 +53,7 @@ abbrev NowhereLocallyBoundedRealFunction := exercise_4_5_1
 theorem exercise_4_5_2 : ¬ IsSeqCompact (Ici (0 : ℝ)) := by
   intro h
   let u := fun n : ℕ => (n : ℝ) + 1
-  have hu : ∀ n, u n ∈ Ici 0 := fun n => add_nonneg (Nat.cast_nonneg _) zero_le_one
+  have hu : ∀ n, u n ∈ Ici 0 := fun n => mem_Ici.mpr (add_nonneg (Nat.cast_nonneg n) zero_le_one)
   obtain ⟨z, _, φ, hφ, ht⟩ := @h u hu
   have htop : Tendsto u atTop atTop :=
     tendsto_atTop_mono (fun n => le_add_of_nonneg_right zero_le_one)

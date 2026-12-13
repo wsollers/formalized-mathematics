@@ -245,9 +245,9 @@ theorem exercise_4_7_5 {a b : ℝ} (hab : a < b) :
     hc.mpr ⟨Iic r, isClosed_Iic, ?_⟩, ?_, ?_⟩
   · ext x
     constructor
-    · exact fun hx => ⟨hx.1, le_of_lt hx.2⟩
+    · exact fun hx => ⟨hx.1, mem_Iic.mpr (le_of_lt (mem_Iio.mp hx.2))⟩
     · rintro ⟨hx, hle⟩
-      exact ⟨hx, lt_of_le_of_ne hle (fun he => hr (he ▸ hx))⟩
+      exact ⟨hx, mem_Iio.mpr (lt_of_le_of_ne (mem_Iic.mp hle) (fun he => hr (he ▸ hx)))⟩
   · intro h
     obtain ⟨q, hq, _, hqr⟩ := Chapter01.theorem_1_15.exists_between (sub_lt_self r zero_lt_one)
     have hm : q ∈ interior RationalPoints := h.subset_interior_iff.mpr hsub ⟨hq, hqr⟩
@@ -259,7 +259,7 @@ theorem exercise_4_7_5 {a b : ℝ} (hab : a < b) :
       exact Chapter01.theorem_1_15.open_subset_closure_inter isOpen_Iio
     have hcl := closure_minimal hinc h
     rw [closure_Iio] at hcl
-    exact lt_irrefl r (hcl (show r ∈ Iic r from le_rfl)).2
+    exact lt_irrefl r (hcl (show r ∈ Iic r from mem_Iic.mpr le_rfl)).2
 
 abbrev IrrationalCutsClopenOnlyInRationals := @exercise_4_7_5
 

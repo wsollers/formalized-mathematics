@@ -120,7 +120,7 @@ theorem exercise_4_2_1_c :
   refine openWithHoles (isOpen_iUnion fun _ => isOpen_Ioo)
     (by rw [interior_Ici, closure_Ioi]) (countable_range _) ?_ ?_
   · rintro _ ⟨n, rfl⟩
-    exact Nat.cast_nonneg n
+    exact (Nat.cast_nonneg n : 0 ≤ (n : ℝ))
   · ext x
     constructor
     · intro hx

@@ -126,7 +126,7 @@ private theorem rational_in_open (hG : IsOpen G) (hx : x ∈ G) : ∃ q : ℚ, (
 
 /-- Retain just the first visit of the rational list to each component. -/
 theorem p253_l26 (hG : IsOpen G) (hne : G.Nonempty) :
-    ∃ r : ℕ → ℚ, range r = {q | (q : ℝ) ∈ G} ∧
+    ∃ r : ℕ → ℚ, range r = {q : ℚ | (q : ℝ) ∈ G} ∧
       BijOn (fun n => connectedComponentIn G (r n : ℝ))
         {n | ∀ m < n, (r m : ℝ) ∉ connectedComponentIn G (r n : ℝ)}
         (ComponentIntervals G) := by
@@ -141,6 +141,7 @@ theorem p253_l26 (hG : IsOpen G) (hne : G.Nonempty) :
     exact mem_range_self n
   refine ⟨r, hr.symm, fun n _ => ⟨_, mem n, rfl⟩, ?_, ?_⟩
   · intro i hi j hj he
+    dsimp only at he
     rcases lt_trichotomy i j with h | h | h
     · exact (hj i h (he ▸ mem_connectedComponentIn (mem i))).elim
     · exact h

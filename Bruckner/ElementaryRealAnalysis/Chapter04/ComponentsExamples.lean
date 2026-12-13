@@ -105,7 +105,7 @@ theorem theorem_4_15_permutation :
     change (0 : ℝ) < -1 at h
     norm_num at h
   have hd : Disjoint (A false) (A true) :=
-    Set.disjoint_left.mpr fun _ hx hy => (not_lt_of_ge (le_of_lt hy)) hx
+    Set.disjoint_left.mpr fun x hx hy => lt_asymm (show x < 0 from hx) (show 0 < x from hy)
   let G := A false ∪ A true
   have he : ComponentIntervals G = {A false, A true} := by
     refine p254_l16 ?_ (pairwise_pair.mpr fun _ => ⟨hd, hd.symm⟩) (sUnion_pair _ _)

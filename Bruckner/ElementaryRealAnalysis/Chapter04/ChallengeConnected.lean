@@ -20,8 +20,11 @@ theorem exercise_4_7_14_a {ι : Type*} (S : ι → Set ℝ)
     (hS : ∀ i, IsCompact (S i)) (hF : exercise_4_7_14 S) :
     (⋂ i, S i).Nonempty := by
   classical
-  rcases isEmpty_or_nonempty ι with h | ⟨i⟩
-  · exact ⟨0, mem_iInter.mpr fun j => isEmptyElim j⟩
+  by_cases hn : Nonempty ι
+  swap
+  · letI : IsEmpty ι := not_nonempty_iff.mp hn
+    exact ⟨0, mem_iInter.mpr fun j => isEmptyElim j⟩
+  obtain ⟨i⟩ := hn
   have hfinite (F : Finset ι) : (S i ∩ ⋂ j ∈ F, S j).Nonempty := by
     obtain ⟨x, hx⟩ := hF (insert i F)
     rw [mem_iInter₂] at hx
@@ -84,7 +87,7 @@ abbrev ConnectedIffNoDisjointOpenSeparation := exercise_4_7_15_iff
 theorem exercise_4_7_15_a : DisconnectedRealSet (Iio 0 ∪ Ioi 0) := by
   have hn : (-1 : ℝ) < 0 := neg_lt_zero.mpr zero_lt_one
   exact ⟨Iio 0, Ioi 0, isOpen_Iio, isOpen_Ioi, Ioi_disjoint_Iio_same.symm,
-    ⟨-1, Or.inl hn, hn⟩, ⟨1, Or.inr zero_lt_one, zero_lt_one⟩, Subset.rfl⟩
+    ⟨-1, Or.inl hn, hn⟩, ⟨1, Or.inr (mem_Ioi.mpr zero_lt_one), mem_Ioi.mpr zero_lt_one⟩, Subset.rfl⟩
 
 abbrev PuncturedRealLineDisconnected := exercise_4_7_15_a
 
