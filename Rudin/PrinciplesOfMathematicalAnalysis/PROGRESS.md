@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-13. Reviewed Chapter 7 on PDF pages 152–180.
-Verified through 7.15. Sixteen disputed originals from earlier
+Verified through 7.33. Sixteen disputed originals from earlier
 chapters remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 180 (PDF 1–180) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,406 |
+| Verified source declarations | 1,455 |
 | Inventoried disputed source statements | 16 |
-| Total inventoried unverified source entries | 69 (16 disputed, 53 pending) |
-| Direct aliases checked | 1,816 |
-| Verified supporting declarations counted separately | 410 |
-| Chapter 7 verified source / supporting declarations | 28 / 0 |
+| Total inventoried unverified source entries | 42 (16 disputed, 26 pending) |
+| Direct aliases checked | 1,875 |
+| Verified supporting declarations counted separately | 420 |
+| Chapter 7 verified source / supporting declarations | 77 / 10 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
 | Chapter 5 verified source / supporting declarations | 119 / 24 |
 | Chapter 5 disputed printed originals | 2 |
@@ -37,7 +37,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,406 verified entries include definitions, examples, identities, claims,
+1,455 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -380,20 +380,25 @@ reparametrization. No Chapter 6 entries remain pending or disputed.
 
 ## Chapter 7
 
-The 29 reviewed pages cover printed pages 143–171. The initial inventory
-has 33 numbered entries, 13 additional claims and 26 exercises before
+The 29 reviewed pages cover printed pages 143–171. The inventory
+has 33 numbered entries, 14 additional claims and 26 exercises before
 subdivision. The first checkpoint includes the opening counterexamples,
 uniform convergence criteria, limit interchange, Dini's theorem and
 completeness of the space of bounded continuous functions.
 
+The second checkpoint covers uniform integration and differentiation,
+the triangular wave series, selection and equicontinuity, polynomial
+approximation including convolution, and the real and complex
+Stone–Weierstrass theorems. All 26 exercises remain pending.
+
 ## Validation
 
 The Chapter 7 checkpoint passed the coverage checker with external source
-comparison and compiler audit for 1,816 declarations and 3,632 constants
+comparison and compiler audit for 1,875 declarations and 3,750 constants
 including aliases. The last dual-shell build cascade was for Chapter 6.
 Compiler dependencies are confined to propext, Classical.choice and Quot.sound.
 
 ## Next source position and remaining work
 
-The next source position is 7.16, PDF 160 / printed 151.
+The next source position is Exercise 1, PDF 174 / printed 165.
 The PDF and OCR remain outside Git.

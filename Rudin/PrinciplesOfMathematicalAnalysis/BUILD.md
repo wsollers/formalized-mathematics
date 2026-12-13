@@ -105,3 +105,8 @@ InfiniteLength and Reparametrization cover 18–19.
 
 Chapter 7 uses `Chapter07/build.ps1` and `Chapter07/build.sh`. Pointwise,
 Spikes, Uniform and Continuity cover 7.1–7.15.
+
+Integration, DerivativeLimit and TriangleWave cover 7.16–7.18. Selection,
+Sines, MovingPeak and Ascoli cover 7.19–7.25. Polynomials, Kernel,
+Convolution, Algebras, PolynomialAlgebra, RealStone and ComplexStone
+cover 7.26–7.33.

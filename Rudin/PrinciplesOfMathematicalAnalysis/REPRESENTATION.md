@@ -741,3 +741,23 @@ and the empty domain. The interchange theorem uses any nontrivial
 filter containing the domain, including the punctured neighborhood at
 an accumulation point. BoundedContinuousFunction supplies the supremum
 metric, its topology and completeness.
+
+Chapter 6 provides real and complex Stieltjes integrals throughout 7.16.
+Relative derivatives include endpoints. The triangular wave is the norm
+on the additive circle of period two. For 7.20 the separate Lebesgue
+argument uses Mathlib interval integrals and dominated convergence.
+Countable selection uses sequential compactness of a countable product
+of compact balls. Metric equicontinuity in the book is uniform
+equicontinuity in Mathlib.
+
+The polynomial theorem uses Mathlib approximation for each component.
+The separate convolution construction treats the reduced zero-extended
+case, normalizes the kernel by the ordinary Chapter 6 integral and
+represents each translated moment by a polynomial. Arbitrary bounded
+function spaces can use a discrete domain for bounded continuous maps.
+The algebra predicate allows an empty family. Nonempty families have
+a nonunital subalgebra structure. On compact spaces the real proof uses
+polynomials vanishing at zero and Mathlib's lattice density theorem.
+The one-point and uniform approximation statements are consequences
+of that density result. The complex reduction uses the real-valued
+members of the algebra and continuous inclusion into complex maps.

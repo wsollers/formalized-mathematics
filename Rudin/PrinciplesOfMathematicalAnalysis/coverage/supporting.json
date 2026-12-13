@@ -5318,5 +5318,140 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter06/InfiniteLength.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter06.ChordBelowPolygonalLength",
     "purpose": "Chord Below Polygonal Length. Formal statement: theorem helper_chord_lower (γ : ℝ → ℂ) (a b : ℝ) (P : List ℝ) : ‖γ b-γ a‖ ≤ PolygonalLength γ a b P"
+  },
+  {
+    "id": "support.ch07.helper_increment",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P156L036.theorem_7_8"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_increment",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/DerivativeLimit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.UniformIncrementEstimate",
+    "purpose": "Uniform Increment Estimate. Formal statement: theorem helper_increment (D : ∀ n t, t ∈ Icc a b → HasDerivWithinAt (u n) (v n t) (Icc a b) t) (T : TendstoUniformlyOn v g atTop (Icc a b)) {ε : ℝ} (he : 0 < ε) : ∃ N : ℕ, ∀ n ≥ N, ∀ m ≥ N, ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, ‖u n y-u m y-(u n x-u m x)‖ ≤ ε*‖y-x‖"
+  },
+  {
+    "id": "support.ch07.helper_half_step",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P163L003.theorem_7_18_period",
+      "P163L003.theorem_7_18_bounds",
+      "P163L003.theorem_7_18_abs",
+      "P163L003.theorem_7_18_wave"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_half_step",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/TriangleWave.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.TriangleWaveHalfStep",
+    "purpose": "Triangle Wave Half Step. Formal statement: theorem helper_half_step (z : ℝ) : ∃ e : ℝ, |e| = 1/2 ∧ |TriangleWave (z+e)-TriangleWave z| = 1/2"
+  },
+  {
+    "id": "support.ch07.helper_wave_term",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P163L003.theorem_7_18_wave"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_wave_term",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/TriangleWave.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.WaveTerm",
+    "purpose": "Wave Term. Formal statement: def helper_wave_term (n : ℕ) (t : ℝ) := (3/4:ℝ)^n*TriangleWave (4^n*t)"
+  },
+  {
+    "id": "support.ch07.helper_wave_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P163L003.theorem_7_18_bounds",
+      "support.ch07.helper_wave_term"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_wave_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/TriangleWave.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.WaveSeriesSummable",
+    "purpose": "Wave Series Summable. Formal statement: theorem helper_wave_sum (x : ℝ) : Summable (fun n => WaveTerm n x)"
+  },
+  {
+    "id": "support.ch07.helper_wave_increment",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P163L003.theorem_7_18_lipschitz",
+      "support.ch07.helper_wave_term"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_wave_increment",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/TriangleWave.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.WaveTermIncrementBound",
+    "purpose": "Wave Term Increment Bound. Formal statement: theorem helper_wave_increment (x h : ℝ) (n : ℕ) : |WaveTerm n (x+h)-WaveTerm n x| ≤ 3^n*|h|"
+  },
+  {
+    "id": "support.ch07.helper_wave_step",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P163L003.theorem_7_18_period",
+      "support.ch07.helper_half_step",
+      "support.ch07.helper_wave_term",
+      "support.ch07.helper_wave_sum",
+      "support.ch07.helper_wave_increment"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_wave_step",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/TriangleWave.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.WaveSeriesLargeDifferenceQuotients",
+    "purpose": "Wave Series Large Difference Quotients. Formal statement: theorem helper_wave_step (x : ℝ) (m : ℕ) : ∃ h : ℝ, |h| = (1/2)*(1/4:ℝ)^m ∧ (3^m+1)/2*|h| ≤ |(∑' n, WaveTerm n (x+h)) - ∑' n, WaveTerm n x|"
+  },
+  {
+    "id": "support.ch07.helper_translated_moment",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P137L005.theorem_6_12_scale",
+      "support.ch06.helper_sub_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_translated_moment",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Convolution.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.TranslatedMomentPolynomial",
+    "purpose": "Translated Moment Polynomial. Formal statement: theorem helper_translated_moment (n : ℕ) (g : ℝ → ℝ) (G : Continuous g) : ∃ p : Polynomial ℝ, ∀ x : ℝ, p.eval x = RiemannIntegral (fun t => g t*(t-x)^n) 0 1"
+  },
+  {
+    "id": "support.ch07.helper_kernel_polynomial",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P137L005.theorem_6_12",
+      "support.ch07.helper_translated_moment"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_kernel_polynomial",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Convolution.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.PolynomialConvolutionOnUnitInterval",
+    "purpose": "Polynomial Convolution On Unit Interval. Formal statement: theorem helper_kernel_polynomial (g : ℝ → ℝ) (G : Continuous g) (q : Polynomial ℝ) : ∃ p : Polynomial ℝ, ∀ x : ℝ, p.eval x = RiemannIntegral (fun t => g t*q.eval (t-x)) 0 1"
+  },
+  {
+    "id": "support.ch07.helper_translate_kernel",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P134L038.theorem_6_8",
+      "P137L005.theorem_6_12_c",
+      "P141L048.theorem_6_19_ordinary",
+      "support.ch06.helper_constant",
+      "support.ch06.helper_zero_samples"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_translate_kernel",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Convolution.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.ShiftSupportedConvolution",
+    "purpose": "Shift Supported Convolution. Formal statement: theorem helper_translate_kernel {g Q : ℝ → ℝ} (G : Continuous g) (C : Continuous Q) (Z : ∀ t, t ≤ 0 ∨ 1 ≤ t → g t = 0) (hx : x ∈ Icc (0:ℝ) 1) : RiemannIntegral (fun t => g (x+t)*Q t) (-1) 1 = RiemannIntegral (fun t => g t*Q (t-x)) 0 1"
+  },
+  {
+    "id": "support.ch07.helper_eval_zero",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.helper_eval_zero",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/RealStone.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.PolynomialWithoutConstantTerm",
+    "purpose": "Polynomial Without Constant Term. Formal statement: theorem helper_eval_zero {f : C(X,ℝ)} (H : f ∈ A) (p : Polynomial ℝ) : ∃ g ∈ A, ∀ x, g x = p.eval (f x)-p.eval 0"
   }
 ]

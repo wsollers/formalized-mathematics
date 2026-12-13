@@ -5804,7 +5804,8 @@
       "P160L030.theorem_7_16",
       "P159L038.definition_7_14_norm",
       "P159L038.definition_7_14_convergence",
-      "P159L038.definition_7_14_compact"
+      "P159L038.definition_7_14_compact",
+      "P160L030.theorem_7_16_real"
     ],
     "excluded_ids": [
       "P160L001",
@@ -5837,7 +5838,8 @@
     "item_ids": [
       "P160L030.theorem_7_16",
       "P161L014.integral_series",
-      "P161L030.theorem_7_17"
+      "P161L030.theorem_7_17",
+      "P160L030.theorem_7_16_real"
     ],
     "excluded_ids": [
       "P161L001",
@@ -5906,7 +5908,13 @@
     "source_text_sha256": "af0fb93f84d777b07e5704bdc561f6c4728cd69c231a386f4d5c7d1f4f15ef0c",
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
-      "P163L003.theorem_7_18"
+      "P163L003.theorem_7_18",
+      "P163L003.theorem_7_18_wave",
+      "P163L003.theorem_7_18_period",
+      "P163L003.theorem_7_18_bounds",
+      "P163L003.theorem_7_18_abs",
+      "P163L003.theorem_7_18_lipschitz",
+      "P163L003.theorem_7_18_continuous"
     ],
     "excluded_ids": [
       "P163L001",
@@ -5936,7 +5944,9 @@
     "item_ids": [
       "P164L003.definition_7_19",
       "P164L015.countable_restriction",
-      "P164L028.example_7_20"
+      "P164L028.example_7_20",
+      "P164L003.definition_7_19_uniform",
+      "P164L028.example_7_20_integral"
     ],
     "excluded_ids": [
       "P164L001",
@@ -5967,7 +5977,10 @@
       "P165L003.uniform_boundedness",
       "P165L010.example_7_21",
       "P165L029.definition_7_22",
-      "P165L047.theorem_7_23"
+      "P165L047.theorem_7_23",
+      "P165L010.example_7_21_peak",
+      "P165L029.definition_7_22_single",
+      "P165L029.definition_7_22_peak"
     ],
     "excluded_ids": [
       "P165L001",
@@ -6027,7 +6040,8 @@
     "source_text_sha256": "f384e1918549af68fe1ea10a5a0f880ba99d62297dfe5766bd98bb24a6201b8b",
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
-      "P167L003.theorem_7_25"
+      "P167L003.theorem_7_25",
+      "P167L003.theorem_7_25_bound"
     ],
     "excluded_ids": [
       "P167L001",
@@ -6062,7 +6076,9 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P168L005.theorem_7_26",
-      "P168L028.approximation_kernel"
+      "P168L028.approximation_kernel",
+      "P168L005.theorem_7_26_real",
+      "P168L005.theorem_7_26_decay"
     ],
     "excluded_ids": [
       "P168L001",
@@ -6092,7 +6108,10 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims. All entries remain pending until their complete Lean statements and proofs are audited.",
     "item_ids": [
       "P168L005.theorem_7_26",
-      "P168L028.approximation_kernel"
+      "P168L028.approximation_kernel",
+      "P169L013.kernel_convolution",
+      "P168L005.theorem_7_26_real",
+      "P168L005.theorem_7_26_decay"
     ],
     "excluded_ids": [
       "P169L001",
@@ -6121,7 +6140,10 @@
       "P168L028.approximation_kernel",
       "P170L006.theorem_7_27",
       "P170L024.definition_7_28",
-      "P170L041.theorem_7_29"
+      "P170L041.theorem_7_29",
+      "P170L024.definition_7_28_nonempty",
+      "P170L024.definition_7_28_polynomials",
+      "P170L024.definition_7_28_closure"
     ],
     "excluded_ids": [
       "P170L001",
@@ -6152,7 +6174,10 @@
       "P171L003.definition_7_30",
       "P171L016.theorem_7_31",
       "P171L038.theorem_7_32",
-      "P171L044.lattice_abs"
+      "P171L044.lattice_abs",
+      "P171L003.definition_7_30_nonvanishing",
+      "P171L003.definition_7_30_even",
+      "P171L003.definition_7_30_polynomials"
     ],
     "excluded_ids": [
       "P171L001",
