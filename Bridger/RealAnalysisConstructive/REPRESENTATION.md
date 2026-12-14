@@ -234,3 +234,54 @@ The namespace is `Bridger.RealAnalysisConstructive.Chapter04`.
   negation of the conjecture is a separate external comparison. Exact sign
   information at the midpoint and the weaker information from a supplied
   zero are separate reductions.
+
+## Chapter 5
+
+The namespace is `Bridger.RealAnalysisConstructive.Chapter05`.
+
+- A partition has nodes `0,…,n` with repetitions permitted. Term `i`
+  uses the closed cell from node `i` to node `i+1`, so a sum over
+  `Finset.range n` matches the book's terms `1,…,n`. `Strip` records the
+  two rectangle sums together. `p184_l28` converts in both directions;
+  the comparison by total cell count allows an empty remainder at a
+  repeated endpoint. Each side keeps its own widths.
+- `IntegralNumber` applies the rational overspread completion of Chapter 2
+  to this coherent, fine family. `area` uses the minimum endpoint for
+  orientation. Its total helper `direct` returns zero outside the fine
+  case; this is **not** an existence convention. For an ordered uniform
+  segment `p185_l78` gives the value of the presentation. Monotone data
+  give a separate fineness argument without assuming continuity.
+- With a Chapter 4 scale `D`, use `α = ε/(2(b−a+1))` and one plus the
+  floor of `(b−a)/D(α)` cells. `leftApprox` and `p187_l18` give a
+  specific tagged approximation with strict error below ε. Arbitrary
+  admissible tags have the stated weak bound. These are mathematical
+  witness guarantees over the real model, not a claim that exact order,
+  choice or floor on real inputs is executable.
+- `areaEq` derives agreement with `intervalIntegral` on continuous compact
+  segments by checking both laws and using uniqueness. External integration,
+  differentiation and summability facts enter through such comparisons,
+  not as the definition of the completed integral. In the average exercise
+  use the value at the point when the interval has length zero.
+- `LocalUC` concerns all closed subsegments. The strict cutoff predicates
+  restrict to the indicated domain; filter limits `Upper`, `Lower`, `Ends`
+  and `Starts` describe values, with local regularity supplied separately.
+  `CutoffPanels` completes oscillation-controlled enclosures to a number.
+  `Diverges` means escape to an infinity. `Whole`, `InteriorSingularity`
+  and `OpenRay` require both limits independently, not principal values.
+  Gamma and Laplace are value relations. Gamma uses a positive parameter;
+  the Laplace guarantee requires regularity near zero as well as tail control.
+- The integral test is stated with the book's full real domain and
+  separately on the nonnegative ray. `p198_l63` compares the strict
+  finite-block criterion in Chapter 3 with the cutoff criterion here.
+- `RiemannValue` records a partition and the sum of its proper or
+  improper cell values. The series variants use ordered prefix limits,
+  with `𝓝 b` for a finite bound or `atTop`/`atBot` for an infinite one.
+  For piecewise uniform data use adjacent intervals with disjoint interiors.
+  Clip both requested endpoints to each piece, integrate its own closed
+  extension and add the oriented values. On a strict partition the sum
+  is independent of the closed extensions chosen, and for the entire
+  segment no clipping is needed. The Jump formulas agree with
+  Chapter 4's branch data on the interiors; no choice of a shared value
+  at a jump is needed for the primitive.
+
+Lean was not run and the proofs remain unverified.

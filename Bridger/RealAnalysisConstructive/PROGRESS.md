@@ -12,11 +12,12 @@ counts, not counts of independent errors or computer-checked theorems.
 | Chapter 2, PDF 86–115, §§2.0–2.4 | 268 | 16 | 20 |
 | Chapter 3, PDF 116–154, §§3.1–3.3 and Appendices I–II | 332 | 16 | 36 |
 | Chapter 4, PDF 156–181, §§4.1–4.2 and Appendices I–III | 312 | 17 | 29 |
-| Cumulative | 1,451 | 106 | 94 |
+| Chapter 5, PDF 182–201, §§5.1–5.3 | 245 | 12 | 24 |
+| Cumulative | 1,696 | 118 | 118 |
 
-**Paused after Chapter 4.** The visual and textual review ends at PDF 181,
-printed page 164. The next location, only if requested, is Chapter 5,
-PDF 182, printed page 165. `coverage/manifest.json` records proof scripts
+**Paused after Chapter 5.** The visual and textual review ends at PDF 201,
+printed page 184. The next location, only if requested, is Chapter 6,
+PDF 202, printed page 185. `coverage/manifest.json` records proof scripts
 and new definitions as `implemented`, direct reuse as `referenced`, and
 unresolved readings as `open`.
 
@@ -135,5 +136,40 @@ separate obstructions, comparisons or corrected statements.
 
 Appendix III gives finite-precision evaluation, conditional zero locations
 and decision reductions, not a solution of Goldbach's conjecture.
+
+## Chapter 5
+
+PDF 182–201 (printed 165–184) covers the three sections, their 7, 5 and
+18 exercises, the optional partition comparison and the final Jump project.
+There are 281 new records, bringing the book to 1,932.
+
+| Scope | Implemented | Referenced | Open |
+|---|---:|---:|---:|
+| §5.1, PDF 182–189 | 79 | 2 | 6 |
+| §5.2, PDF 189–193 | 31 | 0 | 6 |
+| §5.3, PDF 193–201 | 135 | 10 | 12 |
+
+The 24 open records concern original readings. Each has an obstruction
+and a separate correction linked in `coverage/issues.json`:
+
+- §5.1: strict width with the uninflated divisor, mismatched partition
+  widths, an exhausted side in the induction, the tail underbrace count,
+  unrestricted endpoints for Fermat's mesh, and missing normalization
+  in the second Mercer estimate.
+- §5.2: singleton exceptions to positivity and rigidity, missing regularity
+  of the middle function, strict error and division by length at zero
+  length, and calling an unscaled sample average a tagged sum.
+- §5.3, PDF 193–198: an unbounded interval for the primitive, zero bound
+  in the modulus, three consequences of the denominator in Example 5.3.3
+  (extension, finite formula and endpoint limit), the cubic pole in
+  Example 5.3.21, and missing whole-line regularity in Corollary 5.3.23(2).
+- §5.3 exercises: starts outside the given ray (7), the impossible
+  nonlimit example under global uniformity (8a), the cosine pole at zero
+  (10), tail growth alone in the Laplace question (13a), and ordinary
+  powers of negative inputs in 15. The last also has a separate result
+  using Mathlib's total real-power convention.
+
+No additional proof was intentionally left unfinished. These counts
+describe a source pass, not a successful compilation.
 
 Lean was not run and the proofs remain unverified.
