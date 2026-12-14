@@ -1,9 +1,10 @@
 # Representation — Mathematical Analysis I
 
 Use the edition and page table in [SOURCE.md](SOURCE.md). Chapter 1 covers
-PDF 22–55, printed 1–34. Its namespace is
-`Zoerich.MathematicalAnalysis1.Chapter01`. The folder spelling differs from
-the printed name Zorich.
+PDF 22–55, printed 1–34, and Chapter 2 covers PDF 56–99, printed 35–78.
+The namespaces are `Zoerich.MathematicalAnalysis1.Chapter01` and
+`Zoerich.MathematicalAnalysis1.Chapter02`. The folder spelling differs
+from the printed name Zorich.
 
 ## Reading the inventory
 
@@ -91,3 +92,89 @@ of a successor give cancellation without using foundation, replacement,
 cardinality or choice. The cardinal computations in 3(b) are separate.
 The disjoint-family selection construction uses ambient choice; it is
 not a proof of the independence assertion on PDF 50.
+
+## Chapter 2
+
+**The real axioms.** `definition_2_1_1 K` asks for separation of two
+nonempty ordered subsets of a linearly ordered field. The arithmetic and
+order laws are properties, not new logical assumptions. In `Models` an
+instance of conditional completeness is constructed from separation,
+using zero only for otherwise unspecified extrema. The cut maps then
+give categoricity. `Notes` distinguishes existence of the ambient real
+model from an internal construction from the Chapter 1 set principles.
+The two displayed extremum tests require independent approximation
+clauses: nesting them under membership would admit every candidate for
+the empty set. For `[0,1)` clip a midpoint witness at zero when necessary.
+
+**Numbers and coordinates.** `Numbers` takes the intersection of all
+successor-closed subsets containing one and identifies it with the image
+of `n ↦ n + 1` from `ℕ`. Closure alone allows the empty set. Integer and
+rational representatives are cast into `ℝ`; division as a fraction
+requires a nonzero denominator. Arbitrary equal fractions have equal
+cross products; integral scaling follows from primitivity of the first
+pair. The rational enumeration uses a least positive denominator.
+The square-root perturbation uses the identity `3st = 2 − s²`.
+Coordinates are affine; monotone additive calibration gives uniqueness,
+whereas additive translations alone allow a rational-linear shear.
+An interval neighborhood is itself an open interval, not an arbitrary
+superset of one. Common weak signs include zero in the equality cases.
+
+**Errors and notation.** An error pair stores `none` at a zero measured
+denominator. Measured quantities in the table are exact decimal inputs
+for checking the quoted bounds, not physical assertions. The corrected
+product bound uses both errors and the quotient bound keeps its divisor
+correction. In `Positional` the order is the integer `p` for the half-open
+cell `[q^p,q^(p+1))`. This part works for real `q > 1`; digit alphabets
+use integral `q ≥ 2`. Divide by `q^(p+1)` before `Real.digits`, so index
+zero carries rank `p`. A regular word has nonmaximal digits arbitrarily
+far out. Requiring a nonzero first digit makes the order unique for
+positive inputs. Zero has its own stream and negative inputs use a sign.
+Thirds exhibit an unresolved carry under truncation, both for addition
+and multiplication. In the cut model put rational equality on the lower
+side; the upper class must have no least element.
+
+**Problems in §2.2.** `InductionProblems` uses binary trees for brackets,
+finite Euclidean division chains, prime descent, periodic residues and
+the Liouville series. The binomial theorem uses Mathlib's induction
+via Pascal's recurrence. `OrderProblems` states extrema comparisons
+only when the relevant bounds exist. `Models` records the leading-sign
+orders by strict positive cones, with `p089_l45` giving the comparison
+rule. The element `X` exceeds every natural cast in the rational-function
+field. The quadratic comparison uses unique rational coefficient pairs.
+
+`Computation` reports nonzero binary magnitudes; the sign is independent
+and the stored exponent is `p + 1`. The senary operation in 26(d) is
+computed as both addition and multiplication. Balanced ternary may
+require another position. The balance model uses equal-sized pans,
+with light and heavy interchanging the two tip results. Three weighings
+distinguish thirteen identities if the last, unweighed coin needs no
+sign determination, or twelve with signs. After the first weighing,
+two outcomes remain to be recorded, with nine possible traces; the
+last pan placement can depend on the preceding answer. Telephone numbers
+are seven positions including leading zeros. Whole-rank counts use
+natural division; the real-exponent efficiency graph is separate.
+
+**Completeness.** Index zero is the first interval, hence the number of
+bisections. `CC` concerns inhabited closed intervals, `HB` uses indexed
+open interval families and `BW` uses infinite intersection with every
+interval about a point. The latter test is compared with `AccPt` and
+punctured neighborhoods. `Completeness` proves equivalences over a
+generic ordered field: finite covers yield limit points, limit points
+force Archimedes and nested intersection, and Archimedean bisection
+recovers separation. The rational square cut rules out all three
+principles for `ℚ`.
+
+**Cardinality.** The book's countable is denumerable; `Set.Countable`
+means at most countable. Subtract one from each coordinate and the
+output in the triangular pairing. The direct interval maps normalize
+affinely, using the Chapter 1 displacement when endpoints must move.
+Exercise 6 uses one finite index set for both displayed index letters.
+For the Cantor construction, `digitStage false` permits either ternary
+expansion and gives closed thirds, while `digitStage true` uses the
+regular fractional expansion and gives half-open thirds. In particular
+one third and one distinguish the two readings. Both infinite subsets
+have continuum size; the binary comparison counts values rather than
+assuming unrestricted binary representations are unique.
+
+The inventory records scripts and source references, not checked proofs.
+**Lean was not run and the proofs remain unverified.**
