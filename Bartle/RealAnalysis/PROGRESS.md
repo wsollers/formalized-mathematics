@@ -9,9 +9,11 @@ and `open` counts original statements not established as written. The
 |---|---|---:|---:|---:|
 | 1 | PDF 13–33 (printed 1–21), §§1.1–1.3; hints PDF 371–372 | 221 | 15 | 7 |
 | 2 | PDF 34–63 (printed 22–51), §§2.1–2.5; hints PDF 372–374 | 367 | 15 | 4 |
-| **Total** | **629 source records** | **588** | **30** | **11** |
+| 3 | PDF 64–107 (printed 52–95), §§3.1–3.7; hints PDF 374–377 | 435 | 12 | 16 |
+| **Total** | **1,092 source records** | **1,023** | **42** | **27** |
 
-Next: Chapter 3, PDF 64 (printed 52).
+**Paused after Chapter 3.** If resumed, the next location is Chapter 4,
+PDF 108 (printed 96).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -39,6 +41,30 @@ obstructions and corrected statements:
 - Exercise 2.5.14: a trailing zero changes length but not the finite sum.
 - Hint to Exercise 2.4.14: the decrement inequalities give an upper bound
   for the cut, not a member. The exercise itself uses the corrected step.
+
+Chapter 3 adds 463 records. The seven sections contain respectively 17,
+23, 17, 16, 14, 10 and 15 exercises (112 in all), including subparts.
+The review includes the two subsequence constructions, numerical estimates,
+ordered series and selected hints. Each of the sixteen additional
+[open readings](coverage/issues.json) has an obstruction and a separate
+correction. These are issues with the literal statements or proof steps,
+not omissions of the surrounding exercises:
+
+- §3.1: a shifted cutoff can be nonpositive; the factorial hint has
+  equality at four.
+- §3.2: a principal root at zero is nonnegative, not strictly positive.
+- §3.3: the first dyadic harmonic lower bound, the upper bound in the
+  doubling-block hint and the first Euler lower bound allow equality.
+  The quoted harmonic workload is not necessary to exceed 50.
+- §3.4: weak increase allows peaks; closed halves need not partition
+  later labels; the least-index bisection does not select every odd label.
+- §3.5: the last harmonic summand attains its lower bound. The sixth
+  cubic increment is larger than quoted; the seventh iterate independently
+  supplies the sharper bound on the sixth error.
+- §3.6: squaring the root threshold in the hint requires a nonnegative
+  threshold.
+- §3.7: the first dyadic block and first quadratic comparison give
+  equality. The factorial ratio estimate starts at five, not four.
 
 This is a source and proof-text pass only. **Lean was not run and the
 proofs remain unverified.**

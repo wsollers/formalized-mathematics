@@ -72,6 +72,51 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
   magnitude. Four-decimal accuracy means a uniform absolute truncation
   error at most half of `10⁻⁴`, not a guarantee of identical rounding.
 
+## Chapter 3
+
+- `definition_3_1_1` uses `ℕ+ → ℝ`. For calculations `SeqR` extends the
+  labels to `ℕ` (`p065_l17`); zero is padding, not the first term. Bounds
+  and recurrences use positive labels. `Lim` is `Filter.Tendsto` at
+  `atTop` into a neighborhood. `definition_3_1_3` gives the positive
+  epsilon cutoff; `p068_l87` covers the strict version. For 0.8ⁿ below
+  0.01, 21 is sharp; both 25 and the conservative 400 suffice. A zero
+  denominator is not a defined book quotient, even though Lean division
+  is total. In quotient limits with nonzero limiting denominator, only the
+  eventual values matter.
+- Monotonicity is weak on `Ici 1`. `upper` and `lower` take suprema and
+  infima of tail images, not of the prefix. A subsequence uses `StrictMono`
+  on natural indices and agrees on positive labels. A positive selection
+  can take label zero to zero. The nested-interval proof starts its
+  auxiliary boxes at depth zero, selects index one and then uses least
+  later hits. The signed-reciprocal example uses the initial interval
+  [−1,1]. Prefer the left closed half when both recur. The odd labels
+  alone work for convergence but not for this least-hit construction.
+  The periodic sine bands use period counter `k` starting at zero:
+  `bandIndex d k` is the least integer in band `k+1`, with displacement
+  `d = 0` for the upper band and `d = π` for the lower one.
+- `CauchySeq` is related to both common-cutoff conventions. A contraction
+  constant `r` is explicit in `definition_3_5_7`; `p096_l23` quantifies
+  over it. Heron iterates and the two cubic examples count the seed as
+  term one. Decimal accuracy is stated with rational error bounds; the
+  cubic calculation distinguishes an increment, an estimated limit error
+  and the actual error. `Real.exp 1` is the limit of the Euler sequence.
+  Its binomial terms are also written as products indexed from zero;
+  the initial factor is one. Termwise comparison and the geometric
+  majorant apply for positive sequence labels.
+  The factorial-prefix and simultaneous polynomial approximation arguments
+  address irrationality and transcendence separately.
+- `atTop` and `atBot` in the codomain express the two directions of
+  proper divergence. For series, `ps x n` sums labels 1 through `n`;
+  `p101_l53 k` handles other starting labels including zero. `ordered`
+  means existence of a finite limit of these partial sums. `sumsTo`
+  specifies it. Neither demands absolute convergence. `orderedNonneg`
+  gives the `Summable` bridge for nonnegative terms; alternating sums use
+  the order of the terms. Zero deletion includes the finite remainder
+  case. Logarithmic series are considered on tails where all logarithms
+  in the denominator are defined and positive. Any earlier values from
+  totalized operations are immaterial by Exercise 3.7.2. Condensation
+  uses two finite block bounds, then the eventual version for log tails.
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
@@ -90,6 +135,16 @@ record. Repeated conclusions are counted once.
 | 2.4 | 373 | 1 → 64–66; 2 → 67; 4(a) → 68–70 |
 | 2.4 | 374 | 4(a) continued → 12–13; 5 → 15–18; 7 → 20–21; 9(a,b) → 23; 11 → 25–29; 13 → 31; 14 → 33–35; 17 → 37–38 |
 | 2.5 | 374 | 2 → 49; 4 → 50; 5 → 52–53; 8 → 55; 10 → 57–61; 12 → 63; 13 → 64; 16 → 65; 17 → 66 |
+| 3.1 | 374 | 1(a,c) → 76; 3(a,c) → 77; 5(a,c) → 79–81; 6(a–d) → 83–84 |
+| 3.1 | 375 | 9 → 3; 11 → 4; 13 → 5–6; 15 → 7 |
+| 3.2 | 375 | 1(a,c) → 9; 3 → 10; 6 → 11; 8 → 12; 9 → 13; 11 → 14; 13 → 15; 15 → 16; 18 → 17; 20 → 18; 21 → 19; 22 → 20; 23 → 21 |
+| 3.3 | 375 | 1 → 23; 2–4 → 24; 5 → 25; 7 → 26; 10 → 27; 11 → 28–29; 13 → 30; 14 → 31; 15 → 32; 16 → 33; 17 → 34 |
+| 3.4 | 375 | 1 → 42; 3 → 43; 7 → 44 |
+| 3.4 | 376 | 8 → 3; 12 → 5–6; 13 → 8; 14 → 10–13 |
+| 3.5 | 376 | 1 → 17; 3(a,c) → 19–25; 5 → 33; 8 → 35–36; 10, 12 → 38; 13 → 40; 14 → 42 |
+| 3.6 | 376 | 1 → 46; 3 → 49; 4(a,c) → 51; 8(a,c) → 53–54; 9(a) → 58–59 |
+| 3.7 | 376 | 1 → 63; 3(a) → 64; 6(a,b) → 66–68; 7 → 70–71; 9 → 72; 11 → 73; 12 → 75–77; 14(a) → 79–80 |
+| 3.7 | 377 | 15(a) → 3–4 |
 
 The repeated set in the last sentence of the hint to 1.1.2 adds only a
 reflexive equality; `theorem_1_1_4_b` proves both intended inclusions.
