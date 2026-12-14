@@ -37,3 +37,16 @@ import Tao.Analysis1.Chapter04.Interspersing
 import Tao.Analysis1.Chapter04.Descent
 import Tao.Analysis1.Chapter04.Gaps
 import Tao.Analysis1.Chapter04.Decimals
+import Tao.Analysis1.Chapter05.Sequences
+import Tao.Analysis1.Chapter05.ExponentialSums
+import Tao.Analysis1.Chapter05.Pi
+import Tao.Analysis1.Chapter05.Equivalence
+import Tao.Analysis1.Chapter05.Construction
+import Tao.Analysis1.Chapter05.Reciprocals
+import Tao.Analysis1.Chapter05.Order
+import Tao.Analysis1.Chapter05.Bounds
+import Tao.Analysis1.Chapter05.Supremum
+import Tao.Analysis1.Chapter05.Cuts
+import Tao.Analysis1.Chapter05.Roots
+import Tao.Analysis1.Chapter05.RationalPowers
+import Tao.Analysis1.Chapter05.Bridges

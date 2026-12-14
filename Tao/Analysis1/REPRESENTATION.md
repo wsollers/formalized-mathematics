@@ -125,3 +125,43 @@ source-labelled declaration; helpers and aliases do not add records.
   list starts at `n = 1`. Natural integer square roots give the digits.
   Approximation, the Cauchy bounds and the obstruction to a rational
   limit are expressed with rational tolerances only.
+
+## Chapter 5
+
+- `FromIndex m` uses all integer labels at least `m`. `SequenceLabels m`
+  identifies offset `i : ℕ` with `m + i`. For example, `harmonic i` is
+  `1/(i+1)` and `decimal i` is the Chapter 4 truncation at `i+1` places.
+  The nines stream that starts with zero and the one starting at 0.9
+  differ by one shift. Rational tolerances are positive and inequalities
+  weak. A tail cutoff depends on the tolerance, not on the indices tested.
+- `RationalCauchy` is equivalent both to `IsCauSeq abs` and to the metric
+  `CauchySeq` predicate. `Rep` is `CauSeq ℚ abs`. Mathlib constructs `ℝ`
+  from this rational completion: `FormalLimit` is `Real.mk`, not a choice
+  of an analytic limit. `SameClass` identifies equality with `Equivalent`
+  on representatives. `FormalLimitConverges` then proves actual convergence
+  of the embedded terms. The full uniform-space comparison is in `Bridges`.
+- The reciprocal operation first replaces finitely many entries of a
+  representative of a nonzero class to get a uniform absolute gap. The
+  inverse estimate and two evaluations of a triple product give existence
+  and independence. Signed gaps on **some** representative correspond
+  to strict signs; for an arbitrary representative of a nonzero class the
+  corresponding bound is eventual. Pointwise weak order passes to classes,
+  but strict order can collapse to equality.
+- At resolution `n ≥ 1`, choose the first integer `m` with `m/n` an upper
+  bound, by natural well-ordering from a known lower grid point. The upper
+  and preceding grid streams represent the same class. This gives the real
+  `IsLUB` before comparison with `sSup`. `ExtendedSup` uses `EReal` for
+  the empty and unbounded cases. Reflection gives the dual `IsGLB` result.
+- `RootOf` uses the constructed least upper bound on a nonnegative cut
+  with positive degree. A two-sided power estimate proves its defining
+  equation. The root is strictly positive exactly for a positive radicand.
+  `FractionPower` allows any integer numerator and any positive natural
+  denominator on a **positive** base. Clearing denominators proves
+  independence and the rational laws. Comparison with `Real.sqrt` and
+  real exponentiation follows these proofs, not the reverse.
+- The independent opening asides use the pinned Lindemann–Weierstrass
+  **estimate**, not an assumed transcendence theorem. Gaussian-integer
+  evaluations handle the cosine example. For π, conjugate subset sums
+  preserve multiplicity, and Galois invariance and denominator clearing
+  give the integral obstruction. These scripts are separate from the
+  rational construction. **Lean was not run and the proofs remain unverified.**

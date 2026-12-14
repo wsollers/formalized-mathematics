@@ -11,9 +11,10 @@ source records, not distinct problems or independent errors.
 | 2 | PDF 30–49, §§2.1–2.3, Exercises 2.2.1–2.2.6 and 2.3.1–2.3.5 | 155 | 3 | 0 |
 | 3 | PDF 50–90, §§3.1–3.6, including all exercises and additional challenges | 305 | 10 | 3 |
 | 4 | PDF 91–110, §§4.1–4.4, including all 22 exercises and their subparts | 238 | 7 | 2 |
-| **Total** | **799 source records** | **767** | **21** | **11** |
+| 5 | PDF 111–142, opening and §§5.1–5.6, including all 24 exercises and their subparts | 277 | 9 | 7 |
+| **Total** | **1092 source records** | **1044** | **30** | **18** |
 
-Paused after Chapter 4. Next, if requested: Chapter 5, PDF 111 (printed 94).
+Paused after Chapter 5. Next, only if requested: Chapter 6, PDF 143 (printed 126).
 
 Chapter 1 distinguishes an exceptional integral slice and a local power
 limit from unrestricted readings. The mixed-partial example needs a scalar
@@ -41,6 +42,20 @@ Its 247 records include two open originals with separate counterexamples
 and corrections. On PDF 95 a negative times a positive is **negative**.
 On PDF 110 the third decimal square should be **1.999396**, not 1.99396,
 as the calculation in Example 4.4.6 also shows.
+
+Chapter 5 covers printed pages 94–125. Its 293 records include the
+completion by rational Cauchy sequences, arithmetic and order on classes,
+the grid proof of least upper bounds, roots and rational powers. The
+opening transcendence asides have separate proof drafts using exponential
+approximation; neither is used to construct the reals.
+
+Seven original readings remain open, all with counterexamples and
+corrections. Example 5.1.10 needs **eventual** steadiness. At zero, strict
+positivity and the strict reading of increase fail in Lemma 5.6.6(c,e)
+and hence also in Exercise 5.6.1(c,e); weak increase holds. On PDF 141,
+strict positivity is sufficient but not necessary for power cancellation,
+and the negative-numerator argument needs the second denominator `b′`.
+There are no separately identified unfinished proof scripts.
 
 Review covered rendered pages, source spans, names, dependencies and
 proof text only. **Lean was not run and the proofs remain unverified.**

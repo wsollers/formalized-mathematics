@@ -10,7 +10,14 @@
     {"id":"p072_l22","pdf":[72,72],"lines":[22,24],"issue":"Successor onto the nonzero naturals is bijective. The two finite maps of Example 3.3.21, not the two successor maps, illustrate the intended point.","counterexample":"p072_l22_counterexample","correction":"p072_l22_corrected"},
     {"id":"exercise_3_6_8","pdf":[89,89],"lines":[37,40],"issue":"The empty set injects into a singleton with no reverse map. Under an injection it suffices and is necessary that the source be inhabited or the target empty. The converse uses choice.","counterexample":"exercise_3_6_8_counterexample","correction":"exercise_3_6_8_corrected"},
     {"id":"p095_l22","pdf":[95,95],"lines":[22,23],"issue":"The mixed product sign is reversed: minus one times one is negative.","counterexample":"p095_l22_counterexample","correction":"p095_l22_corrected"},
-    {"id":"p110_l10","pdf":[110,110],"lines":[10,10],"issue":"The third displayed square omits a nine. The exact square of 1.414 is 1.999396, as in Example 4.4.6, not 1.99396.","counterexample":"p110_l10_counterexample","correction":"p110_l10_corrected"}
+    {"id":"p110_l10","pdf":[110,110],"lines":[10,10],"issue":"The third displayed square omits a nine. The exact square of 1.414 is 1.999396, as in Example 4.4.6, not 1.99396.","counterexample":"p110_l10_counterexample","correction":"p110_l10_corrected"},
+    {"id":"p115_l24","pdf":[115,115],"lines":[23,25],"issue":"The first two terms are a hundredth apart. Only eventual steadiness holds at every scale.","counterexample":"example_5_1_10_counterexample","correction":"example_5_1_10_corrected"},
+    {"id":"lemma_5_6_6_c","pdf":[140,140],"lines":[25,25],"issue":"At radicand zero the root is zero in every positive degree. Strict positivity requires a positive radicand.","counterexample":"lemma_5_6_6_c_counterexample","correction":"lemma_5_6_6_c_corrected"},
+    {"id":"lemma_5_6_6_e_strict","pdf":[140,140],"lines":[27,29],"issue":"The nonnegative range includes zero, where the sequence is constant. Weak increase holds throughout; strict increase holds for 0 < x < 1.","counterexample":"lemma_5_6_6_e_counterexample","correction":"lemma_5_6_6_e_below"},
+    {"id":"p141_l06","pdf":[141,141],"lines":[6,8],"issue":"The two opposite threes preclude unrestricted cancellation, but positivity is not necessary. A zero base forces the other base to vanish; nonnegative bases suffice.","counterexample":"p141_l06_counterexample","correction":"p141_l04"},
+    {"id":"p141_l34","pdf":[141,141],"lines":[34,36],"issue":"Writing −1/2 as −2/4 disproves the repeated denominator in the negative case. Keep the second denominator b′; the independence lemma itself is valid.","counterexample":"p141_l34_counterexample","correction":"p141_l34_corrected"},
+    {"id":"exercise_5_6_1_c","pdf":[142,142],"lines":[19,23],"issue":"Part (c) cannot be proved at zero. The corrected exercise characterizes positivity by strict positivity of the radicand.","counterexample":"lemma_5_6_6_c_counterexample","correction":"exercise_5_6_1_c_corrected"},
+    {"id":"exercise_5_6_1_e_strict","pdf":[142,142],"lines":[19,24],"issue":"Only the strict reading at zero fails. The full-domain exercise proves weak increase; the positive case gives strict increase.","counterexample":"lemma_5_6_6_e_counterexample","correction":"exercise_5_6_1_e"}
   ],
   "exclusions": [
     {"pdf":[18,18],"lines":[1,25],"reason":"Subject descriptions and the course overview give no theorem about Fourier synthesis or other fields of analysis. The concrete function-space structure is recorded at p018_l12."},
@@ -69,6 +76,16 @@
     {"pdf":[103,104],"lines":[36,10],"reason":"The opening recap restates p102_l06, lemma_4_2_7 and remark_4_2_10 before introducing the new operations."},
     {"pdf":[105,105],"lines":[4,7],"reason":"Remark 4.3.5 previews later uses of closeness without defining limits or Cauchy sequences here."},
     {"pdf":[107,107],"lines":[34,37],"reason":"The informal line is a visualization, not an additional geometric construction. Its order restriction is p107_l38."},
-    {"pdf":[110,110],"lines":[11,18],"reason":"The proposed construction of reals and the alternative foundations are previews. The rational approximation and limit obstruction are p110_l07_cauchy, p110_l09 and p110_l11; p110_l16 treats the decimal ambiguity."}
+    {"pdf":[110,110],"lines":[11,18],"reason":"The proposed construction of reals and the alternative foundations are previews. The rational approximation and limit obstruction are p110_l07_cauchy, p110_l09 and p110_l11; p110_l16 treats the decimal ambiguity."},
+    {"pdf":[111,111],"lines":[20,24],"reason":"The evaluation of school algebra and etymologies are motivational; the formal arithmetic recap is above."},
+    {"pdf":[112,112],"lines":[17,36],"reason":"Motivation and history; discrete is an informal contrast, not the discrete topology on the rationals."},
+    {"pdf":[116,116],"lines":[7,16],"reason":"Advice about choosing cutoffs introduces no additional mathematical condition."},
+    {"pdf":[118,118],"lines":[20,22],"reason":"Remark 5.2.4 concerns local terminology only."},
+    {"pdf":[130,130],"lines":[26,28],"reason":"This cross-reference to real integer powers is covered under Proposition 5.6.3, not a second list of laws."},
+    {"pdf":[132,132],"lines":[15,23],"reason":"Recap of arithmetic and order and preview of roots. The constructive root arguments are in Proposition 5.5.12 and Definition 5.6.4."},
+    {"pdf":[137,137],"lines":[33,35],"reason":"Remark 5.5.14 previews subsequent applications of completeness and introduces no new assertion about a specified limit."},
+    {"pdf":[138,138],"lines":[41,47],"reason":"Footnote 4 concerns terminology and etymology only."},
+    {"pdf":[139,139],"lines":[19,29],"reason":"The meta-proof explains transfer of elementary proofs. All the stated real power laws themselves have individual scripts."},
+    {"pdf":[142,142],"lines":[13,17],"reason":"General real exponents are explicitly deferred. The comparison on rational exponents alone is definition_5_6_7_rpow."}
   ]
 }
