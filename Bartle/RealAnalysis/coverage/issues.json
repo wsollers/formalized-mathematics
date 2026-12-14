@@ -22,11 +22,14 @@
     {"id":"p103_l63","pdf":[103,104],"lines":[63,32],"issue":"At j=1 both sums equal one, for exponent two and generally for p>1. A weak comparison with the finite geometric sum gives the required strict uniform bound.","counterexample":"p103_l63_counterexample","correction":"p103_l63_corrected"},
     {"id":"p106_l25","pdf":[106,106],"lines":[21,25],"issue":"At one the two terms agree. The strict comparison holds after one; twice the reciprocal square bounds the whole sequence above.","counterexample":"p106_l25_counterexample","correction":"p106_l25_corrected"},
     {"id":"p106_l71","pdf":[106,106],"lines":[69,77],"issue":"At four the quotient is 2/3, above 1/2. Start this comparison at five. The separate comparison of 1/n! with 1/n² works at four.","counterexample":"p106_l71_counterexample","correction":"p106_l71_corrected"},
+    {"id":"theorem_4_2_4_b","pdf":[118,118],"lines":[3,8],"issue":"Read independently of (a), part (b) leaves L unbound and assumes only the denominator limit. Sign divided by one still diverges. The intended reading carries forward the numerator limit.","counterexample":"theorem_4_2_4_b_counterexample","correction":"theorem_4_2_4_b_corrected"},
     {"id":"hint_2_4_14_b","pdf":[374,374],"lines":[34,35],"issue":"The numerical inequalities in the decrement step force an upper bound, not membership in the strict cut. The witness y = 2, m = 5 refutes the arithmetic inference alone; at the actual supremum the large-square case is impossible. Exercise 2.4.14 uses the corrected argument.","counterexample":"hint_2_4_14_b_counterexample","correction":"hint_2_4_14_b_corrected"},
     {"id":"hint_3_1_15","pdf":[375,375],"lines":[7,7],"issue":"At four the two sides agree. The weak bound followed by a strict reciprocal estimate is enough.","counterexample":"hint_3_1_15_counterexample","correction":"hint_3_1_15_corrected"},
     {"id":"hint_3_3_11","pdf":[375,375],"lines":[28,29],"issue":"At n=1 the block contains one term equal to 1/2. Use a weak first comparison and the strict upper bound one.","counterexample":"hint_3_3_11_counterexample","correction":"hint_3_3_11_corrected"},
     {"id":"hint_3_4_13","pdf":[376,376],"lines":[8,8],"issue":"Index eleven misses [−1/16,0]. For the stated bisection with the left half preferred and least subsequent hits, the sixth index is seventeen. The full odd subsequence does converge independently.","counterexample":"hint_3_4_13_counterexample","correction":"hint_3_4_13_corrected"},
-    {"id":"hint_3_6_4_a","pdf":[376,376],"lines":[51,51],"issue":"At a=−2 and n=1 only the left inequality holds. Require a≥0 when squaring; negative thresholds are automatic.","counterexample":"hint_3_6_4_a_counterexample","correction":"hint_3_6_4_a_corrected"}
+    {"id":"hint_3_6_4_a","pdf":[376,376],"lines":[51,51],"issue":"At a=−2 and n=1 only the left inequality holds. Require a≥0 when squaring; negative thresholds are automatic.","counterexample":"hint_3_6_4_a_counterexample","correction":"hint_3_6_4_a_corrected"},
+    {"id":"hint_4_1_10_a","pdf":[377,377],"lines":[21,22],"issue":"The strict error estimate includes the center where both sides are zero. Use ≤, or puncture the premise.","counterexample":"hint_4_1_10_a_counterexample","correction":"hint_4_1_10_a_corrected"},
+    {"id":"hint_4_1_10_b","pdf":[377,377],"lines":[23,24],"issue":"The left denominator 3x+2 disagrees with the exercise and with the error term. Replace it by 2x+3 and use ≤ at the center.","counterexample":"hint_4_1_10_b_counterexample","correction":"hint_4_1_10_b_corrected"}
   ],
   "exclusions": [
     {"pdf":[13,13],"lines":[13,44],"reason":"Chapter roadmap, terminology preferences and reading advice are not separate assertions; the rational enumeration preview is p013_l30."},
@@ -43,6 +46,9 @@
     {"pdf":[60,60],"lines":[75,79],"reason":"Physical description of a bit. The mathematical truncation bound and sharp uniform tolerance are recorded."},
     {"pdf":[64,64],"lines":[13,58],"reason":"Chapter roadmap, historical notes and portrait of Cauchy. The mathematical criteria and applications are recorded at their statements."},
     {"pdf":[86,86],"lines":[5,30],"reason":"Euler portrait and biographical narrative. The numerical, irrationality and transcendence assertions about e are recorded on PDF 85."},
+    {"pdf":[108,108],"lines":[13,45],"reason":"Historical background and motivation. The successive-value criterion is recorded separately."},
+    {"pdf":[108,109],"lines":[51,25],"reason":"Attribution and Leibniz biography, not new analytic claims."},
+    {"pdf":[115,115],"lines":[45,46],"reason":"Forward reference; trigonometric identities are recorded where used."},
     {"pdf":[371,371],"lines":[11,16],"reason":"Advice on when to use hints. Repeated conclusions and proof instructions in the chapter hints are linked in REPRESENTATION.md rather than counted twice; independent steps are recorded separately."}
   ]
 }

@@ -117,6 +117,41 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
   totalized operations are immaterial by Exercise 3.7.2. Condensation
   uses two finite block bounds, then the eventual version for log tails.
 
+## Chapter 4
+
+- `Accum A c` is `AccPt c (𝓟 A)`, not membership in the closure. `Has A c f L`
+  is `Tendsto` along `approach A c = 𝓝[A \ {c}] c` into `𝓝 L`.
+  `definition_4_1_1` and `definition_4_1_4` give the metric tests.
+  Maps on sets have arbitrary extensions; neither changing the center
+  value nor deleting the center changes this test. Without accumulation
+  it holds vacuously (`p109_l47`), so a book limit requires accumulation.
+  Exercises 4.1.6 and 4.1.16 prove the test even for a singleton interval;
+  this does not attach a unique limit to an isolated point. `PathTo` uses
+  Chapter 3's positive labels and excludes the center on every such label.
+- The radius in 4.1.1(b) works for both the printed `1/10⁻³` and `10⁻³`.
+  The hint to 4.1.8 also treats the endpoint zero. For 4.1.14(b) the
+  center value alone does not disprove convergence: compare the two
+  punctured traces. Local boundedness, unlike convergence, includes the
+  center when defined. Finite families use `Fin n` with label `i+1`.
+  For 4.2.2(a) use the quotient and square-root laws; (b,c) cancel on
+  the punctured domain, and (d) uses the conjugate and the quotient and
+  square-root laws. Quotients omit poles, including the remote positive
+  root of the denominator in 4.2.1(b).
+- Read the domain in 4.3.1 as `A : Set ℝ`, as required by the displayed
+  intersections. `fromRight` and `fromLeft` restrict to the strict side
+  **within** `A`, with separate accumulation hypotheses. Thus §§4.1–4.2
+  apply on each side. Figures describe the branches, not values assigned
+  at excluded points. `splitPole` rules out finite and both infinite
+  limits. In 4.3.5(e,f) the radical covers `x+1`; (e) excludes zero and
+  uses both sides in `x > −1`.
+- `atTop` and `atBot` in the source represent the two tails; in the
+  target they express signed infinite limits. A domain containing a ray
+  suffices since each cutoff can be moved inside that ray. Definition
+  4.3.13 retains the additional endpoint membership. In 4.3.16 the
+  natural exponent and polynomial degree are positive; a constant
+  polynomial does not diverge. The polynomial expansion indexes terms
+  by ascending exponent before dividing by the leading power.
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
@@ -145,6 +180,11 @@ record. Repeated conclusions are counted once.
 | 3.6 | 376 | 1 → 46; 3 → 49; 4(a,c) → 51; 8(a,c) → 53–54; 9(a) → 58–59 |
 | 3.7 | 376 | 1 → 63; 3(a) → 64; 6(a,b) → 66–68; 7 → 70–71; 9 → 72; 11 → 73; 12 → 75–77; 14(a) → 79–80 |
 | 3.7 | 377 | 15(a) → 3–4 |
+| 4.1 | 377 | 1(a–c) → 8–9; 1(d) → 10; 2(a) → 11–12; 2(b) → 13; 5 → 14–15; 8 → 16–17; 9(a) → 18–19; 9(c) → 20; 10(a) → 21–22; 10(b) → 23–24; 11(a,c) → 25; 13(b) → 27; 14(a) → 29–30; 14(b) → 32–33; 16 → 35 |
+| 4.2 | 123 | 12 → 26–28 (in the exercise) |
+| 4.2 | 377 | 1(a–d) → 39; 2(a–d) → 40; 3 → 41; 4 → 43; 8 → 45; 11(a–d) → 46 |
+| 4.3 | 377 | 2 → 50; 3 → 51; 5(a) → 53–56; 5(c) → 58; 5(e) → 59; 5(g,h) → 60 |
+| 4.3 | 378 | 8 → 3; 9 → 5–6; 12 → 8–9; 13 → 11–12 |
 
 The repeated set in the last sentence of the hint to 1.1.2 adds only a
 reflexive equality; `theorem_1_1_4_b` proves both intended inclusions.
