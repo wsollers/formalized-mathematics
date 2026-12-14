@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-Chapters 1 and 2 have a source and proof-text pass through PDF 99,
-printed page 78, §2.4.3 Exercise 8(b). The pass includes examples,
+**Paused after Chapter 3.** The source and proof-text pass covers PDF 22–169,
+through printed page 148, §3.2.5 Exercise 11. The pass includes examples,
 mathematical figures, proof constructions, exercises, hints and continuations.
 
 | Coverage | PDF | Implemented | Referenced | Open | Total |
@@ -16,7 +16,10 @@ mathematical figures, proof constructions, exercises, hints and continuations.
 | §2.3 Completeness lemmas | 91–95 | 26 | 2 | 4 | 32 |
 | §2.4 Countable and uncountable sets | 95–99 | 45 | 1 | 7 | 53 |
 | Chapter 2 | 56–99 | 301 | 18 | 38 | 357 |
-| Cumulative | 22–99 | 573 | 43 | 54 | 670 |
+| §3.1 Limit of a sequence | 100–127 | 152 | 8 | 13 | 173 |
+| §3.2 Limit of a function | 127–169 | 218 | 4 | 14 | 236 |
+| Chapter 3 | 100–169 | 370 | 12 | 27 | 409 |
+| Cumulative | 22–169 | 943 | 55 | 81 | 1,079 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -42,9 +45,23 @@ The other eight entries remain open:
 - `p098_l04`, `p098_l09`: the two independence claims, respectively for
   the continuum hypothesis and the parallel postulate.
 
+**Chapter 3.** The pass covers §3.1 Definitions 1–21, Examples 1–28 and
+Exercises 1–8, and §3.2 Definitions 1–25, Examples 1–45 and Exercises
+1–11, including the four figures and the base table. The 24 disputed
+originals have separate witnesses and corrections. They concern strict
+versus attained bounds, signs, ranks, continued fractions, exponent
+rescaling, logarithmic intervals, empty families, included endpoints,
+absolute versus relative error, substitutions, inconsistent sequence
+letters and a zero factor in a product. Three entries concern two
+unproved results:
+
+- `p124_l55`: transcendence of Euler’s number. Irrationality is separate.
+- `p157_l45` and `example_3_2_36`: the prime number theorem. Counting
+  divergence and the equivalence of two formulations do not prove the
+  asymptotic law.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md). **Lean was not run and the proofs
 remain unverified.**
 
-**Next:** Chapter 3, PDF 100, printed page 79. No part of that chapter is
-counted here.
+**Next if resumed:** Chapter 4, PDF 170. No work beyond Chapter 3 is counted.

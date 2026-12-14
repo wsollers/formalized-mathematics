@@ -1,9 +1,10 @@
 # Representation — Mathematical Analysis I
 
 Use the edition and page table in [SOURCE.md](SOURCE.md). Chapter 1 covers
-PDF 22–55, printed 1–34, and Chapter 2 covers PDF 56–99, printed 35–78.
-The namespaces are `Zoerich.MathematicalAnalysis1.Chapter01` and
-`Zoerich.MathematicalAnalysis1.Chapter02`. The folder spelling differs
+PDF 22–55, printed 1–34; Chapter 2 covers PDF 56–99, printed 35–78;
+Chapter 3 covers PDF 100–169, printed 79–148. The namespaces are
+`Zoerich.MathematicalAnalysis1.Chapter01`, `.Chapter02` and `.Chapter03`.
+The folder spelling differs
 from the printed name Zorich.
 
 ## Reading the inventory
@@ -175,6 +176,51 @@ regular fractional expansion and gives half-open thirds. In particular
 one third and one distinguish the two readings. Both infinite subsets
 have continuum size; the binary comparison counts values rather than
 assuming unrestricted binary representations are unique.
+
+## Chapter 3
+
+**Sequences and series.** Slot `n : ℕ` has book rank `n+1`, cast to a
+real by `rank`. Thus the odd ranks are the even slots. A prefix of
+length `n` uses `Finset.range n`; `p116_l06` includes both endpoints.
+`sums` specifies the limit of the ordered prefixes and `conv` asks for
+its existence. Absolute convergence, or nonnegativity, licenses the
+bridge to `Summable`; the alternating witness for §3.2 Exercise 6(b)
+uses ordered convergence instead. `lower` and `upper` use `EReal` to
+retain unbounded partial limits. Escape in magnitude does not imply a
+single signed limit.
+
+**Constructions.** `p124_l67` evaluates finite quotients from the
+bottom. A positive proper rational needs an initial zero; later
+quotients are positive, with the terminal ambiguity removed. The
+convergent recurrences use an auxiliary zeroth numerator and denominator.
+The all-ones error alternates about the printed comparison after scaling.
+The golden ratio’s quadratic equation excludes the Chapter 2 Liouville
+criterion. Euler approximants, factorial sums, improved errors, Newton
+iteration and the power sums have explicit error or coefficient formulas.
+
+**Functions and bases.** `approach E a` deletes `a`; `accum` requires
+that filter to be proper. A base uses `FilterBasis` with `NeBot` where
+nonempty tests are necessary. Signed ends use `atTop` and `atBot`;
+`infinityBase` is their join, tested by magnitude. Oscillation uses
+the extended diameter of an image. Cofinal and coinitial tests handle
+monotone functions; the deleted endpoint cannot set the limit by a jump.
+Rational power cuts are related to `Real.rpow`, the inverse on positive
+arguments to `Real.logb`, and the diagrams to precise order, reflection
+and sector comparisons.
+
+**Asymptotics and problems.** Multipliers are eventual equalities with
+vanishing, bounded or unit-limit coefficients. At accumulating zeros
+quotients alone need not characterize equivalence. Series expansions
+record the radius restriction and the next omitted degree. The sine
+series problem includes negative exponents by finite differences. For
+the harmonic constant, two corrected sequences bound the displayed
+decimal prefix. An infinite product requires a finite **nonzero** ordered
+prefix limit. The odd exponents in Exercise 9(a) give a Lambert series;
+the cosine product has limit `sinc`, even where that limit is zero.
+Gauss’ criterion uses the consecutive-term denominator from 10(c);
+the literal mixed denominator in 10(b) has a separate obstruction.
+Exercise 11 keeps the extended limsup and gives a positive sequence
+attaining the lower bound.
 
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**
