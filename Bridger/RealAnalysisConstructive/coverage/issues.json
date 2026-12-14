@@ -1,0 +1,18 @@
+{
+  "open": [
+    {"id":"p021_l40","pdf":[21,21],"lines":[40,44],"issue":"Two rationals need not be distinct. At equal endpoints no point is strictly between them. The ordered version assumes r < s; interchange distinct endpoints if necessary. See also p021_l44 for the explicit infinite sequence.","counterexample":"p021_l40_counterexample","correction":"p021_l40_corrected"},
+    {"id":"exercise_0_2_2_g","pdf":[24,24],"lines":[11,11],"issue":"Neither printed comparison follows. Comparing rt with rs requires ordering t and s and knowing the sign of r. With r > s and t positive the valid comparison is rt > st. Both corrected sign rules are supplied.","counterexample":"exercise_0_2_2_g_counterexample","correction":"exercise_0_2_2_g_corrected"},
+    {"id":"exercise_0_2_9","pdf":[25,25],"lines":[54,65],"issue":"The initial excess and the final rate use different epsilon glyphs. Only the literal independent-rate reading is open: an arbitrary positive rate need not work. The intended single-parameter estimate is proved with the very same excess throughout.","counterexample":"exercise_0_2_9_counterexample","correction":"exercise_0_2_9_corrected"}
+  ],
+  "exclusions": [
+    {"pdf":[14,14],"lines":[1,8],"reason":"Course aims and an introduction to the interval-family terminology; the actual conditions have records."},
+    {"pdf":[14,14],"lines":[12,36],"reason":"Teaching advice and roadmap for the later algebra, completeness, inversion and sequence chapters, without additional hypotheses or independent problems."},
+    {"pdf":[15,15],"lines":[3,6],"reason":"The course's choice of continuity convention is pedagogical. The compact-interval implication, boundedness and extension example are recorded separately."},
+    {"pdf":[15,15],"lines":[12,22],"reason":"A synopsis of integration, named constructions and the approach to differentiation, not separate formulas or exercises."},
+    {"pdf":[15,17],"lines":[33,8],"reason":"References to later results by name, previews of topics, and syllabus and teaching advice. The explicitly stated bounded-change inequality has its own record."},
+    {"pdf":[18,18],"lines":[21,27],"reason":"Foundational commentary, not a further list of properties."},
+    {"pdf":[20,20],"lines":[3,12],"reason":"Advice against circular induction and historical attribution. The forward derivation is in Example 0.1.2 and the comparison of arguments in Exercise 5."},
+    {"pdf":[20,20],"lines":[24,46],"reason":"Historical context and discussion of units do not add further claims beyond the recorded measurement, commensurability and scaling examples."},
+    {"pdf":[21,21],"lines":[29,32],"reason":"Direction to exercises; the two projects have individual records."}
+  ]
+}
