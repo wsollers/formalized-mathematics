@@ -6,7 +6,11 @@
     {"id":"theorem_1_3_2","pdf":[29,29],"lines":[14,15],"issue":"The book's natural numbers exclude zero. The finite empty set has no positive count. Include zero for all finite sets, or use theorem_1_3_2_nonempty for the positive conclusion.","counterexample":"theorem_1_3_2_counterexample","correction":"theorem_1_3_2_corrected"},
     {"id":"p030_l27","pdf":[30,30],"lines":[26,28],"issue":"Taken literally, all odd labels cannot go to negative integers when the first label maps to zero. The displayed enumeration uses odd labels greater than one for the negative part.","counterexample":"p030_l27_counterexample","correction":"p030_l26"},
     {"id":"theorem_1_3_10","pdf":[31,31],"lines":[12,33],"issue":"The empty set is countable and embeds into the naturals but admits no surjection from them. All three tests agree on nonempty sets; theorem_1_3_10_ac needs no extra assumption.","counterexample":"theorem_1_3_10_counterexample","correction":"theorem_1_3_10_corrected"},
-    {"id":"p032_l24","pdf":[32,32],"lines":[24,28],"issue":"The proof's simultaneous surjections require every row to be nonempty. An empty first row already blocks the construction, even if the union is inhabited. Theorem 1.3.12 itself holds without restriction.","counterexample":"p032_l24_counterexample","correction":"p032_l24_corrected"}
+    {"id":"p032_l24","pdf":[32,32],"lines":[24,28],"issue":"The proof's simultaneous surjections require every row to be nonempty. An empty first row already blocks the construction, even if the union is inhabited. Theorem 1.3.12 itself holds without restriction.","counterexample":"p032_l24_counterexample","correction":"p032_l24_corrected"},
+    {"id":"p043_l49","pdf":[43,43],"lines":[49,50],"issue":"A zero summand gives equality with zero product. Exercise 2.2.2 uses the correct weak sign test; p043_l50 interprets that test.","counterexample":"p043_l49_counterexample","correction":"exercise_2_2_2"},
+    {"id":"p061_l33","pdf":[61,61],"lines":[33,35],"issue":"The inclusive numerator bound also admits 1. In a purely fractional stream it has only the all-nines representation. Require an internal cut, equivalently a positive depth and a reduced positive numerator strictly below the denominator. The expression 1.000… changes the integer part.","counterexample":"p061_l33_counterexample","correction":"p061_l33_corrected"},
+    {"id":"exercise_2_5_14","pdf":[63,63],"lines":[27,31],"issue":"A nonzero decimal can still have a trailing zero. Equality implies agreement after zero padding, not equality of lengths. Require nonzero final digits on both sides to recover the length.","counterexample":"exercise_2_5_14_counterexample","correction":"exercise_2_5_14_corrected"},
+    {"id":"hint_2_4_14_b","pdf":[374,374],"lines":[34,35],"issue":"The numerical inequalities in the decrement step force an upper bound, not membership in the strict cut. The witness y = 2, m = 5 refutes the arithmetic inference alone; at the actual supremum the large-square case is impossible. Exercise 2.4.14 uses the corrected argument.","counterexample":"hint_2_4_14_b_counterexample","correction":"hint_2_4_14_b_corrected"}
   ],
   "exclusions": [
     {"pdf":[13,13],"lines":[13,44],"reason":"Chapter roadmap, terminology preferences and reading advice are not separate assertions; the rational enumeration preview is p013_l30."},
@@ -15,7 +19,12 @@
     {"pdf":[24,24],"lines":[21,27],"reason":"Pedagogical motivation only. The ordering and induction principles that follow have separate records."},
     {"pdf":[28,28],"lines":[52,56],"reason":"Appendix navigation rather than additional results about finite sets."},
     {"pdf":[33,33],"lines":[3,13],"reason":"Historical attribution and correspondence are not propositions here. The two cardinality claims and Cantor's theorem are recorded."},
-    {"pdf":[371,371],"lines":[11,16],"reason":"Advice on when to use hints. Repeated conclusions and proof instructions in the chapter hints are linked in REPRESENTATION.md rather than counted twice; independent steps are recorded separately."},
-    {"pdf":[372,372],"lines":[41,41],"reason":"Section 2.1 starts the next chapter's hints; no later material belongs to this pass."}
+    {"pdf":[34,34],"lines":[13,48],"reason":"Motivation, historical context and reading order. The field and completeness claims are recorded; the announced applications are counted at their statements."},
+    {"pdf":[35,35],"lines":[34,40],"reason":"The Euclidean comparison describes the axiomatic method, not an additional scalar law."},
+    {"pdf":[37,37],"lines":[3,4],"reason":"Everyday usage of the term irrational is linguistic context only."},
+    {"pdf":[49,49],"lines":[43,49],"reason":"The independence discussion repeats the ordered-field obstruction p047_l03; the real completeness property is recorded separately."},
+    {"pdf":[59,59],"lines":[23,27],"reason":"Historical attribution and navigation. The two distinct uncountability arguments are both recorded."},
+    {"pdf":[60,60],"lines":[75,79],"reason":"Physical description of a bit. The mathematical truncation bound and sharp uniform tolerance are recorded."},
+    {"pdf":[371,371],"lines":[11,16],"reason":"Advice on when to use hints. Repeated conclusions and proof instructions in the chapter hints are linked in REPRESENTATION.md rather than counted twice; independent steps are recorded separately."}
   ]
 }
