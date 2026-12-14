@@ -2,7 +2,13 @@
   "open": [
     {"id":"p021_l40","pdf":[21,21],"lines":[40,44],"issue":"Two rationals need not be distinct. At equal endpoints no point is strictly between them. The ordered version assumes r < s; interchange distinct endpoints if necessary. See also p021_l44 for the explicit infinite sequence.","counterexample":"p021_l40_counterexample","correction":"p021_l40_corrected"},
     {"id":"exercise_0_2_2_g","pdf":[24,24],"lines":[11,11],"issue":"Neither printed comparison follows. Comparing rt with rs requires ordering t and s and knowing the sign of r. With r > s and t positive the valid comparison is rt > st. Both corrected sign rules are supplied.","counterexample":"exercise_0_2_2_g_counterexample","correction":"exercise_0_2_2_g_corrected"},
-    {"id":"exercise_0_2_9","pdf":[25,25],"lines":[54,65],"issue":"The initial excess and the final rate use different epsilon glyphs. Only the literal independent-rate reading is open: an arbitrary positive rate need not work. The intended single-parameter estimate is proved with the very same excess throughout.","counterexample":"exercise_0_2_9_counterexample","correction":"exercise_0_2_9_corrected"}
+    {"id":"exercise_0_2_9","pdf":[25,25],"lines":[54,65],"issue":"The initial excess and the final rate use different epsilon glyphs. Only the literal independent-rate reading is open: an arbitrary positive rate need not work. The intended single-parameter estimate is proved with the very same excess throughout.","counterexample":"exercise_0_2_9_counterexample","correction":"exercise_0_2_9_corrected"},
+    {"id":"p053_l37","pdf":[53,54],"lines":[36,7],"issue":"Enclosure alone is valid, but max(b,−a) can vanish for [0,0]. The budget divisions require positive radii. The correction chooses |a|+|b|+1 for each interval.","counterexample":"p053_l37_counterexample","correction":"p053_l37_corrected"},
+    {"id":"p056_l53","pdf":[56,56],"lines":[53,54],"issue":"At q=1/16 the two endpoints are reversed. Sorting yields the same first average and the family of exercise_1_3_11.","counterexample":"p056_l53_counterexample","correction":"p056_l53_corrected"},
+    {"id":"p056_l56","pdf":[56,56],"lines":[55,59],"issue":"Even with the sorted seed, q=1/16 violates this at the second step. The exact coefficient is 1/(4y) for average y. The bound holds for y ≥ 1/2; p056_l57 gives the conditional iterated estimate.","counterexample":"p056_l56_counterexample","correction":"p056_l56_corrected"},
+    {"id":"p058_l44","pdf":[58,58],"lines":[44,47],"issue":"The oriented condition a⁶ ≤ 19 ≤ b⁶ still gives consistency. As the sixth root of 19 is irrational, a negative right endpoint cannot occur. Allowing the opposite orientation too gives disjoint brackets.","counterexample":"p058_l44_counterexample","correction":"p058_l44_corrected"},
+    {"id":"p061_l36","pdf":[61,61],"lines":[36,36],"issue":"The two sums represent 5 and 4. The preceding question keeps 3 fixed; p061_l23 proves that version and the inverse comparisons.","counterexample":"p061_l36_counterexample","correction":"p061_l23"},
+    {"id":"p066_l12_constructive","pdf":[66,66],"lines":[12,12],"issue":"No uniform constructive selection is supplied. At C=0 this would select a weak sign for every presentation. This is a reduction, not a classical counterexample: p066_l12 gives the external disjunction and the negative formulation. The correction takes an explicit weak sign.","counterexample":"p066_l12_obstruction","correction":"p066_l12_corrected"}
   ],
   "exclusions": [
     {"pdf":[14,14],"lines":[1,8],"reason":"Course aims and an introduction to the interval-family terminology; the actual conditions have records."},
@@ -13,6 +19,13 @@
     {"pdf":[18,18],"lines":[21,27],"reason":"Foundational commentary, not a further list of properties."},
     {"pdf":[20,20],"lines":[3,12],"reason":"Advice against circular induction and historical attribution. The forward derivation is in Example 0.1.2 and the comparison of arguments in Exercise 5."},
     {"pdf":[20,20],"lines":[24,46],"reason":"Historical context and discussion of units do not add further claims beyond the recorded measurement, commensurability and scaling examples."},
-    {"pdf":[21,21],"lines":[29,32],"reason":"Direction to exercises; the two projects have individual records."}
+    {"pdf":[21,21],"lines":[29,32],"reason":"Direction to exercises; the two projects have individual records."},
+    {"pdf":[28,28],"lines":[24,36],"reason":"History of alternative constructions and motivation for using intervals. Measurement and arithmetic claims are recorded separately."},
+    {"pdf":[79,79],"lines":[34,40],"reason":"Preview of applications of the completeness theorem to later chapters."},
+    {"pdf":[82,82],"lines":[11,17],"reason":"Historical attribution of the method of exhaustion, not another exhaustion principle."},
+    {"pdf":[84,84],"lines":[5,6],"reason":"Historical attribution of the conjecture."},
+    {"pdf":[84,84],"lines":[9,11],"reason":"Historical status of computations and partial results, not a specified finite range. The general bounded decision test is recorded."},
+    {"pdf":[85,85],"lines":[8,14],"reason":"Historical attribution and appraisal. The always-true choice of sign is treated in p085_l08."},
+    {"pdf":[85,85],"lines":[21,32],"reason":"Philosophical discussion of possible future resolutions and truth values. The mathematical implication of an exact trichotomy is in p085_l18; no undecidability claim is assumed."}
   ]
 }
