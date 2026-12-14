@@ -10,10 +10,12 @@ counts, not counts of independent errors or computer-checked theorems.
 | Chapter 0 delivery including introduction | 117 | 4 | 3 |
 | Chapter 1 including the Goldbach appendix, PDF 28–85 | 422 | 53 | 6 |
 | Chapter 2, PDF 86–115, §§2.0–2.4 | 268 | 16 | 20 |
-| Cumulative | 807 | 73 | 29 |
+| Chapter 3, PDF 116–154, §§3.1–3.3 and Appendices I–II | 332 | 16 | 36 |
+| Cumulative | 1,139 | 89 | 65 |
 
-**Next: Chapter 3, PDF 116, printed page 99.** The visual and textual review
-ends at PDF 115, printed page 98. `coverage/manifest.json` records proof scripts
+**Paused after Chapter 3.** The visual and textual review ends at PDF 154,
+printed page 137. If resumed, the next location is Chapter 4, PDF 156,
+printed page 139. `coverage/manifest.json` records proof scripts
 and new definitions as `implemented`, direct reuse as `referenced`, and
 unresolved readings as `open`.
 
@@ -69,3 +71,31 @@ readings each link to an obstruction and a separate correction:
   misses the stated precision. `NearInteger` gives rational witnesses and
   a corrected rounding. The numerical proof script, like all the others,
   has not been checked in Lean.
+
+## Chapter 3
+
+PDF 116–154 (printed 99–137) covers the three sections, their 16, 9 and 18
+exercises respectively, the exponential and logarithm appendix, and the
+rearrangements appendix with all three exercises. The 384 records include
+the interval-family correspondence, rational completion, numerical error
+budgets, the prime reciprocal project and the prescribed-sum permutation.
+
+The 36 open readings each link to an obstruction and a separate correction
+in `coverage/issues.json`:
+
+- §3.1 (6): a zero divisor in the product modulus, mismatched indices and
+  endpoints, noncofinal subsequences, the sign of ratio growth, and the
+  nonzero decaying solutions of the Fibonacci recurrence.
+- §3.2 (1): the printed rational function is defined at two and has limit
+  zero there. Changing the denominator gives a different, punctured limit.
+- §3.3 (23): signs and starting indices, the unit geometric ratio, strict
+  versus weak tail estimates, escape versus oscillation, zero denominators,
+  a factorial shift, sine at multiples of π, logarithmic normalization,
+  pointwise products, strict prime-product comparisons, early sums outside
+  later panels, missing contraction-domain conditions and the lower
+  boundary in summation by parts.
+- Appendices I–II (6): the exponential base threshold, a change-of-variable
+  factor, the first root, cancellation in a selected tail, absolute versus
+  signed products, and the zero-index reciprocal square root.
+
+Lean was not run and the proofs remain unverified.

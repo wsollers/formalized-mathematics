@@ -144,3 +144,42 @@ from their interpretation on `ℝ`.
   unit. The script brackets π by outward-rounded radical iterates and
   evaluates the exponential at one sixty-fourth of the argument before
   raising the result to the sixty-fourth power.
+
+## Chapter 3
+
+The namespace is `Bridger.RealAnalysisConstructive.Chapter03`.
+
+- `SeqR` starts at zero. `Lim` is the filter limit, `Mod` uses weak error,
+  `Strong` uses strict error, and `PairMod` requires positive thresholds.
+  The filter bridges allow a change of precision; transfer from a Cauchy
+  modulus to the limit keeps the **same** threshold. The reciprocal-radius
+  panels construct a Chapter 1 `Number` via Chapter 2 overspreads. Conversely,
+  selecting boxes narrower than `1/(n+1)` yields two endpoint sequences
+  converging to the family value.
+- `QSeq` retains rational terms. Equality means null difference, not
+  equality of functions. Strict order uses separate indices and rational
+  margins. The diagonal samples row `n` at its own `1/(n+1)` threshold.
+  Choice packages existential moduli and limits; it does not make arbitrary
+  real comparisons executable. Division at a unit limit uses a nonzero tail.
+- `At` uses a deleted neighborhood. Reflected arguments cover the negative
+  end of the line. Explicit Euler brackets, logarithmic growth cutoffs and
+  root estimates complement the asymptotic statements. The zero index in a
+  positive-index limit is immaterial; in a sum it is not discarded.
+- `pref s n` counts `n` terms. The inclusive partial sum with subscript `n`
+  is `pref s (n+1)`. Positive-index series use successor terms, for example
+  `harm i = 1/(i+1)`. `Conv` uses ordered prefixes, `Escapes` requires a
+  specific infinity, and oscillation may satisfy neither. `Absolute` uses
+  ordered magnitudes; `absolute_iff` bridges it to `Summable` over the reals.
+  Conditional series do not use unordered summation.
+- The geometric error bound starts at the first omitted index. On positive
+  terms `ratioBounds` justifies multiplication in place of division; the
+  multiplicative form also handles zero terms. The alternating arguments
+  use both affine interpolation and a separate parity induction. The log
+  two and π/4 proofs use eventual membership in each original rational panel.
+- Rearrangements are permutations of indices. `coverIndex` takes the largest
+  inverse position plus one, or zero for the empty set. Error budgets use
+  absolute tails, including outside finite product rectangles. The greedy
+  rational construction takes the least unused nonnegative term at or below
+  the target and a negative term otherwise. This assigns zeros to one side;
+  repeated crossings give exhaustion, and the next-term size controls
+  overshoot. The witness is mathematical, not a compiled program.
