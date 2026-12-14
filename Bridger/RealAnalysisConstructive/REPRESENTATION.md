@@ -88,3 +88,59 @@ Each PascalCase alias names its source declaration directly.
   so even arbitrary signs cannot cancel a first nonzero digit. `alarm m`
   tests all positive inputs through `m`. The appendix distinguishes this
   bounded test and the epsilon alternatives from exact trichotomy.
+
+## Chapter 2
+
+`Bridger.RealAnalysisConstructive.Chapter02` separates interval procedures
+from their interpretation on `ℝ`.
+
+- `Rule` acts on Chapter 1 presentations with domain evidence and preserves
+  compatibility. A real map on a restricted domain is represented by a total
+  map used only with membership hypotheses. `SectionOn` requires the right
+  inverse to land in the input interval. `Mutual` also types the forward map
+  and requires the other composite. `Set.SurjOn` expresses coverage alone:
+  the tent example hits every required level but also overshoots. For
+  composition the intermediate values must lie where the outer bounds hold.
+- `Lower` and `Upper` compare **signed** increments on ordered pairs.
+  `Bi` carries the positive ordered constants. A decreasing map has two
+  negative constants instead. Its inverse uses the entire reversed image
+  interval, not only the repeated endpoint on PDF 96. The stray negative
+  range on PDF 97 is not part of the one-sided conclusion.
+- A `Panel` is an endpoint pair; `Coherent` compares every left end with
+  every right end, including its own. `complete` uses all rational overspreads.
+  A `Chain` starts at index zero. Ordinary cuts use two rational samples,
+  with total width below the lower slope times a quarter-length. A strict
+  separation chooses an adjacent half, overlap the middle half. The input
+  widths already give fineness; the upper slope bounds **image** errors.
+  The initial upper image on PDF 86 is read as the function at the right end.
+- Singular cuts carry a `Mark` through the iteration: the next panel is on a
+  known side, touches zero, or still straddles it. The negative-quarter
+  tolerance uses a positive distance. Away from zero the output cutoffs
+  divided by the global upper slope supply input cutoffs. Positive local
+  slopes and sign preservation give the single-chain result. The separate
+  external construction `p097_l18` joins half-domain sections by target sign.
+  Choice assembles the witness guarantees in `Prop`; this is not an executable
+  selector for arbitrary sets or a claim of decidable order on presentations.
+- Positive powers use a positive natural root index. The signed odd root
+  is the difference of roots of the two positive parts. The rational power
+  uses a signed numerator and a positive denominator; `p101_l22_witness`
+  constructs its presentation by inversion. `familyExp` sorts the two
+  rational endpoint powers. Cross-order and a width budget with divisor
+  increased by one establish completion independently of `expValue`.
+  `expSample` intersects a sampled bracket with a fixed one in the saturation.
+  Raw presentations also work after the first width restriction. The
+  real-argument slope proof extends the rational estimate by closedness;
+  the ledger separately addresses sign errors in the printed interval proof.
+- Increasing and decreasing exponential inversions use different endpoint
+  orders. Integer brackets allow a negative index for a base below one.
+  `Real.logb` is identified with the constructed section on the selected
+  image. The improved natural-log bounds use secants, not the calculus
+  exercise or the motivating derivative. The completed secant construction
+  extends to positive bases by reflection below one and a singleton value
+  at one. Normalization precedes the bridges to `Real.log` and `Real.exp`.
+- For the two versions of log two, every alternating panel is compared with
+  every secant panel; one overlapping pair is only evidence. Decimal precision
+  in the near-integer example means absolute error below half a last-place
+  unit. The script brackets π by outward-rounded radical iterates and
+  evaluates the exponential at one sixty-fourth of the argument before
+  raising the result to the sixty-fourth power.

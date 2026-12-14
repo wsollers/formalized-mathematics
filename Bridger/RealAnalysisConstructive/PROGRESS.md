@@ -9,10 +9,11 @@ counts, not counts of independent errors or computer-checked theorems.
 | Chapter 0 proper, PDF 18–26, §§0.1–0.2 and Exercises 1–11 | 108 | 4 | 3 |
 | Chapter 0 delivery including introduction | 117 | 4 | 3 |
 | Chapter 1 including the Goldbach appendix, PDF 28–85 | 422 | 53 | 6 |
-| Cumulative | 539 | 57 | 9 |
+| Chapter 2, PDF 86–115, §§2.0–2.4 | 268 | 16 | 20 |
+| Cumulative | 807 | 73 | 29 |
 
-**Next: Chapter 2, PDF 86, printed page 69.** The visual and textual review
-ends at PDF 85, printed page 68. `coverage/manifest.json` records proof scripts
+**Next: Chapter 3, PDF 116, printed page 99.** The visual and textual review
+ends at PDF 115, printed page 98. `coverage/manifest.json` records proof scripts
 and new definitions as `implemented`, direct reuse as `referenced`, and
 unresolved readings as `open`.
 
@@ -46,3 +47,25 @@ with a supplied sign. `coverage/issues.json` links the individual records.
 
 The appendix relates the conjecture to equality of a particular presentation
 with zero. It does not assert a solution of the conjecture or its undecidability.
+
+## Chapter 2
+
+The pass covers the introductory diagram, §§2.0–2.4, and all four exercise
+sets through Exercise 2.4.2(c). No local appendix follows. The 20 open
+readings each link to an obstruction and a separate correction:
+
+- PDF 87–99: unsorted exponent panels below base one, singleton exceptions
+  for lower power slopes and upper square-root slopes, the range needed
+  for composition, the missing positive negative-side slope, and a negative
+  error tolerance.
+- PDF 100–105: zero with opposite exponents, root index zero, the zeroth
+  power growth claim, division by a vanishing slope, and purported escape
+  of endpoints in narrowing brackets of a fixed number.
+- PDF 106–110: two product-order errors and a reversed maximum comparison,
+  zero to a negative power, missing endpoint signs, strictness of a proposed
+  integer multiplier, reversed input endpoints for decreasing exponentials,
+  and strict bracketing at base one.
+- PDF 114: the eleven-place rounding works; the thirty-two-place value
+  misses the stated precision. `NearInteger` gives rational witnesses and
+  a corrected rounding. The numerical proof script, like all the others,
+  has not been checked in Lean.
