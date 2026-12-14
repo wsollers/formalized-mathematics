@@ -3,8 +3,9 @@
 Use the edition and page table in [SOURCE.md](SOURCE.md). Chapter 1 covers
 PDF 22–55, printed 1–34; Chapter 2 covers PDF 56–99, printed 35–78;
 Chapter 3 covers PDF 100–169, printed 79–148; Chapter 4 covers PDF
-170–191, printed 149–170. The namespaces are
-`Zoerich.MathematicalAnalysis1.Chapter01`, `.Chapter02`, `.Chapter03` and `.Chapter04`.
+170–191, printed 149–170; Chapter 5 covers PDF 192–350, printed 171–329.
+The namespaces are `Zoerich.MathematicalAnalysis1.Chapter01`, `.Chapter02`,
+`.Chapter03`, `.Chapter04` and `.Chapter05`.
 The folder spelling differs
 from the printed name Zorich.
 
@@ -17,7 +18,8 @@ from the printed name Zorich.
 - The [manifest](coverage/manifest.json) counts source declarations, not
   helper definitions, auxiliary lemmas or the direct PascalCase aliases.
   `implemented` means a written construction or proof script;
-  `referenced` means transparent reuse of Lean or Mathlib notions. A
+  `referenced` means transparent reuse of Lean, Mathlib or earlier book
+  declarations. A
   source item with multiple clauses can have one conjunction or equivalence.
   For instance, `exercise_1_3_5_ab` joins (a) and (b); (c)–(e) each give
   an equivalence with (a).
@@ -266,6 +268,105 @@ not merely at the center. Division is taken only where the denominator
 is nonzero near the center, as in Theorem 1. Ideals are absorbing
 additive subgroups, not necessarily unital subrings, and maximal ideals
 are proper. Interval evaluation kernels need no extra closedness hypothesis.
+
+## Chapter 5
+
+**Differentiation.** For a real domain `E` use `HasDerivWithinAt` and
+the deleted `Chapter03.approach E a` for the slope limit. Require
+accumulation for uniqueness. The derivative is the coefficient; the
+differential is the continuous linear map taking a step to its linear
+part. Translate the domain with the base point when the variable is the
+step: the error limit is at step zero, not at the original point.
+For motion the time parameter is real even when the range is a vector
+space. The tent series starts at scale one. On a cell of mesh `4⁻ⁿ`
+the endpoints and midpoint isolate exactly the term at scale `n`.
+
+**Rules and local regularity.** A branch inverse has a specified interval
+and a nonzero forward derivative where the inverse rule is used. The two
+real inverse cosh branches have opposite rates at `x > 1`, not on the
+negative ray; the inverse coth rate on `|x| > 1` is negative. Table 5.1
+points back to the derivative proofs. A derivative of order zero denotes
+the original function. For the one-sided flat extension compare derivatives
+on open rays and take limits at the join. Pointwise differentiability of
+the last order is distinguished from `ContDiffOn`. Taylor terms are
+defined without asserting their series sums to the function. For example,
+the flat germ has zero Taylor series but positive nearby values.
+
+**Inequalities and graphs.** The downward chord convention uses `ConvexOn`;
+the strict version needs positive weights and distinct abscissae. Weak
+opposite convexities alone do not imply that a graph crosses its tangent.
+In Exercise 5.4.1 weights sum to one, order zero is geometric, and a zero
+entry gives the limiting zero extension for negative orders. The two
+same-sign order comparisons meet at the geometric limit. Equality of all
+positive inputs defeats the literal strict claim. For asymptotes distinguish
+a line or polynomial with vanishing additive error from a ratio tending
+to one. For curves speed is the norm of velocity, not its square; curvature
+and a finite osculating circle have different nondegeneracy requirements.
+
+**Complex analysis.** `ℂ` carries its Euclidean norm. Use `arg` in
+`(−π,π]` for the principal angle and all integral lifts for the argument
+set of a nonzero point. Root branches use `0 ≤ k < n`; the zero fiber is
+separate. `p288_l39` is convergence of ordered prefixes, `p289_l12`
+summability of norms. The mixed boundary example starts at exponent one:
+at −1 it converges only in order. In the reciprocal-square example a
+zero coefficient fills index zero. The radius is extended nonnegative;
+equality with the radius does not decide convergence. Complex differentiability
+is over `ℂ`, not just coordinatewise real differentiability. For polynomials
+remove repeated factors by division by the gcd with the derivative, then
+normalize the leading coefficient. Example 17 is checked after clearing
+denominators away from the real pole; the corrected successive linear-pole
+coefficients are `1, −1, 2`.
+
+**Models and numerical exercises.** Rate equations are hypotheses of the
+physical models. Differentiate their proposed solutions and retain the
+initial data. A harmonic phase needs both initial coordinates; the
+principal arcsine alone can lose the sign of the velocity. In the spring
+energy the potential coefficient is stiffness, not mass. A growing mode
+does not force every trajectory to escape.
+
+For §5.6 Exercise 7(d), 1,000 simultaneous equal steps of the scalar
+Euler recurrence from one give the following approximate values:
+
+| x | −1 | 1 | 2 |
+|---|---:|---:|---:|
+| `(1+x/1000)^1000` | 0.3676954 | 2.7169239 | 7.3743124 |
+
+For the planar experiment start at `z = 1, v = i`, take `h = 0.01`,
+and use **old** values on both right-hand sides of
+`(z,v) ↦ (z+hv, v−hz/‖z‖³)`. The computed path turns counterclockwise,
+drifts outward and falls behind the exact circular motion.
+
+| Step | Re z | Im z | Radius |
+|---:|---:|---:|---:|
+| 157 | 0.00772 | 1.01607 | 1.01610 |
+| 314 | −1.05664 | 0.08746 | 1.06025 |
+| 628 | 0.97521 | −0.55307 | 1.12112 |
+| 1,256 | −0.21297 | −1.20902 | 1.22764 |
+| 2,500 | 1.18674 | 0.63155 | 1.34433 |
+
+These are finite numerical observations, not a convergence or stability
+theorem. The first-step radius increase is a separate exact statement.
+
+**Primitives.** A primitive on `S` has the specified relative derivative
+at every member, including any included endpoints. The indefinite
+integral is a family. Differences are constant on each interval, with
+independent constants on disconnected components; second primitives
+differ by an affine function. The two reciprocal arccotangent branches
+illustrate the distinction. Substitution needs a map into the primitive
+domain, not a global inverse. In a reverse substitution specify the chart,
+orientation, radical sign and excluded poles. Rational identities and
+the claim that a whole family reduces to rational functions are recorded
+separately. Use `li(exp x)` for the comparison with `Ei(x)` modulo constants.
+Exercise 8(d) on PDF 350 has `cos(2y)`, not `cos² y`.
+
+For §5.7 Exercise 9 take rest as the initial condition, measure descent
+positively and keep density constant. At `g = 9.81` the 1,000 m drop
+takes about 25.060 s with linear drag and 23.532 s with quadratic drag.
+The cylinder empties in `5(2+√2)` minutes; constant descent of the
+surface instead requires height proportional to radius to the fourth
+power. Perfect mixing, equal throughput and a constant source from 9 AM
+give approximately 0.124192% at 2 PM. The concentration variable already
+uses percentage units.
 
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**

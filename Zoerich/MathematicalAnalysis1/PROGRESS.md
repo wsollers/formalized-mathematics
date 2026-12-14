@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-**Paused after Chapter 4.** The source and proof-text pass covers PDF 22–191,
-through printed page 170, §4.2.3 Exercise 15. The pass includes examples,
+**Paused after Chapter 5.** The source and proof-text pass covers PDF 22–350,
+through printed page 329, §5.7.6 Exercise 12. The pass includes examples,
 mathematical figures, proof constructions, exercises, hints and continuations.
 
 | Coverage | PDF | Implemented | Referenced | Open | Total |
@@ -22,7 +22,15 @@ mathematical figures, proof constructions, exercises, hints and continuations.
 | §4.1 Basic definitions and examples | 170–177 | 60 | 3 | 3 | 66 |
 | §4.2 Properties of continuous functions | 178–191 | 133 | 4 | 7 | 144 |
 | Chapter 4 | 170–191 | 193 | 7 | 10 | 210 |
-| Cumulative | 22–191 | 1,136 | 62 | 91 | 1,289 |
+| §5.1 Differentiability | 192–211 | 63 | 2 | 2 | 67 |
+| §5.2 Differentiation rules | 211–232 | 79 | 18 | 9 | 106 |
+| §5.3 Main theorems | 232–255 | 63 | 4 | 40 | 107 |
+| §5.4 Study of functions | 255–284 | 94 | 20 | 33 | 147 |
+| §5.5 Complex numbers and elementary functions | 284–308 | 110 | 19 | 11 | 140 |
+| §5.6 Natural science applications | 308–326 | 66 | 0 | 11 | 77 |
+| §5.7 Primitives | 327–350 | 122 | 10 | 25 | 157 |
+| Chapter 5 | 192–350 | 597 | 73 | 131 | 801 |
+| Cumulative | 22–350 | 1,733 | 135 | 222 | 2,090 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -85,8 +93,38 @@ with a separate obstruction and correction:
 - `exercise_4_2_13_b`: a singleton admits a best fit but not an alternant.
   The two directions are given for a nondegenerate interval.
 
-See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
-and [representation](REPRESENTATION.md). **Lean was not run and the proofs
-remain unverified.**
+**Chapter 5.** Reviewed rendered pages and numbered text through PDF 350:33.
+The inventory includes Figs. 5.1–34, Tables 5.1–4 and all parts of the
+5, 7, 15, 9, 8, 7 and 12 exercises in the seven sections, respectively.
+Of 131 open items, 42 have linked obstructions, 38 of those also have
+separate corrections. The other 89 record proof, interpretation or model
+gaps. A linked obstruction need not settle every clause of the problem.
 
-**Next only if requested:** Chapter 5, PDF 192 (printed 171).
+- §§5.1–2: mirror normalization, exponential base-point notation and two
+  inverse hyperbolic rows have separate readings. The general pointwise
+  product formula, arctangent recurrence, reciprocal-variable identity,
+  last-order jet and many-body work arguments still need proofs.
+- §5.3: the continuous-jet Taylor result does not prove the requested
+  endpoint Peano theorem. Other gaps include coefficient uniqueness,
+  convergence estimates, higher jets, interpolation with multiplicities,
+  sharp derivative bounds and finite differences.
+- §5.4: reverse inequalities and equality cases, the divergent-denominator
+  limit rule, full sign and curvature charts, conjugate duality and loss
+  of contact remain incomplete. The constant-vector obstruction to strict
+  increase of power means is separate from the nonconstant result.
+- §5.5: the derived-series and translated-series arguments, the large-circle
+  estimate and winding in Fig. 5.32, and ellipse traversal are still open.
+  The boundary test and Example 17 have explicit countercalculations.
+- §5.6: idealized optimization and missing physical data, spatial orbits,
+  the time change and the elliptic converse remain. The numerical observations
+  in the representation notes are not proofs of long-time motion.
+- §5.7: gaps include the general rational split and its coefficient system,
+  algebraic closure of the substitutions, non-elementarity and the remaining
+  elliptic chart, pole and Jacobian arguments. The two lowering recurrences
+  in Exercise 5(k) are indexed individually.
+
+See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
+and [representation](REPRESENTATION.md) for the individual source spans and
+remaining obligations. **Lean was not run and the proofs remain unverified.**
+
+**Next only if requested:** Chapter 6, PDF 351, printed page 331.

@@ -1,0 +1,207 @@
+import Zoerich.MathematicalAnalysis1.Chapter05.Oscillation
+
+namespace Zoerich.MathematicalAnalysis1.Chapter05
+noncomputable section
+open Real Set Filter Topology
+variable {r k m t a b : ℝ}
+
+-- 323:11-19 exercise ConversionFractions | Energy fractions with the thermochemical conversion 4184 J per kilocalorie.
+theorem exercise_5_6_1_a :
+    (2000:ℝ)^2/(2*1000*4184) = 250/523 ∧ (3000:ℝ)^2/(2*2500*4184) = 225/523 := by norm_num
+
+-- 323:20-23 exercise EnergyFraction | Kinetic-to-input ratio from rest, positive fuel and dry masses.
+theorem exercise_5_6_1_b (m r Q α ω : ℝ) (hm : 0 < m) (hr : 0 < r) (hq : 0 < Q)
+    (e : ω^2/2 = α*Q) :
+    m*(ω*log (1+r/m))^2/(2*r*Q) = α*log (1+r/m)^2/(r/m) := by
+  rw [mul_pow]; field_simp
+  linear_combination 2*m*log (1+r/m)^2*e
+
+-- 323:24-25 exercise CitySpeed | At 60 km/h the speed ratio is 1/180; exact dimensionless efficiency.
+theorem exercise_5_6_1_c :
+    (225:ℝ)/523*((60/3600)/3)^2/(exp ((60/3600)/3)-1) =
+    225/523*(1/180)^2/(exp (1/180)-1) := by norm_num
+
+-- 323:26-27 open exercise exercise_5_6_1_d | Orbit speed and loss assumptions are absent; evaluating the ideal formula requires specifying the chosen circular orbit and neglecting losses.
+-- 323:28-29 exercise SpeedStationarity | Necessary scalar equation for an interior optimal positive speed ratio.
+theorem exercise_5_6_1_e (h : 0 < t) (p : IsLocalMax (fun x : ℝ => x^2/(exp x-1)) t) :
+    2*(1-exp (-t)) = t := by
+  have k := p.hasDerivAt_eq_zero ((hasDerivAt_pow 2 t).div ((hasDerivAt_exp t).sub_const 1)
+    (sub_ne_zero.mpr (one_lt_exp_iff.mpr h).ne'))
+  rw [exp_neg]
+  field_simp at k ⊢
+  nlinarith
+
+-- 323:30-31 exercise RatioStationarity | Necessary equation for the optimal fuel-to-body mass ratio.
+theorem exercise_5_6_1_f (h : 0 < r) (p : IsLocalMax (fun x : ℝ => log (1+x)^2/x) r) :
+    (1+r)*log (1+r) = 2*r := by
+  have u := log_pos (by linarith : 1 < 1+r)
+  have e := p.hasDerivAt_eq_zero (((((hasDerivAt_id' r).const_add 1).log
+    (by positivity)).pow 2).div (hasDerivAt_id' r) h.ne')
+  norm_num at e
+  field_simp at e; linarith
+
+-- 323:28-31 open claim p323_l28 | Establish a unique positive root, global optimality and numerical enclosure for both 1(e) and 1(f).
+-- 323:33-35 exercise ThermalPressureCorrection | Differential at the reference temperature, valid through the stated seasonal interval.
+theorem exercise_5_6_2_a (H : ℝ) :
+    HasDerivAt (fun d => exp (-H*273/(7800*(273+d)))) (exp (-H/7800)*H/(7800*273)) 0 := by
+  convert ((hasDerivAt_const 0 (-H*273)).div (((hasDerivAt_id' (0:ℝ)).const_add 273).const_mul 7800)
+    (by norm_num)).exp using 1
+  norm_num; ring_nf
+
+-- 323:36-38 exercise TemperatureComparisons | Exact error of the linear correction at each of −40,0,40 (including the zero error).
+theorem exercise_5_6_2_b (H : ℝ) (d : ℝ) (hd : d ∈ ({-40,0,40} : Set ℝ)) :
+    exp (-H*273/(7800*(273+d)))-exp (-H/7800)*(1+H*d/(7800*273)) =
+    exp (-H/7800)*(exp (H*d/(7800*(273+d)))-1-H*d/(7800*273)) := by
+  have p : 0 < 273+d := by simp at hd; rcases hd with rfl|rfl|rfl <;> norm_num
+  rw [show -H*273/(7800*(273+d)) = -H/7800+H*d/(7800*(273+d)) by field_simp; ring,exp_add]
+  ring
+
+-- 323:39-44 exercise LinearLapseRate | Pressure factor with positive absolute temperature and nonzero lapse rate; A is gM/R.
+theorem exercise_5_6_2_c (T A h : ℝ) (ht : 0 < T) (ha : 0 < a) (p : 0 < T-a*h) :
+    let f := fun x => exp ((A/a)*log ((T-a*x)/T))
+    f 0 = 1 ∧ HasDerivAt f (-A/(T-a*h)*f h) h := by
+  intro f
+  refine ⟨by simp [f,ht.ne'],?_⟩
+  have d := (((hasDerivAt_id' h).const_mul a).const_sub T).div_const T
+  convert ((d.log (by positivity)).const_mul (A/a)).exp using 1
+  unfold f; field_simp; ring
+
+-- 323:45-46 exercise MineDepths | Pressure ratios at 1000,3000,9000 m depth, with T=288 K and 0.0065 K/m.
+theorem exercise_5_6_2_d (d : ℝ) (hd : d ∈ ({1000,3000,9000} : Set ℝ)) :
+    exp (-10/78000*(-d)) = exp (d/7800) ∧
+    exp ((273/7800/0.0065)*log ((288-0.0065*(-d))/288)) = (1+13*d/576000)^(70/13:ℝ) := by
+  have p : 0 < d := by simp at hd; rcases hd with rfl|rfl|rfl <;> norm_num
+  rw [rpow_def_of_pos (by positivity),show (288-0.0065*(-d))/288 = 1+13*d/576000 by ring]
+  constructor <;> congr 1 <;> ring
+
+-- 324:4-8 exercise OxygenThreshold | At sea level the model allows survival; isothermal pressure at 3810 m falls short of the threshold.
+theorem exercise_5_6_2_e : 0.15 ≤ (1:ℝ)/5 ∧ exp (-3810/7800)/5 < 0.15 := by
+  rw [neg_div,exp_neg]
+  constructor
+  · norm_num
+  field_simp; linarith [add_one_le_exp (3810/7800)]
+
+-- 324:10-16 exercise AgeRatio | With mass balance m+r, invert the half-life law. Positive remaining mass is essential.
+theorem exercise_5_6_3_a (h : 0 < m) (u : 0 ≤ r) (p : 0 < t) :
+    (m+r)*exp (-(log 2/t)*(t*log ((m+r)/m)/log 2)) = m := by
+  have k := log_pos (by norm_num : (1:ℝ)<2)
+  rw [show -(log 2/t)*(t*log ((m+r)/m)/log 2) = -log ((m+r)/m) by field_simp,
+    exp_neg,exp_log (by positivity)]
+  field_simp
+
+-- 324:17-19 exercise ImpossibleExtrapolation | Even the shortest requested age exceeds the possible atomic fraction under isolated decay, so replenishment matters.
+theorem exercise_5_6_3_b (s : ℝ) (hs : s ∈ ({10^5,10^6,5*10^9} : Set ℝ)) :
+    1 < (10:ℝ)⁻¹ ^ 12*exp (s/1600*log 2) := by
+  have u : (40:ℝ) < s/1600 := by simp at hs; rcases hs with rfl|rfl|rfl <;> norm_num
+  have e := exp_lt_exp.mpr (mul_lt_mul_of_pos_right u (log_pos (by norm_num : (1:ℝ)<2)))
+  rw [show exp (40*log 2) = (2:ℝ)^40 by simpa [exp_log (by norm_num : (0:ℝ)<2)] using
+    exp_nat_mul (log 2) 40] at e
+  linarith
+
+-- 324:20-39 exercise CombinedLifetime | Independent exponential survival factors give additive rates.
+theorem exercise_5_6_3_c (a b t : ℝ) :
+    exp (-t/a)*exp (-t/b) = exp (-(a⁻¹+b⁻¹)*t) := by rw [← exp_add]; congr 1; ring
+
+-- 324:40-47 exercise DeficitFraction | Under the single exponential deficit model, the recovered fraction of the stated total input after one time constant.
+theorem exercise_5_6_3_d : (201-201*exp (-7/7))/(7*3*67) = (1-(exp 1)⁻¹)/7 := by
+  norm_num [exp_neg]; ring
+
+-- 324:48-325:8 exercise InferredLifetime | Solve for the inverse biological rate; units days.
+theorem exercise_5_6_3_e :
+    (1/9.4-log 2/14.3)⁻¹ ∈ Ioo (17:ℝ) 18 := by
+  have l := abs_le.mp log_two_near_10
+  have p : 0 < 1/9.4-log 2/14.3 := by linarith
+  rw [mem_Ioo,lt_inv_comm₀ (by norm_num) p,inv_lt_comm₀ p (by norm_num)]
+  constructor <;> linarith
+
+-- 325:9-16 open exercise exercise_5_6_4_a | Agreement at thicknesses 1 and 2 alone cannot fix the law at other thicknesses. A continuous multiplicative law for all successive layers suffices.
+-- 325:9-16 counterexample LayerMismatch | Normalized positive nonexponential attenuation meeting the single two-layer test.
+theorem exercise_5_6_4_a_obstruction :
+    ∃ f : ℝ → ℝ, f 0 = 1 ∧ f 2 = f 1*f 1 ∧ (∀ t, 0 < f t) ∧ ¬∃ k, ∀ t, f t = exp (-k*t) := by
+  refine ⟨fun t => exp (-(t*(t-1)*(t-2))^2),by norm_num,by norm_num,
+    fun t => exp_pos _,?_⟩
+  rintro ⟨k,h⟩
+  have a := exp_eq_exp.mp (h 1)
+  have b := exp_eq_exp.mp (h 3)
+  linarith
+
+-- 325:9-16 correction AttenuationLaw | A differentiable multiplicative transmission with unit initial value solves the exponential law.
+theorem exercise_5_6_4_a_corrected (f : ℝ → ℝ) (h : ∀ x y, f (x+y) = f x*f y)
+    (e : f 0 = 1) (d : HasDerivAt f (-k) 0) (ht : 0 ≤ t) : f t = exp (-k*t) := by
+  have q (x : ℝ) : HasDerivAt f (-k*f x) x := by
+    have u := (show HasDerivAt f (-k) (x-x) by simpa using d).const_mul (f x)
+    have u := u.comp x ((hasDerivAt_id' x).sub_const x)
+    simpa [Function.comp_def,← h,mul_comm] using u
+  simpa [e] using p316_l32 ht (fun x _ => q x)
+
+-- 325:17-22 exercise WaterTransmission | At 1000 cm the four relative transmissions are e⁻¹⁴,e⁻⁰·⁴⁶,e⁻⁰·⁴⁴,e⁻²·⁹.
+theorem exercise_5_6_4_b :
+    exp (-0.014*1000) < exp (-0.0029*1000) ∧ exp (-0.0029*1000) < exp (-0.00046*1000) ∧
+    exp (-0.00046*1000) < exp (-0.00044*1000) := by norm_num [exp_lt_exp]
+
+-- 325:42-326:9 open exercise exercise_5_6_6_a | Differentiate angular momentum to prove coplanarity, and handle collinear data (use the initial velocity line when initial position vanishes).
+-- 326:10-11 open exercise exercise_5_6_6_b | Show the vector trajectory is a linear image of the unit circle and distinguish its fundamental period from the constant case.
+-- 326:12-12 exercise SpatialEnergy | Sum the scalar conservation laws across spatial coordinates.
+theorem exercise_5_6_6_c (x v : Fin 3 → ℝ → ℝ) (hm : 0 < m)
+    (h : ∀ i, p319_l28 m k 0 (x i) (v i)) (s t : ℝ) :
+    ∑ i, (m*v i t^2+k*x i t^2) = ∑ i, (m*v i s^2+k*x i s^2) := by
+  apply Finset.sum_congr rfl
+  intro i _
+  have e := exercise_5_6_5_a_corrected hm (h i) t s
+  unfold energy at e; linarith
+
+-- 326:13-14 exercise SpatialUniqueness | At a shifted time origin the IVP is unique coordinate by coordinate.
+theorem exercise_5_6_6_d (hm : 0 < m) (hk : 0 < k) (X V : Fin 3 → ℝ) :
+    ∃! s : Fin 3 → (ℝ → ℝ) × (ℝ → ℝ),
+      ∀ i, p319_l28 m k 0 (s i).1 (s i).2 ∧ (s i).1 0 = X i ∧ (s i).2 0 = V i := by
+  choose s h u using fun i => show ∃ s : (ℝ → ℝ) × (ℝ → ℝ),
+      (p319_l28 m k 0 s.1 s.2 ∧ s.1 0 = X i ∧ s.2 0 = V i) ∧
+      ∀ r : (ℝ → ℝ) × (ℝ → ℝ), p319_l28 m k 0 r.1 r.2 ∧ r.1 0 = X i ∧ r.2 0 = V i → r = s
+    from exercise_5_6_5_c hm hk (X i) (V i)
+  exact ⟨s,h,fun v e => funext fun i => u i _ (e i)⟩
+
+-- 326:15-26 exercise ComplexHarmonicModes | Shift the time origin to the initial time; exponential coefficients give the linear image of the circle.
+theorem exercise_5_6_7_a (z v : ℂ) (t : ℝ) :
+    (z-Complex.I*v)/2*Complex.exp (t*Complex.I)+(z+Complex.I*v)/2*Complex.exp (-(t:ℂ)*Complex.I)
+      = z*Complex.cos t+v*Complex.sin t := by
+  rw [Complex.exp_mul_I,(p293_l35 _).2.2]
+  linear_combination -v*Complex.sin t*Complex.I_sq
+
+-- 326:24-26 open claim p326_l24 | Characterize the circle by orthogonal equal-length data and the segment by real-linear dependence, including zero data.
+-- 326:27-35 open exercise exercise_5_6_7_b | Use dτ/dt=|z|² off collisions, differentiate the squared orbit twice in τ, and identify the inverse-square coefficient with twice the invariant energy.
+-- 326:36-37 open exercise exercise_5_6_7_c | The focal identity applies to bounded noncollision orbits arising by squaring. Unrestricted inverse-square motion can be unbound; justify the converse only in the elliptic regime.
+-- 326:38-48 exercise EulerOrbit | Explicit simultaneous Euler step: initial unit circle data drift outward already at the first step.
+theorem exercise_5_6_7_d (h : ℝ) (p : 0 < h) :
+    let step := fun z v : ℂ => (z+v*h,v-z*h/↑(‖z‖^3))
+    (step 1 Complex.I).2 = Complex.I-h ∧ 1 < ‖(step 1 Complex.I).1‖ := by
+  dsimp
+  refine ⟨by simp,?_⟩
+  have e : 1 < ‖1+Complex.I*h‖^2 := by
+    rw [← Complex.normSq_eq_norm_sq,Complex.normSq_apply]; simp; nlinarith
+  nlinarith [norm_nonneg (1+Complex.I*h)]
+
+abbrev ConversionFractions := @exercise_5_6_1_a
+abbrev EnergyFraction := @exercise_5_6_1_b
+abbrev CitySpeed := @exercise_5_6_1_c
+abbrev SpeedStationarity := @exercise_5_6_1_e
+abbrev RatioStationarity := @exercise_5_6_1_f
+abbrev ThermalPressureCorrection := @exercise_5_6_2_a
+abbrev TemperatureComparisons := @exercise_5_6_2_b
+abbrev LinearLapseRate := @exercise_5_6_2_c
+abbrev MineDepths := @exercise_5_6_2_d
+abbrev OxygenThreshold := @exercise_5_6_2_e
+abbrev AgeRatio := @exercise_5_6_3_a
+abbrev ImpossibleExtrapolation := @exercise_5_6_3_b
+abbrev CombinedLifetime := @exercise_5_6_3_c
+abbrev DeficitFraction := @exercise_5_6_3_d
+abbrev InferredLifetime := @exercise_5_6_3_e
+abbrev LayerMismatch := @exercise_5_6_4_a_obstruction
+abbrev AttenuationLaw := @exercise_5_6_4_a_corrected
+abbrev WaterTransmission := @exercise_5_6_4_b
+abbrev SpatialEnergy := @exercise_5_6_6_c
+abbrev SpatialUniqueness := @exercise_5_6_6_d
+abbrev ComplexHarmonicModes := @exercise_5_6_7_a
+abbrev EulerOrbit := @exercise_5_6_7_d
+
+end
+end Zoerich.MathematicalAnalysis1.Chapter05

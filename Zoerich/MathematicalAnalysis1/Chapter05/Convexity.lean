@@ -1,0 +1,282 @@
+import Zoerich.MathematicalAnalysis1.Chapter05.Extrema
+import Zoerich.MathematicalAnalysis1.Chapter03.Growth
+import Mathlib.Analysis.Calculus.LHopital
+import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+namespace Zoerich.MathematicalAnalysis1.Chapter05
+noncomputable section
+open Set Real Filter Topology
+variable {f : ℝ → ℝ} {a b x p : ℝ}
+
+-- 262:13-19 definition ConvexDown | (5.92) Chord test on the open domain.
+abbrev definition_5_4_1 (a b : ℝ) (f : ℝ → ℝ) := ConvexOn ℝ (Ioo a b) f
+
+-- 262:17-19 definition StrictlyConvexDown | Exclude equal abscissae and zero weights.
+abbrev definition_5_4_1_strict (a b : ℝ) (f : ℝ → ℝ) := StrictConvexOn ℝ (Ioo a b) f
+
+-- 262:20-29 figure ChordHeight | Fig. 5.11: strict epigraph is closed under convex combinations.
+theorem figure_5_11 (k : ConvexOn ℝ (Ioo a b) f) :
+    Convex ℝ {z : ℝ × ℝ | z.1 ∈ Ioo a b ∧ f z.1 < z.2} := by
+  rintro ⟨x,y⟩ ⟨hx,hy⟩ ⟨u,v⟩ ⟨hu,hv⟩ r s hr hs e
+  refine ⟨k.1 hx hu hr hs e,lt_of_le_of_lt (k.2 hx hu hr hs e) ?_⟩
+  change r*f x+s*f u < r*y+s*v
+  change f x < y at hy
+  change f u < v at hv
+  rcases hr.eq_or_lt with rfl|l
+  · nlinarith
+  nlinarith [mul_pos l (sub_pos.mpr hy), mul_nonneg hs (sub_nonneg.mpr hv.le)]
+
+-- 262:30-33 definition ConvexUp | Reverse the chord comparison.
+abbrev definition_5_4_2 (a b : ℝ) (f : ℝ → ℝ) := ConcaveOn ℝ (Ioo a b) f
+
+-- 263:7-37 claim AdjacentChords | (5.93) Equivalent secant form.
+abbrev p263_l07 := @convexOn_iff_slope_mono_adjacent
+
+-- 263:30-37 claim StrictAdjacentChords | Strict adjacent secant form.
+abbrev p263_l30 := @strictConvexOn_iff_slope_strict_mono_adjacent
+
+-- 263:38-264:19 proposition ConvexDerivativeTest | Increasing slopes and strict increase characterize both notions of convexity.
+theorem proposition_5_4_5 (h : DifferentiableOn ℝ f (Ioo a b)) :
+    (ConvexOn ℝ (Ioo a b) f ↔ MonotoneOn (deriv f) (Ioo a b)) ∧
+    (StrictConvexOn ℝ (Ioo a b) f ↔ StrictMonoOn (deriv f) (Ioo a b)) := by
+  have d (x) (hx : x ∈ Ioo a b) := h.differentiableAt (isOpen_Ioo.mem_nhds hx)
+  exact ⟨⟨fun k => k.monotoneOn_deriv d,fun m =>
+    MonotoneOn.convexOn_of_deriv (convex_Ioo a b) h.continuousOn (by simpa using h) (by simpa using m)⟩,
+    ⟨fun k => k.strictMonoOn_deriv d,fun m =>
+    StrictMonoOn.strictConvexOn_of_deriv (convex_Ioo a b) h.continuousOn (by simpa using m)⟩⟩
+
+-- 264:21-24 corollary SecondConvexTest | Nonnegative second derivative is equivalent to convexity; positivity suffices for strictness.
+theorem corollary_5_4_1 (h : DifferentiableOn ℝ f (Ioo a b))
+    (k : DifferentiableOn ℝ (deriv f) (Ioo a b)) :
+    (ConvexOn ℝ (Ioo a b) f ↔ ∀ x ∈ Ioo a b, 0 ≤ deriv (deriv f) x) ∧
+    ((∀ x ∈ Ioo a b, 0 < deriv (deriv f) x) → StrictConvexOn ℝ (Ioo a b) f) :=
+  ⟨(proposition_5_4_5 h).1.trans (proposition_5_4_1 k).2.2.1,
+   fun u => (proposition_5_4_5 h).2.mpr ((proposition_5_4_1 k).1 u)⟩
+
+-- 264:27-33 example PowerCurvature | Strict curvature in the two positive exponent ranges; endpoints give rays.
+theorem example_5_4_9 (p : ℝ) :
+    (1 < p → StrictConvexOn ℝ (Ici 0) (fun x : ℝ => x^p)) ∧
+    (0 < p → p < 1 → StrictConcaveOn ℝ (Ici 0) (fun x : ℝ => x^p)) ∧
+    (∀ t : ℝ, t^(0:ℝ) = 1 ∧ t^(1:ℝ) = t) :=
+  ⟨fun hp => strictConvexOn_rpow hp,fun l r => Real.strictConcaveOn_rpow l r,by simp⟩
+
+-- 264:27-33 claim NegativePowerCurvature | Strict convexity for negative exponent by strict increase of the derivative.
+theorem p264_l28 (hp : p < 0) : StrictConvexOn ℝ (Ioi 0) (fun x : ℝ => x^p) := by
+  have d (x : ℝ) (hx : 0 < x) := (hasDerivAt_rpow_const (Or.inl hx.ne' : x ≠ 0 ∨ 1 ≤ p))
+  apply StrictMonoOn.strictConvexOn_of_deriv (convex_Ioi _)
+    (fun x hx => (d x hx).continuousAt.continuousWithinAt)
+  rw [isOpen_Ioi.interior_eq]
+  intro x hx y hy h
+  rw [(d x hx).deriv,(d y hy).deriv]
+  exact mul_lt_mul_of_neg_left (rpow_lt_rpow_of_neg hx h (by linarith)) hp
+
+-- 264:34-265:4 example ExponentialCurvature | Fig. 5.12: nontrivial positive bases give a strict chord inequality.
+theorem example_5_4_10 (ha : 0 < a) (ne : a ≠ 1) :
+    StrictConvexOn ℝ univ (fun t : ℝ => a^t) := by
+  refine ⟨convex_univ,?_⟩
+  intro x _ y _ h r s hr hs e
+  have v : log a*x ≠ log a*y := mul_right_injective₀ (log_ne_zero_of_pos_of_ne_one ha ne) |>.ne h
+  simpa only [rpow_def_of_pos ha, smul_eq_mul,mul_add,mul_left_comm (log a)] using
+    strictConvexOn_exp.2 (mem_univ _) (mem_univ _) v hr hs e
+
+-- 264:37-265:5 example LogarithmicCurvature | Fig. 5.13: sign of the logarithmic scale determines the direction.
+theorem example_5_4_11 (ha : 0 < a) :
+    (a < 1 → StrictConvexOn ℝ (Ioi 0) (logb a)) ∧
+    (1 < a → StrictConcaveOn ℝ (Ioi 0) (logb a)) := by
+  constructor <;> intro h <;> refine ⟨convex_Ioi _,?_⟩ <;>
+    intro x hx y hy ne r s hr hs e <;>
+    have u := strictConcaveOn_log_Ioi.2 hx hy ne hr hs e <;>
+    simp only [logb, smul_eq_mul, ← mul_div_assoc, ← add_div] at *
+  · exact div_lt_div_of_neg_of_lt (log_neg ha h) u
+  exact div_lt_div_of_pos_right u (log_pos h)
+
+-- 265:5-5 open figure figure_5_13 | The increasing branch needs a>1; the label a>0 includes decreasing bases.
+-- 265:5-5 counterexample ReversedLogarithm | A positive base of one half reverses the order of 1 and 2.
+theorem figure_5_13_obstruction :
+    0 < (1:ℝ)/2 ∧ (1:ℝ)/2 ≠ 1 ∧ logb (1/2) 2 < logb (1/2) 1 :=
+  ⟨by norm_num,by norm_num,strictAntiOn_logb_of_base_lt_one (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)⟩
+
+-- 265:5-5 correction LogarithmBranches | Increasing for bases above one, decreasing for positive bases below one.
+theorem figure_5_13_corrected (ha : 0 < a) :
+    (1 < a → StrictMonoOn (logb a) (Ioi 0)) ∧ (a < 1 → StrictAntiOn (logb a) (Ioi 0)) :=
+  ⟨fun h => strictMonoOn_logb h,fun h => strictAntiOn_logb_of_base_lt_one ha h⟩
+
+-- 264:42-265:11 example SineCurvature | Fig. 5.14: the second derivative has sign opposite sine; strict first-quadrant chord.
+theorem example_5_4_12 :
+    deriv (deriv sin) = fun x => -sin x := by ext; simp
+
+-- 265:7-12 claim JordanStrict | Strict comparison with the chord between zero and π/2.
+abbrev p265_l07 := @Real.mul_lt_sin
+
+-- 265:16-266:29 proposition SupportingTangents | Weak and strict supporting tangent characterizations.
+theorem proposition_5_4_6 (h : DifferentiableOn ℝ f (Ioo a b)) :
+    (ConvexOn ℝ (Ioo a b) f ↔
+      ∀ x ∈ Ioo a b, ∀ y ∈ Ioo a b, f x+deriv f x*(y-x) ≤ f y) ∧
+    (StrictConvexOn ℝ (Ioo a b) f ↔
+      ∀ x ∈ Ioo a b, ∀ y ∈ Ioo a b, x ≠ y → f x+deriv f x*(y-x) < f y) := by
+  have d (x) (hx : x ∈ Ioo a b) := h.differentiableAt (isOpen_Ioo.mem_nhds hx)
+  constructor <;> constructor
+  · intro k x hx y hy
+    rcases lt_trichotomy x y with l|rfl|l
+    · have u := k.deriv_le_slope hx hy l (d x hx)
+      rw [slope_def_field, le_div_iff₀ (sub_pos.mpr l)] at u; linarith
+    · simp
+    have u := k.slope_le_deriv hy hx l (d x hx)
+    rw [slope_def_field, div_le_iff₀ (sub_pos.mpr l)] at u; linarith
+  · intro k; apply (proposition_5_4_5 h).1.mpr
+    intro x hx y hy l
+    rcases l.eq_or_lt with rfl|l
+    · exact le_rfl
+    exact le_of_mul_le_mul_right (by linarith [k x hx y hy,k y hy x hx]) (sub_pos.mpr l)
+  · intro k x hx y hy ne
+    rcases ne.lt_or_gt with l|l
+    · have u := k.deriv_lt_slope hx hy l (d x hx)
+      rw [slope_def_field, lt_div_iff₀ (sub_pos.mpr l)] at u; linarith
+    have u := k.slope_lt_deriv hy hx l (d x hx)
+    rw [slope_def_field, div_lt_iff₀ (sub_pos.mpr l)] at u; linarith
+  intro k; apply (proposition_5_4_5 h).2.mpr
+  intro x hx y hy l
+  exact lt_of_mul_lt_mul_right (by linarith [k x hx y hy l.ne,k y hy x hx l.ne']) (sub_pos.mpr l).le
+
+-- 266:31-35 example StrictExpSupport | Tangent at zero.
+abbrev example_5_4_13 := @Real.add_one_lt_exp
+
+-- 266:36-39 example StrictLogSupport | Tangent at one, positive domain.
+abbrev example_5_4_14 := @Real.log_lt_sub_one_of_pos
+
+-- 266:42-46 definition InflectionAt | Differentiable on a neighborhood with opposite weak convexities.
+def definition_5_4_3 (f : ℝ → ℝ) (x : ℝ) :=
+  ∃ a b, x ∈ Ioo a b ∧ DifferentiableOn ℝ f (Ioo a b) ∧
+    ((ConvexOn ℝ (Ioo a x) f ∧ ConcaveOn ℝ (Ioo x b) f) ∨
+     (ConcaveOn ℝ (Ioo a x) f ∧ ConvexOn ℝ (Ioo x b) f))
+
+-- 267:4-6 open claim p267_l04 | Weak convexity in Definition 3 includes lines, which cannot cross their own tangents. Strictness is needed for literal crossing.
+-- 267:4-6 counterexample LinearInflection | Every constant function satisfies the weak test but stays on its tangent.
+theorem p267_l04_obstruction : definition_5_4_3 (fun _ => 0) 0 ∧
+    ∀ x : ℝ, (0:ℝ) = 0 + deriv (fun _ : ℝ => (0:ℝ)) 0 * (x-0) :=
+  ⟨⟨-1,1,by norm_num,by fun_prop,.inl ⟨convexOn_const _ (convex_Ioo _ _),
+    concaveOn_const _ (convex_Ioo _ _)⟩⟩,by simp⟩
+
+-- 267:7-15 open claim p267_l07 | Pass from the weak convexities to an extremum of f′ at the join, deduce f″=0, and prove the sufficient opposite-sign test.
+-- 267:16-21 example SineInflectionJets | The second derivative vanishes at all integral multiples of π.
+theorem example_5_4_15 (k : ℤ) : deriv (deriv sin) (k*π) = 0 := by
+  rw [example_5_4_12]; simp
+
+-- 267:16-21 open claim p267_l18 | Certify the two strict convexity intervals on either side of each multiple of π and conclude Definition 3.
+-- 267:22-46 example CrossingEnvelope | A cubic ripple crosses zero and has the stated two-sided cubic bound.
+theorem example_5_4_16 (x : ℝ) :
+    |(2*x^3+x^3*sin (1/x^2))-2*x^3| ≤ |x^3| := by
+  rw [add_sub_cancel_left,abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (abs_sin_le_one _)
+
+-- 267:22-46 open claim p267_l30 | Show zero tangent and actual nonmonotonicity of the derivative on every punctured side; a sign-changing envelope alone does not exclude inflection.
+-- 267:49-268:59 proposition FiniteJensen | (5.95) Nonnegative normalized weights on any finite index set.
+abbrev proposition_5_4_7 := @ConvexOn.map_sum_le
+
+-- 268:60-62 claim JensenEquality | Equality iff all positively weighted abscissae coincide, for strictly convex f.
+abbrev p268_l60 := @StrictConvexOn.map_sum_eq_iff_of_pos
+
+-- 268:63-67 claim ReverseJensen | (5.96) Concave Jensen.
+abbrev p268_l63 := @ConcaveOn.le_map_sum
+
+-- 268:68-269:21 example WeightedAMGM | (5.97) Weighted AM–GM including zero entries; equal weights specialize to (5.98).
+abbrev example_5_4_17 := @Real.geom_mean_le_arith_mean_weighted
+
+-- 269:16-20 claim AMGMEquality | Strictly positive weights force all inputs equal.
+abbrev p269_l16 := @Real.geom_mean_eq_arith_mean_weighted_iff_of_pos
+
+-- 269:22-70 example PowerJensen | Jensen applied to power functions before the Hölder substitution.
+theorem example_5_4_18 {n : ℕ} {w X : Fin n → ℝ} (hw : ∀ i, 0 ≤ w i)
+    (h : ∑ i, w i = 1) (hx : ∀ i, 0 ≤ X i) (hp : 1 < p) :
+    (∑ i, w i*X i)^p ≤ ∑ i, w i*(X i)^p := by
+  simpa [smul_eq_mul] using (convexOn_rpow hp.le).map_sum_le (fun i _ => hw i) h (p := X)
+    (fun i _ => hx i)
+
+-- 269:40-70 open claim p269_l40 | Normalize by positive b powers, remove zero coordinates for forward Hölder and restrict reverse concavity to 0<p<1; negative powers are convex.
+-- 269:68-70 counterexample ReciprocalNotConcave | At exponent −1 the midpoint of 1 and 3 violates concavity.
+theorem p269_l40_obstruction :
+    (-1:ℝ) < 1 ∧ ((1+3:ℝ)/2)^(-1:ℝ) < ((1:ℝ)^(-1:ℝ)+(3:ℝ)^(-1:ℝ))/2 := by
+  norm_num [rpow_neg_one]
+
+-- 269:74-270:10 proposition RightZeroHopital | Zero over zero, finite left endpoint, right-hand approach.
+abbrev proposition_5_4_8 := @deriv.lhopital_zero_nhdsGT
+
+-- 269:74-270:14 claim LeftZeroHopital | Zero over zero from the left.
+abbrev p270_l04 := @deriv.lhopital_zero_nhdsLT
+
+-- 269:74-270:14 claim TopZeroHopital | Zero over zero at positive infinity.
+abbrev p270_l05 := @deriv.lhopital_zero_atTop
+
+-- 269:74-270:14 claim BottomZeroHopital | Zero over zero at negative infinity.
+abbrev p270_l06 := @deriv.lhopital_zero_atBot
+
+-- 270:10-44 open claim p270_l10 | Divergent denominator case at either finite or infinite endpoint: justify the auxiliary point choice with both small ratios, including infinite derivative limits.
+-- 270:45-58 example SineRatioRevisited | Recompute the punctured ratio from the derivative, not as an independent basis for the sine derivative.
+theorem example_5_4_19 : Tendsto (fun x : ℝ => sin x/x) (𝓝[≠] 0) (𝓝 1) := by
+  simpa [slope_def_field] using (hasDerivAt_iff_tendsto_slope.mp (hasDerivAt_sin 0))
+
+-- 271:4-7 counterexample CotangentRatio | Derivative quotient tends to zero while the original tends to positive infinity on the right.
+theorem example_5_4_20 :
+    Tendsto (fun x => deriv cos x/deriv sin x) (𝓝[>] 0) (𝓝 0) ∧
+    Tendsto (fun x => cos x/sin x) (𝓝[>] 0) atTop := by
+  have h : Tendsto cos (𝓝[>] 0) (𝓝 1) := by
+    simpa using (continuous_cos.continuousWithinAt (x := 0) (s := Ioi 0)).tendsto
+  have k : Tendsto sin (𝓝[>] 0) (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using
+      (continuous_sin.continuousWithinAt (x := 0) (s := Ioi 0)).tendsto,?_⟩
+    filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds pi_pos)] with x l r
+    exact sin_pos_of_pos_of_lt_pi l r
+  exact ⟨by simpa using (k.mono_right nhdsWithin_le_nhds).neg.div h one_ne_zero,
+    by simpa only [div_eq_mul_inv,Function.comp_def] using
+      h.pos_mul_atTop zero_lt_one (tendsto_inv_nhdsGT_zero.comp k)⟩
+
+-- 271:8-22 example LogOverPower | Positive powers dominate the logarithm.
+theorem example_5_4_21 (hp : 0 < p) : Tendsto (fun x : ℝ => log x/x^p) atTop (𝓝 0) :=
+  (isLittleO_log_rpow_atTop hp).tendsto_div_nhds_zero
+
+-- 271:23-41 example PowerOverExponential | Any real power against an exponential with base above one.
+theorem example_5_4_22 (ha : 1 < a) (p : ℝ) :
+    Tendsto (fun x : ℝ => x^p/a^x) atTop (𝓝 0) := (Chapter03.example_3_2_29 ha p).2
+
+abbrev ConvexDown := @definition_5_4_1
+abbrev StrictlyConvexDown := @definition_5_4_1_strict
+abbrev ChordHeight := @figure_5_11
+abbrev ConvexUp := @definition_5_4_2
+abbrev AdjacentChords := @p263_l07
+abbrev StrictAdjacentChords := @p263_l30
+abbrev ConvexDerivativeTest := @proposition_5_4_5
+abbrev SecondConvexTest := @corollary_5_4_1
+abbrev PowerCurvature := @example_5_4_9
+abbrev NegativePowerCurvature := @p264_l28
+abbrev ExponentialCurvature := @example_5_4_10
+abbrev LogarithmicCurvature := @example_5_4_11
+abbrev ReversedLogarithm := @figure_5_13_obstruction
+abbrev LogarithmBranches := @figure_5_13_corrected
+abbrev ReciprocalNotConcave := @p269_l40_obstruction
+abbrev SineCurvature := @example_5_4_12
+abbrev JordanStrict := @p265_l07
+abbrev SupportingTangents := @proposition_5_4_6
+abbrev StrictExpSupport := @example_5_4_13
+abbrev StrictLogSupport := @example_5_4_14
+abbrev InflectionAt := @definition_5_4_3
+abbrev LinearInflection := @p267_l04_obstruction
+abbrev SineInflectionJets := @example_5_4_15
+abbrev CrossingEnvelope := @example_5_4_16
+abbrev FiniteJensen := @proposition_5_4_7
+abbrev JensenEquality := @p268_l60
+abbrev ReverseJensen := @p268_l63
+abbrev WeightedAMGM := @example_5_4_17
+abbrev AMGMEquality := @p269_l16
+abbrev PowerJensen := @example_5_4_18
+abbrev RightZeroHopital := @proposition_5_4_8
+abbrev LeftZeroHopital := @p270_l04
+abbrev TopZeroHopital := @p270_l05
+abbrev BottomZeroHopital := @p270_l06
+abbrev SineRatioRevisited := @example_5_4_19
+abbrev CotangentRatio := @example_5_4_20
+abbrev LogOverPower := @example_5_4_21
+abbrev PowerOverExponential := @example_5_4_22
+
+end
+end Zoerich.MathematicalAnalysis1.Chapter05
