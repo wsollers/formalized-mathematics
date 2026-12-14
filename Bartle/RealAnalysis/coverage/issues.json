@@ -1,0 +1,21 @@
+{
+  "open": [
+    {"id":"p017_l18","pdf":[17,17],"lines":[17,18],"issue":"As a standalone reformulation, uniqueness of outputs does not imply existence. The empty relation on a singleton passes this test. Definition 1.1.6 itself includes existence; the equivalent two-part test requires a full first projection.","counterexample":"p017_l18_counterexample","correction":"p017_l18_corrected"},
+    {"id":"example_1_2_4_g","pdf":[27,27],"lines":[21,30],"issue":"Intentionally false induction claim. The maximum can be two with inputs one and two. Subtracting one leaves the positive domain; only the conditional step for positive predecessors is retained.","counterexample":"example_1_2_4_g_counterexample","correction":"example_1_2_4_g_corrected"},
+    {"id":"exercise_1_2_18","pdf":[28,28],"lines":[32,32],"issue":"The strict inequality is equality at one. The bridge in the hint is strict, so the corrected result has strictness precisely from two onward.","counterexample":"exercise_1_2_18_counterexample","correction":"exercise_1_2_18_corrected"},
+    {"id":"theorem_1_3_2","pdf":[29,29],"lines":[14,15],"issue":"The book's natural numbers exclude zero. The finite empty set has no positive count. Include zero for all finite sets, or use theorem_1_3_2_nonempty for the positive conclusion.","counterexample":"theorem_1_3_2_counterexample","correction":"theorem_1_3_2_corrected"},
+    {"id":"p030_l27","pdf":[30,30],"lines":[26,28],"issue":"Taken literally, all odd labels cannot go to negative integers when the first label maps to zero. The displayed enumeration uses odd labels greater than one for the negative part.","counterexample":"p030_l27_counterexample","correction":"p030_l26"},
+    {"id":"theorem_1_3_10","pdf":[31,31],"lines":[12,33],"issue":"The empty set is countable and embeds into the naturals but admits no surjection from them. All three tests agree on nonempty sets; theorem_1_3_10_ac needs no extra assumption.","counterexample":"theorem_1_3_10_counterexample","correction":"theorem_1_3_10_corrected"},
+    {"id":"p032_l24","pdf":[32,32],"lines":[24,28],"issue":"The proof's simultaneous surjections require every row to be nonempty. An empty first row already blocks the construction, even if the union is inhabited. Theorem 1.3.12 itself holds without restriction.","counterexample":"p032_l24_counterexample","correction":"p032_l24_corrected"}
+  ],
+  "exclusions": [
+    {"pdf":[13,13],"lines":[13,44],"reason":"Chapter roadmap, terminology preferences and reading advice are not separate assertions; the rational enumeration preview is p013_l30."},
+    {"pdf":[16,17],"lines":[37,14],"reason":"Historical discussion of the word function is contextual. The quadratic evaluations, rule and precise graph correspondence are recorded."},
+    {"pdf":[18,18],"lines":[30,33],"reason":"The machine analogy adds no mathematical assertion beyond the graph, value and allowed inputs recorded in Figures 1.1.4–6."},
+    {"pdf":[24,24],"lines":[21,27],"reason":"Pedagogical motivation only. The ordering and induction principles that follow have separate records."},
+    {"pdf":[28,28],"lines":[52,56],"reason":"Appendix navigation rather than additional results about finite sets."},
+    {"pdf":[33,33],"lines":[3,13],"reason":"Historical attribution and correspondence are not propositions here. The two cardinality claims and Cantor's theorem are recorded."},
+    {"pdf":[371,371],"lines":[11,16],"reason":"Advice on when to use hints. Repeated conclusions and proof instructions in the chapter hints are linked in REPRESENTATION.md rather than counted twice; independent steps are recorded separately."},
+    {"pdf":[372,372],"lines":[41,41],"reason":"Section 2.1 starts the next chapter's hints; no later material belongs to this pass."}
+  ]
+}
