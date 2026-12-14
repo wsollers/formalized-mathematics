@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-**Paused after Chapter 3.** The source and proof-text pass covers PDF 22–169,
-through printed page 148, §3.2.5 Exercise 11. The pass includes examples,
+**Paused after Chapter 4.** The source and proof-text pass covers PDF 22–191,
+through printed page 170, §4.2.3 Exercise 15. The pass includes examples,
 mathematical figures, proof constructions, exercises, hints and continuations.
 
 | Coverage | PDF | Implemented | Referenced | Open | Total |
@@ -19,7 +19,10 @@ mathematical figures, proof constructions, exercises, hints and continuations.
 | §3.1 Limit of a sequence | 100–127 | 152 | 8 | 13 | 173 |
 | §3.2 Limit of a function | 127–169 | 218 | 4 | 14 | 236 |
 | Chapter 3 | 100–169 | 370 | 12 | 27 | 409 |
-| Cumulative | 22–169 | 943 | 55 | 81 | 1,079 |
+| §4.1 Basic definitions and examples | 170–177 | 60 | 3 | 3 | 66 |
+| §4.2 Properties of continuous functions | 178–191 | 133 | 4 | 7 | 144 |
+| Chapter 4 | 170–191 | 193 | 7 | 10 | 210 |
+| Cumulative | 22–191 | 1,136 | 62 | 91 | 1,289 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -60,8 +63,30 @@ unproved results:
   divergence and the equivalence of two formulations do not prove the
   asymptotic law.
 
+**Chapter 4.** The pass includes §4.1 Definitions 0–7, Examples 1–12 and
+Fig. 4.1; §4.2 Definition 1, Theorems 1–5, Propositions 1–4, the
+intermediate-value and jump corollaries, Examples 1–11 and Exercises
+1–15 with their subparts. Ten disputed readings remain open, each
+with a separate obstruction and correction:
+
+- `p173_l30`: equality of a constant image with a singleton needs a point
+  in the domain.
+- `p176_l08`: repairing the limit at one point does not repair other
+  discontinuities as required by the whole-domain reading of Definition 5.
+- `p177_l41` and `exercise_4_2_1_c`: the reduced denominator of zero is
+  one. Both the real and rational restrictions have a discontinuity there;
+  one-point repair is local.
+- `p182_l53`: the reciprocal and logarithm examples use an omitted
+  boundary, not a point of the stated domains.
+- `exercise_4_2_10_a`, `_c`, `_d`: exact degree excludes zero and is not a
+  closed degree bound. Existence is given for degree at most n.
+- `exercise_4_2_12_d`: the polynomial must be normalized and the error
+  minimized in the monic class, not over all degree-n polynomials.
+- `exercise_4_2_13_b`: a singleton admits a best fit but not an alternant.
+  The two directions are given for a nondegenerate interval.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md). **Lean was not run and the proofs
 remain unverified.**
 
-**Next if resumed:** Chapter 4, PDF 170. No work beyond Chapter 3 is counted.
+**Next only if requested:** Chapter 5, PDF 192 (printed 171).

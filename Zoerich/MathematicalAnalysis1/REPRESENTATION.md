@@ -2,8 +2,9 @@
 
 Use the edition and page table in [SOURCE.md](SOURCE.md). Chapter 1 covers
 PDF 22–55, printed 1–34; Chapter 2 covers PDF 56–99, printed 35–78;
-Chapter 3 covers PDF 100–169, printed 79–148. The namespaces are
-`Zoerich.MathematicalAnalysis1.Chapter01`, `.Chapter02` and `.Chapter03`.
+Chapter 3 covers PDF 100–169, printed 79–148; Chapter 4 covers PDF
+170–191, printed 149–170. The namespaces are
+`Zoerich.MathematicalAnalysis1.Chapter01`, `.Chapter02`, `.Chapter03` and `.Chapter04`.
 The folder spelling differs
 from the printed name Zorich.
 
@@ -221,6 +222,50 @@ Gauss’ criterion uses the consecutive-term denominator from 10(c);
 the literal mixed denominator in 10(b) has a separate obstruction.
 Exercise 11 keeps the extended limsup and gives a positive sequence
 attaining the lower bound.
+
+## Chapter 4
+
+**Neighborhoods and domains.** A real formula represents a map only on
+its indicated domain. At a member use `ContinuousWithinAt`; for the
+undeleted limit use `𝓝[E] a`. The literal open intervals of §2.2 give
+the same test by `p171_l72`. The deleted base `Chapter03.approach`
+is used for comparison at an accumulation point, not to exclude
+isolated members. `C(E)` uses the subtype as source. Global predicates
+factor through restriction to E; a local predicate factors through
+eventual equality. The point oscillation is `oscillationWithin`, the
+right limit of the §3.2 widths, including infinity. On a missing side
+the filter is bottom; only a side with `NeBot` can witness a mismatch.
+
+**Examples and proofs.** The Riemann function uses `Rat.den` after
+reduction and zero on irrationals. Changing a single value is distinguished
+from continuity of a replacement throughout E. Bisection keeps an exact
+midpoint root forever; index zero denotes the input interval. Oscillatory
+sequences use positive `Chapter03.rank`. A monotone map may be weakly
+ordered; strict order or an actual inverse is required for injectivity.
+The decreasing case reflects the gaps. The inverse trigonometric branches
+use the indicated closed or open restrictions, with arccotangent in
+`(0,π)`. The commuting pair in Exercise 4(c) acts on an open interval;
+the question does not require a closed one. Chord lengths are positive.
+
+**Modulus and approximation.** Exercise 8 uses a strict distance cutoff,
+an extended nonnegative supremum, and the separate right-limit value
+at zero. Exercises 9–13 use real suprema of bounded errors on inhabited
+sets. `exactClass n` means `degree = n` (the zero polynomial has degree
+bottom); `polyClass n` means `degree ≤ n`. Existence uses the
+finite-dimensional restriction image with its uniform norm, not continuity
+of the bounded target. Alternating comparisons use interpolation and
+the signs of the nodal denominators. For necessity, separate successive
+blocks of extreme errors by roots and perturb in the resulting polynomial
+direction. The alternation test treats both degree conventions and uses
+`a < b` for distinct nodes. Exercise 12(b) gives the four Cartesian graph
+sets. Monic minimax scales `T n` by the reciprocal of `2^(n−1)`.
+
+**Germs and ideals.** Representatives may be extended arbitrarily outside
+a neighborhood. Continuous germs require continuity on some neighborhood,
+not merely at the center. Division is taken only where the denominator
+is nonzero near the center, as in Theorem 1. Ideals are absorbing
+additive subgroups, not necessarily unital subrings, and maximal ideals
+are proper. Interval evaluation kernels need no extra closedness hypothesis.
 
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**

@@ -80,7 +80,17 @@
     {"id":"example_3_2_36","pdf":[162,162],"lines":[24,34],"issue":"The prime number theorem is stated and its ratio formulation related to the remainder form; no proof of the prime number theorem itself is supplied."},
     {"id":"exercise_3_2_6_c","pdf":[168,168],"lines":[15,26],"issue":"The first radicand prints alpha instead of a. Taking alpha to be the one-step shift of a makes all differences zero. Use a in both tails.","counterexample":"exercise_3_2_6_c_obstruction","correction":"exercise_3_2_6_c_corrected"},
     {"id":"exercise_3_2_8_c","pdf":[168,168],"lines":[67,71],"issue":"A negative summable perturbation may start at minus one, making the prefix products vanish forever. Require every factor nonzero.","counterexample":"exercise_3_2_8_c_obstruction","correction":"exercise_3_2_8_c_corrected"},
-    {"id":"exercise_3_2_10_b","pdf":[169,169],"lines":[16,23],"issue":"With alpha in the denominator, geometric perturbations and p zero give a sequence tending to zero, not a nonzero constant. Use the next a as in part (c).","counterexample":"exercise_3_2_10_b_obstruction","correction":"exercise_3_2_10_b_corrected"}
+    {"id":"exercise_3_2_10_b","pdf":[169,169],"lines":[16,23],"issue":"With alpha in the denominator, geometric perturbations and p zero give a sequence tending to zero, not a nonzero constant. Use the next a as in part (c).","counterexample":"exercise_3_2_10_b_obstruction","correction":"exercise_3_2_10_b_corrected"},
+    {"id":"p173_l30","pdf":[173,173],"lines":[30,30],"issue":"Equality of a constant image with a singleton needs an inhabited domain; containment is unconditional.","counterexample":"p173_l30_obstruction","correction":"p173_l30_corrected"},
+    {"id":"p176_l08","pdf":[176,176],"lines":[8,16],"issue":"A deleted limit different from the value suffices for a local repair, not for a continuous replacement on all of E. Other discontinuities may remain.","counterexample":"p176_l08_obstruction","correction":"p176_l08_corrected"},
+    {"id":"p177_l41","pdf":[177,177],"lines":[41,43],"issue":"The exception claimed at zero contradicts the reduced denominator rule: zero over one gives value one.","counterexample":"p177_l41_obstruction","correction":"p177_l41_corrected"},
+    {"id":"p182_l53","pdf":[182,182],"lines":[53,56],"issue":"Zero belongs to neither domain, contrary to the membership premise of Example 5. Its argument works at an omitted boundary.","counterexample":"p182_l53_obstruction","correction":"p182_l53_corrected"},
+    {"id":"exercise_4_2_1_c","pdf":[188,188],"lines":[18,20],"issue":"The reduced rule is discontinuous even at zero on both domains; a one-point update repairs continuity there, not on the entire domain.","counterexample":"exercise_4_2_1_c_obstruction","correction":"exercise_4_2_1_c_corrected"},
+    {"id":"exercise_4_2_10_a","pdf":[190,190],"lines":[17,17],"issue":"For exact degree zero under degree(0) = −∞ the zero target has no minimizing nonzero constant. Include zero.","counterexample":"exercise_4_2_10_a_obstruction","correction":"exercise_4_2_10_a_corrected"},
+    {"id":"exercise_4_2_10_c","pdf":[190,190],"lines":[22,23],"issue":"The exact-degree step fails: constant one has a best constant but no best polynomial of exact degree one. Use a degree ceiling.","counterexample":"exercise_4_2_10_c_obstruction","correction":"exercise_4_2_10_c_corrected"},
+    {"id":"exercise_4_2_10_d","pdf":[190,190],"lines":[24,25],"issue":"Existence fails for exact degree, even for degree one and the constant target one. The closed degree-at-most space works.","counterexample":"exercise_4_2_10_d_obstruction","correction":"exercise_4_2_10_d_corrected"},
+    {"id":"exercise_4_2_12_d","pdf":[190,190],"lines":[47,49],"issue":"T₂ is not monic, and the unrestricted approximation error at zero is not its norm. Normalize Tₙ and optimize only over monic degree-n competitors.","counterexample":"exercise_4_2_12_d_obstruction","correction":"exercise_4_2_12_d_corrected"},
+    {"id":"exercise_4_2_13_b","pdf":[191,191],"lines":[10,12],"issue":"Without a < b, a best polynomial need not have n+2 distinct alternant points: on a singleton the constant one already fits exactly.","counterexample":"exercise_4_2_13_b_obstruction","correction":"exercise_4_2_13_b_corrected"}
   ],
   "exclusions": [
     {"pdf":[22,22],"lines":[6,7],"reason":"Introductory comments on the language of the text."},
@@ -124,6 +134,10 @@
     {"pdf":[135,135],"lines":[81,84],"reason":"Etymological, historical or bibliographic note."},
     {"pdf":[149,149],"lines":[65,65],"reason":"Etymological, historical or bibliographic note."},
     {"pdf":[157,157],"lines":[47,48],"reason":"Biographical note."},
-    {"pdf":[168,168],"lines":[104,104],"reason":"Biographical note on Viète."}
+    {"pdf":[168,168],"lines":[104,104],"reason":"Biographical note on Viète."},
+    {"pdf":[170,170],"lines":[53,56],"reason":"Edition imprint, DOI and folio."},
+    {"pdf":[177,177],"lines":[44,47],"reason":"Biographical notes on Dirichlet and Riemann."},
+    {"pdf":[183,183],"lines":[50,52],"reason":"Historical naming convention for Cantor–Heine."},
+    {"pdf":[190,190],"lines":[50,51],"reason":"Biographical note on de la Vallée Poussin."}
   ]
 }
