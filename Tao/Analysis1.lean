@@ -27,3 +27,13 @@ import Tao.Analysis1.Chapter03.Graphs
 import Tao.Analysis1.Chapter03.Recursion
 import Tao.Analysis1.Chapter03.Counting
 import Tao.Analysis1.Chapter03.CardinalArithmetic
+import Tao.Analysis1.Chapter04.Differences
+import Tao.Analysis1.Chapter04.IntegerOrder
+import Tao.Analysis1.Chapter04.Fractions
+import Tao.Analysis1.Chapter04.RationalOrder
+import Tao.Analysis1.Chapter04.Distance
+import Tao.Analysis1.Chapter04.Powers
+import Tao.Analysis1.Chapter04.Interspersing
+import Tao.Analysis1.Chapter04.Descent
+import Tao.Analysis1.Chapter04.Gaps
+import Tao.Analysis1.Chapter04.Decimals

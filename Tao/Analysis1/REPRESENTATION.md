@@ -94,3 +94,34 @@ source-labelled declaration; helpers and aliases do not add records.
   for infinite types. Deletion closes the missing label explicitly;
   the counting laws for products, functions and disjoint sums give
   arithmetic identities by transporting counts through bijections.
+
+## Chapter 4
+
+- `Tao.Analysis1.Chapter04.Difference` quotients natural pairs by cross
+  addition. `Fraction` quotients integer pairs by cross multiplication;
+  the denominator is nonzero but may have either sign. The operations
+  descend to these classes. The ring and field identities are proved on
+  representatives. The maps `differenceValue` and `fractionValue` are
+  bijections respecting arithmetic, allowing subsequent use of `ℤ` and
+  `ℚ`. Reciprocal and division on classes require a nonzero argument
+  and divisor respectively. A numerator belongs to a representative,
+  not to the whole class.
+- Integer comparison uses a natural increment. Positive rationals have
+  positive integer numerator and denominator witnesses. Separate bridges
+  relate the sign and difference comparisons to ordinary order.
+  `RationalDistance` takes values in `ℚ`, not `ℝ`. `Close ε x y` includes
+  positivity of `ε` and the **weak** distance bound. For nonpositive
+  budgets the text's hypothetical comparison concerns the bound alone.
+- Natural powers start at one, including at base zero. Negative powers
+  require nonzero bases. The integer laws reduce to the natural laws by
+  representing exponents as differences or splitting their signs.
+- The floor interval follows from Chapter 2 division applied to the
+  magnitude of the numerator, with a remainder adjustment for negative
+  fractions. Infinite descent uses index zero; the counterexamples start
+  at minus one and one. The missing square is proved by iterating the
+  smaller natural solution, not by invoking irrationality over the reals.
+- The gap arguments use rational lower sets with no rational least
+  upper bound. Decimal index `n` counts fractional digits, so the displayed
+  list starts at `n = 1`. Natural integer square roots give the digits.
+  Approximation, the Cauchy bounds and the obstruction to a rational
+  limit are expressed with rational tolerances only.

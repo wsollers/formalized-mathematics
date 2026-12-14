@@ -8,7 +8,9 @@
     {"id":"p027_l64","pdf":[27,27],"lines":[62,66],"issue":"The later expression uses an inverse square rather than the inverse cube in the derivative. It still diverges, but does not represent that derivative.","counterexample":"p027_l64_counterexample","correction":"example_1_2_12_derivative"},
     {"id":"p072_l05","pdf":[72,72],"lines":[4,6],"issue":"A second successor chain can start at a nonzero point without predecessor. The natural-number result uses the induction-based predecessor lemma.","counterexample":"p072_l05_counterexample","correction":"example_3_3_22"},
     {"id":"p072_l22","pdf":[72,72],"lines":[22,24],"issue":"Successor onto the nonzero naturals is bijective. The two finite maps of Example 3.3.21, not the two successor maps, illustrate the intended point.","counterexample":"p072_l22_counterexample","correction":"p072_l22_corrected"},
-    {"id":"exercise_3_6_8","pdf":[89,89],"lines":[37,40],"issue":"The empty set injects into a singleton with no reverse map. Under an injection it suffices and is necessary that the source be inhabited or the target empty. The converse uses choice.","counterexample":"exercise_3_6_8_counterexample","correction":"exercise_3_6_8_corrected"}
+    {"id":"exercise_3_6_8","pdf":[89,89],"lines":[37,40],"issue":"The empty set injects into a singleton with no reverse map. Under an injection it suffices and is necessary that the source be inhabited or the target empty. The converse uses choice.","counterexample":"exercise_3_6_8_counterexample","correction":"exercise_3_6_8_corrected"},
+    {"id":"p095_l22","pdf":[95,95],"lines":[22,23],"issue":"The mixed product sign is reversed: minus one times one is negative.","counterexample":"p095_l22_counterexample","correction":"p095_l22_corrected"},
+    {"id":"p110_l10","pdf":[110,110],"lines":[10,10],"issue":"The third displayed square omits a nine. The exact square of 1.414 is 1.999396, as in Example 4.4.6, not 1.99396.","counterexample":"p110_l10_counterexample","correction":"p110_l10_corrected"}
   ],
   "exclusions": [
     {"pdf":[18,18],"lines":[1,25],"reason":"Subject descriptions and the course overview give no theorem about Fourier synthesis or other fields of analysis. The concrete function-space structure is recorded at p018_l12."},
@@ -60,6 +62,13 @@
     {"pdf":[82,82],"lines":[29,32],"reason":"The metatheoretic independence of arbitrary choice is not asserted as a theorem in Lean. The selection principle with choice is remark_3_5_13."},
     {"pdf":[84,85],"lines":[41,17],"reason":"The philosophical comparison of ordinals with cardinals does not introduce infinite ordinal arithmetic. The finite counting characterization is in definition_3_6_10."},
     {"pdf":[89,89],"lines":[5,16],"reason":"The alternative foundation and later discussion of infinite cardinals are previews. The three operations and the requested arithmetic applications are formalized."},
-    {"pdf":[89,89],"lines":[39,40],"reason":"The converse is proved using a chosen section in exercise_3_6_8_converse. The aside about the necessity of choice is not a specified independence problem."}
+    {"pdf":[89,89],"lines":[39,40],"reason":"The converse is proved using a chosen section in exercise_3_6_8_converse. The aside about the necessity of choice is not a specified independence problem."},
+    {"pdf":[92,92],"lines":[4,15],"reason":"The scaffolding metaphor is motivational. The mathematical comparison with subtraction is in p096_l36 and p092_l06."},
+    {"pdf":[92,92],"lines":[43,45],"reason":"The parallel interpretation of real numbers is a forward reference. The integer and fraction classes are treated in p092_l37 and p092_l43."},
+    {"pdf":[99,99],"lines":[37,39],"reason":"The footnote about ratios in limits previews differentiation and specifies no extra limit or hypotheses. The zero-divisor obstruction is p099_l35."},
+    {"pdf":[103,104],"lines":[36,10],"reason":"The opening recap restates p102_l06, lemma_4_2_7 and remark_4_2_10 before introducing the new operations."},
+    {"pdf":[105,105],"lines":[4,7],"reason":"Remark 4.3.5 previews later uses of closeness without defining limits or Cauchy sequences here."},
+    {"pdf":[107,107],"lines":[34,37],"reason":"The informal line is a visualization, not an additional geometric construction. Its order restriction is p107_l38."},
+    {"pdf":[110,110],"lines":[11,18],"reason":"The proposed construction of reals and the alternative foundations are previews. The rational approximation and limit obstruction are p110_l07_cauchy, p110_l09 and p110_l11; p110_l16 treats the decimal ambiguity."}
   ]
 }
