@@ -183,3 +183,54 @@ The namespace is `Bridger.RealAnalysisConstructive.Chapter03`.
   the target and a negative term otherwise. This assigns zeros to one side;
   repeated crossings give exhaustion, and the next-term size controls
   overshoot. The witness is mathematical, not a compiled program.
+
+## Chapter 4
+
+The namespace is `Bridger.RealAnalysisConstructive.Chapter04`.
+
+- `Radius f S e d` keeps the positive input radius, strict distance test and
+  weak output bound. `UC` quantifies over positive tolerances; `Scale` takes
+  an actual radius function. Halving a tolerance gives the strict metric
+  bridge. Composition uses the inner function's domain and strict control
+  at the outer radius. The product uses two bounds and a reciprocal needs
+  positive separation. Total division, logarithms and real powers in `ℝ`
+  do not enlarge the intended domains.
+- Finite meshes use nodes 0 through `n`. A separated comparison and
+  approximate finite extrema give sample points, not a selector for exact
+  maxima. Nonnegative roots and signed odd roots use Chapter 2. The
+  negative-input convention for `Real.rpow` is an external comparison;
+  the absolute-base alternative is identified separately.
+- Image Cauchy thresholds use the input threshold at half the supplied
+  radius. The limit is represented by a Chapter 1 `Number`. Relative,
+  deleted and one-sided limits use distinct filters. `DenseIn` tests open
+  intervals, and `Punctured` requires positive distance to each listed
+  point. For the extension, `boxesAt` collects all allowed real panels;
+  `complete` takes their rational overspreads. The common point agrees with
+  the original map and retains **every** original radius. The sequence
+  construction is separate. Uniqueness is `EqOn` on the target, not on
+  arbitrary values outside it. Choice packages existential witnesses.
+- Union tags, `SignAt`, `JumpBranch` and `Known` are data. Existence after
+  erasure or a classical total comparison does not give a branch algorithm.
+  `splice` uses two clamped evaluations and the shared value. The polygonal
+  interpolant uses increasing adjacent nodes, not the empty reversed pair.
+  The five subinterval conditions are the source's `C1` through `C5`.
+- The Riemann example evaluates a supplied rational by its reduced positive
+  denominator, or returns zero from strong irrationality. At a classified
+  center the finite candidate argument uses rational comparisons or the
+  supplied strict gaps. `riemann` is only the external total comparison.
+  The integral, ordinary derivative and pointwise-limit comparisons in
+  Appendix I are not claims about all constructive functions.
+- The singular inverse uses Chapter 2's marked brackets, two outer inverse
+  bounds and a central gap. A signed upper slope alone allows a downward
+  jump. The corrected two-sided version assumes sign preservation and
+  positive local lower slopes. The one-sided endpoint construction proves
+  that the limiting argument maps to zero without prescribing that argument.
+- Appendix III reuses the signed digits at positive indices. The rational
+  evaluator `p181_l03` takes a sum through `n+1` and uses two positive parts,
+  not an exact sign of the limiting sum. For rational error `e > 0`, use
+  `n+1 > 2/e` and the left endpoint of an input box of width below `e/24`.
+  A finite alarm permits a bounded digit scan; the first nonzero digit gives
+  the sign and hence the outer zero. Splitting on the real order from a bare
+  negation of the conjecture is a separate external comparison. Exact sign
+  information at the midpoint and the weaker information from a supplied
+  zero are separate reductions.

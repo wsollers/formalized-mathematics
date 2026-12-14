@@ -11,11 +11,12 @@ counts, not counts of independent errors or computer-checked theorems.
 | Chapter 1 including the Goldbach appendix, PDF 28–85 | 422 | 53 | 6 |
 | Chapter 2, PDF 86–115, §§2.0–2.4 | 268 | 16 | 20 |
 | Chapter 3, PDF 116–154, §§3.1–3.3 and Appendices I–II | 332 | 16 | 36 |
-| Cumulative | 1,139 | 89 | 65 |
+| Chapter 4, PDF 156–181, §§4.1–4.2 and Appendices I–III | 312 | 17 | 29 |
+| Cumulative | 1,451 | 106 | 94 |
 
-**Paused after Chapter 3.** The visual and textual review ends at PDF 154,
-printed page 137. If resumed, the next location is Chapter 4, PDF 156,
-printed page 139. `coverage/manifest.json` records proof scripts
+**Paused after Chapter 4.** The visual and textual review ends at PDF 181,
+printed page 164. The next location, only if requested, is Chapter 5,
+PDF 182, printed page 165. `coverage/manifest.json` records proof scripts
 and new definitions as `implemented`, direct reuse as `referenced`, and
 unresolved readings as `open`.
 
@@ -97,5 +98,42 @@ in `coverage/issues.json`:
 - Appendices I–II (6): the exponential base threshold, a change-of-variable
   factor, the first root, cancellation in a selected tail, absolute versus
   signed products, and the zero-index reciprocal square root.
+
+## Chapter 4
+
+The 358 new records bring the book total to 1,651. The pass includes both
+exercise sets (15 and 9 exercises), the figures and all three local appendices
+with their exercises. Open counts refer to the original readings, not the
+separate obstructions, comparisons or corrected statements.
+
+| Scope | Implemented | Referenced | Open |
+|---|---:|---:|---:|
+| §4.1, PDF 156–164 | 103 | 11 | 10 |
+| §4.2, PDF 164–173 | 125 | 1 | 10 |
+| Appendix I, PDF 174–177 | 50 | 1 | 5 |
+| Appendix II, PDF 178–179 | 14 | 0 | 4 |
+| Appendix III, PDF 180–181 | 20 | 4 | 0 |
+
+`coverage/issues.json` links each of the 29 open readings:
+
+- §4.1: the repeated exponent, decreasing-base panels, signed versus
+  absolute slope bounds, strictness at equal inputs, logarithm at base one,
+  two singleton exceptions to root slope failure, the composite's domain,
+  weak inner control at the outer radius and the last-index mesh rule.
+- §4.2: the coefficient in the removable-hole sample, six degenerate
+  density or uniqueness readings (PDF 166, 168, 171 and 172), weak-sign
+  selection versus nonmembership, the unbounded cubic oscillatory example
+  and unspecified negative inputs for general real powers.
+- Appendix I: regularity in the quotient rule, a singleton in the Riemann
+  example, classification of π + e, and unrestricted differentiation and
+  pointwise limits. The link for π + e is a decision reduction and an
+  equivalence, not a classification or a proof of undecidability.
+- Appendix II: Theorem 4.2.30, its cross-zero ordering step, the reversed
+  radius comparison and the two-sided exercise. A plateau and a downward
+  jump show distinct defects. The corrected construction uses positive
+  lower bounds on each side and sign preservation.
+
+Appendix III gives finite-precision evaluation, conditional zero locations
+and decision reductions, not a solution of Goldbach's conjecture.
 
 Lean was not run and the proofs remain unverified.
