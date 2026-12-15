@@ -12,9 +12,10 @@ source records, not distinct problems or independent errors.
 | 3 | PDF 50–90, §§3.1–3.6, including all exercises and additional challenges | 305 | 10 | 3 |
 | 4 | PDF 91–110, §§4.1–4.4, including all 22 exercises and their subparts | 238 | 7 | 2 |
 | 5 | PDF 111–142, opening and §§5.1–5.6, including all 24 exercises and their subparts | 277 | 9 | 7 |
-| **Total** | **1092 source records** | **1044** | **30** | **18** |
+| 6 | PDF 143–171, §§6.1–6.7, including all 35 exercises, subparts and hints | 264 | 6 | 5 |
+| **Total** | **1367 source records** | **1308** | **36** | **23** |
 
-Paused after Chapter 5. Next, only if requested: Chapter 6, PDF 143 (printed 126).
+Next: Chapter 7, PDF 172 (printed 155).
 
 Chapter 1 distinguishes an exceptional integral slice and a local power
 limit from unrestricted readings. The mixed-partial example needs a scalar
@@ -56,6 +57,21 @@ and hence also in Exercise 5.6.1(c,e); weak increase holds. On PDF 141,
 strict positivity is sufficient but not necessary for power cancellation,
 and the negative-numerator argument needs the second denominator `b′`.
 There are no separately identified unfinished proof scripts.
+
+Chapter 6 covers printed pages 126–154. Its 275 records include weak
+error bounds on integer-indexed sequences, the formal-to-analytic limit
+argument, extended extrema, recurrence, completeness, standard limits,
+least-index subsequences, Bolzano–Weierstrass and real powers constructed
+from rational approximants.
+
+Five original readings remain open with separate obstructions and
+corrections. Monotonicity alone does not imply convergence (PDF 155).
+The parent stream on PDF 167 omits the earlier sixth term, `0.001`.
+On PDF 168 “some” means at least one, not necessarily fewer than all.
+The first index in the hint on PDF 169 can select zero, so the reciprocal
+construction drops that choice. The power estimate at PDF 170:24 is an
+inequality, not an equality. These are not unfinished exercises; no
+separate unfinished proof step was identified.
 
 Review covered rendered pages, source spans, names, dependencies and
 proof text only. **Lean was not run and the proofs remain unverified.**

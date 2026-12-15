@@ -17,7 +17,12 @@
     {"id":"p141_l06","pdf":[141,141],"lines":[6,8],"issue":"The two opposite threes preclude unrestricted cancellation, but positivity is not necessary. A zero base forces the other base to vanish; nonnegative bases suffice.","counterexample":"p141_l06_counterexample","correction":"p141_l04"},
     {"id":"p141_l34","pdf":[141,141],"lines":[34,36],"issue":"Writing −1/2 as −2/4 disproves the repeated denominator in the negative case. Keep the second denominator b′; the independence lemma itself is valid.","counterexample":"p141_l34_counterexample","correction":"p141_l34_corrected"},
     {"id":"exercise_5_6_1_c","pdf":[142,142],"lines":[19,23],"issue":"Part (c) cannot be proved at zero. The corrected exercise characterizes positivity by strict positivity of the radicand.","counterexample":"lemma_5_6_6_c_counterexample","correction":"exercise_5_6_1_c_corrected"},
-    {"id":"exercise_5_6_1_e_strict","pdf":[142,142],"lines":[19,24],"issue":"Only the strict reading at zero fails. The full-domain exercise proves weak increase; the positive case gives strict increase.","counterexample":"lemma_5_6_6_e_counterexample","correction":"exercise_5_6_1_e"}
+    {"id":"exercise_5_6_1_e_strict","pdf":[142,142],"lines":[19,24],"issue":"Only the strict reading at zero fails. The full-domain exercise proves weak increase; the positive case gives strict increase.","counterexample":"lemma_5_6_6_e_counterexample","correction":"exercise_5_6_1_e"},
+    {"id":"p155_l41","pdf":[155,155],"lines":[41,43],"issue":"The increasing positive integers diverge. The preceding proposition requires a finite bound in the direction of motion; the recap must retain that qualification.","counterexample":"p155_l41_counterexample","correction":"p155_l36"},
+    {"id":"example_6_6_3_display","pdf":[167,167],"lines":[15,20],"issue":"The earlier sixth entry is 0.001, not 1.0001. Deleting just that entry loses the required thousandth; the ellipsis alone does not specify the rest. The selection proof uses the full interleaving on PDF 166.","counterexample":"example_6_6_3_omission","correction":"example_6_6_3"},
+    {"id":"remark_6_6_7_exclusive","pdf":[168,168],"lines":[15,17],"issue":"All subsequences of a constant converge to its limit point. The guarantee is existence of at least one such subsequence; the alternating example shows why the universal conclusion is not guaranteed.","counterexample":"remark_6_6_7_counterexample","correction":"proposition_6_6_6"},
+    {"id":"exercise_6_6_3_hint_inverse","pdf":[169,169],"lines":[17,20],"issue":"The first minimum is zero, and an unbounded stream can start at zero. Discard the first choice and reindex from zero so all reciprocal terms are defined.","counterexample":"exercise_6_6_3_counterexample","correction":"exercise_6_6_3"},
+    {"id":"p170_l24","pdf":[170,170],"lines":[24,24],"issue":"With base two, exponents one and zero and bound one, the distance is one but the estimate is two, even with a valid root budget and steady tail. Use the inequality from line 15.","counterexample":"p170_l24_witness","correction":"p170_l24_corrected"}
   ],
   "exclusions": [
     {"pdf":[18,18],"lines":[1,25],"reason":"Subject descriptions and the course overview give no theorem about Fourier synthesis or other fields of analysis. The concrete function-space structure is recorded at p018_l12."},
@@ -86,6 +91,26 @@
     {"pdf":[137,137],"lines":[33,35],"reason":"Remark 5.5.14 previews subsequent applications of completeness and introduces no new assertion about a specified limit."},
     {"pdf":[138,138],"lines":[41,47],"reason":"Footnote 4 concerns terminology and etymology only."},
     {"pdf":[139,139],"lines":[19,29],"reason":"The meta-proof explains transfer of elementary proofs. All the stated real power laws themselves have individual scripts."},
-    {"pdf":[142,142],"lines":[13,17],"reason":"General real exponents are explicitly deferred. The comparison on rational exponents alone is definition_5_6_7_rpow."}
+    {"pdf":[142,142],"lines":[13,17],"reason":"General real exponents are explicitly deferred. The comparison on rational exponents alone is definition_5_6_7_rpow."},
+    {"pdf":[143,143],"lines":[5,18],"reason":"The recap of formal differences, quotients and limits introduces no further claim. The analytic identification is Proposition 6.1.15."},
+    {"pdf":[145,145],"lines":[4,8],"reason":"Consequences for terminology repeat the rational Cauchy equivalence in Proposition 6.1.4."},
+    {"pdf":[146,146],"lines":[26,31],"reason":"Notation for convergence only; the quantified test and index renaming are recorded separately."},
+    {"pdf":[147,147],"lines":[26,31],"reason":"Remark 6.1.14 points to Theorem 6.4.18; the analogy with earlier constructions introduces no new operation."},
+    {"pdf":[148,148],"lines":[4,6],"reason":"The rational boundedness references are Exercise 6.1.7 and Lemma 5.1.15. The extension to real streams is p148_l05."},
+    {"pdf":[150,150],"lines":[10,12],"reason":"The reference to later differentiation techniques supplies no new hypotheses for quotient convergence. The failed unrestricted rule has a counterexample here."},
+    {"pdf":[151,151],"lines":[7,11],"reason":"The distinction from set cardinality and the introduction to the new operations are terminological."},
+    {"pdf":[152,152],"lines":[17,19],"reason":"Recall of the previous real-set supremum only. Its compatibility on real images is recorded separately."},
+    {"pdf":[155,155],"lines":[10,12],"reason":"The review of Corollary 6.1.17 precedes the separately recorded failed converse."},
+    {"pdf":[157,157],"lines":[14,15],"reason":"Remark 6.4.2 gives only the etymology of adherence."},
+    {"pdf":[157,157],"lines":[32,34],"reason":"The finite domain is in Definition 6.4.1. The extension is recorded at Exercise 6.4.8."},
+    {"pdf":[161,161],"lines":[50,53],"reason":"The attribution to (c) and (d) omits the use of (e) for endpoint membership. The finite extremality argument itself is p161_l50."},
+    {"pdf":[162,162],"lines":[46,49],"reason":"Remark 6.4.16 previews computations without specifying another sequence."},
+    {"pdf":[164,164],"lines":[12,16],"reason":"General motivation and future uses of completeness do not assert an additional equivalence. The metric criterion and rational obstruction are recorded."},
+    {"pdf":[165,165],"lines":[13,14],"reason":"The unit-fraction limit is Proposition 6.1.11, used in Corollary 6.5.1."},
+    {"pdf":[166,166],"lines":[4,5],"reason":"The root and ratio tests are a preview, not stated here."},
+    {"pdf":[168,168],"lines":[18,20],"reason":"The historical attribution and informal preview introduce Theorem 6.6.8."},
+    {"pdf":[168,169],"lines":[45,5],"reason":"The preview of compactness in later chapters adds no property beyond Remark 6.6.9."},
+    {"pdf":[169,169],"lines":[29,34],"reason":"The rational power construction is already in §5.6; the new limit construction follows here."},
+    {"pdf":[171,171],"lines":[21,22],"reason":"The section number pointing back to rational exponentiation is read as §5.6, not §6.7 itself. The actual compatibility proof is p171_l20."}
   ]
 }

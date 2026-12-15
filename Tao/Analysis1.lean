@@ -50,3 +50,14 @@ import Tao.Analysis1.Chapter05.Cuts
 import Tao.Analysis1.Chapter05.Roots
 import Tao.Analysis1.Chapter05.RationalPowers
 import Tao.Analysis1.Chapter05.Bridges
+import Tao.Analysis1.Chapter06.Convergence
+import Tao.Analysis1.Chapter06.Laws
+import Tao.Analysis1.Chapter06.Extended
+import Tao.Analysis1.Chapter06.Extrema
+import Tao.Analysis1.Chapter06.LimitPoints
+import Tao.Analysis1.Chapter06.Oscillations
+import Tao.Analysis1.Chapter06.Completeness
+import Tao.Analysis1.Chapter06.InfinitePoints
+import Tao.Analysis1.Chapter06.StandardLimits
+import Tao.Analysis1.Chapter06.Subsequences
+import Tao.Analysis1.Chapter06.RealPowers

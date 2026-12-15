@@ -165,3 +165,42 @@ source-labelled declaration; helpers and aliases do not add records.
   preserve multiplicity, and Galois invariance and denominator clearing
   give the integral obstruction. These scripts are separate from the
   rational construction. **Lean was not run and the proofs remain unverified.**
+
+## Chapter 6: Limits of sequences
+
+- `RealFrom m` uses integer labels in `Set.Ici m`. `offsets` composes
+  with Chapter 5's `SequenceLabels m`, so offset `i` means `m + i` even
+  for negative `m`. The pair and limit tests transport their cutoffs
+  both ways. Counts, unit fractions, geometric powers and root degrees
+  start at one. `alternating` starts positive at zero; `signsOne` starts
+  negative at one. The π truncations start with zero decimal places.
+- A positive tolerance admits **equality** at the boundary. Halving
+  the tolerance bridges weak estimates to `CauchySeq` and `Tendsto`.
+  `Approaches` names convergence to a specified real; `Converges` is
+  existence and `LimitOf` needs a proof of that existence. The argument
+  identifying a formal rational limit repairs a finite prefix and uses
+  both order bounds from Exercise 5.4.8. Inverse and quotient laws retain
+  the nonzero terms and nonzero limiting denominator.
+- `SeqSup` and `SeqInf` use the embedded range in `EReal`. `TailSup`
+  and `TailInf` include the cutoff. `UpperLimit` and `LowerLimit`
+  take the opposite extremum over those tails; `EnvelopeBridge` gives
+  the corresponding filter formulas. Equal infinite endpoints do not
+  imply real convergence. `Adherent` needs one hit, `Continually` one
+  on every tail, and `LimitPoint` recurrence at every positive tolerance.
+  Only Exercise 6.4.8's `ExtendedPoint` adds the unboundedness tests.
+- Subsequences use strictly increasing maps from `ℕ` to `ℕ` with both
+  sequences indexed from zero. `firstHits` starts at zero and minimizes
+  the index at each later step with tolerance `1/j`. `escapes` uses
+  the proposed magnitude thresholds including zero; the reciprocal
+  selection uses `escapes (i+1)` to avoid an undefined first reciprocal.
+  The two decimal components use the interleaving on PDF 166. The
+  omitted-term counterexample specifies its continuation explicitly.
+- `RealPower` requires a positive base and chooses the limit of
+  Chapter 5 rational powers. For bases above one a root mesh controls
+  the Cauchy estimate; reciprocal reflection handles bases below one.
+  The exponent difference tends to zero, proving independence of the
+  approximation. Constant streams recover rational powers. The bridge
+  to `Real.rpow` identifies the constructed operation, and the addition
+  law is also proved by limits of sums of rational approximants.
+
+**Lean was not run and the proofs remain unverified.**
