@@ -20,9 +20,14 @@ and `open` counts original statements not established as written. The
 | 11 | PDF 324–345 (printed 312–333), §§11.1–11.4; hints PDF 391–392 | 251 | 2 | 9 |
 | A | PDF 346–354 (printed 334–342), logic and proofs | 71 | 12 | 1 |
 | B | PDF 355–358 (printed 343–346), finite and countable sets | 45 | 2 | 3 |
-| **Total** | **3,679 source records** | **3,470** | **112** | **97** |
+| C | PDF 359–362 (printed 347–350), Riemann and Lebesgue criteria | 51 | 2 | 2 |
+| D | PDF 363–365 (printed 351–353), approximate integration | 36 | 1 | 2 |
+| E | PDF 366–368 (printed 354–356), two examples | 36 | 1 | 1 |
+| **Total** | **3,811 source records** | **3,593** | **116** | **102** |
 
-**Next source:** AppendixC, PDF 359 (printed 347).
+**End of source traversal.** All eleven chapters, five appendices and
+selected hints in the [source map](SOURCE.md) have been processed. There
+is no next unit. Chapter rows above include their matching hint records.
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -291,5 +296,76 @@ steps, each with a separate obstruction and correction:
   on diagonal three, while rank two is on diagonal two.
 
 No separate unfinished argument was identified in this text review.
+
+Appendix C adds 55 records for C.1(a–c), C.2–C.4 and the two new
+arguments for 7.3.12. The forward argument covers each positive
+dyadic level by finitely many open intervals, including allowances for
+the cuts. The converse uses Gordon's gauge and bounds the lengths of
+the discontinuous-tag cells. No exercises, figures or selected hints
+accompany this appendix.
+
+Both new [open readings](coverage/issues.json) are proof or prose
+issues, each with a counterexample and a separate correction:
+
+- PDF 360: continuity alone does not force small variation on a fixed
+  panel. Uniform continuity controls sufficiently short panels.
+- PDF 362: a closed gauge window may reach a spike outside the open
+  relative ball of the same radius. Use half the radius for fineness.
+
+No separate unfinished argument was identified in this text review.
+
+Appendix D adds 39 records for the proofs of 7.4.3, 7.4.6 and 7.4.8.
+The drafts differentiate the three growing-panel errors, integrate
+their signed bounds, sum over the grid and recover the derivative
+witnesses in §7.4 (4), (7) and (10). There are no additional exercises,
+examples, figures or selected hints in this appendix.
+
+The [two new open readings](coverage/issues.json) affect intermediate
+steps, not the three conclusions. Each has an obstruction and correction:
+
+- PDF 363: the sum of all `n` trapezoid defects uses `Tₙ`, not `Tₖ`
+  with a free `k`. The square on `[0,2]` distinguishes the two counts.
+- PDF 364: the midpoint mean-value point is strictly inside the
+  symmetric window only for positive radius. At zero use the center.
+
+No separate unfinished argument was identified in this text review.
+
+Appendix E adds 38 records. Figure E.1 and the first example cover
+the rescaled integer-distance functions, their uniform sum, and signed
+steps on which successive quotients have opposite integer parity.
+Figure E.2 and the second example cover the periodic ramp, both
+coordinate series, interleaved digits and the exact square image.
+There are no separate exercises or selected hints for this appendix.
+
+The [one new open reading](coverage/issues.json) is `p368_l06`.
+At the first shift of the all-zero code the prefix cannot be twice
+a **positive** integer. The corrected statement permits zero. This
+does not affect recovery of either coordinate.
+
+## Book reconciliation
+
+The following breakdown counts by source location instead of folding
+hints into chapter totals. Exclusions are separate notes, not records.
+
+| PDF | Records | Implemented | Referenced | Open | Exclusions |
+|---|---:|---:|---:|---:|---:|
+| 13–345, Chapters 1–11 | 3,200 | 3,035 | 97 | 68 | 106 |
+| 346–368, Appendices A–E | 266 | 239 | 18 | 9 | 31 |
+| 371–392, selected hints | 345 | 319 | 1 | 25 | 57 |
+| **Total** | **3,811** | **3,593** | **116** | **102** | **194** |
+
+Each in-scope page has a record or a specific exclusion. PDFs 64, 169,
+205 and 287 have only exclusions for introductions or repeated material.
+PDFs 1–12, 369–370 and 393–400 are navigation or publication matter
+outside the mathematical traversal. The missing continuation on PDF 328
+and overprint on PDF 344 limit reconstruction as noted under Chapter 11.
+
+The book import list reaches all 279 modules, including the auxiliary
+`Chapter07/MomentBounds.lean`. Textual review found no import or ledger
+dependency cycles. All 102 open readings have linked obstructions and
+separate corrections. Later arguments do not justify the literal
+versions: for example, Appendix B still needs the empty-set convention
+in §1.3, and the shifted ternary code in Appendix E needs a zero prefix.
+No independent unfinished mathematical proof was identified in this pass.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**

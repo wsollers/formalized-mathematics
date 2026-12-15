@@ -563,6 +563,105 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Appendix C
+
+- In `Bartle.RealAnalysis.AppendixC`, C.1(a) is `Chapter07.R` on
+  `a < b`. A tagged `Chapter05.Chain` represents the underlying partition
+  by its ordered endpoint pairs. C.1(b) quantifies over *both* arbitrary
+  taggings of those pairs, not all partitions with the same mesh.
+  C.1(c) uses extrema over **closed** panels and the strict bound `2ε`.
+  The near-extreme tags need not attain either bound. The two step
+  functions use open interiors and restore `f` at every cut. Their
+  `HasR` witnesses come from rectangle sums and finite changes, not an
+  appeal to the almost-everywhere criterion.
+- `W f U` is the real diameter of the image. For bounded `f` on a
+  containing domain the signed and absolute pair suprema coincide with
+  the difference of bounds. On the empty subset these equalities use
+  Mathlib's zero conventions, not a claim that an empty set has a real
+  least upper bound. At a domain member, each positive-radius relative
+  ball includes its center. `pointOsc` is the infimum over those radii;
+  `p360_l60` identifies its nonnegative extended-real value with
+  `oscillationWithin`. The limit in (4) is from the right.
+- `exceptions` uses `ContinuousWithinAt` even at the two endpoints.
+  `p361_l50` uses level `k = n+1` in the union, with a strict threshold
+  `1/2^k`. Strictness in the `ε/4^k` budget leaves room for open intervals
+  around the missed nodes. `Null` is the Chapter 7 countable open-cover
+  test, not a new integration notion. The bound `M` in `Bnd` is positive
+  even when the integrand is identically zero.
+- For the converse choose radii using the two tag cases, then take
+  `Fine` for **half** those radii. This keeps closed cells inside the
+  original strict balls. The left-open, right-closed versions of the
+  exceptional cells are used only to sum lengths without overlaps;
+  all extrema and tags still use closed panels. The gauge produces
+  partitions for C.1(c), not a generalized integral in place of `R`.
+
+**Lean was not run and the proofs remain unverified.**
+
+## Appendix D
+
+- `Bartle.RealAnalysis.AppendixD` supplies the growing-panel arguments
+  for the three error formulas in §7.4, independently of the fixed
+  polynomial kernels. Use the same `Chapter07.Smooth` jets, `a < b`,
+  positive `n` and `h = pitch a b n`. Derivatives are relative even at
+  the endpoints. The primitive `J` is used with the ordinary Riemann
+  bridge: continuity gives `R`, and changes of base retain orientation.
+- For trapezoids and midpoints, `i` in `Finset.range n` represents
+  label `k = i+1`. The trapezoid grows from `node a b n i` by `t ∈ [0,h]`.
+  `p363_l18` specializes Mathlib's signed `trapezoidal_error`; `p363_l21`
+  checks the formula. The midpoint window grows about `halfCenter`
+  through radius `h/2`. Its sign is **integral minus rule**, opposite to
+  the other two. The interior mean-value argument requires `t > 0`;
+  `p364_l25_corrected` takes the center at zero.
+- Simpson requires even `n`. For `0 ≤ k < n/2`, `oddCenter` is node
+  `2k+1` of the fine grid. Its radius `h` reaches two successive nodes
+  of the coarser grid (`p364_l49`). Thus the factor `h⁵/90` is counted
+  `n/2` times, not `n` times.
+- `integrateBand` uses §7.3 and the Riemann power integral at each
+  positive radius; the initial data handle zero. `Band` allows any
+  enclosing constants of either sign. `p363_l32` gives the attained
+  extrema on the full segment for order two or four. After summation
+  `Chapter07.realize` applies the closed-range form of Bolzano's theorem
+  to the error divided by the positive factor, including equality at
+  either extremum.
+
+**Lean was not run and the proofs remain unverified.**
+
+## Appendix E
+
+- `Bartle.RealAnalysis.AppendixE` uses `Metric.infDist` to the range
+  of the integer cast. `p366_l20_inf` identifies the real infimum and
+  its nearest-integer witness. The two possible nearest integers at a
+  half-integer give the same distance. A slope assertion compares
+  **all pairs** on one closed cell, not derivatives at its corners.
+  For Figure E.1 use local position `t ∈ [0,1]` in tooth `j` and divide
+  both axes by `4^m`. The levels start at zero.
+- `GoodStep` chooses a sign at each level for the given point. The
+  parent of half-cell `k` has index `k / 4` by Euclidean division,
+  also for negative indices. The signed quotients can depend on both
+  level and step. There are `n+1` nonvanishing terms, and their sum
+  has the parity of `n+1`. The tested limit is along `𝓝[≠] 0`.
+- `majorized` applies 9.4.6 and 9.4.2 to both examples. `zeroFamily`
+  shifts the functions and `pad` shifts the numerical bounds so the
+  first term is never lost. Nonnegativity and the summable majorant
+  justify the `tsum` values independently of the ordered uniform limits.
+- The wave folds `t` to `2 · dist(t/2, ℤ)` and clips the affine ramp.
+  Figure E.2 uses absolute offsets from every even integer. The outer
+  thirds include the breakpoints. `coordinate r` uses exponents `2k+r`
+  for `r = 0,1`. The series extend continuously to the line, but the
+  curve is restricted to the closed unit segment. `p368_l31` gives the
+  image in pairs and transports it to the §11.4 Euclidean `WithLp 2`
+  plane.
+- Interleave two §2.5 binary expansions, including the all-ones
+  expansion for 1; uniqueness is unnecessary. Double each bit to get
+  a ternary digit. `p330_l13` places the code in the Cantor set.
+  `p368_l05` proves both the printed `φ(a₀) = a₀` and the needed
+  `φ(t₀) = a₀`. `scaleDigits` splits off an even integer prefix;
+  the remaining tail begins at index `n`, not `n+1`. In
+  `p368_l06_corrected` the half-prefix belongs to Lean's `ℕ`, including
+  zero, rather than the book's strictly positive labels.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
