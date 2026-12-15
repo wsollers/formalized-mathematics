@@ -260,6 +260,51 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Chapter 7
+
+- A partition uses the existing strict `Chapter05.Chain` of closed
+  panels. Tags may coincide at a common cut. `mesh` is the maximum
+  width, `S` the signed sum, `HasR` its limit over **all** sufficiently
+  fine taggings, and `R` existence. Ordinary interval assertions use
+  `a < b`; orientation and the zero-length convention are separate.
+  The normed-vector version specializes to the real one by `vectorReal`.
+- In `Criterion`, the right-closed sampling cells avoid double counting.
+  Comparing two taggings bounds the measure of each positive oscillation
+  set. Conversely, boundedness and almost-everywhere interior continuity
+  give convergence of shrinking sample functions by domination.
+  `regular`, `regularHasR`, `ii`, `value` and `HasR.val` connect these
+  sums to `J`, Mathlib's signed interval integral. Mere
+  `IntervalIntegrable` is not taken to imply `R`.
+- `Null` uses countably many open intervals with strictly positive
+  lengths. `coverNull` relates this definition to zero volume by
+  enlarging diameter covers with a geometric allowance. Endpoints and
+  countably many cuts are negligible for that criterion, not discarded
+  from the relative continuity and derivative hypotheses. The first
+  fundamental theorem allows finitely many derivative exceptions.
+  Substitution follows the image interval, including decreasing and
+  constant paths; inverse differentiation requires nonzero slopes.
+- The uniform nodes start at index zero. `trap` reorders the arguments
+  of `trapezoidal_integral`; `midpointRule` uses half offsets. `simpson`
+  uses `n/2` double cells with a positive even index. `Smooth` relates
+  successive derivatives of a `Chapter06.Jet` on the closed segment and
+  asks for continuity of its last entry. The error proofs compare
+  nonnegative polynomial kernels, add their masses, then realize the
+  weighted derivative by the intermediate value theorem. Convexity
+  bounds also work at the singular endpoint of a circle. The index
+  thresholds in 7.4.4 and 7.4.6 concern the given guarantees, not
+  necessary conditions on the unknown errors.
+- The eighth-place answers in 7.4.14–20 use absolute errors below
+  `5·10⁻⁹`, with 18 evaluated exactly. `MomentBounds` eliminates
+  successive integrals of `(1−x^p)^n f(x)` using a differentiated
+  product; the remaining positive moment is bounded, not set to zero.
+  Integer inequalities enclose the result. The sine radical first
+  uses `2 arctan(x²)`. For the continuous extension `Real.sinc` and
+  the cosine integral, Taylor bounds include the change from π to a
+  rational endpoint where needed. The literal scaled example on PDF
+  236 uses polynomial comparison independently of its derivative error.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
@@ -311,6 +356,15 @@ record. Repeated conclusions are counted once.
 | 6.3 | 194–195 | 1 → 194:65; 11 → 195:66 (in the exercises) |
 | 6.4 | 381 | 1 → 20; 4 → 22–23; 5 → 24; 6 → 25; 11 → 26; 17 → 27; 19 → 28–29; 20, 21 → 30; 22, 23 → 31; 24 → 32 |
 | 6.4 | 203 | 8 → 50; 10 → 58–60 (in the exercises) |
+| 7.1 | 381 | 1(a–d) → 34; 2(a–d) → 35–36; 5(a) → 37–38; 10 → 39; 12 → 40–41; 13 → 42 |
+| 7.1 | 382 | 15 → 11–13; 16(b) → 15; 16(c) → 17; 18 → 19–24 |
+| 7.1 | 214 | 15 → 24–26 (in the exercise) |
+| 7.2 | 382 | 2 → 36; 3 → 37–38; 5 → 40–41; 6 → 43; 8 → 45–46; 10 → 48; 12 → 50–52; 13 → 54; 16 → 56–59; 19(a) → 61–63; 21 → 65; 22 → 67–69 |
+| 7.2 | 221–222 | 11 → 221:47–49; 22 → 222:9 (in the exercises) |
+| 7.3 | 382 | 1 → 71–74; 2, 3 → 76; 4 → 78; 7 → 80–83 |
+| 7.3 | 383 | 9(a–c) → 18; 10 → 19; 11(a,b) → 21; 13 → 22; 16(a–d) → 24, 26, 28, 30; 18(a–d) → 32, 34, 36, 37; 19 → 39–40; 20(b) → 41–42; 21(a–d) → 43, 45, 46, 48; 22 → 50 |
+| 7.3 | 230 | 15 → 22–29; 17 → 53–61; 20(b) → 95–98 (in the exercises) |
+| 7.4 | 383 | 1 → 65; 3 → 66; 4 → 68; 5 → 70; 6 → 72; 12 → 74–75; 13 → 77–78; 14, 15 → 80; 16, 17 → 81; 18, 19 → 82; 20 → 84 |
 
 The repeated set in the last sentence of the hint to 1.1.2 adds only a
 reflexive equality; `theorem_1_1_4_b` proves both intended inclusions.

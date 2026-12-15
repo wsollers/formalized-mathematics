@@ -13,9 +13,10 @@ and `open` counts original statements not established as written. The
 | 4 | PDF 108–130 (printed 96–118), §§4.1–4.3; hints PDF 377–378 | 249 | 3 | 3 |
 | 5 | PDF 131–168 (printed 119–156), §§5.1–5.6; hints PDF 378–380 | 361 | 13 | 11 |
 | 6 | PDF 169–204 (printed 157–192), §§6.1–6.4; hints PDF 380–381 | 289 | 9 | 9 |
-| **Total** | **2,039 source records** | **1,922** | **67** | **50** |
+| 7 | PDF 205–238 (printed 193–226), §§7.1–7.4; hints PDF 381–383 | 297 | 8 | 13 |
+| **Total** | **2,357 source records** | **2,219** | **75** | **63** |
 
-**Next source:** Chapter 7, PDF 205 (printed 193).
+**Next source:** Chapter 8, PDF 239 (printed 227).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -126,5 +127,30 @@ obstructions and corrected statements:
   must allow equality for a seed already at the root.
 
 No additional unfinished proof was identified in the Chapter 6 text pass.
+
+Chapter 7 covers the 18, 22, 22 and 20 exercises, their subparts, examples,
+figures and selected hints. It develops the tagged-sum definition, proves
+the integral and null-set bridges, treats both fundamental theorems and
+substitution, and derives signed errors with derivative witnesses for all
+three quadrature rules. The final numerical answers include explicit
+error estimates, not just decimal values.
+
+The 13 new [open readings](coverage/issues.json) each have an obstruction
+and a separate corrected result:
+
+- §7.1: Small positive reciprocal spikes still contribute to the sum.
+- §7.2: Exercise 21 needs control of the function through `a²`.
+- §7.3: The integration-by-parts kernel varies with the integration
+  variable. The hints to 18(c) and 19(c) have an incorrect constant
+  and a missing factor, respectively.
+- §7.4: The trapezoid index, final midpoint argument and left label of
+  Figure 7.4.1 need corrections. The two convexity comparisons allow
+  equality, and the factor of two compares bounds, not actual errors.
+  Example 7.4.10 has an extra factor of four in the function; the
+  numerical estimates are addressed for both scales. Exercise 11's
+  estimate uses cubed length and a doubled Simpson index.
+
+No additional unfinished mathematical argument was identified in the
+Chapter 7 text pass. The finite arithmetic scripts are also uncompiled.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**
