@@ -22,9 +22,12 @@ and `open` counts original statements not established as written. The
 | B | PDF 355–358 (printed 343–346), finite and countable sets | 45 | 2 | 3 |
 | C | PDF 359–362 (printed 347–350), Riemann and Lebesgue criteria | 51 | 2 | 2 |
 | D | PDF 363–365 (printed 351–353), approximate integration | 36 | 1 | 2 |
-| **Total** | **3,773 source records** | **3,557** | **115** | **101** |
+| E | PDF 366–368 (printed 354–356), two examples | 36 | 1 | 1 |
+| **Total** | **3,811 source records** | **3,593** | **116** | **102** |
 
-**Next source:** AppendixE, PDF 366 (printed 354).
+**End of source traversal.** All eleven chapters, five appendices and
+selected hints in the [source map](SOURCE.md) have been processed. There
+is no next unit. Chapter rows above include their matching hint records.
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -326,5 +329,43 @@ steps, not the three conclusions. Each has an obstruction and correction:
   symmetric window only for positive radius. At zero use the center.
 
 No separate unfinished argument was identified in this text review.
+
+Appendix E adds 38 records. Figure E.1 and the first example cover
+the rescaled integer-distance functions, their uniform sum, and signed
+steps on which successive quotients have opposite integer parity.
+Figure E.2 and the second example cover the periodic ramp, both
+coordinate series, interleaved digits and the exact square image.
+There are no separate exercises or selected hints for this appendix.
+
+The [one new open reading](coverage/issues.json) is `p368_l06`.
+At the first shift of the all-zero code the prefix cannot be twice
+a **positive** integer. The corrected statement permits zero. This
+does not affect recovery of either coordinate.
+
+## Book reconciliation
+
+The following breakdown counts by source location instead of folding
+hints into chapter totals. Exclusions are separate notes, not records.
+
+| PDF | Records | Implemented | Referenced | Open | Exclusions |
+|---|---:|---:|---:|---:|---:|
+| 13–345, Chapters 1–11 | 3,200 | 3,035 | 97 | 68 | 106 |
+| 346–368, Appendices A–E | 266 | 239 | 18 | 9 | 31 |
+| 371–392, selected hints | 345 | 319 | 1 | 25 | 57 |
+| **Total** | **3,811** | **3,593** | **116** | **102** | **194** |
+
+Each in-scope page has a record or a specific exclusion. PDFs 64, 169,
+205 and 287 have only exclusions for introductions or repeated material.
+PDFs 1–12, 369–370 and 393–400 are navigation or publication matter
+outside the mathematical traversal. The missing continuation on PDF 328
+and overprint on PDF 344 limit reconstruction as noted under Chapter 11.
+
+The book import list reaches all 279 modules, including the auxiliary
+`Chapter07/MomentBounds.lean`. Textual review found no import or ledger
+dependency cycles. All 102 open readings have linked obstructions and
+separate corrections. Later arguments do not justify the literal
+versions: for example, Appendix B still needs the empty-set convention
+in §1.3, and the shifted ternary code in Appendix E needs a zero prefix.
+No independent unfinished mathematical proof was identified in this pass.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**

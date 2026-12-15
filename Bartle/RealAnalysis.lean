@@ -273,3 +273,7 @@ import Bartle.RealAnalysis.AppendixD.Trapezoid
 import Bartle.RealAnalysis.AppendixD.Symmetric
 import Bartle.RealAnalysis.AppendixD.Midpoint
 import Bartle.RealAnalysis.AppendixD.Simpson
+import Bartle.RealAnalysis.AppendixE.Sawtooth
+import Bartle.RealAnalysis.AppendixE.Secants
+import Bartle.RealAnalysis.AppendixE.Waves
+import Bartle.RealAnalysis.AppendixE.Interleaving

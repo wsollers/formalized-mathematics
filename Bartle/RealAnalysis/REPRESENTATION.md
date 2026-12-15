@@ -626,6 +626,42 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Appendix E
+
+- `Bartle.RealAnalysis.AppendixE` uses `Metric.infDist` to the range
+  of the integer cast. `p366_l20_inf` identifies the real infimum and
+  its nearest-integer witness. The two possible nearest integers at a
+  half-integer give the same distance. A slope assertion compares
+  **all pairs** on one closed cell, not derivatives at its corners.
+  For Figure E.1 use local position `t ∈ [0,1]` in tooth `j` and divide
+  both axes by `4^m`. The levels start at zero.
+- `GoodStep` chooses a sign at each level for the given point. The
+  parent of half-cell `k` has index `k / 4` by Euclidean division,
+  also for negative indices. The signed quotients can depend on both
+  level and step. There are `n+1` nonvanishing terms, and their sum
+  has the parity of `n+1`. The tested limit is along `𝓝[≠] 0`.
+- `majorized` applies 9.4.6 and 9.4.2 to both examples. `zeroFamily`
+  shifts the functions and `pad` shifts the numerical bounds so the
+  first term is never lost. Nonnegativity and the summable majorant
+  justify the `tsum` values independently of the ordered uniform limits.
+- The wave folds `t` to `2 · dist(t/2, ℤ)` and clips the affine ramp.
+  Figure E.2 uses absolute offsets from every even integer. The outer
+  thirds include the breakpoints. `coordinate r` uses exponents `2k+r`
+  for `r = 0,1`. The series extend continuously to the line, but the
+  curve is restricted to the closed unit segment. `p368_l31` gives the
+  image in pairs and transports it to the §11.4 Euclidean `WithLp 2`
+  plane.
+- Interleave two §2.5 binary expansions, including the all-ones
+  expansion for 1; uniqueness is unnecessary. Double each bit to get
+  a ternary digit. `p330_l13` places the code in the Cantor set.
+  `p368_l05` proves both the printed `φ(a₀) = a₀` and the needed
+  `φ(t₀) = a₀`. `scaleDigits` splits off an even integer prefix;
+  the remaining tail begins at index `n`, not `n+1`. In
+  `p368_l06_corrected` the half-prefix belongs to Lean's `ℕ`, including
+  zero, rather than the book's strictly positive labels.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
