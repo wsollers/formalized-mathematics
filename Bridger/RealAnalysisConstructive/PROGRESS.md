@@ -14,10 +14,11 @@ counts, not counts of independent errors or computer-checked theorems.
 | Chapter 4, PDF 156–181, §§4.1–4.2 and Appendices I–III | 312 | 17 | 29 |
 | Chapter 5, PDF 182–201, §§5.1–5.3 | 245 | 12 | 24 |
 | Chapter 6, PDF 202–238, §§6.1–6.5 | 309 | 40 | 27 |
-| Cumulative | 2,005 | 158 | 145 |
+| Chapter 7, PDF 240–287, §§7.1–7.5 and local appendix | 412 | 37 | 35 |
+| Cumulative | 2,417 | 195 | 180 |
 
-The visual and textual review ends at PDF 238, printed page 221.
-The next location is Chapter 7 (`Chapter07`), PDF 240, printed page 223.
+The visual and textual review ends at PDF 287, printed page 270.
+The next location is Chapter 8 (`Chapter08`), PDF 288, printed page 271.
 `coverage/manifest.json` records proof scripts
 and new definitions as `implemented`, direct reuse as `referenced`, and
 unresolved readings as `open`.
@@ -206,5 +207,44 @@ intentionally unresolved.
   function integrals and the majorant's variable, the half-integer gamma
   coefficient, local regularity of transform inputs and the power
   transform's lower endpoint.
+
+Lean was not run and the proofs remain unverified.
+
+## Chapter 7
+
+Sequences and series of functions, PDF 240–287 (printed 223–270), adds
+484 records, including 24 hints, for a book total of 2,792. The last two
+pages contain the local appendix on Raabe's test and binomial series.
+
+| Scope | Implemented | Referenced | Open |
+|---|---:|---:|---:|
+| §7.1, PDF 240–250, Exercises 1–23 | 96 | 9 | 10 |
+| §7.2, PDF 250–256, Exercises 1–9 | 44 | 6 | 1 |
+| §7.3, PDF 256–270, Exercises 1–15 | 114 | 10 | 9 |
+| §7.4, PDF 270–277, Exercises 1–6 | 68 | 2 | 10 |
+| §7.5, PDF 278–285, Exercises 1–11 | 74 | 10 | 4 |
+| Appendix, PDF 286–287 | 16 | 0 | 1 |
+
+All 35 open records retain problematic original readings, with separate
+counterexamples and corrections linked in `coverage/issues.json`. No
+additional proof is intentionally left unfinished. In particular, the
+draft for Theorem 7.3.40 uses a one-sided coefficient bound, not an
+absolute bound.
+
+- §7.1: the sign threshold, domination of pair distances, separation
+  from the Fourier jump, regularity at the seam, the test input for
+  blocks, repeated indices, derivative terms, Cesàro parity and the
+  cosine harmonic exception.
+- §7.2: the second damped sine family has unbounded slopes even at zero.
+- §7.3: geometric arguments, negative indices, reciprocal estimates,
+  absolute versus conditional convergence, rebased Abel bounds, a
+  missing row index, zero polynomial exceptions and a missing exponent.
+- §7.4: local versus global uniformity, the center, degree and summation
+  in Taylor formulas, the derivative bound, binomial quotients and
+  endpoints, and the reciprocal variable in the flat-function example.
+- §7.5: the order of oscillator coefficients, translation on restricted
+  domains, frequency sign and the arctangent summation index.
+- Appendix: the ratio is not defined eventually for a terminating
+  coefficient sequence. These finite series include exponent zero.
 
 Lean was not run and the proofs remain unverified.

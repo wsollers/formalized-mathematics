@@ -339,3 +339,53 @@ The namespace is `Bridger.RealAnalysisConstructive.Chapter05`.
   ray, with separate signed convergence and absolute divergence proofs.
 
 Lean was not run and the proofs remain unverified.
+
+## Chapter 7
+
+- A row family `FS` has whole-number indices. Statements restrict inputs
+  to their stated sets. `PW` uses Chapter 3 column limits; `U` uses one
+  error cutoff for all inputs. `uniform_iff` and `rate_iff` relate the
+  weak-error definition to `TendstoUniformlyOn` and to a threshold
+  function. `p241_l28` builds interval-number witnesses from a shared
+  pair modulus, increasing the strict cutoff by one. For monotone rows
+  a finite mesh with clamped left and right probes gives a common index.
+  The iterated factorial cosine test is a classical comparison with a
+  rationality indicator, not an algorithm deciding rationality.
+- `sums u n` takes the first `n` terms, so the inclusive prefix is at
+  `n+1`. `US` concerns the existence of a uniform limit of those ordered
+  prefixes. An index shift preserves uniformity; absolute convergence
+  uses `mags` or Chapter 3's `Absolute`. Signed endpoint statements
+  retain `SumTo` even when no unordered sum exists. Abel bounds start
+  the partial sums afresh at the left edge of each block.
+- Integration uses Chapter 5's oriented `area` and explicit tail
+  cutoffs. The derivative interchange theorem uses Chapter 6's `UD`
+  and a value at a single anchor. The rotated staircase has `n+1`
+  cells; its two open half-cells have slopes of opposite sign but the
+  same speed. Filling in corner speeds does not turn uniform convergence
+  of heights into convergence of the length integrals.
+- `Inside` is interior convergence, `Rep` specifies values and `Rad`
+  is a greatest positive radius. The zero-radius and entire cases are
+  separate. Reciprocals use a triangular recursion and an explicit
+  smaller radius. The elementary Tauber estimate uses `1−1/n`; for
+  the one-sided variant, polynomial upper and lower approximations in
+  `exp(−k/n)` have nonnegative signed errors. The transition window
+  has at most `2δn+1` indices; the other errors have a geometric bound.
+- Taylor coefficients use jets at the chosen center. `JetD` records
+  derivative agreement within the interval, including at its endpoints.
+  The integral remainder uses a tower of uniform derivatives; the
+  moving center gives a telescoping derivative. Signed bounds use an
+  unordered interval, while the magnitude estimate uses the larger
+  absolute endpoint. Smoothness does not assert equality to the series.
+- Sine and cosine are identified by ordered factorial expansions.
+  Alternating panels and the Chapter 6 inverse construction locate
+  the first crossing; comparison with `Real.pi` identifies the quarter
+  turn. Least periods are positive. Tangent is restricted to nonzero
+  cosine, and the inverse uses the principal branch.
+- Raabe comparison needs only eventual positivity. Two series realize
+  opposite outcomes at test value one. For binomial exponent `p`, the
+  right endpoint diverges for `p ≤ −1`, converges conditionally for
+  `−1 < p < 0` and absolutely for `p ≥ 0`. The left endpoint diverges
+  for every negative exponent. For nonnegative exponents a common
+  magnitude majorant works on the closed unit interval.
+
+Lean was not run and the proofs remain unverified.
