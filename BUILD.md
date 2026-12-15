@@ -4,13 +4,18 @@ Install the pinned Lean/Lake toolchain with elan and put `lake` on PATH.
 From the repository root, obtain the pinned Mathlib binaries with
 `lake exe cache get` before the first build.
 
-Every author, book, and chapter/section/appendix directory has both `build.ps1`
-and `build.sh`. The repository entry point calls the author entry points;
+`lake build` builds all eleven author roots. GitHub Actions runs this command
+on pushes and pull requests. To build just the four newer authors, run
+`lake build Bartle Bridger Tao Zorich`.
+
+Where directories provide `build.ps1` and `build.sh`, the repository
+entry point calls the author entry points;
 authors call their books; books call their chapters, sections, and appendices.
 Each directory builds its direct Lean modules after its children, then its sibling
 aggregate module (such as `Halmos.lean`) where present. Aggregates handled by a
 child are not built twice. Lake handles import dependencies
-and incremental rebuilding. A failure stops the cascade.
+and incremental rebuilding. The root scripts pick up Bartle, Bridger, Tao
+and Zorich through their top-level aggregate modules. A failure stops the cascade.
 
 | Scope | PowerShell | Bash |
 |---|---|---|
