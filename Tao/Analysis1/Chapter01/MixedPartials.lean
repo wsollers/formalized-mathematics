@@ -44,11 +44,11 @@ theorem example_1_2_11_y (x y : ℝ) :
       (3 * x * y ^ 2 / (x ^ 2 + y ^ 2) - 2 * x * y ^ 4 / (x ^ 2 + y ^ 2) ^ 2) y := by
   by_cases h : (x, y) = (0, 0)
   · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h
-    simpa [example_1_2_11_function] using hasDerivAt_const (0 : ℝ) (0 : ℝ)
+    simpa [show example_1_2_11_function 0 = fun _ => 0 by funext t; simp [example_1_2_11_function], example_1_2_11_function] using hasDerivAt_const (0 : ℝ) (0 : ℝ)
   have hn := denom_ne x y h
   unfold example_1_2_11_function
-  convert ((hasDerivAt_pow 3 y).const_mul x).fun_div
-    ((hasDerivAt_pow 2 y).const_add (x ^ 2)) hn using 1
+  apply (((hasDerivAt_pow 3 y).const_mul x).fun_div
+    ((hasDerivAt_pow 2 y).const_add (x ^ 2)) hn).congr_deriv
   norm_num <;> field_simp <;> ring
 
 abbrev PartialDerivativeInY := example_1_2_11_y
@@ -61,8 +61,8 @@ theorem example_1_2_11_x (x y : ℝ) :
     simpa [example_1_2_11_function] using hasDerivAt_const (0 : ℝ) (0 : ℝ)
   have hn := denom_ne x y h
   unfold example_1_2_11_function
-  convert ((hasDerivAt_id' x).mul_const (y ^ 3)).fun_div
-    ((hasDerivAt_pow 2 x).add_const (y ^ 2)) hn using 1
+  apply (((hasDerivAt_id' x).mul_const (y ^ 3)).fun_div
+    ((hasDerivAt_pow 2 x).add_const (y ^ 2)) hn).congr_deriv
   norm_num <;> field_simp <;> ring
 
 abbrev PartialDerivativeInX := example_1_2_11_x

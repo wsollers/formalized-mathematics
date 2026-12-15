@@ -93,7 +93,7 @@ theorem p058_l44_counterexample : consistent {I | encloses (· ^ 6) 19 I} := by
       by_contra! k
       have u : Y.fst^6 = Y.snd^6 := by
         have v := pow_le_pow_left₀ (neg_nonneg.mpr k.le) (neg_le_neg Y.fst_le_snd) 6
-        simp at v; exact le_antisymm (b.1.trans b.2) v
+        exact le_antisymm (b.1.trans b.2) (by simpa [Even.neg_pow (by decide : Even 6)] using v)
       have e : Y.fst^6 = 19 := le_antisymm b.1 (b.2.trans_eq u.symm)
       have z : Irrational (Y.fst : ℝ) := by
         refine irrational_nrt_of_notint_nrt 6 19 (by exact_mod_cast e) ?_ (by decide)

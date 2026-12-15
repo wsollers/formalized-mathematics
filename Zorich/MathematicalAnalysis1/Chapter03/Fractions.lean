@@ -84,9 +84,9 @@ lemma cfEuclid (m n : ℕ) (p : 0 < n) :
     have t : 0 < b := by
       by_contra! v
       have := (cfHead b r h).2
-      simp [Nat.eq_zero_of_le_zero v] at this
+      simp [Nat.eq_zero_of_le_zero v] at this k
       linarith
-    refine ⟨m/n::b::r,⟨t,h,?_⟩,?_⟩
+    refine ⟨(m/n)::b::r,⟨t,h,?_⟩,?_⟩
     · rintro rfl
       simp [p124_l67] at k
       exact_mod_cast k
@@ -118,10 +118,11 @@ lemma qGrowth (p : ∀ n, 0 < q n) (n : ℕ) :
     Q q n ≤ Q q (n+1) ∧ n ≤ Q q (n+1) ∧ 0 < Q q (n+1) := by
   induction n using Nat.twoStepInduction with
   | zero => simp [Q]
-  | one => simpa [Q] using And.intro (p 1) (And.intro (p 1) (p 1))
+  | one => simp [Q]; exact ⟨p 1,p 1⟩
   | more n a b =>
-    rw [Q q (n+2+1)]
-    have h := Nat.le_mul_of_pos_right (Q q (n+2)) (p (n+2))
+    rw [Q.eq_3 q (n+1)]
+    have h := Nat.le_mul_of_pos_right (Q q (n+1+1)) (p (n+1+1))
+    change Q q (n+1+1) ≤ _ ∧ _ ∧ _
     omega
 
 def evalTail : ℕ → ℝ → ℝ
@@ -135,7 +136,7 @@ lemma tailTransform (p : ∀ n, 0 < q n) (n : ℕ) (t : ℝ) (h : 0 < t) :
   | zero => simp [evalTail,P,Q]; field_simp
   | succ n ih =>
     have := p (n+1)
-    rw [evalTail,ih _ (by positivity),P q (n+2),Q q (n+2)]
+    rw [evalTail,ih _ (by positivity),P.eq_3 q n,Q.eq_3 q n]
     push_cast
     have := (qGrowth q p n).2.2
     field_simp; ring
@@ -150,14 +151,14 @@ theorem exercise_3_1_4_c_corrected (p : ∀ n, 0 < q n) :
   refine ⟨rfl,rfl,rfl,by simp [Q],?_⟩
   rintro (_|n)
   · simp [fractions,R,P,Q,evalTail]
-  · rw [tailTransform q p n _ (by exact_mod_cast p (n+1)),fractions,R,P q (n+2),Q q (n+2)]
+  · rw [tailTransform q p n _ (by exact_mod_cast p (n+1)),fractions,R,P.eq_3 q n,Q.eq_3 q n]
     push_cast; rfl
 
 lemma detCF (n : ℕ) : (P q (n+1):ℝ)*Q q n-(P q n:ℝ)*Q q (n+1) = (-1:ℝ)^(n+1) := by
   induction n with
   | zero => norm_num [P,Q]
   | succ n ih =>
-    rw [P q (n+2),Q q (n+2),pow_succ _ (n+1)]
+    rw [P.eq_3 q n,Q.eq_3 q n,pow_succ _ (n+1)]
     push_cast; linarith
 
 -- 126:4-8 exercise SuccessiveDifference | Determinant one in magnitude with alternating signs.
@@ -165,7 +166,7 @@ theorem exercise_3_1_4_d (p : ∀ n, 0 < q n) (n : ℕ) :
     R q (n+2)-R q (n+1) = (-1:ℝ)^(n+2)/(Q q (n+2)*(Q q (n+1):ℝ)) := by
   have h := (qGrowth q p n).2.2
   have k := (qGrowth q p (n+1)).2.2
-  rw [R,R,div_sub_div _ _ (by positivity) (by positivity),detCF]
+  rw [R,R,div_sub_div _ _ (by positivity) (by positivity),mul_comm (Q q (n+2) : ℝ) (P q (n+1)),detCF]
 
 lemma betweenCF (p : ∀ n, 0 < q n) (n : ℕ) :
     (fractions q n < fractions q (n+2) ∧ fractions q (n+2) < fractions q (n+1)) ∨
@@ -182,14 +183,14 @@ lemma betweenCF (p : ∀ n, 0 < q n) (n : ℕ) :
   rcases t.lt_or_gt with u|u
   · left
     unfold fractions R at *
-    rw [P q (n+3),Q q (n+3)]
+    rw [P.eq_3 q (n+1),Q.eq_3 q (n+1)]
     push_cast
     rw [div_lt_div_iff₀ (by positivity) (by positivity)] at u
     constructor <;> rw [div_lt_div_iff₀ (by positivity) (by positivity)] <;>
       nlinarith [mul_lt_mul_of_pos_right u (show (0:ℝ) < q (n+2) by positivity)]
   · right
     unfold fractions R at *
-    rw [P q (n+3),Q q (n+3)]
+    rw [P.eq_3 q (n+1),Q.eq_3 q (n+1)]
     push_cast
     rw [div_lt_div_iff₀ (by positivity) (by positivity)] at u
     constructor <;> rw [div_lt_div_iff₀ (by positivity) (by positivity)] <;>
@@ -306,9 +307,9 @@ def ones : ℕ → ℕ := fun _ => 1
 lemma fibCF (n : ℕ) : P ones n = Nat.fib (n+1) ∧ Q ones n = Nat.fib n := by
   induction n using Nat.twoStepInduction with
   | zero => simp [P,Q]
-  | one => simp [P,Q]
+  | one => simp [P,Q,ones]
   | more n a b =>
-    rw [P,Q,ones,b.1,b.2,a.1,a.2,Nat.fib_add_two (n+1),Nat.fib_add_two n]
+    rw [P,Q,ones,b.1,b.2,a.1,a.2,Nat.fib_add_two (n := n+1),Nat.fib_add_two (n := n)]
     simp [add_comm]
 
 -- 126:23-44 exercise FibonacciDenominators | Identify both continuants and use Binet's formula.
@@ -331,7 +332,7 @@ theorem exercise_3_1_4_g : Tendsto (fractions ones) atTop (𝓝 Real.goldenRatio
   intro ε he
   filter_upwards [Metric.tendsto_nhds.mp (h.comp (tendsto_add_atTop_nat 1)) ε he] with n hn
   simp only [Function.comp_apply,Real.dist_eq,sub_zero] at hn
-  rw [Real.dist_eq,goldenError,abs_div,abs_of_nonneg (Nat.cast_nonneg _)]
+  rw [Real.dist_eq,goldenError,abs_div,abs_of_nonneg (Nat.cast_nonneg (Q ones (n+1)) : (0:ℝ) ≤ _)]
   exact lt_of_le_of_lt (div_le_self (abs_nonneg _)
     (by exact_mod_cast (qGrowth ones (fun _ => one_pos) n).2.2)) hn
 
@@ -345,11 +346,11 @@ theorem exercise_3_1_4_i_obstruction :
 
 -- 126:45-57 correction GoldenErrorParity | The normalized error alternates about one; quadratic decay is unlike Liouville approximation.
 theorem exercise_3_1_4_i_corrected (n : ℕ) :
-    |Real.goldenRatio-fractions ones n|*(Q ones (n+1):ℝ)^2*Real.sqrt 5 =
+    |Real.goldenRatio-fractions ones n| * (Q ones (n+1):ℝ)^2*Real.sqrt 5 =
       1-(-1:ℝ)^(n+1)*Real.goldenConj^(2*(n+1)) := by
   have h := (qGrowth ones (fun _ => one_pos) n).2.2
   have p := Real.sqrt_pos.mpr (by norm_num : (0:ℝ) < 5)
-  rw [abs_sub_comm,goldenError,abs_div,abs_of_nonneg (Nat.cast_nonneg _),abs_pow,
+  rw [abs_sub_comm,goldenError,abs_div,abs_of_nonneg (Nat.cast_nonneg (Q ones (n+1)) : (0:ℝ) ≤ _),abs_pow,
     abs_of_neg Real.goldenConj_neg]
   have u : (Q ones (n+1):ℝ)*Real.sqrt 5 =
       Real.goldenRatio^(n+1)-Real.goldenConj^(n+1) :=

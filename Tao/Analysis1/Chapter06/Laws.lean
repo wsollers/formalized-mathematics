@@ -19,9 +19,13 @@ theorem exercise_6_1_7 (a : StreamQ) :
     (HasBound ℕ a ↔ RealBounded (fun i => a i)) := by
   have b (q : ℚ) : BoundedBy ℕ q a ↔ Majorized (fun i => a i) q := by
     constructor
-    · exact fun h i => by exact_mod_cast h.2 i
+    · intro h i
+      change |(a i : ℝ)| ≤ (q : ℝ)
+      exact_mod_cast h.2 i
     · intro h
-      have k (i) : |a i| ≤ q := by exact_mod_cast h i
+      have k (i) : |a i| ≤ q := by
+        have t : |(a i : ℝ)| ≤ (q : ℝ) := h i
+        exact_mod_cast t
       exact ⟨(abs_nonneg _).trans (k 0), k⟩
   refine ⟨b,?_,?_⟩
   · rintro ⟨q,h⟩
@@ -159,7 +163,8 @@ theorem exercise_6_1_9 :
     Approaches (fun _ => 1) 1 ∧ Approaches unitFrac 0 ∧ (∀ n, unitFrac n ≠ 0) ∧
     Diverges (fun n => 1 / unitFrac n) := by
   refine ⟨tendsto_const_nhds,UnitFractionLimit,fun n => by unfold unitFrac; positivity,?_⟩
-  simpa [unitFrac,count,one_div] using CountsDiverge.2
+  change Diverges (fun n => 1 / (1 / ((n : ℝ)+1)))
+  simpa [one_div] using (show Diverges (fun n => (n : ℝ)+1) from CountsDiverge.2)
 abbrev ZeroDenominatorLimit := exercise_6_1_9
 
 -- 150:21-22 A smaller positive rational tolerance suffices for each real tolerance.

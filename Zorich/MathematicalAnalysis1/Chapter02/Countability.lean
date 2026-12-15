@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Polynomial.Cardinal
 import Zorich.MathematicalAnalysis1.Chapter02.Completeness
 import Mathlib.Algebra.AlgebraicCard
 import Mathlib.Data.Nat.Choose.Basic
@@ -81,7 +82,8 @@ theorem p096_l19 : Bijective diagonal ∧ ∀ m n : ℕ,
     omega
   · intro m n
     dsimp [diagonal,triangle]
-    rw [show m+1+(n+1)-2 = m+n by omega,show m+1+(n+1)-1 = m+n+1 by omega,add_assoc]
+    rw [show m+1+(n+1)-2 = m+n by omega]
+    ac_rfl
 
 -- 96:30-32 definition AtMostCountable | Finite or denumerable is equivalent to the usual cardinal upper bound.
 theorem p096_l30 {X : Type*} (S : Set X) :
@@ -115,7 +117,7 @@ theorem p096_l49 (n : ℕ) (p : Polynomial ℚ) :
     #(Fin (n+1) → ℚ) = ℵ₀ ∧ Countable (Polynomial ℚ) ∧ (p.rootSet ℝ).Finite := by
   letI : Infinite (Fin (n+1) → ℚ) :=
     Infinite.of_injective (fun q : ℚ => fun _ : Fin (n+1) => q) (fun _ _ e => congrFun e 0)
-  exact ⟨mk_eq_aleph0 _,inferInstance,p.rootSet_finite ℝ⟩
+  exact ⟨mk_eq_aleph0 _,(mk_le_aleph0_iff.mp (by simp [Polynomial.cardinalMk_eq_max])),p.rootSet_finite ℝ⟩
 
 -- 96:48-97:10 corollary AlgebraicCardinality | The real algebraic numbers have cardinality aleph-null.
 theorem corollary_2_4_1_4 : #{x : ℝ | IsAlgebraic ℚ x} = ℵ₀ :=

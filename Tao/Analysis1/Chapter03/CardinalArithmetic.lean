@@ -131,7 +131,9 @@ theorem exercise_3_6_7 (X Y : Type*) [Finite X] [Finite Y] :
     exact Nat.card_le_card_of_injective f h
   · intro h
     let i : Fin (Nat.card X) → Fin (Nat.card Y) := fun x => ⟨x.val,x.isLt.trans_le h⟩
-    have k : Injective i := fun _ _ e => Fin.ext (congrArg Fin.val e)
+    have k : Injective i := fun _ _ e => by
+      have eq := congrArg Fin.val e
+      exact Fin.ext eq
     exact ⟨_,(Finite.equivFin Y).symm.injective.comp (k.comp (Finite.equivFin X).injective)⟩
 
 abbrev FiniteComparison := exercise_3_6_7

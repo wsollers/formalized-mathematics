@@ -16,7 +16,7 @@ abbrev RealDistance := p131_l29
 theorem p131_l30_abs (x y : ℝ) :
     (0 ≤ |x| ∧ (|x|=0 ↔ x=0)) ∧ |x+y| ≤ |x|+|y| ∧
     ((-y ≤ x ∧ x ≤ y) ↔ |x| ≤ y) ∧ (-|x| ≤ x ∧ x ≤ |x|) ∧
-    |x*y| = |x|*|y| ∧ |-x| = |x| :=
+    |x*y| = |x| * |y| ∧ |-x| = |x| :=
   ⟨⟨abs_nonneg _,abs_eq_zero⟩,abs_add_le _ _,abs_le.symm,abs_le.mp le_rfl,abs_mul _ _,abs_neg _⟩
 
 abbrev RealAbsoluteLaws := p131_l30_abs

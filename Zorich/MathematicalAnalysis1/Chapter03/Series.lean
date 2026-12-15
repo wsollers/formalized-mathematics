@@ -29,8 +29,9 @@ abbrev sums := definition_3_1_20
 
 lemma blockDiff (u : ℕ → ℝ) {n m : ℕ} (h : n ≤ m) :
     p116_l06 u n m = part u (m+1)-part u n := by
-  rw [p116_l06,← Finset.Ico_succ_right_eq_Icc,Finset.sum_Ico_eq_sub _ (by omega : n ≤ m+1)]
-  rfl
+  rw [p116_l06,← Finset.Ico_succ_right_eq_Icc]
+  change ∑ i ∈ Finset.Ico n (m+1), u i = _
+  rw [Finset.sum_Ico_eq_sub _ (by omega : n ≤ m+1)]
 
 -- 116:36-38 theorem SeriesCauchy | Include the singleton case n = m.
 theorem theorem_3_1_6 : conv a ↔ ∀ ε : ℝ, 0 < ε → ∃ N, ∀ n > N, ∀ m ≥ n, |p116_l06 a n m| < ε := by
@@ -100,9 +101,9 @@ theorem example_3_1_22 : ¬ conv (fun n => (-1:ℝ)^n) ∧
     sums (fun _ => (1:ℝ)-1) 0 ∧ sums (fun n => if n = 0 then 1 else -1+1) 1 ∧
     sums (fun n => if n = 0 then 1+1 else -1+1) 2 := by
   refine ⟨fun h => twoSigns ⟨0,corollary_3_1_7 h⟩,?_,?_,?_⟩
-  · simpa [spike] using spikeSum 0
-  · simpa [spike] using spikeSum 1
-  · simpa [spike,one_add_one_eq_two] using spikeSum 2
+  · simpa [spike] using (show sums (fun n => spike 0 n) 0 from spikeSum 0)
+  · simpa [spike] using (show sums (fun n => spike 1 n) 1 from spikeSum 1)
+  · simpa [spike,one_add_one_eq_two] using (show sums (fun n => spike 2 n) 2 from spikeSum 2)
 
 lemma positiveBridge (h : ∀ n, 0 ≤ a n) : conv a ↔ Summable a :=
   exists_congr fun s => (hasSum_iff_tendsto_nat_of_nonneg h s).symm
@@ -156,8 +157,8 @@ theorem example_3_1_23 : sums paired 0 ∧ ¬ conv (fun n => |paired n|) := by
                 split <;> first | exact le_rfl | exact (p106_l26.1 _).le
     have e : part paired = example_3_1_23_prefix := by
       ext n
-      simp [part,definition_3_1_18,paired,Finset.sum_range_sub,show example_3_1_23_prefix 0 = 0 by
-        simp [example_3_1_23_prefix]]
+      simp only [part,definition_3_1_18,paired,Finset.sum_range_sub,show example_3_1_23_prefix 0 = 0 by
+        simp [example_3_1_23_prefix], sub_zero]
     rw [sums,definition_3_1_20,e]; exact t
   · intro h
     have t := (definition_3_1_21.mp h).comp_injective oddInc.injective
@@ -189,15 +190,16 @@ theorem example_3_1_24 :
       have := rank_pos n
       field_simp; ring
   refine ⟨t,?_,?_⟩
-  · simpa [sums,definition_3_1_20,funext t] using example_3_1_1.1.const_sub 1
+  · rw [sums,definition_3_1_20,funext t]
+    simpa using example_3_1_1.1.const_sub 1
   · have k := hasSum_zeta_two.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
     simpa [Function.comp_def,Finset.sum_range_succ',sums,definition_3_1_20,part,
       definition_3_1_18,rank] using k
 
 -- 119:95-101 example SignedComparisonFailure | Negative ranks are below zero but do not even vanish.
 theorem example_3_1_25 : (∀ n, -rank n < 0) ∧ conv (fun _ => 0) ∧ ¬ conv (fun n => -rank n) :=
-  ⟨fun n => neg_neg_of_pos (rank_pos n),⟨0,by simpa [spike] using spikeSum 0⟩,
-    fun h => not_tendsto_atBot_of_tendsto_nhds (corollary_3_1_7 h) rankTop.neg_atTop⟩
+  ⟨fun n => neg_neg_of_pos (rank_pos n),⟨0,by simpa [spike] using (show sums (fun n => spike 0 n) 0 from spikeSum 0)⟩,
+    fun h => not_tendsto_atBot_of_tendsto_nhds (corollary_3_1_7 h) (tendsto_neg_atTop_atBot.comp rankTop)⟩
 
 -- 119:102-120:13 corollary MajorantTest | The majorant may have arbitrary signs on an initial segment.
 theorem corollary_3_1_8 (h : ∀ᶠ n in atTop, |a n| ≤ b n) (c : conv b) :
@@ -210,7 +212,7 @@ theorem corollary_3_1_8 (h : ∀ᶠ n in atTop, |a n| ≤ b n) (c : conv b) :
 -- 120:14-26 example SineSquareMajorant | Absolute convergence follows by comparison with reciprocal squares.
 theorem example_3_1_26 : conv (fun n => |Real.sin (rank n)/(rank n)^2|) := by
   refine corollary_3_1_8 (.of_forall fun n => ?_) ⟨_,example_3_1_24.2.2⟩
-  rw [abs_div,abs_of_nonneg (sq_nonneg _)]
+  rw [abs_div,abs_of_nonneg (sq_nonneg (rank n))]
   exact div_le_div_of_nonneg_right (Real.abs_sin_le_one _) (sq_nonneg _)
 
 abbrev InclusiveBlock := @p116_l06

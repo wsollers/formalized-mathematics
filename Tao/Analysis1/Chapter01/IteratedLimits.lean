@@ -87,8 +87,8 @@ theorem example_1_2_10_derivative (ε x : ℝ) (hε : 0 < ε) :
     HasDerivAt (example_1_2_10_family ε)
       ((3 * x ^ 2 * (ε ^ 2 + x ^ 2) - 2 * x ^ 4) / (ε ^ 2 + x ^ 2) ^ 2) x := by
   unfold example_1_2_10_family
-  convert (hasDerivAt_pow 3 x).fun_div ((hasDerivAt_pow 2 x).const_add (ε ^ 2))
-    (by positivity) using 1
+  apply ((hasDerivAt_pow 3 x).fun_div ((hasDerivAt_pow 2 x).const_add (ε ^ 2))
+    (by positivity)).congr_deriv
   norm_num <;> ring
 
 abbrev RegularizedIdentityDerivative := example_1_2_10_derivative

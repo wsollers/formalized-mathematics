@@ -23,7 +23,7 @@ abbrev CastDistance := p143_l21
 theorem p143_l22 (x y z : ℝ) :
     (0 ≤ |x| ∧ (|x| = 0 ↔ x = 0)) ∧ |x+y| ≤ |x| + |y| ∧
     (((-y ≤ x ∧ x ≤ y) ↔ |x| ≤ y) ∧ (-|x| ≤ x ∧ x ≤ |x|)) ∧
-    (|x*y| = |x|*|y| ∧ |-x| = |x|) ∧
+    (|x*y| = |x| * |y| ∧ |-x| = |x|) ∧
     (0 ≤ dist x y ∧ (dist x y = 0 ↔ x = y)) ∧ dist x y = dist y x ∧
     dist x z ≤ dist x y + dist y z := by
   obtain ⟨p,q,r,s,t,u⟩ := RealAbsoluteLaws x y
@@ -219,7 +219,8 @@ abbrev NinesBudgets := examples_6_1_6_bounds
 theorem examples_6_1_6 : Approaches ninesR 1 := by
   have h := tendsto_pow_atTop_nhds_zero_of_lt_one
     (by norm_num : (0:ℝ) ≤ 1/10) (by norm_num)
-  simpa [ninesR,Approaches,definition_6_1_5] using
+  unfold ninesR
+  simpa [Approaches,definition_6_1_5] using
     (tendsto_const_nhds (x := (1:ℝ))).sub ((tendsto_add_atTop_iff_nat 1).mpr h)
 abbrev NinesLimit := examples_6_1_6
 
@@ -259,7 +260,8 @@ theorem exercise_6_1_3 (m m' : ℤ) (h : m ≤ m') (a : RealFrom m) (c : ℝ) :
     Approaches (offsets m a) c ↔
       Approaches (offsets m' (fun i => a ⟨i.val,h.trans i.property⟩)) c := by
   rw [ShiftLimit _ _ (m'-m).toNat]
-  congr 1
+  apply iff_of_eq
+  apply congrArg (fun s => Approaches s c)
   funext n
   apply congrArg a
   apply Subtype.ext

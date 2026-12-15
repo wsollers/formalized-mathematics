@@ -31,7 +31,8 @@ theorem p018_l28 (x : ℝ) (hx : 0 < x) :
   refine ⟨fun n => x * (1 / 2) ^ n, by simp, fun n => ?_⟩
   constructor
   · positivity
-  · rw [pow_succ]
+  · dsimp only
+    rw [pow_succ]
     ring
 
 abbrev RepeatedBisection := p018_l28
@@ -77,7 +78,7 @@ abbrev EndpointDataAndContinuity := p019_l19
 theorem p019_l26 :
     (∫ x in (0 : ℝ)..1, x * sin (x ^ 2)) = (1 - cos 1) / 2 := by
   have hd (x : ℝ) : HasDerivAt (fun t : ℝ => -cos (t ^ 2) / 2) (x * sin (x ^ 2)) x := by
-    convert ((hasDerivAt_pow 2 x).cos.neg.div_const 2) using 1
+    apply ((hasDerivAt_pow 2 x).cos.neg.div_const 2).congr_deriv
     norm_num <;> ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
     (f := fun x : ℝ => -cos (x ^ 2) / 2) (fun x _ => hd x)

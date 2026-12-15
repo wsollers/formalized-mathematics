@@ -24,8 +24,8 @@ theorem p065_l34 :
     definition_2_1_3 (Ico (0 : ℝ) 1) ∧ IsLeast (Ico (0 : ℝ) 1) 0 ∧
     (¬ ∃ x, IsGreatest (Ico (0 : ℝ) 1) x) ∧ definition_2_1_3 (Ioc (0 : ℝ) 1) ∧
     ¬ ∃ x, IsLeast (Ioc (0 : ℝ) 1) x := by
-  refine ⟨⟨⟨1, fun hx => hx.2.le⟩, ⟨0, fun hx => hx.1⟩⟩, isLeast_Ico zero_lt_one,
-    ?_, ⟨⟨1, fun hx => hx.2⟩, ⟨0, fun hx => hx.1.le⟩⟩, ?_⟩
+  refine ⟨⟨⟨1, fun _ hx => hx.2.le⟩, ⟨0, fun _ hx => hx.1⟩⟩, isLeast_Ico zero_lt_one,
+    ?_, ⟨⟨1, fun _ hx => hx.2⟩, ⟨0, fun _ hx => hx.1.le⟩⟩, ?_⟩
   · rintro ⟨x,h⟩
     exact h.1.2.ne (h.isLUB.unique (isLUB_Ico zero_lt_one))
   · rintro ⟨x,h⟩
@@ -89,7 +89,7 @@ theorem lemma_2_1_inf (hx : X.Nonempty) (hb : BddBelow X) : ∃! a, IsGLB X a :=
 -- 66:48-67:5 example UnitSupremum | Clip the midpoint at zero to obtain a witness even for negative test bounds.
 theorem p066_l48 : IsLUB (Ico (0 : ℝ) 1) 1 ∧
     ∀ q : ℝ, q < 1 → q < (q+1)/2 ∧ (q+1)/2 < 1 := by
-  refine ⟨(p065_l40_corrected _ _).mpr ⟨fun hx => hx.2.le, fun q hq => ?_⟩, ?_⟩
+  refine ⟨(p065_l40_corrected _ _).mpr ⟨fun _ hx => hx.2.le, fun q hq => ?_⟩, ?_⟩
   · exact ⟨max 0 ((q+1)/2), ⟨le_max_left _ _, max_lt zero_lt_one (by linarith)⟩,
       lt_of_lt_of_le (by linarith) (le_max_right _ _)⟩
   · intro q hq

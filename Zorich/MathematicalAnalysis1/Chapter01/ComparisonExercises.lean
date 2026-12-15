@@ -29,17 +29,17 @@ private theorem squeezeInterior (x : ClosedUnit) : (squeezeUnit x).val ∈ OpenU
 theorem exercise_1_4_1_a_bernstein : ∃ f : ClosedUnit → OpenUnit, Bijective f := by
   let i : ClosedUnit → OpenUnit := fun x => ⟨_,squeezeInterior x⟩
   let j : OpenUnit → ClosedUnit := fun x => ⟨x.val,x.property.1.le,x.property.2.le⟩
-  have hi : Injective i := fun _ _ h => squeezeInj (Subtype.ext (congrArg Subtype.val h))
-  have hj : Injective j := fun _ _ h => Subtype.ext (congrArg Subtype.val h)
+  have hi : Injective i := fun _ _ h => squeezeInj (Subtype.ext (congrArg (fun z : OpenUnit => z.val) h))
+  have hj : Injective j := fun _ _ h => Subtype.ext (congrArg (fun z : ClosedUnit => z.val) h)
   exact Embedding.schroeder_bernstein hi hj
 
 theorem exercise_1_4_1_b_obstruction :
     BijOn Nat.succ univ (Ioi 0) ∧
     (0 : ℕ) ∉ (⋃ n : ℕ, (Nat.succ^[n+1] '' univ) \ (Nat.succ^[n+1] '' Ioi 0)) ∧
     (0 : ℕ) ∉ Ioi 0 := by
-  refine ⟨⟨fun _ _ => Nat.succ_pos _,Nat.succ_injective.injOn,?_⟩,?_,lt_irrefl _⟩
+  refine ⟨⟨fun _ _ => Nat.succ_pos _,Nat.succ_injective.injOn,?_⟩,?_,(show ¬ (0:ℕ) < 0 from lt_irrefl _)⟩
   · rintro (_|n) hn
-    · exact (lt_irrefl _ hn).elim
+    · exact (lt_irrefl (0 : ℕ) (show 0 < 0 from hn)).elim
     · exact ⟨n,trivial,rfl⟩
   · intro h
     obtain ⟨n,⟨x,_,e⟩,_⟩ := mem_iUnion.mp h
@@ -117,13 +117,13 @@ theorem exercise_1_4_1_a_direct :
     exact ⟨x,rfl⟩
   refine ⟨fun x => ⟨_,maps x⟩,⟨?_,?_⟩,fun _ => rfl⟩
   · intro x y h
-    exact hi (Subtype.ext (congrArg Subtype.val h))
+    exact hi (Subtype.ext (congrArg (fun z : OpenUnit => z.val) h))
   · intro y
     let z : ClosedUnit := ⟨y.val,y.property.1.le,y.property.2.le⟩
     have hz : z ∈ S := y.property
     rw [← he] at hz
     obtain ⟨x,hx⟩ := hz
-    exact ⟨x,Subtype.ext (congrArg Subtype.val hx)⟩
+    exact ⟨x,Subtype.ext (congrArg (fun z : ClosedUnit => z.val) hx)⟩
 
 abbrev UnitIntervalsByBernstein := @exercise_1_4_1_a_bernstein
 abbrev PositiveLayersMissZero := @exercise_1_4_1_b_obstruction

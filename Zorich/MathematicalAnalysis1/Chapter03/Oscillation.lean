@@ -12,7 +12,7 @@ abbrev osc {Z : Type*} [PseudoEMetricSpace Z] (f : X → Z) (E : Set X) := Metri
 -- 151:17-24 definition Oscillation | Use the extended supremum, so unbounded images have infinite oscillation.
 theorem definition_3_2_16 (f : X → ℝ) (E : Set X) :
     osc f E = ⨆ x ∈ E, ⨆ y ∈ E, ENNReal.ofReal |f x-f y| := by
-  simp [osc,Metric.ediam,iSup_image,edist_dist,Real.dist_eq]
+  simp only [osc,Metric.ediam,iSup_image,edist_dist,Real.dist_eq]
 
 lemma attainedWidth {f : X → ℝ} {E : Set X} {a b : ℝ} (h : MapsTo f E (Icc a b))
     (p : a ∈ f '' E) (q : b ∈ f '' E) : osc f E = ENNReal.ofReal (b-a) := by
@@ -42,7 +42,7 @@ theorem example_3_2_13 : osc (id : ℝ → ℝ) (Ioo (-1) 2) = 3 ∧
 theorem example_3_2_14 : osc Real.sign (Icc (-1) 2) = 2 := by
   have h : MapsTo Real.sign (Icc (-1) 2) (Icc (-1) 1) := by
     intro x _; rcases Real.sign_apply_eq x with t|t|t <;> norm_num [t]
-  rw [attainedWidth h ⟨-1,by norm_num,by simp⟩ ⟨1,by norm_num,Real.sign_one⟩]
+  rw [attainedWidth h ⟨-1,by norm_num,Real.sign_of_neg (by norm_num)⟩ ⟨1,by norm_num,Real.sign_one⟩]
   norm_num
 
 -- 151:29-29 example HalfSignOscillation | Only the values zero and one remain.

@@ -60,7 +60,7 @@ theorem exercise_2_2_1_f (x : ℝ) (h : -1 < x) (n : ℕ) (hn : 0 < n) :
     have l : 1+(↑(n+1) : ℝ)*x < (1+x)^(n+1) := by
       rw [pow_succ]; push_cast
       nlinarith [mul_pos p (sq_pos_of_ne_zero e)]
-    exact ⟨l.le,iff_of_false l.ne (by simp [e,hn.ne'])⟩
+    exact ⟨l.le,iff_of_false l.ne (by simp [e]; omega)⟩
 
 -- 87:18-23 exercise NewtonExpansion | The Pascal-induction binomial theorem and descending-factorial coefficients.
 theorem exercise_2_2_1_g (a b : ℝ) (n : ℕ) :
@@ -78,7 +78,7 @@ theorem exercise_2_2_2_b (c : ℝ) (hc : 0 ≤ c) (l : c < 1/2) :
     definition_2_2_1 (Ioi c) ∧ Ioi c ≠ definition_2_2_2 ∧
     Ioi c ≠ range (Int.cast : ℤ → ℝ) ∧ Ioi c ≠ range (Rat.cast : ℚ → ℝ) ∧ Ioi c ≠ univ := by
   have z : (0 : ℝ) ∉ Ioi c := not_lt.mpr hc
-  refine ⟨fun x h => lt_trans h (by linarith),fun h => ?_,fun h => z ?_,fun h => z ?_,fun h => z ?_⟩
+  refine ⟨fun x h => lt_trans (show c < x from h) (by linarith),fun h => ?_,fun h => z ?_,fun h => z ?_,fun h => z ?_⟩
   · obtain ⟨n,e⟩ := memN.mp (h ▸ (show (1/2 : ℝ) ∈ Ioi c from l))
     linarith [Nat.cast_nonneg (α := ℝ) n]
   · rw [h]; exact ⟨0,by simp⟩
@@ -148,7 +148,7 @@ theorem exercise_2_2_6 (n : ℕ) (hn : 0 < n) :
     obtain ⟨p,hp,d⟩ := Nat.exists_prime_and_dvd e
     obtain ⟨l,h,k⟩ := ih (n/p) (Nat.div_lt_self hn hp.one_lt)
       (Nat.div_pos (Nat.le_of_dvd hn d) hp.pos)
-    exact ⟨p::l,by simp [h,Nat.mul_div_cancel' d],by simp [hp,k]⟩
+    exact ⟨p::l,by simp [h,Nat.mul_div_cancel' d],by simpa [hp] using k⟩
 
 -- 88:8-9 exercise PrimeAlternative | A prime dividing a product divides a factor.
 theorem exercise_2_2_7 {p m n : ℕ} (h : p.Prime) : p ∣ m*n → p ∣ m ∨ p ∣ n := h.dvd_mul.mp
@@ -163,12 +163,13 @@ theorem exercise_2_2_9 (m n : ℕ) (hm : 0 < m) (hn : 0 < n)
   rintro ⟨z,rfl⟩
   have e : z^m = (n : ℤ) := by exact_mod_cast hx
   have k : z.natAbs^m = n := by simpa using congrArg Int.natAbs e
-  exact h ⟨_,Nat.pos_of_ne_zero fun a => by simp [a,zero_pow hm.ne',hn.ne'] at k,k⟩
+  exact h ⟨_,Nat.pos_of_ne_zero fun a => by simp [a,zero_pow hm.ne'] at k; omega,k⟩
 
 -- 88:14-16 exercise PeriodicDigits | Repeated residues modulo denominator times radix give equal digits forever after.
 theorem exercise_2_2_10 (q m n : ℕ) [NeZero q] (hn : 0 < n) :
     ∃ i t : ℕ, 0 < t ∧ ∀ j, Real.digits ((m : ℝ)/n) q (i+j+t) =
       Real.digits ((m : ℝ)/n) q (i+j) := by
+  have hq := NeZero.pos q
   let r : ℕ → Fin (n*q) := fun i => ⟨m*q^(i+1) % (n*q),Nat.mod_lt _ (by positivity)⟩
   obtain ⟨i,k,h,ne⟩ := Function.not_injective_iff.mp (not_injective_infinite_finite r)
   wlog l : i < k generalizing i k
@@ -189,12 +190,12 @@ theorem exercise_2_2_10 (q m n : ℕ) [NeZero q] (hn : 0 < n) :
 theorem p088_l14 (x : ℚ) (q : ℕ) [NeZero q] (p : ℤ) :
     ∃ i t : ℕ, 0 < t ∧ ∀ j, Real.digits (|(x : ℝ)|/(q : ℝ)^(p+1)) q (i+j+t) =
       Real.digits (|(x : ℝ)|/(q : ℝ)^(p+1)) q (i+j) := by
+  have hq := NeZero.pos q
   let r : ℚ := x/(q : ℚ)^(p+1)
   have e : |(x : ℝ)|/(q : ℝ)^(p+1) = (r.num.natAbs : ℝ)/r.den := by
     have h : (r : ℝ) = (r.num : ℝ)/r.den := Rat.cast_def r
     have k : (r : ℝ) = (x : ℝ)/(q : ℝ)^(p+1) := by simp [r]
-    rw [← abs_of_pos (by positivity : 0 < (q : ℝ)^(p+1)),← abs_div,← k,h,abs_div,
-      abs_of_nonneg (Nat.cast_nonneg _)]
+    rw [← abs_of_pos (by positivity : 0 < (q : ℝ)^(p+1)),← abs_div,← k,h,abs_div]
     simp
   rw [e]
   exact exercise_2_2_10 _ _ _ r.den_pos

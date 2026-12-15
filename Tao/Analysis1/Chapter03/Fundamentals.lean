@@ -334,8 +334,10 @@ theorem remark_3_1_20 (m n : ℕ) (h : m ≠ n) :
   intro E O
   refine ⟨by omega, fun k => ?_, fun k => ?_⟩
   · obtain ⟨i, hi⟩ := k (show 0 ∈ E from ⟨0, rfl⟩)
+    change 2*i+1 = 0 at hi
     omega
   · obtain ⟨i, hi⟩ := k (show 1 ∈ O from ⟨0, rfl⟩)
+    change 2*i = 1 at hi
     omega
 
 abbrev ParityIncomparable := remark_3_1_20

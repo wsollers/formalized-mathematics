@@ -75,10 +75,10 @@ theorem p202_l14 :
     Enumerable ↥(range (fun n : ℕ => (n:ℤ))) ∧ Enumerable ↥(range (fun n : ℕ => -(n:ℤ))) ∧
     range (fun n : ℕ => (n:ℤ)) ∪ range (fun n : ℕ => -(n:ℤ)) = univ := by
   refine ⟨⟨Equiv.ofInjective _ Nat.cast_injective⟩,
-    ⟨Equiv.ofInjective _ (by intro a b e; omega)⟩,eq_univ_of_forall fun z => ?_⟩
+    ⟨Equiv.ofInjective _ (by intro a b e; dsimp only at e; omega)⟩,eq_univ_of_forall fun z => ?_⟩
   cases z with
   | ofNat n => exact .inl ⟨n,rfl⟩
-  | negSucc n => exact .inr ⟨n+1,by omega⟩
+  | negSucc n => exact .inr ⟨n+1,by dsimp only; omega⟩
 abbrev TwoIntegerRays := p202_l14
 
 -- 202:13-19 The union covers all integers.

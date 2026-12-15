@@ -67,7 +67,7 @@ theorem p076_l18 (n : ℤ) :
 theorem p076_l25 (m : ℤ) (n : ℕ) (hn : 0 < n) (x : ℝ) :
     ((n : ℝ)*x = 1 ↔ x = 1/n) ∧ (m : ℝ)*(1/n) = m/n := by
   rw [eq_div_iff (by positivity),mul_comm (n : ℝ)]
-  simp
+  simp [div_eq_mul_inv]
 
 -- 76:32-49 claim RationalCut | A cut through any point has matching extremal bounds and a unique separator.
 theorem p076_l32 (x : ℝ) :
@@ -77,11 +77,11 @@ theorem p076_l32 (x : ℝ) :
     IsLUB X x ∧ IsGLB Y x ∧ ∀ c ∈ upperBounds X, c ∈ lowerBounds Y → c = x := by
   intro X Y
   have l : IsLUB X x := by
-    refine (p065_l40_corrected _ _).mpr ⟨fun h => h.2,fun a ha => ?_⟩
+    refine (p065_l40_corrected _ _).mpr ⟨fun _ h => h.2,fun a ha => ?_⟩
     obtain ⟨r,h,k⟩ := exists_rat_btwn ha
     exact ⟨r,⟨⟨r,rfl⟩,k.le⟩,h⟩
   have u : IsGLB Y x := by
-    refine (p066_l09_corrected _ _).mpr ⟨fun h => h.2.le,fun a ha => ?_⟩
+    refine (p066_l09_corrected _ _).mpr ⟨fun _ h => h.2.le,fun a ha => ?_⟩
     obtain ⟨r,h,k⟩ := exists_rat_btwn ha
     exact ⟨r,⟨⟨r,rfl⟩,h⟩,k⟩
   obtain ⟨a,ha,_⟩ := l.exists_between (show x-1 < x by linarith)
@@ -186,7 +186,7 @@ theorem p079_l18 (u v : ℕ → ℝ) (x y : ℝ) (h : Tendsto u atTop (𝓝 x))
     Tendsto (u+v) atTop (𝓝 (x+y)) ∧ Tendsto (u*v) atTop (𝓝 (x*y)) ∧
     (∀ w : ℕ → ℝ, CauchySeq w ↔ ∃ z, Tendsto w atTop (𝓝 z)) ∧
     ¬ ∃ z : ℝ, Tendsto (fun n : ℕ => (n : ℝ)) atTop (𝓝 z) := by
-  refine ⟨h.add k,h.mul k,fun _ => cauchySeq_iff_tendsto,?_⟩
+  refine ⟨h.add k,h.mul k,fun _ => ⟨cauchySeq_tendsto_of_complete, fun ⟨_, hz⟩ => hz.cauchySeq⟩,?_⟩
   rintro ⟨z,hz⟩
   exact not_tendsto_nhds_of_tendsto_atTop tendsto_natCast_atTop_atTop z hz
 

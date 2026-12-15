@@ -81,7 +81,11 @@ theorem axiom_3_7 :
 abbrev InfinitePeanoSet := axiom_3_7
 
 theorem p061_l36 : 3 ∈ (Set.univ : Set ℕ) ∧ 5 ∈ (Set.univ : Set ℕ) ∧
-    7 ∈ (Set.univ : Set ℕ) ∧ ({3,5,9} : Set ℕ) = {3} ∪ {5,9} := by simp
+    7 ∈ (Set.univ : Set ℕ) ∧ ({3,5,9} : Set ℕ) = {3} ∪ {5,9} := by
+  simp
+  ext x
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+  tauto
 
 abbrev NaturalObjectsAndTheirTriple := p061_l36
 
@@ -89,9 +93,9 @@ theorem example_3_1_33 :
     (fun n : ℕ => n + 3) '' Set.Icc 0 5 = (fun m : ℕ => 8 - m) '' Set.Icc 0 5 := by
   apply Set.Subset.antisymm
   · rintro _ ⟨n, ⟨_, hn⟩, rfl⟩
-    exact ⟨5 - n, ⟨Nat.zero_le _, by omega⟩, by omega⟩
+    exact ⟨5 - n, ⟨Nat.zero_le _, by omega⟩, by dsimp only; omega⟩
   · rintro _ ⟨m, ⟨_, hm⟩, rfl⟩
-    exact ⟨5 - m, ⟨Nat.zero_le _, by omega⟩, by omega⟩
+    exact ⟨5 - m, ⟨Nat.zero_le _, by omega⟩, by dsimp only; omega⟩
 
 abbrev EqualImagesByReversal := example_3_1_33
 

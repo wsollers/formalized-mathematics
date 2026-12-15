@@ -16,7 +16,7 @@ theorem p055_l32 {p : ℚ → ℚ} {r : ℚ} {I : Q} (h : encloses p r I) :
     encloses p r J ∧ J ≤ I ∧ width J = width I/2 := by
   have a := I.fst_le_snd
   unfold encloses at h
-  simp only [bisect]; split <;> simp only [encloses,NonemptyInterval.le_def,width,box,mid] <;> grind
+  simp only [bisect]; split <;> simp only [encloses,NonemptyInterval.le_def,width,box,mid] at * <;> grind
 
 lemma arbitrarilySmall {p : ℚ → ℚ} {r : ℚ} {I : Q} (h : encloses p r I) (e : ℚ) (he : 0 < e) :
     ∃ J, encloses p r J ∧ J ≤ I ∧ width J < e := by
@@ -45,8 +45,8 @@ theorem p055_l41 {I : Q} (i : I ≤ seed) : I.snd^3-I.fst^3 ≤ 12 * width I := 
   have b := a.trans h
   have k := h.trans i.2
   rw [show I.snd^3-I.fst^3 = (I.snd^2+I.fst*I.snd+I.fst^2)*width I by unfold width; ring]
-  exact mul_le_mul_of_nonneg_right (by nlinarith [mul_le_mul k i.2 b (by norm_num),
-    pow_le_pow_left₀ b i.2 2,pow_le_pow_left₀ a k 2]) (width_nn I)
+  apply mul_le_mul_of_nonneg_right _ (width_nn I)
+  nlinarith [mul_le_mul k i.2 b (by norm_num), pow_le_pow_left₀ b i.2 2, pow_le_pow_left₀ a k 2]
 
 lemma cubeTight {e : ℚ} (he : 0 < e) : ∃ I ∈ cubeFam, I.snd^3 - I.fst^3 < e := by
   obtain ⟨I,i,k,w⟩ := exercise_1_3_10_b (e/12) (by positivity)
@@ -104,7 +104,7 @@ theorem p056_l03 {I : Q} (h : I ∈ cubeFam) :
         (min (U.snd*V.fst) (U.snd*V.snd)) ∧
         (times U V).snd = max (max (U.fst*V.fst) (U.fst*V.snd))
         (max (U.snd*V.fst) (U.snd*V.snd)) := by
-      simp [times,inf_eq_min,sup_eq_max,spanQ,box]
+      exact ⟨rfl,rfl⟩
     rw [p029_l31,(ends _ _).1,(ends (times L L) K).2,q.1,q.2]
     change min (min (1*r) (1*I.snd)) (min (I.snd^2*r) (I.snd^2*I.snd)) = I.fst^3 ∧
       max (max (1*r) (1*I.snd)) (max (I.snd^2*r) (I.snd^2*I.snd)) = I.snd^3
@@ -136,7 +136,7 @@ theorem p041_l22 : consistent cubeFam ∧ cubeFam.Infinite ∧ ¬∃ x, common c
   ⟨exercise_1_2_7,fun h => exercise_1_3_10_e.2 (proposition_1_2_9 h exercise_1_2_7),exercise_1_3_10_e.2⟩
 theorem exercise_1_3_10_f : let D := halves (· ^ 3) 2 seed;
     (D 1).toProd = (1,3/2) ∧ (D 2).toProd = (5/4,3/2) ∧
-    (D 7).toProd = (161/128,81/64) ∧ width (D 7) < 1/100 := by decide
+    (D 7).toProd = (161/128,81/64) ∧ width (D 7) < 1/100 := by decide +kernel
 
 theorem exercise_1_4_3 {n : ℕ} (hn : 0 < n) {r : ℚ} (hr : 0 < r) :
     good {I | 0 < I.fst ∧ encloses (· ^ n) r I} := by

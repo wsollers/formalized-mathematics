@@ -111,13 +111,11 @@ theorem p105_l17 (p : 0 < A) (l : c ≤ r) (t : r ≤ s) (h : (s:ℝ) ≤ d) :
       (show (r:ℝ) ≤ s by exact_mod_cast t))),abs_of_nonneg (sub_nonneg.mpr a)]
     refine (p104_l03 a l t h).2.trans ?_
     unfold upperExp
-    linarith [mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (le_max_left (A^d) (A^(c-1))) w) (sub_nonneg.mpr a)]
+    linarith [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (le_max_left (A^d) (A^(c-1))) w) (sub_nonneg.mpr a)]
   · obtain ⟨u,v⟩ := p105_l10 p a t
     rw [abs_sub_comm,abs_of_nonneg u,abs_sub_comm A,abs_of_nonneg (sub_nonneg.mpr a)]
     have k := Real.rpow_le_rpow_of_exponent_ge p a (sub_le_sub_right l 1)
-    exact v.trans (by linarith [mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (k.trans (le_max_right (A^d) _)) w) (sub_nonneg.mpr a)])
+    exact v.trans (by linarith [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (k.trans (le_max_right (A^d) _)) w) (sub_nonneg.mpr a)])
 
 abbrev FundamentalExponential := @lemma_2_3_10
 abbrev FourPowerBounds := @p102_l38

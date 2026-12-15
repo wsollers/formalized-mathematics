@@ -12,11 +12,11 @@ def NegSide (f : ℝ → ℝ) (A : ℝ) :=
   ∀ F, A ≤ F → F < 0 → leftLip f A F
 
 inductive Mark : ℝ → ℝ → Prop
-  | neg {a b} : a < b → b < 0 → Mark a b
-  | pos {a b} : 0 < a → a < b → Mark a b
-  | left {a} : a < 0 → Mark a 0
-  | right {b} : 0 < b → Mark 0 b
-  | both {a b} : a < 0 → 0 < b → Mark a b
+  | neg {a b : ℝ} : a < b → b < 0 → Mark a b
+  | pos {a b : ℝ} : 0 < a → a < b → Mark a b
+  | left {a : ℝ} : a < 0 → Mark a 0
+  | right {b : ℝ} : 0 < b → Mark 0 b
+  | both {a b : ℝ} : a < 0 → 0 < b → Mark a b
 
 lemma standardCut (h : leftLip f a b) (o : a < b) (d : z ∈ Icc (f a) (f b))
     (s : b < 0 ∨ 0 < a) :
@@ -121,7 +121,7 @@ lemma localRight (a : A ≤ 0) (b : 0 ≤ B) (p : PosSide f B) (k : 0 < K)
 theorem theorem_2_2_7 (o : 0 ≤ B) (e : f 0 = 0) (d : 0 < f B) (p : PosSide f B)
     (k : 0 < K) (u : Upper f 0 B K) :
     ∃ g, SectionOn f g 0 B 0 (f B) ∧ ∀ P, 0 < P → P ≤ f B → twoSided g P (f B) := by
-  have b : 0 < B := o.lt_of_ne (by intro t; rw [← t,e] at d; exact lt_irrefl _ d)
+  have b : 0 < B := o.lt_of_ne (by intro t; rw [← t,e] at d; exact d.false)
   obtain ⟨g,s⟩ := localSection o (.right b) (fun _ a b => (b.not_ge a).elim) p k u
   rw [e] at s
   refine ⟨g,s,?_⟩

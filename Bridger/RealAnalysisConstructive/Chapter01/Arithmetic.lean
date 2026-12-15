@@ -33,7 +33,7 @@ theorem exercise_1_5_3_c : A-A ≈ 0 := by
   apply sameRational.mpr
   rintro _ ⟨I,i,_,⟨J,j,rfl⟩,rfl⟩
   obtain ⟨x,u,v⟩ := A.valid.2 _ i _ j
-  simpa using subMem u v
+  simpa [diff] using subMem u v
 theorem exercise_1_5_3_d : 1*B ≈ B := by
   change compatible (liftTwo times (ratFam 1) B.boxes) B.boxes
   rintro _ ⟨I,i,J,j,rfl⟩ K k

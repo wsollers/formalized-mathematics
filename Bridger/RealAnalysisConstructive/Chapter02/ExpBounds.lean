@@ -10,9 +10,9 @@ variable {A B c d x y : ℝ}
 
 lemma extendFraction (a : 1 ≤ A) (u : 0 ≤ x) :
     x*(1-A⁻¹) ≤ A^x-1 ∧ A^x-1 ≤ x*A^x*(A-1) := by
-  let F := fun t : ℝ => |t|*(1-A⁻¹)
+  let F := fun t : ℝ => |t| * (1-A⁻¹)
   let G := fun t : ℝ => A^|t|-1
-  let H := fun t : ℝ => |t|*A^|t|*(A-1)
+  let H := fun t : ℝ => |t| * A^|t| * (A-1)
   have h := (Real.continuous_const_rpow (zero_lt_one.trans_le a).ne').comp continuous_abs
   have f : Continuous F := continuous_abs.mul continuous_const
   have g : Continuous G := h.sub continuous_const

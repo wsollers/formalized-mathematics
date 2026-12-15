@@ -131,7 +131,7 @@ theorem exercise_2_2_6_odd (p : 0 < n) (o : Odd n) (b : 0 < B) :
     have w := h.lo (neg_le_neg c) (neg_le_neg t) (show -x ≤ B by linarith)
     rw [o.neg_pow,o.neg_pow] at w; linarith
   have z : (0:ℝ)^n = 0 := zero_pow p.ne'
-  have h := theorem_2_2_8_corrected (neg_lt_zero.mpr b) b z neg (positivePower p B)
+  have h := theorem_2_2_8_corrected (f := fun x : ℝ => x^n) (neg_lt_zero.mpr b) b z neg (positivePower p B)
     (slopePos p b) (signedPowerUpper n b.le) (fun x _ => ⟨fun t => by
       simpa only [z] using (o.strictMono_pow.monotone t),
       fun t => pow_nonneg t _⟩)

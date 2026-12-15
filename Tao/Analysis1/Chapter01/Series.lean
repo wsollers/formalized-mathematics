@@ -181,7 +181,7 @@ theorem example_1_2_5 :
     HasSum (fun i => ∑' j, example_1_2_5_matrix i j) 1 ∧
     HasSum (fun j => ∑' i, example_1_2_5_matrix i j) 0 ∧
     (∑' i, ∑' j, example_1_2_5_matrix i j) ≠ ∑' j, ∑' i, example_1_2_5_matrix i j := by
-  have hr (i : ℕ) : HasSum (example_1_2_5_matrix i) (if i = 0 then 1 else 0) := by
+  have hr (i : ℕ) : HasSum (fun j => example_1_2_5_matrix i j) (if i = 0 then 1 else 0) := by
     cases i with
     | zero => simpa [example_1_2_5_matrix] using hasSum_ite_eq' (0 : ℕ) (1 : ℝ)
     | succ i =>

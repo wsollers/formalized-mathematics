@@ -71,7 +71,7 @@ theorem lemma_11_3_11 (p : Part I P) (_ : Bound I f) (h : Flat P g) :
   rintro _ ⟨x,m,rfl⟩; exact (e x m).symm.trans_le (k x (p.sub J j m))
 abbrev OptimalCellConstants := @lemma_11_3_11
 abbrev exercise_11_3_4 := @lemma_11_3_11
-abbrev CompareAdaptedStepsToSums := exercise_11_3_4
+abbrev CompareAdaptedStepsToSums := @exercise_11_3_4
 
 theorem exercise_11_3_5_hint (p : Part I P) (b : Bound I f) :
     weighted id P (lowCell f) ∈ minors id I f ∧ weighted id P (highCell f) ∈ majors id I f := by
@@ -100,7 +100,7 @@ theorem proposition_11_3_12 (i : Box I) (b : Bound I f) :
   exact ((lemma_11_3_11 p b v).2 h).trans (hz ⟨_,p,rfl⟩)
 abbrev DarbouxRepresentation := @proposition_11_3_12
 abbrev exercise_11_3_5 := @proposition_11_3_12
-abbrev BothDarbouxIdentities := exercise_11_3_5
+abbrev BothDarbouxIdentities := @exercise_11_3_5
 
 theorem remark_11_3_5 (i : Box I) (b : Bound I f) (t : ℝ) :
     RI I f t ↔ sSup (sums I (lowCell f)) = t ∧ sInf (sums I (highCell f)) = t := by

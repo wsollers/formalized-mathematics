@@ -27,7 +27,7 @@ abbrev Lim (u : SeqR) (a : ℝ) := Tendsto u atTop (𝓝 a)
 -- 65:17-23 PositiveLabels
 theorem p065_l17 (u : definition_3_1_1) :
     ∃ v : SeqR, ∀ i : ℕ+, v i = u i :=
-  ⟨fun n => if h : 0 < n then u ⟨n,h⟩ else 0, fun i => by simp [i.pos]⟩
+  ⟨fun n => if h : 0 < n then u ⟨n,h⟩ else 0, fun ⟨n, hn⟩ => by simp [hn]⟩
 
 -- 65:28-34 AlternatingRange
 theorem p065_l28 :
@@ -38,7 +38,7 @@ theorem p065_l28 :
     rcases neg_one_pow_eq_or ℝ n with h | h <;> simp [h]
   · simp only [mem_insert_iff, mem_singleton_iff]
     rintro (rfl | rfl)
-    · exact ⟨1, le_rfl, by norm_num⟩
+    · exact ⟨1, by decide, by norm_num⟩
     · exact ⟨2, by decide, by norm_num⟩
 
 -- 65:36-50 EvenReciprocals

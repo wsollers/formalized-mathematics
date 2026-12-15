@@ -19,18 +19,18 @@ theorem midterm_1_11 (y H : ℝ) (p : 0 ≤ y) (q : 0 ≤ H)
     119 < H ∧ H < 124 := by
   have a := increasingFromZero (fun x => x^3/3-x+arctan x) (by fun_prop) (by
     intro x hx
-    rw [(((((hasDerivAt_id' x).pow 3).div_const 3).sub (hasDerivAt_id' x)).add
+    erw [(((((hasDerivAt_id' x).pow 3).div_const 3).sub (hasDerivAt_id' x)).add
       (hasDerivAt_arctan x)).deriv]
     field_simp; ring_nf; positivity)
   have b := increasingFromZero (fun x => x-arctan x-x^3/3+x^5/5) (by fun_prop) (by
     intro x hx
     have d := hasDerivAt_id' x
-    rw [((((d.sub (hasDerivAt_arctan x)).sub ((d.pow 3).div_const 3)).add
+    erw [((((d.sub (hasDerivAt_arctan x)).sub ((d.pow 3).div_const 3)).add
       ((d.pow 5).div_const 5))).deriv]
     field_simp; ring_nf; positivity)
   have m := increasingFromZero (fun x => x-arctan x) (by fun_prop) (by
     intro x hx
-    rw [((hasDerivAt_id' x).sub (hasDerivAt_arctan x)).deriv]
+    erw [((hasDerivAt_id' x).sub (hasDerivAt_arctan x)).deriv]
     field_simp; ring_nf; positivity)
   have l : 0.0061 < y := by
     by_contra! k
@@ -66,8 +66,7 @@ theorem midterm_1_13_a :
     Tendsto logGraph (𝓝[<] (π/2)) (𝓝 0) := by
   have s : Tendsto (fun x => log (sin x)) (𝓝[>] 0) atBot := by
     apply tendsto_log_nhdsGT_zero.comp
-    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using (continuous_sin.tendsto 0).mono_left
-      (nhdsWithin_le_nhds (s := Ioi (0:ℝ))),?_⟩
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using ((continuous_sin.tendsto 0).mono_left nhdsWithin_le_nhds : Tendsto sin (𝓝[>] 0) _),?_⟩
     filter_upwards [self_mem_nhdsWithin,eventually_nhdsWithin_of_eventually_nhds
       (gt_mem_nhds pi_pos)] with x hx hy using sin_pos_of_pos_of_lt_pi hx hy
   have l : Tendsto logGraph (𝓝[>] 0) atTop := by
@@ -88,7 +87,7 @@ theorem midterm_1_13_a :
     have b := log_lt_log cy (strictAntiOn_cos ⟨hx.1.le,by linarith [hx.2,pi_pos]⟩
       ⟨hy.1.le,by linarith [hy.2,pi_pos]⟩ h)
     unfold logGraph logb
-    rw [div_lt_div_iff_of_neg_of_neg vy vx]
+    rw [← neg_div_neg_eq (log (sin y)), ← neg_div_neg_eq (log (sin x)), div_lt_div_iff₀ (neg_pos.mpr vy) (neg_pos.mpr vx)]
     nlinarith [mul_lt_mul_of_neg_right a vx,mul_lt_mul_of_neg_left b ux]
   · have k := (logSigns (x := π/4) ⟨by linarith [pi_pos],by linarith [pi_pos]⟩).2.2.2
     unfold logGraph logb
@@ -96,9 +95,9 @@ theorem midterm_1_13_a :
   · have h := (tendsto_const_nhds (x := π/2)).sub
       (tendsto_id.mono_left (nhdsWithin_le_nhds (s := Iio (π/2)) (a := π/2)))
     rw [sub_self] at h
-    have t := l.comp (tendsto_nhdsWithin_iff.mpr ⟨h,self_mem_nhdsWithin.mono
-      fun x hx => sub_pos.mpr hx⟩)
-    simpa [Function.comp_def,logGraph,logb,inv_div,sin_pi_div_two_sub,cos_pi_div_two_sub]
+    have t := l.comp (tendsto_nhdsWithin_iff.mpr ⟨h,(by filter_upwards [self_mem_nhdsWithin (s := Iio (π/2)) (a := π/2)] with x hx using (show 0 < π/2-x from sub_pos.mpr (show x < π/2 from hx)))⟩)
+    change Tendsto (fun x => log (sin x) / log (cos x)) _ _
+    simpa [Function.comp_def,logGraph,logb,Pi.inv_def,inv_div,sin_pi_div_two_sub,cos_pi_div_two_sub]
       using t.inv_tendsto_atTop
 abbrev VariableBaseBranches := @midterm_1_13_a
 
@@ -111,15 +110,17 @@ theorem midterm_1_13_b (x : ℝ) (a : x ≠ 1) (b : x ≠ -1) :
     (pow_ne_zero _ (by intro e; apply b; linarith))
   have d := hasDerivAt_id' x
   convert ((d.pow 3).div ((d.const_sub 1).mul ((d.const_add 1).pow 2)) h).arctan using 1
+  · funext t; simp [phaseGraph, Pi.div_apply, Pi.pow_apply, Pi.mul_apply, Pi.sub_apply, Pi.add_apply]
   have : 0 < ((1-x)*(1+x)^2)^2+x^6 := by positivity
-  field_simp; ring
+  simp only [Pi.pow_apply, Pi.mul_apply, Pi.div_apply, id_eq]
+  field_simp [h, this.ne', sub_ne_zero.mpr a.symm, show 1+x ≠ 0 by intro e; apply b; linarith] <;> ring
 abbrev RationalAngleSlope := @midterm_1_13_b
 
 -- 565:80-82 Continuous reciprocal charts give both pole heights and the common horizontal asymptote.
 theorem midterm_1_13_b_chart (x : ℝ) (hx : x ≠ 0) (a : x ≠ 1) (b : x ≠ -1) :
     phaseGraph x = (if 0 < x ∧ x < 1 then π/2 else -(π/2)) -
       arctan ((1/x-1)*(1/x+1)^2) := by
-  have e : (1/x-1)*(1/x+1)^2 = ((1-x)*(1+x)^2)/x^3 := by field_simp; ring
+  have e : (1/x-1)*(1/x+1)^2 = ((1-x)*(1+x)^2)/x^3 := by field_simp <;> ring
   have p : 0 < (1+x)^2 := sq_pos_of_ne_zero (by intro h; apply b; linarith)
   rw [e,phaseGraph,← inv_div]
   split
@@ -127,8 +128,7 @@ theorem midterm_1_13_b_chart (x : ℝ) (hx : x ≠ 0) (a : x ≠ 1) (b : x ≠ -
   · next k =>
     apply arctan_inv_of_neg
     rcases hx.lt_or_gt with h|h
-    · exact div_neg_of_pos_of_neg (mul_pos (by linarith) p) (by nlinarith [mul_neg_of_neg_of_pos h
-        (sq_pos_of_ne_zero hx)])
+    · exact div_neg_of_pos_of_neg (mul_pos (by linarith) p) (by nlinarith [mul_neg_of_neg_of_pos h (sq_pos_of_ne_zero hx)])
     · exact div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (by
         have := not_lt.mp fun m => k ⟨h,m⟩; rcases a.lt_or_gt with u|u <;> linarith) p) (pow_pos h _)
 abbrev RationalAngleBranches := @midterm_1_13_b_chart
@@ -149,10 +149,10 @@ theorem midterm_1_13_b_limits :
     filter_upwards [s] with x hx
     rw [midterm_1_13_b_chart x hx.1 hx.2.1 hx.2.2.1,hx.2.2.2]; rfl
   have atNeg : Tendsto (fun x : ℝ => 1/x) (𝓝[≠] (-1)) (𝓝 (-1)) := by
-    simpa using (show ContinuousAt (fun x : ℝ => 1/x) (-1) by fun_prop).tendsto.mono_left
+    simpa using (show ContinuousAt (fun x : ℝ => 1/x) (-1) by fun_prop (disch := norm_num)).tendsto.mono_left
       (nhdsWithin_le_nhds (s := {(-1:ℝ)}ᶜ))
   have atOne : Tendsto (fun x : ℝ => 1/x) (𝓝 1) (𝓝 1) := by
-    simpa using (show ContinuousAt (fun x : ℝ => 1/x) 1 by fun_prop).tendsto
+    simpa using (show ContinuousAt (fun x : ℝ => 1/x) 1 by fun_prop (disch := norm_num)).tendsto
   have s : f 0 = -(π/4) := by simp [f,arctan_one]
   refine ⟨?_,?_,?_,?_,?_⟩
   · have k := base _ _ (-(π/2)) atNeg (by

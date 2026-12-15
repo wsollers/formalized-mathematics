@@ -413,7 +413,7 @@ theorem p099_l18 (x y : Fraction) :
     push_cast
     exact (div_mul_div_comm _ _ _ _).symm
   · change (↑(-p.1) : ℚ) / p.2.val = -((p.1 : ℚ) / p.2.val)
-    simp
+    simp [neg_div]
 
 abbrev FractionOperationBridge := p099_l18
 

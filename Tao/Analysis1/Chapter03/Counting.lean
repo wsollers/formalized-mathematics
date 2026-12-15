@@ -28,7 +28,9 @@ theorem exercise_3_6_1 (X Y Z : Type*) :
 
 abbrev MatchByIdentityInverseAndComposition := exercise_3_6_1
 
-theorem proposition_3_6_4 : Equivalence (fun X Y : Type* => definition_3_6_1 X Y) :=
+universe u
+
+theorem proposition_3_6_4 : Equivalence (fun X Y : Type u => definition_3_6_1 X Y) :=
   ⟨fun X => (exercise_3_6_1 X X X).1, fun {X Y} => (exercise_3_6_1 X Y X).2.1,
     fun {X Y Z} => (exercise_3_6_1 X Y Z).2.2⟩
 
@@ -42,7 +44,7 @@ theorem p085_l18 :
   · intro x hx; simp at hx ⊢ <;> omega
   · intro y hy
     simp at hy
-    exact ⟨y-3,by simp <;> omega, by omega⟩
+    exact ⟨y-3,by simp <;> omega, by dsimp only; omega⟩
   · rw [definition_3_6_1_iff]; rintro ⟨e⟩
     have := Set.ncard_congr' e
     simp [Set.ncard_insert_of_notMem] at this <;> omega
@@ -58,7 +60,7 @@ theorem example_3_6_2 :
     refine ⟨?_, fun _ _ _ _ e => Nat.add_right_cancel e, ?_⟩
     · intro x hx; simp at hx ⊢ <;> omega
     · intro y hy; simp at hy
-      exact ⟨y-3,by simp <;> omega, by omega⟩
+      exact ⟨y-3,by simp <;> omega, by dsimp only; omega⟩
   exact (definition_3_6_1_iff _ _).mpr ⟨h.equiv⟩
 
 abbrev TranslateZeroBasedTriple := example_3_6_2
@@ -69,6 +71,7 @@ theorem remark_3_6_3 :
   intro E
   refine ⟨⟨Set.subset_univ _, fun h => ?_⟩, fun i j k => ?_, ?_⟩
   · obtain ⟨n,hn⟩ := h (Set.mem_univ 1)
+    change 2*n = 1 at hn
     omega
   · have : 2*i = 2*j := congrArg Subtype.val k
     omega
@@ -84,7 +87,7 @@ def remark_3_6_6 (n : ℕ) : Fin n ≃ ↥(Set.Icc 1 n) where
   toFun i := ⟨i.val+1,by simp only [Set.mem_Icc]; omega⟩
   invFun j := ⟨j.val-1, by have := j.property; simp only [Set.mem_Icc] at this; omega⟩
   left_inv i := Fin.ext (by simp)
-  right_inv j := Subtype.ext (by have := j.property; simp at this ⊢; omega)
+  right_inv j := Subtype.ext (by change j.val - 1 + 1 = j.val; have h := j.property.1; omega)
 
 abbrev ShiftCountingLabels := remark_3_6_6
 
@@ -180,22 +183,23 @@ theorem lemma_3_6_9 (hn : 1 ≤ n) (h : definition_3_6_5 X n) :
 
 abbrev DeleteOneFromPositiveCount := @lemma_3_6_9
 
-theorem proposition_3_6_8 (h : definition_3_6_5 X n) (k : definition_3_6_5 X m) : n = m := by
-  have empty {T : Type*} (e : definition_3_6_5 T 0) : ¬ Nonempty T := by
+private theorem emptyCount {T : Type*} (e : definition_3_6_5 T 0) : ¬ Nonempty T := by
     rintro ⟨t⟩
     obtain ⟨f,_⟩ := e
     have a := (f t).property
     simp only [Set.mem_Icc] at a
     omega
+
+theorem proposition_3_6_8 (h : definition_3_6_5 X n) (k : definition_3_6_5 X m) : n = m := by
   induction n generalizing X m with
   | zero =>
     cases m with
     | zero => rfl
-    | succ m => exact (empty h (lemma_3_6_9 (by omega) k).1).elim
+    | succ m => exact (emptyCount h (lemma_3_6_9 (by omega) k).1).elim
   | succ n ih =>
     obtain ⟨⟨x⟩,d⟩ := lemma_3_6_9 (by omega) h
     cases m with
-    | zero => exact (empty k ⟨x⟩).elim
+    | zero => exact (emptyCount k ⟨x⟩).elim
     | succ m => exact congrArg Nat.succ (ih (d x) ((lemma_3_6_9 (by omega) k).2 x))
 
 abbrev UniqueCountByDeletion := @proposition_3_6_8

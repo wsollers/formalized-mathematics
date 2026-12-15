@@ -34,7 +34,7 @@ theorem proposition_4_3_10_a_add (x : ℚ) (n m : ℕ) : x^n * x^m = x^(n+m) := 
   induction m with
   | zero => simp
   | succ m ih =>
-    rw [Nat.add_succ, pow_succ x m, ← mul_assoc, ih, pow_succ]
+    rw [pow_succ x m, ← mul_assoc, ih, Nat.add_succ, pow_succ x (n+m)]
 
 abbrev NaturalPowerAdd := proposition_4_3_10_a_add
 

@@ -104,7 +104,7 @@ theorem exercise_2_2_12_b :
     have q : targetBox.snd-targetBox.fst = 1/20001 := by
       change width (panel 1 10000) = _
       rw [(exercise_1_4_2_b _).2]; norm_num
-    exact_mod_cast q
+    simpa only [Rat.cast_sub, Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using congrArg (fun x : ℚ => (x : ℝ)) q
   have x := Real.log_two_gt_d9
   have y := Real.log_two_lt_d9
   exact ⟨h,by linarith [h.2],by linarith [h.1],by linarith [h.2],by linarith⟩

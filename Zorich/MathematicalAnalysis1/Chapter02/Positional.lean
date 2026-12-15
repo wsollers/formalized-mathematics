@@ -10,7 +10,7 @@ open Set Filter Topology
 theorem p083_l04 {q : ℝ} (hq : 1 < q) : StrictMono (fun i : ℤ => q^i) ∧
     Tendsto (fun n : ℕ => q^n) atTop atTop ∧ Tendsto (fun n : ℕ => 1/q^n) atTop (𝓝 0) :=
   ⟨zpow_right_strictMono₀ hq,tendsto_pow_atTop_atTop_of_one_lt hq,
-    by simpa [one_div] using (tendsto_pow_atTop_atTop_of_one_lt hq).inv_tendsto_atTop⟩
+    by simpa [one_div, Pi.inv_def] using (tendsto_pow_atTop_atTop_of_one_lt hq).inv_tendsto_atTop⟩
 
 -- 83:27-33 definition PositionalOrder | (2.4) integer order, lower power included.
 def definition_2_2_10 (q x : ℝ) (p : ℤ) := q^p ≤ x ∧ x < q^(p+1)
@@ -83,7 +83,9 @@ theorem p084_l26 : (123.45 : ℝ) = 10^2+2*10+3+4/10+5/10^2 ∧
 lemma nextCode (d : ℕ → Fin q) (n : ℕ) :
     upperCode d n - upperCode d (n+1) = ((q : ℝ) - ((d n).val+1))/q^(n+1) := by
   have := NeZero.pos q
-  simp only [upperCode,formula_2_7,Finset.sum_range_succ,Real.ofDigitsTerm,pow_succ]
+  simp only [upperCode,formula_2_7,Finset.sum_range_succ]
+  generalize ∑ i ∈ Finset.range n, Real.ofDigitsTerm d i = S
+  simp only [Real.ofDigitsTerm,pow_succ]
   field_simp
   <;> ring
 
@@ -122,17 +124,18 @@ theorem formula_2_11 (hq : 1 < q) (d : ℕ → Fin q) :
     IsGLB (range (upperCode d)) (Real.ofDigits d) ∧
     (regularCode d ↔ ∀ n, Real.ofDigits d < upperCode d n) := by
   have m : Monotone (formula_2_7 d) :=
-    monotone_nat_of_succ_le fun n => by
+    monotone_nat_of_le_succ fun n => by
       rw [formula_2_7,formula_2_7,Finset.sum_range_succ]
       exact le_add_of_nonneg_right Real.ofDigitsTerm_nonneg
   have l : Tendsto (formula_2_7 d) atTop (𝓝 (Real.ofDigits d)) :=
     Real.summable_ofDigitsTerm.hasSum.tendsto_sum_nat
   have u : Tendsto (upperCode d) atTop (𝓝 (Real.ofDigits d)) := by
+    change Tendsto (fun n => formula_2_7 d n + _) _ _
     simpa [upperCode,one_div] using l.add (p083_l04 (show (1 : ℝ) < q by exact_mod_cast hq)).2.2
   refine ⟨m,upperAnti d,⟨forall_mem_range.mpr (m.ge_of_tendsto l),
-    fun h => le_of_tendsto l (Eventually.of_forall fun i => h (mem_range_self i))⟩,
+    fun _ h => le_of_tendsto l (Eventually.of_forall fun i => h (mem_range_self i))⟩,
     ⟨forall_mem_range.mpr ((upperAnti d).le_of_tendsto u),
-    fun h => ge_of_tendsto u (Eventually.of_forall fun i => h (mem_range_self i))⟩,?_⟩
+    fun _ h => ge_of_tendsto u (Eventually.of_forall fun i => h (mem_range_self i))⟩,?_⟩
   constructor
   · intro r k
     obtain ⟨i,h,e⟩ := r k
@@ -263,12 +266,12 @@ theorem p086_l07 (x t : ℝ) (ht : 0 < t) (hx : |x| < t) (n : ℕ) :
   unfold upperCode at b
   unfold r at *
   split <;> rename_i c
-  · rw [abs_of_neg c] at a b
+  · rw [abs_of_neg c] at a b ⊢
     rw [abs_of_nonpos (by linarith)]
-    linarith
-  · rw [abs_of_nonneg (not_lt.mp c)] at a b
+    nlinarith
+  · rw [abs_of_nonneg (not_lt.mp c)] at a b ⊢
     rw [abs_of_nonneg (by linarith)]
-    linarith
+    nlinarith
 
 -- 86:23-36 counterexample UnstableCarry | Complementary truncations of one third and two thirds add to just below one at every positive precision.
 theorem p086_l29_obstruction (n : ℕ) :
@@ -315,7 +318,7 @@ theorem p086_l29_corrected (u v : ℕ → ℝ) (x y a b : ℝ) (h : Tendsto u at
 -- 86:37-43 counterexample DoubleCut | Both placements of zero satisfy the bare cut conditions but produce the same separator.
 theorem p086_l39_obstruction : Iio (0 : ℚ) ≠ Iic 0 ∧
     (∀ a ∈ Iio (0 : ℚ), ∀ b ∈ Ici 0, a < b) ∧ (∀ a ∈ Iic (0 : ℚ), ∀ b ∈ Ioi 0, a < b) :=
-  ⟨fun e => by have : (0 : ℚ) ∈ Iio 0 := e.symm ▸ self_mem_Iic; exact lt_irrefl _ this,
+  ⟨fun e => by have : (0 : ℚ) ∈ Iio 0 := e.symm ▸ self_mem_Iic; exact lt_irrefl (0 : ℚ) this,
     fun _ h _ k => lt_of_lt_of_le h k,fun _ h _ k => lt_of_le_of_lt h k⟩
 
 -- 86:37-43 claim FixedCutConvention | Fixing equality on the left gives an injective representation by rational cuts.

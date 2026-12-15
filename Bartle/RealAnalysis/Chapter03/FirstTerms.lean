@@ -67,7 +67,7 @@ theorem epsilonBound {u : SeqR} {a C : ℝ} (hC : 0 < C)
   have hk' : 0 < k := by exact_mod_cast (div_pos hC he).trans hk
   refine ⟨k,hk',fun n hn => (h n (by omega)).trans ?_⟩
   have hn' : (k:ℝ) ≤ n := by exact_mod_cast hn
-  rw [div_lt_iff₀ (by positivity)]
+  rw [div_lt_iff₀ (by exact_mod_cast hk'.trans_le hn : (0:ℝ) < n)]
   linarith [(div_lt_iff₀ he).mp (hk.trans_le hn')]
 
 -- 374:79-79 PositiveIndexFraction

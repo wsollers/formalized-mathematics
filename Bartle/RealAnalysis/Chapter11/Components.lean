@@ -49,7 +49,7 @@ theorem canonicalSplit (h : IsOpen G) : Splits G (parts G) := by
 theorem p328_l28 {S : Set (Set ℝ)} (s : Splits G S)
     (r : ℕ → ℚ) (hr : Function.Surjective r) :
     ∃ n : S → ℕ, Function.Injective n ∧
-      ∀ I, IsLeast {k | (r k : ℝ) ∈ (I : Set ℝ)} (n I) := by
+      ∀ I : S, IsLeast {k | (r k : ℝ) ∈ (I : Set ℝ)} (n I) := by
   have E (I : S) : ∃ k, (r k : ℝ) ∈ (I : Set ℝ) := by
     obtain ⟨hne,ho,_⟩ := s.1 _ I.property
     obtain ⟨q,hq⟩ := (Rat.denseRange_cast (𝕜 := ℝ)).exists_mem_open ho hne
@@ -76,7 +76,7 @@ theorem theorem_11_1_9 : IsOpen G ↔ ∃ S : Set (Set ℝ), S.Countable ∧ Spl
     exact isOpen_sUnion fun I hI => (m I hI).2.1
 
 theorem p328_l36 {S : Set (Set ℝ)} (s : Splits G S) : S = parts G := by
-  have E {I : Set ℝ} (hi : I ∈ S) (hx : x ∈ I) : I = piece G x := by
+  have E {x : ℝ} {I : Set ℝ} (hi : I ∈ S) (hx : x ∈ I) : I = piece G x := by
     have m := (s.1 _ hi).2
     have u : I ⊆ G := s.2.2 ▸ subset_sUnion_of_mem hi
     refine Subset.antisymm ((isPreconnected_iff_ordConnected.mpr m.2).subset_connectedComponentIn hx u) ?_
@@ -190,7 +190,7 @@ theorem p328_l04 (o : IsOpen G) (h : x ∈ G) (b : BddAbove (rightCut G x)) :
   have m : a+ε ∈ rightCut G x := by
     refine ⟨by linarith,fun z hz => ?_⟩
     rcases lt_or_ge z a with l|l
-    · obtain ⟨u,hu,zu⟩ := exists_lt_of_lt_csSup ne l
+    · obtain ⟨u,hu,zu⟩ := exists_lt_of_lt_csSup ⟨t,ht⟩ l
       exact hu.2 ⟨hz.1,zu⟩
     · exact s ⟨by linarith,hz.2⟩
   have : a+ε ≤ a := le_csSup b m

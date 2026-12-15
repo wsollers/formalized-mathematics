@@ -17,7 +17,7 @@ abbrev ExtendedSup := definition_5_5_10
 
 -- 136:21-24 In the nonempty bounded case the value is the embedded real supremum.
 theorem definition_5_5_10_finite (E : Set ℝ) (h : E.Nonempty) (b : BddAbove E) :
-    ExtendedSup E = (sSup E : EReal) := by
+    ExtendedSup E = ((sSup E : ℝ) : EReal) := by
   simp [ExtendedSup,definition_5_5_10,h,b,ConstructedSupremumBridge]
 
 abbrev FiniteSupremum := definition_5_5_10_finite
@@ -46,8 +46,8 @@ theorem p133_l26 (E : Set ℝ) : IsLUB (Real.toEReal '' E) (ExtendedSup E) := by
       · intro z hz
         induction z using EReal.rec with
         | bot => exact False.elim ((EReal.bot_lt_coe x).not_ge (hz ⟨x,hx,rfl⟩))
-        | coe z => exact EReal.coe_le_coe_iff.mpr
-            (H.2 (fun y hy => EReal.coe_le_coe_iff.mp (hz ⟨y,hy,rfl⟩)))
+        | coe z =>
+          exact EReal.coe_le_coe_iff.mpr (H.2 (fun y hy => EReal.coe_le_coe_iff.mp (hz ⟨y,hy,rfl⟩)))
         | top => exact le_top
     · rw [UnboundedSupremum E ⟨x,hx⟩ bd]
       refine ⟨fun _ _ => le_top,?_⟩

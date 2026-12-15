@@ -1,5 +1,6 @@
 import Mathlib.Order.Interval.Set.OrdConnected
 import Mathlib.Data.Real.Archimedean
+import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Finset.Prod
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -45,7 +46,7 @@ theorem Box.bounds (h : Box I) : I ⊆ Icc (sInf I) (sSup I) :=
   subset_Icc_csInf_csSup h.lo h.hi
 
 theorem exercise_11_1_1_hint (h : Box I) (n : I.Nonempty) : Edges I (sInf I) (sSup I) := by
-  refine ⟨csInf_le_csSup h.lo h.hi n, ?_, h.bounds⟩
+  refine ⟨csInf_le_csSup n h.lo h.hi, ?_, h.bounds⟩
   intro z hz
   obtain ⟨u,m,l⟩ := exists_lt_of_csInf_lt n hz.1
   obtain ⟨v,k,r⟩ := exists_lt_of_lt_csSup n hz.2
@@ -84,9 +85,9 @@ theorem lemma_11_1_4 :
     exact ⟨h.lo,h.hi,h.mid⟩
 abbrev BoundedIntervalCharacterization := @lemma_11_1_4
 abbrev exercise_11_1_1 := @lemma_11_1_4
-abbrev ClassifyIntervalsByEnds := exercise_11_1_1
+abbrev ClassifyIntervalsByEnds := @exercise_11_1_1
 
-theorem remark_11_1_5 : Icc (2 : ℝ) 2 = {2} ∧ Box {2} ∧ Box ∅ := ⟨Icc_self,boxPt,boxEmpty⟩
+theorem remark_11_1_5 : Icc (2 : ℝ) 2 = {2} ∧ Box {2} ∧ Box ∅ := ⟨Icc_self _, boxPt,boxEmpty⟩
 abbrev DegenerateIntervals := remark_11_1_5
 
 theorem Box.cut (i : Box I) (s : J ⊆ I) (c : J.OrdConnected) : Box J :=
@@ -103,7 +104,7 @@ theorem corollary_11_1_6 (i : Box I) (j : Box J) : Box (I ∩ J) :=
 abbrev IntersectIntervals := @corollary_11_1_6
 theorem Box.inter (i : Box I) (j : Box J) : Box (I ∩ J) := corollary_11_1_6 i j
 abbrev exercise_11_1_2 := @corollary_11_1_6
-abbrev IntervalIntersectionProof := exercise_11_1_2
+abbrev IntervalIntersectionProof := @exercise_11_1_2
 
 theorem example_11_1_7 :
     Icc (2 : ℝ) 4 ∩ Icc 4 6 = {4} ∧ Ioo (2 : ℝ) 4 ∩ Ioo 4 6 = ∅ := by
@@ -126,14 +127,14 @@ theorem Edges.ends (e : Edges I a b) (n : I.Nonempty) : sInf I = a ∧ sSup I = 
   have h := le_csInf n (show a ∈ lowerBounds I from fun _ m => (e.2.2 m).1)
   have k := csSup_le n (show b ∈ upperBounds I from fun _ m => (e.2.2 m).2)
   rcases e.1.eq_or_lt with rfl | d
-  · have := csInf_le_csSup l r n
+  · have := csInf_le_csSup n l r
     constructor <;> linarith
-  · exact ⟨le_antisymm ((csInf_le_csInf l (Ioo_nonempty d) e.2.1).trans_eq (csInf_Ioo d)) h,
-      le_antisymm k ((csSup_Ioo d).symm.trans_le (csSup_le_csSup r (Ioo_nonempty d) e.2.1))⟩
+  · exact ⟨le_antisymm ((csInf_le_csInf l (nonempty_Ioo.mpr d) e.2.1).trans_eq (csInf_Ioo d)) h,
+      le_antisymm k ((csSup_Ioo d).symm.trans_le (csSup_le_csSup r (nonempty_Ioo.mpr d) e.2.1))⟩
 
 theorem Edges.value (e : Edges I a b) (α : ℝ → ℝ) : inc α I = α b - α a := by
   rcases I.eq_empty_or_nonempty with rfl|n
-  · have z := e.1.eq_or_lt.resolve_right fun h => (Ioo_nonempty h).mono e.2.1 |>.ne_empty rfl
+  · have z := e.1.eq_or_lt.resolve_right fun h => (nonempty_Ioo.mpr h).mono e.2.1 |>.ne_empty rfl
     simp [z]
   obtain ⟨l,r⟩ := e.ends n
   simp [inc,definition_11_8_1,l,r]
@@ -183,7 +184,7 @@ theorem p287_l06 (p : Part I {J}) : J = I := by
 abbrev OnlyCellEqualsDomain := @p287_l06
 theorem p287_l12 (p : Part I P) (h : I.Subsingleton) (j : J ∈ P) :
     J.Subsingleton ∧ ∀ α, inc α J = 0 := by
-  have s := h.mono (p.sub J j)
+  have s : J.Subsingleton := fun ⦃x⦄ hx ⦃y⦄ hy => h (p.sub J j hx) (p.sub J j hy)
   refine ⟨s,fun α => ?_⟩
   rcases J.eq_empty_or_nonempty with rfl|⟨t,m⟩
   · exact inc_empty _
@@ -214,7 +215,7 @@ theorem openLast (j : Box J) (n : J.Nonempty) (s : J ⊆ Ico a b) (r : sSup J = 
   rcases e.forms with eq|eq|eq|eq
   · exact (z (eq.symm ▸ right_mem_Icc.mpr e.1)).elim
   · exact .inr eq
-  · have d := Ioc_nonempty.mp (eq ▸ n)
+  · have d := nonempty_Ioc.mp (eq ▸ n)
     exact (z (eq.symm ▸ right_mem_Ioc.mpr d)).elim
   exact .inl eq
 
@@ -230,7 +231,7 @@ theorem exercise_11_1_3 (p : Part I P) (h : a < b) (f : I = Ioo a b ∨ I = Ico 
     ∃ J ∈ P, ∃ c ∈ Icc a b, J = Ioo c b ∨ J = Ico c b := by
   have e : Edges I a b := f.elim (fun r => r.symm ▸ edgeOO h.le) (fun r => r.symm ▸ edgeCO h.le)
   have s : I ⊆ Ico a b := by rcases f with rfl|rfl; exact Ioo_subset_Ico_self; exact Subset.rfl
-  have n := (Ioo_nonempty h).mono e.2.1
+  have n := (nonempty_Ioo.mpr h).mono e.2.1
   obtain ⟨J,j,_,r,_⟩ := p.last n
   refine ⟨J,j,Classical.byContradiction fun k => ?_⟩
   exact (exercise_11_1_3_hint (p.cell J j) ((p.sub J j).trans s) h k).ne (r.trans (e.ends n).2)
@@ -291,6 +292,7 @@ abbrev Common := definition_11_1_16
 
 @[simp] theorem memCommon : J ∈ Common P Q ↔ ∃ K ∈ P, ∃ L ∈ Q, K ∩ L = J := by
   simp [Common,definition_11_1_16,Finset.mem_image,Finset.mem_product]
+  aesop
 
 theorem lemma_11_1_18 (p : Part I P) (q : Part I Q) :
     Part I (Common P Q) ∧ Finer (Common P Q) P ∧ Finer (Common P Q) Q := by
@@ -310,6 +312,6 @@ theorem lemma_11_1_18 (p : Part I P) (q : Part I Q) :
   intro J j; obtain ⟨K,k,L,l,rfl⟩ := memCommon.mp j; exact ⟨L,l,inter_subset_right⟩
 abbrev CommonRefinementLaws := @lemma_11_1_18
 abbrev exercise_11_1_4 := @lemma_11_1_18
-abbrev RefineByIntersections := exercise_11_1_4
+abbrev RefineByIntersections := @exercise_11_1_4
 
 end Tao.Analysis1.Chapter11

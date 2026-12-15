@@ -58,8 +58,8 @@ theorem example_1_2_12_derivative (x : ℝ) (hx : x ≠ 0) :
     HasDerivAt example_1_2_12_numerator
       (2 * x * sin ((x ^ 4)⁻¹) - 4 * (x ^ 3)⁻¹ * cos ((x ^ 4)⁻¹)) x := by
   unfold example_1_2_12_numerator
-  convert (hasDerivAt_pow 2 x).fun_mul
-    ((hasDerivAt_pow 4 x).fun_inv (pow_ne_zero _ hx)).sin using 1
+  apply ((hasDerivAt_pow 2 x).fun_mul
+    ((hasDerivAt_pow 4 x).fun_inv (pow_ne_zero _ hx)).sin).congr_deriv
   norm_num <;> field_simp <;> ring
 
 abbrev OscillatoryNumeratorDerivative := example_1_2_12_derivative

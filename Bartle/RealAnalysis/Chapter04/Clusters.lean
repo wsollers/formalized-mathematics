@@ -124,12 +124,12 @@ theorem finiteNear {U : Set ℝ} (hU : U ∈ 𝓝 c) (h : (U ∩ A).Finite) : ¬
 
 theorem example_4_1_3_c :
     (((↑) : ℕ → ℝ) '' Ici 1).Infinite ∧ ∀ c, ¬ Accum (((↑) : ℕ → ℝ) '' Ici 1) c := by
-  refine ⟨(infinite_Ici 1).image Nat.cast_injective, fun c => ?_⟩
+  refine ⟨(Ici_infinite (1 : ℕ)).image Nat.cast_injective.injOn, fun c => ?_⟩
   obtain ⟨N,hN⟩ := exists_nat_gt c
   apply finiteNear (gt_mem_nhds hN)
   apply ((finite_Iio N).image ((↑) : ℕ → ℝ)).subset
   rintro _ ⟨hx,n,_,rfl⟩
-  exact ⟨n,Nat.cast_lt.mp hx,rfl⟩
+  exact ⟨n,Nat.cast_lt.mp (show (n:ℝ) < N from hx),rfl⟩
 
 abbrev reciprocal : SeqR := fun n => 1/(n:ℝ)
 theorem reciprocalPath : PathTo (Ioi 0) 0 reciprocal := by

@@ -13,6 +13,11 @@ open Polynomial
 
 private abbrev Alg := ↥(algebraicClosure ℚ ℂ)
 
+local instance : Algebra.IsAlgebraic ℚ Alg := algebraicClosure.isAlgebraic ℚ ℂ
+
+local instance : IsAlgClosure ℚ Alg := algebraicClosure.isAlgClosure ℚ ℂ
+local instance : IsGalois ℚ Alg := ⟨⟩
+
 private theorem clearEvaluation (d : ℤ) (x : Alg) (h : IsIntegral ℤ (d • x))
     (g : ℤ[X]) (L : ℕ) (hl : g.natDegree ≤ L) :
     IsIntegral ℤ ((d:Alg)^L * aeval x g) := by
@@ -67,7 +72,7 @@ private theorem noAlgebraicHalfTurn (x : Alg) :
   let T := ((minpoly ℚ x).aroots Alg).toFinset
   have mem (y : Alg) : y ∈ T ↔ aeval y (minpoly ℚ x) = 0 := by
     have nz := minpoly.ne_zero (Algebra.IsIntegral.isIntegral (R := ℚ) x)
-    simp only [T,Multiset.mem_toFinset,mem_aroots,nz,true_and]
+    simp only [T,Multiset.mem_toFinset,mem_aroots,nz,ne_eq,not_false_eq_true,true_and]
   have stable (σ : Alg ≃ₐ[ℚ] Alg) (y : Alg) : y ∈ T ↔ σ y ∈ T := by
     rw [mem,mem,aeval_algHom_apply,map_eq_zero_iff σ σ.injective]
   let Z := T.powerset.filter fun U => subtotal U = 0
@@ -85,7 +90,7 @@ private theorem noAlgebraicHalfTurn (x : Alg) :
   apply noExponentialRelation s (fun U => emb (subtotal U)) (fun _ => 1) Z.card d cnt hd
   · intro U hU
     exact ⟨(map_ne_zero_iff emb emb.injective).mpr ((hs U).mp hU).2,
-      (Algebra.IsAlgebraic.isAlgebraic (R := ℤ) (subtotal U)).algebraMap⟩
+      ((IsFractionRing.isAlgebraic_iff ℤ ℚ Alg).mpr (Algebra.IsAlgebraic.isAlgebraic (R := ℚ) (subtotal U))).algebraMap⟩
   · intro g L hl
     let y := (d:Alg)^L * ∑ U ∈ s, aeval (subtotal U) g
     have iy : IsIntegral ℤ y := by

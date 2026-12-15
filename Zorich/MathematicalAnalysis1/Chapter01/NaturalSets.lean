@@ -67,7 +67,9 @@ private theorem hereditary (x : ZFSet.{u}) (hx : x ∈ p050_l07) :
     · exact t y h ha
   · intro h
     rcases mem_insert_iff.mp h with e|e
-    · exact n (e ▸ (show z ∈ insert z z from mem_insert _ _))
+    · apply n
+      have hz : z ∈ insert z z := mem_insert _ _
+      rwa [e] at hz
     · exact n (t _ e (mem_insert _ _))
 
 private theorem undoSuccessor (x : ZFSet.{u}) (hx : x ∈ p050_l07) :
@@ -118,7 +120,7 @@ theorem exercise_1_4_3_b_2 (x : ZFSet.{u}) (hx : x ∈ p050_l07) :
     card ∅ < card (insert x x) := by
   obtain ⟨n,rfl⟩ := (p050_l19 _).mp hx
   rw [card_empty,stepCard _ hx,numeralCard,← Nat.cast_succ]
-  exact Nat.cast_pos.mpr (Nat.succ_pos _)
+  exact_mod_cast Nat.succ_pos n
 
 theorem exercise_1_4_3_b_3 (x y : ZFSet.{u}) (hx : x ∈ p050_l07) (hy : y ∈ p050_l07) :
     card x < card y ↔ card (insert x x) < card (insert y y) := by

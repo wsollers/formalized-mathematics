@@ -31,8 +31,8 @@ theorem example_1_2_6_y (x b : ℝ) :
     (∫ y in (0 : ℝ)..b, example_1_2_6_kernel x y) = b * exp (-(x * b)) := by
   have hd (y : ℝ) :
       HasDerivAt (fun t : ℝ => t * exp (-(x * t))) (example_1_2_6_kernel x y) y := by
-    convert (hasDerivAt_id' y).fun_mul ((hasDerivAt_id' y).const_mul x).neg.exp using 1
-    unfold example_1_2_6_kernel
+    apply ((hasDerivAt_id' y).fun_mul ((hasDerivAt_id' y).const_mul x).neg.exp).congr_deriv
+    simp only [example_1_2_6_kernel, Pi.neg_apply]
     ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
     (f := fun t : ℝ => t * exp (-(x * t))) (fun y _ => hd y)
@@ -75,7 +75,8 @@ theorem example_1_2_6_left (b : ℝ) :
     (∫ x in (0 : ℝ)..b, ∫ y in (0 : ℝ)..1, example_1_2_6_kernel x y) = 1 - exp (-b) := by
   simp only [example_1_2_6_y, mul_one, one_mul]
   have hd (x : ℝ) : HasDerivAt (fun t : ℝ => -exp (-t)) (exp (-x)) x := by
-    simpa using (hasDerivAt_id' x).neg.exp.neg
+    apply ((hasDerivAt_id' x).neg.exp.neg).congr_deriv
+    simp
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
     (f := fun t : ℝ => -exp (-t)) (fun x _ => hd x)
     ((show Continuous (fun x : ℝ => exp (-x)) by fun_prop).intervalIntegrable _ _)]

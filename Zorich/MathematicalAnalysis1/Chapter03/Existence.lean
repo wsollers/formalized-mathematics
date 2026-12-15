@@ -54,7 +54,7 @@ theorem p107_l20 (h : CauchySeq x) :
     Monotone (low x) ∧ Antitone (high x) ∧ ∃ A, ∀ n, A ∈ Set.Icc (low x n) (high x n) := by
   obtain ⟨A,t⟩ := theorem_3_1_4.mpr h
   have b := theorem_3_1_1_d (x := x) ⟨A,t⟩
-  have k (n) : (tailSet x n).Nonempty := ⟨x n,n,le_rfl,rfl⟩
+  have k (n) : (tailSet x n).Nonempty := ⟨x n,n,self_mem_Ici,rfl⟩
   refine ⟨fun m n mn => le_csInf (k n) ?_, fun m n mn => csSup_le (k n) ?_,
     A,fun n => isClosed_Icc.mem_of_tendsto t ((eventually_ge_atTop n).mono fun _ => tailMem b)⟩
   · rintro _ ⟨i,hi,rfl⟩; exact (tailMem b (mn.trans hi)).1
@@ -66,7 +66,7 @@ theorem p107_l31_obstruction : high (fun i => if i = 0 then 1 else 0) 0 ≠
   let f : ℕ → ℝ := fun i => if i = 0 then 1 else 0
   have b : definition_3_1_5 f := ⟨2,by intro i; unfold f; split <;> norm_num⟩
   have u : high f 1 ≤ 0 := by
-    apply csSup_le ⟨f 1,1,le_rfl,rfl⟩
+    apply csSup_le (s := tailSet f 1) ⟨f 1,1,self_mem_Ici,rfl⟩
     rintro _ ⟨i,hi,rfl⟩
     simp [f,show i ≠ 0 from Nat.ne_of_gt hi]
   exact ne_of_gt (lt_of_le_of_lt u (lt_of_lt_of_le (by norm_num [f] : 0 < f 0)
@@ -83,7 +83,7 @@ theorem formula_3_3 (h : CauchySeq x) {ε : ℝ} (e : 0 < ε) :
     ∃ N, ∀ n > N, high x n-low x n ≤ 2*ε/3 ∧ 2*ε/3 < ε := by
   obtain ⟨_,N,t⟩ := formula_3_1 h e
   refine ⟨N,fun n hn => ?_⟩
-  have p : (tailSet x n).Nonempty := ⟨x n,n,le_rfl,rfl⟩
+  have p : (tailSet x n).Nonempty := ⟨x n,n,self_mem_Ici,rfl⟩
   have u : high x n ≤ x N+ε/3 := csSup_le p (by
     rintro _ ⟨k,hk,rfl⟩; exact (t k (hn.le.trans hk)).2.le)
   have l : x N-ε/3 ≤ low x n := le_csInf p (by
@@ -214,7 +214,7 @@ theorem p111_l08 : StrictAnti eHigh := by
   let r := rank n
   have p : 0 < r := rank_pos n
   have k : rank (n+1) = r+1 := by unfold r rank; push_cast; ring
-  have b := (p110_l63 (a := 1/(r*(r+2))) (by have : 0 < 1/(r*(r+2)) := by positivity; linarith)
+  have b := (p110_l63 (a := 1/(r*(r+2))) (by exact lt_trans (by norm_num : (-1:ℝ) < 0) (by positivity))
     (n+2)).1
   rw [show ((n+2:ℕ):ℝ) = r+1 by unfold r rank; push_cast; ring] at b
   have d : 1+1/(r+1) < 1+(r+1)*(1/(r*(r+2))) := by field_simp; nlinarith
@@ -229,9 +229,11 @@ theorem p111_l08 : StrictAnti eHigh := by
 theorem example_3_1_13 : Tendsto eLow atTop (𝓝 (Real.exp 1)) ∧
     Tendsto eHigh atTop (𝓝 (Real.exp 1)) := by
   have l : Tendsto eLow atTop (𝓝 (Real.exp 1)) := by
+    change Tendsto (fun n => (1+1/rank n)^(n+1)) _ _
     simpa [eLow,rank,Function.comp_def] using
       (Real.tendsto_one_add_div_pow_exp 1).comp (tendsto_add_atTop_nat 1)
   refine ⟨l,?_⟩
+  change Tendsto (fun n => (1+1/rank n)^(n+2)) _ _
   simpa [eLow,eHigh,pow_succ] using l.mul (example_3_1_1.1.const_add 1)
 
 -- 111:90-99 definition EulerNumber | The unique limit in Definition 10.

@@ -57,16 +57,15 @@ theorem example_3_5_9 (a b c d e f : X) (Z : Type*) (encode : X → X → X → 
     Set.mem_singleton_iff]
   constructor
   · rintro ⟨x,y,w,⟨(rfl|rfl),(rfl|rfl),(rfl|rfl)⟩,rfl⟩ <;> simp
-  · rintro (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;>
-      first
-      | exact ⟨a,c,e, by simp⟩
-      | exact ⟨a,c,f, by simp⟩
-      | exact ⟨a,d,e, by simp⟩
-      | exact ⟨a,d,f, by simp⟩
-      | exact ⟨b,c,e, by simp⟩
-      | exact ⟨b,c,f, by simp⟩
-      | exact ⟨b,d,e, by simp⟩
-      | exact ⟨b,d,f, by simp⟩
+  · rintro (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl)
+    · exact ⟨a,c,e, by simp⟩
+    · exact ⟨a,c,f, by simp⟩
+    · exact ⟨a,d,e, by simp⟩
+    · exact ⟨a,d,f, by simp⟩
+    · exact ⟨b,c,e, by simp⟩
+    · exact ⟨b,c,f, by simp⟩
+    · exact ⟨b,d,e, by simp⟩
+    · exact ⟨b,d,f, by simp⟩
 
 abbrev EightTriplesInAnyEncoding := @example_3_5_9
 

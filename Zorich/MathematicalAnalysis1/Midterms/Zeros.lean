@@ -15,13 +15,13 @@ private lemma gaps (f g : ℝ → ℝ) (c : ContinuousOn f (Icc a b))
     (h : ∀ i, z i ∈ Icc a b ∧ f (z i) = 0) :
     ∃ u : Fin n → ℝ, StrictMono u ∧ ∀ i, u i ∈ Ioo a b ∧ g (u i) = 0 := by
   have p (i : Fin n) : ∃ t ∈ Ioo (z i.castSucc) (z i.succ), g t = 0 := by
-    refine exists_hasDerivAt_eq_zero (s (Fin.castSucc_lt_succ i))
+    refine exists_hasDerivAt_eq_zero (s (Fin.castSucc_lt_succ (i := i)))
       (c.mono (Icc_subset_Icc (h _).1.1 (h _).1.2)) ((h _).2.trans (h _).2.symm) ?_
     exact fun t ht => d t ⟨(h _).1.1.trans_lt ht.1,ht.2.trans_le (h _).1.2⟩
   choose u hu v using p
   exact ⟨u,fun i j hij => (hu i).2.trans_le
     ((s.monotone (show i.succ ≤ j.castSucc from hij)).trans (hu j).1.le),
-    fun i => ⟨⟨(h _).1.1.trans_lt (hu i).1,(hu i).2.trans_le (h _).1.2⟩,v i⟩⟩⟩
+    fun i => ⟨⟨(h _).1.1.trans_lt (hu i).1,(hu i).2.trans_le (h _).1.2⟩,v i⟩⟩
 
 -- 566:35-38 Successive continuous derivatives on the segment; Rolle needs differentiability only inside.
 theorem midterm_2_5_a (n : ℕ) (F : ℕ → ℝ → ℝ)
@@ -87,7 +87,7 @@ private lemma rodZeros (n j : ℕ) (h : j ≤ n) :
         cases i' using Fin.lastCases
         · simpa [w] using (b i).1.2
         · next i' => simpa [w] using t (Fin.castSucc_lt_castSucc_iff.mp lt)
-    refine gaps (fun x => (rod n j).eval x) _ (rod n j).continuous.continuousOn
+    refine gaps (a := -1) (b := 1) (fun x => (rod n j).eval x) (fun x => (rod n (j+1)).eval x) (fun x _ => ((rod n j).hasDerivAt x).continuousAt.continuousWithinAt)
       (fun x _ => by simpa [rod,Function.iterate_succ_apply'] using (rod n j).hasDerivAt x) w sw ?_
     intro i
     cases i using Fin.lastCases

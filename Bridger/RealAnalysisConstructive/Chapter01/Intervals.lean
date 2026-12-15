@@ -54,7 +54,7 @@ theorem p028_l08_series (b n : ℕ) (p : 0 < n) :
     simp only [p028_l07,Nat.cast_zero,zero_add,pow_zero,div_one]
     push_cast
     have t : (1:ℝ)-1/10^n ≠ 0 := sub_ne_zero.mpr u.ne'
-    field_simp [sub_ne_zero.mpr z.ne',t]; ring
+    field_simp [sub_ne_zero.mpr z.ne',t]
   rw [e]; exact h.mul_left _
 
 theorem p028_l08 (b n : ℕ) (hn : 0 < n) :
@@ -148,13 +148,16 @@ def spanQ (a b : ℚ) : Q := box (min a b) (max a b) ((min_le_left _ _).trans (l
 def times : Q := spanQ (I.fst*J.fst) (I.fst*J.snd) ⊔ spanQ (I.snd*J.fst) (I.snd*J.snd)
 
 theorem p031_l32 : times (box (-3) 2 (by norm_num)) (box 4 5 (by norm_num)) =
-    box (-15) 10 (by norm_num) := by decide
+    box (-15) 10 (by norm_num) := by
+  apply NonemptyInterval.toProd_injective
+  norm_num [times, spanQ, box, Prod.ext_iff, min_def, max_def]
 
 abbrev smallest (P : Q → Prop) (A : Q) := IsLeast {B | P B} A
 
 theorem p032_l11 : let A := box 2 3 (by norm_num);
     A ≤ box (3/2) (7/2) (by norm_num) ∧ A ≤ A ∧
-    ¬ A ≤ box 0 1 (by norm_num) ∧ ¬ A ≤ box (5/2) (9/2) (by norm_num) := by decide
+    ¬ A ≤ box 0 1 (by norm_num) ∧ ¬ A ≤ box (5/2) (9/2) (by norm_num) := by
+  norm_num [definition_1_1_4, box]
 
 theorem proposition_1_1_15 : smallest (fun A => ∀ x : ℚ, x ∈ I → x ∈ A) I :=
   ⟨fun _ h => h, fun {J} h => (proposition_1_1_6 I J).1.mpr h⟩

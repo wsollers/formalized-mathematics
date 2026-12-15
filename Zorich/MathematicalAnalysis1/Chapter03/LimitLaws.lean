@@ -75,7 +75,7 @@ abbrev p133_l78 (l : Filter X) (u : X → ℝ) := Tendsto u l (𝓝 0)
 
 -- 134:4-5 proposition VanishingSum | Sum of vanishing functions.
 theorem proposition_3_2_2_a (u : p133_l78 L f) (v : p133_l78 L g) :
-    p133_l78 L (f+g) := by simpa [p133_l78] using Tendsto.add u v
+    p133_l78 L (f+g) := by simpa [p133_l78,Pi.add_def] using Tendsto.add u v
 
 -- 134:8-10 proposition BoundedTimesVanishing | A strict eventual bound suffices without convergence of the other factor.
 theorem proposition_3_2_2_c (u : p133_l78 L f) (v : localBound L g) :
@@ -168,8 +168,7 @@ theorem figure_3_1 {x : ℝ} (p : 0 < x) (q : x < π/2) :
   have h := Real.lt_tan p q
   rw [tan_eq_sin_div_cos,lt_div_iff₀ (cos_pos_of_mem_Ioo ⟨by linarith,q⟩)] at h
   have c := cos_pos_of_mem_Ioo (show x ∈ Ioo (-(π/2)) (π/2) from ⟨by linarith,q⟩)
-  exact ⟨cos_sq_add_sin_sq _,by nlinarith [mul_le_of_le_one_left
-    (mul_pos p c).le (cos_le_one x)],by linarith [sin_lt p]⟩
+  exact ⟨cos_sq_add_sin_sq _,by nlinarith [mul_le_of_le_one_left (mul_pos p c).le (cos_le_one x)],by linarith [sin_lt p]⟩
 
 -- 137:20-48 example SineRatioBounds | Extend the positive-angle sector bounds by parity.
 theorem example_3_2_9_a {x : ℝ} (p : 0 < |x|) (q : |x| < π/2) :
@@ -201,8 +200,7 @@ theorem example_3_2_9_d : Tendsto (fun x : ℝ => sin x/x) (𝓝[≠] 0) (𝓝 1
     have r := example_3_2_9_a (abs_pos.mpr (show x ≠ 0 from hx))
       (by simpa [Metric.mem_ball,Real.dist_eq] using d)
     exact ⟨by linarith [r.1,sin_sq_add_cos_sq x],r.2.le⟩
-  exact theorem_3_2_3_b (by simpa using (tendsto_const_nhds (x := (1:ℝ))).sub
-    (example_3_2_9_c.pow 2)) tendsto_const_nhds (h.mono fun _ e => e.1) (h.mono fun _ e => e.2)
+  exact theorem_3_2_3_b (by simpa using (tendsto_const_nhds (x := (1:ℝ))).sub (example_3_2_9_c.pow 2)) tendsto_const_nhds (h.mono fun _ e => e.1) (h.mono fun _ e => e.2)
 
 abbrev DeletedRefinement := @p132_l4
 abbrev ConstantGerm := @definition_3_2_4

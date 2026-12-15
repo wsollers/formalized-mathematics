@@ -181,7 +181,7 @@ abbrev SquaringDependsOnDomain := example_3_3_15
 theorem remark_3_3_16 (f : X → Y) :
     ¬ Injective f ↔ ∃ x y, x ≠ y ∧ f x = f y := by
   rw [definition_3_3_14]
-  simp only [not_forall, Classical.not_imp, ne_eq, not_not]
+  simp only [not_forall, exists_prop, ne_eq, not_not]
 
 abbrev CollisionCriterion := @remark_3_3_16
 

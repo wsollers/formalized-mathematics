@@ -11,12 +11,12 @@ private theorem cpos : away C := .inl (by change (0:ℚ) < 4; norm_num)
 theorem exercise_1_1_1_a : (plus A B).toProd = (-5,15) ∧ (diff A B).toProd = (-10,10) ∧
     (diff B C).toProd = (-10,4) ∧ (times A B).toProd = (-21,56) ∧ (times A C).toProd = (-14,49) ∧
     (times B C).toProd = (-21,56) ∧ (recip C cpos).toProd = (1/7,1/4) ∧
-    (times B (recip C cpos)).toProd = (-3/4,2) := by decide
+    (times B (recip C cpos)).toProd = (-3/4,2) := by decide +kernel
 theorem exercise_1_1_1_b : A ≤ B ∧ (upper A B).toProd = (-2,8) ∧
-    (lower A B).toProd = (-3,7) := by decide
-theorem exercise_1_1_1_c : plus (diff A B) (diff B C) ≠ diff A C := by decide
+    (lower A B).toProd = (-3,7) := by decide +kernel
+theorem exercise_1_1_1_c : plus (diff A B) (diff B C) ≠ diff A C := by decide +kernel
 theorem exercise_1_1_1_d : ¬away A ∧ ¬away B ∧ (recip C cpos).toProd = (1/7,1/4) ∧
-    (recip (opp C) (.inr (by decide))).toProd = (-1/4,-1/7) := by unfold away; decide
+    (recip (opp C) (.inr (by decide +kernel))).toProd = (-1/4,-1/7) := by unfold away; decide +kernel
 
 lemma prodSubset (h : covers (· * ·) I J K) : times I J ≤ K := (proposition_1_1_17_3 I J).2 h
 lemma prodMem {X Y : Q} {x y : ℚ} (a : x ∈ X) (b : y ∈ Y) : x*y ∈ times X Y :=
@@ -24,13 +24,14 @@ lemma prodMem {X Y : Q} {x y : ℚ} (a : x ∈ X) (b : y ∈ Y) : x*y ∈ times 
 lemma sumMem {X Y : Q} {x y : ℚ} (a : x ∈ X) (b : y ∈ Y) : x+y ∈ plus X Y :=
   (proposition_1_1_17_1 X Y).1 x a y b
 lemma oppMem {X : Q} {x : ℚ} (a : x ∈ X) : -x ∈ opp X := (proposition_1_1_17_2 X).1 x a
-lemma subMem {X Y : Q} {x y : ℚ} (a : x ∈ X) (b : y ∈ Y) : x-y ∈ diff X Y := sumMem a (oppMem b)
+lemma subMem {X Y : Q} {x y : ℚ} (a : x ∈ X) (b : y ∈ Y) : x-y ∈ diff X Y := by
+  simpa only [diff, sub_eq_add_neg] using sumMem a (oppMem b)
 lemma oppOpp : opp (opp I) = I := by simp [p029_l31,opp,box]
 
 theorem exercise_1_1_16_a : plus I J = plus J I := by simp [p029_l31,plus,box,add_comm]
 theorem exercise_1_1_16_b : plus (plus I J) K = plus I (plus J K) := by simp [p029_l31,plus,box,add_assoc]
 theorem exercise_1_1_16_c : times I J = times J I := by
-  apply le_antisymm <;> apply prodSubset <;> intro x hx y hy <;> rw [mul_comm] <;> exact prodMem hy hx
+  apply le_antisymm <;> apply prodSubset <;> intro x hx y hy <;> simpa only [mul_comm x y] using prodMem hy hx
 
 lemma triple {A' : Q} (h : ∀ x : ℚ, x ∈ I → ∀ y : ℚ, y ∈ J → ∀ z : ℚ, z ∈ K → x*y*z ∈ A') :
     times (times I J) K ≤ (A' : Q) := by
@@ -58,10 +59,10 @@ theorem exercise_1_1_16_e : times (opp I) J = opp (times I J) := by
 theorem exercise_1_1_2 : (let X := box (-4) (-2) (by norm_num); (times X X).toProd = (4,16)) ∧
     (let X := box 2 4 (by norm_num); (times X X).toProd = (4,16)) ∧
     times (opp I) (opp I) = times I I := by
-  refine ⟨by decide,by decide,?_⟩
+  refine ⟨by decide +kernel,by decide +kernel,?_⟩
   rw [exercise_1_1_16_e,exercise_1_1_16_c I,exercise_1_1_16_e,oppOpp]
 theorem exercise_1_1_3 : (let X := box 2 4 (by norm_num); width (times X X) ≠ width X ^ 2) ∧
-    (let X := box 0 4 (by norm_num); width (times X X) = width X ^ 2) := by decide
+    (let X := box 0 4 (by norm_num); width (times X X) = width X ^ 2) := by decide +kernel
 theorem exercise_1_1_4 : sep I J ↔ ∀ x : ℚ, x ∈ I → ∀ y : ℚ, y ∈ J → x < y :=
   ⟨fun h _ a _ b => a.2.trans_lt (lt_of_lt_of_le h b.1), fun h => h _ (right I) _ (left J)⟩
 abbrev exercise_1_1_5_a := p031_l30
@@ -101,7 +102,7 @@ theorem exercise_1_1_15 :
     (I ≤ lower I J ↔ I.snd ≤ J.snd) ∧ (lower I J ≤ I ↔ I.fst ≤ J.fst) ∧
     (lower I J ≤ upper I J ↔ I.fst = J.fst) ∧ (upper I J ≤ lower I J ↔ I.snd = J.snd) ∧
     (I ≤ J → I ≤ upper I J ∧ upper I J ≤ J ∧ I ≤ lower I J ∧ lower I J ≤ J) := by
-  simp only [NonemptyInterval.le_def,upper,lower,box]; grind
+  simp only [NonemptyInterval.le_def,upper,lower,box, max_def, min_def]; split_ifs <;> grind
 
 lemma magEnds (P : ℚ → Prop) (h : ∀ x : ℚ, x ∈ I → P |x|) :
     P (mag I).fst ∧ P (mag I).snd := by
@@ -152,7 +153,7 @@ theorem exercise_1_1_16_f : mag (times I J) = times (mag I) (mag J) := by
     · have u : 0 < (times I J).fst := by grind
       rw [abs_of_nonneg hx]; exact k.1.1.trans (by rw [abs_of_pos u]; exact p.1)
   · apply (corners _ _ _).mpr
-    have h (x : ℚ) (a : x ∈ I) := magEnds J (fun z => |x|*z ∈ mag (times I J))
+    have h (x : ℚ) (a : x ∈ I) := magEnds J (fun z => |x| * z ∈ mag (times I J))
       (fun y b => by rw [← abs_mul]; exact (proposition_1_1_29 _).1 _ (prodMem a b))
     have k := magEnds I (fun z => z*(mag J).fst ∈ mag (times I J) ∧ z*(mag J).snd ∈ mag (times I J)) h
     exact ⟨k.1.1,k.1.2,k.2⟩
@@ -173,11 +174,11 @@ theorem exercise_1_1_16_k {n : ℕ} (hn : 0 < n) (F : Fin n → Q)
   have t := Finset.sum_le_sum (s := Finset.univ) (fun i _ => k i)
   have a : (n : ℚ) ≠ 0 := by positivity
   simp [nsmul_eq_mul,a] at t
-  exact h.not_ge (t.trans (by field_simp))
+  exact h.not_ge (t.trans (by field_simp; rfl))
 theorem exercise_1_1_16_l : times I (plus J K) ≤ plus (times I J) (times I K) ∧
     times A (plus (pt 1) (pt (-1))) ≠ plus (times A (pt 1)) (times A (pt (-1))) ∧
     (0 ≤ I.fst → 0 ≤ J.fst → 0 ≤ K.fst → times I (plus J K) = plus (times I J) (times I K)) := by
-  refine ⟨?_,by decide,?_⟩
+  refine ⟨?_,by decide +kernel,?_⟩
   · apply (corners _ _ _).mpr
     have h (x : ℚ) (a : x ∈ I) (y : ℚ) (b : y ∈ J) (z : ℚ) (c : z ∈ K) :
         x*(y+z) ∈ plus (times I J) (times I K) := by rw [mul_add]; exact sumMem (prodMem a b) (prodMem a c)

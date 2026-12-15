@@ -44,7 +44,7 @@ theorem p112_l76 (hc : 0 < c) (h : |x-c| < c/2) :
     rw [div_lt_div_iff₀ (by positivity) (by positivity)]
     nlinarith [mul_pos hc (show 0 < x-c/2 by linarith)]
   refine ⟨by linarith, by linarith, by positivity,e,?_⟩
-  rw [show 1/x-1/c = 1/(c*x)*(c-x) by field_simp; ring, abs_mul,
+  rw [show 1/x-1/c = 1/(c*x)*(c-x) by field_simp, abs_mul,
     abs_of_pos (show 0 < 1/(c*x) by positivity), abs_sub_comm c x]
   exact mul_le_mul_of_nonneg_right e.le (abs_nonneg _)
 
@@ -106,7 +106,7 @@ theorem exercise_4_1_1_d (n : ℕ) (hn : 0 < n) (h : |x-1| < (1/(n:ℝ))/7) :
 
 theorem hint_4_1_2_a (hx : 0 ≤ x) : |√x-2| = |x-4|/(√x+2) ∧ |√x-2| ≤ |x-4|/2 := by
   have hp := Real.sqrt_nonneg x
-  have e : |√x-2|*(√x+2) = |x-4| := by
+  have e : |√x-2| * (√x+2) = |x-4| := by
     rw [← abs_of_pos (show 0 < √x+2 by positivity),← abs_mul,
       show (√x-2)*(√x+2) = x-4 by nlinarith [Real.sq_sqrt hx]]
   exact ⟨(eq_div_iff (by positivity)).mpr e,by nlinarith [abs_nonneg (√x-2)]⟩
@@ -142,7 +142,7 @@ theorem exercise_4_1_6 (_I : OrdConnected A) (_c : c ∈ A)
 theorem exercise_4_1_7 (c : ℝ) : Has univ c (fun x => x^3) (c^3) := (inputLim univ c).pow 3
 
 theorem hint_4_1_8 (hc : 0 < c) (hx : 0 ≤ x) : |√x-√c| ≤ (1/√c)*|x-c| := by
-  have e : |√x-√c|*(√x+√c) = |x-c| := by
+  have e : |√x-√c| * (√x+√c) = |x-c| := by
     rw [← abs_of_pos (show 0 < √x+√c by positivity),← abs_mul,
       show (√x-√c)*(√x+√c) = x-c by nlinarith [Real.sq_sqrt hx,Real.sq_sqrt hc.le]]
   rw [div_mul_eq_mul_div,one_mul,le_div_iff₀ (by positivity)]

@@ -21,9 +21,9 @@ theorem p147_l20_corrected {S : Set (Set X)} : S.Nonempty ∧ definition_3_2_11 
   constructor
   · rintro ⟨p,q,r⟩
     let C : FilterBasis X := ⟨S,p,fun {u v} i j => r u i v j⟩
-    exact ⟨C,rfl,C.hasBasis.neBot_iff.mpr q⟩
+    exact ⟨C,rfl,C.hasBasis.neBot_iff.mpr (fun {_} h => q _ h)⟩
   rintro ⟨C,rfl,h⟩
-  exact ⟨C.nonempty,C.hasBasis.neBot_iff.mp h,fun _ i _ j => C.inter_sets i j⟩
+  exact ⟨C.nonempty,fun _ hu => C.hasBasis.neBot_iff.mp h hu,fun _ i _ j => C.inter_sets i j⟩
 
 def window (E : Set ℝ) (a r s : ℝ) := {x ∈ E | a-r < x ∧ x < a+s ∧ x ≠ a}
 def absoluteTail (E : Set ℝ) (c : ℝ) := {x ∈ E | c < |x|}

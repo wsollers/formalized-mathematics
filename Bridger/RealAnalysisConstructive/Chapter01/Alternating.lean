@@ -20,23 +20,22 @@ lemma tubeFacts (r : ℚ) : good (tube r) ∧ common (tube r) r := by
 def tubeR (r : ℚ) : Number := ⟨tube r,(tubeFacts r).1⟩
 
 theorem exercise_1_4_1_a : embed 2 < embed 3 ∧ embed 2 ≤ embed 3 :=
-  ⟨singleStrong.mpr (by unfold sep; decide),singleWeak.mpr (by decide)⟩
+  ⟨singleStrong.mpr (by unfold sep; decide +kernel),singleWeak.mpr (by decide +kernel)⟩
 theorem exercise_1_4_1_b : tubeR 2 ≈ embed 2 ∧ tubeR 3 ≈ embed 3 ∧ tubeR 2 < tubeR 3 :=
   ⟨sameRational.mpr (tubeFacts _).2,sameRational.mpr (tubeFacts _).2,
-    box (5/3) (7/3) (by norm_num),⟨3,by decide,by norm_num [box]⟩,
-    box (8/3) (10/3) (by norm_num),⟨3,by decide,by norm_num [box]⟩,by unfold sep; decide⟩
+    box (5/3) (7/3) (by norm_num),⟨3,by decide +kernel,by norm_num [box]⟩,
+    box (8/3) (10/3) (by norm_num),⟨3,by decide +kernel,by norm_num [box]⟩,by unfold sep; decide +kernel⟩
 lemma tubeThree : apart (tubeR 3) := .inr
-  ⟨pt 0,rfl,box 2 4 (by norm_num),⟨1,by decide,by norm_num [box]⟩,by unfold sep; decide⟩
+  ⟨pt 0,rfl,box 2 4 (by norm_num),⟨1,by decide +kernel,by norm_num [box]⟩,by unfold sep; decide +kernel⟩
 theorem exercise_1_4_1_c : let X := divR (tubeR 2) (tubeR 3) tubeThree;
     box (1/4) (3/2) (by norm_num) ∈ X.boxes ∧ box (3/7) 1 (by norm_num) ∈ X.boxes ∧ X ≈ embed (2/3) := by
-  refine ⟨⟨seed',⟨1,by decide,by norm_num [seed',box]⟩,_,⟨box 2 4 (by norm_num),
-    ⟨1,by decide,by norm_num [box]⟩,.inl (by decide),rfl⟩,by decide⟩,?_,sameRational.mpr ?_⟩
-  · exact ⟨box (3/2) (5/2) (by norm_num),⟨2,by decide,by norm_num [box]⟩,_,
-      ⟨box (5/2) (7/2) (by norm_num),⟨2,by decide,by norm_num [box]⟩,.inl (by decide),rfl⟩,by decide⟩
+  refine ⟨⟨box 1 3 (by norm_num),⟨1,by decide +kernel,by norm_num [box]⟩,_,⟨box 2 4 (by norm_num),
+    ⟨1,by decide +kernel,by norm_num [box]⟩,.inl (by decide +kernel),rfl⟩,by decide +kernel⟩,?_,sameRational.mpr ?_⟩
+  · exact ⟨box (3/2) (5/2) (by norm_num),⟨2,by decide +kernel,by norm_num [box]⟩,_,
+      ⟨box (5/2) (7/2) (by norm_num),⟨2,by decide +kernel,by norm_num [box]⟩,.inl (by decide +kernel),rfl⟩,by decide +kernel⟩
   · rintro _ ⟨I,i,_,⟨J,j,a,rfl⟩,rfl⟩
     rw [show (2:ℚ)/3 = 2*(1/3) by norm_num]
     exact prodMem ((tubeFacts 2).2 I i) ((proposition_1_1_21 J a).1 3 ((tubeFacts 3).2 J j))
-where seed' := box 1 3 (by norm_num)
 
 def partialAlt (a : ℕ → ℚ) (n : ℕ) := ∑ i ∈ range n, (-1:ℚ)^i * a i
 theorem p059_l24 (a : ℕ → ℚ) (n : ℕ) :
@@ -72,11 +71,11 @@ lemma panelFine {d : ℕ} (p : 0 < d) : good (Set.range (panel d)) := by
   intro e h; obtain ⟨n,k⟩ := exists_nat_one_div_lt h
   refine ⟨n,lt_of_le_of_lt (one_div_le_one_div_of_le (by positivity) ?_) k⟩
   push_cast; nlinarith [natAtLeast p]
-def logTwoR : Number := ⟨Set.range (panel 1),panelFine (by decide)⟩
-def quarterR : Number := ⟨Set.range (panel 2),panelFine (by decide)⟩
+def logTwoR : Number := ⟨Set.range (panel 1),panelFine (by decide +kernel)⟩
+def quarterR : Number := ⟨Set.range (panel 2),panelFine (by decide +kernel)⟩
 
 theorem exercise_1_4_2_a : (panel 1 0).toProd = (0,1) ∧ (panel 1 1).toProd = (1/2,5/6) ∧
-    (panel 1 2).toProd = (7/12,47/60) ∧ panel 1 2 ≤ panel 1 1 ∧ panel 1 1 ≤ panel 1 0 := by decide
+    (panel 1 2).toProd = (7/12,47/60) ∧ panel 1 2 ≤ panel 1 1 ∧ panel 1 1 ≤ panel 1 0 := by decide +kernel
 theorem exercise_1_4_2_b (n : ℕ) : panel 1 (n+1) ≤ panel 1 n ∧ width (panel 1 n) = 1/(2*(n:ℚ)+1) :=
   ⟨(panelAnti 1).1 (Nat.le_succ n),by simp [panel,altWidth,reciprocalTerm]⟩
 theorem exercise_1_4_2_c (n m : ℕ) : good logTwoR.boxes ∧
@@ -112,13 +111,13 @@ theorem p060_l32 (n : ℕ) {e : ℚ} (p : 0 < e) (h : 2/e < (n:ℚ)+1) :
   refine (add_le_add (k 2 (by norm_num)) (k 4 (by norm_num))).trans_lt ?_
   rw [← add_div,one_add_one_eq_two]; exact a
 theorem exercise_1_4_2_f : logTwoR < quarterR :=
-  ⟨_,⟨4,rfl⟩,_,⟨4,rfl⟩,by change (panel 1 4).snd < (panel 2 4).fst; decide⟩
+  ⟨_,⟨4,rfl⟩,_,⟨4,rfl⟩,by change (panel 1 4).snd < (panel 2 4).fst; decide +kernel⟩
 theorem exercise_1_4_2_g : quarterR * quarterR < embed (5/8) := by
   refine ⟨times (panel 2 24) (panel 2 24),⟨_,⟨24,rfl⟩,_,⟨24,rfl⟩,rfl⟩,pt (5/8),rfl,?_⟩
   have a : (panel 2 24).snd = 861155216216700676697767265782552787507/1089380862964257455695840764614254743075 := by
     norm_num [panel,alt,box,partialAlt,sum_range_succ,reciprocalTerm]
   have z : (panel 2 0).fst = 0 := by simp [panel,alt,box,partialAlt]
-  have p : 0 ≤ (panel 2 24).fst := z.symm.trans_le (show panel 2 24 ≤ panel 2 0 from (panelAnti 2).1 (by decide)).1
+  have p : 0 ≤ (panel 2 24).fst := z.symm.trans_le (show panel 2 24 ≤ panel 2 0 from (panelAnti 2).1 (by decide +kernel)).1
   change (times _ _).snd < (5:ℚ)/8
   rw [(p031_l30 _ _ p p).2,a]; norm_num
 
@@ -137,7 +136,10 @@ theorem p059_l11 : Tendsto (fun n => (partialAlt (reciprocalTerm 1) n : ℝ)) at
   have v : Tendsto (fun n : ℕ => (partialAlt (reciprocalTerm 1) (2*n) : ℝ)) atTop (𝓝 (Real.log 2)) := by
     apply b.congr'; filter_upwards [eventually_gt_atTop 0] with n hn
     dsimp; rw [e]; push_cast; rw [Real.log_mul (by norm_num) (by positivity)]; ring
-  have u : Antitone (fun i : ℕ => 1/((i:ℝ)+1)) := by intro i j h; gcongr
+  have u : Antitone (fun i : ℕ => 1/((i:ℝ)+1)) := by
+    intro i j h
+    apply one_div_le_one_div_of_le (by positivity)
+    exact_mod_cast Nat.add_le_add_right h 1
   obtain ⟨l,h⟩ := u.tendsto_alternating_series_of_tendsto_zero
     (by
       simp only [one_div]

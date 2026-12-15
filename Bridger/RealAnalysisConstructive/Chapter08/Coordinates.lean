@@ -15,15 +15,15 @@ theorem definition_8_1_1_eq (z w : definition_8_1_1) :
     (z.1 ≈ w.1 ∧ z.2 ≈ w.2) ↔ evalZ z = evalZ w := by
   rw [realEq,realEq,Complex.ext_iff]; rfl
 
-theorem p293_l04 (a : Number) : evalZ (a,0) = (val a : ℂ) := by ext <;> simp [evalZ]
-theorem p293_l06 : evalZ (0,1) = I := by ext <;> simp [evalZ]
+theorem p293_l04 (a : Number) : evalZ (a,0) = (val a : ℂ) := by apply Complex.ext <;> simp [evalZ]
+theorem p293_l06 : evalZ (0,1) = I := by apply Complex.ext <;> simp [evalZ]
 theorem p293_l07 (z w : definition_8_1_1) :
-    evalZ (z.1+w.1,z.2+w.2) = evalZ z+evalZ w := by ext <;> simp [evalZ]
+    evalZ (z.1+w.1,z.2+w.2) = evalZ z+evalZ w := by apply Complex.ext <;> simp [evalZ]
 theorem p293_l09 (z w : definition_8_1_1) :
     evalZ (z.1*w.1-z.2*w.2,z.2*w.1+z.1*w.2) = evalZ z*evalZ w := by
-  ext <;> simp [evalZ,add_comm]
+  apply Complex.ext <;> simp [evalZ,add_comm]
 theorem p293_l11 (a : Number) (z : definition_8_1_1) :
-    evalZ (a*z.1,a*z.2) = (val a : ℂ)*evalZ z := by ext <;> simp [evalZ]
+    evalZ (a*z.1,a*z.2) = (val a : ℂ)*evalZ z := by apply Complex.ext <;> simp [evalZ]
 abbrev p293_l13 := Complex.re_add_im
 abbrev p293_l16 := Complex.I_sq
 def squareSum (z : definition_8_1_1) := z.1*z.1+z.2*z.2
@@ -36,13 +36,13 @@ theorem p293_l18 (z : definition_8_1_1) (h : 0 < squareSum z) :
     evalZ w = (evalZ z)⁻¹ ∧ evalZ z * evalZ w = 1 := by
   intro p w
   have t : evalZ w = (evalZ z)⁻¹ := by
-    rw [Complex.inv_def]; ext <;>
-      simp [w,evalZ,valDiv,squareSum,normSq_apply,div_eq_mul_inv]
+    apply Complex.ext <;>
+      simp [w,evalZ,valDiv,squareSum,Complex.inv_re,Complex.inv_im,normSq_apply]
   exact ⟨t,t.symm ▸ mul_inv_cancel₀ ((p293_l17 z).mp h)⟩
 theorem p293_l40 (z : ℂ) : ‖z‖ = √(z.re^2+z.im^2) := by
   rw [norm_def,normSq_apply,sq,sq]
 theorem p293_l44 (z : definition_8_1_1) : evalZ (z.1,-z.2) = conj (evalZ z) := by
-  ext <;> simp [evalZ]
+  apply Complex.ext <;> simp [evalZ]
 
 theorem proposition_8_1_2_1 (x y z : ℂ) :
     x+y = y+x ∧ x*y = y*x ∧ x+y+z = x+(y+z) ∧ x*y*z = x*(y*z) ∧ x*(y+z) = x*y+x*z :=
@@ -51,9 +51,10 @@ theorem proposition_8_1_2_2 (z w : ℂ) :
     conj (z+w) = conj z+conj w ∧ conj (z*w) = conj z*conj w ∧ z*conj z = (‖z‖:ℂ)^2 :=
   ⟨map_add ..,map_mul ..,by rw [mul_conj,normSq_eq_norm_sq,ofReal_pow]⟩
 theorem proposition_8_1_2_inv_counterexample : (2:ℂ) ≠ 0 ∧ (2:ℂ)⁻¹ ≠ conj (2:ℂ)/‖(2:ℂ)‖ := by
-  norm_num
+  norm_num [map_ofNat]
 theorem proposition_8_1_2_inv_corrected (z : ℂ) : 1/z = z⁻¹ ∧ z⁻¹ = conj z/(‖z‖:ℂ)^2 := by
-  simp [Complex.inv_def,div_eq_mul_inv,normSq_eq_norm_sq]
+  refine ⟨one_div _, ?_⟩
+  rw [Complex.inv_def z, div_eq_mul_inv, normSq_eq_norm_sq, ofReal_inv, ofReal_pow]
 theorem proposition_8_1_2_3 (x y : ℂ) : ‖x*y‖ = ‖x‖*‖y‖ ∧ ‖x+y‖ ≤ ‖x‖+‖y‖ :=
   ⟨norm_mul ..,norm_add_le ..⟩
 

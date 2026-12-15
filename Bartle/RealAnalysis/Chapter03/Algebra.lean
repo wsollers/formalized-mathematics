@@ -18,7 +18,7 @@ theorem p072_l98 : definition_3_2_1 u ↔ Bornology.IsBounded (u '' Ici 1) := by
   simp only [Real.norm_eq_abs,forall_mem_image,mem_Ici]
   constructor
   · rintro ⟨m,_,h⟩; exact ⟨m,h⟩
-  · rintro ⟨m,h⟩; exact ⟨max 1 m,lt_max_of_lt_left one_pos,fun n hn => (h n hn).trans (le_max_right _ _)⟩
+  · rintro ⟨m,h⟩; exact ⟨max 1 m,lt_max_of_lt_left one_pos,fun n hn => (h hn).trans (le_max_right _ _)⟩
 
 -- 72:102-73:10 ConvergentBounded
 theorem theorem_3_2_2 (h : Lim u a) : definition_3_2_1 u :=
@@ -103,6 +103,7 @@ theorem linearRatio (a b c : ℝ) : Lim (fun n => (a*n+b)/((n:ℝ)+c)) a := by
   simp only [add_zero,div_one] at h
   refine h.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with n hn
+  change (a+b/n)/(1+c/n) = _
   rw [show a+b/(n:ℝ) = (a*n+b)/n by field_simp,
     show 1+c/(n:ℝ) = (n+c)/n by field_simp,div_div_div_cancel_right₀ (by positivity : (n:ℝ) ≠ 0)]
 
@@ -131,10 +132,10 @@ theorem p077_l40 : p066_l32 (fun n => Real.sin n) := by
     simp [definition_3_1_8,Real.sin_add,mul_div_cancel_right₀ _ hs]
   obtain ⟨b,hb⟩ := g
   have t : Lim (fun n => Real.sin (2*(n:ℝ))) a :=
-    h.comp (show StrictMono (fun n : ℕ => 2*n) from fun i j e => by omega).tendsto_atTop
+    h.comp (show StrictMono (fun n : ℕ => 2*n) from fun i j e => Nat.mul_lt_mul_of_pos_left e (by decide)).tendsto_atTop
       |>.congr' (by filter_upwards with n; simp)
   have s : Lim (fun n => Real.cos (2*(n:ℝ))) b :=
-    hb.comp (show StrictMono (fun n : ℕ => 2*n) from fun i j e => by omega).tendsto_atTop
+    hb.comp (show StrictMono (fun n : ℕ => 2*n) from fun i j e => Nat.mul_lt_mul_of_pos_left e (by decide)).tendsto_atTop
       |>.congr' (by filter_upwards with n; simp)
   have unit : a^2+b^2 = 1 := tendsto_nhds_unique ((h.pow 2).add (hb.pow 2))
     (by simp only [Real.sin_sq_add_cos_sq]; exact tendsto_const_nhds)
@@ -147,7 +148,8 @@ theorem p077_l40 : p066_l32 (fun n => Real.sin n) := by
     have eq : 1 = 2*b := mul_left_cancel₀ ha (by linarith : a*1 = a*(2*b))
     nlinarith
   have eq : a = a*Real.cos 1 + b*Real.sin 1 := tendsto_nhds_unique ((theorem_3_1_9 1).mpr h)
-    (by simp only [definition_3_1_8,Nat.cast_add,Nat.cast_one,Real.sin_add]
+    (by change Tendsto (fun n : ℕ => Real.sin ((n+1:ℕ):ℝ)) atTop _
+        simp only [Nat.cast_add,Nat.cast_one,Real.sin_add]
         exact (h.mul_const _).add (hb.mul_const _))
   exact hs (by simpa [this,show b ≠ 0 by intro h'; simp [this,h'] at unit] using eq.symm)
 
@@ -180,7 +182,7 @@ theorem indexRatio {b : ℝ} (hb : 0 < b) :
   apply h.congr'
   filter_upwards [eventually_gt_atTop 0] with n hn
   simp only [ratio,Nat.cast_add,Nat.cast_one,pow_succ]
-  field_simp; ring
+  field_simp
 -- 79:3-15 IndexOverTwos
 theorem p079_l03 : Lim (ratio (fun n => (n:ℝ)/2^n)) (1/2) ∧ Lim (fun n => (n:ℝ)/2^n) 0 :=
   ⟨indexRatio (by norm_num),theorem_3_2_11 (fun n hn => by positivity)

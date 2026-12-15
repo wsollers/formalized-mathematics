@@ -50,6 +50,7 @@ theorem p194_l08 {v a : ℝ → ℝ × ℝ} {m t : ℝ} (hm : 0 < m) (ht : 0 ≤
     (force : ∀ s ∈ Ico 0 t, m • a s = 0) : v t = v 0 := by
   have b := (p194_l12 (c := 0) ht h fun s hs => by
     simp [(smul_eq_zero.mp (force s hs)).resolve_left hm.ne']).2
+  apply sub_eq_zero.mp
   simpa using b
 
 variable {r : ℝ → ℝ × ℝ} {v : ℝ × ℝ} {t : ℝ}
@@ -68,7 +69,7 @@ theorem p195_l12 (hv : v ≠ 0) (s : ℝ) :
 theorem p195_l25 : HasDerivAt r v t ↔
     Tendsto (fun s => ((r s).1 - (r t).1)/(s-t)) (𝓝[≠] t) (𝓝 v.1) ∧
     Tendsto (fun s => ((r s).2 - (r t).2)/(s-t)) (𝓝[≠] t) (𝓝 v.2) := by
-  rw [hasDerivAt_iff_tendsto_slope, tendsto_prod_iff']
+  rw [hasDerivAt_iff_tendsto_slope, nhds_prod_eq, tendsto_prod_iff']
   simp [slope_def_field, slope_def_module, div_eq_inv_mul]
 
 -- 196:4-15 claim TrajectoryTangent | (5.7) A nonstationary tangent parametrizes a genuine line with the same velocity.

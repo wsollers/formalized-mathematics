@@ -105,7 +105,7 @@ theorem p039_l48 :
     let f := fun _ : Bool => false
     let g := fun _ : Bool => true
     g ∘ f = g ∧ f ∘ g = f ∧ g ∘ f ≠ f ∘ g :=
-  ⟨rfl,rfl, fun h => Bool.true_ne_false (congrFun h false)⟩
+  ⟨rfl,rfl, fun h => by have := congrFun h false; contradiction⟩
 
 abbrev p039_l54 (A : Type*) := @id A
 

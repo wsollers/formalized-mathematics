@@ -11,9 +11,9 @@ theorem p071_l29 {x : ℝ} (hx : 0 ≤ x) (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ]; push_cast
+    rw [pow_succ (1+x) n]; push_cast
     obtain h|h := Nat.eq_zero_or_pos n
-    · subst n; norm_num; linarith
+    · subst n; norm_num
     have hn : (1:ℝ) ≤ n := by exact_mod_cast h
     nlinarith [mul_le_mul_of_nonneg_right ih (show 0 ≤ 1+x by linarith),
       mul_nonneg (show 0 ≤ (n:ℝ)*(n-1) by exact mul_nonneg (by positivity) (by linarith))
@@ -41,7 +41,7 @@ theorem exercise_3_1_13 {b : ℝ} (hb : 0 < b) (hb' : b < 1) : Lim (fun n => n*b
   rw [e] at t
   simp only [definition_3_1_8,sub_zero,abs_of_pos t.1]
   refine t.2.trans_eq ?_
-  push_cast; field_simp; ring
+  push_cast; field_simp [show (n:ℝ) ≠ 0 by positivity] <;> ring
 
 -- 72:77-77 DoubledIndexRoots
 theorem exercise_3_1_14 : Lim (fun n => (2*(n:ℝ))^(1/(n:ℝ))) 1 := by
@@ -86,13 +86,13 @@ theorem hint_3_1_16 (n : ℕ) (h : 3 ≤ n) :
     0 < (2:ℝ)^n/n.factorial ∧ (2:ℝ)^n/n.factorial ≤ 2*(2/3)^(n-2) := by
   obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le (show 2 ≤ n by omega)
   have e : (2:ℝ)*3^k ≤ (Nat.factorial (2+k) : ℝ) := by
-    exact_mod_cast (show 2*3^k ≤ Nat.factorial (2+k) from Nat.factorial_mul_pow_le_factorial)
+    exact_mod_cast (show 2*3^k ≤ Nat.factorial (2+k) from Nat.factorial_mul_pow_le_factorial (m := 2) (n := k))
   rw [Nat.add_sub_cancel_left,pow_add,div_pow]
   exact ⟨by positivity,by field_simp; linarith⟩
 
 -- 72:79-79 TwoPowerOverFactorial
 theorem exercise_3_1_16 : Lim (fun n => (2:ℝ)^n/n.factorial) 0 :=
-  tendsto_pow_div_factorial_atTop _
+  FloorSemiring.tendsto_pow_div_factorial_atTop _
 
 abbrev QuadraticBinomialBound := @p071_l29
 abbrev WeightedGeometricBound := @hint_3_1_13

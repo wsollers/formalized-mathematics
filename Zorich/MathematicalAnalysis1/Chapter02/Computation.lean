@@ -87,7 +87,7 @@ theorem exercise_2_2_28_a_corrected (z : ℤ) :
   by_cases h : z = 0
   · exact ⟨[],by simp [balanced,h]⟩
   obtain ⟨l,e,k⟩ := exercise_2_2_28_a_corrected ((z+1)/3)
-  refine ⟨(z+1)%3-1::l,by rw [balanced,e]; omega,?_⟩
+  refine ⟨((z+1)%3-1)::l,by rw [balanced,e]; omega,?_⟩
   intro d hd
   rcases List.mem_cons.mp hd with rfl|hd
   · omega

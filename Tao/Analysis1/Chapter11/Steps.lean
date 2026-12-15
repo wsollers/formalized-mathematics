@@ -37,7 +37,7 @@ theorem lemma_11_2_7 (h : Flat P f) (r : Finer Q P) : Flat Q f := by
   exact ⟨c,fun x m => e x (s m)⟩
 abbrev RefinementPreservesConstancy := @lemma_11_2_7
 abbrev exercise_11_2_1 := @lemma_11_2_7
-abbrev InheritCellConstants := exercise_11_2_1
+abbrev InheritCellConstants := @exercise_11_2_1
 
 theorem PC.restrict (h : PC I f) (j : Box J) (s : J ⊆ I) : PC J f := by
   obtain ⟨P,p,u⟩ := h
@@ -59,7 +59,7 @@ theorem Flat.op (u : Flat P f) (v : Flat P g) (F : ℝ → ℝ → ℝ) :
   intro J j
   obtain ⟨c,h⟩ := u J j
   obtain ⟨d,k⟩ := v J j
-  exact ⟨F c d,fun x m => by rw [h x m,k x m]⟩
+  exact ⟨F c d,fun x m => by dsimp only; rw [h x m,k x m]⟩
 
 theorem PC.op (h : PC I f) (k : PC I g) (F : ℝ → ℝ → ℝ) :
     PC I (fun x => F (f x) (g x)) := by
@@ -72,7 +72,7 @@ theorem lemma_11_2_8 (h : PC I f) (k : PC I g) :
   ⟨h.op k (·+·),h.op k (·-·),h.op k max,h.op k (·*·),fun _ => h.op k (·/·)⟩
 abbrev StepAlgebra := @lemma_11_2_8
 abbrev exercise_11_2_2 := @lemma_11_2_8
-abbrev StepAlgebraProof := exercise_11_2_2
+abbrev StepAlgebraProof := @exercise_11_2_2
 
 def tag (J : Set ℝ) : ℝ := if h : J.Nonempty then h.some else 0
 theorem tag_mem (h : J.Nonempty) : tag J ∈ J := by simp [tag,h,h.some_mem]
@@ -136,7 +136,7 @@ theorem proposition_11_2_13 (p : Part I P) (q : Part I Q) (u : Flat P f) (v : Fl
   exact l.trans r.symm
 abbrev PartitionIndependence := @proposition_11_2_13
 abbrev exercise_11_2_3 := @proposition_11_2_13
-abbrev StepIndependenceProof := exercise_11_2_3
+abbrev StepIndependenceProof := @exercise_11_2_3
 
 def p311_l18 (α : ℝ → ℝ) (I : Set ℝ) (f : ℝ → ℝ) :=
   if h : PC I f then total α h.choose f else 0
@@ -166,7 +166,7 @@ theorem p311_l33 (h : MonotoneOn α (Icc (sInf I) (sSup I))) (i : Box I) : Posit
   · simp
   have l := csInf_le_csInf i.lo n s
   have r := csSup_le_csSup i.hi n s
-  have d := csInf_le_csSup j.lo j.hi n
+  have d := csInf_le_csSup n j.lo j.hi
   exact sub_nonneg.mpr (h ⟨l,d.trans r⟩ ⟨l.trans d,r⟩ d)
 abbrev IncreasingIncrementsNonnegative := @p311_l33
 
@@ -186,7 +186,7 @@ theorem positiveId (I : Set ℝ) : PositiveOn id I := by
   intro J j s
   rcases J.eq_empty_or_nonempty with rfl|n
   · simp
-  exact sub_nonneg.mpr (csInf_le_csSup j.lo j.hi n)
+  exact sub_nonneg.mpr (csInf_le_csSup n j.lo j.hi)
 
 theorem pc_mono (w : PositiveOn α I) (h : PC I f) (k : PC I g) (e : ∀ x ∈ I, f x ≤ g x) :
     pc α I f ≤ pc α I g := by

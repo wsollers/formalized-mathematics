@@ -29,7 +29,7 @@ theorem p123_l04 {n : ℕ} (hn : 0 < n) :
         apply Finset.prod_congr rfl
         intro j hj
         rw [Nat.cast_sub ((Finset.mem_range.mp hj).le.trans hi)]
-        field_simp; ring
+        field_simp <;> ring
       _ = _ := by simp [Finset.prod_div_distrib]
   rw [t,Nat.descFactorial_eq_factorial_mul_choose,Nat.cast_mul,coef,facTerm]
   have := Nat.factorial_pos i
@@ -72,6 +72,7 @@ theorem p123_l74 (k : ℕ) : Tendsto (fun n => part (coef n) (k+1)) atTop (𝓝 
 theorem p123_l102 : sums facTerm (Real.exp 1) ∧ Tendsto eSum atTop (𝓝 (Real.exp 1)) := by
   have h : HasSum facTerm (Real.exp 1) := by
     rw [Real.exp_eq_exp_ℝ,NormedSpace.exp_eq_tsum_div]
+    change HasSum (fun n => facTerm n) _
     simpa [facTerm] using (Real.summable_pow_div_factorial 1).hasSum
   exact ⟨h.tendsto_sum_nat,h.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)⟩
 
@@ -81,7 +82,7 @@ lemma eStrict : StrictMono eSum := strictMono_nat_of_lt_succ fun n => by
   rw [eStep]; exact lt_add_of_pos_right _ (by unfold facTerm; positivity)
 lemma eBelow (n : ℕ) : eSum n < Real.exp 1 :=
   (eStrict (Nat.lt_succ_self n)).trans_le (ge_of_tendsto p123_l102.2
-    ((eventually_ge_atTop (n+1)).mono fun _ => eStrict.monotone))
+    ((eventually_ge_atTop (n+1)).mono fun _ h => eStrict.monotone h))
 
 def margin (n : ℕ) : ℝ := 1/(n.factorial*(n:ℝ))
 def improved (n : ℕ) := eSum n + margin n
@@ -120,7 +121,7 @@ theorem p124_l34 {n : ℕ} (hn : 0 < n) :
   have t := u.trans v
   have := Nat.factorial_pos n
   exact ⟨(Real.exp 1-eSum n)*(n.factorial*(n:ℝ)),
-    ⟨by positivity,(lt_div_iff₀ (by positivity)).mp t⟩,by field_simp; ring⟩
+    ⟨by positivity,(lt_div_iff₀ (by positivity)).mp t⟩,by field_simp <;> ring⟩
 
 -- 124:38-54 claim EulerIrrational | Scale by the denominator factorial and trap a positive integer below one.
 theorem p124_l38 : Irrational (Real.exp 1) := by
@@ -147,7 +148,7 @@ theorem p124_l38 : Irrational (Real.exp 1) := by
     push_cast
     rw [← hz,← hs,e]
     have := Nat.factorial_pos n
-    field_simp; ring
+    field_simp <;> ring
   have l : 0 < z-(S:ℤ) := by exact_mod_cast (show (0:ℝ) < ↑(z-(S:ℤ)) by rw [j]; positivity)
   have w : (1:ℝ) ≤ ↑(z-(S:ℤ)) := by exact_mod_cast (show 1 ≤ z-(S:ℤ) by omega)
   rw [j,le_div_iff₀ (by positivity)] at w
@@ -165,7 +166,7 @@ theorem exercise_3_1_5_a (m : ℕ) : improved (m+1) = 3-part adjustment m := by
     rw [s,← sub_sub,← ih,improved,improved,eStep,margin,margin,facTerm,adjustment,rank]
     simp only [Nat.factorial_succ,Nat.cast_succ,Nat.cast_mul]
     have := Nat.factorial_pos m
-    field_simp; ring
+    field_simp <;> ring
 
 -- 126:75-85 exercise AcceleratedError | Improvement factor greater than n, plus actual sixth-order errors.
 theorem exercise_3_1_5_c {n : ℕ} (h : 0 < n) :

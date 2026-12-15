@@ -109,6 +109,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 theorem exercise_2_2_21_c : strictCone (fun p : K[X] => 0 < p.leadingCoeff) := by
   refine ⟨by simp,?_,?_,?_⟩
   · intro p hp
+    change 0 < p.leadingCoeff ∨ 0 < (-p).leadingCoeff
     rw [leadingCoeff_neg,neg_pos]
     exact (lt_or_gt_of_ne (mt leadingCoeff_eq_zero.mp hp)).symm
   · intro p q h k
@@ -140,7 +141,7 @@ theorem exercise_2_2_21_d (K : Type*) [Field K] [LinearOrder K] [IsStrictOrdered
     strictCone (positiveFraction (K := K)) ∧
     (∀ p q : K[X], q ≠ 0 → (positiveFraction (algebraMap K[X] (RatFunc K) p /
       algebraMap K[X] (RatFunc K) q) ↔ 0 < p.leadingCoeff*q.leadingCoeff)) ∧
-    ∃ t : RatFunc K, ∀ n : ℕ, positiveFraction (t-n) := by
+    ∃ t : RatFunc K, ∀ n : ℕ, positiveFraction (t-(n : RatFunc K)) := by
   let f := algebraMap K[X] (RatFunc K)
   have c := exercise_2_2_21_c (K := K)
   have cone : strictCone (positiveFraction (K := K)) := by
@@ -171,7 +172,7 @@ theorem exercise_2_2_21_d (K : Type*) [Field K] [LinearOrder K] [IsStrictOrdered
     · have u := signedRatio (-p) q (by simpa [leadingCoeff_neg] using a)
       rw [map_neg,neg_div] at u
       exact (cone.1 (by simpa using cone.2.2.1 _ _ h u)).elim
-  · exact ⟨X-C (n : K),1,by simp,by simp,by simp [f]⟩
+  · exact ⟨X-C (n : K),1,by rw [leadingCoeff_X_sub_C]; exact zero_lt_one,by simp,by simp [f]⟩
 
 -- 90:4-6 definition ModularArithmetic | Remainder arithmetic modulo n.
 abbrev p090_l04 (n : ℕ) := ZMod n
@@ -238,7 +239,7 @@ theorem exercise_2_2_23_d (r s : ℚ) (i j : ℤ) (hj : j ≠ 0) :
   · rintro _ ⟨q,rfl⟩; exact ⟨q,by simp⟩
   · rintro _ ⟨q,rfl⟩; exact ⟨q,mem_range_self q,by simp⟩
 
-def completeOrder (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+abbrev completeOrder (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (h : definition_2_1_1 K) : ConditionallyCompleteLinearOrder K := by
   classical
   have u := (exercise_2_2_15_b K).mp h
@@ -273,10 +274,16 @@ theorem exercise_2_2_23_e (h : definition_2_1_1 K) (k : definition_2_1_1 L) :
   let i := inducedOrderRingIso K ℝ
   let j := inducedOrderRingIso L ℝ
   let g := j.toRingEquiv.toRingHom.comp (F.comp i.symm.toRingEquiv.toRingHom)
-  have e (x : K) : j (F x) = i x := by simpa [g] using Real.ringHom_apply g (i x)
-  refine ⟨⟨F.injective,fun y => ⟨i.symm (j y),j.injective (by rw [e,i.apply_symm_apply])⟩⟩,
+  have e (x : K) : j (F x) = i x := by
+    have eq := Real.ringHom_apply g (i x)
+    change j (F (i.symm (i x))) = i x at eq
+    simpa only [OrderRingIso.symm_apply_apply] using eq
+  refine ⟨⟨F.injective,fun y => ⟨i.symm (j y),j.injective (by change j (F _) = j y; rw [e,i.apply_symm_apply])⟩⟩,
     fun x y => ?_⟩
-  rw [← j.le_iff_le,e,e,i.le_iff_le]
+  calc
+    _ ↔ j (F x) ≤ j (F y) := j.toOrderIso.le_iff_le.symm
+    _ ↔ i x ≤ i y := by rw [e, e]
+    _ ↔ _ := i.toOrderIso.le_iff_le
 
 -- 90:26-31 exercise Categoricity | Form the rational-cut homomorphism, then apply rigidity to obtain the bijective correspondence.
 theorem exercise_2_2_24 (h : definition_2_1_1 K) (k : definition_2_1_1 L) :

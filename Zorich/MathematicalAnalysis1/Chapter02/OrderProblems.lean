@@ -25,7 +25,7 @@ theorem exercise_2_2_13 : Nonempty (Field ℚ) ∧ Nonempty (LinearOrder ℚ) �
   let Y := {q : ℚ | √2 < (q : ℝ)}
   have k : (0 : ℝ) < √2 := by positivity
   have p := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
-  obtain ⟨q,l,u⟩ := h X Y ⟨0,by simpa [X]⟩ ⟨2,by simp [Y]; nlinarith⟩
+  obtain ⟨q,l,u⟩ := h X Y ⟨0,by simpa [X]⟩ ⟨2,by simp [Y] <;> nlinarith⟩
     (fun a ha b hb => by exact_mod_cast (show (a : ℝ) ≤ b from (lt_trans ha hb).le))
   rcases lt_or_gt_of_ne (irrational_sqrt_two.ne_rat q) with e|e
   · obtain ⟨r,a,b⟩ := exists_rat_btwn e
@@ -51,15 +51,15 @@ theorem exercise_2_2_15_b (K : Type*) [Field K] [LinearOrder K] [IsStrictOrdered
   · exact fun h X a b => h X (upperBounds X) a b fun _ hx _ hy => hy hx
   · intro h X Y a b e
     obtain ⟨y,hy⟩ := b
-    obtain ⟨c,hc⟩ := h X a ⟨y,fun hx => e _ hx _ hy⟩
-    exact ⟨c,hc.1,fun hy => hc.2 (fun hx => e _ hx _ hy)⟩
+    obtain ⟨c,hc⟩ := h X a ⟨y,fun _ hx => e _ hx _ hy⟩
+    exact ⟨c,hc.1,fun _ hy => hc.2 (fun _ hx => e _ hx _ hy)⟩
 
 variable {A B : Set ℝ} {a b : ℝ}
 
 -- 88:39-39 exercise NestedBounds | Compare existing bounds, without using a totalized supremum on an empty set.
 theorem exercise_2_2_16_a (h : A ⊆ B) :
     (IsLUB A a → IsLUB B b → a ≤ b) ∧ (IsGLB A a → IsGLB B b → b ≤ a) :=
-  ⟨fun x y => x.2 fun t => y.1 (h t), fun x y => x.2 fun t => y.1 (h t)⟩
+  ⟨fun x y => x.2 fun _ t => y.1 (h t), fun x y => x.2 fun _ t => y.1 (h t)⟩
 
 -- 88:40-41 exercise SeparatedBounds | Separation bounds both sides and orders the exact bounds.
 theorem exercise_2_2_16_b (u : A.Nonempty) (v : B.Nonempty)
@@ -92,10 +92,10 @@ theorem exercise_2_2_16_e (K : Type*) [Field K] [LinearOrder K] [IsStrictOrdered
     have a : (upperBounds X)ᶜ.Nonempty :=
       ⟨x-1,fun e => by have := e hx; linarith⟩
     rcases h _ _ a b (fun z hz y hy => le_of_not_gt fun e =>
-      hz (fun t => (hy t).trans e.le)) (compl_union_self _) with ⟨z,hz,k⟩|e
+      hz (fun _ t => (hy t).trans e.le)) (compl_union_self _) with ⟨z,hz,k⟩|e
     · obtain ⟨w,l,r⟩ : ∃ w ∈ X, z < w := by
         by_contra! e
-        exact hz (fun t => e _ t)
+        exact hz (fun _ t => e _ t)
       obtain ⟨v,m,n⟩ := exists_between r
       exact (m.not_ge (k (show v ∈ (upperBounds X)ᶜ from fun e => n.not_ge (e l)))).elim
     · exact e
@@ -119,7 +119,7 @@ theorem exercise_2_2_17_a (h : IsLUB A a) (k : IsLUB B b) :
     apply h.2
     intro x hx
     rw [le_sub_iff_add_le,add_comm,← le_sub_iff_add_le]
-    exact k.2 fun hy => by linarith [hz (mem_image2_of_mem hx hy)]
+    exact k.2 fun _ hy => by linarith [hz (mem_image2_of_mem hx hy)]
 
 -- 89:5-5 exercise ProductSupremum | A negative singleton reverses the order and defeats the product formula.
 theorem exercise_2_2_17_b :
@@ -137,7 +137,7 @@ theorem exercise_2_2_18 (h : IsGLB A a) : IsLUB ((fun x => -x) '' A) (-a) := by
   · rintro _ ⟨x,hx,rfl⟩
     exact neg_le_neg (h.1 hx)
   · intro b hb
-    have k : -b ≤ a := h.2 fun hx => by linarith [hb (mem_image_of_mem _ hx)]
+    have k : -b ≤ a := h.2 fun _ hx => by linarith [hb (mem_image_of_mem _ hx)]
     linarith
 
 -- 89:8-10 exercise PositiveRoot | Construct the positive root by a real power.

@@ -43,7 +43,7 @@ theorem p084_l58 {a b : ℝ} (h : 0 < a) (g : 0 < b) (n : ℕ) (hn : 2 ≤ n) :
   have t : Real.sqrt a ≤ y := (example_3_3_5 h g).1 n hn
   have p := (Real.sqrt_pos.mpr h).trans_le t
   exact ⟨sub_nonneg.mpr t,sub_le_sub_left ((div_le_iff₀ p).mpr (by
-    nlinarith [Real.sq_sqrt h.le,Real.sqrt_nonneg a])) _,by field_simp; ring⟩
+    nlinarith [Real.sq_sqrt h.le,Real.sqrt_nonneg a])) _,by field_simp⟩
 
 -- 375:31-32 SquareResidualBound
 theorem hint_3_3_14 (x a : ℝ) (h : 1 ≤ a) (g : Real.sqrt a ≤ x) :
@@ -95,7 +95,7 @@ theorem p085_l79_counterexample : eu 1 = 2 := by norm_num [eu]
 theorem p085_l79_corrected (n : ℕ) (hn : 1 ≤ n) :
     2 ≤ eu n ∧ (1 < n → 2 < eu n) ∧ eu n < 3 := by
   have m : MonotoneOn eu (Ici 1) := monotoneOn_nat_Ici_of_le_succ fun n h => (p085_l41 n h).le
-  exact ⟨p085_l79_counterexample.ge.trans (m le_rfl hn hn),fun h =>
+  exact ⟨p085_l79_counterexample.ge.trans (m (Set.mem_Ici.mpr le_rfl) hn hn),fun h =>
     (by norm_num [eu] : 2 < eu 2).trans_le (m (by decide) hn h),
     lt_of_le_of_lt (by simpa [eu,one_div] using (Real.one_add_inv_pow_le_exp (n := n))) Real.exp_one_lt_three⟩
 
@@ -111,7 +111,7 @@ theorem p085_l12 : Real.exp 1 ∈ Ico 2.718281828459045 2.718281828459046 := by
   constructor <;> linarith
 -- 85:83-86 EulerArbitraryPrecision
 theorem p085_l83 (k : ℕ) : ∀ᶠ n in atTop, |eu n-Real.exp 1| < 1/10^k := by
-  simpa [Real.dist_eq] using Metric.tendsto_nhds.mp exercise_3_2_8.1 (1/10^k) (by positivity)
+  simpa [Real.dist_eq, eu] using Metric.tendsto_nhds.mp exercise_3_2_8.1 (1/10^k) (by positivity)
 
 -- 87:12-13 EulerSuccessorPower
 theorem exercise_3_3_13_a : Lim (fun n => (1+1/(n:ℝ))^(n+1)) (Real.exp 1) := by
@@ -126,15 +126,16 @@ theorem exercise_3_3_13_c : Lim (fun n => (1+1/((n:ℝ)+1))^n) (Real.exp 1) := b
   simp only [add_zero,div_one] at t
   apply t.congr'
   filter_upwards with n
-  simp only [definition_3_1_8,Nat.cast_add,Nat.cast_one,pow_succ]
-  exact mul_div_cancel_right₀ _ (by positivity)
+  simp only [Pi.div_apply, definition_3_1_8,Nat.cast_add,Nat.cast_one,pow_succ]
+  exact mul_div_cancel_right₀ _ (by positivity : (1+1/((n:ℝ)+1)) ≠ 0)
 -- 87:16-16 NegativeEulerIncrement
 theorem exercise_3_3_13_d : Lim (fun n => (1-1/(n:ℝ))^n) (1/Real.exp 1) := by
-  simpa [sub_eq_add_neg,Real.exp_neg,one_div] using Real.tendsto_one_add_div_pow_exp (-1)
+  simpa [sub_eq_add_neg,Real.exp_neg,div_eq_mul_inv] using Real.tendsto_one_add_div_pow_exp (-1)
 -- 87:29-29 SmallEulerApproximations
 theorem exercise_3_3_16 : eu 2 = 2.25 ∧ |eu 4-2.441406| < 0.000001 ∧
     |eu 8-2.565785| < 0.000001 ∧ |eu 16-2.637928| < 0.000001 := by norm_num [eu,abs_lt]
 -- 87:31-31 LargeEulerApproximations
+set_option exponentiation.threshold 1001 in
 theorem exercise_3_3_17 : |eu 50-2.691588| < 0.000001 ∧ |eu 100-2.704814| < 0.000001 ∧
     |eu 1000-2.716924| < 0.000001 := by norm_num [eu,abs_lt]
 

@@ -57,7 +57,7 @@ private lemma nestedToSep [Archimedean K] (h : CC K) : definition_2_1_1 K := by
   have next (n : ℕ) : z (n+1) = halfStep (z n) := Function.iterate_succ_apply' _ _ _
   have inv (n : ℕ) : (z n).1 ∈ lowerBounds (upperBounds S) ∧ (z n).2 ∈ upperBounds S := by
     induction n with
-    | zero => exact ⟨fun h => h hx,hy⟩
+    | zero => exact ⟨fun _ h => h hx,hy⟩
     | succ n ih =>
       rw [next]
       dsimp [halfStep]
@@ -66,7 +66,7 @@ private lemma nestedToSep [Archimedean K] (h : CC K) : definition_2_1_1 K := by
       · rename_i e
         refine ⟨?_,ih.2⟩
         intro u hu
-        exact le_of_not_ge fun k => e fun hs => (hu hs).trans k
+        exact le_of_not_ge fun k => e fun _ hs => (hu hs).trans k
   have le (n : ℕ) : (z n).1 ≤ (z n).2 := (inv n).1 (inv n).2
   have sub : Antitone fun n => Icc (z n).1 (z n).2 := by
     apply antitone_nat_of_succ_le

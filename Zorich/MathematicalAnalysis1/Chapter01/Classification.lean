@@ -93,25 +93,25 @@ theorem exercise_1_3_8_a_4 (A B : Type*) :
   refine ⟨⟨fun h => ?_, ?_⟩,⟨fun h => ?_, ?_⟩,⟨fun h => ?_, ?_⟩,⟨fun h => ?_, ?_⟩⟩
   · rcases isEmpty_or_nonempty A with e|⟨a⟩
     · exact .inl e
-    · obtain ⟨p,_⟩ := h a; exact .inr ⟨p.2⟩
+    · obtain ⟨p,_⟩ := h a.some; exact .inr ⟨p.2⟩
   · rintro (e|⟨b⟩) a
     · exact (e.false a).elim
-    · exact ⟨(a,b),rfl⟩
+    · exact ⟨(a,b.some),rfl⟩
   · rcases isEmpty_or_nonempty A with e|⟨a⟩
     · exact .inl e
-    · exact .inr ⟨fun b c => congrArg Prod.snd (@h (a,b) (a,c) rfl)⟩
+    · exact .inr ⟨fun b c => congrArg Prod.snd (@h (a.some,b) (a.some,c) rfl)⟩
   · rintro (e|s) p q h
     · exact (e.false p.1).elim
     · exact Prod.ext h (s.elim _ _)
   · rcases isEmpty_or_nonempty B with e|⟨b⟩
     · exact .inl e
-    · obtain ⟨p,_⟩ := h b; exact .inr ⟨p.1⟩
+    · obtain ⟨p,_⟩ := h b.some; exact .inr ⟨p.1⟩
   · rintro (e|⟨a⟩) b
     · exact (e.false b).elim
-    · exact ⟨(a,b),rfl⟩
+    · exact ⟨(a.some,b),rfl⟩
   · rcases isEmpty_or_nonempty B with e|⟨b⟩
     · exact .inl e
-    · exact .inr ⟨fun a c => congrArg Prod.fst (@h (a,b) (c,b) rfl)⟩
+    · exact .inr ⟨fun a c => congrArg Prod.fst (@h (a,b.some) (c,b.some) rfl)⟩
   · rintro (e|s) p q h
     · exact (e.false p.2).elim
     · exact Prod.ext (s.elim _ _) h
@@ -164,9 +164,9 @@ private theorem pause {S : Type*} [MetricSpace S] {a b : S} (γ : Curve a b)
     (φ : ℝ → ℝ) (hm : Monotone φ) (hc : Continuous φ) (l : φ 0 = 0) (r : φ 1 = 1) :
     ∃ δ : Curve a b, δ.val = γ.val ∘ φ ∧ example_1_3_8 δ = example_1_3_8 γ := by
   have onto : φ '' Icc 0 1 = Icc 0 1 := by
-    rw [hc.continuousOn.image_Icc_of_monotoneOn zero_le_one hm.monotoneOn,l,r]
+    rw [hc.continuousOn.image_Icc_of_monotoneOn zero_le_one (hm.monotoneOn _),l,r]
   have eq : eVariationOn (γ.val ∘ φ) (Icc 0 1) = eVariationOn γ.val (Icc 0 1) := by
-    rw [eVariationOn.comp_eq_of_monotoneOn _ _ hm.monotoneOn,onto]
+    rw [eVariationOn.comp_eq_of_monotoneOn _ _ (hm.monotoneOn _),onto]
   obtain ⟨c,d,e,h,lo,hi⟩ := γ.property
   have maps : MapsTo φ (Icc 0 1) (Icc 0 1) := fun x hx => by
     have hy : φ x ∈ φ '' Icc 0 1 := ⟨x,hx,rfl⟩

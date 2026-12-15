@@ -11,7 +11,7 @@ def val (A : Number) := sSup (lowers A)
 def brackets (I : Q) (x : ℝ) := (I.fst : ℝ) ≤ x ∧ x ≤ (I.snd : ℝ)
 lemma inside (h : I ∈ A.boxes) : brackets I (val A) := by
   have u : (I.snd : ℝ) ∈ upperBounds (lowers A) := by
-    rintro _ ⟨J,j,rfl⟩; exact_mod_cast cross (A.valid.2 J j I h)
+    rintro _ ⟨J,j,rfl⟩; change (J.fst : ℝ) ≤ I.snd; exact_mod_cast cross (A.valid.2 J j I h)
   exact ⟨le_csSup ⟨_,u⟩ ⟨I,h,rfl⟩,csSup_le ⟨_,I,h,rfl⟩ u⟩
 lemma small (A : Number) {e : ℝ} (h : 0 < e) :
     ∃ I ∈ A.boxes, (I.snd : ℝ) - I.fst < e := by

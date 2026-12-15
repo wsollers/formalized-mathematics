@@ -37,7 +37,7 @@ theorem invSmall {x : ℝ} (h : 0 < x) : ∃ n, invIdx n < x := by
     (show (n:ℝ) ≤ idx n by unfold idx; linarith)) e⟩
 
 theorem p331_l57 : definition_11_2_1 (Ici 1) (fun _ : Unit => Ioi 0) :=
-  ⟨fun _ => isOpen_Ioi,fun _ h => mem_iUnion.mpr ⟨(),zero_lt_one.trans_le h⟩⟩
+  ⟨fun _ => isOpen_Ioi,fun _ h => mem_iUnion.mpr ⟨(),mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp h))⟩⟩
 
 theorem p331_l59 : definition_11_2_1 (Ici 1) (fun n => around (idx n)) := by
   refine ⟨fun _ => isOpen_Ioo,fun x h => mem_iUnion.mpr ?_⟩
@@ -97,7 +97,7 @@ theorem example_11_2_3_a (h : K.Finite) : IsCompact K := h.isCompact
 theorem p332_l32 {V : ℕ → Set ℝ} (m : Monotone V) {s : Finset ℕ} (hs : s.Nonempty) :
     (⋃ i ∈ s, V i) = V (s.max' hs) := by
   exact Subset.antisymm (iUnion₂_subset fun _ hi => m (Finset.le_max' _ _ hi))
-    (subset_iUnion₂ _ (Finset.max'_mem _ hs))
+    (fun _ hx => mem_iUnion₂.mpr ⟨_, Finset.max'_mem _ hs, hx⟩)
 
 theorem escaping {V : ℕ → Set ℝ} (o : ∀ n, IsOpen (V n)) (m : Monotone V)
     (c : ∀ x ∈ K, ∃ n, x ∈ V n) (p : ∀ n, ∃ x ∈ K, x ∉ V n) : Misses K V := by

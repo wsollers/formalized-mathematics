@@ -65,8 +65,19 @@ set_option maxHeartbeats 2000000 in
 theorem examples_11_1_12_valid :
     Part (Icc 1 8) {{1},Ioo 1 3,Ico 3 5,{5},Ioc 5 8,∅} ∧
     Part (Icc 1 8) {{1},Ioo 1 3,Ico 3 5,{5},Ioc 5 8} := by
-  constructor <;> apply Part.flat boxCC <;>
-    simp [boxPt,boxOO,boxCO,boxOC,boxEmpty] <;> grind
+  constructor <;> apply Part.flat boxCC
+  · simp [boxPt,boxOO,boxCO,boxOC,boxEmpty]
+  · simp
+    grind
+  · intro J j K k x hx hk
+    simp only [Finset.mem_insert, Finset.mem_singleton] at j k
+    rcases j with (rfl | rfl | rfl | rfl | rfl | rfl) <;> rcases k with (rfl | rfl | rfl | rfl | rfl | rfl) <;> first | rfl | simp_all <;> linarith
+  · simp [boxPt,boxOO,boxCO,boxOC,boxEmpty]
+  · simp
+    grind
+  · intro J j K k x hx hk
+    simp only [Finset.mem_insert, Finset.mem_singleton] at j k
+    rcases j with (rfl | rfl | rfl | rfl | rfl) <;> rcases k with (rfl | rfl | rfl | rfl | rfl) <;> first | rfl | simp_all <;> linarith
 abbrev OptionalEmptyCell := examples_11_1_12_valid
 
 theorem examples_11_1_12_invalid :
@@ -103,7 +114,7 @@ theorem example_11_1_15_no_finest (p : Part (Icc 1 4) P) :
       have a := e m
       have b := e n
       simp at k; rcases k with rfl|rfl
-      · exact (lt_irrefl _ b.2).elim
+      · exact (lt_irrefl v (show v < v from b.2)).elim
       exact a.2
     exact le_antisymm (t y x hy hx) (t x y hx hy)
   have z := theorem_11_1_13 p rfl

@@ -52,7 +52,7 @@ theorem formula_2_1 : |x+y-(a+b)| ≤ |x-a|+|y-b| := by
   exact abs_add_le _ _
 
 -- 81:9-10 proposition AbsoluteProduct | (2.2) retain the mixed second-order term.
-theorem formula_2_2 : |x*y-a*b| ≤ |a|*|y-b| + |b|*|x-a| + |x-a|*|y-b| := by
+theorem formula_2_2 : |x*y-a*b| ≤ |a| * |y-b| + |b| * |x-a| + |x-a| * |y-b| := by
   rw [show x*y-a*b = (a*(y-b)+b*(x-a))+(x-a)*(y-b) by ring]
   refine (abs_add_le _ _).trans ?_
   rw [abs_mul (x-a)]
@@ -60,7 +60,7 @@ theorem formula_2_2 : |x*y-a*b| ≤ |a|*|y-b| + |b|*|x-a| + |x-a|*|y-b| := by
 
 -- 81:11-79 proposition AbsoluteQuotient | (2.3) use the reverse triangle inequality for the true divisor.
 theorem formula_2_3 (hy : y ≠ 0) (hb : b ≠ 0) (h : |y-b|/|b| < 1) :
-    |x/y-a/b| ≤ (|a|*|y-b|+|b|*|x-a|)/b^2 * (1/(1-|y-b|/|b|)) := by
+    |x/y-a/b| ≤ (|a| * |y-b|+|b| * |x-a|)/b^2 * (1/(1-|y-b|/|b|)) := by
   have p := abs_pos.mpr hb
   have q : 0 < |b|-|y-b| := sub_pos.mpr ((div_lt_one p).mp h)
   have k : |b|-|y-b| ≤ |y| := by
@@ -69,7 +69,7 @@ theorem formula_2_3 (hy : y ≠ 0) (hb : b ≠ 0) (h : |y-b|/|b| < 1) :
     linarith
   rw [div_sub_div _ _ hy hb,abs_div,abs_mul, ← sq_abs b]
   calc
-    _ ≤ (|a|*|y-b|+|b|*|x-a|)/((|b|-|y-b|)*|b|) := by
+    _ ≤ (|a| * |y-b|+|b| * |x-a|)/((|b|-|y-b|)*|b|) := by
       refine div_le_div₀ (by positivity) ?_ (mul_pos q p) (mul_le_mul_of_nonneg_right k p.le)
       rw [show x*b-y*a = -(a*(y-b))+b*(x-a) by ring]
       simpa only [abs_neg,abs_mul] using abs_add_le (-(a*(y-b))) (b*(x-a))
@@ -130,7 +130,7 @@ theorem p082_l36 (h : |x-20| ≤ 0.5) :
     |x/100-0.2|/0.2 ≤ 0.025 ∧ 100*(|x/100-0.2|/0.2) ≤ 2.5 := by
   rw [abs_le] at h
   have k : |x/100-0.2| ≤ 0.005 := by rw [abs_le]; constructor <;> linarith
-  exact ⟨by rw [abs_le]; constructor <;> linarith,k,by linarith,by linarith⟩
+  exact ⟨by rw [abs_le]; constructor <;> linarith,k,by norm_num1 at *; linarith,by norm_num1 at *; linarith⟩
 
 abbrev MeasurementErrors := @definition_2_2_9
 abbrev ErrorInterval := @p080_l22

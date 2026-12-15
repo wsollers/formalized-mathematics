@@ -20,17 +20,21 @@ theorem p081_l03 : (definition_3_3_1_a u ↔ ∀ n ≥ 1, u n ≤ u (n+1)) ∧
   ⟨⟨fun h n hn => h hn (by show 1 ≤ n+1; omega) (Nat.le_succ _),monotoneOn_nat_Ici_of_le_succ⟩,
    ⟨fun h n hn => h hn (by show 1 ≤ n+1; omega) (Nat.le_succ _),antitoneOn_nat_Ici_of_succ_le⟩⟩
 
-def stair (n : ℕ) := Nat.find (show ∃ k : ℕ, n ≤ k*(k+1)/2 from ⟨2*n,by
+private theorem exists_triangular_bound (n : ℕ) : ∃ k : ℕ, n ≤ k*(k+1)/2 := by
+  refine ⟨2*n, ?_⟩
   have : 2*n ≤ 2*n*(2*n+1) := by nlinarith
-  omega⟩)
+  omega
+
+def stair (n : ℕ) := Nat.find (exists_triangular_bound n)
 
 -- 81:11-18 IncreasingExamples
 theorem p081_l11 (ha : 1 < a) : definition_3_3_1_a (fun n => n) ∧ Monotone stair ∧
     (∀ n k, stair n ≤ k ↔ n ≤ k*(k+1)/2) ∧ definition_3_3_1_a (fun n => a^n) := by
   have e (n k : ℕ) : stair n ≤ k ↔ n ≤ k*(k+1)/2 := by
-    unfold stair
-    refine ⟨fun h => (Nat.find_spec _).trans (Nat.div_le_div_right (by gcongr)),Nat.find_min' _⟩
-  exact ⟨fun _ _ _ _ h => by exact_mod_cast h,fun i j h => (e _ _).mpr
+    have lower : n ≤ stair n * (stair n+1)/2 := Nat.find_spec (exists_triangular_bound n)
+    refine ⟨fun h => lower.trans (Nat.div_le_div_right (by gcongr)), ?_⟩
+    exact fun hk => Nat.find_min' (exists_triangular_bound n) hk
+  exact ⟨fun i _ j _ h => Nat.cast_le.mpr h,fun i j h => (e _ _).mpr
     (h.trans ((e j _).mp le_rfl)),e,fun _ _ _ _ h => pow_le_pow_right₀ ha.le h⟩
 
 -- 81:22-25 DecreasingExamples
@@ -99,8 +103,8 @@ theorem example_3_3_3_a : let x : SeqR := fun n => 1/Real.sqrt n
 theorem exercise_3_3_8 (p : definition_3_3_1_a u) (q : definition_3_3_1_b v)
     (e : ∀ n ≥ 1, u n ≤ v n) :
     ∃ a b, Lim u a ∧ Lim v b ∧ a ≤ b ∧ ∀ n ≥ 1, a ∈ Icc (u n) (v n) := by
-  have t := incLim p (a := v 1) (fun n hn => (e n hn).trans (q le_rfl hn hn))
-  have s := decLim q (a := u 1) (fun n hn => (p le_rfl hn hn).trans (e n hn))
+  have t := incLim p (a := v 1) (fun n hn => (e n hn).trans (q (mem_Ici.mpr le_rfl) hn hn))
+  have s := decLim q (a := u 1) (fun n hn => (p (mem_Ici.mpr le_rfl) hn hn).trans (e n hn))
   refine ⟨_,_,t,s,theorem_3_2_5 t s e,fun n hn => ⟨ge_of_tendsto t ?_,le_of_tendsto t ?_⟩⟩
   · filter_upwards [eventually_ge_atTop n] with k hk using p hn (hn.trans hk) hk
   · filter_upwards [eventually_ge_atTop n] with k hk using (e k (hn.trans hk)).trans (q hn (hn.trans hk) hk)
@@ -108,7 +112,7 @@ theorem exercise_3_3_8 (p : definition_3_3_1_a u) (q : definition_3_3_1_b v)
 theorem exercise_3_3_9 {A : Set ℝ} (h : A.Infinite) (g : BddAbove A) :
     ∃ u : SeqR, definition_3_3_1_a u ∧ (∀ n ≥ 1, u n ∈ A) ∧ Lim u (sSup A) := by
   obtain ⟨x,m,_,t,p⟩ := (isLUB_csSup h.nonempty g).exists_seq_monotone_tendsto h.nonempty
-  exact ⟨x,m.monotoneOn,fun n _ => p n,t⟩
+  exact ⟨x,m.monotoneOn _,fun n _ => p n,t⟩
 
 abbrev upper (u : SeqR) (n : ℕ) := sSup (u '' Ici n)
 abbrev lower (u : SeqR) (n : ℕ) := sInf (u '' Ici n)
@@ -124,13 +128,13 @@ theorem exercise_3_3_10 (g : definition_3_2_1 u) :
     rintro _ ⟨j,hj,rfl⟩; exact (abs_le.mp (k _ (h.trans hj))).1
   have r (n : ℕ) (h : 1 ≤ n) : M ∈ upperBounds (u '' Ici n) := by
     rintro _ ⟨j,hj,rfl⟩; exact (abs_le.mp (k _ (h.trans hj))).2
-  have ne (n : ℕ) : (u '' Ici n).Nonempty := ⟨_,n,le_rfl,rfl⟩
+  have ne (n : ℕ) : (u '' Ici n).Nonempty := ⟨_,n,mem_Ici.mpr le_rfl,rfl⟩
   have p : definition_3_3_1_b (upper u) := fun i hi j _ e =>
     csSup_le_csSup ⟨M,r i hi⟩ (ne j) (image_mono (Ici_subset_Ici.mpr e))
   have q : definition_3_3_1_a (lower u) := fun i hi j _ e =>
     csInf_le_csInf ⟨-M,l i hi⟩ (ne j) (image_mono (Ici_subset_Ici.mpr e))
   have s (n : ℕ) (h : 1 ≤ n) : lower u n ≤ u n ∧ u n ≤ upper u n :=
-    ⟨csInf_le ⟨_,l n h⟩ ⟨n,le_rfl,rfl⟩,le_csSup ⟨_,r n h⟩ ⟨n,le_rfl,rfl⟩⟩
+    ⟨csInf_le ⟨_,l n h⟩ ⟨n,mem_Ici.mpr le_rfl,rfl⟩,le_csSup ⟨_,r n h⟩ ⟨n,mem_Ici.mpr le_rfl,rfl⟩⟩
   exact ⟨p,q,s,⟨_,decLim p fun n hn => (abs_le.mp (k n hn)).1.trans (s n hn).2⟩,
     ⟨_,incLim q fun n hn => (s n hn).1.trans (abs_le.mp (k n hn)).2⟩,
     fun _ a b => theorem_3_2_7 b a s⟩

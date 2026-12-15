@@ -99,7 +99,7 @@ theorem exercise_1_7_7 (X : Number) (I : Q) : (I ∈ X.boxes → X ∈ liftQ I) 
   refine ⟨fun i => memberBounds i,(p058_l13 X I).2.1,box 0 1 (by norm_num),?_,?_⟩
   · simp [memR,liftQ,box,realLe]
   · intro k; have t : box 0 1 (by norm_num) = pt 0 := k
-    have e := congrArg NonemptyInterval.snd t
+    have e := congrArg (fun I : Q => I.snd) t
     norm_num [box,pt,NonemptyInterval.pure] at e
 abbrev exercise_1_8_1 := @proposition_1_8_4
 abbrev exercise_1_8_2 := @corollary_1_8_6

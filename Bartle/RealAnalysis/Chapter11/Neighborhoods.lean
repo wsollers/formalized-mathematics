@@ -58,7 +58,6 @@ theorem example_11_1_3_c (a b : ℝ) : IsOpen (Ioo a b) ∧ IsOpen (Iio b) ∧
       0 < r ∧ Ioo (x-r) (x+r) ⊆ Ioo a b := by
   refine ⟨isOpen_Ioo,isOpen_Iio,isOpen_Ioi,fun x h =>
     ⟨lt_min (sub_pos.mpr h.1) (sub_pos.mpr h.2),fun y hy => ?_⟩⟩
-  dsimp at hy
   exact ⟨by linarith [hy.1,min_le_left (x-a) (b-x)],by linarith [hy.2,min_le_right (x-a) (b-x)]⟩
 
 theorem example_11_1_3_d : ¬ IsOpen (Icc (0 : ℝ) 1) ∧

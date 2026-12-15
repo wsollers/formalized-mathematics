@@ -140,7 +140,7 @@ abbrev SuccessorInjective := axiom_2_4
 
 theorem p035_l34 (n m : ℕ) :
     (n ≠ m → n.succ ≠ m.succ) ∧ (n.succ = m.succ ↔ n = m) :=
-  ⟨fun hn he => hn (axiom_2_4 he), axiom_2_4, congrArg Nat.succ⟩
+  ⟨fun hn he => hn (axiom_2_4 he), (fun h => axiom_2_4 h), congrArg Nat.succ⟩
 
 abbrev SuccessorReflectsAndPreservesEquality := p035_l34
 
@@ -182,7 +182,8 @@ theorem example_2_1_9 :
       ¬ p036_l27 (0, false) HalfGridStep := by
   refine ⟨fun x e => axiom_2_3 x.1 (congrArg Prod.fst e), ?_, ?_⟩
   · intro x y h
-    exact Prod.ext (axiom_2_4 (congrArg Prod.fst h)) (congrArg Prod.snd h)
+    have hs := congrArg Prod.snd h
+    exact Prod.ext (axiom_2_4 (congrArg Prod.fst h)) hs
   · intro h
     have ht : true = false := h (fun x => x.2 = false) rfl (fun _ ih => ih) (0, true)
     cases ht

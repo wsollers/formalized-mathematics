@@ -107,7 +107,8 @@ theorem Has.pair (h : Has α I f t) (p : Part I {J,K}) (d : Disjoint J K)
   by_cases a : J = K
   · subst K; rw [disjoint_self] at d; subst J
     have z := l.unique (Has.small l.pos subsingleton_empty f)
-    simpa [l.low,r.low,z] using h.sum p
+    rw [z, zero_add, ← r.low]
+    simpa using h.sum p
   simpa [a,l.low,r.low] using h.sum p
 
 theorem Has.join (h : Has α J f t) (k : Has α K f u) (i : Box I) (w : PositiveOn α I)

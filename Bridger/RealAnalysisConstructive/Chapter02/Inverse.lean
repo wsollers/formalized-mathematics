@@ -146,8 +146,8 @@ lemma assemble {C D : ℝ} (s : ∀ z ∈ Icc C D, ∃ x ∈ Icc A B, f x = z) :
   classical
   choose x hx using (fun z : Icc C D => s z z.property)
   refine ⟨fun z => if h : z ∈ Icc C D then x ⟨z,h⟩ else A,?_,?_⟩
-  · intro z h; rw [dif_pos h]; exact (hx ⟨z,h⟩).1
-  · intro z h; rw [dif_pos h]; exact (hx ⟨z,h⟩).2
+  · intro z h; dsimp only; rw [dif_pos h]; exact (hx ⟨z,h⟩).1
+  · intro z h; dsimp only; rw [dif_pos h]; exact (hx ⟨z,h⟩).2
 
 lemma inverseBounds {C D : ℝ} (h : Bi f A B L K) (s : SectionOn f g A B C D) :
     Bi g C D K⁻¹ L⁻¹ := by
@@ -208,11 +208,11 @@ theorem exercise_2_2_9 (o : A ≤ B) (k : K < 0) (l : L ≤ K)
   refine ⟨h,fun x => g (-x),⟨fun _ i => s.1 (aux i),?_⟩,?_,?_⟩
   · intro x i; exact neg_injective (s.2 (aux i))
   · intro x y a b c
-    have e := t.lo (neg_le_neg c) (neg_le_neg b) (neg_le_neg a)
-    rw [inv_neg] at e; linarith
-  · intro x y a b c
     have e := t.hi (neg_le_neg c) (neg_le_neg b) (neg_le_neg a)
-    rw [inv_neg] at e; linarith
+    rw [inv_neg] at e; dsimp only; linarith
+  · intro x y a b c
+    have e := t.lo (neg_le_neg c) (neg_le_neg b) (neg_le_neg a)
+    rw [inv_neg] at e; dsimp only; linarith
 
 theorem theorem_2_2_4 (o : A ≤ B) (k : K < 0) (l : L ≤ K)
     (u : Lower f A B L) (v : Upper f A B K) :

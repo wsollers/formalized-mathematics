@@ -98,7 +98,7 @@ theorem exercise_3_4_13 (k n : ℕ) (hn : 0 < n) :
       calc
         _ = (-1:ℝ)^(2*(n/2)) := by congr 1; omega
         _ = _ := by norm_num [pow_mul]
-    simp [e,t,not_le.mpr (by positivity : 0 < 1/(n:ℝ))]
+    simp [e,t,hn.ne',not_le.mpr (by positivity : 0 < 1/(n:ℝ))]
 
 -- 376:8-8 OddEnumerationFailsAtSix
 theorem hint_3_4_13_counterexample : signed 11 ∉ Icc (-(1/(2:ℝ)^4)) 0 := by
@@ -110,6 +110,7 @@ theorem hint_3_4_13_corrected (k i : ℕ) :
     ¬ often signed (-(1/(2:ℝ)^k)) (-(1/(2:ℝ)^(k+1))) ∧
     ∃! j, IsLeast {n | i < n ∧ signed n ∈ Icc (-(1/(2:ℝ)^k)) 0} j ∧
       j = 2*(max (i+1) (2^k)/2)+1 := by
+  have powNonneg := Nat.zero_le (2^k)
   refine ⟨?_,?_,?_⟩
   · intro N
     refine ⟨2*(N+2^(k+1))+1,by omega,?_⟩

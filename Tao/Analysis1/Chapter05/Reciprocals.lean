@@ -44,8 +44,9 @@ theorem p124_l23 : nines 0 = 0 ∧ (¬∃ q : ℚ, nines 0 * q = 1) ∧
     intro e he
     obtain ⟨N,H⟩ := AllNinesApproachOne.2 e he
     exact ⟨he,N,fun n hn => (H n hn).2⟩
-  refine ⟨by norm_num [nines], by simp [nines],(TransferCauchy _ _ E).mpr (unpack _),?_⟩
-  exact ((SameClass _ (fixed 1)).mpr E).trans Real.mk_one
+  have hc := (TransferCauchy nines (fixed 1) E).mpr (unpack (fixed 1))
+  refine ⟨by norm_num [nines], by simp [nines], hc, ?_⟩
+  exact ((SameClass (pack nines hc) (fixed 1)).mpr E).trans Real.mk_one
 
 abbrev ZeroTermAtOne := p124_l23
 
@@ -88,7 +89,7 @@ theorem p125_l12 (a : Rep) (h : FormalLimit a ≠ 0) :
     fun E => h (((SameClass a 0).mpr E).trans Real.mk_zero)
   unfold Equivalent definition_5_2_6 at ne
   obtain ⟨e,k⟩ := not_forall.mp ne
-  obtain ⟨p,bad⟩ := not_imp.mp k
+  obtain ⟨p,bad⟩ := Classical.not_imp.mp k
   obtain ⟨N,H⟩ := (unpack a _ (half_pos p)).2
   have large : ∃ m ≥ N, e < |a m| := by
     by_contra! small
@@ -186,7 +187,8 @@ abbrev ReciprocalIndependent := lemma_5_3_17
 theorem p127_l20 (x : ℝ) (hx : x ≠ 0) :
     x * RealReciprocal x hx = 1 ∧ RealReciprocal x hx * x = 1 ∧ RealReciprocal x hx = x⁻¹ := by
   have h := InverseProduct _ (SeparatedRepresentative x hx).choose_spec.1
-  rw [(SeparatedRepresentative x hx).choose_spec.2] at h
+  change RealReciprocal x hx * _ = 1 ∧ _ * RealReciprocal x hx = 1 at h
+  simp only [(SeparatedRepresentative x hx).choose_spec.2] at h
   refine ⟨h.2,h.1,?_⟩
   apply mul_left_cancel₀ hx
   exact h.2.trans (mul_inv_cancel₀ hx).symm

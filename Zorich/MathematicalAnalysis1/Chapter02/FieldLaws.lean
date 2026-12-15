@@ -59,8 +59,8 @@ theorem p059_l07 (x y z : ℝ) :
 theorem completeness_2_1 : definition_2_1_1 ℝ := by
   intro X Y hx hy h
   obtain ⟨y, hy⟩ := hy
-  have b : BddAbove X := ⟨y, fun hx => h _ hx y hy⟩
-  exact ⟨sSup X, fun hx => le_csSup b hx, fun hz => csSup_le hx fun hw => h _ hw _ hz⟩
+  have b : BddAbove X := ⟨y, fun _ hx => h _ hx y hy⟩
+  exact ⟨sSup X, fun _ hx => le_csSup b hx, fun _ hz => csSup_le hx fun _ hw => h _ hw _ hz⟩
 
 -- 59:36-60:11 definition RealIsomorphism | Arithmetic and order preserving equivalence of two models.
 abbrev p059_l36 (K L : Type*) [Field K] [LinearOrder K] [Field L] [LinearOrder L] :=

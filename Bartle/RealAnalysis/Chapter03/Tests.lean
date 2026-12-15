@@ -17,8 +17,9 @@ theorem exercise_3_2_17 (p : ∀ n ≥ 1, 0 < u n) (h : Lim (ratio u) a) (e : 1 
   have inv : Lim (fun n => 1/u n) 0 := by
     refine theorem_3_2_11 (a := 1/a) (fun n hn => one_div_pos.mpr (p n hn)) ?_
       ((div_lt_one pa).mpr e)
-    simpa [ratio,div_eq_mul_inv,mul_comm] using
-      (tendsto_const_nhds (x := (1:ℝ))).div h pa.ne'
+    apply ((tendsto_const_nhds (x := (1:ℝ))).div h pa.ne').congr'
+    filter_upwards with n
+    simp [ratio, Pi.div_apply, div_eq_mul_inv, mul_comm]
   have g : ¬ definition_3_2_1 u := by
     rintro ⟨M,hM,k⟩
     obtain ⟨n,hn,t⟩ := ((eventually_ge_atTop 1).and
@@ -38,7 +39,7 @@ theorem exercise_3_2_15_b (h : 1 < b) : let x : SeqR := fun n => b^n/2^n
   have p : ∀ n ≥ 1, 0 < x n := by intros; unfold x; positivity
   have r : Lim (ratio x) (b/2) := by simpa [x,div_pow] using geometricRatio (by positivity : 0 < b/2)
   exact ⟨r,fun e => theorem_3_2_11 p r (by linarith),
-    fun e => by simp [x,e,Lim]; exact tendsto_const_nhds,
+    fun e => by simp [x,e,Lim],
     fun e => (exercise_3_2_17 p r (by linarith)).2⟩
 -- 79:96-96 IndexOverPowerRatio
 theorem exercise_3_2_15_c (h : 1 < b) : Lim (ratio (fun n => (n:ℝ)/b^n)) (1/b) ∧
@@ -69,11 +70,11 @@ theorem exercise_3_2_18_b (h : 1 < b) : p066_l32 (fun n => b^n/(n:ℝ)^2) := by
   apply escapes
   have t := tendsto_pow_const_div_const_pow_of_one_lt 2 h
   have g := tendsto_nhdsWithin_iff.mpr ⟨t,show ∀ᶠ n : ℕ in atTop, (n:ℝ)^2/b^n ∈ Set.Ioi 0 by
-    filter_upwards [eventually_gt_atTop 0] with n hn; exact show 0 < _ by positivity⟩
+    filter_upwards [eventually_gt_atTop 0] with n hn; exact Set.mem_Ioi.mpr (by positivity)⟩
   simpa [Function.comp_def] using tendsto_inv_nhdsGT_zero.comp g
 -- 80:12-12 ExponentialOverFactorial
 theorem exercise_3_2_18_c (b : ℝ) (_ : 1 < b) : Lim (fun n => b^n/n.factorial) 0 :=
-  tendsto_pow_div_factorial_atTop b
+  FloorSemiring.tendsto_pow_div_factorial_atTop b
 -- 80:12-12 FactorialOverSelfPower
 theorem exercise_3_2_18_d : Lim (fun n => n.factorial/(n:ℝ)^n) 0 := tendsto_factorial_div_pow_self_atTop
 

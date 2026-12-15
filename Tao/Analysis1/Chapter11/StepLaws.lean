@@ -15,12 +15,18 @@ theorem example_11_2_4 :
     Part (Icc 1 6) coarseSix ∧ Flat coarseSix fourSteps ∧
     Part (Icc 1 6) fineSix ∧ Flat fineSix fourSteps := by
   have u : Flat coarseSix fourSteps := by
-    simp only [Flat,definition_11_2_3,coarseSix,Finset.forall_mem_insert,Finset.forall_mem_singleton]
+    simp only [Flat,definition_11_2_3,coarseSix,Finset.forall_mem_insert,Finset.mem_singleton, forall_eq]
     exact ⟨⟨7,fun _ m => if_pos m.2⟩,⟨4,by norm_num [fourSteps]⟩,
       ⟨5,fun _ m => by simp [fourSteps,m.1.not_gt,m.1.ne',m.2]⟩,⟨2,by norm_num [fourSteps]⟩⟩
   refine ⟨?_,u,?_,lemma_11_2_7 u ?_⟩
   · apply Part.flat boxCC <;> simp [coarseSix,boxCO,boxOO,boxPt] <;> grind
-  · apply Part.flat boxCC <;> simp [fineSix,boxCO,boxOO,boxPt,boxEmpty] <;> grind
+  · apply Part.flat boxCC
+    · simp [fineSix,boxCO,boxOO,boxPt,boxEmpty]
+    · simp [fineSix]; grind
+    · intro J j K k x hx hk
+      simp only [fineSix,Finset.mem_insert,Finset.mem_singleton] at j k
+      rcases j with (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;>
+        rcases k with (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> first | rfl | simp_all <;> linarith
   simp [Finer,definition_11_1_14,fineSix,coarseSix,subset_def]; grind
 abbrev FourValuesTwoPartitions := example_11_2_4
 
@@ -42,7 +48,7 @@ theorem example_11_2_12 :
   have a : ∀ x ∈ Ico 1 3, threeSteps x = 2 := by simp [threeSteps]; grind
   have b : ∀ x ∈ Ioc 3 4, threeSteps x = 6 := by simp [threeSteps]; grind
   have u : Flat coarseFour threeSteps := by
-    simp only [Flat,definition_11_2_3,coarseFour,Finset.forall_mem_insert,Finset.forall_mem_singleton]
+    simp only [Flat,definition_11_2_3,coarseFour,Finset.forall_mem_insert,Finset.mem_singleton, forall_eq]
     exact ⟨⟨2,a⟩,⟨4,by simp [threeSteps]⟩,⟨6,b⟩⟩
   have v : Flat fineFour threeSteps := lemma_11_2_7 u (by
     simp [Finer,definition_11_1_14,coarseFour,fineFour,subset_def]; grind)
@@ -121,6 +127,6 @@ abbrev exercise_11_2_4 (h : PC I f) (k : PC I g) :=
   exercise_11_8_3 (positiveId I) h k
 abbrev AllStepLaws := @exercise_11_2_4
 abbrev exercise_11_2_4_hint := @theorem_11_2_16_e
-abbrev StepComparisonByDifference := exercise_11_2_4_hint
+abbrev StepComparisonByDifference := @exercise_11_2_4_hint
 
 end Tao.Analysis1.Chapter11

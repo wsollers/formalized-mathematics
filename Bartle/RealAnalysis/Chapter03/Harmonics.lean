@@ -26,7 +26,7 @@ def blockH (n : ℕ) := p082_l26 (2*n)-p082_l26 n
 theorem exercise_3_3_11_sum (n : ℕ) : blockH n =
     ∑ i ∈ range n, 1/((n:ℝ)+i+1) := by
   simp only [blockH,p082_l26,harmonic,two_mul,sum_range_add,Rat.cast_add,Rat.cast_sum,
-    Rat.cast_inv,Rat.cast_natCast,Nat.cast_add,Nat.cast_one,one_div,add_sub_cancel_left]
+    Rat.cast_inv,Rat.cast_one,Rat.cast_natCast,Nat.cast_add,Nat.cast_one,one_div,add_sub_cancel_left]
 
 -- 82:35-50 HarmonicBlockLower
 theorem p082_l35 (n : ℕ) (hn : 1 ≤ n) : 1/2 ≤ blockH n := by
@@ -42,7 +42,7 @@ theorem p082_l37_corrected (n : ℕ) : 1+(n:ℝ)/2 ≤ p082_l26 (2^n) := by
   induction n with
   | zero => norm_num [p082_l26,harmonic]
   | succ n ih =>
-    have h := p082_l35 (2^n) (by positivity)
+    have h := p082_l35 (2^n) (Nat.one_le_pow _ _ (by decide))
     unfold blockH at h
     rw [pow_succ',Nat.cast_add,Nat.cast_one]
     linarith
@@ -56,7 +56,7 @@ theorem hint_3_3_11_corrected (n : ℕ) : blockH n ≤ (n:ℝ)/(n+1) ∧ (n:ℝ)
   calc
     _ ≤ ∑ _i ∈ range n, 1/((n:ℝ)+1) := sum_le_sum fun i _ =>
       one_div_le_one_div_of_le (by positivity) (by linarith [Nat.cast_nonneg (α := ℝ) i])
-    _ = _ := by simp [mul_div_assoc]
+    _ = _ := by simp [div_eq_mul_inv]
 -- 375:28-29 FirstBlockEquality
 theorem hint_3_3_11_counterexample : blockH 1 = 1/2 := by norm_num [exercise_3_3_11_sum]
 -- 87:3-7 HarmonicBlockLimit
@@ -73,7 +73,7 @@ theorem exercise_3_3_11 : definition_3_3_1_a blockH ∧ Lim blockH (Real.log 2) 
     linarith
   refine ⟨m,?_⟩
   have h := Real.tendsto_harmonic_sub_log
-  have g := ((h.comp (show StrictMono (fun n : ℕ => 2*n) from fun _ _ e => by omega).tendsto_atTop).sub h).add_const
+  have g := ((h.comp (show StrictMono (fun n : ℕ => 2*n) from fun _ _ e => by dsimp only; omega).tendsto_atTop).sub h).add_const
     (Real.log 2)
   rw [sub_self,zero_add] at g
   apply g.congr'
@@ -95,7 +95,11 @@ theorem p082_l54_counterexample : 50 < p082_l26 (4*10^21) ∧
     rw [← Real.exp_nat_mul] at r
     norm_num at r ⊢
     linarith
-  exact ⟨by unfold p082_l26; linarith,by norm_num,by norm_num⟩
+  refine ⟨?_, by norm_num, by norm_num⟩
+  calc
+    (50 : ℝ) = 1/2 + 99/2 := by norm_num
+    _ < 1/2 + Real.log (((4*10^21:ℕ):ℝ)+1) := add_lt_add_right ((div_lt_iff₀ (by norm_num)).mpr l) _
+    _ < _ := lt_sub_iff_add_lt.mp g
 -- 82:54-59 ConditionalMachineTimes
 theorem p082_l54_corrected :
     (400000000*31536000*400000 : ℕ) < 52*10^20 ∧ (10^12*31536000*164 : ℕ) < 52*10^20 := by
@@ -120,10 +124,10 @@ theorem exercise_3_3_12 :
     | succ n hn ih =>
       have g : (1:ℝ) ≤ n := by exact_mod_cast hn
       obtain ⟨l,r⟩ := hint_3_3_12 (n+1) (by linarith)
-      rw [add_sub_cancel_right] at r
+      rw [add_sub_cancel_right] at r l
       have t : x (n+1) = x n + 1/((n:ℝ)+1)^2 := sum_range_succ _ _
       push_cast; linarith
-  have t := incLim (k := 1) m.monotone.monotoneOn (a := 2) fun n hn =>
+  have t := incLim (k := 1) (m.monotone.monotoneOn _) (a := 2) fun n hn =>
     (p n hn).trans (sub_le_self _ (by positivity))
   exact ⟨m,p,theorem_3_2_2 t,_,t⟩
 

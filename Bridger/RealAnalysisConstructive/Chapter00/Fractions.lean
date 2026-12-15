@@ -137,8 +137,7 @@ theorem p021_l34 :
     (∀ z : ℤ, (Fraction.mk z 1 one_ne_zero).val = z) ∧
     Function.Injective (fun z : ℤ => (z : ℚ)) := by
   refine ⟨fun z => by simp [Fraction.val], ?_⟩
-  intro a b h
-  exact_mod_cast h
+  exact Int.cast_injective
 
 abbrev IntegerEmbedding := p021_l34
 

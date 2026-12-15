@@ -1,3 +1,4 @@
+import Mathlib.Data.Set.Finite.Lattice
 import Tao.Analysis1.Chapter11.StepLaws
 import Mathlib.Data.EReal.Basic
 
@@ -49,7 +50,7 @@ theorem PC.bound (h : PC I f) : Bound I f := by
   refine ⟨M,fun x m => ?_⟩
   obtain ⟨J,j,k⟩ := p.cover _ m
   obtain ⟨c,e⟩ := v J j
-  exact t ⟨J,j,by rw [e _ (tag_mem ⟨x,k⟩),e x k]⟩
+  exact t ⟨J,j,by dsimp only; rw [e _ (tag_mem ⟨x,k⟩),e x k]⟩
 
 def minors (α : ℝ → ℝ) (I : Set ℝ) (f : ℝ → ℝ) :=
   {t | ∃ g, PC I g ∧ Below I g f ∧ pc α I g = t}
@@ -118,7 +119,7 @@ theorem Has.step (w : PositiveOn α I) (h : PC I f) : Has α I f (pc α I f) := 
 theorem lemma_11_3_7 (h : PC I f) : RI I f (pc id I f) := Has.step (positiveId I) h
 abbrev IntegrateSteps := @lemma_11_3_7
 abbrev exercise_11_3_3 := @lemma_11_3_7
-abbrev StepsSqueezeThemselves := exercise_11_3_3
+abbrev StepsSqueezeThemselves := @exercise_11_3_3
 
 theorem Has.const (w : PositiveOn α I) (i : Box I) (e : ∀ x ∈ I, f x = t) :
     Has α I f (t * inc α I) := by
@@ -131,7 +132,7 @@ theorem Has.zero (w : PositiveOn α I) (i : Box I) (e : ∀ x ∈ I, f x = 0) : 
 theorem Has.small (w : PositiveOn α I) (h : I.Subsingleton) (f : ℝ → ℝ) : Has α I f 0 := by
   rcases I.eq_empty_or_nonempty with rfl|⟨x,m⟩
   · exact Has.zero w boxEmpty (by simp)
-  rw [h.eq_singleton_of_mem m] at *
+  obtain rfl := h.eq_singleton_of_mem m
   simpa using Has.const w boxPt (f := f) (t := f x) (by simp)
 
 theorem p295_l39 (h : I.Subsingleton) (f : ℝ → ℝ) : ConstantOn I f := by

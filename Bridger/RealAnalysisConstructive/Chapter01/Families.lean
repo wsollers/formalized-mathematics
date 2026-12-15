@@ -151,7 +151,7 @@ lemma commonThree (h : consistent F) (i : I ∈ F) (j : J ∈ F) (k : K ∈ F) :
   have a := h _ i _ j
   have b := proposition_1_2_2.mp (h _ i _ k)
   have c := proposition_1_2_2.mp (h _ j _ k)
-  obtain ⟨x,p,q⟩ := proposition_1_2_2.mpr (I := cut a) (J := K)
+  obtain ⟨x,p,q⟩ := (proposition_1_2_2 (I := cut a) (J := K)).mpr
     ⟨max_le b.1 c.1,le_min b.2 c.2⟩
   exact ⟨x,((cut_mem a x).mp p).1,((cut_mem a x).mp p).2,q⟩
 

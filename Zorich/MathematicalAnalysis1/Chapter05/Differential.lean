@@ -19,8 +19,8 @@ abbrev definition_5_1_02 (d : ℝ) := ContinuousLinearMap.toSpanSingleton ℝ d
 -- 197:34-40 definition RelativeDerivative | The derivative is the limit of difference quotients, excluding the base point.
 theorem definition_5_1_1 : HasDerivWithinAt f d E a ↔
     Tendsto (fun x => (f x-f a)/(x-a)) (approach E a) (𝓝 d) := by
-  simpa only [slope_def_field] using
-    (hasDerivWithinAt_iff_tendsto_slope (f := f) (f' := d) (s := E) (x := a))
+  rw [hasDerivWithinAt_iff_tendsto_slope]
+  simp_rw [show slope f a = fun x => (f x-f a)/(x-a) from funext (slope_def_field f a)]
 
 -- 197:17-33 claim UniqueDifferential | Accumulation ensures uniqueness of the coefficient and hence the map.
 theorem p197_l17 (he : accum E a) (u : HasDerivWithinAt f c E a)
@@ -48,7 +48,7 @@ theorem definition_5_1_2 : HasDerivWithinAt f d E a ↔
   · intro u
     have k : Tendsto (fun h => a+h) (𝓝[(fun h => a+h) ⁻¹' E] 0) (𝓝[E] a) :=
       tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
-        (by simpa using (continuousAt_const.add continuousAt_id).tendsto.mono_left nhdsWithin_le_nhds)
+        (by simpa [Pi.add_def] using ((continuous_const.add continuous_id : Continuous (fun t : ℝ => a+t)).tendsto 0).mono_left (nhdsWithin_le_nhds (s := (fun h => a+h) ⁻¹' E)))
         self_mem_nhdsWithin
     simpa [Function.comp_def,p198_l12] using u.comp_tendsto k
   intro u
@@ -130,6 +130,7 @@ theorem figure_5_3 (hn : h ≠ 0) :
     definition_5_1_4 f a (p198_l12 f a h/h) (a+h) = f (a+h) ∧
     definition_5_1_4 f a d (a+h) - f a = definition_5_1_02 d h := by
   simp [definition_5_1_4,p198_l12,definition_5_1_02,hn,mul_comm]
+  field_simp <;> ring
 
 -- 202:4-8 definition OrderOfContact | At least n, with both functions continuous at an accumulating member.
 def definition_5_1_5 (E : Set ℝ) (a : ℝ) (f g : ℝ → ℝ) (n : ℕ) :=

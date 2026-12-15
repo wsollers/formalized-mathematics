@@ -86,7 +86,7 @@ theorem exercise_3_1_7 (ha : 0 < a) (x : ℕ → ℝ) (h : 0 < x 0)
     induction n with
     | zero => simp
     | succ n ih =>
-      rw [e (n+1),pow_succ,← mul_assoc]
+      rw [e (n+1),pow_succ (1/2 : ℝ) n,← mul_assoc]
       refine le_trans ?_ (mul_le_mul_of_nonneg_right ih (by norm_num : (0:ℝ) ≤ 1/2))
       have := p (n+1)
       field_simp; nlinarith [mul_nonneg (l n) (Real.sqrt_nonneg a)]

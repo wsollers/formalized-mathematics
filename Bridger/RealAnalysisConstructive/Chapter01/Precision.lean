@@ -73,8 +73,8 @@ theorem corollary_1_3_13 (a : consistent F) (i : I ∈ F) :
     weak (ratFam I.fst) F ∧ weak F (ratFam I.snd) := proposition_1_3_12.mpr (a _ i)
 theorem corollary_1_3_14 (f : fine F) (i : I ∈ saturate F) (j : J ∈ saturate F) : meet I J := by
   have a := proposition_1_3_12.mpr i; have b := proposition_1_3_12.mpr j
-  exact proposition_1_2_2.mpr ⟨singleWeak.mp (proposition_1_3_6 f a.1 b.2),
-    singleWeak.mp (proposition_1_3_6 f b.1 a.2)⟩
+  exact proposition_1_2_2.mpr ⟨(singleWeak (I := pt I.fst) (J := pt J.snd)).mp (proposition_1_3_6 f a.1 b.2),
+    (singleWeak (I := pt J.fst) (J := pt I.snd)).mp (proposition_1_3_6 f b.1 a.2)⟩
 theorem p052_l30 (a : ¬consistent F) (h : F ⊆ G) : ¬consistent G := fun k => a fun _ i _ j => k _ (h i) _ (h j)
 
 lemma satSubset (a : consistent F) : F ⊆ saturate F := fun _ i => a _ i

@@ -122,12 +122,12 @@ theorem exercise_3_3_6 (h : 0 < a) (e : 0 < x 1) (s : ∀ n ≥ 1, x (n+1) = Rea
       intro n hn
       induction n,hn using Nat.le_induction with
       | base => exact l
-      | succ n hn ih => rw [s (n+1) (by omega),s n hn]; gcongr
+      | succ n hn ih => rw [s n hn] at ih; rw [s (n+1) (by omega),s n hn]; gcongr
     · right; apply antitoneOn_nat_Ici_of_succ_le
       intro n hn
       induction n,hn using Nat.le_induction with
       | base => exact l
-      | succ n hn ih => rw [s (n+1) (by omega),s n hn]; gcongr
+      | succ n hn ih => rw [s n hn] at ih; rw [s (n+1) (by omega),s n hn]; gcongr
   have b := preserve (x := x) (P := fun y => y ≤ 1+a+x 1) (by linarith) (by
     intro n hn k; rw [s n hn]
     nlinarith [p n hn,Real.sq_sqrt (by linarith [p n hn] : 0 ≤ a+x n),sq_nonneg (a+x 1)])
@@ -145,8 +145,9 @@ theorem exercise_3_3_6 (h : 0 < a) (e : 0 < x 1) (s : ∀ n ≥ 1, x (n+1) = Rea
 -- 86:55-57 NestedRootTwo
 theorem exercise_3_3_4 (e : x 1 = 1) (s : ∀ n ≥ 1, x (n+1) = Real.sqrt (2+x n)) : Lim x 2 := by
   have t := (exercise_3_3_6 (by norm_num : (0:ℝ) < 2) (by linarith : 0 < x 1) s).2
-  have k : rootPoint 2 = 2 := by norm_num [rootPoint,show Real.sqrt 9 = 3 by
-    rw [Real.sqrt_eq_iff_mul_self_eq_of_pos (by norm_num)] <;> norm_num]
+  have k : rootPoint 2 = 2 := by
+    have hs : Real.sqrt 9 = 3 := by nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 9), Real.sqrt_nonneg 9]
+    norm_num [rootPoint, hs]
   rwa [k] at t
 -- 86:59-60 NestedRootFromBase
 theorem exercise_3_3_5 (h : 0 < a) (e : x 1 = Real.sqrt a)
@@ -157,8 +158,8 @@ theorem exercise_3_3_5 (h : 0 < a) (e : x 1 = Real.sqrt a)
     apply monotoneOn_nat_Ici_of_le_succ
     intro n hn
     induction n,hn using Nat.le_induction with
-    | base => rw [s 1 le_rfl,e]; exact Real.sqrt_le_sqrt (by positivity)
-    | succ n hn ih => rw [s (n+1) (by omega),s n hn]; gcongr
+    | base => rw [s 1 le_rfl,e]; exact Real.sqrt_le_sqrt (le_add_of_nonneg_right (Real.sqrt_nonneg _))
+    | succ n hn ih => rw [s n hn] at ih; rw [s (n+1) (by omega),s n hn]; gcongr
   have l := (exercise_3_3_6 h p s).2
   refine ⟨m,fun n hn => ?_,l⟩
   have r : x n ≤ rootPoint a := ge_of_tendsto l (eventually_atTop.mpr ⟨n,fun j hj => m hn (hn.trans hj) hj⟩)
@@ -172,7 +173,7 @@ theorem exercise_3_3_7 (e : 0 < x 1) (s : ∀ n ≥ 1, x (n+1) = x n+1/x n) :
     rw [s n hn]; exact le_add_of_nonneg_right (one_div_pos.mpr (p n hn)).le
   refine ⟨m,?_⟩
   rintro ⟨z,h⟩
-  have k : 0 < z := e.trans_le (ge_of_tendsto h (eventually_atTop.mpr ⟨1,fun n hn => m le_rfl hn hn⟩))
+  have k : 0 < z := e.trans_le (ge_of_tendsto h (eventually_atTop.mpr ⟨1,fun n hn => m (mem_Ici.mpr le_rfl) hn hn⟩))
   linarith [fixed (f := fun y => y+1/y) s h (h.add ((tendsto_const_nhds (x := (1:ℝ))).div h k.ne')),
     one_div_pos.mpr k]
 

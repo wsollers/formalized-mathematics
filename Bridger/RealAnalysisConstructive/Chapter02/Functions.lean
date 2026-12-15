@@ -121,7 +121,10 @@ theorem p089_l33 (a b c d : ℝ) (h : a*d-b*c ≠ 0) :
     have v : -c*f x+a ≠ 0 := fun t => h (by rw [← e,t,zero_mul])
     exact ⟨v,((p089_l27 a b c d x (f x) u v).mp rfl).symm⟩
   · intro y v
-    have e : (c*g y+d)*(-c*y+a) = a*d-b*c := by unfold g; field_simp <;> ring
+    have e : (c*g y+d)*(-c*y+a) = a*d-b*c := by
+      unfold g
+      rw [add_mul, mul_assoc, div_mul_cancel₀ _ v]
+      ring
     have u : c*g y+d ≠ 0 := fun t => h (by rw [← e,t,zero_mul])
     exact ⟨u,(p089_l27 a b c d (g y) y u v).mpr rfl⟩
 
@@ -129,8 +132,8 @@ theorem p086_l05 :
     ∃ f : ℝ → ℝ, f 0 < f 1 ∧ MapsTo f (Icc 0 1) (Icc (f 0) (f 1)) ∧
       (1:ℝ)/2 ∈ Icc (f 0) (f 1) ∧ ∀ x, f x ≠ 1/2 := by
   refine ⟨fun x => if x < 1 then 0 else 1,by norm_num,?_,by norm_num,?_⟩
-  · intro x _; split_ifs <;> norm_num at *
-  · intro x; split <;> norm_num
+  · intro x _; dsimp only; split_ifs <;> norm_num at *
+  · intro x; dsimp only; split <;> norm_num
 
 abbrev RealClosedFinite := @notation_2_0_1_1
 abbrev RealOpenFinite := @notation_2_0_1_2

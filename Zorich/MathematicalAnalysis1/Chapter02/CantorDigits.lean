@@ -132,7 +132,7 @@ theorem p099_l30_obstruction : (1/3 : ℝ) ∈ cantorSet ∧ (1 : ℝ) ∈ canto
   rw [exercise_2_4_7_a.2] at sub
   rw [cantorSet_eq_zero_two_ofDigits]
   refine ⟨⟨prepend 0 (fun _ => 2),by rintro (_|i) <;> simp [prepend],?_⟩,
-    ⟨fun _ => 2,fun _ => by decide,e⟩,fun h => ?_,fun h => ?_⟩
+    ⟨fun _ => 2,fun _ => by change (2 : Fin 3) ≠ 1; decide,e⟩,fun h => ?_,fun h => ?_⟩
   · rw [firstPlace]
     change ((0 : Fin 3).val+Real.ofDigits (fun _ => (2 : Fin 3)))/3 = _
     rw [e]; norm_num

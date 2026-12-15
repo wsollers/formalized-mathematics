@@ -70,7 +70,7 @@ theorem exercise_1_2_1 :
     results plus = [(-1,12),(-7/4,8),(3/2,9),(3/4,5)] ∧
     results diff = [(-9,4),(-5,19/4),(-13/2,1),(-5/2,7/4)] ∧
     results times = [(-14,35),(-6,15),(1/2,14),(1/8,6)] ∧
-    [(recip c (.inl (by decide))).toProd,(recip d (.inl (by decide))).toProd] = [(1/7,1),(1/3,4)] ∧
+    [(recip c (.inl (by decide +kernel))).toProd,(recip d (.inl (by decide +kernel))).toProd] = [(1/7,1),(1/3,4)] ∧
     [(mag a).toProd,(mag b).toProd] = [(0,5),(1/2,2)] ∧
     results upper = [(1,7),(1/4,5),(1,7),(1/2,3)] ∧
     consistent P ∧ consistent R ∧ consistent (liftTwo plus P R) ∧ consistent (liftTwo diff P R) ∧
@@ -80,7 +80,7 @@ theorem exercise_1_2_1 :
   have r : consistent R := common_cons (x := 1) (by norm_num [common,R,c,d,box])
   obtain ⟨s,_,t,_,u,v,_⟩ := proposition_1_2_13 p r
   obtain ⟨_,o,_,k,_⟩ := proposition_1_2_13 r r
-  exact ⟨by decide,by decide,by decide,by decide,by decide,by decide,p,r,s,
+  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,p,r,s,
     by rw [p042_l14]; exact (proposition_1_2_13 p o).1,t,k,u,v⟩
 theorem exercise_1_2_2 (x : ℚ) : common {box (-2) (7/2) (by norm_num),box (-3/2) 3 (by norm_num),
     box (-4/3) (5/3) (by norm_num),box (-5/3) 2 (by norm_num)} x ↔ -4/3 ≤ x ∧ x ≤ 5/3 := by
@@ -89,8 +89,8 @@ theorem exercise_1_2_3 : let X := box (-1) 1 (by norm_num);
     consistent {X,wide,pt 0} ∧ X ≠ wide ∧ wide ≠ pt 0 ∧ X ≠ pt 0 ∧
     (∀ I ∈ ({X,wide,pt 0,pt (-1),pt 1} : Fam), I ≤ X) ∧ ¬consistent {pt (-1),pt 1} := by
   refine ⟨common_cons (x := 0) (by norm_num [common,wide,pt,box,NonemptyInterval.pure]),
-    by decide,by decide,by decide,?_,?_⟩
-  · simp only [Set.forall_insert,Set.forall_singleton]; decide
+    by decide +kernel,by decide +kernel,by decide +kernel,?_,?_⟩
+  · simp only [Set.forall_mem_insert,Set.mem_singleton_iff, forall_eq]; decide +kernel
   · intro h
     exact (show ¬(1 : ℚ) ≤ -1 by norm_num) (cross (h (pt 1) (by simp) (pt (-1)) (by simp)))
 theorem exercise_1_2_4 (h : ({box (-2) 0 (by norm_num),box 1 3 (by norm_num)} : Fam) ⊆ F) :
@@ -99,8 +99,8 @@ theorem exercise_1_2_4 (h : ({box (-2) 0 (by norm_num),box 1 3 (by norm_num)} : 
 
 def sparse : Fam := {I | ∃ n : ℕ, 0 < n ∧ I.fst = 1/(n:ℚ)^2 ∧ I.snd = 1/n}
 theorem exercise_1_2_5 : ¬consistent sparse := fun h => (show ¬(1:ℚ) ≤ 1/2 by norm_num)
-  (cross (h (pt 1) ⟨1,by decide,by norm_num [pt,NonemptyInterval.pure]⟩
-    (box (1/4) (1/2) (by norm_num)) ⟨2,by decide,by norm_num [box]⟩))
+  (cross (h (pt 1) ⟨1,by decide +kernel,by norm_num [pt,NonemptyInterval.pure]⟩
+    (box (1/4) (1/2) (by norm_num)) ⟨2,by decide +kernel,by norm_num [box]⟩))
 def aroundOne : Fam := {I | ∃ n : ℕ, I.fst = (n:ℚ)/(n+1) ∧ I.snd = ((n:ℚ)+2)/(n+1)}
 theorem exercise_1_2_6 : consistent aroundOne := by
   apply common_cons (x := 1); rintro I ⟨n,e,f⟩
@@ -123,7 +123,7 @@ abbrev exercise_1_2_11 := @proposition_1_2_21
 theorem exercise_1_2_12 : consistent {wide} ∧ consistent {pt 0} ∧ consistent {pt 1} ∧
     weak {wide} {pt 0} ∧ strong {pt 0} {pt 1} ∧ ¬strong {wide} {pt 1} :=
   ⟨singleCons _,singleCons _,singleCons _,exercise_1_2_28.2.1,singleStrong.mpr (by unfold sep; decide),
-    singleWeak.mpr (by decide)⟩
+    singleWeak.mpr (by decide +kernel)⟩
 abbrev exercise_1_2_13_a (f : consistent F) (g : consistent G) (h : consistent H) :=
   (proposition_1_2_18 f g h).1
 abbrev exercise_1_2_13_b (f : consistent F) (g : consistent G) (h : consistent H) :=
@@ -142,7 +142,7 @@ theorem exercise_1_2_15_a : (possible I J ↔ I.fst ≤ J.snd) ∧
 theorem exercise_1_2_15_b : (possible (pt 1) wide ∧ possible wide (pt 0) ∧ ¬possible (pt 1) (pt 0)) ∧
     (possible zeroI I → possible zeroI J → possible zeroI (times I J)) := by
   simp only [exercise_1_2_15_a.1]
-  exact ⟨by decide,fun a b => (mul_nonneg a b).trans (prodMem (right I) (right J)).2⟩
+  exact ⟨by decide +kernel,fun a b => (mul_nonneg a b).trans (prodMem (right I) (right J)).2⟩
 theorem exercise_1_2_15_c : weak F G ↔ ∀ I ∈ F, ∀ J ∈ G, possible I J := by
   simp only [exercise_1_2_15_a.1,weak_iff]
 

@@ -119,7 +119,11 @@ lemma finiteSamples (F : ℕ → Number) (n : ℕ) (p : 0 < e) :
     obtain ⟨r,s,u,v,k⟩ := proposition_1_6_1 (F i) p
     exact ⟨r,u,strictR v (embeddedLt.mpr (by linarith))⟩
   induction n with
-  | zero => obtain ⟨a,b⟩ := pick 0; exact ⟨fun _ => a,fun i h => by obtain rfl : i = 0 := by omega; exact b⟩
+  | zero =>
+    obtain ⟨a,b⟩ := pick 0
+    refine ⟨fun _ => a, fun i h => ?_⟩
+    obtain rfl : i = 0 := by omega
+    exact b
   | succ n ih =>
     obtain ⟨r,k⟩ := ih; obtain ⟨a,b⟩ := pick (n+1)
     refine ⟨fun i => if i = n+1 then a else r i,?_⟩
@@ -156,18 +160,18 @@ theorem exercise_1_6_1 (h : A ≤ B) (p : 0 < E) :
   simp only [realLt,valEmbed,valSub,valAdd,Rat.cast_sub] at b ⊢
   linarith [(inside i).2,(inside j).1]
 
-def squareR (q : ℚ) (p : 0 < q) : Number := ⟨_,exercise_1_4_3 (n := 2) (by decide) p⟩
+def squareR (q : ℚ) (p : 0 < q) : Number := ⟨_,exercise_1_4_3 (n := 2) (by decide +kernel) p⟩
 lemma sqBounds (I : Q) (h : 0 < I.fst) (k : encloses (· ^ 2) 2 I) :
     embed I.fst ≤ squareR 2 (by norm_num) ∧ squareR 2 (by norm_num) ≤ embed I.snd :=
   memberBounds (A := squareR 2 (by norm_num)) (I := I) ⟨h,k⟩
 theorem exercise_1_6_2 : let I := halves (· ^ 2) 2 seed 6;
     (embed I.fst ≤ squareR 2 (by norm_num) ∧ squareR 2 (by norm_num) ≤ embed I.snd) ∧
     0 < width I ∧ width I < 1/50 ∧ I.toProd = (45/32,91/64) := by
-  refine ⟨sqBounds _ (by decide) (by unfold encloses; decide),?_⟩; decide
+  refine ⟨sqBounds _ (by decide +kernel) (by unfold encloses; decide +kernel),?_⟩; decide +kernel
 theorem exercise_1_6_3 : let I := rootBox 2 2;
     (embed I.fst ≤ squareR 2 (by norm_num) ∧ squareR 2 (by norm_num) ≤ embed I.snd) ∧
     0 < width I ∧ width I < 1/50 ∧ I.toProd = (24/17,17/12) := by
-  refine ⟨sqBounds _ (by decide) (by unfold encloses; decide),?_⟩; decide
+  refine ⟨sqBounds _ (by decide +kernel) (by unfold encloses; decide +kernel),?_⟩; decide +kernel
 
 abbrev StrictApproximation := @proposition_1_6_1
 abbrev StrictSeparator := @proposition_1_6_2

@@ -136,7 +136,7 @@ theorem arch_2_2_7 {ε : ℝ} (h : 0 < ε) : ∃ n : ℕ, 0 < n ∧ 0 < 1/(n : �
 -- 75:11-14 corollary NoInfinitesimal | 8°: squeeze by all reciprocal naturals.
 theorem arch_2_2_8 (x : ℝ) (h : 0 ≤ x) (k : ∀ n : ℕ, 0 < n → x < 1/(n : ℝ)) : x = 0 := by
   by_contra e
-  obtain ⟨n,p,_,l⟩ := arch_2_2_7 (h.lt_of_ne e.symm)
+  obtain ⟨n,p,_,l⟩ := arch_2_2_7 (h.lt_of_ne (Ne.symm e))
   exact (k n p).not_ge l.le
 
 -- 75:15-32 corollary RationalDensity | 9°: rational strictly between distinct ordered reals.

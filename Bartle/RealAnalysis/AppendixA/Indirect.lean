@@ -7,7 +7,7 @@ namespace Bartle.RealAnalysis.AppendixA
 theorem p353_l47 (n : ℤ) : ¬Even n ↔ Odd n := Int.not_even_iff_odd
 
 theorem theorem_a_2 (n : ℤ) : Even (n ^ 2) → Even n := by
-  apply (p349_l07 _ _).mpr
+  apply (p349_l07 (Even (n^2)) (Even n)).mpr
   intro h
   exact (p353_l47 _).mpr (theorem_a_1 n ((p353_l47 n).mp h))
 
@@ -25,7 +25,7 @@ theorem theorem_a_3 (a : ℝ) (ha : 0 ≤ a) :
 
 theorem theorem_a_4 (m n : ℕ+) :
     20 ≤ (m : ℕ) + (n : ℕ) → 10 ≤ (m : ℕ) ∨ 10 ≤ (n : ℕ) := by
-  apply (p349_l07 _ _).mpr
+  apply (p349_l07 (20 ≤ (m:ℕ)+(n:ℕ)) (10 ≤ (m:ℕ) ∨ 10 ≤ (n:ℕ))).mpr
   intro h
   obtain ⟨hm, hn⟩ := (p348_l11 _ _).mp h
   have small : (m : ℕ) + (n : ℕ) < 10 + 10 :=
@@ -40,7 +40,7 @@ theorem p354_l14 (P Q C : Prop) (hc : ¬C) :
 theorem p354_l15 : ¬((1 : ℝ) = 0) := Chapter02.theorem_2_1_8_b.ne'
 
 theorem theorem_a_5 (a : ℝ) : 0 < a → 0 < 1 / a := by
-  apply (p354_l14 _ _ ((1 : ℝ) ≤ 0) Chapter02.theorem_2_1_8_b.not_ge).mp
+  apply (p354_l14 (0 < a) (0 < 1/a) ((1 : ℝ) ≤ 0) Chapter02.theorem_2_1_8_b.not_ge).mp
   rintro ⟨ha, h⟩
   have bad : a * (1 / a) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos ha.le (not_lt.mp h)

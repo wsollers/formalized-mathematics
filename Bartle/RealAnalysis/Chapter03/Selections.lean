@@ -33,10 +33,10 @@ theorem exercise_3_4_4_a : p066_l32 (fun n => 1-(-1)^n+1/(n:ℝ)) := by
 theorem exercise_3_4_4_b : p066_l32 (fun n => Real.sin (n*Real.pi/4)) := by
   apply theorem_3_4_5_i (v := fun _ => 0) (w := fun _ => 1) _ _ tendsto_const_nhds
     tendsto_const_nhds zero_ne_one
-  · refine ⟨fun n => 8*n,fun i j h => by omega,fun n _ => ?_⟩
+  · refine ⟨fun n => 8*n,fun i j h => by dsimp only; omega,fun n _ => ?_⟩
     push_cast
     rw [show 8*(n:ℝ)*Real.pi/4 = 0+n*(2*Real.pi) by ring,Real.sin_add_nat_mul_two_pi,Real.sin_zero]
-  · refine ⟨fun n => 8*n+2,fun i j h => by omega,fun n _ => ?_⟩
+  · refine ⟨fun n => 8*n+2,fun i j h => by dsimp only; omega,fun n _ => ?_⟩
     push_cast
     rw [show (8*(n:ℝ)+2)*Real.pi/4 = Real.pi/2+n*(2*Real.pi) by ring,
       Real.sin_add_nat_mul_two_pi,Real.sin_pi_div_two]
@@ -85,9 +85,9 @@ theorem exercise_3_4_6_b (h : Lim selfRoot a) : a = 1 := by
     (((example_3_1_11_c (by norm_num : (0:ℝ) < 2)).mul h).congr' (by
       filter_upwards [eventually_gt_atTop 0] with n hn
       simp only [Function.comp_apply,selfRoot,Nat.cast_mul,Nat.cast_ofNat,
-        ← Real.rpow_mul_natCast (by positivity)]
-      rw [show 1/(2*(n:ℝ))*((2:ℕ):ℝ) = 1/n by push_cast; field_simp,
-        Real.mul_rpow (by positivity) (by positivity)]))
+        ← Real.rpow_mul_natCast (by positivity : (0:ℝ) ≤ 2*n)]
+      rw [show 1/(2*(n:ℝ))*2 = 1/n by field_simp,
+        Real.mul_rpow (by norm_num : (0:ℝ) ≤ 2) (Nat.cast_nonneg n)]))
   nlinarith
 
 -- 92:51-53 EulerSquareSubsequence
@@ -96,10 +96,11 @@ theorem exercise_3_4_7_a : Lim (fun n => (1+1/(n:ℝ)^2)^(n^2)) (Real.exp 1) := 
     (show StrictMono (fun n : ℕ => n^2) from fun i j e => by nlinarith).tendsto_atTop
 -- 92:53-53 HalfEulerExponent
 theorem exercise_3_4_7_b : Lim (fun n => (1+1/(2*(n:ℝ)))^n) (Real.exp (1/2)) := by
-  simpa [div_div] using Real.tendsto_one_add_div_pow_exp (1/2)
+  simpa [div_eq_mul_inv,mul_comm] using Real.tendsto_one_add_div_pow_exp (1/2)
 -- 92:54-54 DoubledEulerSquare
 theorem exercise_3_4_7_c : Lim (fun n => (1+1/(n:ℝ)^2)^(2*n^2)) (Real.exp 2) := by
-  simpa [show (2:ℝ) = 1+1 by norm_num,Real.exp_add,Nat.mul_comm 2,pow_mul,←sq] using exercise_3_4_7_a.pow 2
+  have e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [show (2:ℝ) = 1+1 by norm_num, Real.exp_add, sq]
+  simpa only [e, Nat.mul_comm 2, pow_mul] using exercise_3_4_7_a.pow 2
 -- 92:54-54 DoubleEulerIncrement
 theorem exercise_3_4_7_d : Lim (fun n => (1+2/(n:ℝ))^n) (Real.exp 2) := Real.tendsto_one_add_div_pow_exp _
 -- 92:55-57 TripleIndexRoot
@@ -108,7 +109,7 @@ theorem exercise_3_4_8_a : Lim (fun n => (3*(n:ℝ))^(1/(2*(n:ℝ)))) 1 := by
   simp only [mul_one,Real.sqrt_one] at t
   apply t.congr'
   filter_upwards with n
-  rw [← Real.mul_rpow (by positivity) (by positivity),Real.sqrt_eq_rpow,← Real.rpow_mul (by positivity)]
+  rw [← Real.mul_rpow (by norm_num : (0:ℝ) ≤ 3) (Nat.cast_nonneg n),Real.sqrt_eq_rpow,← Real.rpow_mul (by positivity)]
   ring_nf
 -- 92:57-57 ThreeHalvesEulerExponent
 theorem exercise_3_4_8_b : Lim (fun n => (1+1/(2*(n:ℝ)))^(3*n)) (Real.exp (3/2)) := by
@@ -135,7 +136,7 @@ theorem exercise_3_4_10 (h : definition_3_2_1 x) :
   obtain ⟨f,t,r⟩ := selectLater (fun k j => upper x (j) - 1/((k:ℝ)+1) < x j) (by
     intro k N
     obtain ⟨j,⟨i,hi,rfl⟩,hj⟩ := exists_lt_of_lt_csSup (show (x '' Ici (N+1)).Nonempty from
-      ⟨_,N+1,le_rfl,rfl⟩) (show upper x (N+1)-1/((k:ℝ)+1) < upper x (N+1) by
+      ⟨_,N+1,mem_Ici.mpr le_rfl,rfl⟩) (show upper x (N+1)-1/((k:ℝ)+1) < upper x (N+1) by
         exact sub_lt_self _ (by positivity))
     exact ⟨i,hi,by linarith [m (show 1 ≤ N+1 by omega) (show 1 ≤ i from Nat.le_trans (by omega) hi) hi]⟩)
   refine ⟨f,t,?_⟩
@@ -160,7 +161,7 @@ theorem unboundedAbove {v : SeqR} (h : ¬ BddAbove (v '' Ici 1)) (N : ℕ) (a : 
   · exact (k i e).trans (le_max_right _ _)
 -- 92:67-68 ReciprocalSubsequence
 theorem exercise_3_4_12 (h : ¬ definition_3_2_1 x) :
-    ∃ f : ℕ → ℕ, StrictMono f ∧ (∀ n, (n:ℝ) < |x (f n)|) ∧ Lim (fun n => 1/x (f n)) 0 := by
+    ∃ f : ℕ → ℕ, StrictMono f ∧ (∀ n : ℕ, (n:ℝ) < |x (f n)|) ∧ Lim (fun n => 1/x (f n)) 0 := by
   have g : ¬ BddAbove ((fun n => |x n|) '' Ici 1) := by
     rintro ⟨M,t⟩
     exact h ⟨max 1 M,lt_max_of_lt_left one_pos,fun n hn => (t ⟨n,hn,rfl⟩).trans (le_max_right _ _)⟩
@@ -176,10 +177,12 @@ theorem exercise_3_4_14 (h : definition_3_2_1 x) (g : IsLUB (x '' Ici 1) a) (e :
     intro n hn
     have l (i) (hi : 1 ≤ i) : x i < a := lt_of_le_of_ne (g.1 ⟨i,hi,rfl⟩)
       (fun he => e ⟨i,hi,he⟩)
-    apply le_antisymm (csSup_le ⟨_,n,le_rfl,rfl⟩ (by rintro _ ⟨i,hi,rfl⟩; exact (l i (hn.trans hi)).le))
+    apply le_antisymm (csSup_le (s := x '' Ici n) ⟨_,n,mem_Ici.mpr le_rfl,rfl⟩ (by rintro _ ⟨i,hi,rfl⟩; exact (l i (hn.trans hi)).le))
     by_contra! p
-    obtain ⟨r,hr,t⟩ := ((finite_Icc 1 n).image x).exists_isMaxOn
-      (show (x '' Icc 1 n).Nonempty from ⟨_,1,⟨le_rfl,hn⟩,rfl⟩) id
+    let r := sSup (x '' Icc 1 n)
+    have fin := (finite_Icc 1 n).image x
+    have hr : r ∈ x '' Icc 1 n := Set.Nonempty.csSup_mem ⟨_,1,⟨le_rfl,hn⟩,rfl⟩ fin
+    have t : r ∈ upperBounds (x '' Icc 1 n) := fun _ hx => le_csSup fin.bddAbove hx
     have b : BddAbove (x '' Ici n) := ⟨a,by rintro _ ⟨i,hi,rfl⟩; exact (l i (hn.trans hi)).le⟩
     have s : a ≤ max r (upper x n) := by
       apply g.2
@@ -187,18 +190,18 @@ theorem exercise_3_4_14 (h : definition_3_2_1 x) (g : IsLUB (x '' Ici 1) a) (e :
       rcases le_total i n with z|z
       · exact le_max_of_le_left (t ⟨i,⟨hi,z⟩,rfl⟩)
       · exact le_max_of_le_right (le_csSup b ⟨i,z,rfl⟩)
-    obtain ⟨i,hi,rfl⟩ := hr
-    exact (max_lt (l i hi.1) p).not_ge s
+    obtain ⟨i,hi,hri⟩ := hr
+    exact (max_lt (hri ▸ l i hi.1) p).not_ge s
   obtain ⟨f,m,t⟩ := exercise_3_4_10 h
   have q : upper x '' Ici 1 = {a} := by
     ext y
-    exact ⟨by rintro ⟨n,hn,rfl⟩; exact k n hn, by rintro (rfl : y = a); exact ⟨1,le_rfl,k _ le_rfl⟩⟩
+    exact ⟨by rintro ⟨n,hn,rfl⟩; exact k n hn, by rintro (rfl : y = a); exact ⟨1,mem_Ici.mpr le_rfl,k _ le_rfl⟩⟩
   exact ⟨f,m,by simpa [q] using t⟩
 -- 92:76-77 NestedByBolzano
 theorem exercise_3_4_15 (I : ℕ → Set ℝ) (c : ∀ n ≥ 1, IsClosed (I n)) (b : Bornology.IsBounded (I 1))
     (m : AntitoneOn I (Ici 1)) (p : ∀ n ≥ 1, x n ∈ I n) : ∃ a, ∀ n ≥ 1, a ∈ I n := by
   obtain ⟨f,t,a,h⟩ := theorem_3_4_8 (u := x) (p072_l98.mpr (b.subset (by
-    rintro _ ⟨i,hi,rfl⟩; exact m le_rfl hi hi (p i hi))))
+    rintro _ ⟨i,hi,rfl⟩; exact m (mem_Ici.mpr le_rfl) hi hi (p i hi))))
   refine ⟨a,fun n hn => (c n hn).mem_of_tendsto h ?_⟩
   filter_upwards [t.tendsto_atTop.eventually (eventually_ge_atTop n)] with i hi
   exact m hn (hn.trans hi) hi (p _ (hn.trans hi))

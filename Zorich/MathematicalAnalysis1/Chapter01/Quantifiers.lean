@@ -48,7 +48,7 @@ theorem p052_l14 (P Q : Prop) :
   ⟨exercise_1_1_2_a P Q,exercise_1_1_2_b P Q,exercise_1_1_2_e P Q⟩
 
 theorem p052_l18 (P : ℝ → Prop) (a : ℝ) : ¬ (∀ x > a, P x) ↔ ∃ x > a, ¬ P x := by
-  simp only [not_forall, Classical.not_imp]
+  simp only [not_forall, exists_prop]
 
 theorem p052_l24 (a : ℝ) : (¬ ∀ x > a, x ≤ a) ∧ ¬ ∃ x ≤ a, ¬ x ≤ a :=
   ⟨fun h => (show a < a+1 by linarith).not_ge (h _ (by linarith)),fun ⟨_,h,n⟩ => n h⟩
@@ -58,7 +58,7 @@ theorem p052_l53 (f : ℝ → ℝ) (a A : ℝ) :
     ∃ ε > (0 : ℝ), ∀ δ > (0 : ℝ), ∃ x : ℝ,
       0 < |x-a| ∧ |x-a| < δ ∧ ε ≤ |f x-A| := by
   rw [p051_l67_corrected]
-  simp only [not_forall,not_exists,Classical.not_imp,not_and,not_lt,and_assoc]
+  simp only [not_forall,not_exists,exists_prop,not_and,not_lt,and_assoc]
 
 theorem p052_l66 (P : Prop) (h : ¬ P → False) : P := Classical.byContradiction h
 
@@ -141,7 +141,7 @@ theorem exercise_1_4_6 (R : SetRel X Y) :
       (∃ x, ∀ y, (x,y) ∉ R) := by
   rw [p043_l28,not_and_or]
   apply or_congr
-  · simp only [p042_l36,not_forall,Classical.not_imp,Ne]
+  · simp only [p042_l36,not_forall,exists_prop,Ne]
   · rw [Set.eq_univ_iff_forall]
     simp only [not_forall,SetRel.mem_dom,not_exists]
 

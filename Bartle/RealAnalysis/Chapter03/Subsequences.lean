@@ -9,8 +9,8 @@ variable {u v w : SeqR} {a b : ℝ} {φ ψ : ℕ → ℕ}
 -- 87:47-52 Subsequence
 def definition_3_4_1 (u v : SeqR) := ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n ≥ 1, v n = u (φ n)
 
-theorem evenMono : StrictMono (fun n : ℕ => 2*n) := fun _ _ h => by omega
-theorem oddMono : StrictMono (fun n : ℕ => 2*n-1) := fun _ _ h => by omega
+theorem evenMono : StrictMono (fun n : ℕ => 2*n) := fun _ _ h => by dsimp only; omega
+theorem oddMono : StrictMono (fun n : ℕ => 2*n-1) := fun _ _ h => by dsimp only; omega
 
 -- 87:54-61 ReciprocalSelections
 theorem p087_l54 : let r : SeqR := fun n => 1/(n:ℝ)
@@ -37,7 +37,7 @@ theorem p087_l63 (v : SeqR) (h : v 2 = 1 ∨ v 2 = 0) :
 -- 88:3-8 TailsAreSelections
 theorem p088_l03 (u : SeqR) (m : ℕ) : definition_3_4_1 u (definition_3_1_8 u m) ∧
     ¬ (∀ n : ℕ, 1 ≤ n → 2*n = n+m) :=
-  ⟨⟨fun n => n+m,fun _ _ h => by omega,fun _ _ => rfl⟩,fun h => by
+  ⟨⟨fun n => n+m,fun _ _ h => by dsimp only; omega,fun _ _ => rfl⟩,fun h => by
     have := h (m+1) (by omega); omega⟩
 -- 88:12-18 SubsequenceLimit
 theorem theorem_3_4_2 (h : Lim u a) (s : definition_3_4_1 u v) : Lim v a := by
@@ -69,16 +69,16 @@ theorem example_3_4_3_b (p : 1 < b) : Lim (fun n => b^(1/(n:ℝ))) 1 := by
     Real.rpow_le_rpow_of_exponent_le p.le (one_div_le_one_div_of_le (Nat.cast_pos.mpr hi) (by exact_mod_cast e))
   have k (n : ℕ) (_ : n ≥ 1) : 1 ≤ b^(1/(n:ℝ)) := Real.one_le_rpow p.le (by positivity)
   have t := decLim m k
-  exact (rootDoubling (by linarith : 0 < b) t
-    (one_pos.trans_le (ge_of_tendsto t (eventually_atTop.mpr ⟨1,k⟩)))) ▸ t
+  rwa [rootDoubling (by linarith : 0 < b) t
+    (one_pos.trans_le (ge_of_tendsto t (eventually_atTop.mpr ⟨1,k⟩)))] at t
 
 -- 92:25-25 SmallBaseRootsByDoubling
 theorem exercise_3_4_2 (p : 0 < b) (g : b < 1) : Lim (fun n => b^(1/(n:ℝ))) 1 := by
   have m : definition_3_3_1_a (fun n => b^(1/(n:ℝ))) := fun _ hi _ _ e =>
     Real.rpow_le_rpow_of_exponent_ge p g.le (one_div_le_one_div_of_le (Nat.cast_pos.mpr hi) (by exact_mod_cast e))
   have t := incLim m (a := 1) fun n _ => Real.rpow_le_one p.le g.le (by positivity)
-  have l := ge_of_tendsto t (eventually_atTop.mpr ⟨1,fun n hn => m le_rfl hn hn⟩)
-  exact (rootDoubling p t (lt_of_lt_of_le (by positivity) l)) ▸ t
+  have l := ge_of_tendsto t (eventually_atTop.mpr ⟨1,fun n hn => m (mem_Ici.mpr le_rfl) hn hn⟩)
+  rwa [rootDoubling p t (lt_of_lt_of_le (by positivity) l)] at t
 
 -- 88:55-89:22 SeparatedSubsequenceCriterion
 theorem theorem_3_4_4 : ¬ Lim u a ↔
@@ -171,7 +171,7 @@ theorem theorem_3_4_7 (u : SeqR) : ∃ f : ℕ → ℕ, StrictMono f ∧ definit
     obtain ⟨j,hj,p⟩ := t
     exact ⟨⟨j,i.property.trans hj⟩,hj.lt_of_ne (by intro he; rw [he] at p; exact lt_irrefl _ p),p⟩
   choose F g k using e
-  let f := fun n : ℕ => F^[n] (⟨N+1,le_rfl⟩ : Ici (N+1))
+  let f := fun n : ℕ => F^[n] (⟨N+1,mem_Ici.mpr le_rfl⟩ : Ici (N+1))
   exact ⟨fun n => (f n).val,strictMono_nat_of_lt_succ (fun n => by
     simp only [f,Function.iterate_succ_apply']; exact g _),
     Or.inl (monotoneOn_nat_Ici_of_le_succ fun n _ => by
@@ -185,8 +185,11 @@ theorem p090_l45 : StrictMono (mixed ∘ fun n => 2*n+1) ∧ definition_3_3_1_b 
       if_neg (show (2*j+1)%2 ≠ 0 by omega)]
     exact_mod_cast (show 2*i+1 < 2*j+1 by omega)
   · intro i hi j _ e
-    simp [mixed]
-    exact one_div_le_one_div_of_le (by have : 1 ≤ i := hi; positivity) (by gcongr)
+    simp only [Function.comp_apply, mixed, Nat.mul_mod_right, if_true]
+    apply one_div_le_one_div_of_le
+    · have : 1 ≤ i := hi
+      positivity
+    · exact_mod_cast Nat.mul_le_mul_left 2 e
 
 theorem boundedSelection (h : definition_3_2_1 u) (m : StrictMono φ) : definition_3_2_1 (u ∘ φ) := by
   obtain ⟨M,p,g⟩ := h

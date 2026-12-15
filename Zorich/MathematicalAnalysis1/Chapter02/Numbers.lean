@@ -18,7 +18,7 @@ def definition_2_2_1 (s : Set ℝ) := ∀ x ∈ s, x + 1 ∈ s
 
 -- 67:27-27 example InductiveRays | The whole line and the positive ray.
 theorem p067_l27 : definition_2_2_1 univ ∧ definition_2_2_1 (Ioi 0) :=
-  ⟨fun _ _ => trivial, fun _ h => add_pos h zero_lt_one⟩
+  ⟨fun _ _ => trivial, fun x h => (show 0 < x+1 from add_pos (show 0 < x from h) zero_lt_one)⟩
 
 -- 67:28-59 claim InductiveIntersection | Intersections preserve the successor rule.
 theorem p067_l28 (S : Set (Set ℝ)) (h : ∀ s ∈ S, definition_2_2_1 s) :
@@ -81,7 +81,7 @@ theorem natural_2_2_4 {x y : ℝ} (hx : x ∈ N) (hy : y ∈ N) (h : x < y) : x+
 
 -- 68:42-69:32 claim FirstLargerNatural | 3°: the least larger natural is the successor.
 theorem natural_2_2_3 {x : ℝ} (hx : x ∈ N) : IsLeast {y ∈ N | x < y} (x+1) := by
-  refine ⟨⟨?_,by linarith⟩, fun hy => natural_2_2_4 hx hy.1 hy.2⟩
+  refine ⟨⟨?_,by linarith⟩, fun _ hy => natural_2_2_4 hx hy.1 hy.2⟩
   obtain ⟨n,rfl⟩ := memN.mp hx
   exact memN.mpr ⟨n+1,by simp⟩
 
@@ -201,8 +201,7 @@ theorem p071_l45_corrected (a b c d : ℤ) (hb : b ≠ 0) (hd : d ≠ 0) :
 theorem p071_l45_obstruction :
     (0 : ℚ)/1 = 0/2 ∧ (2 : ℚ)/1 ≠ 0/0 ∧ (2 : ℚ)/2 = 3/3 ∧
     ¬ (∃ k : ℤ, 3 = k*2) ∧ ¬ ∃ k : ℤ, 2 = k*3 := by
-  norm_num
-  <;> omega
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_, ?_⟩ <;> rintro ⟨k, hk⟩ <;> omega
 
 abbrev AmbiguousContinuation := @p067_l17
 abbrev SuccessorClosedReals := @definition_2_2_1

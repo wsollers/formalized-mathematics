@@ -58,7 +58,7 @@ abbrev DisjointByIntersection := @p059_l10
 
 theorem p059_l11 : ({1,2,3} : Set ℕ) ≠ {2,3,4} ∧
     ¬ Disjoint ({1,2,3} : Set ℕ) {2,3,4} ∧ Disjoint (∅ : Set ℕ) ∅ := by
-  refine ⟨fun h => ?_, fun h => Set.disjoint_left.mp h (a := 2) (by simp) (by simp), by simp⟩
+  refine ⟨fun h => ?_, fun h => Set.disjoint_left.mp h (show 2 ∈ ({1,2,3} : Set ℕ) by simp) (by simp), by simp⟩
   have : 1 ∈ ({2,3,4} : Set ℕ) := by rw [← h]; simp
   simp at this
 
@@ -177,7 +177,7 @@ theorem exercise_3_1_9 (u : A ∪ B = X) (d : A ∩ B = ∅) :
     A = X \ B ∧ B = X \ A := by
   subst X
   constructor <;> ext x <;>
-    have h := Set.disjoint_left.mp (Set.disjoint_iff_inter_eq_empty.mpr d) (a := x) <;>
+    have h : x ∈ A → x ∈ B → False := fun h => Set.disjoint_left.mp (Set.disjoint_iff_inter_eq_empty.mpr d) h <;>
     simp only [Set.mem_sdiff, Set.mem_union] <;> tauto
 
 abbrev PartitionDeterminesComplements := @exercise_3_1_9

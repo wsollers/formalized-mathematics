@@ -39,7 +39,7 @@ theorem definition_3_1_12 :
     (Tendsto x atTop atTop ↔ ∀ c : ℝ, ∃ N, ∀ n > N, c < x n) ∧
     (Tendsto x atTop atBot ↔ ∀ c : ℝ, ∃ N, ∀ n > N, x n < c) ∧
     (Tendsto (fun n => |x n|) atTop atTop ↔ ∀ c : ℝ, ∃ N, ∀ n > N, c < |x n|) := by
-  simp [atTop_basis_Ioi.tendsto_right_iff,atBot_basis_Iio.tendsto_right_iff,after]
+  simp only [atTop_basis_Ioi.tendsto_right_iff,atBot_basis_Iio.tendsto_right_iff,forall_true_left, mem_Ioi, mem_Iio,after, and_self]
 
 -- 112:33-33 claim EscapeNotConvergence | Unsigned escape precludes a finite limit.
 theorem p112_l33 (h : Tendsto (fun n => |x n|) atTop atTop) : ¬ definition_3_1_3 x :=
@@ -54,7 +54,7 @@ theorem p112_l42 (h : BddBelow (range x)) : Monotone (low x) ∧
     (Tendsto (low x) atTop atTop ∨ definition_3_1_3 (low x)) := by
   have m : Monotone (low x) := by
     intro i j hij
-    refine le_csInf (show (tailSet x j).Nonempty from ⟨x j,j,le_rfl,rfl⟩) ?_
+    refine le_csInf (show (tailSet x j).Nonempty from ⟨x j,j,self_mem_Ici,rfl⟩) ?_
     rintro _ ⟨k,hk,rfl⟩
     exact csInf_le (h.mono (image_subset_range x (Ici i))) ⟨k,hij.trans hk,rfl⟩
   exact ⟨m,tendsto_atTop_of_monotone m⟩
@@ -69,7 +69,7 @@ theorem definition_3_1_13 (u : ℕ → ℝ) :
 theorem definition_3_1_14 (u : ℕ → ℝ) :
     Tendsto (fun n => ⨆ i ≥ n, extSeq u i) atTop (𝓝 (upper u)) := by
   rw [upper,limsup_eq_iInf_iSup_of_nat]
-  exact tendsto_atTop_iInf fun _ _ h => iSup₂_le fun i hi => le_iSup₂ i (h.trans hi)
+  exact tendsto_atTop_iInf fun _ _ h => iSup₂_le fun i hi => le_iSup₂_of_le i (h.trans hi) le_rfl
 
 -- 114:49-50 definition PartialLimit | Equivalence to a convergent subsequence includes both signed infinities.
 theorem definition_3_1_15 (u : ℕ → ℝ) (a : EReal) :
@@ -226,7 +226,8 @@ theorem example_3_1_14 : lower signs = -1 ∧ upper signs = 1 := by
     simp [Function.comp_def,extSeq,signsEven,tendsto_const_nhds]
   have d (n) : -1 ≤ extSeq signs n ∧ extSeq signs n ≤ 1 := by
     have h : |signs n| ≤ 1 := by simp [signs,abs_pow]
-    exact_mod_cast abs_le.mp h
+    unfold extSeq
+    exact ⟨EReal.coe_le_coe_iff.mpr (abs_le.mp h).1, EReal.coe_le_coe_iff.mpr (abs_le.mp h).2⟩
   exact ⟨le_antisymm (partialBounds (x := signs) oddInc a).1
     (le_liminf_of_le (by isBoundedDefault) (.of_forall fun n => (d n).1)),
     le_antisymm (limsup_le_of_le (by isBoundedDefault) (.of_forall fun n => (d n).2))
@@ -241,6 +242,7 @@ theorem example_3_1_15 : lower mixed = 0 ∧ upper mixed = ⊤ := by
     top_unique b.2⟩
   have p := rank_pos n
   have : 0 ≤ mixed n := by unfold mixed; split <;> positivity
+  unfold extSeq
   exact_mod_cast this
 
 -- 113:54-66 example RankExtrema | Both extended extrema of the ranks are positive infinity.
@@ -260,7 +262,7 @@ theorem example_3_1_17 : lower (fun n => signs n/rank n) = 0 ∧
 -- 114:23-33 example NegativeSquares | Negative squares escape below every bound.
 theorem example_3_1_18 : lower (fun n => -(rank n)^2) = ⊥ ∧ upper (fun n => -(rank n)^2) = ⊥ :=
   let h := EReal.tendsto_coe_nhds_bot_iff.mpr
-    ((tendsto_pow_atTop (by decide : 2 ≠ (0:ℕ))).comp rankTop).neg_atTop
+    (tendsto_neg_atTop_atBot.comp ((tendsto_pow_atTop (by decide : 2 ≠ (0:ℕ))).comp rankTop))
   ⟨h.liminf_eq,h.limsup_eq⟩
 
 -- 114:34-46 example SignedRanks | Opposite parities escape in opposite directions.
@@ -268,7 +270,7 @@ theorem example_3_1_19 : lower (fun n => signs n*rank n) = ⊥ ∧
     upper (fun n => signs n*rank n) = ⊤ := by
   let u := fun n => signs n*rank n
   have a : Tendsto (u ∘ oddSlot) atTop atBot := by
-    simpa [u,Function.comp_def,signsOdd] using (rankTop.comp oddInc.tendsto_atTop).neg_atTop
+    simpa [u,Function.comp_def,signsOdd] using (tendsto_neg_atTop_atBot.comp (rankTop.comp oddInc.tendsto_atTop))
   have b : Tendsto (u ∘ evenSlot) atTop atTop := by
     simpa [u,Function.comp_def,signsEven] using rankTop.comp evenInc.tendsto_atTop
   exact ⟨bot_unique (partialBounds (x := u) oddInc (EReal.tendsto_coe_nhds_bot_iff.mpr a)).1,

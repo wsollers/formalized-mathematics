@@ -84,7 +84,7 @@ theorem p056_l53_corrected (h : 0 < q) : rootBox q 0 = spanQ 1 q ∧ avgQ q (low
   · simp [rootBox,lowerRoot,avgQ,min_eq_right t,spanQ,div_self h.ne',max_eq_left t,
       min_eq_left t,max_eq_right t,add_comm]
 theorem p056_l56_counterexample :
-    width (rootBox (1/16) 2) > width (rootBox (1/16) 1)^2/2 := by decide
+    width (rootBox (1/16) 2) > width (rootBox (1/16) 1)^2/2 := by decide +kernel
 theorem p056_l56_corrected (h : 0 < q) (p : 0 < x) (a : 1/2 ≤ avgQ q x) :
     gapQ q (nextQ q x) ≤ gapQ q x ^ 2/2 := by
   rw [(p056_l39 h p).2.2.2]
@@ -92,7 +92,7 @@ theorem p056_l56_corrected (h : 0 < q) (p : 0 < x) (a : 1/2 ≤ avgQ q x) :
 theorem p056_l57 (L : ℕ → ℚ) (p : ∀ n, 0 ≤ L n) (a : L 0 < 1/2)
     (s : ∀ n, L (n+1) ≤ L n ^2/2) (n : ℕ) : L n < (1/2)^(2^n : ℕ) := by
   induction n with
-  | zero => simpa
+  | zero => simpa using a
   | succ n ih =>
     rw [pow_succ, pow_mul]
     nlinarith [s n,p n]
@@ -101,7 +101,7 @@ theorem exercise_1_4_4 (h : 0 < q) : good (Set.range (rootBox q)) ∧
     (∀ n, ((rootBox q n).fst : ℝ) ≤ Real.sqrt q ∧ Real.sqrt q ≤ ((rootBox q n).snd : ℝ)) ∧
     (rootBox 5 0).toProd = (1,5) ∧ (rootBox 5 1).toProd = (5/3,3) ∧
     (rootBox 5 2).toProd = (15/7,7/3) ∧ (rootBox 5 3).toProd = (105/47,47/21) := by
-  refine ⟨exercise_1_3_11 h,?_,by decide,by decide,by decide,by decide⟩
+  refine ⟨exercise_1_3_11 h,?_,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
   intro n
   rw [(rootEnds h n).1,(rootEnds h n).2]
   obtain ⟨p,a⟩ := lowerFacts h n

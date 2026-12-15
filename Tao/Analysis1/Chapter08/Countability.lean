@@ -19,7 +19,7 @@ abbrev Enumerable := definition_8_1_1
 -- 198:20-22 Compare with the bijection predicate from Chapter 3.
 theorem definition_8_1_1_iff (X : Type*) :
     Enumerable X ↔ Chapter03.Equinumerous X ℕ := by
-  rw [Chapter03.EquinumerosityViaEquivalences]
+  rw [Chapter03.Equinumerous, Chapter03.EquinumerosityViaEquivalences]
   exact ⟨fun ⟨e⟩ => ⟨e.symm⟩, fun ⟨e⟩ => ⟨e.symm⟩⟩
 abbrev EnumerabilityByBijection := definition_8_1_1_iff
 
@@ -78,7 +78,7 @@ abbrev ProperInfiniteSuccessorRange := p198_l13
 -- 198:27-199:5 Identity, successor and doubling enumerate the three examples.
 theorem examples_8_1_3 : Enumerable ℕ ∧ Enumerable {n : ℕ // n ≠ 0} ∧
     Enumerable ↥(range (fun n : ℕ => 2*n)) :=
-  ⟨⟨Equiv.refl _⟩,⟨successorList⟩,⟨Equiv.ofInjective _ (by intro a b h; omega)⟩⟩
+  ⟨⟨Equiv.refl _⟩,⟨successorList⟩,⟨Equiv.ofInjective _ (by intro a b h; change 2*a = 2*b at h; omega)⟩⟩
 abbrev NaturalsPositivesAndEvens := examples_8_1_3
 
 -- 199:6-16 Every element occurs at a unique zero-based index.
@@ -111,13 +111,14 @@ theorem p200_l09 {s : Set ℕ} {k : ℕ} (h : IsLeast s k) :
     IsGLB s k ∧ IsGLB ((fun n : ℕ => (n : ℝ)) '' s) (k:ℝ) := by
   refine ⟨h.isGLB, IsLeast.isGLB ⟨⟨k,h.1,rfl⟩,?_⟩⟩
   rintro _ ⟨m,hm,rfl⟩
+  change (k : ℝ) ≤ (m : ℝ)
   exact_mod_cast h.2 hm
 abbrev NaturalMinimumAsInfimum := @p200_l09
 
 -- 200:11-12 The positive evens start at two.
 theorem p200_l11 : IsLeast (range (fun n : ℕ => 2*(n+1))) 2 := by
   refine ⟨⟨0,rfl⟩,?_⟩
-  rintro _ ⟨n,rfl⟩; omega
+  rintro _ ⟨n,rfl⟩; change 2 ≤ 2*(n+1); omega
 abbrev LeastPositiveEven := p200_l11
 
 -- 204:30-33 Natural well-ordering, with uniqueness.
@@ -136,9 +137,9 @@ abbrev IntegersNotWellOrdered := exercise_8_1_2_integers
 -- 204:35 Halving refutes well-ordering of the positive rationals.
 theorem exercise_8_1_2_rationals : (Ioi (0:ℚ)).Nonempty ∧
     ¬ ∃ k, IsLeast (Ioi (0:ℚ)) k := by
-  refine ⟨⟨1,zero_lt_one⟩,?_⟩
+  refine ⟨⟨1,show (0:ℚ) < 1 by norm_num⟩,?_⟩
   rintro ⟨k,h⟩
-  exact (half_lt_self (show 0 < k from h.1)).not_ge (h.2 (half_pos h.1))
+  exact (half_lt_self (show 0 < k from h.1)).not_ge (h.2 (show k/2 ∈ Ioi 0 from half_pos (show 0 < k from h.1)))
 abbrev PositiveRationalsNotWellOrdered := exercise_8_1_2_rationals
 
 def unused (s : Set ℕ) (a : ℕ → ℕ) (n : ℕ) := {x ∈ s | ∀ m < n, x ≠ a m}
@@ -264,8 +265,9 @@ abbrev CountSequenceRange := @proposition_8_1_8
 -- 205:7 Precompose by a listing to reduce to a sequence.
 theorem exercise_8_1_5 (h : Enumerable X) (f : X → Y) : (range f).Countable := by
   obtain ⟨e⟩ := h
-  exact (proposition_8_1_8 (f ∘ e)).mono fun _ ⟨x,hx⟩ =>
-    ⟨e.symm x,by simpa using hx⟩
+  apply (proposition_8_1_8 (f ∘ e)).mono
+  rintro _ ⟨x,rfl⟩
+  exact ⟨e.symm x, by simp⟩
 abbrev EnumerateBeforeMapping := @exercise_8_1_5
 
 -- 202:4-6 Images of denumerable domains are at most countable.
@@ -298,14 +300,14 @@ theorem exercise_8_1_1 (X : Type*) :
         · obtain ⟨j,rfl⟩ := hb
           rw [step] at eq
           exact congrArg e (Nat.succ.inj (e.injective eq))
-        · rw [show f b = b by simp [f,hb]] at eq
+        · rw [show f b = b by simp only [f,dif_neg hb]] at eq
           exact (hb ⟨_,eq⟩).elim
-      · rw [show f a = a by simp [f,ha]] at eq
+      · rw [show f a = a by simp only [f,dif_neg ha]] at eq
         by_cases hb : b ∈ range e
         · obtain ⟨j,rfl⟩ := hb
           rw [step] at eq
           exact (ha ⟨_,eq.symm⟩).elim
-        · simpa [f,hb] using eq
+        · simpa only [f,dif_neg hb] using eq
     refine ⟨range f,⟨subset_univ _,?_⟩,
       (Chapter03.EquinumerosityViaEquivalences _ _).mpr ⟨Equiv.ofInjective f inj⟩⟩
     intro hu
@@ -314,7 +316,7 @@ theorem exercise_8_1_1 (X : Type*) :
     · obtain ⟨n,rfl⟩ := h
       rw [step] at hx
       exact Nat.succ_ne_zero n (e.injective hx)
-    · exact h ⟨0,by simpa [f,h] using hx.symm⟩
+    · exact h ⟨0,by simpa only [f,dif_neg h] using hx.symm⟩
   · rintro ⟨s,hs,f,hf⟩
     rw [← not_finite_iff_infinite]
     intro fin

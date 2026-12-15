@@ -102,7 +102,6 @@ theorem p073_l10 : #{x : ℝ | IsAlgebraic ℚ x} < #{x : ℝ | Transcendental �
 def increasingCode (s : ℕ → Bool) : {u : ℕ → ℕ // StrictMono u ∧ 0 < u 0} :=
   ⟨fun n => 2*n+1+(s n).toNat,by
     refine ⟨strictMono_nat_of_lt_succ (fun n => ?_),by simp⟩
-    dsimp
     cases s n <;> cases s (n+1) <;> simp <;> omega⟩
 
 -- 98:27-29 exercise IncreasingSequenceCardinality | Encode a bit at each positive adjacent pair; all natural sequences give the reverse bound. Fractions use regular base-q words.

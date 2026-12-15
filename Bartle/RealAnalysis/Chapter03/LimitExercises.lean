@@ -11,7 +11,9 @@ theorem exercise_3_2_1_a : Lim (fun n => (n:ℝ)/(n+1)) 1 := tendsto_natCast_div
 theorem exercise_3_2_1_b : p066_l32 (fun n => (-1)^n*(n:ℝ)/(n+1)) := by
   rintro ⟨x,h⟩
   refine alternating ⟨_,(h.div exercise_3_2_1_a one_ne_zero).congr' ?_⟩
-  filter_upwards [eventually_gt_atTop 0] with n hn; field_simp
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  simp only [Pi.div_apply]
+  field_simp
 -- 375:9-9 HalfIndexLowerBound
 theorem hint_3_2_1_c (x : ℝ) (h : 1 ≤ x) : x/2 ≤ x^2/(x+1) := by
   rw [le_div_iff₀ (by linarith)]; nlinarith
@@ -68,7 +70,9 @@ theorem exercise_3_2_6_c : Lim (fun n => (Real.sqrt n-1)/(Real.sqrt n+1)) 1 := b
     (by norm_num : (1:ℝ)+0 ≠ 0)
   norm_num at t
   apply t.congr'
-  filter_upwards [eventually_gt_atTop 0] with n hn; field_simp
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  simp only [Pi.div_apply]
+  field_simp <;> ring
 -- 79:67-68 SuccessorOverRootProduct
 theorem exercise_3_2_6_d : Lim (fun n => ((n:ℝ)+1)/(n*Real.sqrt n)) 0 := by
   have t := (example_3_1_6_a.const_add 1).mul invRoot
@@ -78,7 +82,7 @@ theorem exercise_3_2_6_d : Lim (fun n => ((n:ℝ)+1)/(n*Real.sqrt n)) 0 := by
 -- 79:70-71 BoundedTimesNull
 theorem exercise_3_2_7 (h : Lim u 0) (g : definition_3_2_1 v) : Lim (u*v) 0 := by
   obtain ⟨M,_,p⟩ := g
-  apply smallError (v := fun n => |u n|*M) (by simpa using h.abs.mul_const M)
+  apply smallError (v := fun n => |u n| * M) (by simpa using h.abs.mul_const M)
   filter_upwards [eventually_ge_atTop 1] with n hn
   simpa [abs_mul] using mul_le_mul_of_nonneg_left (p n hn) (abs_nonneg (u n))
 -- 79:73-74 VaryingExponent
@@ -91,7 +95,7 @@ theorem exercise_3_2_9 : let y : SeqR := fun n => Real.sqrt (n+1)-Real.sqrt n
   intro y
   have t : Lim (fun n => 1/(Real.sqrt (1+1/(n:ℝ))+1)) (1/2) := by
     convert (tendsto_const_nhds (x := (1:ℝ))).div ((example_3_1_6_a.const_add 1).sqrt.add_const 1)
-      (by positivity) using 2; norm_num
+      (by positivity) using 2 <;> norm_num [Real.sqrt_one]
   have g : Lim (fun n => Real.sqrt n*y n) (1/2) := by
     apply t.congr'
     filter_upwards [eventually_gt_atTop 0] with n hn
@@ -111,8 +115,10 @@ theorem exercise_3_2_10_a : Lim (fun n => (3*Real.sqrt n)^(1/(2*(n:ℝ)))) 1 := 
   simp only [Real.sqrt_one,mul_one] at t
   apply t.congr'
   filter_upwards with n
-  simp only [Real.sqrt_eq_rpow,Real.mul_rpow (by positivity) (by positivity),
-    ← Real.rpow_mul (by positivity)]
+  simp only [Real.sqrt_eq_rpow]
+  rw [Real.mul_rpow (Real.rpow_nonneg (by norm_num : (0:ℝ) ≤ 3) _) (by positivity),
+    Real.mul_rpow (by norm_num : (0:ℝ) ≤ 3) (by positivity)]
+  simp only [← Real.rpow_mul (by norm_num : (0:ℝ) ≤ 3), ← Real.rpow_mul (Nat.cast_nonneg n)]
   ring_nf
 -- 79:78-81 LogarithmicExponent
 theorem exercise_3_2_10_b : Lim (fun n => ((n:ℝ)+1)^(1/Real.log (n+1))) (Real.exp 1) := by
@@ -130,8 +136,9 @@ theorem exercise_3_2_11 (h : 0 < a) (g : a < b) :
   simp only [mul_zero,zero_add,div_one] at l
   apply l.congr'
   filter_upwards with n
-  rw [div_pow,pow_succ,pow_succ]
-  field_simp; ring
+  simp only [Pi.div_apply]
+  rw [div_pow,pow_succ a,pow_succ b]
+  field_simp
 
 -- 79:86-86 RootProductCorrection
 theorem exercise_3_2_12 (ha : 0 < a) (hb : 0 < b) :
@@ -142,7 +149,8 @@ theorem exercise_3_2_12 (ha : 0 < a) (hb : 0 < b) :
   norm_num at t
   apply t.congr'
   filter_upwards [eventually_gt_atTop 0] with n hn
-  rw [show (1+a/(n:ℝ))*(1+b/n) = ((n+a)*(n+b))/n^2 by field_simp; ring,
+  simp only [Pi.div_apply]
+  rw [show (1+a/(n:ℝ))*(1+b/n) = ((n+a)*(n+b))/n^2 by field_simp,
     Real.sqrt_div (by positivity),Real.sqrt_sq (Nat.cast_nonneg n)]
   field_simp
   nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ (n+a)*(n+b) by positivity)]

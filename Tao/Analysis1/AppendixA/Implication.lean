@@ -63,7 +63,7 @@ abbrev BothArithmeticClausesFalse := p331_l22
 
 theorem proposition_A_2_2 : (2 : ℤ) + 2 = 5 → (4 : ℤ) = 10 - 4 := by
   intro h
-  have twice : (4 : ℤ) + 4 = 10 := congrArg (fun t : ℤ => 2 * t) h
+  have twice : (4 : ℤ) + 4 = 10 := by omega
   exact eq_sub_of_add_eq twice
 
 abbrev DoubleThenSubtract := proposition_A_2_2

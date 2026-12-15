@@ -51,10 +51,10 @@ theorem exercise_1_3_9_b (e : X ≃ X) (I : Set X) :
     · rintro ⟨x,hx,⟨n,rfl⟩ | ⟨n,rfl⟩⟩
       · induction n with
         | zero => exact hx
-        | succ n ih => rw [iterate_succ_apply']; exact forward _ ih
+        | succ n ih => dsimp only; rw [iterate_succ_apply']; exact forward _ ih
       · induction n with
         | zero => exact hx
-        | succ n ih => rw [iterate_succ_apply']; exact backward _ ih
+        | succ n ih => dsimp only; rw [iterate_succ_apply']; exact backward _ ih
   · intro h
     have inc {x : X} (hx : x ∈ I) {y : X} (hy : y ∈ orbitBoth e x) : y ∈ I := by
       rw [h]; exact mem_iUnion₂.mpr ⟨x,hx,hy⟩

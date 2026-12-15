@@ -218,7 +218,7 @@ theorem theorem_B_1_4 (m : ℕ) (hm : 0 < m) : ∃! w : PositiveWord, NaturalVal
     | succ i => simpa [single] using w.padded (i+1) (by omega)
   obtain ⟨s,r,hs,lt,le,e⟩ := p350_l35 x (le_of_not_gt h)
   obtain ⟨a,ha,uniq⟩ := ih s hs (lt.trans_le le)
-  refine ⟨appendUnit a r,by rw [p351_l10,ha,← e],?_⟩
+  refine ⟨appendUnit a r,by dsimp only; rw [p351_l10,ha,← e],?_⟩
   intro w hw
   have ht : 0 < w.top := by
     by_contra! bad

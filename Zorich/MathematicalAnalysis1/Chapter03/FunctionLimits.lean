@@ -15,7 +15,7 @@ theorem definition_3_2_1 : (AccPt a (𝓟 E) ∧ Tendsto f (approach E a) (𝓝 
     accum E a ∧ ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       ∀ x ∈ E, 0 < |x-a| → |x-a| < δ → |f x-A| < ε := by
   simp only [accPt_principal_iff_nhdsWithin,accum,approach,Metric.tendsto_nhdsWithin_nhds,
-    Real.dist_eq,mem_sdiff,mem_singleton_iff,abs_pos,sub_ne_zero,and_imp]
+    Real.dist_eq,Set.mem_sdiff,mem_singleton_iff,abs_pos,sub_ne_zero,and_imp]
 
 -- 128:8-21 example DampedOscillation | The center need not be in the domain; the tolerance itself works as radius.
 theorem example_3_2_1 :
@@ -39,8 +39,11 @@ theorem p128_l33 (h : AccPt a (𝓟 E)) {l r : ℝ} (u : l < a) (v : a < r) :
 theorem p128_l34 : Tendsto f (approach E a) (𝓝 A) ↔
     ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       f '' ((E \ {a}) ∩ Metric.ball a δ) ⊆ Metric.ball A ε := by
-  simp only [approach,Metric.tendsto_nhdsWithin_nhds,image_subset_iff,subset_def,
+  simp only [approach,Metric.tendsto_nhdsWithin_nhds,Set.image_subset_iff,subset_def,Set.mem_image,
     mem_preimage,mem_inter_iff,Metric.mem_ball,and_imp]
+  constructor <;> intro h ε he <;> obtain ⟨δ,hδ,k⟩ := h ε he <;> refine ⟨δ,hδ,?_⟩
+  · rintro _ ⟨x, ⟨hx, hd⟩, rfl⟩; exact k hx hd
+  · intro x hx hd; exact k _ ⟨x, ⟨hx, hd⟩, rfl⟩
 
 -- 129:8-35 definition NeighborhoodLimit | Full topological version of the image test.
 theorem definition_3_2_3 {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -90,7 +93,7 @@ def wave (x : ℝ) := Real.sin (1/x)
 lemma probeLimit (c : ℝ) : Tendsto (probe c) atTop (𝓝[≠] 0) := by
   have t : Tendsto (fun n => c+rank n*(2*Real.pi)) atTop atTop :=
     tendsto_atTop_add_const_left atTop c (rankTop.atTop_mul_const (by positivity))
-  refine tendsto_nhdsWithin_iff.mpr ⟨by simpa [probe,one_div] using t.inv_tendsto_atTop,?_⟩
+  refine tendsto_nhdsWithin_iff.mpr ⟨by change Tendsto (fun n => 1/_) _ _; simpa [probe,one_div,Pi.inv_def] using t.inv_tendsto_atTop,?_⟩
   exact (t.eventually (eventually_gt_atTop 0)).mono fun n h => (one_div_pos.mpr h).ne'
 
 lemma waveValue {c : ℝ} (hc : -Real.pi ≤ c) (n : ℕ) :

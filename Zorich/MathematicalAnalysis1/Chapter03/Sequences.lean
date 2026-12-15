@@ -79,7 +79,7 @@ theorem example_3_1_5 (q : ℝ) (h : 1 < |q|) :
     Tendsto (fun n : ℕ => 1/q^(n+1)) atTop (𝓝 0) := by
   have t := tendsto_pow_atTop_nhds_zero_of_abs_lt_one (r := q⁻¹)
     (by rw [abs_inv]; exact inv_lt_one_of_one_lt₀ h)
-  simpa [pow_succ, inv_pow, one_div] using t.mul_const q⁻¹
+  simpa [pow_succ, inv_pow, one_div, mul_comm] using t.mul_const q⁻¹
 
 -- 102:30-35 counterexample GeometricEquality | The first comparison is attained, even at base two.
 theorem p102_l30_obstruction : ¬ |1/(2:ℝ)^2-0| < 1/|(2:ℝ)|^2 := by norm_num
@@ -212,10 +212,10 @@ theorem p105_l15_corrected {u v ε : ℝ} (he : 0 < ε) (hb : b ≠ 0)
   have r : |b-v|/|v| < 1/2 := (div_lt_iff₀ vp).mpr (by linarith)
   have l := Chapter02.formula_2_3 a b u v hb (abs_pos.mp vp) (by linarith)
   have w : b^2 < 4*v^2 := by nlinarith [sq_abs b,sq_abs v]
-  have i : |u|*|b-v| < ε/4*v^2 := by
+  have i : |u| * |b-v| < ε/4*v^2 := by
     rw [lt_div_iff₀ (by positivity)] at k₂
     nlinarith [mul_le_mul_of_nonneg_right p.le (abs_nonneg (b-v)),mul_lt_mul_of_pos_left w he]
-  have j : |v|*|a-u| < ε/4*v^2 := by
+  have j : |v| * |a-u| < ε/4*v^2 := by
     have d : |a-u| < ε/4*|v| := by nlinarith
     rw [← sq_abs v]; nlinarith [mul_lt_mul_of_pos_left d vp]
   have s : 0 < v^2 := sq_pos_of_ne_zero (abs_pos.mp vp)

@@ -92,7 +92,7 @@ abbrev PositiveSquareRepresentative := p108_l32
 theorem p108_l34 (x : ℚ) (h : x^2 = 2) :
     ∃ p q : ℕ, 0 < p ∧ 0 < q ∧ |x| = (p : ℚ)/q ∧ p^2 = 2*q^2 := by
   obtain ⟨_, hx, e⟩ := PositiveSquareRepresentative x h
-  obtain ⟨a, b, ha, hb, hab⟩ := (PositiveRatioIff _).mp hx
+  obtain ⟨a, b, ha, hb, hab⟩ := (PositiveRatioIff _).mpr hx
   obtain ⟨p, hp, rfl⟩ := (IntegerSignsByNaturals a).1.mp ha
   obtain ⟨q, hq, rfl⟩ := (IntegerSignsByNaturals b).1.mp hb
   simp only [Int.cast_natCast] at hab

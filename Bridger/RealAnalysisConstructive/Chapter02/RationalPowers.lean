@@ -55,7 +55,7 @@ theorem exercise_2_3_1_b (A : ℝ) (m n : ℤ) : (A^m)^n = A^(m*n) := by
     change (A^(-((i+1:ℕ):ℤ)))^n = A^(-((i+1:ℕ):ℤ)*n)
     rw [neg_mul,zpow_neg,inv_zpow,zpow_neg]
     cases n with
-    | ofNat j => rw [pos]
+    | ofNat j => exact congrArg Inv.inv (pos (i+1) j)
     | negSucc j =>
       rw [show Int.negSucc j = -((j+1:ℕ):ℤ) by rfl,mul_neg,zpow_neg,zpow_neg,pos]
 
@@ -88,6 +88,7 @@ theorem lemma_2_3_4 (a : 0 < A) (m : ℤ) (p : n ≠ 0) :
     (intRoot A n)^m = intRoot (A^m) n := by
   apply lemma_2_3_3 (zpow_pos (Real.rpow_pos_of_pos a _) m)
     (Real.rpow_pos_of_pos (zpow_pos a m) _) p
+  change ((intRoot A n)^m)^n = (intRoot (A^m) n)^n
   rw [zpow_comm,intRoot_eq a p,intRoot_eq (zpow_pos a m) p]
 
 theorem p101_l12_counterexample : intRoot 2 0 ^ (0:ℤ) ≠ (2:ℝ) := by norm_num
@@ -124,12 +125,14 @@ theorem lemma_2_3_7 (a : 0 < A) (b : 0 < B) (p : n ≠ 0) :
     intRoot (A*B) n = intRoot A n*intRoot B n := by
   apply lemma_2_3_3 (Real.rpow_pos_of_pos (mul_pos a b) _)
     (mul_pos (Real.rpow_pos_of_pos a _) (Real.rpow_pos_of_pos b _)) p
+  change (intRoot (A*B) n)^n = (intRoot A n*intRoot B n)^n
   rw [mul_zpow,intRoot_eq a p,intRoot_eq b p,intRoot_eq (mul_pos a b) p]
 
 theorem proposition_2_3_8_1 (a : 0 < A) (m n u v : ℤ) (p : n ≠ 0) (q : v ≠ 0)
     (e : m*v = u*n) : intRoot (A^m) n = intRoot (A^u) v := by
   apply lemma_2_3_3 (Real.rpow_pos_of_pos (zpow_pos a m) _)
     (Real.rpow_pos_of_pos (zpow_pos a u) _) (mul_ne_zero p q)
+  change (intRoot (A^m) n)^(n*v) = (intRoot (A^u) v)^(n*v)
   rw [zpow_mul,intRoot_eq (zpow_pos a m) p,Int.mul_comm n v,zpow_mul _ v n,
     intRoot_eq (zpow_pos a u) q,← zpow_mul,← zpow_mul,e]
 theorem proposition_2_3_8_2 (a : 0 < A) (b : 0 < B) (r : ℚ) :

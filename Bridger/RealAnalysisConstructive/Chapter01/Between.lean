@@ -163,7 +163,8 @@ theorem proposition_1_5_42 (f : ℕ → Number) (n : ℕ) (h : ∀ i, i+2 ≤ n 
     match n with
     | 0 => simp [between,realLe]
     | 1 => simp [between,realLe]
-    | i+2 => exact proposition_1_5_41 _ _ _ _ _ (h i le_rfl)
+    | i+2 =>
+      exact proposition_1_5_41 _ _ _ _ _ (h i le_rfl)
         (ih i (by omega) (fun j k => h j (by omega))) (ih (i+1) (by omega) (fun j k => h j (by omega)))
 theorem proposition_1_5_43 : between A B C ↔ (B ≤ C → B ≤ A ∧ A ≤ C) ∧ (C ≤ B → C ≤ A ∧ A ≤ B) := by
   simp only [between,realLe,valMin,valMax]; grind

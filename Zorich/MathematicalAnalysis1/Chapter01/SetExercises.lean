@@ -50,7 +50,9 @@ theorem exercise_1_2_3_b (M A B : Set α) : M \ (A ∩ B) = (M \ A) ∪ (M \ B) 
 
 theorem exercise_1_2_4_a (a b c d : ℝ) :
     Icc a b ×ˢ Icc c d = {p | a ≤ p.1 ∧ p.1 ≤ b ∧ c ≤ p.2 ∧ p.2 ≤ d} := by
-  ext; simp [Set.mem_Icc, and_assoc]
+  ext p
+  change ((_ ∧ _) ∧ (_ ∧ _)) ↔ a ≤ p.1 ∧ p.1 ≤ b ∧ c ≤ p.2 ∧ p.2 ≤ d
+  tauto
 
 theorem exercise_1_2_4_b : (univ : Set ℝ) ×ˢ (univ : Set ℝ) = univ := by simp
 
@@ -111,7 +113,9 @@ theorem exercise_1_2_7 (M A B : Set α) (x : α) (h : x ∈ M) :
     (x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B) ∧
     (x ∈ M \ (A ∩ B) ↔ x ∉ A ∨ x ∉ B) ∧
     (x ∈ M \ (A ∪ B) ↔ x ∉ A ∧ x ∉ B) := by
-  simp [h, exercise_1_1_2_a, exercise_1_1_2_b]
+  classical
+  simp only [mem_sdiff, mem_inter_iff, mem_union, h, true_and]
+  tauto
 
 abbrev CommonUpperSet := @exercise_1_2_1_a
 abbrev CommonLowerSet := @exercise_1_2_1_b

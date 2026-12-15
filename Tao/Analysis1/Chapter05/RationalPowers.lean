@@ -69,7 +69,7 @@ theorem p141_l27 (x : ℝ) (hx : 0<x) (a a' b b' : ℕ)
   refine ⟨y,PositiveRoot _ hx _ _,?_,?_,by rw [← pow_mul,← pow_mul,Nat.mul_comm]⟩
   · unfold y
     rw [← RootIteration x hx.le b' a hb' ha,RootPowerIdentity]
-  · have same (i j : ℕ) (pi : 0<i) (pj : 0<j) (e : i=j) :
+  · have same (i j : ℕ) (pi : 0 < i) (pj : 0 < j) (e : i=j) :
         RootOf x hx.le i pi = RootOf x hx.le j pj := by subst j; rfl
     have H : y = RootOf x hx.le (b*a') (Nat.mul_pos hb ha') := same _ _ _ _ k
     rw [H,← RootIteration x hx.le b a' hb ha',RootPowerIdentity]

@@ -100,7 +100,7 @@ theorem exercise_1_3_10_obstruction :
   · intro x t
     by_cases e : x = 0
     · simpa [e,f,r0] using (hasDerivAt_const t (0 : ℝ))
-    · simpa [f,e,inv,Pi.pow_apply] using ((hasDerivAt_id' t).const_add (r x)).pow 3
+    · simpa [f,e,inv,Pi.pow_def] using ((hasDerivAt_id' t).const_add (r x)).pow 3
 
 abbrev InfiniteLengthPath := @example_1_3_8_obstruction
 abbrev UnrestrictedTrajectory := @exercise_1_3_8_a_10_free

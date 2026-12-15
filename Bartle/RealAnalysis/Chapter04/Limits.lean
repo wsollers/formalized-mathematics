@@ -99,7 +99,7 @@ theorem p114_l16 (c : ℝ) : Has univ c (fun x => x^2) (c^2) :=
 theorem theorem_4_1_9_a (hc : Accum A c) : ¬ Has A c f L ↔
     ∃ u, PathTo A c u ∧ ¬ Lim (f ∘ u) L := by
   rw [theorem_4_1_8 hc]
-  simp only [not_forall,not_imp]
+  simp only [not_forall, _root_.not_imp, exists_prop]
 
 private theorem mergePaths {u v : SeqR} (hu : PathTo A c u) (hv : PathTo A c v) :
     ∃ w, PathTo A c w ∧ (∀ n : ℕ, w (2*n) = u (n+1)) ∧
@@ -138,10 +138,10 @@ theorem theorem_4_1_9_b (hc : Accum A c) : NoLimit A c f ↔
     obtain ⟨M,hM⟩ := H w hw
     have even : Lim (fun n => f (u (n+1))) M := by
       simpa only [Function.comp_def,he] using
-        hM.comp (show StrictMono (fun n : ℕ => 2*n) from fun _ _ e => by omega).tendsto_atTop
+        hM.comp (show StrictMono (fun n : ℕ => 2*n) from fun _ _ e => by dsimp only; omega).tendsto_atTop
     have odd : Lim (fun n => f (v (n+1))) M := by
       simpa only [Function.comp_def,ho] using
-        hM.comp (show StrictMono (fun n : ℕ => 2*n+1) from fun _ _ e => by omega).tendsto_atTop
+        hM.comp (show StrictMono (fun n : ℕ => 2*n+1) from fun _ _ e => by dsimp only; omega).tendsto_atTop
     have e : L = M := tendsto_nhds_unique (hL.comp (tendsto_add_atTop_nat 1)) even
     rw [e]
     exact (tendsto_add_atTop_iff_nat 1).mp odd

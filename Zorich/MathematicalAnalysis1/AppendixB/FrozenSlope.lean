@@ -36,9 +36,8 @@ abbrev FrozenInverseSlopeResidual := @p589_l44
 
 theorem p589_l46 (hc : deriv f c ≠ 0) {x : ℝ} (hx : DifferentiableAt ℝ f x) :
     HasDerivAt (FrozenStep f c) (1 - deriv f x / deriv f c) x := by
-  rw [(p589_l44 hc).1]
-  simpa [ResidualStep, p587_l07, div_eq_mul_inv, mul_comm] using
-    (hasDerivAt_id' x).sub (hx.hasDerivAt.div_const (deriv f c))
+  change HasDerivAt (fun t => t - f t / deriv f c) _ x
+  exact (hasDerivAt_id' x).sub (hx.hasDerivAt.div_const (deriv f c))
 abbrev FrozenStepDerivative := @p589_l46
 
 theorem p589_l47 (hc : deriv f c ≠ 0) (h : ContinuousAt (deriv f) c) :
@@ -91,7 +90,7 @@ theorem p589_l51_obstruction :
       ∀ x ∈ S, g x ≠ 0 ∧ ¬ IsFixedPt (FrozenStep g 1) x := by
   intro g S
   have d (x) : HasDerivAt g (1+2*x) x := by
-    simpa [g] using (hasDerivAt_id' x).add (hasDerivAt_pow 2 x)
+    simpa [g, Pi.add_def] using (hasDerivAt_id' x).add (hasDerivAt_pow 2 x)
   have e : deriv g = fun x => 1+2*x := funext fun x => (d x).deriv
   have h1 : deriv g 1 = 3 := by rw [e]; norm_num
   have ne : deriv g 1 ≠ 0 := by rw [h1]; norm_num

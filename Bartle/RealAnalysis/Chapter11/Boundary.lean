@@ -157,7 +157,7 @@ theorem exercise_11_1_16_strict :
   simp
 
 theorem exercise_11_1_18 (c : IsClosed A) (h : A.Nonempty) (b : BddAbove A) :
-    sSup A ∈ A := c.closure_eq ▸ csSup_mem_closure h b
+    sSup A ∈ A := by simpa only [c.closure_eq] using csSup_mem_closure h b
 
 abbrev OpenAndClosedRays := @exercise_11_1_2
 abbrev UnionInductionStep := @hint_11_1_3

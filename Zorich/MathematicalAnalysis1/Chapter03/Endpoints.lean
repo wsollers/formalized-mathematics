@@ -10,7 +10,7 @@ lemma reciprocalFar : Tendsto (fun x : ℝ => 1/x) (𝓝[≠] 0) infinityBase :=
   rw [← nhdsLT_sup_nhdsGT, infinityBase]
   simp only [one_div]
   exact tendsto_inv_nhdsLT_zero.sup_sup tendsto_inv_nhdsGT_zero |>.mono_right
-    (le_of_eq sup_comm)
+    (le_of_eq (sup_comm _ _))
 
 lemma farNe : ∀ᶠ x in infinityBase, x ≠ 0 :=
   infinityTest.mpr ⟨0,fun _ h => abs_pos.mp h⟩
@@ -84,7 +84,7 @@ theorem example_3_2_20 : Tendsto (fun x : ℝ => (1+1/x)^x) infinityBase (𝓝 (
   have d : 1+1/x = (1+1/(-x-1))⁻¹ := by
     field_simp [a.ne',b.ne']; ring
   simp only [Function.comp_apply,d,Real.inv_rpow b.le,← Real.rpow_neg b.le]
-  rw [show -x = -x-1+1 by ring,Real.rpow_add b,Real.rpow_one]
+  exact (by simpa only [sub_add_cancel, Real.rpow_one] using (Real.rpow_add b (-x-1) 1).symm)
 
 -- 155:115-120 example EulerNearZero | Inversion sends both sides of the puncture to unsigned infinity.
 theorem example_3_2_21 : Tendsto (fun t : ℝ => (1+t)^(1/t)) (𝓝[≠] 0) (𝓝 (exp 1)) := by
@@ -173,7 +173,7 @@ theorem p157_l11 {a b : ℝ} (h : IsLUB E b) (k : IsGLB E a) :
 theorem p157_l22_obstruction : ∃ g : ℝ → ℝ, MonotoneOn g (Iic 0) ∧
     Tendsto g (approach (Iic 0) 0) (𝓝 0) ∧ 0 < g 0 := by
   refine ⟨fun x => if x < 0 then 0 else 1,?_,?_,by simp⟩
-  · intro x _ y _ h; split_ifs <;> linarith
+  · intro x _ y _ h; dsimp only; split_ifs <;> linarith
   apply theorem_3_2_1_a
   filter_upwards [self_mem_nhdsWithin] with x i
   exact if_pos (lt_of_le_of_ne i.1 i.2)

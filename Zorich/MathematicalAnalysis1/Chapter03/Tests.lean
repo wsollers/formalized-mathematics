@@ -39,6 +39,7 @@ theorem corollary_3_1_9_b (h : 1 < upper (root a)) : ¬ conv a := by
     have u := one_le_pow₀ b.le (n := i+1)
     rw [rootPow] at u
     exact hi.not_ge u
+  unfold extSeq
   exact_mod_cast k
 
 def powerTerm (k n : ℕ) := 1/(rank n)^k
@@ -50,7 +51,7 @@ lemma threshold (k : ℕ) :
     apply t.congr
     intro n
     have p := rank_pos n
-    rw [root,powerTerm,abs_of_pos (by positivity),one_div,
+    rw [root,powerTerm,abs_of_pos (by positivity),one_div,one_div,
       Real.inv_rpow (by positivity),← Real.rpow_natCast_mul p.le, mul_comm (k:ℝ),
       Real.rpow_mul_natCast p.le]
   refine ⟨by simpa using (EReal.tendsto_coe.mpr u).limsup_eq,?_⟩
@@ -68,6 +69,7 @@ lemma squareAbsolute : conv (fun n => |powerTerm 2 n|) := by
     ext n; exact abs_of_nonneg (by unfold powerTerm; positivity)
   rw [k]; exact ⟨_,example_3_1_24.2.2⟩
 lemma harmonicFailure : ¬ conv (powerTerm 1) := by
+  change ¬ conv (fun n => powerTerm 1 n)
   simpa [powerTerm] using example_3_1_21.2.2.1
 
 -- 120:37-80 corollary RootTestBorder | Reciprocal ranks and squares witness the two outcomes at one.
@@ -77,7 +79,7 @@ theorem corollary_3_1_9_c : upper (root (powerTerm 1)) = 1 ∧ ¬ conv (powerTer
 
 def alternatingPower (x : ℝ) (n : ℕ) := (2+signs n)^(n+1)*x^(n+1)
 lemma alternatingRoot (x : ℝ) (n : ℕ) :
-    root (alternatingPower x) n = |2+signs n|*|x| := by
+    root (alternatingPower x) n = |2+signs n| * |x| := by
   rw [root,alternatingPower,abs_mul,abs_pow,abs_pow,← mul_pow,
     show rank n = ((n+1:ℕ):ℝ) by simp [rank],one_div,
     Real.pow_rpow_inv_natCast (by positivity) (by omega)]
@@ -117,7 +119,7 @@ theorem corollary_3_1_10_a (d : ∀ᶠ n in atTop, a n ≠ 0)
     (h : Tendsto (ratio a) atTop (𝓝 r)) (p : r < 1) : conv (fun n => |a n|) := by
   apply definition_3_1_21.mpr
   exact (summable_of_ratio_test_tendsto_lt_one p d
-    (by simpa only [Real.norm_eq_abs,ratio,abs_div] using h)).abs
+    (by change Tendsto (fun n => ratio a n) _ _ at h; simpa only [Real.norm_eq_abs,ratio,abs_div] using h)).abs
 
 -- 121:46-51 corollary RatioTestAbove | Eventual strict growth rules out even conditional convergence.
 theorem corollary_3_1_10_b (h : Tendsto (ratio a) atTop (𝓝 r)) (p : 1 < r) : ¬ conv a := by
@@ -125,7 +127,7 @@ theorem corollary_3_1_10_b (h : Tendsto (ratio a) atTop (𝓝 r)) (p : 1 < r) : 
   have u (n) (hn : N ≤ n) : 0 < |a n| ∧ |a n| < |a (n+1)| := by
     have k : 1 < |a (n+1)/a n| := t n hn
     rw [abs_div] at k
-    have b : a n ≠ 0 := by intro e; simp [e] at k
+    have b : a n ≠ 0 := by intro e; norm_num [e] at k
     exact ⟨abs_pos.mpr b,(one_lt_div (abs_pos.mpr b)).mp k⟩
   have m : Monotone (fun n => |a (n+N)|) := monotone_nat_of_le_succ fun n => by
     rw [Nat.succ_add]; exact (u _ (by omega)).2.le

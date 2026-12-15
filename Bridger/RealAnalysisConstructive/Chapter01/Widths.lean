@@ -35,7 +35,7 @@ lemma reciprocalEstimate (h : away I) (d : ℚ) (hd : 0 < d) (k : d ≤ I.fst * 
   have s := right_ne_zero_of_mul (ne_of_gt hp)
   change 1 / I.fst - 1 / I.snd ≤ _
   rw [show 1 / I.fst - 1 / I.snd = width I / (I.fst * I.snd) by
-    unfold width; field_simp; ring]
+    unfold width; field_simp]
   exact div_le_div_of_nonneg_left (width_nn I) hd k
 
 theorem proposition_1_1_25 {c : ℚ} (h : 0 < c) (a : c ≤ I.fst) :
@@ -141,7 +141,7 @@ theorem proposition_1_1_34 : width (upper I J) ≤ max (width I) (width J) ∧
   grind
 
 theorem p036_l10 : let A := box 0 1000 (by norm_num); let B := box 999 1000 (by norm_num);
-    width (upper A B) = 1 ∧ width (lower A B) = 1000 := by decide
+    width (upper A B) = 1 ∧ width (lower A B) = 1000 := by norm_num [width, upper, lower, box]
 
 def upperMany (L : List Q) := L.foldl upper I
 def lowerMany (L : List Q) := L.foldl lower I
@@ -176,6 +176,7 @@ lemma foldHull (f : Q → Q → Q) (g : ℚ → ℚ → ℚ) (e : ∀ X Y,
   · intro A h
     have points (p : Q → ℚ) (hp : ∀ X, p X ∈ X) :
         List.Forall₂ (fun y B => y ∈ B) (L.map p) L := by
+      clear h
       induction L with
       | nil => exact .nil
       | cons X _ ih => exact .cons (hp X) ih

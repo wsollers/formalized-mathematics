@@ -81,9 +81,9 @@ theorem exercise_3_5_12_challenge (c : X) (F : ℕ × X → X) :
   have step : ∀ n x, R n x → R n.succ (F (n,x)) :=
     fun n x h P z s => s n x (h P z s)
   have invert (n : ℕ) (x : X) (hx : R n x) :
-      (n = 0 ∧ x = c) ∨ ∃ (i : ℕ) y, n = i.succ ∧ R i y ∧ x = F (i,y) := by
+      (n = 0 ∧ x = c) ∨ ∃ (i : ℕ) (y : X), n = i.succ ∧ R i y ∧ x = F (i,y) := by
     let Q := fun m v => (m = (0 : ℕ) ∧ v = c) ∨
-      ∃ (i : ℕ) y, m = i.succ ∧ R i y ∧ v = F (i,y)
+      ∃ (i : ℕ) (y : X), m = i.succ ∧ R i y ∧ v = F (i,y)
     refine hx Q (.inl ⟨rfl,rfl⟩) ?_
     intro i y h
     refine .inr ⟨i,y,rfl,?_,rfl⟩
@@ -189,6 +189,7 @@ theorem exercise_3_5_13 (z : X) (s : X → X) (h : Chapter02.p038_l04 z s) :
     apply h.2.2 (fun x => ∃ n, f n = x) ⟨0,hz⟩
     rintro _ ⟨n,rfl⟩; exact ⟨n.succ,step n⟩
   have inj : ∀ n m, f n = f m → n = m := by
+    intro n
     induction n with
     | zero =>
       rintro (_|m) e
