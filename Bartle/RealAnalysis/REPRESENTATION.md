@@ -210,6 +210,56 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
   powers use positive denominators, with strictly positive bases for
   negative powers, including in Figure 5.6.8.
 
+## Chapter 6
+
+- `HasDerivWithinAt` represents the relative derivative. `p170_l39`
+  identifies the punctured secant filter with Chapter 4's `Has`; the
+  radius formulation uses an accumulation point. `p170_l52` restricts
+  the derivative function to its actual domain. At an interior point the
+  ambient derivative suffices. Inverse derivatives use the image as
+  domain and retain one-sided tests at its ends.
+- `oddRoot` is the signed odd root, not a general real power at a
+  negative input. In Exercise 6.1.12 the corrected criterion works for
+  any extension agreeing on positive inputs and bounded in magnitude
+  by the absolute power. The positive side alone gives necessity.
+- For the cosine series, `roughTerm` starts at index zero. Second
+  differences at even multiples of `π/3^n` separate the resonant
+  frequency from the lower frequencies. The resulting lower bound
+  contradicts the local secant bound at every prospective derivative.
+- `Relative` keeps endpoint derivatives; `Slopes` concerns open
+  intervals. Local extrema include eligible domain endpoints. In
+  Exercises 6.2.1(b), 2(b), 3(b,c) the statements classify the
+  negative function: interchange maxima and minima and reverse the
+  monotonicities. A pole is not part of either adjacent interval.
+- `J n x` uses the integer-order first-kind representation given by
+  the mean of `cos (n*t − x*sin t)` on `[0,π]`. Differentiating in
+  `x` and integrating the phase derivative in `t` give the two
+  weighted identities. This use of Mathlib's interval integral defines
+  an auxiliary special function; it does not identify any of the book's
+  integration notions with each other or with that integral.
+- The quotient rules use eventual differentiability and eventual
+  nonvanishing of the denominator derivative on a side, equivalently
+  on some smaller open interval or tail. Both sides combine on the
+  punctured neighborhood. Infinite targets are `atTop` or `atBot`;
+  an infinite denominator needs no numerator limit. `AtZero`,
+  `RightZero` and `Tail` distinguish deleted, right and positive-tail
+  limits in the examples.
+- A `Jet` lists the original function at zero order and successive
+  derivatives. `p196_l03` relates adjacent orders on the given domain.
+  `SmoothSegment` requires continuity through order `n` on the closed
+  interval but only interior derivatives through order `n+1`. Taylor
+  interpolation uses factorial coefficients, with zero error treated
+  separately on the diagonal. Decimal approximations are error bounds,
+  not identities with truncated decimals.
+- `runNewton f D x 0` is the book's first seed. `K*δ < 1` also covers
+  zero curvature without dividing by zero. The two long cubic paths use
+  rational outward enclosures; each step checks a common derivative
+  sign away from the poles and bounds both endpoint images. The starts
+  `0` and `−2` reach the positive basin after 15 and 61 updates,
+  respectively. The convergence argument then applies to the whole tail.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
@@ -252,6 +302,15 @@ record. Repeated conclusions are counted once.
 | 5.5 | 379 | 1(a,b) → 70–71; 2(a,b) → 73; 3 → 75; 4(b) → 77; 6 → 78–79; 7 → 81–84; 9 → 90–91 |
 | 5.6 | 380 | 1 → 16; 4 → 17; 6 → 19–20; 7 → 22–23; 8 → 25–26; 11 → 28; 14 → 30–32; 15 → 34 |
 | 5.6 | 167–168 | 8 → 167:39; 13 → 168:13–14 (in the exercises) |
+| 6.1 | 380 | 1(a) → 47; 1(c) → 49–52; 4 → 53; 5(a,b) → 55; 5(c,d) → 56; 6 → 58; 8(a,c) → 60–61; 10 → 63–65; 11(a,b) → 67; 11(c,d) → 68; 14 → 69; 16 → 71 |
+| 6.1 | 179 | 17 → 88–89 (in the exercise) |
+| 6.2 | 380 | 1(a,c) → 77–78; 2(a,c) → 80–81; 3(a,c) → 83–84; 6 → 86; 9 → 88–89 |
+| 6.2 | 381 | 10 → 3–4; 14 → 5; 17 → 6; 20(a,b) → 7; 20(c) → 8 |
+| 6.2 | 187 | 5 → 47–48; 7 → 52–53; 8 → 59–60 (in the exercises) |
+| 6.3 | 381 | 1 → 10; 4 → 11; 6(a–d) → 12; 7(a–d) → 13; 8(a–d) → 14; 9(a–d) → 15; 10(a–d) → 16 |
+| 6.3 | 194–195 | 1 → 194:65; 11 → 195:66 (in the exercises) |
+| 6.4 | 381 | 1 → 20; 4 → 22–23; 5 → 24; 6 → 25; 11 → 26; 17 → 27; 19 → 28–29; 20, 21 → 30; 22, 23 → 31; 24 → 32 |
+| 6.4 | 203 | 8 → 50; 10 → 58–60 (in the exercises) |
 
 The repeated set in the last sentence of the hint to 1.1.2 adds only a
 reflexive equality; `theorem_1_1_4_b` proves both intended inclusions.

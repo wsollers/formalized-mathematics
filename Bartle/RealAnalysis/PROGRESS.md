@@ -12,10 +12,10 @@ and `open` counts original statements not established as written. The
 | 3 | PDF 64–107 (printed 52–95), §§3.1–3.7; hints PDF 374–377 | 435 | 12 | 16 |
 | 4 | PDF 108–130 (printed 96–118), §§4.1–4.3; hints PDF 377–378 | 249 | 3 | 3 |
 | 5 | PDF 131–168 (printed 119–156), §§5.1–5.6; hints PDF 378–380 | 361 | 13 | 11 |
-| **Total** | **1,732 source records** | **1,633** | **58** | **41** |
+| 6 | PDF 169–204 (printed 157–192), §§6.1–6.4; hints PDF 380–381 | 289 | 9 | 9 |
+| **Total** | **2,039 source records** | **1,922** | **67** | **50** |
 
-**Paused after Chapter 5.** Only if requested, resume at Chapter 6,
-PDF 169 (printed 157).
+**Next source:** Chapter 7, PDF 205 (printed 193).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -103,5 +103,28 @@ labelled correction:
 
 These are issues with the printed readings, not unfinished proof scripts.
 No separate proof gap was identified in the textual review.
+
+Chapter 6 covers all 17, 20, 12 and 24 exercises and their subparts,
+the figures, examples, prose claims and matching hints. The drafts include
+a second-difference argument for the nowhere differentiable cosine series,
+the integer-order Bessel recurrences and zero interlacing, both quotient
+rules, Taylor’s theorem with relative endpoints, and the long Newton
+transients from zero and −2.
+
+The nine new [open readings](coverage/issues.json) have separate
+obstructions and corrected statements:
+
+- §6.1: Exercise 12 needs a real extension on negative inputs for
+  exponents with even denominators.
+- §6.2: The ascending Bessel identity needs exponent `−n`, not `n−1`.
+- §6.3: Vertical chords need a cross-product interpretation. The proof
+  estimates need a positive lower coefficient and a smaller neighborhood
+  after the comparison point is fixed.
+- §6.4: A strictly intermediate Taylor witness requires distinct points.
+  The logarithmic remainder has a reciprocal power of `1+c`, and the
+  strict truncation bound fails at zero. The geometric Newton estimate
+  must allow equality for a seed already at the root.
+
+No additional unfinished proof was identified in the Chapter 6 text pass.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**
