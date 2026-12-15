@@ -203,4 +203,41 @@ source-labelled declaration; helpers and aliases do not add records.
   to `Real.rpow` identifies the constructed operation, and the addition
   law is also proved by limits of sums of rational approximants.
 
+## Chapter 7
+
+- `IntervalTotal m n` sums `(n+1-m).toNat` terms, starting at the
+  integer `m`. Every assignment on the closed interval extends, and
+  values outside it are immaterial. `EnumeratedSum` uses Chapter 3's
+  one-based labels. Deleting a matched entry gives independence of the
+  enumeration; the bridge to `Finset.sum` includes the empty case.
+  Products use the empty value one, not logarithms. Pointwise order
+  requires nonnegative factors, and scaling contributes one factor per
+  entry. The binomial proof uses the induction in `Commute.add_pow`
+  and converts the coefficients to factorial quotients.
+- `FormalSeries m` retains the integer domain. `Prefix a k` has **k**
+  terms, including the empty prefix at zero. `PartialAt` at label `m+j`
+  has `j+1` terms. `OrderedLabelBridge` relates the two limits; `SumsTo`
+  is an ordered limit, and `SeriesValue` requires convergence. Tail
+  windows include both endpoints and are empty for reversed endpoints.
+  `Conditional` includes `Absolute`; `OnlyConditional` excludes it.
+  The alternating sign uses the label `m+i`, not just the offset `i`.
+- `PositiveSumBridge` identifies ordered and unordered sums for
+  nonnegative terms. Condensation samples offset `2^k−1` of a one-based
+  series, with the condensed series starting at zero. The threshold
+  argument for positive **rational** exponents compares `1−q` with zero
+  using Chapter 5, without logarithms.
+- Rearrangements use permutations of offsets. Absolute convergence
+  controls extra indices by a finite magnitude tail. Example 7.4.4
+  instead compares pairs with triples, including both leftover prefix
+  lengths. The greedy permutation selects the least unused index of
+  the requested sign, assigning zeros to the nonnegative side. Its
+  target is constant for a prescribed sum and grows with the negative
+  mass used for the divergent example.
+- `LabelledRoots` discards only labels below one. At offset `i` of
+  the retained tail the degree is `i+(m-1).toNat+1`, the original
+  positive integer label. Root and ratio envelopes are in `EReal`;
+  comparisons use finite separators. Ratios of magnitudes require
+  nonzero terms. Exercise 7.5.2 allows **real** exponents and `x = 0`;
+  the harmonic and reciprocal-square examples settle equality cases.
+
 **Lean was not run and the proofs remain unverified.**

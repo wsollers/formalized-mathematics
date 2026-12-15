@@ -22,7 +22,13 @@
     {"id":"example_6_6_3_display","pdf":[167,167],"lines":[15,20],"issue":"The earlier sixth entry is 0.001, not 1.0001. Deleting just that entry loses the required thousandth; the ellipsis alone does not specify the rest. The selection proof uses the full interleaving on PDF 166.","counterexample":"example_6_6_3_omission","correction":"example_6_6_3"},
     {"id":"remark_6_6_7_exclusive","pdf":[168,168],"lines":[15,17],"issue":"All subsequences of a constant converge to its limit point. The guarantee is existence of at least one such subsequence; the alternating example shows why the universal conclusion is not guaranteed.","counterexample":"remark_6_6_7_counterexample","correction":"proposition_6_6_6"},
     {"id":"exercise_6_6_3_hint_inverse","pdf":[169,169],"lines":[17,20],"issue":"The first minimum is zero, and an unbounded stream can start at zero. Discard the first choice and reindex from zero so all reciprocal terms are defined.","counterexample":"exercise_6_6_3_counterexample","correction":"exercise_6_6_3"},
-    {"id":"p170_l24","pdf":[170,170],"lines":[24,24],"issue":"With base two, exponents one and zero and bound one, the distance is one but the estimate is two, even with a valid root budget and steady tail. Use the inequality from line 15.","counterexample":"p170_l24_witness","correction":"p170_l24_corrected"}
+    {"id":"p170_l24","pdf":[170,170],"lines":[24,24],"issue":"With base two, exponents one and zero and bound one, the distance is one but the estimate is two, even with a valid root budget and steady tail. Use the inequality from line 15.","counterexample":"p170_l24_witness","correction":"p170_l24_corrected"},
+    {"id":"example_7_1_7_second","pdf":[175,175],"lines":[26,34],"issue":"The proposed second map takes both positions one and three to c, missing a. The following arithmetic uses a in position three.","counterexample":"example_7_1_7_counterexample","correction":"example_7_1_7_corrected"},
+    {"id":"p185_l09","pdf":[185,185],"lines":[9,9],"issue":"The next magnitude may be zero. Chapter 6 requires a strictly positive budget for steadiness. The weak distance bound holds even then, and gives steadiness at every positive dominating budget.","counterexample":"p185_l09_counterexample","correction":"p185_l09_corrected"},
+    {"id":"p192_l04","pdf":[192,192],"lines":[4,7],"issue":"The first cutoff in the hypothesis is M, not N. A bi-infinite shift encoded on the naturals need not stabilize any finite prefix.","counterexample":"p192_l04_counterexample","correction":"p192_l04_corrected"},
+    {"id":"p193_l65","pdf":[193,193],"lines":[65,67],"issue":"The final target must be the signed sum L′. A single negative term already distinguishes the two limits.","counterexample":"p193_l65_counterexample","correction":"p193_l65_corrected"},
+    {"id":"p194_l17","pdf":[194,194],"lines":[16,18],"issue":"The parenthetical expression is negative but does not represent this block. The displayed permutation and general formula both give a tenth.","counterexample":"p194_l17_counterexample","correction":"p194_l17_corrected"},
+    {"id":"p195_l35","pdf":[195,195],"lines":[33,37],"issue":"A weak crossing ≥ 1 by itself allows equality under the closed distance convention. The stated root hypothesis gives strict crossings by Proposition 6.4.12(b), so the theorem needs no extra hypothesis.","counterexample":"p195_l35_counterexample","correction":"p195_l35_corrected"}
   ],
   "exclusions": [
     {"pdf":[18,18],"lines":[1,25],"reason":"Subject descriptions and the course overview give no theorem about Fourier synthesis or other fields of analysis. The concrete function-space structure is recorded at p018_l12."},
@@ -111,6 +117,16 @@
     {"pdf":[168,168],"lines":[18,20],"reason":"The historical attribution and informal preview introduce Theorem 6.6.8."},
     {"pdf":[168,169],"lines":[45,5],"reason":"The preview of compactness in later chapters adds no property beyond Remark 6.6.9."},
     {"pdf":[169,169],"lines":[29,34],"reason":"The rational power construction is already in §5.6; the new limit construction follows here."},
-    {"pdf":[171,171],"lines":[21,22],"reason":"The section number pointing back to rational exponentiation is read as §5.6, not §6.7 itself. The actual compatibility proof is p171_l20."}
+    {"pdf":[171,171],"lines":[21,22],"reason":"The section number pointing back to rational exponentiation is read as §5.6, not §6.7 itself. The actual compatibility proof is p171_l20."},
+    {"pdf":[172,172],"lines":[3,10],"reason":"Preview of the formal series defined at 7.2.1."},
+    {"pdf":[174,174],"lines":[60,69],"reason":"Remark 7.1.5 concerns binder scope; the mathematical reading is Lemma 7.1.4(c)."},
+    {"pdf":[175,175],"lines":[52,53],"reason":"Remark 7.1.9 previews infinite rearrangement without a further claim."},
+    {"pdf":[177,177],"lines":[29,33],"reason":"The summand printed with free x is read with bound n as indicated by its expansion in Remark 7.1.10."},
+    {"pdf":[180,180],"lines":[44,46],"reason":"Remark 7.1.15 refers back to the two unequal iterated sums in Example 1.2.5."},
+    {"pdf":[181,181],"lines":[33,34],"reason":"The cross-reference on infinite sums gives no further hypotheses or formula."},
+    {"pdf":[183,183],"lines":[19,22],"reason":"The practical difficulty of evaluating windows is commentary, not a new convergence test."},
+    {"pdf":[190,190],"lines":[48,54],"reason":"The historical comments on primes, the Riemann hypothesis and prize do not formulate another assertion about the defined rational series."},
+    {"pdf":[194,194],"lines":[25,31],"reason":"The physics aside has no specified series or hypotheses. The mathematical possibility of preserving a nonabsolute sum is p194_l25."},
+    {"pdf":[197,197],"lines":[38,40],"reason":"Remark 7.5.5 names a later integral test but states neither a criterion nor an integration definition."}
   ]
 }

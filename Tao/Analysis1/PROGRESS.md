@@ -13,9 +13,10 @@ source records, not distinct problems or independent errors.
 | 4 | PDF 91–110, §§4.1–4.4, including all 22 exercises and their subparts | 238 | 7 | 2 |
 | 5 | PDF 111–142, opening and §§5.1–5.6, including all 24 exercises and their subparts | 277 | 9 | 7 |
 | 6 | PDF 143–171, §§6.1–6.7, including all 35 exercises, subparts and hints | 264 | 6 | 5 |
-| **Total** | **1367 source records** | **1308** | **36** | **23** |
+| 7 | PDF 172–197, §§7.1–7.5, including all 18 exercises, subparts and hints | 211 | 6 | 6 |
+| **Total** | **1590 source records** | **1519** | **42** | **29** |
 
-Next: Chapter 7, PDF 172 (printed 155).
+Next: Chapter 8 (`Chapter08`), PDF 198 (printed 181).
 
 Chapter 1 distinguishes an exceptional integral slice and a local power
 limit from unrestricted readings. The mixed-partial example needs a scalar
@@ -72,6 +73,21 @@ The first index in the hint on PDF 169 can select zero, so the reciprocal
 construction drops that choice. The power estimate at PDF 170:24 is an
 inequality, not an equality. These are not unfinished exercises; no
 separate unfinished proof step was identified.
+
+Chapter 7 covers printed pages 155–180. Its 223 records include finite
+sums and products, ordered series, comparison and condensation, the two
+alternating harmonic sums, rearrangements and the root and ratio tests.
+The forward references on PDF 194 include drafts of both the arbitrary
+target and divergent permutation constructions.
+
+Six original readings remain open with separate obstructions and
+corrections. In the second enumeration, the last object should be `a`
+(PDF 175). A zero next term cannot serve as a positive tolerance (185).
+The image bound concerns the original cutoff `M` (192), and the signed
+rearrangement tends to `L′`, not the absolute sum `L` (193). The second
+triple ends with `−1/10` (194). A weak lower bound of one alone permits
+unit closeness, but the strict root hypothesis gives strict crossings
+(195). No separate unfinished proof step was identified.
 
 Review covered rendered pages, source spans, names, dependencies and
 proof text only. **Lean was not run and the proofs remain unverified.**

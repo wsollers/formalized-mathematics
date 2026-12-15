@@ -61,3 +61,17 @@ import Tao.Analysis1.Chapter06.InfinitePoints
 import Tao.Analysis1.Chapter06.StandardLimits
 import Tao.Analysis1.Chapter06.Subsequences
 import Tao.Analysis1.Chapter06.RealPowers
+import Tao.Analysis1.Chapter07.Finite
+import Tao.Analysis1.Chapter07.Enumeration
+import Tao.Analysis1.Chapter07.Products
+import Tao.Analysis1.Chapter07.Ordered
+import Tao.Analysis1.Chapter07.SeriesLaws
+import Tao.Analysis1.Chapter07.Alternating
+import Tao.Analysis1.Chapter07.Positive
+import Tao.Analysis1.Chapter07.Condensation
+import Tao.Analysis1.Chapter07.Rearrangements
+import Tao.Analysis1.Chapter07.HarmonicShuffle
+import Tao.Analysis1.Chapter07.Greedy
+import Tao.Analysis1.Chapter07.RootTest
+import Tao.Analysis1.Chapter07.Ratios
+import Tao.Analysis1.Chapter07.Boundary
