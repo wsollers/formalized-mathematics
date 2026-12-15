@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-**Paused after Chapter 5.** The source and proof-text pass covers PDF 22–350,
-through printed page 329, §5.7.6 Exercise 12. The pass includes examples,
+The source and proof-text pass covers PDF 22–428, through printed page 408,
+§6.5.4 Exercise 6(b). The pass includes examples,
 mathematical figures, proof constructions, exercises, hints and continuations.
 
 | Coverage | PDF | Implemented | Referenced | Open | Total |
@@ -30,7 +30,13 @@ mathematical figures, proof constructions, exercises, hints and continuations.
 | §5.6 Natural science applications | 308–326 | 66 | 0 | 11 | 77 |
 | §5.7 Primitives | 327–350 | 122 | 10 | 25 | 157 |
 | Chapter 5 | 192–350 | 597 | 73 | 131 | 801 |
-| Cumulative | 22–350 | 1,733 | 135 | 222 | 2,090 |
+| §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
+| §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
+| §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
+| §6.4 Applications of integration | 395–413 | 91 | 0 | 4 | 95 |
+| §6.5 Improper integrals | 413–428 | 90 | 0 | 3 | 93 |
+| Chapter 6 | 351–428 | 377 | 2 | 19 | 398 |
+| Cumulative | 22–428 | 2,110 | 137 | 241 | 2,488 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -123,8 +129,26 @@ gaps. A linked obstruction need not settle every clause of the problem.
   elliptic chart, pole and Jacobian arguments. The two lowering recurrences
   in Exercise 5(k) are indexed individually.
 
+**Chapter 6.** The five exercise sequences restart at 1 and end at 6,
+4, 11, 6 and 6 respectively. The smooth-weight hint on PDF 375 belongs
+to §6.3 Exercise 3; the Hölder specialization on PDF 380 belongs to §6.2.
+The quadrature argument gives a separate interior-point remainder
+(`p393_l38`) under the hypotheses stated here. It does not change the
+earlier Chapter 5 inventory.
+
+Seventeen original readings have linked obstructions and corrections:
+the oscillation neighborhood and the rational spike at zero; Abel indices,
+sample choice, monotonicity and reverse Minkowski; a strict estimate, a
+Taylor power, the reciprocal Legendre exponent, interpolation degree and
+midpoint error; the double angle, signed motion and escape work; the
+pendulum radicand and its endpoint coefficient; and error-function parity.
+Two proofs remain missing: `p390_l48` for the primitive of `sin(t²)` and
+`p403_l43` for the general elliptic integral of the second kind. Neither
+the local expansions nor evaluation at special parameters proves
+non-elementarity. Both need a differential-algebraic obstruction.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
 
-**Next only if requested:** Chapter 6, PDF 351, printed page 331.
+**Next source:** Chapter 7, PDF 429, printed page 409.

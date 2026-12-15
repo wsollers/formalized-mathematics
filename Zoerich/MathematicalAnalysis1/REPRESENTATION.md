@@ -3,9 +3,10 @@
 Use the edition and page table in [SOURCE.md](SOURCE.md). Chapter 1 covers
 PDF 22–55, printed 1–34; Chapter 2 covers PDF 56–99, printed 35–78;
 Chapter 3 covers PDF 100–169, printed 79–148; Chapter 4 covers PDF
-170–191, printed 149–170; Chapter 5 covers PDF 192–350, printed 171–329.
+170–191, printed 149–170; Chapter 5 covers PDF 192–350, printed 171–329;
+Chapter 6 covers PDF 351–428, printed 331–408.
 The namespaces are `Zoerich.MathematicalAnalysis1.Chapter01`, `.Chapter02`,
-`.Chapter03`, `.Chapter04` and `.Chapter05`.
+`.Chapter03`, `.Chapter04`, `.Chapter05` and `.Chapter06`.
 The folder spelling differs
 from the printed name Zorich.
 
@@ -367,6 +368,74 @@ surface instead requires height proportional to radius to the fourth
 power. Perfect mixing, equal throughput and a constant source from 9 AM
 give approximately 0.124192% at 2 PM. The concentration variable already
 uses percentage units.
+
+## Chapter 6
+
+**Tagged limits.** A `Division a b` has `n > 0` cells. Only the strictly
+increasing nodes 0 through `n` matter. Cell `i < n` runs from node `i`
+to node `i+1`; both endpoints are legal tags, independently of adjacent
+choices. `Mesh` takes the largest width. `HasRiemann` quantifies over
+all tags below one strict mesh bound; `p354_l23` identifies this test
+with the limit along `FineFilter`. `Proper` also requires `a < b`.
+`p370_l48` handles reversal and the zero integral at equal endpoints
+without requiring a division of a singleton.
+
+**Criterion and values.** Darboux extrema use closed cells. Staircase
+integrals use right-closed cells so a cut contributes just once.
+`p364_l18` relates the interval-cover test to zero volume. `Regular`
+uses continuity relative to the full segment almost everywhere. The
+Lebesgue criterion needs boundedness too: changing a function on a null
+set need not preserve proper integrability. In `Criterion`, `bridge`
+and `unique` identify the tagged value with the interval integral,
+not conversely with every Lebesgue integral. The Cantor problems distinguish
+a null set, a positive-measure perfect nowhere dense set and a continuous
+staircase constant locally off the null set.
+
+**Calculus and estimates.** In Abel summation, slot `i` corresponds to
+the book's `i+1`; the initial partial sum is zero. Use the left sample
+consistently when estimating the frozen weight. For `0 < p < 1` the
+reverse power inequality requires absence of pointwise cancellation.
+Primitives retain the relative derivatives of Chapter 5. A generalized
+primitive remains continuous at the finitely many derivative exceptions.
+In §6.3 Exercise 11 the change of variable need not be globally monotone:
+use rational subintervals with fixed derivative sign and a separate
+estimate where the derivative vanishes.
+
+**Quadrature.** For `m` distinct nodes, degree is strictly below `m`.
+The nodal product is monic, and repeated Rolle gives a point in the open
+interval for each evaluation point. Integrate the absolute bound, not
+a choice of intermediate points. The midpoint remainder uses a second
+derivative. For the π calculation the left rule uses 2,048 subintervals,
+the trapezoid rule 16 and Simpson's rule 4, each with absolute error
+below 0.001. The Legendre change of angle contributes an extra reciprocal
+factor, giving exponent `n+1` rather than `n`.
+
+**Coordinates and motion.** The finite family `Fin n → ℝ` uses the
+supremum norm for coordinate convergence. Spatial paths instead take
+values in `EuclideanSpace ℝ (Fin 3)`; arc length integrates Euclidean
+speed and counts traversal, not just the image. The planar reduction
+sets the third velocity component to zero. A continuous path can fill
+a cube, whereas the differentiable case has image of empty interior.
+For work and energy use signed distance along a track. The unit-mass
+orbit equations in `Stability` use derivatives relative to the time
+interval. A strict well controls both position and velocity; reversing
+the force permits escape after an arbitrarily small kick. Pendulum
+stability uses time in units of `√(R/g)`. The descent clock is inverted
+only on a moving branch; release is a one-sided limit. The cycloidal
+period `4π√(R/g)` is for a nonzero swing, not a least period of rest.
+
+**Improper values.** `EndPoint.infinity` means the infinite end in
+the direction of approach. `Local` requires proper integrability on
+each nondegenerate truncation. `HasTail` requires a finite limit from
+the left at a finite upper endpoint or along `atTop`; `LeftTail` uses
+the right-hand filter or `atBot`. At each singularity take independent
+limits. Adjacent components share a finite boundary; `MoveCut` and
+`MoveAllCuts` transfer convergence and the sum to other regular cuts.
+Principal values instead synchronize the deletions or the two radii.
+In the pendulum integral use a **difference** of squared half-angle
+sines. At amplitude `φ` in `(0,π)` its square root has leading coefficient
+`√(sin φ / 2)` against `√(φ−x)`. The printed product diverges at zero.
+The error function uses oriented endpoints `−x` and `x`, so is odd.
 
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**
