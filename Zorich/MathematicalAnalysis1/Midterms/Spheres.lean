@@ -19,7 +19,7 @@ theorem midterm_3_7 :
     IsLocalHomeomorph Circle.exp ∧ IsLocalHomeomorph pair ∧
     (∀ θ, Filter.map Circle.exp (𝓝 θ) = 𝓝 (Circle.exp θ)) ∧
     (∀ θ, Filter.map pair (𝓝 θ) = 𝓝 (pair θ)) ∧
-    MetrizableSpace Circle ∧ MetrizableSpace (Circle × Circle) := by
+    TopologicalSpace.MetrizableSpace Circle ∧ TopologicalSpace.MetrizableSpace (Circle × Circle) := by
   intro pair
   have d : IsLocalHomeomorph pair := by
     rintro ⟨x,y⟩
@@ -55,7 +55,7 @@ theorem midterm_3_8_tail : ¬ IsCompact {x : FiniteTail | ‖x.val‖ = 1} := by
   change dist (u (φ N)).val (u (φ (N+1))).val < 1 at l
   rw [dist_eq_norm] at l
   have z := m.trans_lt l
-  simp [u,lp.single_apply_ne _ _ _ (hφ (Nat.lt_succ_self N)).ne] at z
+  simp [u,Pi.single_eq_of_ne (hφ (Nat.lt_succ_self N)).ne] at z
 abbrev EscapingFiniteSupportAxes := @midterm_3_8_tail
 
 -- 569:17-21 Compactness supplies both extrema; path connectedness supplies intermediate temperatures.
@@ -109,9 +109,9 @@ theorem midterm_3_10_continuous (h : a < b) :
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds t
       (fun _ => dist_nonneg) (fun g => ?_)
     rw [dist_eq_norm,area,area,← integral_sub
-      ((g.continuous.comp continuous_projIcc).abs.intervalIntegrable _ _)
+      (f := fun t => |g (projIcc a b h.le t)|) (g := fun t => |f (projIcc a b h.le t)|) ((g.continuous.comp continuous_projIcc).abs.intervalIntegrable _ _)
       ((f.continuous.comp continuous_projIcc).abs.intervalIntegrable _ _)]
-    apply norm_integral_le_of_norm_le_const
+    apply intervalIntegral.norm_integral_le_of_norm_le_const
     intro x _
     rw [Real.norm_eq_abs,dist_eq_norm]
     exact (abs_abs_sub_abs_le _ _).trans ((g-f).norm_coe_le_norm _)
@@ -147,12 +147,13 @@ theorem midterm_3_10_range (h : a < b) :
     rw [uIcc_of_le h.le]
     intro t ht
     change |f _| = _
-    rw [projIcc_of_mem _ ht,abs_of_nonneg (rpow_nonneg (k ⟨t,ht⟩) r)]
+    rw [projIcc_of_mem _ ht]; change |((t-a)/(b-a))^r| = _
+    rw [abs_of_nonneg (rpow_nonneg (k ⟨t,ht⟩) r)]
   unfold temperature
   rw [e,integral_comp_sub_right (fun x => (x/(b-a))^r),
     integral_comp_div (fun x => x^r) p.ne',sub_self,zero_div,div_self p.ne',
     integral_rpow (Or.inl (by linarith : -1 < r)),zero_rpow (by linarith : r+1 ≠ 0),one_rpow]
-  simp only [smul_eq_mul,r,sub_add_cancel]; field_simp
+  simp only [smul_eq_mul,r,sub_add_cancel]; field_simp <;> ring
 abbrev ReciprocalAreaRange := @midterm_3_10_range
 
 -- 569:8-9 The continuous-function unit sphere on a nondegenerate segment cannot be compact.
@@ -160,7 +161,7 @@ theorem midterm_3_8_functions (h : a < b) : ¬ IsCompact (sphere (0 : C(Icc a b,
   intro t
   have bnd := (t.image_of_continuousOn (midterm_3_10_continuous h)).bddAbove
   rw [midterm_3_10_range h] at bnd
-  exact not_bddAbove_Ici bnd
+  exact not_bddAbove_Ici _ bnd
 abbrev NoncompactUniformSphere := @midterm_3_8_functions
 
 end

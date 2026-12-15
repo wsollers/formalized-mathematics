@@ -18,9 +18,9 @@ theorem proposition_8_5_2 {H : E × ℝ → ℝ} {q : E × ℝ} {S : Set (E × �
   refine ⟨a,b,u,v,j,g,t,s,k,fun x hx w => ?_⟩
   obtain ⟨i,l⟩ := d x hx
   have n : dy H (x,g x) 1 ≠ 0 := fun e => one_ne_zero (i.injective (e.trans (map_zero _).symm))
-  rw [l.fderiv,comp_apply,neg_apply,neg_div,neg_inj,i.inverse_apply_eq]
+  rw [l.fderiv,comp_apply,neg_apply,neg_div,neg_inj]; change (dy H (x,g x)).inverse (dx H (x,g x) w) = _; rw [i.inverse_apply_eq]
   conv_rhs => rw [← mul_one (_/_),← smul_eq_mul,map_smul,smul_eq_mul]
-  field_simp
+  field_simp <;> rfl
 
 -- 507:65-508:5 At a regular coordinate, after permutation, the zero locus is a C¹ graph of codimension one, in particular a surface over two parameters in space.
 theorem example_8_5_2 (H : E × ℝ → ℝ) (q : E × ℝ) (h : ContDiffAt ℝ 1 H q) (z : H q = 0) (u : dy H q 1 ≠ 0) :
@@ -54,7 +54,7 @@ theorem p509_l04 (a b c x y z u v w r : ℝ) (h : x^2/a^2+y^2/b^2+z^2/c^2=r) :
     HasDerivAt (fun t : ℝ => (x+t*(u-x))^2/a^2+(y+t*(v-y))^2/b^2+(z+t*(w-z))^2/c^2)
       (2*(x*u/a^2+y*v/b^2+z*w/c^2-r)) 0 := by
   have d (s t k : ℝ) := ((((hasDerivAt_id' (0:ℝ)).mul_const (t-s)).const_add s).pow 2).div_const (k^2)
-  convert ((d x u a).add (d y v b)).add (d z w c) using 1; rw [← h]; ring
+  convert! ((d x u a).add (d y v b)).add (d z w c) using 1; rw [← h]; ring
 
 -- 509:30-59 Equivalent system on a product neighborhood, including the requirement that all selected roots lie in the dependent block.
 def p509_l30 (F : E × V → V) (g : E → V) (A : Set E) (B : Set V) :=
@@ -84,6 +84,7 @@ theorem p510_l117 (A : Matrix (Fin n) (Fin n) ℝ) (h : A.det ≠ 0) (i : Fin n)
 -- 511:9-112 Eliminate one variable; every substituted row differentiates by adding its dependent column times the scalar solution derivative.
 theorem p511_l09 (H : E × ℝ → V) (g : E → ℝ) (x : E) (u : DifferentiableAt ℝ H (x,g x)) (v : DifferentiableAt ℝ g x) (w : E) :
     fderiv ℝ (fun t => H (t,g t)) x w = fderiv ℝ H (x,g x) (w,0) + fderiv ℝ H (x,g x) (0,fderiv ℝ g x w) := by
+  change fderiv ℝ (H ∘ fun t => (id t,g t)) x w = _
   rw [(u.hasFDerivAt.comp x ((hasFDerivAt_id x).prodMk v.hasFDerivAt)).fderiv,← map_add]; simp
 
 -- 512:4-96 After elimination of the last variable, the Schur complement determinant remains nonzero.
@@ -102,7 +103,7 @@ theorem p512_l97 (R : V → ℝ → Prop) (Q : V → ℝ → Prop) (g : V → �
 theorem p513_l53 (F : E × V → V) (g : E → V) (x : E) (h : DifferentiableAt ℝ F (x,g x)) (d : DifferentiableAt ℝ g x)
     (r : ∀ᶠ u in 𝓝 x, F (u,g u)=0) : dx F (x,g x) + dy F (x,g x) ∘L fderiv ℝ g x = 0 := by
   have a := h.hasFDerivAt.comp x ((hasFDerivAt_id x).prodMk d.hasFDerivAt)
-  have b := a.unique ((hasFDerivAt_const (𝕜 := ℝ) x (0:V)).congr_of_eventuallyEq r)
+  have b := a.unique ((hasFDerivAt_const (𝕜 := ℝ) (0:V) x).congr_of_eventuallyEq r)
   ext w; simpa [dx,dy,← map_add] using DFunLike.congr_fun b w
 
 abbrev ImplicitHypersurface := @proposition_8_5_2

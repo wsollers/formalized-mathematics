@@ -26,8 +26,9 @@ theorem exercise_7_4_14 :
       norm_num; linarith
     · norm_num [P,f]; ring
     have q := ((hasDerivAt_pow 4 x).const_mul 16).const_add 1
-    convert ((((hasDerivAt_id' x).const_mul 2).mul q).mul (q.sqrt (by positivity))) using 1
+    convert ((((hasDerivAt_id' x).const_mul 2).mul q).mul (q.sqrt (by positivity))) using 1 <;> try rfl
     norm_num [f]; field_simp
+    rw [sq_sqrt (by positivity : 0 ≤ 1+x^4*16)]
     nlinarith [congrArg (fun t => t*x^4) (sq_sqrt (by positivity : 0 ≤ 1+16*x^4)),
       sq_sqrt (by positivity : 0 ≤ 1+16*x^4)]
   rw [scaledUnit (g := f) (by norm_num) (by fun_prop) (by
@@ -51,13 +52,14 @@ theorem exercise_7_4_15 :
     · norm_num [P,f]; ring
     have z := i.1
     have q := ((hasDerivAt_pow 3 x).const_mul 2).const_add 1
-    convert ((((hasDerivAt_id' x).const_mul 4).mul q).mul (q.sqrt (by positivity))) using 1
+    convert ((((hasDerivAt_id' x).const_mul 4).mul q).mul (q.sqrt (by positivity))) using 1 <;> try rfl
     norm_num [f]; field_simp
+    rw [sq_sqrt (by positivity : 0 ≤ 1+x^3*2)]
     nlinarith [congrArg (fun t => t*x^3) (sq_sqrt (by positivity : 0 ≤ 1+2*x^3)),
       sq_sqrt (by positivity : 0 ≤ 1+2*x^3)]
   rw [scaledUnit (g := f) (by norm_num) (by fun_prop) (by
     intro x _; unfold f; rw [show 4+(2*x)^3 = 4*(1+2*x^3) by ring,sqrt_mul (by norm_num)]
-    norm_num; ring)]
+    norm_num [show √(4:ℝ) = 2 by nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 4),sqrt_nonneg (4:ℝ)]]; ring)]
   have E : (20784609690826:ℝ) ≤ P 1*10^12 ∧ P 1*10^12 ≤ (20784609690826:ℝ)+1 := by
     norm_num [P]
     constructor <;> nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 3),sqrt_nonneg 3]
@@ -70,10 +72,11 @@ theorem exercise_7_4_16 :
   have A : Weight.Data ⟨3,1,1,1⟩ (fun x => 1/(1+x^3)) (fun x => x) 1 := by
     refine ⟨continuousOn_const.div (by fun_prop) (fun x i => (q x i).ne'),fun x i => ?_,
       fun x i => ?_,fun x i => ?_,by decide⟩
-    · have := i.1
-      norm_num [div_le_iff₀ (q x i)]; positivity
+    · norm_num only [Int.cast_one]
+      change 0 ≤ 1/(1+x^3) ∧ 1/(1+x^3) ≤ 1
+      exact ⟨(one_div_pos.mpr (q x i)).le, (div_le_one (q x i)).mpr (le_add_of_nonneg_right (pow_nonneg i.1 3))⟩
     · norm_num; field_simp [(q x i).ne']
-    convert hasDerivAt_id' x using 1
+    convert hasDerivAt_id' x using 1 <;> try rfl
     norm_num; field_simp [(q x i).ne']
   convert Weight.decimal A 1000000000000 83564885 27 (by norm_num) (by decide +kernel) using 1
   norm_num
@@ -83,8 +86,9 @@ theorem exercise_7_4_18 : J (fun x => 1/(1+sin x)) 0 (π/2) = 1 := by
     add_pos_of_pos_of_nonneg one_pos (sin_nonneg_of_nonneg_of_le_pi i.1 (by linarith [i.2,pi_pos]))
   have A : Relative (fun x => -cos x/(1+sin x)) (fun x => 1/(1+sin x)) (Icc 0 (π/2)) := by
     intro x i
-    convert ((hasDerivAt_cos x).neg.div ((hasDerivAt_sin x).const_add 1) (z x i).ne').hasDerivWithinAt using 1
-    field_simp [(z x i).ne']; nlinarith [sin_sq_add_cos_sq x]
+    convert ((hasDerivAt_cos x).neg.div ((hasDerivAt_sin x).const_add 1) (z x i).ne').hasDerivWithinAt using 1 <;> try rfl
+    simp only [Pi.neg_apply]; field_simp [(z x i).ne']; nlinarith [sin_sq_add_cos_sq x]
+  change J ((fun _ : ℝ => (1:ℝ)) / (fun x => 1+sin x)) 0 (π/2) = 1
   rw [HasR.val pi_div_two_pos (noExceptions pi_div_two_pos
     (continuousOn_const.div (by fun_prop) (fun x i => (z x i).ne')) A)]
   norm_num
@@ -96,27 +100,28 @@ theorem foldSine : J (fun x => √(sin x)) 0 (π/2) = J foldedSine 0 1 := by
   let v (x : ℝ) := 4*x/(1+x^4)
   have D : Relative φ v (Icc 0 1) := by
     intro x _
-    convert (((hasDerivAt_arctan (x^2)).comp x (p170_l55 x)).const_mul 2).hasDerivWithinAt using 1
+    convert (((hasDerivAt_arctan (x^2)).comp (h := fun t : ℝ => t^2) x (p170_l55 x)).const_mul 2).hasDerivWithinAt using 1 <;> try rfl
     unfold v; rw [← pow_mul]; ring
   have A := (theorem_7_3_8 (I := univ) (f := fun x => √(sin x)) zero_lt_one ordConnected_univ
-    (by fun_prop) (fun _ _ => trivial) D (by unfold v; fun_prop (disch := positivity))).1
+    (by fun_prop) (fun _ _ => trivial) D (by unfold v; fun_prop (disch := intro x _; positivity))).1
   have B := HasR.val zero_lt_one (A.congr (g := foldedSine) (by
     intro x i
     unfold φ v foldedSine
+    dsimp only
     rw [sin_two_mul,sin_arctan,cos_arctan,show (x^2)^2 = x^4 by ring,
       show 2*(x^2/√(1+x^4))*(1/√(1+x^4)) = (2*x^2)/(1+x^4) by
         calc
           _ = (2*x^2)/(√(1+x^4))^2 := by ring
           _ = _ := by rw [sq_sqrt (by positivity)],
       sqrt_div (by positivity),sqrt_mul (by positivity),sqrt_sq i.1]
-    ring))
+    simp only [div_eq_mul_inv,mul_inv_rev]; ring))
   simpa [φ,arctan_one,show 2*(π/4) = π/2 by ring] using B.symm
 
 theorem exercise_7_4_19 :
     |J (fun x => √(sin x)) 0 (π/2)-1.19814023| < 0.000000005 := by
   let P (x : ℝ) := 4*√2*x^3/√(1+x^4)
   have A : Weight.Data ⟨4,1,3,1⟩ foldedSine P 6 := by
-    refine ⟨by unfold foldedSine; fun_prop (disch := positivity),fun x i => ?_,fun x _ => ?_,
+    refine ⟨by unfold foldedSine; fun_prop (disch := intro x _; positivity),fun x i => ?_,fun x _ => ?_,
       fun x _ => ?_,by decide⟩
     · have t : 4*√2 ≤ 6 := by nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
       have q : 1 ≤ 1+x^4 := by nlinarith [sq_nonneg (x^2)]
@@ -125,13 +130,13 @@ theorem exercise_7_4_19 :
       rw [div_le_iff₀ (by positivity)]
       norm_num; nlinarith [mul_le_of_le_one_right (by positivity : 0 ≤ 4*√2)
         (pow_le_one₀ i.1 i.2 (n := 2))]
-    · norm_num [foldedSine,P]; field_simp; ring
+    · norm_num [foldedSine,P]; field_simp <;> ring
     convert ((hasDerivAt_pow 3 x).const_mul (4*√2)).div
-      (((hasDerivAt_pow 4 x).const_add 1).sqrt (by positivity)) (by positivity) using 1
+      (((hasDerivAt_pow 4 x).const_add 1).sqrt (by positivity)) (by positivity) using 1 <;> try rfl
     norm_num [foldedSine]; field_simp
     rw [sq_sqrt (by positivity : 0 ≤ 1+x^4)]; ring
   rw [foldSine]
-  have e : P 1 = 4 := by norm_num [P]; field_simp
+  have e : P 1 = 4 := by norm_num [P] <;> field_simp
   convert Weight.decimal A 4000000000000 119814023 31 (by rw [e]; norm_num)
     (by decide +kernel) using 1
   norm_num

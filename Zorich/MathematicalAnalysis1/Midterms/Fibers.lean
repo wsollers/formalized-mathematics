@@ -53,7 +53,7 @@ theorem midterm_4_4_a_gas {x y z : ℝ} (p : x ≠ 0) (q : y ≠ 0) (r : z ≠ 0
     HasDerivAt (fun t => t/y) (1/y) z ∧ x*(-z/x^2)*(1/y) = -1 := by
   refine ⟨by simpa using (hasDerivAt_id' y).const_mul x,?_,
     (hasDerivAt_id' z).div_const y,?_⟩
-  · convert (hasDerivAt_const x z).div (hasDerivAt_id' x) p using 1; ring
+  · convert! (hasDerivAt_const x z).div (hasDerivAt_id' x) p using 1; ring
   have e := (div_eq_iff r).mp (sub_eq_zero.mp h)
   field_simp; nlinarith
 abbrev IdealGasCyclicCharts := @midterm_4_4_a_gas

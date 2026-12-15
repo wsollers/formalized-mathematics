@@ -20,7 +20,7 @@ def functional (k : ℕ) : HalfData →ₗ[ℝ] ℝ where
   map_add' f g := by
     change A (fun x => mirrored f x+mirrored g x) k = _
     unfold A moment; simp_rw [add_mul]
-    rw [intervalIntegral.integral_add (intC ((mirrorCont f).mul (by unfold C; fun_prop)))
+    rw [intervalIntegral.integral_add (f := fun x => mirrored f x*C k x) (g := fun x => mirrored g x*C k x) (intC ((mirrorCont f).mul (by unfold C; fun_prop)))
       (intC ((mirrorCont g).mul (by unfold C; fun_prop))),add_div]
   map_smul' r f := by
     change A (fun x => r*mirrored f x) k = r*A (mirrored f) k
@@ -66,7 +66,7 @@ lemma halfCoeff (N k : ℕ) (i : k ≤ N) :
   rw [e,intervalIntegral.integral_const_mul,intervalIntegral.integral_add
     (Continuous.intervalIntegrable (by fun_prop) ..) (Continuous.intervalIntegrable (by fun_prop) ..),
     halfIntegral,halfIntegral]
-  field_simp; ring
+  field_simp <;> ring
 
 theorem p301_l43_test (n : ℕ) : pref harm n ≤ π*‖originTest n‖ := by
   have z : 0 ≤ π*tested 0 (halfTone n) := by rw [halfCoeff n 0 (by omega)]; positivity

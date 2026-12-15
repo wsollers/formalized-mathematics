@@ -56,8 +56,7 @@ theorem expDominates (k : ℕ) : Tendsto (fun t : ℝ => t^k*exp (-t)) atTop (�
 
 theorem hint_6_4_10 (k : ℕ) : AtZero (weighted k) 0 := by
   have S : Tendsto (fun x : ℝ => x^2) (𝓝[≠] 0) (𝓝[>] 0) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using (p170_l55 0).continuousAt.continuousWithinAt
-      (s := ({0}:Set ℝ)ᶜ),eventually_mem_nhdsWithin.mono fun x hx => sq_pos_of_ne_zero hx⟩
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using ((p170_l55 0).continuousAt.tendsto.mono_left (show 𝓝[≠] (0:ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds)),eventually_mem_nhdsWithin.mono fun x hx => sq_pos_of_ne_zero hx⟩
   have T := tendsto_inv_nhdsGT_zero.comp S
   have U := ((expDominates k).comp T).mul ((expDominates 0).comp T)
   rw [zero_mul] at U
@@ -84,7 +83,7 @@ theorem weightedDerivative (k : ℕ) (x : ℝ) :
   have H : HasDerivAt flatExp _ x := h.congr_of_eventuallyEq
     (by filter_upwards [eventually_ne_nhds z] with t ht; simp [flatExp,ht])
   convert H.div (hasDerivAt_pow k x) (pow_ne_zero _ z) using 1
-  cases k <;> simp [weighted,flatExp,z,pow_add,pow_succ] <;> field_simp <;> ring
+  all_goals first | rfl | (cases k <;> simp [weighted,flatExp,z,pow_add,pow_succ,Pi.pow_apply] <;> field_simp <;> ring)
 
 -- Order recursion preserves the finite span of the weighted exponentials.
 def flatJet : ℕ → ℕ → ℝ → ℝ
@@ -96,8 +95,8 @@ theorem flatStep (n k : ℕ) (x : ℝ) :
   induction n generalizing k with
   | zero => exact ⟨weightedDerivative k x,by simp [flatJet,weighted,flatExp]⟩
   | succ n ih =>
-    exact ⟨((ih (k+3)).1.const_mul 2).sub ((ih (k+1)).1.const_mul k),
-      by rw [flatJet,(ih _).2,(ih _).2]; ring⟩
+    exact ⟨((ih (k+3)).1.const_mul 2).sub ((ih (k+1)).1.const_mul (k:ℝ)),
+      by simp [flatJet, (ih _).2]⟩
 
 def inverseCubeCoeff : ℕ → ℝ
   | 0 => 2
@@ -111,7 +110,7 @@ theorem p203_l58 (n : ℕ) :
       leibniz (fun j => flatJet j 0) inverseCubeJet n x := by
   have A (n : ℕ) : iteratedDeriv n flatExp = flatJet n 0 := by
     induction n with
-    | zero => simp [flatJet,weighted]
+    | zero => funext t; simp [flatJet,weighted]
     | succ n ih =>
       rw [iteratedDeriv_succ,ih]; funext x; exact (flatStep n 0 x).1.deriv
   refine ⟨A n,?_⟩
@@ -127,8 +126,8 @@ theorem p203_l58 (n : ℕ) :
   induction n with
   | zero =>
     intro x hx
-    simp [leibniz,flatJet,weighted,inverseCubeJet,inverseCubeCoeff,zpow_neg,div_eq_mul_inv]
-    <;> ring
+    simp [leibniz,flatJet,weighted,inverseCubeJet,inverseCubeCoeff,zpow_neg,div_eq_mul_inv,hx,inv_pow]
+    <;> ring_nf <;> norm_cast <;> field_simp [hx] <;> ring
   | succ n ih =>
     intro x hx
     have P := (exercise_6_4_3 (H (n+1)) (K (n+1))).2 n (Nat.lt_succ_self n) x hx

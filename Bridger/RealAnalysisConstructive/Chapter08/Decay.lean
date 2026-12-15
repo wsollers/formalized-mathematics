@@ -13,6 +13,7 @@ theorem p302_l07 (n : ℕ) (h : n ≠ 0) :
 lemma eDeriv (k : ℤ) (x : ℝ) :
     HasDerivAt (E k) (k*Complex.I*E k x) x := by
   have h := (p296_l03 (k*Complex.I) x).1
+  unfold E cis
   simpa [E,cis,mul_left_comm,mul_comm,mul_assoc] using h
 
 lemma endE (k : ℤ) : E k (-π) = E k π := by
@@ -35,7 +36,7 @@ theorem p302_l23 (u : UD f g D) (e : f (-π) = f π) (k : ℤ) :
   rw [← neg_eq_iff_eq_neg.mpr t]; ring
 
 theorem p302_l28 (u : UD f g D) (e : f (-π) = f π) (s : Finset ℤ) :
-    ∑ k ∈ s, (|(k:ℝ)|*‖coeff (liftR f) k‖)^2 ≤ energy (liftR g) := by
+    ∑ k ∈ s, (|(k:ℝ)| * ‖coeff (liftR f) k‖)^2 ≤ energy (liftR g) := by
   have h : ContinuousOn (liftR g) D :=
     Complex.continuous_ofReal.comp_continuousOn (ucCont (proposition_6_1_11 u))
   have a := theorem_8_2_17_corrected proposition_8_2_15 s (pairs h h)
@@ -105,8 +106,8 @@ theorem theorem_8_3_1 (u : UD f g D) (p : Function.Periodic f (2*π)) :
   have e : f (-π) = f π := by simpa [show -π+2*π = π by ring] using (p (-π)).symm
   have s : Summable (size (liftR f)) := by
     rw [← summable_nat_add_iff 1]
-    simpa [size] using (p302_l88 u e (fun n => n) (by intro a b h; omega)
-      (by intro n; simp)).add (p302_l88 u e (fun n => -n) (by intro a b h; omega)
+    simpa [size] using (p302_l88 u e (fun n => n) (by intro a b h; dsimp only at h; omega)
+      (by intro n; simp)).add (p302_l88 u e (fun n => -n) (by intro a b h; dsimp only at h; omega)
         (by intro n; simp))
   exact ⟨s,tendstoUniformlyOn_tsum_nat s (fun n x _ => modeBound _ _ _)⟩
 

@@ -17,12 +17,12 @@ theorem hint_7_3_3 (x : ℝ) (i : x ∉ ({-1,1} : Set ℝ)) :
     refine ⟨?_,continuousAt_id.neg.congr ((continuous_abs.continuousAt.eventually (gt_mem_nhds h)).mono
       fun _ j => (if_neg j.not_ge).symm)⟩
     rw [folded,if_neg h.not_ge]
-    convert ((hasDerivAt_abs_neg n).comp x D).div_const 2 using 1; ring
+    convert ((hasDerivAt_abs_neg n).comp x D).div_const 2 using 1 <;> first | rfl | ring
   have n : 0 < x^2-1 := by nlinarith [sq_abs x]
   refine ⟨?_,continuousAt_id.congr ((continuous_abs.continuousAt.eventually (lt_mem_nhds h)).mono
     fun _ j => (if_pos j.le).symm)⟩
   rw [folded,if_pos h.le]
-  convert ((hasDerivAt_abs_pos n).comp x D).div_const 2 using 1; ring
+  convert ((hasDerivAt_abs_pos n).comp x D).div_const 2 using 1 <;> first | rfl | ring
 
 theorem exercise_7_3_3 : HasR folded (-2) 3 (foldedArea 3-foldedArea (-2)) ∧
     foldedArea 3-foldedArea (-2) = 5/2 := by
@@ -39,7 +39,7 @@ theorem hint_7_3_4 (x : ℝ) : HasDerivAt absArea |x| x := by
     ext y; by_cases h : y < 0
     · simp [absArea,h,abs_of_neg h]; ring
     simp [absArea,h,abs_of_nonneg (not_lt.mp h),sq]
-  rw [E]; convert (exercise_6_1_8_c x).div_const 2 using 1; ring
+  rw [E]; convert (exercise_6_1_8_c x).div_const 2 using 1 <;> first | rfl | ring
 theorem exercise_7_3_4 (l : a < b) : HasR abs a b (absArea b-absArea a) :=
   noExceptions l continuous_abs.continuousOn fun x _ => (hint_7_3_4 x).hasDerivWithinAt
 
@@ -67,8 +67,8 @@ theorem floorPiece (n : ℕ) (i : x ∈ Icc (n:ℝ) (n+1)) : floorArea x = tile 
   have H (k : ℕ) : floorArea k = tile k k := by
     induction k with
     | zero => simp [floorArea,tile,J]
-    | succ k =>
-      push_cast; rw [B k _ (by simp),*]; unfold tile; ring
+    | succ k ih =>
+      push_cast; rw [B k _ (by simp),ih]; unfold tile; ring
   rw [B n _ i,H]; unfold tile; ring
 
 theorem floorSlope (n : ℕ) (i : x ∈ Icc (n:ℝ) (n+1)) :
@@ -83,7 +83,7 @@ theorem exercise_7_3_8 :
       (x = 0 ∨ x ≠ stepFloor x) ∧ d = stepFloor x) ∧
     ∀ a b : ℝ, 0 ≤ a → a < b → HasR stepFloor a b (floorArea b-floorArea a) := by
   have K (x : ℝ) (i : 0 ≤ x) : (⌊x⌋₊:ℝ) = stepFloor x := by
-    simp [stepFloor,p136_l29,← Int.toNat_of_nonneg (Int.floor_nonneg.mpr i),Int.toNat_floor]
+    exact natCast_floor_eq_intCast_floor i
   have localI (x : ℝ) : Icc 0 (x+1) ∈ 𝓝[Ici 0] x :=
     inter_mem_nhdsWithin _ (Iic_mem_nhds (by linarith : x < x+1))
   refine ⟨fun x i => ?_,fun x i d => ?_,fun a b p l => ?_⟩
@@ -97,14 +97,12 @@ theorem exercise_7_3_8 :
     have k := floorSlope n ⟨u,v.le⟩
     constructor
     · intro D
-      have E := (D.mono (Icc_subset_Ici_self.trans (Ici_subset_Ici.mpr (by positivity : 0 ≤ (n:ℝ))))).unique
-        (uniqueDiffOn_Icc (by linarith : (n:ℝ) < n+1) x ⟨u,v.le⟩) k
+      have E := UniqueDiffWithinAt.eq_deriv _ (uniqueDiffOn_Icc (by linarith : (n:ℝ) < n+1) x ⟨u,v.le⟩) (D.mono (Icc_subset_Ici_self.trans (Ici_subset_Ici.mpr (by positivity : 0 ≤ (n:ℝ))))) k
       refine ⟨or_iff_not_imp_left.mpr fun h w => ?_,E.trans z⟩
       have Z : x = (n:ℝ) := w.trans z.symm
       obtain ⟨m,r⟩ := Nat.exists_eq_succ_of_ne_zero (show n ≠ 0 by intro e; simp [e] at Z; contradiction)
       have t : x ∈ Icc (m:ℝ) (m+1) := by rw [Z,r]; simp
-      have L := (D.mono (Icc_subset_Ici_self.trans (Ici_subset_Ici.mpr (by positivity : 0 ≤ (m:ℝ))))).unique
-        (uniqueDiffOn_Icc (by linarith : (m:ℝ) < m+1) x t) (floorSlope m t)
+      have L := UniqueDiffWithinAt.eq_deriv _ (uniqueDiffOn_Icc (by linarith : (m:ℝ) < m+1) x t) (D.mono (Icc_subset_Ici_self.trans (Ici_subset_Ici.mpr (by positivity : 0 ≤ (m:ℝ))))) (floorSlope m t)
       rw [r] at E; push_cast at E; linarith
     rintro ⟨e,rfl⟩; rw [← z]
     apply k.mono_of_mem_nhdsWithin
@@ -122,13 +120,13 @@ abbrev threeArea (x : ℝ) := if x < 1 then x^2/2 else if x < 2 then x-1/2 else 
 theorem threeFormula (i : x ∈ Icc (0:ℝ) 3) : J threeTrace 0 x = threeArea x := by
   have A {t : ℝ} (p : 0 < t) (q : t ≤ 1) : HasR threeTrace 0 t (t^2/2) := by
     simpa using (example_7_3_2_a p).congr (g := threeTrace) (by
-      intro y j; unfold threeTrace; split <;> simp <;> split <;> linarith [j.2])
+      intro y j; unfold threeTrace; split_ifs <;> simp_all [id] <;> linarith [j.2])
   have B {t : ℝ} (p : 1 < t) (q : t ≤ 2) : HasR threeTrace 0 t (t-1/2) := by
     have H : HasR threeTrace 1 t (1*(t-1)) := by
       apply exercise_7_1_14 (example_7_1_3_a 1 1 t)
       apply (finite_singleton 2).subset
       rintro y ⟨j,h⟩; unfold threeTrace at h; split_ifs at h <;> simp_all <;> linarith [j.1,j.2]
-    convert joined zero_lt_one p (A zero_lt_one le_rfl) H using 1; ring
+    convert joined zero_lt_one p (A zero_lt_one le_rfl) H using 1 <;> first | rfl | ring
   rcases i.1.eq_or_lt with u|u
   · simp [← u,J,threeArea]
   rcases lt_trichotomy x 1 with p|rfl|p
@@ -151,10 +149,10 @@ theorem exercise_7_3_12 (i : x ∈ Icc (0:ℝ) 3) (d : ℝ) :
     apply theorem_7_3_5 h r i
     rcases n.lt_or_gt with u|u
     · apply ContinuousAt.continuousWithinAt
-      apply (continuousAt_id.min (continuousAt_const (y := (1:ℝ)))).congr
+      apply ContinuousAt.congr_of_eventuallyEq (continuousAt_id.min (continuousAt_const (y := (1:ℝ))))
       filter_upwards [gt_mem_nhds u] with y j
       simp [threeTrace,j,min_def]; split_ifs <;> linarith
-    exact (continuousAt_id.congr ((lt_mem_nhds u).mono fun y j => by
+    exact (continuousAt_id.congr_of_eventuallyEq ((lt_mem_nhds u).mono fun y j => by
       simp [threeTrace,show ¬ y < 1 by linarith,j.not_gt])).continuousWithinAt
   refine ⟨fun U => ?_,fun ⟨n,e⟩ => e.symm ▸ D n⟩
   have n : x ≠ 2 := by
@@ -165,16 +163,15 @@ theorem exercise_7_3_12 (i : x ∈ Icc (0:ℝ) 3) (d : ℝ) :
         unfold threeArea; split_ifs <;> first | rfl | nlinarith [j.1,j.2]) (by norm_num)
     have T : HasDerivWithinAt (J threeTrace 0) 2 (Icc 2 3) 2 := by
       have A := (((p170_l55 2).div_const 2).sub_const (1/2)).hasDerivWithinAt (s := Icc 2 3)
-      norm_num at A
+      change HasDerivWithinAt (fun t : ℝ => t^2/2-1/2) _ _ _ at A
+      norm_num only [Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_div_cancel_left₀] at A
       exact A.congr_of_mem (by
         intro y j; rw [threeFormula ⟨by linarith [j.1],j.2⟩]
         simp [threeArea,show ¬ y < 1 by linarith [j.1],j.1.not_gt]) (by norm_num)
-    have e := (U.mono (Icc_subset_Icc (by norm_num) (by norm_num))).unique
-      (uniqueDiffOn_Icc (by norm_num : (1:ℝ) < 2) _ (by norm_num)) L
-    have f := (U.mono (Icc_subset_Icc (by norm_num) (by norm_num))).unique
-      (uniqueDiffOn_Icc (by norm_num : (2:ℝ) < 3) _ (by norm_num)) T
+    have e := UniqueDiffWithinAt.eq_deriv _ (uniqueDiffOn_Icc (by norm_num : (1:ℝ) < 2) _ (by norm_num)) (U.mono (Icc_subset_Icc (by norm_num) (by norm_num))) L
+    have f := UniqueDiffWithinAt.eq_deriv _ (uniqueDiffOn_Icc (by norm_num : (2:ℝ) < 3) _ (by norm_num)) (U.mono (Icc_subset_Icc (by norm_num) (by norm_num))) T
     linarith
-  exact ⟨n,U.unique (uniqueDiffOn_Icc h _ i) (D n)⟩
+  exact ⟨n,UniqueDiffWithinAt.eq_deriv _ (uniqueDiffOn_Icc h _ i) U (D n)⟩
 
 abbrev FoldedParabolaIntegral := @exercise_7_3_3
 abbrev IntegrateAbsoluteValue := @exercise_7_3_4

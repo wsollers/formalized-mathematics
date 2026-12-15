@@ -4,6 +4,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 namespace Bartle.RealAnalysis.Chapter09
 noncomputable section
+set_option maxRecDepth 2048
 open Chapter03 Chapter07 Chapter08 Filter Topology Set
 open scoped ENNReal NNReal
 variable {a b : SeqR} {x y z r : ℝ} {K : Set ℝ}
@@ -40,9 +41,9 @@ theorem p281_l28 (c : IsCompact K) (j : K ⊆ inside a) :
     rw [abs_of_pos u] at hn
     rw [power,abs_mul,abs_pow]
     calc
-      _ ≤ |a n|*(q*s)^n := mul_le_mul_of_nonneg_left
+      _ ≤ |a n| * (q*s)^n := mul_le_mul_of_nonneg_left
         (pow_le_pow_left₀ (abs_nonneg _) w _) (abs_nonneg _)
-      _ = (|a n|*s^n)*q^n := by rw [mul_pow]; ring
+      _ = (|a n| * s^n)*q^n := by rw [mul_pow]; ring
       _ ≤ q^n := mul_le_of_le_one_left
         (pow_nonneg (lt_of_le_of_lt (by positivity) b).le _) hn.le
   · exact ⟨1/2,by constructor <;> norm_num,.of_forall fun _ x hx => (e ⟨x,hx⟩).elim⟩
@@ -88,7 +89,7 @@ theorem theorem_9_4_11 (a : SeqR) : ContinuousOn (valueAt a) (inside a) ∧
   · intro y z l j
     obtain ⟨t,h⟩ := theorem_9_4_3 l (fun n _ => theorem_7_2_6 l (u n).continuousOn)
       (theorem_9_4_10 isCompact_Icc j)
-    exact ⟨t,by simpa [sumsTo,p101_l37,ps,definition_3_7_1,zeroFamily] using h⟩
+    exact ⟨t,h⟩
 
 def timesIndex (a : SeqR) : SeqR := fun n => n*a n
 def diffCoeff (a : SeqR) : SeqR := fun n => timesIndex a (n+1)
@@ -102,12 +103,12 @@ theorem exercise_9_4_8 (a : SeqR) : growth (timesIndex a) = growth a := by
   have e : growth (timesIndex a) = limsup (u*v) atTop := by
     apply limsup_congr
     filter_upwards with n
-    simp only [root,timesIndex,abs_mul,Nat.abs_cast,Real.mul_rpow (by positivity) (abs_nonneg _),
-      Pi.mul_apply,u,v,ENNReal.ofReal_mul (by positivity)]
-    rw [mul_comm]
+    change ENNReal.ofReal (|(n:ℝ)*a n| ^ (1/(n:ℝ))) = _
+    rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg n),Real.mul_rpow (Nat.cast_nonneg n) (abs_nonneg _), ENNReal.ofReal_mul (Real.rpow_nonneg (Nat.cast_nonneg n) _),mul_comm]
+    rfl
   rw [e]; change _ = limsup u atTop
-  exact le_antisymm (by simpa [t.limsup_eq] using ENNReal.limsup_mul_le'
-    (u := u) (v := v) (f := atTop) (.inr (by simp [t.limsup_eq])) (.inr (by simp [t.limsup_eq])))
+  exact le_antisymm (by simpa [t.limsup_eq] using (ENNReal.limsup_mul_le'
+    (u := u) (v := v) (f := atTop) (.inr (by simp [t.limsup_eq])) (.inr (by simp [t.limsup_eq]))))
     (by simpa [t.liminf_eq] using ENNReal.le_limsup_mul (u := u) (v := v) (f := atTop))
 
 -- 282:52-55 BoundedRootsAfterWeighting
@@ -129,8 +130,10 @@ theorem shiftRadius (a : SeqR) : rad (fun n => a (n+1)) = rad a := by
       Summable (fun n => power (fun i => a (i+1)) n x) := by
     rw [← summable_nat_add_iff 1]
     constructor
-    · intro h; convert h.mul_right x⁻¹ using 1; ext i; unfold power; rw [pow_succ]; field_simp
-    · intro h; convert h.mul_right x using 1; ext i; unfold power; rw [pow_succ]; ring
+    · intro h; convert h.mul_right x⁻¹ using 1 <;> try rfl
+      ext i; unfold power; rw [pow_succ]; field_simp
+    · intro h; convert h.mul_right x using 1 <;> try rfl
+      ext i; unfold power; rw [pow_succ]; ring
   exact le_antisymm (compareRadius fun x p l => (e x p).mpr ((theorem_9_4_9 _ _).1 l))
     (compareRadius fun x p l => (e x p).mp ((theorem_9_4_9 _ _).1 l))
 
@@ -146,7 +149,7 @@ theorem theorem_9_4_12 (a : SeqR) : rad (diffCoeff a) = rad a ∧
     lt_of_le_of_lt (smallNorm ((abs_lt.mpr hy).le.trans (le_abs_self _))) k
   have d (n : ℕ) (y : ℝ) (_ : y ∈ Ioo (-s) s) :
       HasDerivAt (power a (n+1)) (power (diffCoeff a) n y) y := by
-    convert (hasDerivAt_pow (n+1) y).const_mul (a (n+1)) using 1
+    convert (hasDerivAt_pow (n+1) y).const_mul (a (n+1)) using 1 <;> try rfl
     simp [diffCoeff,timesIndex,power]; ring
   have t := hasDerivAt_tsum_of_isPreconnected (g := fun n => power a (n+1))
     (g' := power (diffCoeff a)) (radSum j) isOpen_Ioo isPreconnected_Ioo d
@@ -162,7 +165,7 @@ theorem theorem_9_4_12 (a : SeqR) : rad (diffCoeff a) = rad a ∧
 def higher (a : SeqR) (k : ℕ) : SeqR :=
   fun n => ((n+k).factorial:ℝ)/n.factorial * a (n+k)
 theorem highStep (a : SeqR) (k) : higher a (k+1) = diffCoeff (higher a k) := by
-  ext n; unfold higher diffCoeff timesIndex
+  ext n; unfold higher diffCoeff timesIndex; dsimp only
   rw [show n+1+k=n+(k+1) by omega,Nat.factorial_succ n,Nat.cast_mul]
   field_simp
 
@@ -183,7 +186,7 @@ theorem p283_l09 (a : SeqR) (k) : rad (higher a k) = rad a ∧
       rw [iteratedDeriv_succ]
       apply HasDerivAt.deriv
       apply ((theorem_9_4_12 _).2 x (by change ↑‖x‖₊ < rad _; rw [ih.1]; exact hx)).congr_of_eventuallyEq
-      exact (neighborhood hx).mono ih.2
+      filter_upwards [neighborhood hx] with y hy using ih.2 y hy
   have eq : inside (higher a k) = inside a := by unfold inside p281_l21; rw [(step k).1]
   refine ⟨(step k).1,fun x hx => ?_,fun K c j => ?_⟩
   · rw [(step k).2 x hx]
@@ -235,8 +238,9 @@ theorem hint_9_4_10 {f : ℝ → ℝ} (p : 0 < r)
     apply theorem_9_4_13 p u
     intro x hx
     rw [e x hx]
-    simpa [power,neg_eq_neg_one_mul x,mul_pow,mul_assoc,mul_left_comm,mul_comm] using
-      u (-x) (by simpa using hx)
+    have ht := u (-x) (by simpa using hx)
+    convert ht using 1
+    funext n; change _ = a n*(-x)^n; rw [neg_eq_neg_one_mul x,mul_pow]; ring
   exact congrFun h
 
 -- 284:67-68 EvenPowerSeries

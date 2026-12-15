@@ -14,15 +14,16 @@ theorem p388_l54 (h : |x| < 1) :
     HasDerivAt (fun t => (t*√(1-t^2)+arcsin t)/2) (√(1-x^2)) x := by
   have u : 0 < 1-x^2 := by nlinarith [(abs_lt.mp h).1,(abs_lt.mp h).2]
   have v := (((hasDerivAt_id' x).pow 2).const_sub 1).sqrt u.ne'
-  convert (((hasDerivAt_id' x).mul v).add (Chapter05.p330_l30 h).1).div_const 2 using 1
+  convert! (((hasDerivAt_id' x).mul v).add (Chapter05.p330_l30 h).1).div_const 2 using 1
   have := sqrt_pos.mpr u
+  simp only [Pi.pow_apply, Nat.reduceSub, pow_one, Nat.cast_ofNat, mul_one]
   field_simp
   nlinarith [sq_sqrt u.le]
 
 -- 388:65-389:30 example MixedHarmonics | Odd symmetry includes the equal-frequency case without division by zero.
 theorem example_6_3_2_a (m n : ℕ) : (∫ t in -π..π, sin (m*t)*cos (n*t)) = 0 := by
   have h := integral_comp_neg (a := -π) (b := π) (fun t => sin (m*t)*cos (n*t))
-  simp only [mul_neg,sin_neg,cos_neg,neg_mul,integral_neg,neg_neg] at h
+  simp only [mul_neg,sin_neg,cos_neg,neg_mul,intervalIntegral.integral_neg,neg_neg] at h
   linarith
 
 -- 388:70-389:47 example SineEnergy | Natural harmonic m starts at one.
@@ -30,14 +31,14 @@ theorem example_6_3_2_b (m : ℕ) (h : 0 < m) : (∫ t in -π..π, sin (m*t)^2) 
   have z : (m:ℝ) ≠ 0 := by positivity
   rw [integral_comp_mul_left (fun t => sin t^2) z,integral_sin_sq,smul_eq_mul]
   simp only [mul_neg,sin_neg,sin_nat_mul_pi,neg_zero,zero_mul]
-  field_simp; ring
+  field_simp <;> ring
 
 -- 388:74-389:64 example CosineEnergy | The zero mode would instead have energy 2π.
 theorem example_6_3_2_c (n : ℕ) (h : 0 < n) : (∫ t in -π..π, cos (n*t)^2) = π := by
   have z : (n:ℝ) ≠ 0 := by positivity
   rw [integral_comp_mul_left (fun t => cos t^2) z,integral_cos_sq,smul_eq_mul]
   simp only [mul_neg,sin_neg,sin_nat_mul_pi,neg_zero,mul_zero]
-  field_simp; ring
+  field_simp <;> ring
 
 -- 389:65-121 example ParityIntegral | Restrict the parity relation to the segment of integration.
 theorem example_6_3_3 (h : Proper f (-a) a) :
@@ -52,7 +53,7 @@ theorem example_6_3_3 (h : Proper f (-a) a) :
   constructor
   · intro u; rw [integral_congr (show EqOn (fun t => f (-t)) f (uIcc 0 a) from fun t ht => u t (sub ht))]; ring
   · intro u; rw [integral_congr (show EqOn (fun t => f (-t)) (fun t => -f t) (uIcc 0 a)
-      from fun t ht => u t (sub ht)),integral_neg]; ring
+      from fun t ht => u t (sub ht)),intervalIntegral.integral_neg]; ring
 
 def OnCompacts (f : ℝ → ℝ) := ∀ a b, p370_l48 f a b
 
@@ -81,10 +82,10 @@ theorem p390_l94_corrected :
     (∫ t in (0:ℝ)..1, approx t) = 1/3-1/42+1/1320 := by
   have D (t : ℝ) : HasDerivAt (fun x => x^3/3-x^7/42+x^11/1320) (approx t) t := by
     have h := hasDerivAt_id' t
-    convert (((h.pow 3).div_const 3).sub ((h.pow 7).div_const 42)).add
+    convert! (((h.pow 3).div_const 3).sub ((h.pow 7).div_const 42)).add
       ((h.pow 11).div_const 1320) using 1
     unfold approx; ring
-  rw [integral_eq_sub_of_hasDerivAt (fun t _ => D t) (by unfold approx; fun_prop)]
+  rw [integral_eq_sub_of_hasDerivAt (fun t _ => D t) (by apply Continuous.intervalIntegrable; unfold approx; fun_prop)]
   norm_num
 
 -- 390:44-391:10 example FresnelTolerance | Use the sixth Maclaurin polynomial at x², then add the independent decimal rounding error.
@@ -104,7 +105,7 @@ theorem example_6_3_5 :
       <;> ring
     rw [Real.norm_eq_abs,← E]; exact e.le
   have L := norm_integral_le_of_norm_le_const (f := fun t => sin (t^2)-approx t) B
-  rw [integral_sub (by fun_prop) (by unfold approx; fun_prop),p390_l94_corrected,
+  rw [intervalIntegral.integral_sub (f := fun t => sin (t^2)) (g := approx) (by apply Continuous.intervalIntegrable; fun_prop) (by apply Continuous.intervalIntegrable; unfold approx; fun_prop),p390_l94_corrected,
     Real.norm_eq_abs,sub_zero,abs_one,mul_one,abs_le] at L
   constructor <;> rw [abs_lt] <;> constructor <;> linarith [L.1,L.2]
 
@@ -148,7 +149,7 @@ theorem p391_l29 {C h : ℝ} (d : 0 < δ) (v : |h| < δ) (u : OnCompacts f)
     show x+h+δ = x+δ+h by ring,show x+h-δ = x-δ+h by ring]
   have L := abs_le.mp (K (x+δ) (by simp [abs_of_pos d]))
   have R := abs_le.mp (K (x-δ) (by rw [sub_right_comm,sub_self,zero_sub,abs_neg,abs_of_pos d]))
-  rw [show C/δ*|h|*(2*δ) = 2*(C*|h|) by field_simp; ring]
+  rw [show C/δ*|h| * (2*δ) = 2*(C*|h|) by field_simp <;> ring]
   exact abs_le.mpr ⟨by linarith,by linarith⟩
 
 lemma continuousLocal (h : Continuous f) : OnCompacts f := by

@@ -25,8 +25,8 @@ def canonicalArea : LinearMap.BilinForm ℝ (Phase n) where
     { toFun := fun v => ⟪u.1,v.2⟫-⟪u.2,v.1⟫
       map_add' := by intros; simp [inner_add_right]; ring
       map_smul' := by intros; simp [real_inner_smul_right]; ring }
-  map_add' := by intros; ext; simp [inner_add_left]; ring
-  map_smul' := by intros; ext; simp [real_inner_smul_left]; ring
+  map_add' := by intro a b; apply LinearMap.ext; intro w; simp [inner_add_left]; ring
+  map_smul' := by intro r a; apply LinearMap.ext; intro w; simp [real_inner_smul_left]; ring
 
 def rotate (g : Phase n) : Phase n := (g.2,-g.1)
 def euclideanPair (g v : Phase n) := ⟪g.1,v.1⟫+⟪g.2,v.2⟫
@@ -72,12 +72,15 @@ def phaseGrad (H : Phase n → ℝ) (z : Phase n) : Phase n :=
 private lemma blockPair {H : Phase n → ℝ} {z : Phase n}
     (d : DifferentiableAt ℝ H z) (v : Phase n) :
     fderiv ℝ H z v = euclideanPair (phaseGrad H z) v := by
-  have a := d.hasFDerivAt.comp z.1 ((hasFDerivAt_id z.1).prodMk (hasFDerivAt_const z.1 z.2))
-  have b := d.hasFDerivAt.comp z.2 ((hasFDerivAt_const z.2 z.1).prodMk (hasFDerivAt_id z.2))
+  rcases z with ⟨p,q⟩
+  let z : Phase n := (p,q)
+  have a := d.hasFDerivAt.comp z.1 ((hasFDerivAt_id z.1).prodMk (hasFDerivAt_const (𝕜 := ℝ) z.2 z.1))
+  have b := d.hasFDerivAt.comp z.2 ((hasFDerivAt_const (𝕜 := ℝ) z.1 z.2).prodMk (hasFDerivAt_id z.2))
   unfold euclideanPair phaseGrad
   rw [inner_gradient_left,inner_gradient_left]
   change _ = fderiv ℝ (H ∘ (fun p => (p,z.2))) z.1 v.1 +
     fderiv ℝ (H ∘ (fun q => (z.1,q))) z.2 v.2
+  simp only [id_eq,Function.comp_def] at a b ⊢
   rw [a.fderiv,b.fderiv]
   simp [← map_add]
 
@@ -141,7 +144,7 @@ theorem midterm_4_8_b6_corrected {H : Phase n → ℝ} {z : Phase n}
     rw [skewSwap,map_neg,LinearMap.neg_apply]
   simp_rw [k,blockPair d]
   rw [midterm_4_8_b1,neg_eq_iff_eq_neg]
-  simp [rotate,Prod.neg_def]
+  simp [rotate,Prod.ext_iff]
 abbrev SecondSlotHamiltonEquations := @midterm_4_8_b6_corrected
 
 -- 572:61-573:23 Differentiate momentum along (t,x(t),v(t)); the three terms are Lᵥₜ, Lᵥₓv and Lᵥᵥv̇.

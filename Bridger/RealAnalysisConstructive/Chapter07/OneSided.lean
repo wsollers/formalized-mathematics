@@ -17,14 +17,16 @@ lemma abelPolynomial (h : Abel s L) (Q : Polynomial ℝ) :
     obtain ⟨F,H,A⟩ := h₁
     obtain ⟨G,K,B⟩ := h₂
     refine ⟨fun r => F r+G r,by simpa [add_mul] using H.add K,fun r i => ?_⟩
+    unfold SumTo Lim
+    change Tendsto (fun n => ∑ k ∈ Finset.range n, _) atTop _
     simpa [pref,mul_add,Finset.sum_add_distrib] using (A r i).add (B r i)
   | monomial m c =>
     have u (r) (i : r ∈ Ico (0:ℝ) 1) : r^(m+1) ∈ Ico (0:ℝ) 1 :=
       ⟨pow_nonneg i.1 _,pow_lt_one₀ i.1 i.2 (Nat.succ_ne_zero _)⟩
     have j : Tendsto (fun r : ℝ => r^(m+1)) (𝓝[<] 1) (𝓝[<] 1) :=
       tendsto_nhdsWithin_iff.mpr ⟨by simpa using
-        ((tendsto_id.mono_left (nhdsWithin_le_nhds (s := Iio (1:ℝ)))).pow (m+1)),
-        (Ico_mem_nhdsLT zero_lt_one).mono fun r i => (u r i).2⟩
+        (((tendsto_id (x := 𝓝 (1:ℝ))).mono_left (nhdsWithin_le_nhds (s := Iio (1:ℝ)))).pow (m+1)),
+        (show ∀ᶠ r in 𝓝[<] (1:ℝ), r ∈ Ico (0:ℝ) 1 from Ico_mem_nhdsLT zero_lt_one).mono fun r i => (u r i).2⟩
     refine ⟨fun r => c*f (r^(m+1)),by simpa using (t.comp j).const_mul c,fun r i => ?_⟩
     convert (v _ (u r i)).scale c using 1
     ext k; simp [terms,term,← pow_mul,mul_comm (m+1) k,Nat.mul_succ,pow_add]; ring
@@ -87,8 +89,9 @@ lemma cutoffPolynomial (p : 0 < δ) (q : δ ≤ 1/2) (d : σ = 1 ∨ σ = -1) :
   refine ⟨Q,H,fun n h k => ?_⟩
   intro y
   have Y : y = exp (-(k:ℝ)/n) := by unfold y damping; rw [← exp_nat_mul]; congr 1; ring
-  have U := W y ⟨by rw [Y]; positivity,by rw [Y,exp_le_one_iff]; exact div_nonpos_of_nonpos_of_nonneg
-    (neg_nonpos.mpr (Nat.cast_nonneg k)) (Nat.cast_nonneg n)⟩
+  have U := W y ⟨by rw [Y]; positivity,by
+    rw [Y,exp_le_one_iff]
+    exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (Nat.cast_nonneg k)) (Nat.cast_nonneg n)⟩
   have z (j : y ≤ a) : ramp a b y = 0 := max_eq_left ((min_le_right _ _).trans
     (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr j) (sub_nonneg.mpr D.le)))
   have o (j : b ≤ y) : ramp a b y = 1 := by
@@ -165,7 +168,7 @@ lemma polynomialComparison (h : Abel s L) (c : 0 < C) (b : ∀ k : ℕ, k*s k �
   rw [H,one_mul] at U
   have T : Tendsto damping atTop (𝓝[<] 1) := tendsto_nhdsWithin_iff.mpr
     ⟨tendsto_exp_nhds_zero_nhds_one.comp (show Lim (fun n : ℕ => -(1/(n:ℝ))) 0 by
-        simpa using tendsto_one_div_atTop_nhds_zero_nat.neg),
+        simpa using (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).neg),
       (eventually_gt_atTop 0).mono fun _ i => (dampingBounds i).1.2⟩
   filter_upwards [eventually_gt_atTop 0,Metric.tendsto_nhds.mp (U.comp T) _ p,
     tendsto_one_div_atTop_nhds_zero_nat.eventually (gt_mem_nhds p)] with n i j k
@@ -211,7 +214,7 @@ lemma polynomialComparison (h : Abel s L) (c : 0 < C) (b : ∀ k : ℕ, k*s k �
   rw [E,pref,← Finset.sum_sub_distrib,Finset.mul_sum]
   apply (Finset.sum_le_sum (s := Finset.range m) (fun l _ => L₁ l)).trans
   rw [Finset.sum_add_distrib,← Finset.mul_sum,← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul]
-  have G := (R.sum_le (Finset.range m) (fun l _ => pow_nonneg I.1 l)).trans B
+  have G := (sum_le_hasSum (Finset.range m) (fun l _ => pow_nonneg I.1 l) R).trans B
   apply (add_le_add (mul_le_mul_of_nonneg_left G (by positivity : 0 ≤ 2*δ*C/n))
     (mul_le_mul_of_nonneg_right (windowSize p n m) (by positivity : 0 ≤ 2*C/n))).trans
   have Z := (div_lt_iff₀ nn).mp k

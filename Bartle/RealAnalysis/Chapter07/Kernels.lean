@@ -22,6 +22,7 @@ theorem enclose (l : a < b) (H : Band L K g a b) (p : ∀ x ∈ Icc a b, 0 ≤ w
   obtain ⟨y,j,r⟩ := segment ordConnected_Icc
     (fun y i => ((V y i).const_mul K).sub (U y i)) (left_mem_Icc.mpr l.le)
     (right_mem_Icc.mpr l.le) l
+  simp only [Pi.sub_apply] at e r
   constructor
   · have B := mul_nonneg (mul_nonneg (p x i) (sub_nonneg.mpr (H x i).1)) (sub_nonneg.mpr l.le)
     linarith
@@ -41,13 +42,13 @@ theorem trapKernel (l : a < b) (A : Smooth D 2 a b) (H : Band L K (D 2) a b) :
     have w := ((t.sub_const a).mul (t.const_sub b)).div_const 2
     have u := ((t.const_mul 2).const_sub (a+b)).div_const 2
     convert ((w.mul (A.1 1 (by decide) _ i)).sub (u.mul (A.1 0 (by decide) _ i))).sub
-      (F _ i) using 1
-    unfold W; ring
+      (F _ i) using 1 <;> try rfl
+    unfold W; simp only [Pi.mul_apply]; ring
   have Q : Relative V W (Icc a b) := by
     intro x _
     have t := (hasDerivAt_id' x).sub_const a
     convert ((((t.pow 2).const_mul (b-a)).div_const 4).sub
-      ((t.pow 3).div_const 6)).hasDerivWithinAt using 1
+      ((t.pow 3).div_const 6)).hasDerivWithinAt using 1 <;> try rfl
     unfold W; norm_num; ring
   have R := enclose l H (fun x i => by
     unfold W; exact div_nonneg (mul_nonneg (sub_nonneg.mpr i.1) (sub_nonneg.mpr i.2)) (by norm_num)) T Q
@@ -64,11 +65,11 @@ theorem midHalf (l : a < b) (A : Smooth D 2 a b) (H : Band L K (D 2) a b) (c : �
     intro x i
     have t := ((hasDerivAt_id' x).sub_const c).hasDerivWithinAt (s := Icc a b)
     convert ((((t.pow 2).div_const 2).mul (A.1 1 (by decide) x i)).sub
-      (t.mul (A.1 0 (by decide) x i))).add (F x i) using 1
+      (t.mul (A.1 0 (by decide) x i))).add (F x i) using 1 <;> try rfl
     norm_num; ring
   have Q : Relative (fun x => (x-c)^3/6) (fun x => (x-c)^2/2) (Icc a b) := by
     intro x _
-    convert ((((hasDerivAt_id' x).sub_const c).pow 3).div_const 6).hasDerivWithinAt using 1
+    convert ((((hasDerivAt_id' x).sub_const c).pow 3).div_const 6).hasDerivWithinAt using 1 <;> try rfl
     norm_num; ring
   convert enclose l H (fun x _ => by positivity) T Q using 1
   · simp [J]; ring
@@ -96,13 +97,13 @@ theorem simpsonHalf (l : a < b) (A : Smooth D 4 a b) (H : Band L K (D 4) a b)
     have d3 := (t.const_sub (h/3)).const_mul s
     convert ((((d0.mul (A.1 3 (by decide) x i)).sub (d1.mul (A.1 2 (by decide) x i))).add
       (d2.mul (A.1 1 (by decide) x i))).sub (d3.mul (A.1 0 (by decide) x i))).sub
-        (F x i) using 1
+        (F x i) using 1 <;> try rfl
     unfold cubicWeight; norm_num
     rcases sq_eq_one_iff.mp S with rfl|rfl <;> ring
   have Q : Relative (fun x => s*cubicMass h (z x)) (fun x => cubicWeight h (z x)) (Icc a b) := by
     intro x i
     have t := Z x i
-    convert ((((t.pow 4).const_mul h).div_const 72).sub ((t.pow 5).div_const 120)).const_mul s using 1
+    convert ((((t.pow 4).const_mul h).div_const 72).sub ((t.pow 5).div_const 120)).const_mul s using 1 <;> try rfl
     unfold cubicWeight; norm_num
     rcases sq_eq_one_iff.mp S with rfl|rfl <;> ring
   have P (x) (i : x ∈ Icc a b) : 0 ≤ cubicWeight h (z x) := by
@@ -181,7 +182,7 @@ theorem theorem_7_4_3 (l : a < b) (p : 0 < n) (A : Smooth D 2 a b) :
       rw [one_mul]; exact trapKernel y (subSmooth A (Icc_subset_Icc x z))
         (fun _ i => H _ (Icc_subset_Icc x z i)))
   rw [one_mul,← trapCells _ _ _ p,show (n:ℝ)*(pitch a b n^3/12) = (b-a)*pitch a b n^2/12 by
-    unfold pitch; field_simp; ring] at R
+    unfold pitch; field_simp <;> ring] at R
   exact R
 
 theorem theorem_7_4_6 (l : a < b) (p : 0 < n) (A : Smooth D 2 a b) :
@@ -193,7 +194,7 @@ theorem theorem_7_4_6 (l : a < b) (p : 0 < n) (A : Smooth D 2 a b) :
       rw [neg_one_mul,neg_sub]; exact midKernel y (subSmooth A (Icc_subset_Icc x z))
         (fun _ i => H _ (Icc_subset_Icc x z i)))
   rw [neg_one_mul,neg_sub,← midCells,show (n:ℝ)*(pitch a b n^3/24) = (b-a)*pitch a b n^2/24 by
-    unfold pitch; field_simp; ring] at R
+    unfold pitch; field_simp <;> ring] at R
   exact R
 
 theorem theorem_7_4_8 (l : a < b) (p : 0 < n) (e : Even n) (A : Smooth D 4 a b) :
@@ -210,7 +211,7 @@ theorem theorem_7_4_8 (l : a < b) (p : 0 < n) (e : Even n) (A : Smooth D 4 a b) 
       (b-a)*pitch a b (m+m)^4/180 by
     rw [show (m+m)/2 = m by omega]; unfold pitch; push_cast
     have : 0 < m := by omega
-    field_simp; ring] at R
+    field_simp <;> ring] at R
   exact R
 
 abbrev TrapezoidCurvatureWitness := @theorem_7_4_3

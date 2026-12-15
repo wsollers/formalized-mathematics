@@ -35,7 +35,7 @@ theorem example_9_4_14_a (x : ℝ) (n : ℕ) :
     |p196_l30 sinJet n 0 x| ≤ |x|^(n+1)/(n+1).factorial ∧
     Lim (fun k => p196_l30 sinJet k 0 x) 0 ∧
     HasSum (fun i : ℕ => (-1:ℝ)^i/(2*i+1).factorial*x^(2*i+1)) (sin x) := by
-  refine ⟨by rw [iteratedDeriv_even_sin],by rw [iteratedDeriv_odd_sin],
+  refine ⟨by simp [iteratedDeriv_even_sin,Pi.pow_apply],by simp [iteratedDeriv_odd_sin,Pi.pow_apply],
     by simp [tCoeff,p283_l37,iteratedDeriv_even_sin],by simp [tCoeff,p283_l37,iteratedDeriv_odd_sin],
     ?_,exercise_6_4_9 0 x,by simpa [div_mul_eq_mul_div] using hasSum_sin x⟩
   simpa using errorBound sinOrders n (a := 0) (x := x) zero_le_one
@@ -47,7 +47,7 @@ theorem p284_l03 (x : ℝ) : HasSum (fun i : ℕ => (-1:ℝ)^i/(2*i).factorial*x
 -- 284:12-18 ExponentialTaylorSeries
 theorem example_9_4_14_b (x : ℝ) (n : ℕ) :
     iteratedDeriv n exp = exp ∧ tCoeff exp 0 n = 1/n.factorial ∧
-    |p196_l30 expJet n 0 x| ≤ exp |x|*(|x|^(n+1)/(n+1).factorial) ∧
+    |p196_l30 expJet n 0 x| ≤ exp |x| * (|x|^(n+1)/(n+1).factorial) ∧
     Lim (fun k => p196_l30 expJet k 0 x) 0 ∧ HasSum (fun i : ℕ => 1/(i.factorial:ℝ)*x^i) (exp x) := by
   have e : iteratedDeriv n exp = exp := by
     induction n with
@@ -72,13 +72,14 @@ theorem exercise_9_4_11 (d : ∀ n x, |x| < r → DifferentiableAt ℝ (iterated
   intro x u
   rw [sub_zero] at u
   have p := (abs_nonneg x).trans_lt u
-  have v := ((tendsto_pow_div_factorial_atTop |x|).comp (tendsto_add_atTop_nat 1)).const_mul B
+  have v := ((FloorSemiring.tendsto_pow_div_factorial_atTop |x|).comp (tendsto_add_atTop_nat 1)).const_mul B
   rw [mul_zero] at v
   apply squeeze_zero_norm _ v
   intro n
   rw [Real.norm_eq_abs]
   by_cases z : 0=x
   · subst x; rw [(p196_l35 _ n 0).1,abs_zero]
+    change 0 ≤ B * ((0:ℝ)^(n+1)/(n+1).factorial)
     exact mul_nonneg ((abs_nonneg _).trans (b 1 le_rfl 0 (by simpa using p))) (by positivity)
   have H (k) (_ : k ≤ n) (t : ℝ) (ht : t ∈ Ioo (-r) r) :
       HasDerivAt (iteratedDeriv k f) (iteratedDeriv (k+1) f t) t := by
@@ -126,7 +127,7 @@ theorem hint_9_4_13 (n) : iteratedDeriv n (leftJet 0) = leftJet n ∧
       rw [hasDerivAt_iff_tendsto_slope,(flatStep (i+1) 0 0).2] at t
       rw [hasDerivAt_iff_tendsto_slope,show leftJet (i+1) 0 = 0 by simp [leftJet]]
       apply squeeze_zero_norm _ (by simpa using t.norm : Tendsto (fun x => ‖slope (flatJet i 0) 0 x‖) _ _)
-      intro x; by_cases l : x < 0 <;> simp [slope_def_field,leftJet,l,(flatStep i 0 0).2]
+      intro x; by_cases l : x < 0 <;> simp [slope_def_field,leftJet,l,(flatStep i 0 0).2] <;> positivity
     · rw [show leftJet (i+1) x = 0 from if_neg l.not_gt]
       exact (hasDerivAt_const x (0:ℝ)).congr_of_eventuallyEq
         ((lt_mem_nhds l).mono fun t ht => if_neg (not_lt.mpr ht.le))

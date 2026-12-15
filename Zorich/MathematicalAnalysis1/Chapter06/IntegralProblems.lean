@@ -50,7 +50,7 @@ theorem exercise_6_1_2_a : definition_6_1_7 (⋂ n, Chapter02.digitStage false n
   rw [ENNReal.toReal_add (by finiteness) (by finiteness),ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (abs_nonneg _)] at B
   norm_num at B
-  exact (ENNReal.toReal_eq_zero_iff.mp (le_antisymm (by linarith) ENNReal.toReal_nonneg)).resolve_right A
+  exact ((ENNReal.toReal_eq_zero_iff _).mp (le_antisymm (by linarith) ENNReal.toReal_nonneg)).resolve_right A
 
 -- 368:16-18 exercise FatCantor | Remove small open holes at every rational, then discard the countable scattered remainder.
 theorem exercise_6_1_2_a_fat :
@@ -71,7 +71,7 @@ theorem exercise_6_1_2_a_fat :
   · intro h
     have z : volume (Icc (0:ℝ) 1 \ U) = 0 := by
       rw [e]; exact measure_union_null (hV.measure_zero _) (cover_null h)
-    have v := (measure_mono (show Icc (0:ℝ) 1 ⊆ (Icc 0 1 \ U) ∪ U by
+    have v := (measure_mono (μ := volume) (show Icc (0:ℝ) 1 ⊆ (Icc 0 1 \ U) ∪ U by
       intro x hx; by_cases t : x ∈ U <;> simp [hx,t])).trans (measure_union_le _ _)
     exact hu.not_ge (by simpa [z,Real.volume_Icc] using v)
 abbrev FatCantor := @exercise_6_1_2_a_fat
@@ -86,16 +86,16 @@ theorem exercise_6_1_2_b {S : Set ℝ} (hS : IsClosed S) (sub : S ⊆ Icc 0 1)
   constructor
   · rintro ⟨_,h⟩
     suffices H : ∀ᵐ x ∂volume, x ∉ S by simpa using ae_iff.mp H
-    filter_upwards [h,ae_neq (μ := volume) 0] with x hx hn hs
+    filter_upwards [h,volume.ae_ne 0] with x hx hn hs
     obtain ⟨δ,hδ,k⟩ := Metric.continuousWithinAt_iff.mp
       (hx ⟨(sub hs).1.lt_of_ne hn.symm,(sub hs).2⟩) 1 one_pos
     obtain ⟨y,hy,hy'⟩ := Metric.mem_closure_iff.mp (hd x hs) δ hδ
-    have t := k y hy.1 (by rwa [dist_comm])
+    have t := k hy.1 (by rwa [dist_comm])
     simp [hs,hy.2] at t
   · intro h
     refine ⟨⟨1,by intro x _; by_cases e : x ∈ S <;> simp [e]⟩,?_⟩
     filter_upwards [ae_iff.mpr (show volume {x | ¬ x ∉ S} = 0 by simpa using h)] with x hx _
-    exact (continuousAt_const.congr ((hS.isOpen_compl.mem_nhds hx : ∀ᶠ y in 𝓝 x, y ∉ S).mono
+    exact (continuousAt_const.congr ((show ∀ᶠ y in 𝓝 x, y ∉ S from hS.isOpen_compl.mem_nhds hx).mono
       fun _ hy => (indicator_of_notMem hy _).symm)).continuousWithinAt
 
 -- 368:22-24 exercise SingularStaircase | Push an atomless unit mass into the ternary set and take its cumulative mass.
@@ -172,7 +172,7 @@ theorem exercise_6_1_3_a (hab : a < b) : HasRiemann Chapter04.example_4_1_12_rul
   intro ε he
   obtain ⟨N,hN⟩ := exists_nat_gt ((b-a)/(ε/2))
   have hn : 0 < (N:ℝ) := (div_pos (sub_pos.mpr hab) (half_pos he)).trans hN
-  let S := (Chapter04.p177_l30 (U := Icc a b) isBounded_Icc N).toFinset
+  let S := (Chapter04.p177_l30 (U := Icc a b) (Metric.isBounded_Icc a b) N).toFinset
   have hc : 0 < (S.card:ℝ)+1 := by positivity
   let δ := ε/2 / (2*((S.card:ℝ)+1))
   have hd : 0 < δ := by unfold δ; positivity
@@ -250,7 +250,7 @@ theorem exercise_6_1_5_a (h : Proper f a b) (_ : Proper g a b)
 -- 368:46-47 exercise NullChangesFail | Zero versus the bounded rational indicator.
 theorem exercise_6_1_5_b : ∃ f g : ℝ → ℝ, Proper f 0 1 ∧ f =ᵐ[volume] g ∧ Bounded g 0 1 ∧ ¬ Proper g 0 1 := by
   refine ⟨fun _ => 0,_,corollary_6_1_1 zero_lt_one continuousOn_const,?_,example_6_1_1 zero_lt_one⟩
-  filter_upwards [ae_iff.mpr (show volume {x | ¬ Irrational x} = 0 by simpa [Irrational] using p365_l31)]
+  filter_upwards [ae_iff.mpr (show volume {x | ¬ Irrational x} = 0 by simpa only [Irrational,not_not,Set.setOf_mem_eq] using p365_l31)]
     with x hx
   exact (if_pos hx).symm
 
@@ -269,7 +269,9 @@ theorem exercise_6_1_6_a {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
 theorem exercise_6_1_6_b {n : ℕ} (v : ℝ → Fin n → ℝ) (I : Fin n → ℝ) :
     p360_l18 v a b I ↔ ∀ j, HasRiemann (fun x => v x j) a b (I j) := by
   simp only [p360_l18,tendsto_pi_nhds,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,
-    p354_l23,definition_6_1_3,mul_comm]
+    p354_l23]
+  unfold definition_6_1_3
+  simp only [mul_comm]
 
 -- 369:12-12 exercise VectorNullTest | Apply the criterion simultaneously to finitely many coordinates. Boundedness is independent of the choice of equivalent norm.
 theorem exercise_6_1_6_d {n : ℕ} (v : ℝ → Fin n → ℝ) (hab : a < b) :
@@ -282,7 +284,7 @@ theorem exercise_6_1_6_d {n : ℕ} (v : ℝ → Fin n → ℝ) (hab : a < b) :
     choose C hC using fun j => (H j).1
     obtain ⟨K,u⟩ := (finite_range C).bddAbove
     refine ⟨⟨max 0 K,fun t ht => (pi_norm_le_iff_of_nonneg (le_max_left _ _)).mpr
-      fun j => by simpa using (hC j t ht).trans ((u (mem_range_self j)).trans (le_max_right _ _))⟩,?_⟩
+      fun j => by simpa only [Real.norm_eq_abs] using (hC j t ht).trans ((u (mem_range_self j)).trans (le_max_right _ _))⟩,?_⟩
     filter_upwards [ae_all_iff.mpr (fun j => (H j).2)] with t ht hx
     exact continuousWithinAt_pi.mpr fun j => ht j hx
   · rintro ⟨⟨C,hC⟩,H⟩

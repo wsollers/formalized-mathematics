@@ -18,8 +18,10 @@ theorem remark_7_3_37 : SumTo definition_3_3_35 (log 2) := by
     apply tendsto_nhds_unique a
     have H := (Real.hasSum_pow_div_log_of_abs_lt_one (x := -x)
       (by rw [abs_neg,abs_of_nonneg i.1]; exact i.2)).neg
-    simpa [pref,terms,term,definition_3_3_35,signed,logWeight,harm,Finset.sum_mul,
-      pow_succ,neg_pow,div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm] using ofSum H
+    have H' := ofSum H
+    change Tendsto (fun n => pref _ n) atTop _ at H'
+    simpa [SumTo,Lim,pref,terms,term,definition_3_3_35,signed,logWeight,harm,Finset.sum_mul,Finset.mul_sum,
+      pow_succ,neg_pow x,div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm] using H'
   have j := tendsto_nhds_unique v (c.continuousWithinAt (s := Iio 1))
   norm_num at j; rwa [← j]
 
@@ -65,7 +67,7 @@ theorem exercise_7_3_15_s1 (s : SeqR) (p : 0 < n) :
   have w := mul_le_mul_of_nonneg_left t (abs_nonneg (s k))
   change |s k-s k*radial n^k| ≤ |(k:ℝ)*s k|/n
   rw [← mul_one_sub,abs_mul,abs_of_nonneg (sub_nonneg.mpr (pow_le_one₀ i.1 i.2.le)),
-    abs_mul,abs_of_nonneg (Nat.cast_nonneg k)]
+    abs_mul,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) k)]
   exact w.trans_eq (by ring)
 
 theorem exercise_7_3_15_s2 (p : 0 < n) (q : 0 < e) (h : SumTo (terms s (radial n)) L)
@@ -80,19 +82,18 @@ theorem exercise_7_3_15_s2 (p : 0 < n) (q : 0 < e) (h : SumTo (terms s (radial n
       apply (Finset.abs_sum_le_sum_abs _ _).trans; apply Finset.sum_le_sum; intro k a
       have u : n < k := (Finset.mem_Ico.mp a).1
       have t := d k u
-      rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg k)] at t
+      rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) k)] at t
       rw [terms,term,abs_mul,abs_of_nonneg (pow_nonneg i.1 k)]
       apply mul_le_mul_of_nonneg_right _ (pow_nonneg i.1 _)
       rw [le_div_iff₀ (by positivity),mul_comm]
       exact (mul_le_mul_of_nonneg_right (by exact_mod_cast u.le) (abs_nonneg _)).trans t
     _ ≤ (e/n)*(1-radial n)⁻¹ := by
-      rw [← Finset.mul_sum]; exact mul_le_mul_of_nonneg_left (G.sum_le
-        (Finset.Ico _ _) (fun k _ => pow_nonneg i.1 _)) (by positivity)
+      rw [← Finset.mul_sum]; exact mul_le_mul_of_nonneg_left (sum_le_hasSum (Finset.Ico _ _) (fun k _ => pow_nonneg i.1 _) G) (by positivity)
     _ = e := by rw [radial,sub_sub_cancel,one_div,inv_inv]; field_simp
 
 theorem exercise_7_3_15_s3 (h : Tendsto f (𝓝[<] 1) (𝓝 L)) : Lim (f ∘ radial) L := by
   apply h.comp
-  exact tendsto_nhdsWithin_iff.mpr ⟨by simpa [radial] using
+  exact tendsto_nhdsWithin_iff.mpr ⟨by change Tendsto (fun n : ℕ => 1-1/(n:ℝ)) _ _; simpa using
     tendsto_one_div_atTop_nhds_zero_nat.const_sub (1:ℝ),
     (eventually_gt_atTop 0).mono fun _ i => (radialMem i).2⟩
 

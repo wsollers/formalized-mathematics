@@ -59,7 +59,7 @@ theorem p396_l34 :
   refine ⟨tendsto_inv_nhdsGT_zero.congr' ?_,fun x y h u => ?_⟩
   · filter_upwards [self_mem_nhdsWithin] with h hh
     have : 0 < h := hh
-    simp [bead,show ¬ (1/2:ℝ) ≤ 1/2-h by linarith,one_div]
+    simp [bead,this.not_ge,one_div]
   · rw [example_6_4_2.2.1 _ _ h,if_neg u,zero_div]
 
 def Between (A : ℝ → ℝ → ℝ) (f : ℝ → ℝ) (a b : ℝ) :=

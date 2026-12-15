@@ -22,7 +22,7 @@ theorem exercise_8_7_1_a (F : ℝ × ℝ → ℝ) (h : DifferentiableAt ℝ F (0
     have e : F ∘ γ =ᶠ[𝓝 t] fun _ => 0 := (b.eventually s).mono fun u hu => hu ⟨u,rfl⟩
     exact (d.comp_hasDerivAt t k).unique ((hasDerivAt_const _ _).congr_of_eventuallyEq e)
   have l := vel (-1) (by norm_num [γ]); have r := vel 1 (by norm_num [γ]); norm_num at l r
-  change L=0; ext ⟨x,y⟩
+  change L=0; apply ContinuousLinearMap.ext; rintro ⟨x,y⟩
   have q : (x,y) = ((y-x)/4) • ((-2,2):ℝ × ℝ) + ((y+x)/4) • ((2,2):ℝ × ℝ) := by ext <;> simp <;> ring
   rw [q,map_add,map_smul,map_smul,l,r];simp
 
@@ -65,14 +65,14 @@ theorem exercise_8_7_2_c [NeZero k] (g : sphere (0:Point (k+1)) 1 → Point k) (
   intro h; haveI : CompactSpace (sphere (0:Point (k+1)) 1) := isCompact_iff_compactSpace.mp (isCompact_sphere _ _)
   obtain ⟨x,hx⟩ := (NormedSpace.sphere_nonempty (E := Point (k+1))).mpr (show (0:ℝ)≤1 from zero_le_one)
   have b := isCompact_range c
-  have e := IsClopen.eq_univ ⟨h,b.isClosed⟩ (show (Set.range g).Nonempty from ⟨_,⟨⟨x,hx⟩,rfl⟩⟩)
-  rw [e] at b;exact not_isCompact_univ b
+  have e := IsClopen.eq_univ ⟨b.isClosed,h⟩ (show (Set.range g).Nonempty from ⟨_,⟨⟨x,hx⟩,rfl⟩⟩)
+  rw [e] at b;exact (not_compactSpace_iff.mpr (inferInstance : NoncompactSpace (Point k))) (isCompact_univ_iff.mp b)
 
 -- 559:43-43 Two stereographic charts with distinct poles suffice for Earth and one is impossible.
 theorem exercise_8_7_2_d (u v : sphere (0:Point 3) 1) (h : u≠v) :
     letI : Fact (finrank ℝ (Point 3)=2+1) := ⟨by simp [Point]⟩
     (stereographic' 2 u).source ∪ (stereographic' 2 v).source = univ := by
-  dsimp; ext x; simp only [stereographic'_source,mem_union,mem_compl_iff,mem_singleton_iff,mem_univ,iff_true]; exact or_iff_not_imp_left.mpr (fun e => fun eq => h ((not_not.mp e).symm.trans eq))
+  ext x; simp only [stereographic'_source,mem_union,mem_compl_iff,mem_singleton_iff,mem_univ,iff_true]; exact or_iff_not_imp_left.mpr (fun e => fun eq => h ((not_not.mp e).symm.trans eq))
 
 -- 559:44-49 No constant-scale plane map: a symmetric meridian pair ±u and perpendicular point v at angular distance t have equal cross distances arccos(cos² t); the same configuration at 2t is incompatible.
 theorem exercise_8_7_2_e (t a b : ℝ) (h : 0<t) (k : t<π) (p : cos a=(cos t)^2) (q : cos b=(cos (2*t))^2)
@@ -88,9 +88,9 @@ theorem exercise_8_7_2_e (t a b : ℝ) (h : 0<t) (k : t<π) (p : cos a=(cos t)^2
 -- 559:44-49 The image of a diameter has its center at the midpoint. Equal cross lengths in the plane then force a²=2t², independently of the scale.
 theorem exercise_8_7_2_e_plane (u v w : Point 2) (a t c : ℝ) (p : 0<c) (h : ‖u‖=c*t) (k : ‖v‖=c*t) (j : ‖w‖=c*t)
     (s : ‖u-w‖=c*(2*t)) (l : ‖v-u‖=c*a) (r : ‖v-w‖=c*a) : a^2=2*t^2 := by
-  have e := parallelogram_law_with_norm_sq ℝ u w;rw [h,j,s] at e
+  have e := parallelogram_law_with_norm ℝ u w;rw [h,j,s] at e
   have z : u+w=0 := norm_eq_zero.mp (sq_eq_zero_iff.mp (by nlinarith : ‖u+w‖^2=0))
-  have m := parallelogram_law_with_norm_sq ℝ v u
+  have m := parallelogram_law_with_norm ℝ v u
   rw [show w = -u by exact eq_neg_of_add_eq_zero_right z,sub_neg_eq_add] at r
   rw [k,h,r,l] at m;apply mul_left_cancel₀ (sq_pos_of_pos p).ne';nlinarith
 
@@ -138,12 +138,12 @@ theorem p559_l44 (x : Point 3) (hx : ‖x‖=1) (U : Set (Point 3)) (o : U ∈ �
     · simpa [m,vu,j] using rule _ _ d z (vn _) (un _)
     · simpa [m,uu,j] using rule _ _ b z (un _) (un _)
     · rw [rule _ _ a b (un _) (un _),uu,show t- -t=2*t by ring,arccos_cos (by linarith [ht.1]) (by linarith [ht.2])]
-    · rw [rule _ _ d a (vn _) (un _),vu,← sq]; rfl
-    · rw [rule _ _ d b (vn _) (un _),vu,cos_neg,← sq]; rfl
+    · rw [rule _ _ d a (vn _) (un _),vu,← sq]
+    · rw [rule _ _ d b (vn _) (un _),vu,cos_neg,← sq]
   have dbl : Tendsto (fun t : ℝ => 2*t) (𝓝[>] 0) (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
     · simpa using (show Continuous (fun t : ℝ => 2*t) by fun_prop).continuousWithinAt (x:=0) (s:=Ioi 0) |>.tendsto
-    · filter_upwards [self_mem_nhdsWithin] with t ht; exact mul_pos (by norm_num) ht
+    · filter_upwards [self_mem_nhdsWithin] with t ht; exact mul_pos (by norm_num : (0:ℝ)<2) (show 0<t from ht)
   obtain ⟨t,a,b,k⟩ := (plane.and ((dbl.eventually plane).and (Ioo_mem_nhdsGT pi_pos))).exists
   have ca (r : ℝ) : cos (A r)=cos r^2 := cos_arccos (by nlinarith [sq_nonneg (cos r)]) (by nlinarith [sin_sq_add_cos_sq r,sq_nonneg (sin r)])
   exact exercise_8_7_2_e _ _ _ k.1 k.2 (ca _) (ca _) (arccos_nonneg _) (arccos_nonneg _) ⟨a,b⟩
@@ -163,7 +163,7 @@ theorem exercise_8_7_2_f (x y z a b c u v w : ℝ) (h : x^2+y^2+z^2=1) (l : x*a+
 -- 560:8-10 Quotient rule along a curve for each projected coordinate.
 theorem exercise_8_7_2_f_derivative (x z : ℝ → ℝ) (t a c : ℝ) (h : HasDerivAt x a t) (k : HasDerivAt z c t) (d : 1-z t≠0) :
     HasDerivAt (fun t => 2*x t/(1-z t)) (2*(a*(1-z t)+x t*c)/(1-z t)^2) t := by
-  convert (h.const_mul 2).div (k.const_sub 1) d using 1;ring
+  convert! (h.const_mul 2).div (k.const_sub 1) d using 1;ring
 
 -- 560:8-10 The common positive factor for squared lengths and scalar products cancels in the angle formula.
 theorem p560_l08 (u v : Point 3) (a b : Point 2) (k : ℝ) (p : 0<k)
@@ -262,18 +262,18 @@ theorem exercise_8_7_3_d (g : E → E × V) (c : ContDiffAt ℝ 1 g 0) (d : ∀ 
   exact ⟨A,o.mem_nhds h,l.injOn⟩
 
 -- 560:30-42 In tangent graph coordinates every ray has a smooth lifted graph curve with prescribed initial velocity. Independent rays meet only over zero.
-theorem exercise_8_7_3_e (g : E → V) (h : HasFDerivAt g 0 0) (v w : E) (l : LinearIndependent ℝ ![v,w]) :
+theorem exercise_8_7_3_e (g : E → V) (h : HasFDerivAt g (0 : E →L[ℝ] V) 0) (v w : E) (l : LinearIndependent ℝ ![v,w]) :
     HasDerivAt (fun t : ℝ => (t • v,g (t • v))) (v,0) 0 ∧
     ∀ t u : ℝ, (t • v,g (t • v))=(u • w,g (u • w)) → t=0 ∧ u=0 := by
   have d : HasDerivAt (fun t : ℝ => t • v) v 0 := by simpa using (hasDerivAt_id' (0:ℝ)).smul_const v
-  refine ⟨d.prodMk (by simpa using (show HasFDerivAt g 0 ((0:ℝ) • v) by simpa using h).comp_hasDerivAt 0 d),?_⟩
+  refine ⟨d.prodMk (by simpa [Function.comp_def] using (show HasFDerivAt g 0 ((0:ℝ) • v) by simpa using h).comp_hasDerivAt 0 d),?_⟩
   intro t u e; have a : t • v+(-u) • w=0 := by simp [← sub_eq_add_neg,sub_eq_zero,show t • v=u • w from congrArg Prod.fst e]
   have r := Fintype.linearIndependent_iff.mp l ![t,-u] (by simpa [Fin.sum_univ_two] using a)
   exact ⟨r 0,by simpa using r 1⟩
 
 -- 560:40-42 Opposite unit directions at opposite times represent the same noncentral point.
 theorem exercise_8_7_3_e_obstruction (v : E) (h : ‖v‖=1) : ((1:ℝ),v)≠(-1,-v) ∧ (1:ℝ) • v=(-1:ℝ) • (-v) ∧ v≠0 := by
-  refine ⟨by simp,by simp,?_⟩;intro e;simp [e] at h
+  refine ⟨by norm_num,by simp,?_⟩;intro e;simp [e] at h
 
 abbrev ClosedGraphEndpoint := @exercise_8_7_1_boundary_obstruction
 abbrev CrossingSupport := @exercise_8_7_1_a

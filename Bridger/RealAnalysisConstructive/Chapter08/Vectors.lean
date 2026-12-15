@@ -11,24 +11,24 @@ variable {n : ℕ}
 def definition_8_2_18 (v w : Fin n → ℂ) := ∑ k, v k*conj (w k)
 abbrev dotZ := @definition_8_2_18
 def p299_l34 (v : Fin n → ℂ) := √(∑ i, ‖v i‖^2)
-theorem p299_l35 (v : Fin n → ℂ) : dotZ n v v = (p299_l34 v:ℂ)^2 := by
+theorem p299_l35 (v : Fin n → ℂ) : dotZ v v = (p299_l34 v:ℂ)^2 := by
   simp [dotZ,definition_8_2_18,p299_l34,Complex.mul_conj,Complex.normSq_eq_norm_sq,
     ← Complex.ofReal_pow,sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
-theorem p298_l05 (v : Fin n → ℂ) : p299_l34 v = 1 ↔ dotZ n v v = 1 := by
+theorem p298_l05 (v : Fin n → ℂ) : p299_l34 v = 1 ↔ dotZ v v = 1 := by
   rw [p299_l35,← Complex.ofReal_pow,Complex.ofReal_eq_one]
   have h : 0 ≤ p299_l34 v := Real.sqrt_nonneg _
   exact ⟨fun e => by rw [e,one_pow],fun e => by nlinarith⟩
 abbrev p298_l46 := @Orthonormal.sum_inner_products_le
 abbrev p299_l40 := @norm_inner_le_norm
 theorem theorem_8_2_19 (v w : Fin n → ℂ) :
-    ‖dotZ n v w‖ ≤ p299_l34 v*p299_l34 w := by
+    ‖dotZ v w‖ ≤ p299_l34 v*p299_l34 w := by
   refine (norm_sum_le _ _).trans ?_
   simp only [norm_mul,Complex.norm_conj]
   exact Real.sum_mul_le_sqrt_mul_sqrt _ _ _
 
 def distPoly (v w : Fin n → ℂ) (a : ℂ) := ∑ i, ‖v i-a*w i‖^2
 theorem p299_l44 (v w : Fin n → ℂ) (a : ℂ) :
-    distPoly v w a = (∑ i, ‖v i‖^2)-2*(dotZ n v w*conj a).re + ‖a‖^2*(∑ i, ‖w i‖^2) := by
+    distPoly v w a = (∑ i, ‖v i‖^2)-2*(dotZ v w*conj a).re + ‖a‖^2*(∑ i, ‖w i‖^2) := by
   unfold distPoly dotZ definition_8_2_18
   simp only [sum_mul,Complex.re_sum,mul_sum,← sum_sub_distrib,← sum_add_distrib]
   apply sum_congr rfl; intro i _
@@ -43,11 +43,11 @@ theorem remark_8_2_20_counterexample :
 
 theorem remark_8_2_20_corrected (v w : Fin n → ℂ) (a : ℂ) :
     let b := ∑ i, ‖w i‖^2
-    let q := dotZ n v w / (b:ℂ)
+    let q := dotZ v w / (b:ℂ)
     distPoly v w a = distPoly v w q + b*‖a-q‖^2 ∧ distPoly v w q ≤ distPoly v w a := by
   intro b q
   have p : 0 ≤ b := sum_nonneg fun _ _ => sq_nonneg _
-  have e : dotZ n v w = q*b := by
+  have e : dotZ v w = q*b := by
     rcases p.eq_or_lt with z|z
     · have h := theorem_8_2_19 v w
       rw [show p299_l34 w = 0 by change √b = 0; simp [← z],mul_zero] at h
@@ -83,10 +83,9 @@ theorem exercise_8_2_1_counterexample (a : ℂ) :
   simp [S,bracket,definition_8_2_12]
 theorem exercise_8_2_1_corrected : orthonormal realSystem := by
   rintro (i|i) (j|j) <;>
-    simp [realSystem,scaledBracket,lemma_8_0_1_cos_corrected,lemma_8_0_1_sin_corrected,
-      lemma_8_0_1_mixed,mixed,Real.mul_self_sqrt (by norm_num : (0:ℝ) ≤ 2)]
-  all_goals
-    split_ifs <;> first | omega | simp_all [pi_ne_zero,Real.mul_self_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+    simp only [realSystem, scaledBracket, lemma_8_0_1_cos_corrected, lemma_8_0_1_sin_corrected,
+      lemma_8_0_1_mixed, mixed]
+  all_goals split_ifs <;> simp_all [pi_ne_zero,Real.mul_self_sqrt (by norm_num : (0:ℝ) ≤ 2)]
   all_goals field_simp <;> ring
 
 abbrev RealCoordinateProduct := @p299_l03

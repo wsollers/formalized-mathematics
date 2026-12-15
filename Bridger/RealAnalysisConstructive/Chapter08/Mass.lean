@@ -41,10 +41,12 @@ theorem lemma_8_3_8_2_corrected (p : 0 ≤ r) (q : r < 1) : (∫ t in -π..π, P
   have t := corollary_8_3_7 (f := fun _ => 1) intervalIntegrable_const (fun _ => rfl) p q 0
   unfold radial at t
   rw [tsum_eq_single 0] at t
-  · simpa [mode,oneCoeff,conv,definition_8_3_5,eq_comm] using t
+  · have e := congrArg Complex.re t
+    simpa [mode,oneCoeff,conv,definition_8_3_5,eq_comm] using e
   rintro (_|n) h
   · contradiction
-  simp [mode,oneCoeff,show (n:ℤ)+1 ≠ 0 by omega]
+  simp only [mode, oneCoeff, if_neg (show (n:ℤ)+1 ≠ 0 by omega),
+    if_neg (show -((n:ℤ)+1) ≠ 0 by omega), zero_mul, zero_add]
 
 theorem lemma_8_3_8_2_counterexample : (1/(2*π))*(∫ t in -π..π, P 0 t) ≠ 1 := by
   rw [lemma_8_3_8_2_corrected le_rfl zero_lt_one,mul_one]
@@ -64,9 +66,9 @@ theorem lemma_8_3_8_3_counterexample :
 theorem p305_l18 (p : 1/2 ≤ r) (q : r < 1) (u : 0 < d) (v : d ≤ π) :
     (∫ x in d..π, P r x) ≤ (π-d)*((1-r^2)/(1-cos d)/(2*π)) := by
   have k : 0 ≤ r := by linarith
-  have c : 0 < 1-cos d := by simpa using
-    sub_pos.mpr (cos_lt_cos_of_nonneg_of_le_pi (show (0:ℝ) ≤ 0 from le_rfl) v u)
-  rw [← smul_eq_mul,← integral_const]
+  have c : 0 < 1-cos d := sub_pos.mpr (by
+    simpa using cos_lt_cos_of_nonneg_of_le_pi (show (0:ℝ) ≤ 0 from le_rfl) v u)
+  rw [← smul_eq_mul,← intervalIntegral.integral_const]
   apply integral_mono_on v ((kernelCont k q).intervalIntegrable ..) intervalIntegrable_const
   intro x i
   apply div_le_div_of_nonneg_right _ (by positivity)

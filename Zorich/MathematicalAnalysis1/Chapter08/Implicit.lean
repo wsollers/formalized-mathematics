@@ -24,7 +24,7 @@ theorem p501_l15 (A B : Set ℝ) : let g := fun (S : Set ℝ) (x : ℝ) => by cl
   intro g; constructor
   · intro x h; rw [figure_8_4 x _ h]; unfold g; split <;> simp
   · intro x h; have a := Real.sqrt_pos_of_pos (show 0<1-x^2 by nlinarith [sq_abs x,abs_nonneg x])
-    unfold g; split_ifs <;> simp_all <;> linarith
+    intro e; by_cases u : x ∈ A <;> by_cases v : x ∈ B <;> simp [g,u,v] at e ⊢ <;> linarith
 
 -- 501:27-30 Opposite points have the same abscissa, so the whole level cannot be a function graph.
 theorem p501_l27 : ¬ ∃ f : ℝ → ℝ, ∀ x y, x^2+y^2-1 = 0 → f x = y := by
@@ -35,13 +35,13 @@ theorem p501_l31 (a b : ℝ) (h : a^2+b^2=1) (hb : b ≠ 0) :
     ∃ g : ℝ → ℝ, Continuous g ∧ g a = b ∧ ∀ᶠ q : ℝ × ℝ in 𝓝 (a,b),
       q.1^2+q.2^2=1 ↔ q.2=g q.1 := by
   have e : (0:ℝ)<1-a^2 := by nlinarith [sq_pos_of_ne_zero hb]
-  have u := (show Continuous (fun q : ℝ × ℝ => 1-q.1^2) by fun_prop).continuousAt.eventually (lt_mem_nhds e)
+  have u := (show Continuous (fun q : ℝ × ℝ => 1-q.1^2) by fun_prop).continuousAt (x := (a,b)) |>.eventually (lt_mem_nhds e)
   rcases lt_or_gt_of_ne hb with k|k
-  · refine ⟨fun x => -√(1-x^2),by fun_prop,by rw [show 1-a^2=b^2 by linarith,Real.sqrt_sq_eq_abs,abs_of_neg k,neg_neg],?_⟩
+  · refine ⟨fun x => -√(1-x^2),by fun_prop,by dsimp only; rw [show 1-a^2=b^2 by linarith,Real.sqrt_sq_eq_abs,abs_of_neg k,neg_neg],?_⟩
     filter_upwards [u,continuous_snd.continuousAt.eventually (gt_mem_nhds k)] with q qh qs
     have eq := Real.sq_sqrt qh.le; have pos := Real.sqrt_nonneg (1-q.1^2)
     constructor <;> intro <;> nlinarith
-  · refine ⟨fun x => √(1-x^2),by fun_prop,by rw [show 1-a^2=b^2 by linarith,Real.sqrt_sq_eq_abs,abs_of_pos k],?_⟩
+  · refine ⟨fun x => √(1-x^2),by fun_prop,by dsimp only; rw [show 1-a^2=b^2 by linarith,Real.sqrt_sq_eq_abs,abs_of_pos k],?_⟩
     filter_upwards [u,continuous_snd.continuousAt.eventually (lt_mem_nhds k)] with q qh qs
     have eq := Real.sq_sqrt qh.le; have pos := Real.sqrt_nonneg (1-q.1^2)
     constructor <;> intro <;> nlinarith
@@ -123,9 +123,10 @@ theorem proposition_8_5_1 {H : ℝ × ℝ → ℝ} {q : ℝ × ℝ} {S : Set (�
   refine ⟨a,b,u,v,j,g,t,s,k,fun x hx => ?_⟩
   obtain ⟨i,l⟩ := d x hx
   have n : dy H (x,g x) 1 ≠ 0 := fun e => one_ne_zero (i.injective (e.trans (map_zero _).symm))
-  convert l.hasDerivAt using 1
+  convert! l.hasDerivAt using 1
   simp only [comp_apply,neg_apply,neg_div]; congr 1; symm; rw [i.inverse_apply_eq]
-  conv_rhs => rw [← mul_one (_/_),← smul_eq_mul,map_smul,smul_eq_mul]; field_simp
+  conv_rhs => rw [← mul_one (_/_),← smul_eq_mul,map_smul,smul_eq_mul]
+  exact (div_mul_cancel₀ _ n).symm
 
 -- 503:43-54 A second solution continuous at the same base value agrees on a smaller neighborhood.
 theorem p503_l43 {g h : E → V} (u : ∀ᶠ q in 𝓝 z, F q = 0 ↔ q.2=g q.1)
@@ -134,14 +135,14 @@ theorem p503_l43 {g h : E → V} (u : ∀ᶠ q in 𝓝 z, F q = 0 ↔ q.2=g q.1)
   filter_upwards [t.eventually u,k] with x hu hx; exact hu.mp hx
 
 -- 503:55-57 The two opposite roots at zero differ, and a selector may switch away from its initial branch immediately.
-theorem p503_l55 : (√(1-(0:ℝ)^2) ≠ -√(1-(0:ℝ)^2)) ∧ ∀ x : ℝ, 0<|x| → |x|<1 → -√(1-x^2) ≠ √(1-x^2) := by
+theorem p503_l55 : (√(1-(0:ℝ)^2) ≠ -√(1-(0:ℝ)^2)) ∧ ∀ x : ℝ, 0 < |x| → |x|<1 → -√(1-x^2) ≠ √(1-x^2) := by
   refine ⟨by norm_num,fun x h k => ?_⟩
   linarith [Real.sqrt_pos_of_pos (show 0<1-x^2 by nlinarith [sq_abs x])]
 
 -- 503:59-504:27 The elementary construction on each monotone vertical segment with opposite boundary signs gives exactly one interior zero.
 theorem p503_l59 (g : ℝ → ℝ) (a b : ℝ) (h : a<b) (c : ContinuousOn g (Icc a b)) (k : StrictMonoOn g (Icc a b))
     (l : g a < 0) (r : 0 < g b) : ∃! y, y ∈ Ioo a b ∧ g y = 0 := by
-  obtain ⟨y,t,e⟩ := intermediate_value_Ioo h c (show (0:ℝ) ∈ Ioo (g a) (g b) from ⟨l,r⟩)
+  obtain ⟨y,t,e⟩ := intermediate_value_Ioo h.le c (show (0:ℝ) ∈ Ioo (g a) (g b) from ⟨l,r⟩)
   exact ⟨y,⟨t,e⟩,fun z hz => k.injOn (Ioo_subset_Icc_self hz.1) (Ioo_subset_Icc_self t) (hz.2.trans e.symm)⟩
 
 -- 504:28-66 Arbitrarily narrow vertical solution strips imply continuity of the selected root.
@@ -159,10 +160,10 @@ theorem p505_l34 (A B : ℝ → ℝ) (x a b c d : ℝ) (u : HasDerivAt A (a+b*d)
 -- 505:58-506:46 Both explicit branches of the unit circle give the slope −x/y at every nonvertical point.
 theorem example_8_5_1 (x : ℝ) (h : |x|<1) : HasDerivAt (fun u : ℝ => √(1-u^2)) (-x/√(1-x^2)) x ∧
     HasDerivAt (fun u : ℝ => -√(1-u^2)) (-x/(-√(1-x^2))) x := by
-  have k := (((hasDerivAt_id' x).pow 2).const_sub 1).sqrt (by nlinarith [sq_abs x,abs_nonneg x])
+  have k := ((hasDerivAt_pow 2 x).const_sub 1).sqrt (by nlinarith [sq_abs x,abs_nonneg x])
   constructor
-  · convert k using 1; ring
-  · convert k.neg using 1; ring
+  · convert! k using 1 <;> norm_num <;> ring
+  · convert! k.neg using 1 <;> norm_num <;> ring
 
 abbrev CircleBranches := @figure_8_4
 abbrev CircleSelectors := @p501_l15

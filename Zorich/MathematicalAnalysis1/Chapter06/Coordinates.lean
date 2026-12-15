@@ -56,7 +56,7 @@ theorem exercise_6_1_6_c (hab : a < b) :
     · exact fun q => Finset.sum_nonneg fun i hi =>
         mul_nonneg (compareSpread B q.p (Finset.mem_range.mp hi)).1 (width_pos q.p (Finset.mem_range.mp hi)).le
     intro q
-    unfold S weight; rw [Finset.sum_comm (s := Finset.univ)]
+    unfold S weight; dsimp only; rw [Finset.sum_comm (s := Finset.univ)]
     apply Finset.sum_le_sum; intro i hi
     rw [← Finset.sum_mul]
     exact mul_le_mul_of_nonneg_right (compareSpread B q.p (Finset.mem_range.mp hi)).2.2
@@ -83,6 +83,7 @@ theorem exercise_6_1_6_e (f : ℝ → ℂ) (z : ℂ) :
     simp [S,definition_6_1_3,Complex.re_sum,mul_comm]
   have J (q : Tagged a b) : (S q).im = definition_6_1_3 (fun t => (f t).im) q := by
     simp [S,definition_6_1_3,Complex.im_sum,mul_comm]
+  change _ ↔ Tendsto (fun q => definition_6_1_3 (fun t => (f t).re) q) _ _ ∧ Tendsto (fun q => definition_6_1_3 (fun t => (f t).im) q) _ _
   simp_rw [← R,← J]
   constructor
   · intro h
@@ -90,7 +91,8 @@ theorem exercise_6_1_6_e (f : ℝ → ℂ) (z : ℂ) :
   rintro ⟨h,k⟩
   have D := ((Complex.continuous_ofReal.tendsto _).comp h).add
     (((Complex.continuous_ofReal.tendsto _).comp k).mul_const Complex.I)
-  simpa only [Function.comp_def,Complex.re_add_im] using D
+  change Tendsto S _ _
+  simpa only [Function.comp_def,Pi.add_def,Complex.re_add_im] using D
 
 -- 369:13-14 exercise ComplexNullTest | For complex functions use the ordinary complex modulus and relative continuity of both components.
 theorem exercise_6_1_6_e_null (hab : a < b) (f : ℝ → ℂ) :
@@ -108,7 +110,7 @@ theorem exercise_6_1_6_e_null (hab : a < b) (f : ℝ → ℂ) :
     filter_upwards [spread_reg P,spread_reg Q] with x l u hx
     have A := Complex.continuous_ofReal.continuousAt.comp_continuousWithinAt (l hx)
     have B := Complex.continuous_ofReal.continuousAt.comp_continuousWithinAt (u hx)
-    simpa only [Function.comp_def,Complex.re_add_im] using A.add (B.mul_const Complex.I)
+    simpa only [Function.comp_def,Pi.add_def,Complex.re_add_im] using A.add (B.mul_const Complex.I)
   rintro ⟨⟨C,B⟩,H⟩
   have P : Proper (fun t => (f t).re) a b := (theorem_6_1 hab).mpr
     ⟨⟨C,fun t ht => (Complex.abs_re_le_norm _).trans (B t ht)⟩,
@@ -121,18 +123,18 @@ theorem exercise_6_1_6_e_null (hab : a < b) (f : ℝ → ℂ) :
   exact ⟨⟨x,y⟩,(exercise_6_1_6_e _ _).mpr ⟨X,Y⟩⟩
 
 -- 362:36-40 claim ComplexOperations | Addition, complex scaling, modulus and interval restriction, without ordering complex numbers.
-theorem p362_l36_complex (hab : a < b) {f g : ℝ → ℂ} (λ₀ : ℂ)
+theorem p362_l36_complex (hab : a < b) {f g : ℝ → ℂ} (scalar : ℂ)
     (h : ∃ z, p360_l18 f a b z) (k : ∃ z, p360_l18 g a b z)
     (u : a ≤ c) (l : c < d) (r : d ≤ b) :
-    (∃ z, p360_l18 (f+g) a b z) ∧ (∃ z, p360_l18 (λ₀ • f) a b z) ∧
+    (∃ z, p360_l18 (f+g) a b z) ∧ (∃ z, p360_l18 (scalar • f) a b z) ∧
       Proper (fun x => ‖f x‖) a b ∧ ∃ z, p360_l18 f c d z := by
   obtain ⟨⟨C,B⟩,P⟩ := (exercise_6_1_6_e_null hab f).mp h
   obtain ⟨⟨D,A⟩,Q⟩ := (exercise_6_1_6_e_null hab g).mp k
   refine ⟨(exercise_6_1_6_e_null hab _).mpr ⟨⟨C+D,fun x hx =>
     (norm_add_le _ _).trans (add_le_add (B _ hx) (A _ hx))⟩,?_⟩,
-    (exercise_6_1_6_e_null hab _).mpr ⟨⟨‖λ₀‖*C,fun x hx => by
+    (exercise_6_1_6_e_null hab _).mpr ⟨⟨‖scalar‖*C,fun x hx => by
       rw [Pi.smul_apply,norm_smul]; exact mul_le_mul_of_nonneg_left (B x hx) (norm_nonneg _)⟩,
-      P.mono fun x H hx => (H hx).const_smul λ₀⟩,
+      P.mono fun x H hx => (H hx).const_smul scalar⟩,
     (theorem_6_1 hab).mpr ⟨⟨C,fun x hx => by simpa using B x hx⟩,
       P.mono fun x H hx => (H hx).norm⟩,
     (exercise_6_1_6_e_null l _).mpr ⟨⟨C,fun x hx => B x (Icc_subset_Icc u r hx)⟩,
@@ -150,13 +152,13 @@ lemma vectorProper (hab : a < b) :
 
 -- 362:36-40 claim VectorOperations | Addition, scalar action and restriction are coordinatewise; continuity of the norm carries the null test to the scalar modulus.
 theorem p362_l36 (hab : a < b) (h : ∃ I, p360_l18 v a b I) (k : ∃ I, p360_l18 w a b I)
-    (λ₀ : ℝ) (u : a ≤ c) (l : c < d) (r : d ≤ b) :
-    (∃ I, p360_l18 (v+w) a b I) ∧ (∃ I, p360_l18 (λ₀ • v) a b I) ∧
+    (scalar : ℝ) (u : a ≤ c) (l : c < d) (r : d ≤ b) :
+    (∃ I, p360_l18 (v+w) a b I) ∧ (∃ I, p360_l18 (scalar • v) a b I) ∧
     Proper (fun t => ‖v t‖) a b ∧ ∃ I, p360_l18 v c d I := by
   have V := (vectorProper hab).mp h
   obtain ⟨⟨C,B⟩,L⟩ := (exercise_6_1_6_d v hab).mp h
   refine ⟨(vectorProper hab).mpr fun j => proposition_6_1_4_a (V j) ((vectorProper hab).mp k j),
-    (vectorProper hab).mpr fun j => proposition_6_1_4_b (V j) λ₀,
+    (vectorProper hab).mpr fun j => proposition_6_1_4_b (V j) scalar,
     (theorem_6_1 hab).mpr ⟨⟨C,fun t ht => by simpa using B t ht⟩,
       L.mono fun _ ht hx => (ht hx).norm⟩,
     (vectorProper l).mpr fun j => proposition_6_1_4_d (V j) u r l⟩

@@ -84,14 +84,14 @@ theorem exercise_8_4_1_a : ∃ G : Set (ℝ × ℝ), ∃ f : ℝ × ℝ → ℝ,
   have cd : ContDiff ℝ 1 g := by
     rw [contDiff_one_iff_deriv]
     refine ⟨fun x => (d x).differentiableAt,?_⟩
-    have v : deriv g = fun x => 2*|x| + 2*x := by funext x;simpa [g] using (d x).deriv
+    have v : deriv g = fun x => 2*|x| + 2*x := by funext x;simpa [g,Pi.add_def,Pi.pow_def] using (d x).deriv
     rw [v];fun_prop
   have loc (z : ℝ × ℝ) (hz : z ∈ S) : ∃ h : ℝ → ℝ, ContDiff ℝ 1 h ∧ f =ᶠ[𝓝 z] fun p => h p.1 := by
     rcases hz with k|k
     · refine ⟨fun _ => 0,contDiff_const,?_⟩
       filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds (gt_mem_nhds k)] with p hp
       have l : p.1 < 0 := hp
-      simp [f,g,abs_of_neg l,show p.1 * -p.1 + p.1^2 = 0 by ring]
+      simp [f,g,abs_of_neg l,sq]
     rcases k.lt_or_gt with l|l
     · refine ⟨fun _ => 0,contDiff_const,?_⟩
       filter_upwards [continuous_snd.continuousAt.preimage_mem_nhds (gt_mem_nhds l)] with p hp
@@ -120,9 +120,9 @@ theorem exercise_8_4_2_a : HasDerivAt (fun x => deriv (crossed x) 0) 1 0 ∧
     HasDerivAt (fun y => deriv (fun x => crossed x y) 0) (-1) 0 ∧ (1:ℝ) ≠ -1 := by
   have e (x : ℝ) : HasDerivAt (crossed x) x 0 := by
     by_cases h : x = 0
-    · simp [h,crossed,hasDerivAt_const]
+    · subst x; unfold crossed; simpa using (hasDerivAt_const (0:ℝ) (0:ℝ))
     let d := (hasDerivAt_id' (0:ℝ)).pow 2
-    convert ((hasDerivAt_id' (0:ℝ)).const_mul x).mul ((d.const_sub (x^2)).div (d.const_add (x^2)) (by simp [h])) using 1
+    convert! ((hasDerivAt_id' (0:ℝ)).const_mul x).mul ((d.const_sub (x^2)).div (d.const_add (x^2)) (by simp [h])) using 1
     simp [h]
   have a : (fun x => deriv (crossed x) 0) = id := funext fun x => (e x).deriv
   have b : (fun y => deriv (fun x => crossed x y) 0) = fun y => -y := by
@@ -182,12 +182,12 @@ theorem exercise_8_4_3_a_obstruction : (-(2-(6:ℝ))/2 = 2) ∧
     ¬ p494_l61 ({0}ᶜ : Set (Point 6)) (fun z => ‖z‖^2) := by
   have one (i : Fin 6) : partialAt (fun z : Point 6 => ‖z‖^2) i = fun z => 2*z i := by
     funext z
-    simpa [p447_l32,two_smul,two_mul] using
+    simpa [p447_l32,two_smul,two_mul,EuclideanSpace.inner_single_right,partialAt,definition_8_2_2] using
       ((hasStrictFDerivAt_norm_sq z).hasFDerivAt.hasLineDerivAt (p447_l32 i)).lineDeriv
   have two (i : Fin 6) (x : Point 6) : p477_l45 (fun z => ‖z‖^2) i i x = 2 := by
     unfold p477_l45
     rw [one]
-    simpa [p447_l32] using (((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 x i).const_mul 2).hasLineDerivAt (p447_l32 i)).lineDeriv
+    unfold partialAt; simpa [p447_l32,definition_8_2_2] using (((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 x i).const_mul 2).hasLineDerivAt (p447_l32 i)).lineDeriv
   have all (x : Point 6) : p494_l43 (fun z => ‖z‖^2) x = 12 := by
     unfold p494_l43; simp_rw [two]; norm_num
   refine ⟨by norm_num,all,fun h => ?_⟩
@@ -202,14 +202,14 @@ theorem exercise_8_4_3_a_corrected (hm : 2<m) :
   let F := fun x : Point m => R x ^ p
   have nz (x : Point m) (h : x≠0) : R x ≠ 0 := pow_ne_zero _ (norm_ne_zero_iff.mpr h)
   have sq (x : Point m) (i : Fin m) : HasLineDerivAt ℝ R (2*x i) x (p447_l32 i) := by
-    simpa [p447_l32,two_smul,two_mul] using (hasStrictFDerivAt_norm_sq x).hasFDerivAt.hasLineDerivAt (p447_l32 i)
+    simpa [p447_l32,two_smul,two_mul,EuclideanSpace.inner_single_right,partialAt,definition_8_2_2] using (hasStrictFDerivAt_norm_sq x).hasFDerivAt.hasLineDerivAt (p447_l32 i)
   have power (x : Point m) (h : x≠0) (i : Fin m) (a : ℝ) :
       HasLineDerivAt ℝ (fun z => R z ^ a) (2*x i*a*R x^(a-1)) x (p447_l32 i) := by
     have u := sq x i
     unfold HasLineDerivAt at u ⊢
     simpa only [zero_smul,add_zero] using u.rpow_const (p:=a) (Or.inl (by simpa using nz x h))
   change p494_l61 _ F
-  refine ⟨smoothWords isOpen_compl_singleton (fun x h => contDiffAt_id.norm_sq.rpow_const_of_ne (nz x h)),?_⟩
+  refine ⟨smoothWords isOpen_compl_singleton (fun x h => (contDiffAt_id.norm_sq ℝ).rpow_const_of_ne (nz x h)),?_⟩
   intro x hx
   have diag (i : Fin m) : p477_l45 F i i x=2*p*R x^(p-1)+4*p*(p-1)*R x^(p-1-1)*(x i)^2 := by
     have e : partialAt F i =ᶠ[𝓝 x] (fun z => 2*z i*p*R z^(p-1)) :=
@@ -221,10 +221,10 @@ theorem exercise_8_4_3_a_corrected (hm : 2<m) :
     have u := power x hx i (p-1)
     apply HasLineDerivAt.lineDeriv
     unfold HasLineDerivAt at l u ⊢
-    convert ((l.const_mul 2).mul_const p).mul u using 1
+    convert! ((l.const_mul 2).mul_const p).mul u using 1
     simp only [zero_smul,add_zero];ring
   unfold p494_l43; simp_rw [diag]
-  rw [Finset.sum_add_distrib,← Finset.mul_sum,← EuclideanSpace.real_norm_sq_eq,
+  rw [Finset.sum_add_distrib,← Finset.mul_sum _ (fun i => (x i)^2) _,← EuclideanSpace.real_norm_sq_eq,
     Real.rpow_sub_one (nz x hx) (p-1),Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
   change (m:ℝ)*(2*p*R x^(p-1))+4*p*(p-1)*(R x^(p-1)/R x)*R x=0
   have u := nz x hx
@@ -235,10 +235,10 @@ private lemma gaussTrace (c d : ℝ) (x : Point m) : let G := fun y : Point m =>
   intro G
   have axis (y : Point m) (i : Fin m) : HasLineDerivAt ℝ G (2*d*y i*G y) y (p447_l32 i) := by
     have h : HasLineDerivAt ℝ (fun z : Point m => ‖z‖^2) (2*y i) y (p447_l32 i) := by
-      simpa [p447_l32,two_smul,two_mul] using
+      simpa [p447_l32,two_smul,two_mul,EuclideanSpace.inner_single_right,partialAt,definition_8_2_2] using
         (hasStrictFDerivAt_norm_sq y).hasFDerivAt.hasLineDerivAt (p447_l32 i)
     unfold HasLineDerivAt at *
-    convert ((h.const_mul d).exp.const_mul c) using 1
+    convert! ((h.const_mul d).exp.const_mul c) using 1
     simp only [zero_smul,add_zero,G]; ring
   have diag (i : Fin m) : p477_l45 G i i x=(2*d+(2*d)^2*(x i)^2)*G x := by
     have e : partialAt G i = fun y => 2*d*y i*G y := funext fun y => (axis y i).lineDeriv
@@ -248,10 +248,10 @@ private lemma gaussTrace (c d : ℝ) (x : Point m) : let G := fun y : Point m =>
     have u := axis x i
     apply HasLineDerivAt.lineDeriv
     unfold HasLineDerivAt at *
-    convert (q.const_mul (2*d)).mul u using 1
+    convert! (q.const_mul (2*d)).mul u using 1
     simp only [zero_smul,add_zero];ring
   unfold p494_l43; simp_rw [diag]
-  rw [← Finset.sum_mul,Finset.sum_add_distrib,← Finset.mul_sum,← EuclideanSpace.real_norm_sq_eq]
+  rw [← Finset.sum_mul,Finset.sum_add_distrib,← Finset.mul_sum _ (fun i => (x i)^2) _,← EuclideanSpace.real_norm_sq_eq]
   simp [nsmul_eq_mul]
 
 -- 495:19-42 Differentiate the normalized Gaussian at positive time. Both sides have the same logarithmic factor.
@@ -264,20 +264,20 @@ theorem exercise_8_4_3_b (x : Point m) (a t : ℝ) (ha : a≠0) (ht : 0<t) :
   have dn : D t≠0 := by unfold D; positivity
   have d : HasDerivAt D (D t/(2*t)) t := by
     have e := Real.sq_sqrt pos.le
-    convert (((hasDerivAt_id' t).const_mul Real.pi).sqrt pos.ne').const_mul (2*a) using 1
+    convert! (((hasDerivAt_id' t).const_mul Real.pi).sqrt pos.ne').const_mul (2*a) using 1
     unfold D; rw [mul_one,← mul_div_assoc,div_eq_div_iff (by positivity) (by positivity)]
     nlinarith [congrArg (fun r => a*r) e]
   have powD (n : ℕ) : HasDerivAt (fun u => D u^n) ((n:ℝ)*D t^n/(2*t)) t := by
     induction n with
     | zero => simpa using hasDerivAt_const t (1:ℝ)
-    | succ n ih => simp_rw [pow_succ]; convert ih.mul d using 1; push_cast; ring
+    | succ n ih => simp_rw [pow_succ]; convert! ih.mul d using 1; push_cast; ring
   have l := (hasDerivAt_const t (1:ℝ)).div (powD m) (pow_ne_zero _ dn)
   have r := ((hasDerivAt_const t (-‖x‖^2)).div ((hasDerivAt_id' t).const_mul (4*a^2)) (by positivity)).exp
   have eq : K t = fun y => (1/D t^m)*Real.exp ((-1/(4*a^2*t))*‖y‖^2) := by
     funext y; dsimp [K,D];congr 2;ring
   rw [eq,gaussTrace]
-  convert l.mul r using 1
-  dsimp only; rw [show -1/(4*a^2*t)*‖x‖^2= -‖x‖^2/(4*a^2*t) by ring]
+  convert! l.mul r using 1
+  simp only [Pi.div_apply]; rw [show -1/(4*a^2*t)*‖x‖^2= -‖x‖^2/(4*a^2*t) by ring]
   field_simp;ring
 
 -- 495:43-51 Total order, factorial product and coordinate monomial.
@@ -311,8 +311,11 @@ private lemma collectWords (ho : IsOpen G) (hf : p479_l63 G n f) (hx : x∈G) (h
     | single v c =>
       have e : ({i}:Multiset (Fin m))+v+(w:Multiset (Fin m))=v+((i::w):Multiset (Fin m)) := by
         rw [add_comm _ v,add_assoc] <;> rfl
+      have eq : X i * AddMonoidAlgebra.single v c = AddMonoidAlgebra.single ({i}+v) (h i*c) :=
+        AddMonoidAlgebra.single_mul_single _ _ _ _
+      rw [eq]
       simp only [L,X,AddMonoidAlgebra.single_mul_single,AddMonoidAlgebra.liftNC_single,
-        AddMonoidHom.id_apply,Multiplicative.toAdd_ofAdd,e,mul_assoc]
+        AddMonoidHom.id_apply,toAdd_ofAdd,e,mul_assoc]
   have power (k : ℕ) (w : List (Fin m)) (b : w.length+k≤n) :
       L w ((∑ i, X i)^k)=jet h (p478_l04 f w) k x := by
     induction k generalizing w with
@@ -330,7 +333,7 @@ private lemma collectWords (ho : IsOpen G) (hf : p479_l63 G n f) (hx : x∈G) (h
   apply Finset.sum_congr rfl; intro a _
   simp only [X,AddMonoidAlgebra.single_pow,AddMonoidAlgebra.prod_single,AddMonoidAlgebra.natCast_def,
     AddMonoidAlgebra.single_mul_single,zero_add,L,AddMonoidAlgebra.liftNC_single,AddMonoidHom.id_apply,
-    Multiplicative.toAdd_ofAdd,Multiset.coe_nil,add_zero,p496_l04]
+    toAdd_ofAdd,Multiset.coe_nil,add_zero,p496_l04]
   ring
 
 -- 496:4-16 Sum over all length-n words, not a sum constraint on the letters themselves.
@@ -346,7 +349,7 @@ theorem exercise_8_4_4_b_corrected (ho : IsOpen G) (hf : p479_l63 G n f) (hx : x
   rw [d]
 
 -- 496:10-11 With one differentiation in two variables there are two words, but no pair of positive indices sums to one.
-theorem exercise_8_4_4_b_obstruction : Fintype.card (Fin 1 → Fin 2)=2 ∧ ¬∃ i j : ℕ, 1≤i ∧ 1≤j ∧ i+j=1 := by
+theorem exercise_8_4_4_b_obstruction : Fintype.card (Fin 1 → Fin 2)=2 ∧ ¬ (∃ i j : ℕ, 1 ≤ i ∧ 1 ≤ j ∧ i+j=1) := by
   constructor
   · simp
   · rintro ⟨i,j,u,v,w⟩;omega
@@ -384,7 +387,7 @@ theorem exercise_8_4_4_d (ho : IsOpen G) (hf : p479_l63 G (n+1) f) (hs : MapsTo 
   rw [← groupedBase ho hf hx,theorem_8_4_4 ho hf hs]
   apply intervalIntegral.integral_congr;intro t ht
   rw [uIcc_of_le zero_le_one] at ht
-  rw [← groupedJet ho hf (hs ht),Nat.factorial_succ]
+  dsimp only; rw [← groupedJet ho hf (hs ht),Nat.factorial_succ]
   push_cast;field_simp
 
 end MultiIndex

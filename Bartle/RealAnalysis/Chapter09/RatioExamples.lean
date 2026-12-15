@@ -20,11 +20,11 @@ theorem example_9_2_10_a (p : ℝ) : Lim (raabe (pTerm p)) p ∧ (Absolute (pTer
 def rationalTerm (n : ℕ) : ℝ := n/((n:ℝ)^2+1)
 -- 273:51-62 RationalRaabeBoundary
 theorem example_9_2_10_b : Lim (ratio rationalTerm) 1 ∧ Lim (raabe rationalTerm) 1 ∧
-    (∀ n ≥ 1, ((n:ℝ)-1)/n ≤ ratio rationalTerm n) ∧ divergent rationalTerm := by
+    (∀ (n : ℕ), n ≥ 1 → ((n:ℝ)-1)/n ≤ ratio rationalTerm n) ∧ divergent rationalTerm := by
   have u : NZ rationalTerm := fun n hn => by unfold rationalTerm; positivity
   have e (n : ℕ) (hn : 1 ≤ n) : ratio rationalTerm n =
       ((n:ℝ)+1)*(n^2+1)/(n*((n+1)^2+1)) := by
-    unfold ratio rationalTerm; push_cast; rw [abs_of_nonneg (by positivity)]; field_simp; ring
+    unfold ratio rationalTerm; push_cast; rw [abs_of_nonneg (by positivity)]; field_simp <;> ring
   have l (n : ℕ) (hn : 1 ≤ n) : ((n:ℝ)-1)/n ≤ ratio rationalTerm n := by
     rw [e n hn]; field_simp; nlinarith
   have t := example_3_1_6_a
@@ -34,9 +34,9 @@ theorem example_9_2_10_b : Lim (ratio rationalTerm) 1 ∧ Lim (raabe rationalTer
   norm_num at a b
   refine ⟨a.congr' ?_,b.congr' ?_,l,fun h => ?_⟩
   · filter_upwards [eventually_ge_atTop 1] with n hn
-    rw [e n hn]; field_simp; ring
+    rw [e n hn]; simp only [Pi.div_apply]; field_simp <;> ring
   · filter_upwards [eventually_ge_atTop 1] with n hn
-    rw [raabe,e n hn]; field_simp; ring
+    rw [raabe,e n hn]; simp only [Pi.div_apply]; field_simp <;> ring
   · refine theorem_9_2_8_b u (le_refl 1) ?_ ((p266_l03
       (fun n _ => by unfold rationalTerm; positivity)).mpr h)
     filter_upwards [eventually_ge_atTop 1] with n hn
@@ -48,7 +48,7 @@ theorem p273_l32 : Absolute logSquare ∧ Lim (raabe logSquare) 1 ∧
     divergent (pTerm 1) ∧ Lim (raabe (pTerm 1)) 1 := by
   have p (n : ℕ) : 0 ≤ logSquare n := by unfold logSquare; split <;> positivity
   have t := tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
-  refine ⟨(p266_l03 (fun n _ => p n)).mpr ?_,?_,by simpa [pTerm] using example_3_7_6_b.2,
+  refine ⟨(p266_l03 (fun n _ => p n)).mpr ?_,?_,by rw [show pTerm 1 = (fun n : ℕ => 1/(n:ℝ)) by funext n; simp [pTerm]]; exact example_3_7_6_b.2,
     (example_9_2_10_a 1).1⟩
   · apply (exercise_3_7_2 _).mpr (exercise_3_7_15_a (c := 2) (by norm_num))
     filter_upwards [eventually_gt_atTop 1] with n hn
@@ -73,7 +73,8 @@ theorem p273_l32 : Absolute logSquare ∧ Lim (raabe logSquare) 1 ∧
       simp only [if_neg hn.not_ge,if_neg (show ¬ n+1 ≤ 1 by omega),Nat.cast_add,Nat.cast_one,rpow_one]
       have : 0 < log (n+1) := by linarith
       rw [abs_of_nonneg (by positivity),abs_of_nonneg (by positivity)]
-      constructor <;> field_simp <;> nlinarith [mul_le_mul_of_nonneg_left v (Nat.cast_nonneg n)]
+      try dsimp only [Function.comp_apply,Pi.inv_apply]
+      constructor <;> field_simp <;> nlinarith [mul_le_mul_of_nonneg_left v (Nat.cast_nonneg n),mul_le_mul_of_nonneg_left (pow_le_pow_left₀ a.le d.le 2) (Nat.cast_nonneg n)]
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le' b q (g.mono fun _ => And.left)
       (g.mono fun _ => And.right)
 

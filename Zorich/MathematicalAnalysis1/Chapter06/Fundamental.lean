@@ -31,8 +31,10 @@ theorem p381_l21 (h : Proper f a b) (hx : x ∈ Icc a b) (hy : y ∈ Icc a b)
   have i := integral_sub (ordinary (on_segment h' (by rwa [uIcc_of_le h.1.le])
     (by rwa [uIcc_of_le h.1.le]) (x := x) (y := y))) (intervalIntegrable_const (c := f x))
   unfold p380_l77
-  rw [p372_l06 h a (left_mem_Icc.mpr h.1.le) x hx y hy,add_sub_cancel_left,
-    mul_comm,← smul_eq_mul,← integral_const,← i]
+  have J := p372_l06 h a (left_mem_Icc.mpr h.1.le) x hx y hy
+  dsimp only at J
+  rw [J,add_sub_cancel_left,
+    mul_comm,← smul_eq_mul,← intervalIntegral.integral_const,← i]
   simpa using norm_integral_le_of_norm_le_const (a := x) (b := y) (f := fun t => f t-f x)
     (C := M) (fun t ht => by simpa using B t (uIoc_subset_uIcc ht))
 
@@ -58,8 +60,8 @@ lemma finite_ftc {s : Set ℝ} (hs : s.Finite) (hab : a ≤ b) (c : ContinuousOn
   | empty => exact integral_eq_sub_of_hasDerivAt_of_le hab c (fun t ht => d t ht (by simp)) i
   | @insert z s _ _ ih =>
     by_cases hz : z ∈ Ioo a b
-    · have L := Icc_subset_Icc_right (a := a) hz.2.le
-      have R := Icc_subset_Icc_left (b := b) hz.1.le
+    · have L : Icc a z ⊆ Icc a b := Icc_subset_Icc_right hz.2.le
+      have R : Icc z b ⊆ Icc a b := Icc_subset_Icc_left hz.1.le
       have I := (intervalIntegrable_iff_integrableOn_Icc_of_le hab).mp i
       have l := (intervalIntegrable_iff_integrableOn_Icc_of_le hz.1.le).mpr (I.mono_set L)
       have r := (intervalIntegrable_iff_integrableOn_Icc_of_le hz.2.le).mpr (I.mono_set R)
@@ -112,8 +114,8 @@ theorem proposition_6_3_1 (u : Chapter05.definition_5_7_1 (uIcc a b) F f)
     (v : Chapter05.definition_5_7_1 (uIcc a b) G g)
     (c : ContinuousOn f (uIcc a b)) (d : ContinuousOn g (uIcc a b)) :
     (∫ t in a..b, F t*g t) = F b*G b-F a*G a-(∫ t in a..b, G t*f t) := by
-  rw [integral_mul_deriv_eq_deriv_mul_of_hasDerivWithinAt u v (c.intervalIntegrable _)
-    (d.intervalIntegrable _)]
+  rw [integral_mul_deriv_eq_deriv_mul_of_hasDerivWithinAt u v c.intervalIntegrable
+    d.intervalIntegrable]
   simp [mul_comm]
 
 -- 384:62-385:55 proposition IntegralTaylor | (6.46) Book order n+1, i.e. the polynomial has degree at most n.
@@ -141,7 +143,7 @@ theorem p386_l04 {n k : ℕ} (hk : k ≤ n) (hx : a ≠ x)
     ((h.differentiableOn_iteratedDerivWithin (by norm_cast; omega)
       (uniqueDiffOn_Icc (min_lt_max.mpr hx))).mono Ioo_subset_Icc_self)
     (g := fun t => (x-t)^(k+1)) (g' := fun t => -((k+1:ℝ)*(x-t)^k)) (by fun_prop)
-    (fun t _ => by convert (((hasDerivAt_id' t).const_sub x).pow (k+1)) using 1; push_cast; ring)
+    (fun t _ => by convert! (((hasDerivAt_id' t).const_sub x).pow (k+1)) using 1 <;> push_cast <;> ring)
     (fun t ht => neg_ne_zero.mpr (mul_ne_zero (by positivity) (pow_ne_zero _ (ne t ht))))
   refine ⟨y,hy,?_⟩
   rw [r,smul_eq_mul,sub_self,zero_pow (by omega : k+1 ≠ 0),

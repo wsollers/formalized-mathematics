@@ -30,7 +30,7 @@ lemma regular_covers (h : Regular f a b) : finiteCovers f a b := by
   intro ε δ u v
   have P : volume (persist f a b ε) = 0 := by
     suffices H : ∀ᵐ x ∂volume, x ∉ persist f a b ε by simpa using ae_iff.mp H
-    filter_upwards [h,ae_neq (μ := volume) a] with x c n hx
+    filter_upwards [h,Measure.ae_ne volume a] with x c n hx
     obtain ⟨U,o,e,k⟩ := mem_nhdsWithin.mp
       ((c ⟨hx.1.1.lt_of_ne n.symm,hx.1.2⟩) (Metric.ball_mem_nhds (f x) (half_pos u)))
     obtain ⟨y,hy,z,hz,w⟩ := hx.2 U o e
@@ -54,7 +54,7 @@ lemma covers_regular (h : finiteCovers f a b) : Regular f a b := by
     by_contra! ne
     obtain ⟨δ,_,v,k⟩ := ENNReal.lt_iff_exists_real_btwn.mp (pos_iff_ne_zero.mpr ne)
     obtain ⟨l,r,S,s,t⟩ := h ε δ u (ENNReal.ofReal_pos.mp v)
-    have B := (measure_mono s).trans (measure_biUnion_finset_le S (fun i => Ioo (l i) (r i)))
+    have B := (measure_mono (μ := volume) s).trans (measure_biUnion_finset_le S (fun i => Ioo (l i) (r i)))
     simp only [Real.volume_Ioo] at B
     exact k.not_ge (B.trans t.le)
   have P : ∀ᵐ x ∂volume, ∀ n : ℕ, x ∉ largeOscillation f a b (1/(n+1:ℝ)) :=
@@ -91,7 +91,7 @@ theorem p366_l12_obstruction :
       ∀ δ : ℝ, 0 < δ → ∃ h ∈ Ioo 0 δ, h ≤ 1 ∧ ∀ x ∈ Icc 0 h, ∀ y ∈ Icc 0 h, g x = g y := by
   let g := fun x : ℝ => if x < 0 then (0:ℝ) else 1
   have M : Monotone g := by intro x y l; unfold g; split_ifs <;> linarith
-  refine ⟨g,corollary_6_1_3 (by norm_num) (.inl M.monotoneOn),?_,?_⟩
+  refine ⟨g,corollary_6_1_3 (by norm_num) (.inl (M.monotoneOn _)),?_,?_⟩
   · intro C
     obtain ⟨δ,v,K⟩ := Metric.continuousWithinAt_iff.mp C 1 one_pos
     let h := min δ 1 / 2

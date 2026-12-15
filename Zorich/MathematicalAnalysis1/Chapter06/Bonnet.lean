@@ -41,7 +41,9 @@ theorem lemma_6_2_3 (h : Proper f a b) : ContinuousOn (fun x => ∫ t in a..x, f
 theorem p376_l25 (h : Proper f a b) (B : ∀ t ∈ Icc a b, |f t| ≤ C)
     (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
     |(∫ t in a..y, f t)-(∫ t in a..x, f t)| ≤ C*|y-x| := by
-  rw [p372_l06 h a (left_mem_Icc.mpr h.1.le) x hx y hy,add_sub_cancel_left]
+  have J := p372_l06 h a (left_mem_Icc.mpr h.1.le) x hx y hy
+  dsimp only at J
+  rw [J,add_sub_cancel_left]
   simpa using norm_integral_le_of_norm_le_const (a := x) (b := y) (f := f) (C := C)
     (fun t ht => by simpa using B t (ordConnected_Icc.uIcc_subset hx hy (uIoc_subset_uIcc ht)))
 
@@ -55,14 +57,15 @@ theorem p377_l37_obstruction : ∃ g : ℝ → ℝ, Proper g 0 1 ∧ AntitoneOn 
     ¬ |∫ x in (0:ℝ)..1, g x-g 0| ≤ ∫ x in (0:ℝ)..1, |g x-g 1| := by
   let g (x : ℝ) : ℝ := if x = 0 then 1 else 0
   have k : AntitoneOn g (Icc 0 1) := by
-    intro x hx y hy h; dsimp [g]; split_ifs <;> linarith [hx.1]
+    intro x hx y hy h; dsimp [g]; split_ifs <;> try norm_num
+    exact ‹x ≠ 0› (by linarith [hx.1])
   refine ⟨g,corollary_6_1_3 zero_lt_one (.inr k),k,?_⟩
   rw [integral_of_le zero_le_one,integral_of_le zero_le_one]
   have u (x : ℝ) (hx : x ∈ Ioc (0:ℝ) 1) : g x = 0 := if_neg hx.1.ne'
   rw [setIntegral_congr_fun measurableSet_Ioc (g := fun _ => (-1:ℝ))
-    (fun x hx => by rw [u x hx]; norm_num [g]),
-    setIntegral_congr_fun measurableSet_Ioc (g := fun _ => (0:ℝ))
-    (fun x hx => by rw [u x hx]; norm_num [g])]
+    (fun x hx => by dsimp only; rw [u x hx]; norm_num [g]),
+    setIntegral_congr_fun measurableSet_Ioc (f := fun x => |g x-g 1|) (g := fun _ => (0:ℝ))
+    (fun x hx => by dsimp only; rw [u x hx]; norm_num [g])]
   norm_num
 
 -- 377:37-71 correction FrozenLeftEstimate | On each cell retain its left endpoint in the absolute value.
@@ -114,13 +117,17 @@ theorem p377_l72 (h : Proper f a b) (k : Proper g a b) :
   have v := node_mem p r
   have sub (w : ℝ → ℝ) (hw : Proper w a b) :
       (∫ t in a..p.x (i+1), w t)-(∫ t in a..p.x i, w t) = ∫ t in p.x i..p.x (i+1), w t := by
-    rw [p372_l06 hw a A _ u _ v,add_sub_cancel_left]
+    have J := p372_l06 hw a A _ u _ v
+    dsimp only at J
+    rw [J,add_sub_cancel_left]
   have R := p377_l37_corrected k p r B
   have fi := (bridge (proposition_6_1_4_d h u.1 v.2 (p.inc i r))).1
   have pi := (bridge (proposition_6_1_4_d P u.1 v.2 (p.inc i r))).1
-  simp only [F,sub f h,sub (fun t => f t*g t) P,← integral_mul_const,
-    ← integral_sub pi (fi.mul_const _)]
-  convert R using 1
+  change |(F (p.x (i+1))-F (p.x i)) - ((∫ t in a..p.x (i+1), f t)-(∫ t in a..p.x i, f t))*g (p.x i)| ≤ _
+  change IntervalIntegrable (fun t => f t*g t) _ _ _ at pi
+  simp only [F,sub f h,sub (fun t => f t*g t) P,← intervalIntegral.integral_mul_const,
+    ← intervalIntegral.integral_sub pi (fi.mul_const _)]
+  convert! R using 1
   · congr 2; ext t; ring
   · ring
 
@@ -176,20 +183,25 @@ theorem theorem_6_2_6 (h : Proper f a b) (k : Proper g a b)
   have B := right_mem_Icc.mpr h.1.le
   have P := (bridge (proposition_6_1_4_e h k)).1
   have Q := (bridge h).1.mul_const (g b)
+  change IntervalIntegrable (fun t => f t*g t) _ _ _ at P
   rcases d with u|u
   · obtain ⟨D,S⟩ := p379_l04_corrected u
     obtain ⟨x,hx,e⟩ := lemma_6_2_4 h (corollary_6_1_3 h.1 (.inr D)) D S
-    simp only [mul_sub,integral_sub Q P,integral_mul_const] at e
+    simp only [mul_sub,intervalIntegral.integral_sub Q P,intervalIntegral.integral_mul_const] at e
     refine ⟨x,hx,?_⟩
-    rw [p372_l06 h a A x hx b B] at e
+    have J := p372_l06 h a A x hx b B
+    dsimp only at J
+    rw [J] at e
     nlinarith
   · have D : AntitoneOn (fun x => g x-g b) (Icc a b) :=
       fun _ hx _ hy t => sub_le_sub (u hx hy t) le_rfl
     obtain ⟨x,hx,e⟩ := lemma_6_2_4 h (corollary_6_1_3 h.1 (.inr D)) D
       (fun _ hx => sub_nonneg.mpr (u hx B hx.2))
-    simp only [mul_sub,integral_sub P Q,integral_mul_const] at e
+    simp only [mul_sub,intervalIntegral.integral_sub P Q,intervalIntegral.integral_mul_const] at e
     refine ⟨x,hx,?_⟩
-    rw [p372_l06 h a A x hx b B] at e
+    have J := p372_l06 h a A x hx b B
+    dsimp only at J
+    rw [J] at e
     nlinarith
 
 -- 379:41-48 exercise PositiveAtOnePoint | Intersect an open positivity neighborhood with the interior; endpoints belong to its closure.
@@ -275,10 +287,10 @@ theorem exercise_6_2_3 (hab : a < b) (H : ContinuousOn f (Icc a b))
     filter_upwards [(root_volume (sub_pos.mpr tr) p).eventually (lt_mem_nhds lw)] with n hn
     apply hn.trans_le
     apply Real.rpow_le_rpow (by have := sub_pos.mpr tr; positivity) _ (by positivity)
-    have J := intervalIntegral.integral_mono_on tr.le (intervalIntegrable_const (c := w^n))
+    have J := intervalIntegral.integral_mono_on (μ := volume) tr.le (intervalIntegrable_const (c := w^n))
       (((H.pow n).mono (Icc_subset_Icc ht.2.1.le rb.le)).intervalIntegrable_of_Icc tr.le)
       (fun s hs => pow_le_pow_left₀ p (le_of_lt (hU ⟨(D s hs).1,Ioo_subset_Icc_self (D s hs).2⟩)) n)
-    rw [integral_const,smul_eq_mul] at J
+    rw [intervalIntegral.integral_const,smul_eq_mul] at J
     exact J.trans (integral_mono_interval ht.2.1.le tr.le rb.le
       ((ae_restrict_mem measurableSet_Ioc).mono fun _ hs =>
         pow_nonneg (P _ (Ioc_subset_Icc_self hs)) _) (V n))

@@ -70,7 +70,8 @@ theorem exercise_8_4_4 (x : ℝ) : sextic x ≤ cos x ∧ cos x ≤ 1-x^2/2+x^4/
   unfold sextic
   rcases le_total 0 x with p|p
   · rw [abs_of_nonneg p] at l u; exact ⟨by linarith,u⟩
-  rw [abs_of_nonpos p,cos_neg] at l u
+  rw [abs_of_nonpos p] at l u
+  simp only [cos_neg] at l u
   constructor <;> linarith
 abbrev CosineSexticSandwich := @exercise_8_4_4
 
@@ -147,15 +148,14 @@ theorem p263_l52 : (∀ k, π ∈ Icc (bisectGrid k (sineCell k)) (bisectGrid k 
     induction k with
     | zero =>
       norm_num [bisectGrid,sineCell]
-      exact ⟨init.1.le,init.2.le⟩
+      constructor <;> linarith [init.1,init.2]
     | succ k ih =>
       have e (i : ℕ) : bisectGrid (k+1) (2*i) = bisectGrid k i := by
-        unfold bisectGrid; push_cast; rw [pow_succ]; field_simp; ring
+        unfold bisectGrid; push_cast; rw [pow_succ]; field_simp
       let y := bisectGrid (k+1) (2*sineCell k+1)
       have m : y = (bisectGrid k (sineCell k)+bisectGrid k (sineCell k+1))/2 := mid _ _
       obtain ⟨a,b,c,d⟩ := ih
       rw [sineCell]
-      dsimp only
       split
       · next s =>
         have t : y < π := by

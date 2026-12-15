@@ -39,6 +39,7 @@ abbrev result (a : ℕ → ℝ) (q : ℕ → ℕ) (N : ℕ) :=
 
 theorem seriesValue (a : ℕ → ℝ) (q : ℕ → ℕ) (N : ℕ) :
     HasR (series a q N) 0 1 (result a q N) := by
+  change HasR (fun x => ∑ k ∈ range N, a k*x^(q k)) 0 1 (result a q N)
   induction N with
   | zero => simpa [series,result] using example_7_1_3_a 0 0 1
   | succ n h =>
@@ -92,6 +93,7 @@ theorem sincEstimate : |J sinc 0 π-1.85193705| < 0.000000005 := by
     rw [mul_pow]
     have v := mul_le_of_le_one_left p.le (pow_le_one₀ p.le i.2 (n := 23))
     rw [← pow_succ] at v
+    change x^24 ≤ x at v
     norm_num [nearPi,Nat.factorial]; linarith
   have W := abs_sin_sub_sin_le (π*x) (nearPi*x)
   rw [← sub_mul,abs_mul,abs_of_pos p] at W
@@ -99,7 +101,10 @@ theorem sincEstimate : |J sinc 0 π-1.85193705| < 0.000000005 := by
     show π*(sin (π*x)/(π*x)) = sin (π*x)/x by field_simp [pi_pos.ne'],
     div_sub' p.ne',abs_div,abs_of_pos p,div_le_iff₀ p]
   apply (abs_sub_le _ (sin (nearPi*x)) _).trans
-  linarith [mul_le_mul_of_nonneg_right Q p.le]
+  change |_ - _| ≤ (nearPi*x)^24/(24:ℕ).factorial at H
+  have T₁ := W.trans (mul_le_mul_of_nonneg_right Q p.le)
+  have T₂ := H.trans T
+  exact (add_le_add T₁ T₂).trans (by linarith)
 
 theorem exercise_7_4_17 :
     |J sinc 0 π-1.85193705| < 0.000000005 ∧
@@ -121,7 +126,7 @@ theorem exercise_7_4_20 : |J (fun x => cos (x^2)) 0 1-0.90452424| < 0.000000005 
   · norm_num [result,cosineCoeff,sum_range_succ,Nat.factorial]
   intro x i
   have v : x^2 ≤ 1 := pow_le_one₀ i.1 i.2
-  have H := cycleError (cycleSmooth hasDerivAt_cos (fun t => by simpa using (hasDerivAt_sin t).neg) 13)
+  have H := cycleError (cycleSmooth hasDerivAt_cos (fun t => by simpa [Pi.neg_def] using (hasDerivAt_sin t).neg) 13)
     (fun t => by simpa [cycleD] using abs_cos_le_one t) (x^2) ⟨sq_nonneg _,by linarith⟩
   have W : p196_l21 (cycleD cos (fun t => -sin t)) 13 0 (x^2) =
       series cosineCoeff (fun k => 4*k) 7 x := by

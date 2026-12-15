@@ -13,7 +13,9 @@ lemma components {f : CF} {a b : ℝ} (o : a ≤ b) (h : IntervalIntegrable f vo
     (∫ t in a..b, f t) =
       (↑(∫ t in a..b, (f t).re) : ℂ)+↑(∫ t in a..b, (f t).im)*Complex.I := by
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le o] at h
-  simp only [intervalIntegral.integral_of_le o,integral_re h,integral_im h,Complex.re_add_im]
+  simp only [intervalIntegral.integral_of_le o]
+  change (∫ t in Ioc a b, f t) = ↑(∫ t in Ioc a b, RCLike.re (f t)) + ↑(∫ t in Ioc a b, RCLike.im (f t))*Complex.I
+  rw [integral_re h,integral_im h]; exact (Complex.re_add_im _).symm
 
 theorem p296_l36 {f : CF} (h : ContinuousOn f D) : definition_8_2_8 f (-π) π (∫ x in -π..π, f x) := by
   rw [components orderPi (h.intervalIntegrable_of_Icc orderPi)]
@@ -23,7 +25,7 @@ theorem p296_l36 {f : CF} (h : ContinuousOn f D) : definition_8_2_8 f (-π) π (
 
 @[fun_prop] lemma contE (k : ℤ) : Continuous (E k) := by unfold E cis; fun_prop
 lemma eri (x : ℝ) : (cis x).re = cos x ∧ (cis x).im = sin x := by
-  simp [corollary_8_2_4]
+  simp [corollary_8_2_4,← Complex.ofReal_cos,← Complex.ofReal_sin]
 theorem lemma_8_2_9 (k : ℤ) :
     (∫ t in -π..π, E k t) = if k = 0 then (2*π:ℂ) else 0 := by
   rw [components orderPi ((contE k).intervalIntegrable _ _)]
@@ -57,7 +59,7 @@ theorem p297_l44 (h : Regular f) : coeff (liftR f) 0 = (A f 0:ℂ)/2 := by
 
 lemma realPair (h : Regular f) (x : ℝ) (n : ℕ) :
     mode (liftR f) x (n+1) = ↑(term (A f) (B f) (n+1) x) := by
-  unfold mode
+  simp only [mode]
   rw [← Nat.cast_succ,(p297_l42 h _).1,(p297_l42 h _).2]
   simp only [E,Int.cast_neg,Int.cast_natCast,neg_mul,corollary_8_2_4,cos_neg,sin_neg,C,S,term]
   push_cast; ring_nf; simp [Complex.I_sq]; ring
@@ -65,7 +67,9 @@ lemma realPair (h : Regular f) (x : ℝ) (n : ℕ) :
 theorem proposition_8_2_11 (h : Regular f) (x : ℝ) (N : ℕ) :
     definition_8_2_10 (liftR f) x N = ↑(definition_8_0_2 f N x) := by
   rw [definition_8_2_10,Finset.sum_range_succ']
-  simp [realPair h,mode,p297_l44 h,definition_8_0_2,add_comm]
+  simp_rw [realPair h x]
+  simp only [mode,p297_l44 h,definition_8_0_2,Complex.ofReal_add,Complex.ofReal_div,Complex.ofReal_ofNat,Complex.ofReal_sum]
+  ring
 
 def definition_8_2_12 (f g : CF) := (∫ t in -π..π, f t*conj (g t))/(2*π:ℂ)
 abbrev bracket := definition_8_2_12

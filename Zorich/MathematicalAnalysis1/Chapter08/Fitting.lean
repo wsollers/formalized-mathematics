@@ -11,8 +11,9 @@ variable {m n : ℕ} {a b : ℝ} {K : Set (Point m)} {f : Point m × ℝ → ℝ
 theorem exercise_8_4_5_a (hK : IsCompact K) (hf : ContinuousOn f (K ×ˢ Icc a b)) (ε : ℝ) (he : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ K, ∀ u ∈ Icc a b, ∀ v ∈ Icc a b, |u-v| < δ → |f (x,u)-f (x,v)| < ε := by
   obtain ⟨δ,hδ,h⟩ := Metric.uniformContinuousOn_iff.mp ((hK.prod isCompact_Icc).uniformContinuousOn_of_continuous hf) ε he
-  exact ⟨δ,hδ,fun x hx u hu v hv e => by simpa [Real.dist_eq] using
-    h (show (x,u) ∈ K ×ˢ Icc a b from ⟨hx,hu⟩) ⟨hx,hv⟩ (by simpa [Prod.dist_eq,Real.dist_eq] using e)⟩
+  refine ⟨δ,hδ,?_⟩
+  intro x hx u hu v hv e
+  simpa [Real.dist_eq] using h (x,u) (show (x,u) ∈ K ×ˢ Icc a b from ⟨hx,hu⟩) (x,v) ⟨hx,hv⟩ (by simpa [Prod.dist_eq,Real.dist_eq] using e)
 
 -- 496:36-41 Each continuous slice has an integral and integrating over a fixed interval preserves continuity on the closed block.
 theorem exercise_8_4_5_b (hK : IsCompact K) (hab : a ≤ b) (hf : ContinuousOn f (K ×ˢ Icc a b)) :
@@ -27,13 +28,13 @@ theorem exercise_8_4_5_b (hK : IsCompact K) (hab : a ≤ b) (hf : ContinuousOn f
   obtain ⟨δ,hδ,h⟩ := Metric.uniformContinuousOn_iff.mp ((hK.prod isCompact_Icc).uniformContinuousOn_of_continuous hf) c hc
   refine ⟨δ,hδ,fun y hy e => ?_⟩
   rw [dist_eq_norm,← integral_sub (I y hy) (I x hx)]
-  apply (norm_integral_le_of_norm_le_const (C := c) ?_).trans_lt
+  apply (intervalIntegral.norm_integral_le_of_norm_le_const (C := c) ?_).trans_lt
   · have q : c*(|b-a|+1) = ε := by unfold c; field_simp
     nlinarith
   intro t ht
   have ht' := (uIcc_of_le hab ▸ uIoc_subset_uIcc ht : t ∈ Icc a b)
   rw [← dist_eq_norm]
-  exact (h ⟨hy,ht'⟩ ⟨hx,ht'⟩ (by simpa [Prod.dist_eq] using e)).le
+  exact (h (y,t) ⟨hy,ht'⟩ (x,t) ⟨hx,ht'⟩ (by simpa [Prod.dist_eq] using e)).le
 
 -- 496:42-44 The dilation map stays inside the centered closed block and yields a jointly continuous composition.
 theorem exercise_8_4_5_c (c : Fin m → ℝ) (g : Point m → ℝ) (hg : ContinuousOn g {x | ∀ i, |x i| ≤ c i}) :
@@ -60,20 +61,20 @@ theorem exercise_8_4_5_d (g : Point m → ℝ) (A : Fin m → Point m → ℝ) (
     have u := d (t • x) (v.openSegment_interior_self_subset_interior z hx
       ⟨1-t,t,sub_pos.mpr ht.2,ht.1,sub_add_cancel 1 t,by simp⟩)
     have w := (proposition_8_2_2 (s := univ) univ_mem u.1.hasFDerivAt.hasFDerivWithinAt).2 x
-    simpa [w,← u.2,partialAt,mul_comm] using u.1.hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id' t).smul_const x)
+    simpa [Function.comp_def,w,← u.2,partialAt,mul_comm] using u.1.hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id' t).smul_const x)
   have con : ContinuousOn (fun t : ℝ => g (t • x)) (Icc 0 1) :=
     c.comp (continuous_id.smul continuous_const).continuousOn (r x hx)
   have int (i) (_ : i ∈ Finset.univ) := ((aux i).1 x hx).const_mul (x i)
   have l := integral_eq_sub_of_hasDerivAt_of_le zero_le_one con der (by
-    simpa only [Finset.sum_apply] using (IntervalIntegrable.sum Finset.univ
-      (f := fun i t => x i*A i (t • x)) int))
+    convert! IntervalIntegrable.sum Finset.univ (f := fun i t => x i*A i (t • x)) int using 1
+    funext t; simp)
   rw [integral_finsetSum int] at l
-  simpa [b,integral_const_mul,e] using l.symm
+  simpa [b,intervalIntegral.integral_const_mul,e] using l.symm
 
 -- 497:4-8 With positive radius and zero boundary data, a minimum or maximum is interior; if both values vanish the center works.
 theorem exercise_8_4_6 (g : Point m → ℝ) (r : ℝ) (hr : 0<r) (c : ContinuousOn g (closedBall 0 r))
     (h : ∀ x ∈ sphere 0 r, g x = 0) (d : ∀ x ∈ ball 0 r, DifferentiableAt ℝ g x) :
-    ∃ x ∈ ball 0 r, HasFDerivAt g 0 x := by
+    ∃ x ∈ ball 0 r, HasFDerivAt g (0 : Point m →L[ℝ] ℝ) x := by
   have z : (0:Point m) ∈ ball 0 r := by simp [hr]
   have o := ball_subset_closedBall z
   obtain ⟨x,hx,lo⟩ := (isCompact_closedBall 0 r).exists_isMinOn ⟨0,o⟩ c
@@ -84,7 +85,7 @@ theorem exercise_8_4_6 (g : Point m → ℝ) (r : ℝ) (hr : 0<r) (c : Continuou
   · exact ⟨y,b,by rw [← (hi.isLocalMax (mem_of_superset (isOpen_ball.mem_nhds b) ball_subset_closedBall)).fderiv_eq_zero]; exact (d y b).hasFDerivAt⟩
   have eq : g x = g y := (h _ (mem_sphere.mpr ((mem_closedBall.mp hx).eq_or_lt.resolve_right a))).trans
     (h _ (mem_sphere.mpr ((mem_closedBall.mp hy).eq_or_lt.resolve_right b))).symm
-  refine ⟨0,z,(hasFDerivAt_const (𝕜 := ℝ) 0 (g x)).congr_of_eventuallyEq ?_⟩
+  refine ⟨0,z,(hasFDerivAt_const (𝕜 := ℝ) (g x) (0 : Point m)).congr_of_eventuallyEq ?_⟩
   filter_upwards [closedBall_mem_nhds _ hr] with u hu
   exact le_antisymm ((hi hu).trans_eq eq.symm) (lo hu)
 
@@ -103,7 +104,7 @@ theorem exercise_8_4_7 (u v : ℝ) (h : u ≠ 0 ∨ v ≠ 0) :
     have q : Continuous (fun t : ℝ => (v-t*u^2)*(v-3*t*u^2)) := by fun_prop
     filter_upwards [(q.continuousAt.eventually (lt_mem_nhds (show 0 < (v-0*u^2)*(v-3*0*u^2) by
       simpa using mul_self_pos.mpr a))).filter_mono nhdsWithin_le_nhds,self_mem_nhdsWithin] with t e ht
-    convert mul_pos (sq_pos_of_ne_zero (show t ≠ 0 from ht)) e using 1; unfold valley; ring
+    convert! mul_pos (sq_pos_of_ne_zero (show t ≠ 0 from ht)) e using 1; unfold valley; ring
   · intro t ht; unfold valley; constructor <;> nlinarith [sq_pos_of_ne_zero (pow_ne_zero 2 ht)]
 
 -- 497:16-43 Observed residual sum of squares for an affine model; no distributional claim without a noise model.
@@ -121,9 +122,9 @@ private lemma normal {r z : Fin n → ℝ} (h : ∀ t : ℝ, (∑ i, (r i)^2) �
 theorem exercise_8_4_8_a (x y : Fin n → ℝ) (a b : ℝ) (h : ∀ u v, p497_l16 x y a b ≤ p497_l16 x y u v) :
     (∑ i, (a*x i+b-y i)*x i) = 0 ∧ (∑ i, (a*x i+b-y i)) = 0 := by
   constructor
-  · apply normal; intro t; unfold p497_l16 at h; convert h (a+t) b using 1; apply Finset.sum_congr rfl; intros; ring
+  · apply normal; intro t; unfold p497_l16 at h; convert! h (a+t) b using 1; apply Finset.sum_congr rfl; intros; ring
   · have e := normal (r := fun i => a*x i+b-y i) (z := fun _ => 1) (by
-      intro t; unfold p497_l16 at h; convert h a (b+t) using 1; apply Finset.sum_congr rfl; intros; ring)
+      intro t; unfold p497_l16 at h; convert! h a (b+t) using 1; apply Finset.sum_congr rfl; intros; ring)
     simpa using e
 
 -- 498:4-22 The seven measurements at five-degree increments, with the reference reading normalized at fifteen degrees.
@@ -215,7 +216,7 @@ theorem exercise_8_4_9_b_corrected (a : ℕ → ℝ) (p : ∀ i, 0<a i) (N : ℕ
     simp [nsmul_eq_mul]
   · have t (i : ℕ) : 2*(a 0*q^(i+1))/(a 0*q^i+a 0*q^(i+1))=2*q/(1+q) := by
       rw [pow_succ,div_eq_div_iff (by positivity) (by positivity)];ring
-    simp_rw [t];simp
+    simp_rw [t];simp [div_pow]
 
 -- 498:48-49 For one intermediate mass, endpoints 1 and 2, positive output factors are unbounded near −1 from the left.
 theorem exercise_8_4_9_b_obstruction (C : ℝ) : ∃ t : ℝ, t+1 ≠ 0 ∧ t+2 ≠ 0 ∧ C < t/(1+t)*(2/(t+2)) := by
@@ -223,9 +224,12 @@ theorem exercise_8_4_9_b_obstruction (C : ℝ) : ∃ t : ℝ, t+1 ≠ 0 ∧ t+2 
   have a : 0<d := by unfold d; positivity
   have b : d<1 := by unfold d; rw [div_lt_iff₀ (by positivity)]; linarith [abs_nonneg C]
   refine ⟨-1-d,by linarith,by linarith,?_⟩
-  rw [show 1+(-1-d) = -d by ring,div_neg,neg_div,← mul_div_assoc,div_mul_eq_mul_div]
+  rw [show 1+(-1-d) = -d by ring,show -1-d+2=1-d by ring,show (-1-d)/(-d)=(1+d)/d by ring,div_mul_div_comm,lt_div_iff₀ (mul_pos a (sub_pos.mpr b))]
   have e : d*(|C|+2)=1 := by unfold d; field_simp
-  field_simp; nlinarith [le_abs_self C,mul_le_mul_of_nonneg_left (le_abs_self C) a.le]
+  calc
+    C*(d*(1-d)) ≤ |C| * (d*(1-d)) := by gcongr; exact le_abs_self C
+    _ ≤ |C| * d := by nlinarith [mul_nonneg (abs_nonneg C) (sq_nonneg d)]
+    _ < (1+d)*2 := by nlinarith
 
 -- 498:50-51 Add a transfer with ratio one, then redistribute the log ratio. The limit is a derivative at zero.
 theorem exercise_8_4_9_c (R V : ℝ) (p : 0<R) (v : 0≤V) :
@@ -252,14 +256,14 @@ theorem exercise_8_4_9_c (R V : ℝ) (p : 0<R) (v : 0≤V) :
   · let g := fun t => log (2*exp (log R*t)/(1+exp (log R*t)))
     have d : HasDerivAt g (log R/2) 0 := by
       have a := ((hasDerivAt_id' (0:ℝ)).const_mul (log R)).exp
-      convert ((a.const_mul 2).div (a.const_add 1) (by positivity)).log (by positivity) using 1
+      convert! ((a.const_mul 2).div (a.const_add 1) (by norm_num)).log (by norm_num [Pi.div_apply]) using 1
       norm_num;ring
     have l : Tendsto (fun n : ℕ => (((n+1:ℕ):ℝ))⁻¹) atTop (𝓝[>] 0) := by
       refine tendsto_nhdsWithin_iff.mpr ⟨tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 1)),?_⟩
-      exact Eventually.of_forall (fun n => inv_pos.mpr (by positivity))
+      exact Eventually.of_forall (fun n : ℕ => show 0 < (((n+1:ℕ):ℝ))⁻¹ by positivity)
     have z : g 0=0 := by norm_num [g]
     rw [← exp_log (sqrt_pos_of_pos p),log_sqrt p.le]
-    apply ((d.tendsto_slope_zero_right.comp l).exp.mul_const V).congr'
+    apply ((Real.continuous_exp.continuousAt.tendsto.comp (d.tendsto_slope_zero_right.comp l)).mul_const V).congr'
     filter_upwards with n
     simp only [Function.comp_apply,zero_add,z,sub_zero,smul_eq_mul,inv_inv,exp_nat_mul]
     have e : g (((n+1:ℕ):ℝ)⁻¹)=log (2*q n/(1+q n)) := by simp [g,q,div_eq_mul_inv]
@@ -275,15 +279,15 @@ theorem exercise_8_4_10_a (ψ : ℝ → ℝ) (h : MonotoneOn ψ (Ici 0)) (δ : �
 -- 499:25-26 In the remaining-stock parametrization elapsed time increases with removed thickness; integrating −1/ψ gives total duration.
 theorem exercise_8_4_10_b (H : ℝ) (ψ T : ℝ → ℝ) (h : ∀ d ∈ uIcc 0 H, HasDerivAt T (-(1/ψ d)) d)
     (i : IntervalIntegrable (fun d => 1/ψ d) volume 0 H) : T 0 - T H = ∫ d in (0:ℝ)..H, 1/ψ d := by
-  have e := integral_eq_sub_of_hasDerivAt h i.neg; rw [integral_neg] at e; linarith
+  have e := integral_eq_sub_of_hasDerivAt h i.neg; rw [intervalIntegral.integral_neg] at e; linarith
 
 -- 499:27-31 Linear positive-slope law yields exponentially decreasing feed from its initial maximum and δ′=−s.
-theorem exercise_8_4_10_c (H s λ₀ t : ℝ) (hl : 0<λ₀) : let u := fun t => (s+λ₀*H)*Real.exp (-λ₀*t)
-    let δ := fun t => (u t-s)/λ₀
-    δ 0 = H ∧ s+λ₀*δ t = u t ∧ HasDerivAt δ (-u t) t := by
+theorem exercise_8_4_10_c (H s rate t : ℝ) (hl : 0<rate) : let u := fun t => (s+rate*H)*Real.exp (-rate*t)
+    let δ := fun t => (u t-s)/rate
+    δ 0 = H ∧ s+rate*δ t = u t ∧ HasDerivAt δ (-u t) t := by
   intro u δ; refine ⟨by simp [δ,u];field_simp,by unfold δ;field_simp;ring,?_⟩
-  convert (((((hasDerivAt_id' t).const_mul (-λ₀)).exp.const_mul (s+λ₀*H)).sub_const s).div_const λ₀) using 1
-  unfold u; field_simp; ring
+  convert! (((((hasDerivAt_id' t).const_mul (-rate)).exp.const_mul (s+rate*H)).sub_const s).div_const rate) using 1
+  unfold u; field_simp <;> ring
 
 -- 499:32-500:9 Geometric area under the reciprocal speed curve on the remaining-stock interval.
 theorem exercise_8_4_10_d (H : ℝ) (h : 0 ≤ H) (ψ : ℝ → ℝ) : (∫ d in (0:ℝ)..H, 1/ψ d) = ∫ d in Ioc 0 H, 1/ψ d := integral_of_le h
@@ -307,15 +311,15 @@ theorem exercise_8_4_10_f_obstruction :
   refine ⟨?_,by norm_num⟩
   filter_upwards [Ioi_mem_nhds (show (0:ℝ)<1 by norm_num)] with x hx
   change 0 < x at hx
-  dsimp; field_simp; nlinarith [sq_nonneg (x-1)]
+  field_simp; nlinarith [sq_nonneg (x-1)]
 
 abbrev ClosedBoxFactors := @exercise_8_4_5_d
 abbrev SwitchSignFailure := @exercise_8_4_10_f_obstruction
 
 -- 500:28-35 For g(t)=1/(s+λt) adjacent shifted switching points have equal ratios.
-theorem exercise_8_4_10_g (s λ₀ l x r : ℝ) (hs : 0<s) (h : 0<λ₀) (hl : 0≤l) (hx : 0≤x)
-    (e : 1/(s+λ₀*l)-1/(s+λ₀*x) = -λ₀/(s+λ₀*x)^2*(x-r)) :
-    (s/λ₀+x)/(s/λ₀+l) = (s/λ₀+r)/(s/λ₀+x) := by
+theorem exercise_8_4_10_g (s rate l x r : ℝ) (hs : 0<s) (h : 0<rate) (hl : 0≤l) (hx : 0≤x)
+    (e : 1/(s+rate*l)-1/(s+rate*x) = -rate/(s+rate*x)^2*(x-r)) :
+    (s/rate+x)/(s/rate+l) = (s/rate+r)/(s/rate+x) := by
   field_simp at e ⊢; nlinarith
 
 -- 500:36-37 Velocities transform by the invertible coordinate map.

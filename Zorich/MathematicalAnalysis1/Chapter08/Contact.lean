@@ -23,15 +23,15 @@ theorem exercise_8_7_6_stationary (x y : ℝ) (h : x^2+y^2=1) (k : IsLocalExtrOn
     y=x ∨ y= -x := by
   let u := fun t => x*cos t-y*sin t
   let v := fun t => x*sin t+y*cos t
-  have a : HasDerivAt u (-y) 0 := by simpa [u] using ((hasDerivAt_cos 0).const_mul x).sub ((hasDerivAt_sin 0).const_mul y)
-  have b : HasDerivAt v x 0 := by simpa [v] using ((hasDerivAt_sin 0).const_mul x).add ((hasDerivAt_cos 0).const_mul y)
+  have a : HasDerivAt u (-y) 0 := by simpa [u,Pi.sub_def] using ((hasDerivAt_cos 0).const_mul x).sub ((hasDerivAt_sin 0).const_mul y)
+  have b : HasDerivAt v x 0 := by simpa [v,Pi.add_def] using ((hasDerivAt_sin 0).const_mul x).add ((hasDerivAt_cos 0).const_mul y)
   have z : Tendsto (fun t => (u t,v t)) (𝓝 0) (𝓝[{p : ℝ × ℝ | p.1^2+p.2^2=1}] (x,y)) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨by simpa [u,v] using (a.prodMk b).continuousAt.tendsto,Eventually.of_forall fun t => ?_⟩
     change u t^2+v t^2=1;unfold u v;linear_combination (x^2+y^2)*sin_sq_add_cos_sq t + h
   have e : IsLocalExtr (fun t => u t*v t) 0 := by
     rcases k with k|k
-    · left;simpa [u,v] using z.eventually k
-    · right;simpa [u,v] using z.eventually k
+    · left;simpa [IsMinFilter,IsMaxFilter,u,v] using z.eventually k
+    · right;simpa [IsMinFilter,IsMaxFilter,u,v] using z.eventually k
   have q := e.hasDerivAt_eq_zero (a.mul b);simp [u,v] at q
   exact sq_eq_sq_iff_eq_or_eq_neg.mp (by nlinarith : y^2=x^2)
 
@@ -51,7 +51,8 @@ theorem exercise_8_7_7_b : ¬IsLocalExtr (fun x => -exercise_8_7_7 x) 0 := by
   have t : Tendsto s atTop atTop := tendsto_atTop_add_const_left _ _ (tendsto_natCast_atTop_atTop.atTop_mul_const (by positivity))
   have l := t.inv_tendsto_atTop
   have u (n : ℕ) : 0<exercise_8_7_7 (s n)⁻¹ ∧ exercise_8_7_7 (-(s n)⁻¹)<0 := by
-    simp [exercise_8_7_7,s,sin_add_nat_mul_two_pi,exp_pos]
+    have q : sin (s n) = 1 := by unfold s;rw [sin_add_nat_mul_two_pi,sin_pi_div_two]
+    simp only [exercise_8_7_7,inv_inv,inv_neg,sin_neg,q,neg_one_mul,mul_one,mul_neg,exp_pos,neg_lt_zero,true_and]
   have z : exercise_8_7_7 0=0 := by simp [exercise_8_7_7]
   rintro (m|m)
   · obtain ⟨n,h⟩ := (l.eventually m).exists;dsimp at h;linarith [(u n).1]
@@ -60,14 +61,14 @@ theorem exercise_8_7_7_b : ¬IsLocalExtr (fun x => -exercise_8_7_7 x) 0 := by
 
 -- 562:25-25 In inverse coordinates u=1/x away from zero the stationary equation is cos u=2u sin u.
 theorem exercise_8_7_7_b_away (u : ℝ) : HasDerivAt (fun u => -exp (-u^2)*sin u) (exp (-u^2)*(2*u*sin u-cos u)) u := by
-  convert (((hasDerivAt_id' u).pow 2).neg.exp.neg).mul (hasDerivAt_sin u) using 1;ring
+  convert! (((hasDerivAt_id' u).pow 2).neg.exp.neg).mul (hasDerivAt_sin u) using 1; simp only [Pi.neg_apply,Pi.pow_apply]; ring
 
 -- 562:26-29 The constraint is tangent to y=0 although the objective has positive second variation there. This does not make the restriction extremal.
 theorem exercise_8_7_7_c : HasDerivAt (fun x => x^2+exercise_8_7_7 x) 0 0 ∧ (∀ t : ℝ, t≠0 → 0<2*t^2) ∧ ¬IsLocalExtr (fun x => -exercise_8_7_7 x) 0 := by
   refine ⟨?_,fun t h => by positivity,exercise_8_7_7_b⟩
   have k : HasDerivAt exercise_8_7_7 0 0 := by
     rw [hasDerivAt_iff_tendsto_slope]
-    refine squeeze_zero_norm' ?_ (show Tendsto (fun x : ℝ => |x|) (𝓝[≠] 0) (𝓝 0) by simpa using (continuous_abs.continuousWithinAt (x:=0) (s:={0}ᶜ)).tendsto)
+    refine squeeze_zero_norm' ?_ (show Tendsto (fun x : ℝ => |x|) (𝓝[≠] (0:ℝ)) (𝓝 0) by simpa using (continuous_abs.continuousAt (x := (0:ℝ))).tendsto.mono_left (nhdsWithin_le_nhds (s := ({0}ᶜ : Set ℝ))))
     filter_upwards [self_mem_nhdsWithin] with x hx
     have n : x≠0 := hx
     have e : exp (-(x⁻¹)^2) ≤ x^2 := by
@@ -77,7 +78,7 @@ theorem exercise_8_7_7_c : HasDerivAt (fun x => x^2+exercise_8_7_7 x) 0 0 ∧ (�
         _ ≤ _ := by apply mul_le_mul_of_nonneg_left _ (sq_nonneg _);linarith [add_one_le_exp ((x⁻¹)^2)]
     rw [slope_def_field];simp only [exercise_8_7_7,inv_zero,sin_zero,mul_zero,sub_zero,Real.norm_eq_abs,abs_div,abs_mul,abs_of_pos (exp_pos _)]
     rw [div_le_iff₀ (abs_pos.mpr n),← sq,sq_abs]; exact (mul_le_of_le_one_right (exp_pos _).le (abs_sin_le_one _)).trans e
-  simpa using ((hasDerivAt_id' (0:ℝ)).pow 2).add k
+  simpa [Pi.pow_def,Pi.add_def] using ((hasDerivAt_id' (0:ℝ)).pow 2).add k
 
 -- 562:30-32 The vertical derivative of f is −1 and the vertical quadratic term is zero, so second order alone loses the leading change.
 theorem exercise_8_7_7_d : HasDerivAt (fun y : ℝ => (0:ℝ)^2-y) (-1) 0 ∧ ∀ y : ℝ, y≠0 → (0:ℝ)^2-y≠0 :=
@@ -85,7 +86,7 @@ theorem exercise_8_7_7_d : HasDerivAt (fun y : ℝ => (0:ℝ)^2-y) (-1) 0 ∧ �
 
 -- 562:33-37 On y=−2x² the value x²+y has a strict maximum at zero while on the tangent it has a strict minimum.
 theorem exercise_8_7_7_e : HasDerivAt (fun x : ℝ => -2*x^2) 0 0 ∧ ∀ x : ℝ, x≠0 → x^2+(-2*x^2)<0 ∧ 0<x^2+0 := by
-  refine ⟨by simpa using ((hasDerivAt_id' (0:ℝ)).pow 2).const_mul (-2),fun x h => ?_⟩
+  refine ⟨by simpa [Pi.pow_def,Pi.add_def] using ((hasDerivAt_id' (0:ℝ)).pow 2).const_mul (-2),fun x h => ?_⟩
   constructor <;> nlinarith [sq_pos_of_ne_zero h]
 
 -- 562:38-42 At the cusp the height is minimal but the constraint derivative vanishes. Only an abnormal multiplier can kill the height derivative.

@@ -13,10 +13,10 @@ def sample (n : ℕ) := π/(2*n:ℝ)
 def height := 2/π*(∫ t in 0..π, sinc t)
 theorem p309_l08 {n : ℕ} (p : 0 < n) :
     pulse n (sample n) = 2/π*RiemannSum sinc (grid 0 π n) (midTags (grid 0 π n)) n := by
-  unfold pulse RiemannSum definition_5_1_8 weighted
+  unfold pulse RiemannSum definition_5_1_8 Chapter05.weighted
   rw [Finset.mul_sum,Finset.mul_sum]
   apply Finset.sum_congr rfl
-  intro i _
+  intro i _; dsimp only
   rw [(p184_l39 pi_pos.le p).2 i,show midTags (grid 0 π n) i = (2*i+1:ℝ)*sample n by
     unfold midTags mid grid sample; push_cast; field_simp; ring,
     sinc_of_ne_zero (by unfold sample; positivity)]
@@ -45,7 +45,7 @@ lemma panelSin (m : ℕ) (x : ℝ) : panel m x*x = trigPoly 1 m x := by
   unfold panel trigPoly sums pref
   rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
-  intro k _; rw [trigRow,pow_succ]; ring
+  intro k _; dsimp only; unfold trigRow; rw [pow_succ x (2*k)]; ring
 
 lemma panels {x : ℝ} (i : x ∈ Ioo 0 π) : panel 5 x ≤ sinc x ∧ sinc x ≤ panel 4 x := by
   have j := (trigBrackets (d := 1) (n := 4) (ofSum (Real.hasSum_sin x))
@@ -53,9 +53,9 @@ lemma panels {x : ℝ} (i : x ∈ Ioo 0 π) : panel 5 x ≤ sinc x ∧ sinc x �
   have w : panel 5 x ≤ panel 4 x := by
     change (∑ k ∈ range (5+1), (-1:ℝ)^k*x^(2*k)/(2*k+1).factorial) ≤ _
     rw [sum_range_succ]; apply add_le_of_nonpos_right
-    norm_num; exact neg_nonpos.mpr (by positivity)
+    exact div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (by norm_num) (pow_nonneg i.1.le _)) (by positivity)
   rw [sinc_of_ne_zero i.1.ne',le_div_iff₀ i.1,div_le_iff₀ i.1,panelSin,panelSin]
-  rw [uIcc_comm,uIcc_of_le (show trigPoly 1 5 x ≤ trigPoly 1 4 x by
+  rw [Set.uIcc_comm,Set.uIcc_of_le (show trigPoly 1 5 x ≤ trigPoly 1 4 x by
     rw [← panelSin,← panelSin]; exact mul_le_mul_of_nonneg_right w i.1.le)] at j
   exact j
 
@@ -68,14 +68,14 @@ lemma panelArea (m : ℕ) : 2/π*(∫ x in 0..π, panel m x) =
   intro k _
   rw [intervalIntegral.integral_div,intervalIntegral.integral_const_mul,integral_pow,pow_succ π]
   simp only [zero_pow (Nat.succ_ne_zero _),sub_zero]
-  push_cast; field_simp; ring
+  push_cast; field_simp <;> ring
 
 theorem p309_l12 : height-1 ∈ Ioo (178/1000:ℝ) (180/1000) := by
   have c (m : ℕ) : Continuous (panel m) := by unfold panel; fun_prop
-  have lo := mul_le_mul_of_nonneg_left (intervalIntegral.integral_mono_on_of_le_Ioo pi_pos.le
+  have lo := mul_le_mul_of_nonneg_left (intervalIntegral.integral_mono_on_of_le_Ioo (μ := MeasureTheory.volume) pi_pos.le
     ((c 5).intervalIntegrable ..) (continuous_sinc.intervalIntegrable ..)
     (fun _ i => (panels i).1)) (show 0 ≤ 2/π by positivity)
-  have hi := mul_le_mul_of_nonneg_left (intervalIntegral.integral_mono_on_of_le_Ioo pi_pos.le
+  have hi := mul_le_mul_of_nonneg_left (intervalIntegral.integral_mono_on_of_le_Ioo (μ := MeasureTheory.volume) pi_pos.le
     (continuous_sinc.intervalIntegrable ..) ((c 4).intervalIntegrable ..)
     (fun _ i => (panels i).2)) (show 0 ≤ 2/π by positivity)
   have L (k : ℕ) : (3.141592:ℝ)^k ≤ π^k := by gcongr; exact pi_gt_d6.le

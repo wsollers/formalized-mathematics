@@ -31,7 +31,7 @@ theorem p483_l43 (i : Fin m) : HasFDerivAt (fun z : Point m => (z i)^3) (0 : Poi
   exact Chapter05.example_5_4_2.2.2 (by simpa [chord,p447_l32,Function.comp_def] using e)
 
 -- 483:56-59 Extrema are nondifferentiable or have zero total differential.
-theorem p483_l56 (h : IsLocalExtr f x) : ¬ DifferentiableAt ℝ f x ∨ HasFDerivAt f 0 x := by
+theorem p483_l56 (h : IsLocalExtr f x) : ¬ DifferentiableAt ℝ f x ∨ HasFDerivAt f (0 : Point m →L[ℝ] ℝ) x := by
   by_cases d : DifferentiableAt ℝ f x
   · exact .inr (by rw [← h.fderiv_eq_zero]; exact d.hasFDerivAt)
   · exact .inl d
@@ -65,9 +65,10 @@ theorem p484_l27 {G : Set (Point m)} (ho : IsOpen G) (hx : x∈G) (hf : p479_l63
   have one (h : Point m) : jet h f 1 x=0 := by simp [jet,d]
   have zero (h : Point m) : jet h f 0 x=f x := rfl
   have h := p482_l27 (n:=1) ho hx hf
-  simpa only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add,zero,one,p484_l15,
+  unfold secondModel; norm_num only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add,zero,one,p484_l15,
     Nat.factorial_zero,Nat.factorial_one,Nat.factorial_two,Nat.cast_one,Nat.cast_ofNat,div_one,zero_div,
-    add_zero,← sub_sub] using h
+    add_zero,← sub_sub] at h ⊢
+  simpa [p484_l15,Nat.factorial] using h
 
 -- 484:55-485:7 A continuous positive homogeneous quadratic has a uniform positive lower bound times squared length, by minimizing on the unit sphere.
 theorem p484_l55 [NeZero m] (hc : Continuous Q) (hq : ∀ (a : ℝ) z, Q (a • z) = a^2 * Q z)
@@ -77,7 +78,7 @@ theorem p484_l55 [NeZero m] (hc : Continuous Q) (hq : ∀ (a : ℝ) z, Q (a • 
   refine ⟨Q u,hp u (by intro e; simp [e] at hu),fun z => ?_⟩
   by_cases hz : z = 0
   · simpa [hz] using (hq 0 z).symm.le
-  have h := lo (show ‖z‖⁻¹ • z ∈ sphere (0:Point m) 1 by simp [norm_smul_inv_norm hz])
+  have h : Q u ≤ Q (‖z‖⁻¹ • z) := lo (show ‖z‖⁻¹ • z ∈ sphere (0:Point m) 1 by rw [mem_sphere_zero_iff_norm,norm_smul,Real.norm_eq_abs,abs_of_nonneg (by positivity),inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz)])
   rw [hq,inv_pow,inv_mul_eq_div] at h
   exact (le_div_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr hz))).mp h
 
@@ -90,8 +91,8 @@ theorem theorem_8_4_6_a [NeZero m] (e : secondModel f x Q) (hc : Continuous Q) (
   filter_upwards [(e.bound (show 0 < c/4 by positivity)).filter_mono nhdsWithin_le_nhds,
     self_mem_nhdsWithin] with h hh hn
   have pos := mul_pos hc' (sq_pos_of_pos (norm_pos_iff.mpr (show h ≠ 0 from hn)))
-  simp only [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at hh
-  have t : |σ*(f (x+h)-f x-Q h/2)| ≤ c/4*‖h‖^2 := by rwa [abs_mul,hs,one_mul]
+  simp only [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg (‖h‖ : ℝ))] at hh
+  have t : |σ*(f (x+h)-f x-Q h/2)| ≤ c/4*‖h‖^2 := by rw [abs_mul,hs,one_mul]; exact hh
   nlinarith [(abs_le.mp t).1,b h]
 
 -- 484:53-485:41 Opposite nonzero signs yield opposite increments arbitrarily near the base, excluding extrema.
@@ -102,10 +103,11 @@ theorem theorem_8_4_6_b (e : secondModel f x Q) (hq : ∀ (a : ℝ) z, Q (a • 
     let c := |Q w|/(2*(‖w‖^2+1))
     have hc : 0<c := by unfold c; positivity
     have z : Tendsto (fun t : ℝ => t • w) (𝓝[>] 0) (𝓝 0) := by
-      simpa using (show Continuous (fun t : ℝ => t • w) by fun_prop).continuousWithinAt (x := (0:ℝ)) (s := Ioi 0)
+      simpa using (show Continuous (fun t : ℝ => t • w) by fun_prop).continuousWithinAt.tendsto (x := (0:ℝ)) (s := Ioi 0)
     filter_upwards [z.eventually (e.bound hc),self_mem_nhdsWithin] with t ht hpos
     have tp : 0 < t := hpos
-    simp only [Real.norm_eq_abs,norm_smul,abs_of_pos tp,abs_of_nonneg (sq_nonneg _),hq] at ht
+    change ‖f (x+t • w)-f x-Q (t • w)/2‖ ≤ c*‖‖t • w‖^2‖ at ht
+    simp only [Real.norm_eq_abs,norm_smul,abs_of_pos tp,abs_of_nonneg (sq_nonneg (t*‖w‖)),hq] at ht
     apply ht.trans_lt
     have q : c*(2*(‖w‖^2+1)) = |Q w| := by unfold c; field_simp
     rw [← q]; nlinarith [mul_pos hc (sq_pos_of_pos tp)]
@@ -123,22 +125,26 @@ theorem example_8_4_3 (x y : ℝ) : HasDerivAt (fun t => t^4+y^4-2*t^2) (4*x^3-4
     HasDerivAt (fun t => x^4+t^4-2*x^2) (4*y^3) y ∧
     (4*x^3-4*x=0 ∧ 4*y^3=0 ↔ (x = -1 ∨ x = 0 ∨ x = 1) ∧ y = 0) := by
   refine ⟨?_,?_,?_⟩
-  · convert (((hasDerivAt_id' x).pow 4).add_const (y^4)).sub (((hasDerivAt_id' x).pow 2).const_mul 2) using 1; ring
-  · convert (((hasDerivAt_id' y).pow 4).const_add (x^4)).sub_const (2*x^2) using 1; ring
-  · rw [show 4*x^3-4*x=4*(x+1)*x*(x-1) by ring]; simp [mul_eq_zero,sub_eq_zero,add_eq_zero_iff_eq_neg]
+  · convert! (((hasDerivAt_id' x).pow 4).add_const (y^4)).sub (((hasDerivAt_id' x).pow 2).const_mul 2) using 1; ring
+  · convert! (((hasDerivAt_id' y).pow 4).const_add (x^4)).sub_const (2*x^2) using 1; ring
+  · rw [show 4*x^3-4*x=4*(x+1)*x*(x-1) by ring]; simp [mul_eq_zero,sub_eq_zero,add_eq_zero_iff_eq_neg,or_assoc]
 
 -- 486:14-36 Hessian diagonal entries 12x²−4 and 12y²; strict isolated global minimizers at (±1,0); arbitrarily small opposite axial signs at zero.
 theorem p486_l14 (x y : ℝ) : HasDerivAt (fun t => 4*t^3-4*t) (12*x^2-4) x ∧ HasDerivAt (fun t => 4*t^3) (12*y^2) y ∧
     -1 ≤ x^4+y^4-2*x^2 ∧ (x^4+y^4-2*x^2 = -1 ↔ x^2 = 1 ∧ y = 0) ∧
     (0 < |x| → |x| < 1 → x^4-2*x^2 < 0 ∧ 0 < x^4) := by
   refine ⟨?_,?_,by nlinarith [sq_nonneg (x^2-1),sq_nonneg (y^2)],?_,?_⟩
-  · convert (((hasDerivAt_id' x).pow 3).const_mul 4).sub ((hasDerivAt_id' x).const_mul 4) using 1; ring
-  · convert ((hasDerivAt_id' y).pow 3).const_mul 4 using 1; ring
+  · convert! (((hasDerivAt_id' x).pow 3).const_mul 4).sub ((hasDerivAt_id' x).const_mul 4) using 1; ring
+  · convert! ((hasDerivAt_id' y).pow 3).const_mul 4 using 1; ring
   · rw [show x^4+y^4-2*x^2 = (x^2-1)^2+(y^2)^2-1 by ring]
-    simp [sub_eq_iff_eq_add,sq_add_sq_eq_zero_iff,sub_eq_zero]
+    constructor
+    · intro h; have a : (x^2-1)^2=0 := by nlinarith [sq_nonneg (y^2),sq_nonneg (x^2-1)]
+      have b : (y^2)^2=0 := by linarith
+      exact ⟨by nlinarith [pow_eq_zero_iff (n := 2) (by decide) |>.mp a],by simpa using b⟩
+    rintro ⟨j,rfl⟩; norm_num [j]
   · intro hx hu; have p := sq_pos_of_ne_zero (abs_pos.mp hx)
     have t : x^2 < 1 := by nlinarith [sq_abs x]
-    exact ⟨by nlinarith [mul_pos p (sub_pos.mpr t)],by positivity⟩
+    exact ⟨by nlinarith [mul_pos p (sub_pos.mpr t)],by nlinarith [sq_pos_of_pos p]⟩
 
 -- 486:58-487:44 Off the origin the axes give four unit points; the remaining four have equal coordinate squares and radius squared exp(−1).
 theorem example_8_4_4 (x y : ℝ) (h : 0 < x^2+y^2) : let r := x^2+y^2
@@ -149,10 +155,10 @@ theorem example_8_4_4 (x y : ℝ) (h : 0 < x^2+y^2) : let r := x^2+y^2
     (A=0 ∧ B=0 ↔ ((x=0 ∨ y=0) ∧ r=1) ∨ (x^2=y^2 ∧ r=Real.exp (-1))) := by
   intro r A B
   refine ⟨?_,?_,?_⟩
-  · convert ((hasDerivAt_id' x).mul_const y).mul ((((hasDerivAt_id' x).pow 2).add_const (y^2)).log h.ne') using 1
-    unfold A r;ring
-  · convert ((hasDerivAt_id' y).const_mul x).mul ((((hasDerivAt_id' y).pow 2).const_add (x^2)).log h.ne') using 1
-    unfold B r;ring
+  · convert! ((hasDerivAt_id' x).mul_const y).mul ((((hasDerivAt_id' x).pow 2).add_const (y^2)).log h.ne') using 1
+    unfold A r; simp only [Pi.pow_apply,Pi.add_apply,id_eq]; ring
+  · convert! ((hasDerivAt_id' y).const_mul x).mul ((((hasDerivAt_id' y).pow 2).const_add (x^2)).log h.ne') using 1
+    unfold B r; simp only [Pi.pow_apply,Pi.add_apply,id_eq]; ring
   have pos : 0 < r := h
   unfold A B
   simp only [mul_eq_zero]
@@ -184,7 +190,7 @@ theorem example_8_4_4 (x y : ℝ) (h : 0 < x^2+y^2) : let r := x^2+y^2
 theorem p487_l45 (x y : ℝ) : let g := fun a b : ℝ => a*b*Real.log (a^2+b^2)
     g (-x) y = -g x y ∧ g x (-y) = -g x y ∧ g (-x) (-y) = g x y ∧
     (0 < y → 0 < g 1 y ∧ g 1 (-y) < 0) := by
-  simp only [neg_sq,neg_mul,mul_neg,neg_neg,one_mul,one_pow]; intro h
+  simp only [neg_sq,neg_mul,mul_neg,neg_neg,one_mul,one_pow,true_and]; intro h
   have e := Real.log_pos (show 1 < 1+y^2 by nlinarith)
   exact ⟨by positivity,by simpa using mul_pos h e⟩
 
@@ -199,16 +205,16 @@ theorem p487_l64_corrected (x y : ℝ) (h : x^2+y^2 ≠ 0) :
       (Real.log (x^2+y^2)+2-4*x^2*y^2/(x^2+y^2)^2) y := by
   constructor
   · have d := ((hasDerivAt_id' x).pow 2).add_const (y^2)
-    convert ((d.log h).const_mul y).add (((((hasDerivAt_id' x).pow 2).const_mul 2).mul_const y).div d h) using 1
-    field_simp; ring
+    convert! ((d.log h).const_mul y).add (((((hasDerivAt_id' x).pow 2).const_mul 2).mul_const y).div d h) using 1
+    simp only [Pi.pow_apply,Pi.add_apply]; field_simp; ring
   have d := ((hasDerivAt_id' y).pow 2).const_add (x^2)
-  convert ((hasDerivAt_id' y).mul (d.log h)).add (((hasDerivAt_id' y).const_mul (2*x^2)).div d h) using 1
-  field_simp; ring
+  convert! ((hasDerivAt_id' y).mul (d.log h)).add (((hasDerivAt_id' y).const_mul (2*x^2)).div d h) using 1
+  simp only [Pi.pow_apply,Pi.add_apply]; field_simp; ring
 
 -- 487:77-488:21 The unit disk bound is attained on the equal-sign and opposite-sign diagonals respectively.
 theorem p487_l77 (x y : ℝ) (h : 0<x^2+y^2) (k : x^2+y^2 < 1) :
     let r := x^2+y^2
-    let f := x*y*Real.log r
+    let f := x*y*Real.log r;
     -Real.exp (-1)/2 ≤ f ∧ f ≤ Real.exp (-1)/2 ∧
     (r=Real.exp (-1) → (y=x → f= -Real.exp (-1)/2) ∧ (y= -x → f=Real.exp (-1)/2)) := by
   intro r f
@@ -239,9 +245,9 @@ theorem p487_l77_hessian (x σ : ℝ) (s : σ^2=1) (h : 2*x^2=Real.exp (-1)) :
 
 -- 488:22-27 A relative extremum occurs at a boundary point or satisfies the interior alternatives.
 theorem remark_8_4_3 {G : Set (Point m)} (hx : x ∈ G) (e : IsLocalMinOn f G x ∨ IsLocalMaxOn f G x) :
-    x ∈ frontier G ∨ ¬ DifferentiableAt ℝ f x ∨ HasFDerivAt f 0 x := by
+    x ∈ frontier G ∨ ¬ DifferentiableAt ℝ f x ∨ HasFDerivAt f (0 : Point m →L[ℝ] ℝ) x := by
   by_cases h : x ∈ interior G
-  · right; apply p483_l56; simpa [IsLocalMinOn,IsLocalMaxOn,IsLocalExtr,IsLocalMin,IsLocalMax,
+  · right; apply p483_l56; simpa [IsLocalMinOn,IsLocalMaxOn,IsLocalExtr,IsExtrFilter,IsLocalMin,IsLocalMax,
       nhdsWithin_eq_nhds.mpr (mem_interior_iff_mem_nhds.mp h)] using e
   exact .inl ⟨subset_closure hx,h⟩
 
@@ -275,11 +281,11 @@ theorem p489_l31 (a b c : ℝ) (ha : 0<a) (hb : 0<b) (hc : 0<c) :
   have d := ((hasDerivAt_id' b).div ((hasDerivAt_id' b).const_add a) (by positivity)).mul
     ((hasDerivAt_const b c).div ((hasDerivAt_id' b).add_const c) (by positivity))
   constructor
-  · intro h; have e := h.unique d; field_simp at e; apply mul_left_cancel₀ hc.ne'; linear_combination e
-  · intro h; convert d using 1; field_simp; linear_combination -c*h
+  · intro h; have e := h.unique d; simp only [Pi.div_apply] at e; field_simp at e; apply mul_left_cancel₀ hc.ne'; linear_combination -e
+  · intro h; convert! d using 1; simp only [Pi.div_apply]; field_simp; linear_combination -c*h
 
 -- 489:46-60 Constant successive ratio q gives the displayed speed, including one transfer; maximality is treated in Exercise 9.
-theorem p489_l46 (n : ℕ) (q V : ℝ) : (∏ _i ∈ Finset.range (n+1), 2*q/(1+q))*V = (2*q/(1+q))^(n+1)*V := by simp
+theorem p489_l46 (n : ℕ) (q V : ℝ) : (∏ _i ∈ Finset.range (n+1), 2*q/(1+q))*V = (2*q/(1+q))^(n+1)*V := by simp [div_pow]
 
 -- 489:61-63 As the mass ratio root q diverges the speed tends to 2^(n+1)V.
 theorem p489_l61 (n : ℕ) (V : ℝ) : Tendsto (fun q : ℝ => (2*q/(1+q))^(n+1)*V) atTop (𝓝 (2^(n+1)*V)) := by
@@ -287,7 +293,7 @@ theorem p489_l61 (n : ℕ) (V : ℝ) : Tendsto (fun q : ℝ => (2*q/(1+q))^(n+1)
     have t := (tendsto_const_nhds (x := (2:ℝ))).div
       (tendsto_inv_atTop_zero.add_const (1:ℝ)) (by norm_num)
     simp only [zero_add,div_one] at t
-    apply t.congr'; filter_upwards [eventually_gt_atTop (0:ℝ)] with q h; field_simp
+    apply t.congr'; filter_upwards [eventually_gt_atTop (0:ℝ)] with q h; change 2/(q⁻¹+1) = 2*q/(1+q); field_simp
   exact (e.pow _).mul_const _
 
 abbrev InteriorExtremumTests := @definition_8_4_1

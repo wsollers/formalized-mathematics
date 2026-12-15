@@ -12,8 +12,8 @@ abbrev productRoot (n : ℕ) (x : ℝ) := 1/(√x*(1+x^n))
 abbrev minusRoot (n : ℕ) (x : ℝ) := 1/(√x*(2-x^n))
 
 theorem rootArea : HasG sqrt 0 1 (2/3) := by
-  convert interiorFTC (F := fun t => 2/3*√t^3) (f := sqrt) zero_lt_one (by fun_prop) (by
-    intro x i; convert ((hasDerivAt_sqrt i.1.ne').pow 3).const_mul (2/3) using 1
+  convert! interiorFTC (F := fun t => 2/3*√t^3) (f := sqrt) zero_lt_one (by fun_prop) (by
+    intro x i; convert! ((hasDerivAt_sqrt i.1.ne').pow 3).const_mul (2/3) using 1
     have z := sqrt_pos.mpr i.1; field_simp; ring) using 1; simp
 
 theorem rootError (n : ℕ) (h : 0 ≤ x) : √x-rootApprox n x = √x/(1+n*√x) := by
@@ -26,11 +26,12 @@ theorem exercise_10_4_2_a : Pointwise rootApprox sqrt (Icc 0 1) ∧ UniformLimit
     filter_upwards [eventually_gt_atTop 0,tendsto_one_div_atTop_nhds_zero_nat.eventually (gt_mem_nhds p)] with n i q x j
     rw [Real.dist_eq,rootError n j.1,abs_of_nonneg (by positivity)]
     exact lt_of_le_of_lt ((div_le_div_iff₀ (by positivity) (by positivity)).mpr (by nlinarith)) q
-  have H n := p289_l36 zero_lt_one (f := rootApprox n) (.inr (.inl (by unfold rootApprox; fun_prop (disch := positivity))))
+  have H n := p289_l36 zero_lt_one (f := rootApprox n) (.inr (.inl (by unfold rootApprox; fun_prop (disch := intro x _; positivity))))
   refine ⟨p242_l08 T,T,?_,?_,H,by rw [← rootArea.val zero_le_one]; exact (theorem_10_4_1 zero_lt_one H T).2⟩
   · intro n x i; have := i.1; rw [abs_of_nonneg (by unfold rootApprox; positivity)]
     exact (sub_nonneg.mp ((rootError n i.1).symm ▸ (by positivity : 0 ≤ √x/(1+n*√x)))).trans (sqrt_le_one.mpr i.2)
-  intro x i n m j; apply sub_le_sub_iff_left.mp (a := √x); rw [rootError _ i.1,rootError _ i.1]; gcongr
+  intro x i n m j; have h : √x-rootApprox m x ≤ √x-rootApprox n x := by rw [rootError _ i.1,rootError _ i.1]; gcongr
+  linarith
 
 theorem unboundedRoot (H : ∀ x ∈ Ioc (0:ℝ) 1, invRoot x/2 ≤ u 1 x) :
     ¬ ∃ M, ControlsAbs u (fun _ => M) 0 1 := by
@@ -63,11 +64,11 @@ theorem exercise_10_4_2_b : Pointwise productRoot (fun x => invRoot x*reverseLim
     refine ⟨Ioo_subset_Icc_self q,?_⟩; rw [prodEq,z,reverseLimit,threshold,if_pos q.2]
     apply le_trans _ (neg_le_abs _); have j := sqrt_pos.mpr q.1
     have r : 1 ≤ invRoot (halfRoot n) := (one_le_div j).mpr (sqrt_le_one.mpr q.2.le); linarith
-  · intro x i; have := sqrt_pos.mpr i.1; unfold invRoot productRoot; rw [pow_one]; field_simp; nlinarith [i.2]
-  · intro t i m n k; rw [prodEq,prodEq]; exact mul_le_mul_of_nonneg_left (revUp i k) (by unfold invRoot; positivity)
+  · intro x i; have := sqrt_pos.mpr i.1; unfold invRoot productRoot; rw [pow_one,div_div]; apply one_div_le_one_div_of_le (by have := i.1; positivity); nlinarith [mul_nonneg (sqrt_nonneg x) (sub_nonneg.mpr i.2)]
+  · intro t i m n k; dsimp only; rw [prodEq,prodEq]; exact mul_le_mul_of_nonneg_left (revUp i k) (by unfold invRoot; positivity)
   apply areaLimit zero_lt_one (rootControl B (fun n => by unfold productRoot; fun_prop)) rootL.1 B
-    (show HasG invRoot 0 1 2 by simpa using example_10_1_10_a zero_lt_one)
-  filter_upwards [ae_restrict_mem measurableSet_Icc,ae_neq (μ := localVol 0 1) 1] with t i j
+    (show HasG invRoot 0 1 2 by unfold invRoot; simpa using example_10_1_10_a zero_lt_one)
+  filter_upwards [ae_restrict_mem measurableSet_Icc,Measure.ae_ne (μ := localVol 0 1) 1] with t i j
   simpa [reverseLimit,threshold,lt_of_le_of_ne i.2 j] using prodPoint i.1
 
 theorem exercise_10_4_2_c : Pointwise productRoot (fun x => invRoot x*reverseLimit x) (Icc 1 2) ∧
@@ -82,10 +83,11 @@ theorem exercise_10_4_2_c : Pointwise productRoot (fun x => invRoot x*reverseLim
   · apply moving (by norm_num : (0:ℝ)<1/6) (fun n => (halfRoot n)⁻¹); intro n i
     obtain ⟨q,z,_⟩ := halfRoot_spec n i
     have h : 1 < (halfRoot n)⁻¹ := (one_lt_inv₀ q.1).mpr q.2
-    have j : (halfRoot n)⁻¹ ≤ 2 := by rw [inv_le_iff_one_le_mul₀ q.1]; linarith [pow_le_of_le_one q.1.le q.2.le i.ne']
+    have j : (halfRoot n)⁻¹ ≤ 2 := by rw [inv_le_iff_one_le_mul₀ q.1]; linarith [pow_le_of_le_one q.1.le q.2.le (by omega : n ≠ 0)]
     refine ⟨⟨h.le,j⟩,?_⟩; rw [productRoot,inv_pow,z,reverseLimit,threshold,if_neg h.not_gt,if_neg h.ne']
-    have H := sqrt_pos.mpr (zero_lt_one.trans h); have K := sqrt_le_sqrt j; norm_num; apply le_trans _ (le_abs_self _); field_simp; nlinarith [sq_sqrt (by norm_num : (0:ℝ)≤2)]
-  · intro x i m n j; have h := zero_lt_one.trans_le i.1; unfold productRoot; gcongr; exact i.1
+    have H := sqrt_pos.mpr (zero_lt_one.trans h); have K := sqrt_le_sqrt j; norm_num; rw [abs_of_nonneg (sqrt_nonneg _)]; have A : 1/2 ≤ halfRoot n := by rw [inv_le_iff_one_le_mul₀ q.1] at j; linarith
+    nlinarith [sq_sqrt q.1.le,sqrt_nonneg (halfRoot n),sq_nonneg (√(halfRoot n) - 1/2)]
+  · intro x i m n j; have h := zero_lt_one.trans_le i.1; dsimp only; unfold productRoot; exact one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_left (add_le_add_right (pow_le_pow_right₀ i.1 j) _) (sqrt_nonneg _))
   simpa using constAreas p (L := 0) (fun n => by unfold productRoot; fun_prop (disch := intro x i; have := zero_lt_one.trans_le i.1; positivity)) B
     (fun x i => by simpa [reverseLimit,threshold,i.1.not_gt,i.1.ne'] using prodPoint (zero_lt_one.trans i.1).le)
 
@@ -99,26 +101,28 @@ theorem exercise_10_4_2_d : Pointwise minusRoot minusLimit (Icc 0 1) ∧ ¬ Unif
     simp [minusRoot,invRoot,div_eq_mul_inv,mul_comm]
   have T : Pointwise minusRoot minusLimit (Icc 0 1) := by
     intro x i; rcases i.2.eq_or_lt with rfl|j
-    · simp [minusRoot,minusLimit,Chapter03.Lim]
+    · change Tendsto (fun n => minusRoot n 1) atTop (𝓝 (minusLimit 1)); norm_num [minusRoot,minusLimit,Chapter03.Lim]
     have Z := tendsto_pow_atTop_nhds_zero_of_lt_one i.1 j
-    simpa [E,minusLimit,j.ne] using (tendsto_const_nhds (x := invRoot x)).div (Z.const_sub 2) (by norm_num)
+    change Tendsto (fun n => minusRoot n x) atTop (𝓝 (minusLimit x))
+    simpa [E,minusLimit,j.ne,Chapter03.Lim,Pi.div_def] using (tendsto_const_nhds (x := invRoot x)).div (Z.const_sub 2) (by norm_num)
   have B : ControlsAbs minusRoot invRoot 0 1 := by
     intro n x i; have z := zero_lt_one.trans_le (Q n _ i); have K : 0 ≤ invRoot x := by unfold invRoot; positivity
     rw [E,abs_of_nonneg (by positivity)]; exact div_le_self K (Q n x i)
   refine ⟨T,?_,unboundedRoot ?_,B,rootL.1,?_,?_⟩
   · apply moving (by norm_num : (0:ℝ)<1/6) halfRoot; intro n i; obtain ⟨q,z,_⟩ := halfRoot_spec n i
     refine ⟨Ioo_subset_Icc_self q,?_⟩; rw [E,z,minusLimit,if_neg q.2.ne]; apply le_trans _ (le_abs_self _)
-    have r : 1 ≤ invRoot (halfRoot n) := (one_le_div (sqrt_pos.mpr q.1)).mpr (sqrt_le_one.mpr q.2.le); linarith
+    have r : 1 ≤ invRoot (halfRoot n) := (one_le_div (sqrt_pos.mpr q.1)).mpr (sqrt_le_one.mpr q.2.le); norm_num at * <;> linarith
   · intro x i; rw [E,pow_one]; exact div_le_div_of_nonneg_left (by unfold invRoot; positivity) (by linarith [i.2]) (by linarith [i.1])
-  · intro x i m n j; rw [E,E]; exact div_le_div_of_nonneg_left (by unfold invRoot; positivity)
+  · intro x i m n j; dsimp only; rw [E,E]; exact div_le_div_of_nonneg_left (by unfold invRoot; positivity)
       (zero_lt_one.trans_le (Q m x i)) (by linarith [pow_le_pow_of_le_one i.1 i.2 j])
   have W : HasG (fun x => invRoot x/2) 0 1 1 := by
-    convert (example_10_1_10_a zero_lt_one).scale (1/2) using 1
+    convert! (example_10_1_10_a zero_lt_one).scale (1/2) using 1
     · funext; unfold invRoot; ring
     norm_num
   apply areaLimit zero_lt_one (rootControl B (fun n => by unfold minusRoot; fun_prop)) rootL.1 B W
-  filter_upwards [ae_restrict_mem measurableSet_Icc,ae_neq (μ := localVol 0 1) 1] with x i j
-  simpa [minusLimit,j] using T _ i
+  filter_upwards [ae_restrict_mem measurableSet_Icc,Measure.ae_ne (μ := localVol 0 1) 1] with x i j
+  have V : Tendsto (fun n => minusRoot n x) atTop (𝓝 (minusLimit x)) := T _ i
+  simpa [minusLimit,j] using V
 
 abbrev UniformRootApproximation := @exercise_10_4_2_a
 abbrev SingularRisingThreshold := @exercise_10_4_2_b

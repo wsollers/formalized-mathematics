@@ -73,10 +73,10 @@ lemma threshold {P : ℝ → Prop} (h : a ∈ ω.below) (e : ∀ᶠ t in ω.near
   cases ω with
   | infinity =>
     obtain ⟨b,H⟩ := eventually_atTop.1 e
-    exact ⟨max a b,⟨le_max_left _ _,trivial⟩,fun t _ ht => H t ((le_max_right _ _).trans ht.le)⟩
+    exact ⟨max a b,⟨show a ≤ max a b from le_max_left _ _,trivial⟩,fun t _ ht => H t ((le_max_right _ _).trans ht.le)⟩
   | finite B =>
     obtain ⟨b,l,H⟩ := mem_nhdsLT_iff_exists_Ioo_subset.mp e
-    exact ⟨max a b,⟨le_max_left _ _,max_lt h l⟩,fun t u k => H ⟨(le_max_right _ _).trans_lt k,u⟩⟩
+    exact ⟨max a b,⟨show a ≤ max a b from le_max_left _ _,show max a b < B from max_lt h l⟩,fun t u k => H ⟨(le_max_right _ _).trans_lt k,u⟩⟩
 
 lemma portion (hx : x ∈ part a ω) (hy : b ∈ part a ω) : uIcc x b ⊆ part a ω := by
   intro t ht
@@ -102,7 +102,7 @@ lemma Local.cut (h : Local f a ω) (u : c ∈ part a ω) : Local f c ω :=
 lemma Local.increment (h : Local f a ω) (u : x ∈ part a ω) (k : b ∈ part a ω) :
     (∫ t in x..b, f t) = p380_l77 f a b-p380_l77 f a x := by
   unfold p380_l77
-  linarith [integral_add_adjacent_intervals (h.ordinary ⟨le_rfl,h.1⟩ u) (h.ordinary u k)]
+  linarith [integral_add_adjacent_intervals (h.ordinary ⟨show a ≤ a from le_rfl,h.1⟩ u) (h.ordinary u k)]
 
 lemma localContinuous (h : a ∈ ω.below) (u : ContinuousOn f (part a ω)) : Local f a ω := by
   refine ⟨h,fun b hb l => corollary_6_1_1 l (u.mono ?_)⟩
@@ -139,7 +139,7 @@ theorem proposition_6_5_1_d (h : HasTail f a ω I) (l : c ∈ γ.below) {φ v : 
   have H (b) (hb : b ∈ γ.below) (w : c < b) :
       Proper (fun t => f (φ t)*v t) c b ∧ p380_l77 f a (φ b) = ∫ t in c..b, f (φ t)*v t := by
     have S : Icc c b ⊆ part c γ := fun _ ht => ⟨ht.1,down hb ht.2⟩
-    have L : c ∈ part c γ := ⟨le_rfl,l⟩
+    have L : c ∈ part c γ := ⟨show c ≤ c from le_rfl,l⟩
     have B : b ∈ part c γ := ⟨w.le,hb⟩
     have W := p B
     have t : φ c < φ b := by
@@ -164,13 +164,14 @@ theorem p417_l12 {u v : ℝ → ℝ} (l : a ∈ ω.below)
   have G : ContinuousOn g (part a ω) := fun t ht => (E t ht).continuousWithinAt
   have H (b) (hb : b ∈ ω.below) (k : a < b) :
       p380_l77 (fun x => f x*v x) a b = f b*g b-f a*g a-p380_l77 (fun x => g x*u x) a b := by
-    have S : uIcc a b ⊆ part a ω := portion ⟨le_rfl,l⟩ ⟨k.le,hb⟩
+    have S : uIcc a b ⊆ part a ω := portion ⟨show a ≤ a from le_rfl,l⟩ ⟨k.le,hb⟩
     exact proposition_6_3_1 (fun t ht => (D t (S ht)).mono S) (fun t ht => (E t (S ht)).mono S)
       (C.mono S) (K.mono S)
   constructor
   · intro h; refine ⟨localContinuous l (G.mul C),((P.sub_const _).sub h.2).congr' ?_⟩
     filter_upwards [later l] with b e
-    dsimp; linarith [H b e.2 e.1]
+    try dsimp
+    linarith [H b e.2 e.1]
   intro h
   have T := (P.sub_const (f a*g a)).sub h.2
   rw [sub_sub_cancel] at T

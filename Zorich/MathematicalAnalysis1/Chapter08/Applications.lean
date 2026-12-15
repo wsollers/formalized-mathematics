@@ -41,7 +41,7 @@ theorem exercise_8_7_9_b (H : Fin n → ℝ) (h : ∀ i, 0≤H i) : IsGreatest (
     · intro i _ k;simp [B,Matrix.diagonal_apply_ne _ k]
     · simp
   refine ⟨⟨B,b,?_⟩,?_⟩
-  · rw [Matrix.det_diagonal,← Finset.prod_pow];simp [sq_sqrt,h]
+  · dsimp only [B]; rw [Matrix.det_diagonal,← Finset.prod_pow];simp [sq_sqrt,h]
   · rintro _ ⟨A,a,rfl⟩;exact (exercise_8_7_9_c A).trans_eq (Finset.prod_congr rfl (fun j _ => a j))
 
 -- 563:4-5 Even at a maximum two orthogonal columns of unequal lengths need not give orthogonal rows.
@@ -50,7 +50,7 @@ theorem exercise_8_7_9_a_max : let A := !![(1:ℝ),2;1,-2]
   intro A;refine ⟨fun j => ?_,fun B b => ?_,?_⟩
   · fin_cases j <;> norm_num [A,Fin.sum_univ_two]
   · have k := (exercise_8_7_9_b ![2,8] (by intro i;fin_cases i <;> norm_num)).2 (mem_image_of_mem (fun B : Matrix (Fin 2) (Fin 2) ℝ => B.det^2) b)
-    simpa [A,Matrix.det_fin_two,Fin.prod_univ_two] using k
+    convert! k using 1 <;> norm_num [A,Matrix.det_fin_two,Fin.prod_univ_two]
   · norm_num [A,Fin.sum_univ_two]
 
 -- 563:31-31 The volume of a parallelepiped is bounded by that of the rectangular box with equal edge lengths. Orthogonal edges attain the bound.
@@ -132,7 +132,7 @@ theorem exercise_8_7_12_c_normalize (F g : ℝ → ℝ) (x d : ℝ) (h : HasDeri
     (∀ᶠ y in 𝓝 x, F y/g y=0 ↔ F y=0) ∧ HasDerivAt (fun y => F y/g y) (d/g x) x := by
   refine ⟨(c.eventually_ne p).mono fun y k => by simp [div_eq_zero_iff,k],?_⟩
   rw [hasDerivAt_iff_tendsto_slope] at h ⊢
-  convert h.div (c.tendsto.mono_left nhdsWithin_le_nhds) p using 1
+  convert! h.div (c.tendsto.mono_left nhdsWithin_le_nhds) p using 1
   ext t;simp [slope_def_field,e];ring
 
 -- 563:53-56 At a regular zero the scaled partials form a unit vector. Restrict the continuous denominator to each axis.
@@ -152,7 +152,7 @@ theorem p563_l53 (F : Point n → ℝ) (x : Point n) (h : DifferentiableAt ℝ F
   have l := (exercise_8_7_12_c_normalize (F ∘ c) (fun t => ‖gradient F (c t)‖) 0 _ d (by simp [e,z])
     ((show ContinuousAt (gradient F) (c 0) by rwa [e]).norm.comp (chord_deriv x (p447_l32 i) 0).continuousAt) (by rwa [e])).2
   simp only [e,div_eq_inv_mul] at l
-  exact l
+  simpa [HasLineDerivAt,H,c,chord,div_eq_mul_inv,mul_comm,Function.comp_def] using l
 
 -- 563:57-58 The mathematical content of the interpretation is zero virtual work on every feasible displacement.
 theorem exercise_8_7_12_d (N : Fin n → Point k) (l : Fin n → ℝ) (v : Point k) (h : ∀ i, ⟪N i,v⟫=0) : ⟪∑ i,l i • N i,v⟫=0 := by simp [sum_inner,real_inner_smul_left,h]

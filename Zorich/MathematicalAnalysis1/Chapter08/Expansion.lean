@@ -31,7 +31,7 @@ theorem example_8_4_1 {G : Set (Point 2)} (ho : IsOpen G) {f : Point 2 → ℝ} 
     jet h f 2 x = h 0^2*p477_l45 f 0 0 x + 2*h 0*h 1*p477_l45 f 0 1 x + h 1^2*p477_l45 f 1 1 x := by
   have e : p477_l45 f 1 0 x = p477_l45 f 0 1 x :=
     proposition_8_4_1 ho hf (List.Perm.swap 0 1 []) (by simp) hx
-  simp only [jet,Fin.sum_univ_two,p477_l45] at *; rw [e]; exact ⟨rfl,by ring⟩
+  simp only [jet,Fin.sum_univ_two,p477_l45] at *; rw [e]; exact ⟨trivial,by ring⟩
 
 -- 480:47-59 On the open preimage of the domain the line restriction is Cᵏ and its kth derivative is the recursive sum over all index words.
 theorem example_8_4_2 (ho : IsOpen G) (hf : p479_l63 G n f) (x h : Point m) :
@@ -41,7 +41,7 @@ theorem example_8_4_2 (ho : IsOpen G) (hf : p479_l63 G n f) (x h : Point m) :
   have hu : IsOpen U := ho.preimage (by unfold chord; fun_prop)
   induction n generalizing f with
   | zero =>
-    refine ⟨contDiffOn_zero.mpr ?_,by simp [jet]⟩
+    refine ⟨contDiffOn_zero.mpr ?_,by intro t _; simp [jet]⟩
     exact (show ContinuousOn f G from hf.1 [] (by simp)).comp
       (by unfold chord; fun_prop) (fun _ h => h)
   | succ n ih =>
@@ -58,7 +58,7 @@ theorem example_8_4_2 (ho : IsOpen G) (hf : p479_l63 G n f) (x h : Point m) :
       rw [iteratedDeriv_fun_sum (fun i _ => contDiffAt_const.mul (ct i))]
       simp only [Function.comp_apply,jet]
       apply Finset.sum_congr rfl; intro i _
-      rw [iteratedDeriv_const_mul_field, (ih (lower hf i)).2 ht]; rfl
+      rw [iteratedDeriv_const_mul_field]; exact congrArg (h i * ·) ((ih (lower hf i)).2 ht)
 
 -- 481:5-36 Degree n (book n−1) segment Taylor polynomial at zero evaluated at one, with integral remainder involving the (n+1)st directional contraction.
 theorem theorem_8_4_4 (ho : IsOpen G) (hf : p479_l63 G (n+1) f) (hs : MapsTo (chord x h) (Icc 0 1) G) :
@@ -71,7 +71,7 @@ theorem theorem_8_4_4 (ho : IsOpen G) (hf : p479_l63 G (n+1) f) (hs : MapsTo (ch
   rw [uIcc_of_le zero_le_one,Function.comp_apply,show chord x h 1 = x+h by simp [chord]] at b
   rw [b]
   apply intervalIntegral.integral_congr; intro t ht
-  rw [uIcc_of_le zero_le_one] at ht
+  rw [uIcc_of_le zero_le_one] at ht; dsimp only
   have hu := ho.preimage (show Continuous (chord x h) by unfold chord; fun_prop)
   rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc zero_lt_one)
     (c.contDiffAt (hu.mem_nhds (a ht))) ht,e (a ht)]; rfl
@@ -114,7 +114,7 @@ private lemma jetControl (ho : IsOpen G) (hx : x∈G) (hf : p479_l63 G n f) (ε 
         |jet h (partialAt f i) n y-jet h (partialAt f i) n x| ≤ δ*‖h‖^n :=
       eventually_all.mpr (fun i => ih (lower hf i) δ hd)
     filter_upwards [all] with y hy
-    intro h;rw [jet,jet,← Finset.sum_sub_distrib]
+    intro h; simp only [jet]; rw [← Finset.sum_sub_distrib]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     calc
       _ ≤ ∑ _i : Fin m, δ*‖h‖^(n+1) := by

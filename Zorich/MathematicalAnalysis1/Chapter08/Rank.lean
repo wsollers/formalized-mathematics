@@ -46,9 +46,9 @@ theorem p525_l89 (F : E × V → E × W) (x : E) (S : Set V) (o : IsOpen S) (c :
     (d : ∀ y ∈ S, DifferentiableAt ℝ F (x,y))
     (k : ∀ y ∈ S, p523_l10 F (x,y)=finrank ℝ E) (h : ∀ y ∈ S, ∀ z, (fderiv ℝ F (x,y) z).1=z.1)
     (u v : V) (hu : u∈S) (hv : v∈S) : F (x,u)=F (x,v) := by
-  have e (y) (hy : y∈S) : HasFDerivAt (fun t => F (x,t)) 0 y := by
-    convert (d y hy).hasFDerivAt.comp y ((hasFDerivAt_const (𝕜 := ℝ) y x).prodMk (hasFDerivAt_id y)) using 1
-    ext w; simpa using (p525_l34 _ (k y hy) (h y hy) w).symm
+  have e (y) (hy : y∈S) : HasFDerivAt (fun t => F (x,t)) (0 : V →L[ℝ] E × W) y := by
+    convert! (d y hy).hasFDerivAt.comp y ((hasFDerivAt_const (𝕜 := ℝ) x y).prodMk (hasFDerivAt_id y)) using 1
+    apply ContinuousLinearMap.ext; intro w; simpa using (p525_l34 _ (k y hy) (h y hy) w).symm
   exact o.is_const_of_fderiv_eq_zero c (fun y hy => (e y hy).differentiableAt.differentiableWithinAt) (fun y hy => (e y hy).fderiv) hu hv
 
 -- 526:16-80 Subtract the dependent block; the shear is a diffeomorphism with explicit inverse addition.
@@ -63,7 +63,7 @@ theorem p526_l16 (g : E → W) (x : E) (y : W) (h : ContDiffAt ℝ p g x) :
 -- 526:81-527:17 Already the inclusion into a hyperplane misses points of every ambient neighborhood.
 theorem p526_l81_obstruction (x : E) : Set.range (fun u : E => (u,(0:ℝ))) ∉ 𝓝 (x,(0:ℝ)) := by
   intro h; obtain ⟨r,hr,e⟩ := Metric.mem_nhds_iff.mp h
-  obtain ⟨u,k⟩ := e (show (x,r/2) ∈ ball (x,(0:ℝ)) r by simp [Prod.dist_eq,Real.dist_eq,abs_of_pos hr,hr];linarith)
+  obtain ⟨u,k⟩ := e (show (x,r/2) ∈ ball (x,(0:ℝ)) r by simp [Prod.dist_eq,Real.dist_eq,abs_of_pos hr,hr] <;> linarith)
   have := congrArg Prod.snd k; dsimp at this;linarith
 
 -- 526:81-527:17 The target shear sends the dependent graph into the canonical slice.

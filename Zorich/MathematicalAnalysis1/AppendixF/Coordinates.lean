@@ -34,7 +34,7 @@ theorem problem_f_6_a_scalar {F : ℝ × ℝ → ℝ} {a b : ℝ} {W : Set (ℝ 
   have der := (equation_f_14 br (by rw [base]; exact df)
     (by rw [base]; exact h.unit)).hasDerivAt
   rw [base] at der
-  convert der using 1
+  convert! der using 1
   simp only [ContinuousLinearMap.neg_apply, ContinuousLinearMap.comp_apply, neg_div]
   congr 1
   symm
@@ -65,16 +65,11 @@ theorem p614_l32_cont (F : Point m × Point n → Point n) (p : Point m × Point
       let e : Point n ≃L[ℝ] (Fin n → ℝ) := EuclideanSpace.equiv (Fin n) ℝ
       rw [e.toHomeomorph.isInducing.continuousAt_iff]
       exact continuousAt_pi.mpr fun i => h i j
-    have lin (s : Finset (Fin n)) :
-        ContinuousAt (fun q => ∑ j ∈ s, u j • vertical F q (p447_l32 j)) p := by
-      induction s using Finset.induction_on with
-      | empty => simp only [Finset.sum_empty]; exact continuousAt_const
-      | @insert j s hj ih =>
-        simp_rw [Finset.sum_insert hj]
-        exact (continuousAt_const.smul (col j)).add ih
+    have lin : ContinuousAt (fun q => ∑ j, u j • vertical F q (p447_l32 j)) p :=
+      tendsto_finsetSum _ fun j _ => ((continuousAt_const (y := u j)).smul (col j)).tendsto
     rw [← p447_l39 u]
     simp_rw [map_sum, map_smul]
-    exact lin _
+    exact lin
 abbrev ContinuityOfEveryDependentEntry := @p614_l32_cont
 
 theorem problem_f_6_a_system {F : Point m × Point n → Point n} {p : Point m × Point n}
@@ -163,7 +158,7 @@ theorem p614_l35 {F : Point (k+n) → Point n} {x : Point (k+n)}
   let e : A.ker ≃L[ℝ] Point k :=
     ((stdOrthonormalBasis ℝ A.ker).reindex (finCongr dim)).repr.toContinuousLinearEquiv
   let P := e.toContinuousLinearMap.comp Q
-  let T : Point k × Point n ≃L[ℝ] Point (k+n) := EuclideanSpace.finAddEquivProd.symm
+  let T : (Point k × Point n) ≃L[ℝ] Point (k+n) := EuclideanSpace.finAddEquivProd.symm
   let L := T.toContinuousLinearMap.comp (P.prod A)
   have inject : Function.Injective L := by
     intro u v h
@@ -202,8 +197,8 @@ private lemma smoothPatch {φ : Point m → Point m} {x : Point m} {s : Set (Poi
   have der : HasFDerivAt φ (L : Point m →L[ℝ] Point m) x := by
     rw [e]; exact (d.differentiableAt hp).hasFDerivAt
   let H := d.toOpenPartialHomeomorph φ der hp
-  have m : H.source ∈ 𝓝 x := H.open_source.mem_nhds (d.mem_toOpenPartialHomeomorph_source der hp)
-  obtain ⟨U,hU,u,ux⟩ := mem_nhds_iff.mp (inter_mem m (inter_mem (o.mem_nhds hx) near))
+  have sourceMem : H.source ∈ 𝓝 x := H.open_source.mem_nhds (d.mem_toOpenPartialHomeomorph_source der hp)
+  obtain ⟨U,hU,u,ux⟩ := mem_nhds_iff.mp (inter_mem sourceMem (inter_mem (o.mem_nhds hx) near))
   have sub : U ⊆ H.source := fun _ h => (hU h).1
   have t : U ⊆ s := fun _ h => (hU h).2.1
   have left (y) (hy : y ∈ U) : H.symm (φ y) = y := H.left_inv (sub hy)
@@ -216,7 +211,7 @@ private lemma smoothPatch {φ : Point m → Point m} {x : Point m} {s : Set (Poi
     obtain ⟨B,hB⟩ := (show (fderiv ℝ φ y).IsInvertible from (hU hy).2.2)
     have dy : HasFDerivAt H (B : Point m →L[ℝ] Point m) (H.symm (φ y)) := by
       rw [left y hy,hB]; exact (cy.differentiableAt hp).hasFDerivAt
-    exact (H.contDiffAt_symm (H.map_source (sub hy)) dy (by rw [left y hy]; exact cy)).contDiffWithinAt
+    exact (H.contDiffAt_symm (H.map_source (sub hy)) dy (by rw [H.left_inv (sub hy)]; exact cy)).contDiffWithinAt
 
 theorem p614_l35_patch {F : Point (k+n) → Point n} {x : Point (k+n)}
     {s : Set (Point (k+n))} {p : ℕ∞ω} (hp : p ≠ 0) (o : IsOpen s) (hx : x ∈ s)
@@ -226,7 +221,7 @@ theorem p614_l35_patch {F : Point (k+n) → Point n} {x : Point (k+n)}
       ∃ U V g, x ∈ U ∧ U ⊆ s ∧ (∀ y ∈ U, (fderiv ℝ φ y).IsInvertible) ∧
         definition_8_6_1 p U V φ g ∧ ∀ y, F y = 0 ↔ slice k (φ y) := by
   obtain ⟨P,i,eq⟩ := p614_l35 ((c.contDiffAt (o.mem_nhds hx)).differentiableAt hp) rank
-  let T : Point k × Point n ≃L[ℝ] Point (k+n) := EuclideanSpace.finAddEquivProd.symm
+  let T : (Point k × Point n) ≃L[ℝ] Point (k+n) := EuclideanSpace.finAddEquivProd.symm
   have d : ContDiffOn ℝ p (fun y => T (P y,F y)) s :=
     T.toContinuousLinearMap.contDiff.comp_contDiffOn (P.contDiff.contDiffOn.prodMk c)
   obtain ⟨U,V,g,h,t,u,e⟩ := smoothPatch hp o hx d i

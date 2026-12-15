@@ -34,7 +34,7 @@ theorem exercise_8_7_4_line (F : ℝ → ℝ) (c : Continuous F) (h : ∀ x, der
 -- 561:7-8 A singleton translates bijectively to a regular zero level of u↦u−(x+tη).
 theorem exercise_8_7_4_a (x t η : ℝ) : BijOn (fun z => z+t*η) {x} {x+t*η} ∧
     HasDerivAt (fun z => z-(x+t*η)) 1 (x+t*η) ∧ {z | z-(x+t*η)=0}={x+t*η} := by
-  refine ⟨⟨by simp [MapsTo],Set.injOn_singleton _,by simp [SurjOn]⟩,(hasDerivAt_id' _).sub_const _,?_⟩;ext;simp
+  refine ⟨⟨by simp [MapsTo],Set.injOn_singleton _ _,by simp [SurjOn]⟩,(hasDerivAt_id' _).sub_const _,?_⟩;ext;simp [sub_eq_zero]
 
 -- 561:9-10 A metric neighborhood consists of points strictly within δ of some base point.
 def p561_l09 (S : Set (Point n)) (δ : ℝ) := {z | ∃ x∈S, dist z x < δ}
@@ -56,12 +56,12 @@ theorem exercise_8_7_4_b_corrected (F : ℝ → ℝ) (c : ContDiff ℝ 1 F) (h :
   have e : g 0=x := exercise_8_7_4_line F c.continuous h (r.self_of_nhds.trans a.symm)
   refine ⟨g,r.mono (fun t k => Set.ext fun y => ?_),?_⟩
   · change F y=t ↔ y=g t;exact ⟨fun q => exercise_8_7_4_line F c.continuous h (q.trans k.symm),fun q => q.symm ▸ k⟩
-  · have q : DifferentiableAt ℝ g 0 := by rw [← a];exact (d.to_localInverse (h x)).differentiableAt
+  · have q : DifferentiableAt ℝ g 0 := by rw [← a];exact (d.to_localInverse (h x)).hasDerivAt.differentiableAt
     have j : DifferentiableAt ℝ (fun t => x+t*deriv F x-g t) 0 := by fun_prop
     simpa [e] using j.isBigO_sub
 
 -- 561:18-28 Normalize the nonzero line gradient. The leaves are translated points and distinct times produce disjoint leaves.
-theorem exercise_8_7_4_c (x η t s : ℝ) (h : η≠0) (u : t≠s) : |η / |η| | = 1 ∧ Disjoint ({x+t*(η/|η|)} : Set ℝ) {x+s*(η/|η|)} := by
+theorem exercise_8_7_4_c (x η t s : ℝ) (h : η≠0) (u : t≠s) : abs (η / |η|) = 1 ∧ Disjoint ({x+t*(η/|η|)} : Set ℝ) {x+s*(η/|η|)} := by
   have d : η/|η| ≠ 0 := div_ne_zero h (abs_ne_zero.mpr h)
   exact ⟨by rw [abs_div,abs_abs,div_self (abs_ne_zero.mpr h)],by simp [mul_left_inj' d,u]⟩
 
@@ -70,8 +70,8 @@ theorem exercise_8_7_4_d (x v δ : ℝ) (h : |v|=1) : BijOn (fun t => x+t*v) (Io
   have k : v≠0 := by intro e;simp [e] at h
   refine ⟨fun t ht => ?_,fun t _ s _ e => mul_right_cancel₀ k (add_left_cancel e),fun y hy => ⟨(y-x)/v,?_,?_⟩⟩
   · simpa [mem_ball,Real.dist_eq,abs_mul,h,abs_lt] using ht
-  · simpa [mem_ball,Real.dist_eq,abs_div,h,abs_lt] using hy
-  · rw [div_mul_cancel₀ _ k];ring
+  · apply abs_lt.mp; rw [abs_div,h,div_one]; simpa [mem_ball,Real.dist_eq] using hy
+  · dsimp only; rw [div_mul_cancel₀ _ k];ring
 
 -- 561:35-38 For F=id, S={0}, −t lies at distance |t| but is not on the +t leaf when t≠0.
 theorem exercise_8_7_4_e_obstruction (t : ℝ) (h : t≠0) : HasDerivAt (fun x : ℝ => x) 1 0 ∧ IsCompact ({0}:Set ℝ) ∧ dist (-t) 0=|t| ∧ -t∉({t}:Set ℝ) := by
@@ -104,14 +104,15 @@ theorem exercise_8_7_5_b (A : Point k →ₗ[ℝ] Point k) (h : A.IsSymmetric) :
   have a : A v=t⁻¹ • v := by conv_rhs => rw [sub_eq_zero.mp e,inv_smul_smul₀ z]
   have b : Module.End.HasEigenvector A t⁻¹ v := ⟨Module.End.mem_eigenspace_iff.mpr a,u⟩
   obtain ⟨i,q⟩ := h.exists_eigenvalues_eq d (Module.End.hasEigenvalue_of_hasEigenvector b)
-  exact ⟨i,by rw [q];simp⟩
+  have e : h.eigenvalues d i = t⁻¹ := by exact_mod_cast q
+  exact ⟨i,by dsimp only; rw [e,inv_inv]⟩
 
 -- 561:47-49 For a unit-speed plane curve the second variation vanishes at signed radius 1/κ only; zero curvature gives no finite focal point.
 theorem exercise_8_7_5_c (κ t : ℝ) : 1-t*κ=0 ↔ κ≠0 ∧ t=1/κ := by
   constructor
   · intro h; have z : κ≠0 := by intro e;simp [e] at h
     exact ⟨z,(eq_div_iff z).mpr (by linarith)⟩
-  · rintro ⟨z,rfl⟩;rw [div_mul_cancel₀ _ z,sub_self]
+  · rintro ⟨z,rfl⟩; rw [div_mul_cancel₀ _ z,sub_self]
 
 abbrev CompactRegularLevelObstruction := @exercise_8_7_4_global
 abbrev RegularLineLevel := @exercise_8_7_4_line

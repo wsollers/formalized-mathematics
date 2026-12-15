@@ -39,7 +39,7 @@ lemma orbit_step (f : ℝ → ℝ) (u : ℝ) (j : ℤ) :
     simp [orbitSum, sum_range_succ]
   | negSucc n =>
     cases n with
-    | zero => norm_num [orbitSum, sub_eq_add_neg]
+    | zero => rw [show Int.negSucc 0+1=0 by decide]; norm_num [orbitSum,sub_eq_add_neg]
     | succ n =>
       rw [show Int.negSucc (n+1)+1 = Int.negSucc n by omega]
       simp only [orbitSum, sum_range_succ _ (n+1), Int.cast_negSucc, Nat.cast_succ]
@@ -87,7 +87,7 @@ theorem p594_l28 :
     simp [p594_l25, fwdDiff, mul_add, Real.sin_add_two_pi]
     <;> ring
   · have d : HasDerivAt (fun x : ℝ => x + Real.sin (2*Real.pi*x)) (1 + 2*Real.pi) 0 := by
-      simpa using (hasDerivAt_id' (0 : ℝ)).add
+      simpa [Pi.add_def] using (hasDerivAt_id' (0 : ℝ)).add
         (((hasDerivAt_id' (0 : ℝ)).const_mul (2*Real.pi)).sin)
     rw [d.deriv, bernoulliFun_zero]
     linarith [Real.pi_pos]

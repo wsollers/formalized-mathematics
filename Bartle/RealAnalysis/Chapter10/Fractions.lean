@@ -23,7 +23,7 @@ theorem areaLimit (p : a < b) (H : ∀ n, G (u n) a b) (K : G g a b) (B : Contro
 theorem constAreas (p : a < b) (C : ∀ n, ContinuousOn (u n) (Icc a b)) (B : ControlsAbs u (fun _ => M) a b)
     (T : ∀ x ∈ Ioo a b, Tendsto (fun n => u n x) atTop (𝓝 L)) : Areas u a b (L*(b-a)) := by
   apply areaLimit p (fun n => p289_l36 p (.inr (.inl (C n)))) ⟨_,constG M a b⟩ B (constG L a b)
-  filter_upwards [ae_restrict_mem measurableSet_Icc,ae_neq (μ := localVol a b) a,ae_neq (μ := localVol a b) b] with x i j k
+  filter_upwards [ae_restrict_mem measurableSet_Icc,Measure.ae_ne (μ := localVol a b) a,Measure.ae_ne (μ := localVol a b) b] with x i j k
   exact T x ⟨lt_of_le_of_ne i.1 (Ne.symm j),lt_of_le_of_ne i.2 k⟩
 
 theorem ratioRange (i : 0 ≤ x) : |ratio x| ≤ 1 := by
@@ -37,12 +37,12 @@ theorem exercise_10_4_1_a : Pointwise (zoom ratio) Chapter08.jump (Icc 0 1) ∧ 
     ControlsAbs (zoom ratio) (fun _ => 1) 0 1 ∧ Rising (zoom ratio) 0 1 ∧ Areas (zoom ratio) 0 1 1 := by
   have B : ControlsAbs (zoom ratio) (fun _ => 1) 0 1 := fun _ _ i => ratioRange (mul_nonneg (Nat.cast_nonneg _) i.1)
   refine ⟨fun _ i => exercise_8_1_3 _ i.1,?_,B,fun x i n m h => ratioMono.monotoneOn
-    (mul_nonneg (Nat.cast_nonneg _) i.1) (mul_nonneg (Nat.cast_nonneg _) i.1) (by unfold zoom; gcongr; exact i.1),?_⟩
+    (mul_nonneg (Nat.cast_nonneg _) i.1) (mul_nonneg (Nat.cast_nonneg _) i.1) (by exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr h) i.1),?_⟩
   · apply moving (by norm_num : (0:ℝ)<1/2) (fun n => 1/n); intro n h
     have z : (1:ℝ) ≤ n := by exact_mod_cast h
     have w : 0 < 1/(n:ℝ) := by positivity
     exact ⟨⟨w.le,one_div_le_one_div_of_le zero_lt_one z |>.trans_eq (by norm_num)⟩,by
-      norm_num [zoom,ratio,Chapter08.jump,w.ne',mul_div_cancel₀ _ (by positivity : (n:ℝ) ≠ 0)]⟩
+      norm_num [zoom,ratio,Chapter08.jump,w.ne',Nat.ne_of_gt (by omega : 0 < n),mul_inv_cancel₀ (by positivity : (n:ℝ) ≠ 0),mul_div_cancel₀ _ (by positivity : (n:ℝ) ≠ 0)]⟩
   simpa using constAreas zero_lt_one (L := 1) (fun n => by unfold zoom ratio; fun_prop (disch := intro x i; nlinarith [i.1,Nat.cast_nonneg (α := ℝ) n])) B
     (fun x i => by simpa [Chapter08.jump,i.1.ne'] using exercise_8_1_3 x i.1.le)
 
@@ -73,7 +73,7 @@ theorem exercise_10_4_1_b : Pointwise powerRatio threshold (Icc 0 2) ∧ ¬ Unif
   have F := theorem_10_1_3 p (lemma_7_2_4 zero_le_one (by norm_num : (1:ℝ) ≤ 2) le_rfl Ioo_subset_Icc_self Subset.rfl)
   norm_num at F; apply areaLimit p (fun n => p289_l36 p (.inr (.inl (by
     unfold powerRatio ratio; fun_prop (disch := intro x i; have := i.1; positivity))))) ⟨_,constG 1 0 2⟩ B F
-  filter_upwards [ae_restrict_mem measurableSet_Icc,ae_neq (μ := localVol 0 2) 1] with x i j
+  filter_upwards [ae_restrict_mem measurableSet_Icc,Measure.ae_ne (μ := localVol 0 2) 1] with x i j
   rcases j.lt_or_gt with k|k
   · simpa [elementary,threshold,k,k.not_ge] using exercise_8_1_4 x i.1
   simpa [elementary,threshold,k.not_gt,k.ne',k.le,i.2] using exercise_8_1_4 x i.1
@@ -103,14 +103,14 @@ theorem exercise_10_4_1_d : Pointwise reverseRatio reverseLimit (Icc 0 2) ∧ ¬
   · rintro (m|m)
     · have V := m 2 (by norm_num) (by decide : 1 ≤ (2:ℕ)); norm_num [reverseRatio] at V
     have V := m (1/2) (by norm_num) (by decide : 1 ≤ (2:ℕ)); norm_num [reverseRatio] at V
-  simpa using (T.const_sub (1*(2-0))).congr (fun n => ((E n).val (by norm_num)).symm)
+  convert! (T.const_sub (1*(2-0))).congr (fun n => ((E n).val (by norm_num)).symm) using 1 <;> norm_num
 
 theorem example_10_4_6_b : Areas (fun n x => (x^n+1)/(x^n+3)) 0 1 (1/3) := by
   have B : ControlsAbs (fun n x => (x^n+1)/(x^n+3)) (fun _ => 1) 0 1 := by
     intro n x i; have := i.1; rw [abs_of_nonneg (by positivity),div_le_iff₀ (by positivity)]; linarith
   simpa using constAreas zero_lt_one (L := 1/3) (fun n => by fun_prop (disch := intro x i; have := i.1; positivity)) B
     (fun x i => by have W := tendsto_pow_atTop_nhds_zero_of_lt_one i.1.le i.2
-                   simpa using (W.add_const 1).div (W.add_const 3) (by norm_num))
+                   simpa [Pi.div_def] using (W.add_const 1).div (W.add_const 3) (by norm_num))
 
 abbrev BoundedPowerRatioLimit := @example_10_4_6_b
 abbrev RisingRationalJump := @exercise_10_4_1_a

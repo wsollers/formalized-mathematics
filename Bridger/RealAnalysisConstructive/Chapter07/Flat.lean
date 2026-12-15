@@ -13,10 +13,10 @@ def flat := flatPiece 1
 
 theorem p274_l08 (P : Polynomial ℝ) : Tendsto (gaussian P) (cocompact ℝ) (𝓝 0) := by
   induction P using Polynomial.induction_on' with
-  | add P Q h k => simpa [gaussian,add_mul] using h.add k
+  | add P Q h k => unfold gaussian; simpa [gaussian,add_mul] using h.add k
   | monomial n c =>
     apply tendsto_zero_iff_norm_tendsto_zero.mpr
-    simpa [gaussian,Real.norm_eq_abs,abs_mul,abs_pow,abs_of_pos (exp_pos _)] using
+    simpa [gaussian,mul_assoc,Real.norm_eq_abs,abs_mul,abs_pow,abs_of_pos (exp_pos _)] using
       (tendsto_rpow_abs_mul_exp_neg_mul_sq_cocompact one_pos n).const_mul |c|
 
 lemma flatZero (P : Polynomial ℝ) : Tendsto (flatPiece P) (𝓝[≠] 0) (𝓝 0) := by
@@ -39,7 +39,7 @@ theorem p276_l72 (P : Polynomial ℝ) (x : ℝ) : HasDerivAt (flatPiece P) (flat
   have e : flatPiece P =ᶠ[𝓝 x] fun y => gaussian P y⁻¹ :=
     (eventually_ne_nhds z).mono fun y i => if_neg i
   apply HasDerivAt.congr_of_eventuallyEq _ e
-  convert d using 1
+  apply d.congr_deriv
   simp [flatPiece,z,nextP,gaussian,Function.comp_def]; field_simp; ring
 
 theorem exercise_7_4_2_a_counterexample :
@@ -119,9 +119,11 @@ lemma fastD (k : ℕ) (x : ℝ) : HasDerivAt (fast k) (fast (k+1) x) x := by
   apply hasDerivAt_of_tendstoUniformly (tendstoUniformlyOn_univ.mp (uniform_iff.mp (fastU (k+1)).1))
     _ (fun y => point (fastU k).1 y trivial)
   apply Eventually.of_forall; intro n y
+  rw [show sums (fastTerm k) n = ∑ j ∈ Finset.range n, fastTerm k j by funext t; simp [sums,pref,Finset.sum_apply]]
+  change HasDerivAt _ (∑ j ∈ Finset.range n, fastTerm (k+1) j y) y
   apply HasDerivAt.sum; intro j _
-  convert (((((hasDerivAt_id' y).const_mul ((j:ℝ)^2)).add_const (k*(π/2))).cos).const_mul
-    ((j:ℝ)^(2*k)*exp (-(j:ℝ)))) using 1
+  apply ((((((hasDerivAt_id' y).const_mul ((j:ℝ)^2)).add_const (k*(π/2))).cos).const_mul
+    ((j:ℝ)^(2*k)*exp (-(j:ℝ))))).congr_deriv
   rw [fastTerm,Nat.cast_succ,add_mul,one_mul,← add_assoc,cos_add_pi_div_two,Nat.mul_succ,pow_add]; ring
 
 theorem exercise_7_4_3_b (k : ℕ) : iteratedDeriv k (fast 0) = fast k ∧
@@ -155,7 +157,7 @@ theorem exercise_7_4_3_c {x : ℝ} (p : x ≠ 0) : ¬Conv (terms (jet (fast 0) 0
   have D : (m:ℝ)^m ≤ a m*|x|^m := by
     unfold a; rw [exp_neg,← show (m:ℝ)*1 = m by ring,exp_nat_mul,mul_one,← div_eq_mul_inv,
       div_mul_eq_mul_div,le_div_iff₀ (by positivity),two_mul,pow_add,mul_assoc,← mul_pow]
-    gcongr
+    simpa only [mul_pow] using mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (exp_pos _).le Y m) (pow_nonneg (Nat.cast_nonneg m) m)
   change |terms (jet (fast 0) 0) x m| < 1 at j
   rw [terms,term,jet,(exercise_7_4_3_b m).1,abs_mul,abs_div,abs_pow,
     abs_of_pos (by positivity : 0 < (m.factorial:ℝ)),div_mul_eq_mul_div,div_lt_one (by positivity)] at j

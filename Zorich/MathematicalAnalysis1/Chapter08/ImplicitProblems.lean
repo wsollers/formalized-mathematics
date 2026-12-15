@@ -12,8 +12,10 @@ theorem exercise_8_5_4_a {E : Type} [MetricSpace E] (A : E → Matrix (Fin n) (F
       (Matrix.of fun i j => A (u i) i j).det ≠ 0 := by
   let B := fun u : Fin n → E => Matrix.of fun i j => A (u i) i j
   have h : ContinuousAt B (fun _ => x) := continuousAt_pi.mpr fun i => continuousAt_pi.mpr fun j =>
-    ((c.comp (continuous_apply i).continuousAt).apply i).apply j
-  obtain ⟨δ,hδ,e⟩ := Metric.eventually_nhds_iff.mp (h.matrix_det.eventually_ne d)
+    by
+      change ContinuousAt (fun u : Fin n → E => A (u i) i j) (fun _ => x)
+      exact ((continuous_apply j).continuousAt.comp ((continuous_apply i).continuousAt.comp c)).comp_of_eq (continuous_apply i).continuousAt rfl
+  obtain ⟨δ,hδ,e⟩ := Metric.eventually_nhds_iff.mp ((continuous_id.matrix_det.continuousAt.comp h).eventually_ne d)
   exact ⟨δ,hδ,fun u hu => e ((dist_pi_lt_iff hδ).mpr hu)⟩
 
 -- 517:33-44 Apply the scalar mean-value theorem separately along the fibre. Injectivity of every mixed-row map kills the common displacement.
@@ -64,7 +66,7 @@ theorem exercise_8_5_4_e (g : Point m × Point n → ℝ) (x : Point m) (y : Poi
   obtain ⟨δ,d,s⟩ := Metric.uniformContinuousOn_iff.mp (((isCompact_closedBall x R).prod (isCompact_closedBall y r)).uniformContinuousOn_of_continuous c) (μ/2) (by positivity)
   filter_upwards [ball_mem_nhds x d,closedBall_mem_nhds x a] with u hu hx
   have e (v) (hv : v ∈ closedBall y r) : |g (u,v)-g (x,v)| < μ/2 := by
-    rw [← Real.dist_eq]; exact s ⟨hx,hv⟩ ⟨mem_closedBall_self a.le,hv⟩ (by simpa [Prod.dist_eq] using mem_ball.mp hu)
+    rw [← Real.dist_eq]; exact s (x := (u,v)) (y := (x,v)) ⟨hx,hv⟩ ⟨mem_closedBall_self a.le,hv⟩ (by simpa [Prod.dist_eq] using mem_ball.mp hu)
   constructor
   · linarith [(abs_lt.mp (e _ (mem_closedBall_self b.le))).2]
   · intro v hv; linarith [(abs_lt.mp (e v (sphere_subset_closedBall hv))).1,l v hv]
@@ -93,7 +95,7 @@ def samples (K : Set (Point m × Point n)) := {q : Fin n → Point m × Point n 
 
 private lemma blockInverse (T : Point n →L[ℝ] Point n) (h : T.IsInvertible) : Ring.inverse T=T.inverse := by
   have e : Ring.inverse T ∘L T = .id ℝ (Point n) := Ring.inverse_mul_cancel _ ((unitEnd T).mpr h)
-  ext u;simpa [h.self_apply_inverse] using DFunLike.congr_fun e (T.inverse u)
+  apply ContinuousLinearMap.ext; intro u;simpa [h.self_apply_inverse] using DFunLike.congr_fun e (T.inverse u)
 
 private lemma mixedContinuous (a : ContinuousOn A (samples K)) (b : ContinuousOn B (samples K))
     (i : ∀ q ∈ samples K, (B q).IsInvertible) : ContinuousOn (fun q => -(B q).inverse ∘L A q) (samples K) := by
@@ -129,8 +131,9 @@ theorem p517_l68 (v : Convex ℝ K) (d : ∀ z ∈ K, DifferentiableAt ℝ F z)
   have hq : q∈samples K := fun i => mem _ (Ioo_subset_Icc_self (ht i))
   refine ⟨q,hq,?_,?_⟩
   · have u : A q (y-x)+B q (g y-g x)=0 := by ext i;rw [r q hq];exact e i
-    rw [comp_apply,neg_apply,eq_neg_comm,(j q hq).inverse_apply_eq,map_neg]
-    exact eq_neg_of_add_eq_zero_left u
+    change g y-g x = -((B q).inverse (A q (y-x)))
+    rw [← map_neg,eq_comm,(j q hq).inverse_apply_eq]
+    exact (eq_neg_of_add_eq_zero_right u).symm
   · intro i; simp only [q,z,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_pos (ht i).1]
     exact mul_le_of_le_one_left (norm_nonneg _) (ht i).2.le
 
@@ -177,9 +180,10 @@ end Mixed
 theorem p518_l12 (F : Point m × Point n → Point n) (g : Point m → Point n) (x : Point m)
     (h : DifferentiableAt ℝ F (x,g x)) (d : DifferentiableAt ℝ g x) (r : ∀ᶠ u in 𝓝 x, F (u,g u)=0)
     (i : (dy F (x,g x)).IsInvertible) : fderiv ℝ g x = -(dy F (x,g x)).inverse ∘L dx F (x,g x) := by
-  ext v; have e := DFunLike.congr_fun (p513_l53 F g x h d r) v
+  apply ContinuousLinearMap.ext; intro v; have e := DFunLike.congr_fun (p513_l53 F g x h d r) v
   simp only [add_apply,comp_apply,zero_apply] at e
-  rw [comp_apply,neg_apply,eq_neg_comm,i.inverse_apply_eq,map_neg]; exact eq_neg_of_add_eq_zero_left e
+  change _ = -((dy F (x,g x)).inverse (dx F (x,g x) v))
+  rw [← map_neg,eq_comm,i.inverse_apply_eq]; exact (eq_neg_of_add_eq_zero_right e).symm
 
 -- 518:24-28 Hold the omitted coordinate fixed in each factor; the successive derivative ratios require three nonzero partials.
 theorem exercise_8_5_5_a (A B C : ℝ) (a : A≠0) (b : B≠0) (c : C≠0) : (-B/C)*(-A/B)*(-C/A) = -1 := by field_simp
@@ -190,7 +194,7 @@ theorem exercise_8_5_5_b (P V T : ℝ) (p : 0<P) (v : 0<V) (t : 0<T) : (T/V)*(-V
 -- 518:34-35 The derivative product for a cyclic permutation of m coordinates is (−1)^m, all other variables held fixed.
 theorem exercise_8_5_5_c (A : Fin m → ℝ) (h : ∀ i, A i≠0) (σ : Equiv.Perm (Fin m)) :
     (∏ i, -A (σ i)/A i)=(-1:ℝ)^m := by
-  simp_rw [← neg_one_mul]; rw [Finset.prod_div_distrib,Finset.prod_mul_distrib,Equiv.prod_comp σ A]
+  simp_rw [show ∀ i, -A (σ i) = (-1:ℝ)*A (σ i) from fun i => (neg_one_mul _).symm]; rw [Finset.prod_div_distrib,Finset.prod_mul_distrib,Equiv.prod_comp σ A]
   simp [Finset.prod_ne_zero_iff.mpr (fun i _ => h i)]
 
 -- 518:36-38 The scalar implicit theorem applies at any simple real root.
@@ -216,13 +220,13 @@ theorem exercise_8_5_6_distinct {𝕜 : Type} [RCLike 𝕜] (c r : Fin n → �
   have z : P (c,r i)=0 := by simpa using congrFun f (r i)
   have h : ContDiffAt 𝕜 ∞ P (c,r i) := by unfold P; fun_prop
   have q : HasDerivAt (fun y => P (c,y)) (D 1) (r i) := by
-    simpa [D] using (h.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt (r i)
+    simpa [D,Function.comp_def] using (h.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt (r i)
       ((hasDerivAt_const (r i) c).prodMk (hasDerivAt_id' (r i)))
   have d : HasDerivAt (fun y => P (c,y)) (∏ j ∈ S, (r i-r j)) (r i) := by
     rw [f]
     have a := HasDerivAt.fun_finsetProd (u := S) (f := fun j y => y-r j) (f' := fun _ => 1)
       (fun j _ => (hasDerivAt_id' (r i)).sub_const (r j))
-    simpa using ((hasDerivAt_id' (r i)).sub_const (r i)).mul a
+    simpa [Pi.mul_def] using ((hasDerivAt_id' (r i)).sub_const (r i)).mul a
   have nz : D 1 ≠ 0 := by
     rw [q.unique d];apply Finset.prod_ne_zero_iff.mpr
     exact fun j hj => sub_ne_zero.mpr (fun e => (Finset.mem_erase.mp hj).1 (inj e).symm)

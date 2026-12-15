@@ -42,8 +42,8 @@ lemma contEnvelope : Continuous envelope :=
 
 lemma dPacket (n : ℕ) (x : ℝ) : HasDerivAt (packet n) (slope n x) x := by
   have u : HasDerivAt window (-sin x/2) x := ((hasDerivAt_cos x).const_add 1).div_const 2
-  simpa only [packet,slope,Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one] using
-    (((u.pow (n+1)).mul (dc ((n:ℝ)^4) x)).const_mul (weight n))
+  apply (((u.pow (n+1)).mul (dc ((n:ℝ)^4) x)).const_mul (weight n)).congr_deriv
+  simp [slope,Pi.pow_apply]
 
 lemma slopeBound (n : ℕ) {y r : ℝ} (h : window y ≤ r) :
     ‖slope n y‖ ≤ ((n:ℝ)+1+(n:ℝ)^4)*r^n := by
@@ -72,7 +72,7 @@ lemma envelopeDeriv (x : ℝ) (i : x ∈ Ioc 0 π) :
     rw [Real.norm_eq_abs,abs_of_nonneg (windowBounds _).1]
     have v := cos_lt_cos_of_nonneg_of_le_pi le_rfl (show x/2 ≤ π by linarith [i.2,pi_pos])
       (half_pos i.1)
-    rw [cos_zero] at v; unfold r window; linarith
+    rw [cos_zero] at v; unfold window; linarith
   have u : Summable fun n : ℕ => ((n:ℝ)+1+(n:ℝ)^4)*r^n := by
     simpa only [add_mul,pow_one,pow_zero] using
       ((summable_pow_mul_geometric_of_norm_lt_one 1 h).add
@@ -112,8 +112,8 @@ lemma massNonneg (m : ℕ) (k : ℤ) : 0 ≤ mass m k := by
     unfold mass
     simp_rw [a]
     rw [integral_add (Continuous.intervalIntegrable (by unfold window; fun_prop) ..)
-      (Continuous.intervalIntegrable (by unfold window; fun_prop) ..),integral_const_mul,
-      integral_const_mul,integral_add (Continuous.intervalIntegrable (by unfold window; fun_prop) ..)
+      (Continuous.intervalIntegrable (by unfold window; fun_prop) ..),intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_const_mul,integral_add (Continuous.intervalIntegrable (by unfold window; fun_prop) ..)
         (Continuous.intervalIntegrable (by unfold window; fun_prop) ..)]
     exact add_nonneg (mul_nonneg (by norm_num) (ih k))
       (mul_nonneg (by norm_num) (add_nonneg (ih (k+1)) (ih (k-1))))
@@ -124,7 +124,7 @@ lemma centralMass (n : ℕ) : 1/(2*((n:ℝ)+1)) ≤ mass (n+1) 0 := by
   have q : b ≤ 1 := (div_le_iff₀ (by positivity : 0 < (n:ℝ)+1)).mpr (by simp)
   simp only [mass,Int.cast_zero,zero_mul,cos_zero,mul_one]
   calc
-    _ = ∫ _ in (0:ℝ)..b, (1/2:ℝ) := by rw [integral_const,smul_eq_mul]; unfold b; ring
+    _ = ∫ _ in (0:ℝ)..b, (1/2:ℝ) := by rw [intervalIntegral.integral_const,smul_eq_mul]; unfold b; field_simp <;> ring
     _ ≤ ∫ x in (0:ℝ)..b, window x^(n+1) := by
       apply integral_mono_on p.le intervalIntegrable_const
         (Continuous.intervalIntegrable (by unfold window; fun_prop) ..)
@@ -146,7 +146,7 @@ lemma packetMass (n : ℕ) (k : ℤ) :
   unfold testedPacket packet mass
   rw [← integral_add (Continuous.intervalIntegrable (by unfold window; fun_prop) ..)
     (Continuous.intervalIntegrable (by unfold window; fun_prop) ..),
-    ← integral_const_mul,← integral_const_mul]
+    ← intervalIntegral.integral_const_mul,← intervalIntegral.integral_const_mul]
   apply integral_congr; intro x _
   simp only [mul_assoc,p291_l09]
   push_cast
@@ -198,7 +198,8 @@ lemma singularParts {g g' : ℝ → ℝ} (c : Continuous g) (d : Continuous g')
   filter_upwards [Ioo_mem_nhdsGT pi_pos] with a i
   have v : ContinuousOn singular (Icc a π) :=
     fun x j => (envelopeDeriv x ⟨i.1.trans_le j.1,j.2⟩).2.continuousWithinAt
-  rw [areaEq i.2.le (v.mul c.continuousOn)]
+  try dsimp only
+  rw [areaEq (f := fun x => singular x*g x) i.2.le (v.mul c.continuousOn)]
   have b := integral_mul_deriv_eq_deriv_mul_of_hasDerivAt
     (u := g) (u' := g') (v := envelope) (v' := singular) (a := a) (b := π)
     c.continuousOn contEnvelope.continuousOn (fun x _ => u x)
@@ -219,6 +220,7 @@ lemma singularCell {g g' : ℝ → ℝ} (c : Continuous g) (d : Continuous g')
     (fun x j => ((envelopeDeriv x j).2.mul c.continuousAt).continuousWithinAt),
     singularParts c d u⟩)
 
+set_option maxHeartbeats 800000 in
 theorem exercise_8_0_5_counterexample :
     ∃ (f : ℝ → ℝ) (L : ℝ) (M : ℝ → ℝ), RiemannValue f 0 π L ∧
       (∀ w, RiemannValue (fun x => f x*sin (w*x)) 0 π (M w)) ∧
@@ -229,8 +231,8 @@ theorem exercise_8_0_5_counterexample :
     have e (x : ℝ) : cos ((n:ℝ)^4*x)*(n:ℝ)^4*envelope x =
         (n:ℝ)^4*(envelope x*cos ((n:ℝ)^4*x)) := by ring
     unfold M; simp_rw [e]
-    rw [integral_const_mul,show sin ((n:ℝ)^4*π) = 0 by
-      simpa using sin_nat_mul_pi (n^4)]
+    rw [intervalIntegral.integral_const_mul,show sin ((n:ℝ)^4*π) = 0 by
+      rw [← Nat.cast_pow,Real.sin_nat_mul_pi]]
     simp only [mul_zero,sin_zero,zero_mul,sub_zero,zero_sub,abs_neg]
     exact (largeMoment n p).trans (le_abs_self _)
   refine ⟨singular,envelope π-envelope 0,M,?_,

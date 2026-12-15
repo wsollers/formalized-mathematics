@@ -62,8 +62,9 @@ theorem exercise_9_2_8 {a : ℝ} (p : 0 < a) (q : a < 1) :
       ← rpow_mul p.le,sqrt_eq_rpow]
     apply rpow_le_rpow_of_exponent_ge p q.le
     rw [← mul_div_assoc,mul_one,div_le_div_iff₀ (by norm_num) z]
+    have hnR : (2:ℝ) ≤ n := by exact_mod_cast hn
     split <;> push_cast [Nat.cast_sub (by omega : 1 ≤ n)] <;> linarith
-  have l : √a < 1 := by rw [sqrt_lt_one p.le]; exact q
+  have l : √a < 1 := by nlinarith [sq_sqrt p.le,sqrt_nonneg a]
   have h := theorem_9_2_2_a l ((eventually_ge_atTop 2).mono e)
   refine ⟨e,l,h,ratioObstruction (theorem_9_1_2 h) (fun _ _ => by unfold flipPower; positivity) ?_⟩
   intro N
@@ -111,11 +112,15 @@ theorem exercise_9_2_7_c : divergent (wallis 3) := by
   have p := wallisPos 3 (by decide)
   apply theorem_9_2_8_b (fun i _ => (p i).ne') (le_refl 1) _ ((p266_l03 fun i _ => (p i).le).mpr h)
   filter_upwards [eventually_ge_atTop 1] with n hn
+  have hnR := Nat.cast_le (α := ℝ).mpr hn
+  norm_num only [Nat.cast_ofNat,Nat.cast_one] at hnR
   rw [wallisRatio _ (by decide)]; norm_num; field_simp; linarith
 -- 274:48-49 ShiftedWallisSeries
 theorem exercise_9_2_7_d : Absolute (wallis 5) := by
   apply theorem_9_2_8_a (fun i _ => (wallisPos 5 (by decide) i).ne') (by norm_num : (1:ℝ)<5/4)
   filter_upwards [eventually_ge_atTop 13] with n hn
+  have hnR := Nat.cast_le (α := ℝ).mpr hn
+  norm_num only [Nat.cast_ofNat,Nat.cast_one] at hnR
   rw [wallisRatio _ (by decide)]; norm_num; field_simp; linarith
 
 -- 275:8-11 RisingProductCriterion
@@ -138,7 +143,7 @@ theorem exercise_9_2_17 {p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
       norm_num at l
       apply l.congr'; filter_upwards [eventually_ge_atTop 1] with n hn
       rw [raabe,prodRatio z n hn]; unfold r; rw [abs_of_pos (by positivity)]
-      field_simp; ring
+      simp only [Pi.div_apply]; field_simp <;> ring
     exact (corollary_9_2_9 (prodNZ z) t).1 (by linarith)
 
 def hyperRatio (a b c : ℝ) (i : ℕ) := (a+i)*(b+i)/(((i:ℝ)+1)*(c+i))
@@ -161,7 +166,8 @@ theorem hint_9_2_18 (ha : regularParam a) (hb : regularParam b) (hc : regularPar
   simp only [mul_zero,add_zero,mul_one,div_one] at g
   apply g.congr'; filter_upwards [eventually_ge_atTop 1,hyperPos a b c] with n hn l
   rw [raabe,prodRatio (hyperNZ ha hb hc) n hn,abs_of_pos l,hyperRatio]
-  have := hc n; field_simp; ring
+  have nz := hc n
+  simp only [Pi.div_apply]; field_simp [nz] <;> ring_nf <;> field_simp [nz] <;> ring
 -- 275:15-19 HypergeometricSeries
 theorem exercise_9_2_18 (ha : regularParam a) (hb : regularParam b) (hc : regularParam c) :
     let x := products (hyperRatio a b c)
@@ -177,6 +183,7 @@ theorem exercise_9_2_18 (ha : regularParam a) (hb : regularParam b) (hc : regula
   induction n,hn using Nat.le_induction with
   | base => exact (div_mul_cancel₀ _ (prod_ne_zero_iff.mpr fun i _ => u i : x N ≠ 0)).symm
   | succ n hn ih =>
+    change |x (n+1)| = d*x (n+1)
     rw [show x (n+1) = x n*hyperRatio a b c n from prod_range_succ _ _,abs_mul,
       abs_of_pos (g n hn),ih,mul_assoc]
 

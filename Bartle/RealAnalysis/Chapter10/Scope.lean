@@ -17,8 +17,8 @@ theorem fastD (x : ℝ) : HasDerivAt smoothAtZero (fastSpeed x) x := by
     intro e p; filter_upwards [Metric.ball_mem_nhds (0:ℝ) p] with x h
     rw [Metric.mem_ball,Real.dist_eq,sub_zero] at h
     simp [smoothAtZero,wave,fastSpeed,abs_mul,abs_pow]; nlinarith [abs_nonneg x,
-      mul_le_mul_of_nonneg_left (abs_cos_le_one (π/x^2)) (sq_nonneg |x|)]
-  simpa [fastSpeed,smoothAtZero,Function.comp_def] using (waveD (pow_ne_zero 2 i)).comp x (hasDerivAt_pow 2 x)
+      mul_le_mul_of_nonneg_left (abs_cos_le_one (π/x^2)) (sq_nonneg x),mul_le_mul_of_nonneg_right h.le (abs_nonneg x),sq_abs x]
+  unfold smoothAtZero; simpa [fastSpeed,Function.comp_def] using (waveD (show x^2 ≠ 0 from pow_ne_zero 2 i)).comp (h := fun t : ℝ => t^2) x (hasDerivAt_pow 2 x)
 
 theorem p286_l40 : (∀ x, HasDerivAt smoothAtZero (fastSpeed x) x) ∧ HasG fastSpeed 0 1 (-1) ∧ ¬ Leb fastSpeed 0 1 := by
   have C : Continuous smoothAtZero := continuous_iff_continuousAt.mpr fun x => (fastD x).continuousAt
@@ -56,10 +56,10 @@ theorem hint_10_1_10 (e : ℝ) (p : 0 < e) (q : ℚ) (h : q ≠ 0) (k : ℕ) (u 
   have K : (0:ℝ)<q.den := by exact_mod_cast q.den_pos
   rw [denominators,if_neg (by exact_mod_cast h),denCast]
   have T := mul_le_mul_of_nonneg_left (sub_le_sub j i) K.le
-  convert T using 1; field_simp; ring
+  convert! T using 1 <;> field_simp <;> ring
 
 theorem hint_10_1_22 {x : ℝ} (p : 0 < x) : soft x = 2*x*|cos (π/x)| + π*sin (π/x)*sign (cos (π/x)) := by
-  rw [soft,cusp,wave,speed,if_neg p.ne',abs_mul,abs_of_pos p,sign_mul,sign_of_pos p,one_mul]
+  rw [soft,cusp,wave,speed,if_neg p.ne',abs_mul,abs_of_pos p,sign_mul_pos_left p]
   rcases lt_trichotomy (cos (π/x)) 0 with h|h|h
   · rw [abs_of_neg h,sign_of_neg h]; field_simp; ring
   · simp [h]

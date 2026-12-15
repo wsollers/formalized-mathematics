@@ -33,7 +33,7 @@ theorem corollary_7_4_9 (l : a < b) (p : 0 < n) (e : Even n) (A : Smooth D 4 a b
   obtain ⟨x,i,X⟩ := theorem_7_4_8 l p e A
   have q := sub_pos.mpr l
   rw [X,abs_mul,abs_of_nonneg (by positivity : 0 ≤ (b-a)*pitch a b n^4/180)]
-  convert mul_le_mul_of_nonneg_left (H x i) (by positivity : 0 ≤ (b-a)*pitch a b n^4/180) using 1
+  convert mul_le_mul_of_nonneg_left (H x i) (by positivity : 0 ≤ (b-a)*pitch a b n^4/180) using 1 <;> try rfl
   unfold pitch; ring
 
 theorem p234_l05_corrected (l : a < b) (p : 0 < n) (A : Smooth D 2 a b)
@@ -72,6 +72,9 @@ theorem exercise_7_4_11_corrected (l : a < b) (p : 0 < n) (A : Smooth D 2 a b)
   have T := abs_le.mp (corollary_7_4_4 l p A H)
   have M := abs_le.mp (corollary_7_4_7 l p A H)
   rw [exercise_7_4_10 _ _ _ p,abs_le]
+  rcases T with ⟨Tl,Tu⟩; rcases M with ⟨Ml,Mu⟩
+  simp only [div_eq_mul_inv,mul_inv_rev] at Tl Tu Ml Mu ⊢
+  norm_num at Tl Tu Ml Mu ⊢
   constructor <;> linarith
 
 abbrev quarticJet : Jet
@@ -85,8 +88,8 @@ theorem quarticSmooth (a b : ℝ) : Smooth quarticJet 4 a b := by
   apply HasDerivAt.hasDerivWithinAt
   interval_cases k
   · simpa [quarticJet] using hasDerivAt_pow 4 x
-  · convert (hasDerivAt_pow 3 x).const_mul 4 using 1; norm_num [quarticJet]; ring
-  · convert (p170_l55 x).const_mul 12 using 1; norm_num [quarticJet]; ring
+  · convert (hasDerivAt_pow 3 x).const_mul 4 using 1 <;> first | rfl | (norm_num [quarticJet] <;> ring)
+  · convert (p170_l55 x).const_mul 12 using 1 <;> first | rfl | (norm_num [quarticJet] <;> ring)
   simpa [quarticJet] using (hasDerivAt_id' x).const_mul 24
 
 theorem exercise_7_4_11_counterexample :
@@ -114,10 +117,10 @@ theorem exercise_7_4_7 (l : a < b) (p : 0 < n) (e : Even n) (A B C E : ℝ) :
     apply HasDerivAt.hasDerivWithinAt
     interval_cases k
     · convert ((((hasDerivAt_pow 3 x).const_mul A).add ((p170_l55 x).const_mul B)).add
-        ((hasDerivAt_id' x).const_mul C)).add_const E using 1; norm_num [T]; ring
+        ((hasDerivAt_id' x).const_mul C)).add_const E using 1 <;> first | rfl | (norm_num [T,Pi.add_apply] <;> ring)
     · convert (((p170_l55 x).const_mul (3*A)).add ((hasDerivAt_id' x).const_mul (2*B))).add_const C
-        using 1; norm_num [T]; ring
-    · convert ((hasDerivAt_id' x).const_mul (6*A)).add_const (2*B) using 1; simp [T]
+        using 1 <;> first | rfl | (norm_num [T,Pi.add_apply] <;> ring)
+    · convert ((hasDerivAt_id' x).const_mul (6*A)).add_const (2*B) using 1 <;> first | rfl | simp [T]
     exact hasDerivAt_const x _
   obtain ⟨c,_,u⟩ := theorem_7_4_8 l p e h
   simpa [T,sub_eq_zero] using u
@@ -128,10 +131,9 @@ theorem p235_l62 :
     J (fun x => x^4) 0 1 < simpson (fun x => x^4) 0 1 2 ∧
     simpson (fun x => 6*x^2-x^4) 0 1 2 < J (fun x => 6*x^2-x^4) 0 1 := by
   have U (x : ℝ) : HasDerivAt (fun x => 6*x^2-x^4) (12*x-4*x^3) x := by
-    convert ((p170_l55 x).const_mul 6).sub (hasDerivAt_pow 4 x) using 1; norm_num; ring
+    convert ((p170_l55 x).const_mul 6).sub (hasDerivAt_pow 4 x) using 1 <;> first | rfl | (norm_num <;> ring)
   have V (x : ℝ) : HasDerivAt (fun x => 12*x-4*x^3) (12-12*x^2) x := by
-    convert ((hasDerivAt_id' x).const_mul 12).sub ((hasDerivAt_pow 3 x).const_mul 4) using 1
-    norm_num; ring
+    convert ((hasDerivAt_id' x).const_mul 12).sub ((hasDerivAt_pow 3 x).const_mul 4) using 1 <;> first | rfl | (norm_num <;> ring)
   have W := funext fun x => (U x).deriv
   refine ⟨(convexOn_pow 4).subset (fun x i => i.1) (convex_Icc _ _),
     convexOn_of_deriv2_nonneg (convex_Icc _ _) (by fun_prop)

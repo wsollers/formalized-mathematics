@@ -44,21 +44,21 @@ theorem hint_8_2_13 (p : 0 < a) (q : 1 ≤ n) :
     SupNorm (Icc a π) (sincFamily n) ≤ 1/(n*a) := by
   have h (x : ℝ) (hx : x ∈ Icc a π) : |sincFamily n x| ≤ 1/(n*a) := by
     have t := p.trans_le hx.1
-    rw [sincFamily,sinc_of_ne_zero (by positivity),abs_div,abs_of_pos (by positivity)]
+    rw [sincFamily,sinc_of_ne_zero (by positivity),abs_div,abs_of_pos (show 0 < (n:ℝ)*x by positivity)]
     exact (div_le_div_of_nonneg_right (abs_sin_le_one _) (by positivity)).trans
-      (one_div_le_one_div_of_le (by positivity) (by gcongr; exact hx.1))
+      (one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_left hx.1 (Nat.cast_nonneg _)))
   exact (p242_l53 (bv h) (by positivity)).mpr h
 abbrev SincAwayNorm := @hint_8_2_13
 
 lemma sincLimit : Pointwise sincFamily origin (Ici 0) := by
   intro x hx
-  rcases eq_or_lt_of_le hx with h|h
-  · subst x; simp [sincFamily,p239_l35,origin,Lim]
+  rcases eq_or_lt_of_le (mem_Ici.mp hx) with h|h
+  · subst x; change Tendsto (fun n : ℕ => sinc ((n:ℝ)*0)) atTop (𝓝 (origin 0)); simpa [origin] using (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1))
   rw [origin,if_neg h.ne']
   apply smallError (exercise_3_1_4 (1/x))
   filter_upwards [eventually_ge_atTop 1] with n p
   rw [sub_zero,p239_l35,sincFamily,sinc_of_ne_zero (by positivity),abs_div,
-    abs_of_pos (by positivity),show 1/x/(n:ℝ) = 1/(n*x) by ring]
+    abs_of_pos (show 0 < (n:ℝ)*x by positivity),show 1/x/(n:ℝ) = 1/(n*x) by ring]
   exact div_le_div_of_nonneg_right (abs_sin_le_one _) (by positivity)
 
 theorem exercise_8_2_13 (p : 0 < a) :
@@ -75,9 +75,9 @@ theorem exercise_8_2_13 (p : 0 < a) :
       apply majorize (exercise_3_1_4 (1/a))
       filter_upwards [eventually_ge_atTop 1] with n q x hx
       have z := u.trans_le hx.1
-      rw [F,sub_zero,abs_div,abs_of_pos (by positivity),show 1/a/(n:ℝ) = 1/(n*a) by ring]
+      dsimp only [F]; rw [sub_zero,abs_div,abs_of_pos (show 0 < (n:ℝ)*x by positivity),show 1/a/(n:ℝ) = 1/(n*a) by ring]
       exact (div_le_div_of_nonneg_right (abs_sin_le_one _) (by positivity)).trans
-        (one_div_le_one_div_of_le (by positivity) (by gcongr; exact hx.1))
+        (one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_left hx.1 (Nat.cast_nonneg _)))
     exact ⟨r,by simpa [J] using (theorem_8_2_4 l r t).2⟩
   rcases lt_trichotomy a π with l|l|l
   · exact ⟨fun n q => Or.inr (by rw [min_eq_left l.le,max_eq_right l.le]; exact (H a π p l).1 n q),
@@ -149,7 +149,7 @@ theorem hint_8_2_15 (p : 1 ≤ n) : SupNorm (Icc 0 1) (mirrorCap n) ≤ 1 := by
       abs_mul,abs_of_nonneg (Nat.cast_nonneg n)]
     apply (mul_le_mul_of_nonneg_left r (Nat.cast_nonneg n)).trans
     unfold cap
-    have q := mul_le_of_le_one_left (sub_nonneg.mpr u.2.le) (pow_le_one₀ u.1.le u.2.le)
+    have q := mul_le_of_le_one_left (sub_nonneg.mpr u.2.le) (pow_le_one₀ (n := n) u.1.le u.2.le)
     apply (mul_le_mul_of_nonneg_left q (Nat.cast_nonneg n)).trans
     field_simp; linarith
   exact (p242_l53 (bv t) zero_le_one).mpr t
@@ -162,7 +162,7 @@ theorem exercise_8_2_15 :
   have h : Pointwise mirrorCap (fun _ => 0) (Icc 0 1) := by
     intro x hx
     rcases hx.1.eq_or_lt with e|e
-    · subst x; simp [p239_l35,mirrorCap,Lim]
+    · subst x; change Tendsto (fun n : ℕ => n*(0:ℝ)*(1-0)^n) atTop (𝓝 0); simp
     have t := (tendsto_pow_mul_exp_neg_atTop_nhds_zero 1).comp (dilate e)
     apply smallError t
     exact Eventually.of_forall fun n => by
@@ -180,13 +180,12 @@ theorem exercise_8_2_15 :
   intro n p
   have v : (1:ℝ) ≤ n := by exact_mod_cast p
   have q : (1+1/(n:ℝ))^n ≤ exp 1 := by
-    convert pow_le_pow_left₀ (by positivity) (add_one_le_exp (1/(n:ℝ))) n using 1
-    · ring
-    rw [← exp_nat_mul,mul_one_div,div_self (by positivity)]
+    have h := pow_le_pow_left₀ (by positivity) (add_one_le_exp (1/(n:ℝ))) n
+    rwa [add_comm,← exp_nat_mul,mul_one_div,div_self (by positivity)] at h
   refine ⟨⟨by positivity,by rw [div_le_iff₀ (by positivity)]; linarith⟩,?_⟩
   rw [mirrorCap,sub_zero,show 1-1/(n+1:ℝ) = (1+1/(n:ℝ))⁻¹ by field_simp; ring,
     inv_pow,← div_eq_mul_inv]
-  exact (div_le_div₀ (by field_simp; linarith) (by positivity) q (by positivity)).trans (le_abs_self _)
+  exact (div_le_div₀ (by positivity) (by field_simp; linarith) (by positivity) q).trans (le_abs_self _)
 abbrev ReflectedCapConvergence := @exercise_8_2_15
 
 theorem exercise_8_2_16 (r : SeqR)

@@ -83,7 +83,7 @@ theorem p281_l15 (a : SeqR) :
     exact (Monotone.map_limsup_of_continuousAt ENNReal.ofReal_mono (root a)
       ENNReal.continuous_ofReal.continuousAt
       ⟨B,(eventually_ge_atTop 1).mono fun i hi => (le_abs_self _).trans (h i hi)⟩
-      (IsBoundedUnder.isCoboundedUnder_le ⟨0,Eventually.of_forall (posRoot a)⟩)).symm
+      ((show IsBoundedUnder (· ≥ ·) atTop (root a) from ⟨0,Filter.eventually_map.mpr (Eventually.of_forall (posRoot a))⟩).isCoboundedUnder_le)).symm
   · intro e
     have u := not_not.mp (mt boundedRoot.mpr e)
     exact ⟨u,by simp [rad,definition_9_4_8,u]⟩
@@ -101,7 +101,7 @@ theorem radiusBound (h : converges a x) : ↑‖x‖₊ ≤ rad a := by
   apply le_radius_of_tendsto (l := 0)
   simpa only [ofScalars_norm,coe_nnnorm,Real.norm_eq_abs,power,abs_mul,abs_pow,abs_zero]
     using (zeroTermTest h).abs
-theorem radSum (h : x ∈ inside a) : Summable (fun n => |a n|*|x|^n) := by
+theorem radSum (h : x ∈ inside a) : Summable (fun n => |a n| * |x|^n) := by
   change ↑‖x‖₊ < rad a at h
   rw [p281_l24] at h
   simpa only [ofScalars_norm,coe_nnnorm,Real.norm_eq_abs] using
@@ -148,9 +148,9 @@ theorem ratioRadius (h : ∀ᶠ n in atTop, a n ≠ 0) {R : ℝ≥0∞}
     (l : Tendsto (fun n => ENNReal.ofReal |a n/a (n+1)|) atTop (𝓝 R)) : rad a = R := by
   rw [p281_l24,← inv_inv R]
   apply ofScalars_radius_eq_inv_of_tendsto_ENNReal
-  apply (ENNReal.continuous_inv.tendsto _ |>.comp l).congr'
-  filter_upwards [h,h.comp_tendsto (tendsto_add_atTop_nat 1)] with n u v
-  rw [Function.comp_apply,abs_div,ENNReal.ofReal_div_of_pos (abs_pos.mpr v),
+  apply (tendsto_inv_iff.2 l).congr'
+  filter_upwards [h,(tendsto_add_atTop_nat 1).eventually h] with n u v
+  rw [abs_div,ENNReal.ofReal_div_of_pos (abs_pos.mpr v),
     ENNReal.inv_div (.inl ENNReal.ofReal_ne_top) (.inl (by simp [v])),Real.norm_eq_abs,Real.norm_eq_abs]
 
 -- 282:3-16 PowerRatioFormula
@@ -160,7 +160,7 @@ theorem p282_l03 (h : ∀ᶠ n in atTop, a n ≠ 0) (t : Lim (fun n => |a n/a (n
 -- 387:25-27 RatioRadiusSeparation
 theorem hint_9_4_5 (h : ∀ᶠ n in atTop, a n ≠ 0) (t : Lim (fun n => |a n/a (n+1)|) L)
     (p : 0 < L) (x) : (|x| < L → converges a x) ∧ (L < |x| → ¬ converges a x) := by
-  have r : (↑‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal |x| := by simp [← Real.norm_eq_abs]
+  have r : (↑‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal |x| := by rw [← Real.norm_eq_abs, ofReal_norm_eq_enorm]; rfl
   exact ⟨fun u => ⟨_,((theorem_9_4_9 a x).1 (by
     change ↑‖x‖₊ < rad a; rw [r,p282_l03 h t]; exact (ENNReal.ofReal_lt_ofReal_iff p).mpr u)).hasSum.tendsto_sum_nat⟩,
     fun u => (theorem_9_4_9 a x).2 (by rw [r,p282_l03 h t]; exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg p.le).mpr u)⟩

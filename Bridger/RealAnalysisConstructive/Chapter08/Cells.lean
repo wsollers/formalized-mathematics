@@ -72,7 +72,7 @@ theorem exercise_8_0_5_witnessed (o : a ≤ b) (i : IntervalIntegrable f volume 
     (castIntegral i).continuousOn_mul (by fun_prop)
   rw [p292_l37 (i.mul_continuousOn (by fun_prop)) (h w),Function.comp_apply,
     intervalIntegral.integral_of_le o,intervalIntegral.integral_of_le o,
-    ← MeasureTheory.integral_im ((intervalIntegrable_iff_integrableOn_Ioc_of_le o).mp k)]
+    show Complex.im = (RCLike.im : ℂ → ℝ) by rfl,← _root_.integral_im ((intervalIntegrable_iff_integrableOn_Ioc_of_le o).mp k)]
   simp [Complex.exp_im,mul_comm,MeasureTheory.integral_neg]
 end Transfer
 
@@ -154,7 +154,7 @@ theorem exercise_8_0_5_cells {a b : ℝ} {f g : ℝ → ℝ} (p : a < b)
     (∀ w : ℝ, CellValue (fun t => f t*sin (w*t)) a b (∫ t in a..b, f t*sin (w*t))) ∧
     Tendsto (fun w : ℝ => ∫ t in a..b, f t*sin (w*t)) atTop (𝓝 0) := by
   have e (w : ℝ) : EqOn (fun t => g t*sin (w*t)) (fun t => f t*sin (w*t)) (Ioo a b) :=
-    fun t j => by rw [i j]
+    fun t j => by dsimp only; rw [i j]
   refine ⟨fun w => punctureCell p (u.mul (by fun_prop)) (e w),?_⟩
   have h := exercise_8_0_5_corrected p.le (fun x => (g x:ℂ)) (castIntegral (u.intervalIntegrable ..))
   have m := ((Complex.continuous_im.tendsto _).comp h).neg
@@ -162,7 +162,7 @@ theorem exercise_8_0_5_cells {a b : ℝ} {f g : ℝ → ℝ} (p : a < b)
   apply m.congr'
   filter_upwards with w
   rw [← intervalIntegral.integral_congr_Ioo_of_le p.le (e w),Function.comp_apply,
-    ← intervalIntegral.intervalIntegral_im (Continuous.intervalIntegrable (by fun_prop) ..)]
+    show Complex.im = (RCLike.im : ℂ → ℝ) by rfl,← intervalIntegral.intervalIntegral_im (Continuous.intervalIntegrable (by fun_prop) ..)]
   simp [Complex.exp_im,mul_comm,intervalIntegral.integral_neg]
 
 theorem p308_l62_counterexample : (0:ℝ) ∈ Icc 0 0 ∧ U pulse (fun _ => 0) (Icc 0 0) := by

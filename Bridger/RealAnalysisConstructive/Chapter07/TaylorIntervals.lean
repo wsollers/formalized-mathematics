@@ -9,12 +9,13 @@ theorem exercise_7_4_4_a (x : ℝ) :
     let s := fun n => (-1:ℝ)^n*logWeight n x
     (Conv s ↔ x ∈ Ioc (-1) 1) ∧ (x ∈ Ioc (-1) 1 → SumTo s (log (1+x))) := by
   intro s
-  have E : s = fun n => -logWeight n (-x) := by ext n; simp [s,logWeight,neg_pow,pow_succ]; ring
+  have E : s = fun n => -logWeight n (-x) := by ext n; simp [s,logWeight,neg_pow x,pow_succ]; ring
   rw [E]
   constructor
   · rw [← exercise_7_3_7_d]
-    constructor <;> rintro ⟨z,h⟩ <;> exact ⟨-z,by simpa [SumTo,pref] using h.neg⟩
-  exact fun i => by simpa [SumTo,pref,sums] using example_7_3_32_logs.2 _ i
+    constructor <;> rintro ⟨z,h⟩ <;> refine ⟨-z,?_⟩ <;> change Tendsto (fun N => ∑ j ∈ Finset.range N, _) atTop _ <;> simpa [SumTo,pref] using (h.neg : Tendsto (fun N => -pref _ N) atTop (𝓝 (-z)))
+  intro i; change Tendsto (fun N => ∑ j ∈ Finset.range N, -logWeight j (-x)) atTop _
+  simpa [SumTo,pref,sums] using example_7_3_32_logs.2 _ i
 
 theorem exercise_7_4_4_b (x : ℝ) :
     let s := fun n : ℕ => x^(2*n+1)/(2*n+1:ℝ)
@@ -27,15 +28,16 @@ theorem exercise_7_4_4_b (x : ℝ) :
   have H : Conv (fun n => 2*|s n|) := by
     obtain ⟨z,w⟩ := k
     rcases le_total 0 x with q|q
-    · exact ⟨_,by simpa [s,abs_div,abs_pow,abs_of_nonneg q] using w.scale 2⟩
+    · exact ⟨_,by simpa [s,abs_div,abs_pow,abs_of_nonneg q,show ∀ n : ℕ, |2*(n:ℝ)+1| = 2*n+1 by intro; exact abs_of_nonneg (by positivity)] using w.scale 2⟩
     have E (n) : |s n| = -s n := abs_of_nonpos
-      (div_nonpos_of_nonpos_of_nonneg (by rw [pow_succ,pow_mul]; exact mul_nonpos_of_nonneg_of_nonpos
-        (pow_nonneg (sq_nonneg _) _) q) (by positivity))
+      (div_nonpos_of_nonpos_of_nonneg (by
+        rw [pow_succ,pow_mul]
+        exact mul_nonpos_of_nonneg_of_nonpos (pow_nonneg (sq_nonneg _) _) q) (by positivity))
     exact ⟨_,by simpa [E] using w.scale (-2)⟩
   apply theorem_3_3_17_1 _ H
   apply Eventually.of_forall; intro n
   simp [harm,s,abs_div,abs_pow]
-  field_simp; nlinarith [one_le_pow₀ p (n := 2*n+1),Nat.cast_nonneg (α := ℝ) n]
+  rw [abs_of_nonneg (by positivity : 0 ≤ (n:ℝ)+1),abs_of_nonneg (by positivity : 0 ≤ 2*(n:ℝ)+1)] <;> field_simp <;> nlinarith [one_le_pow₀ p (n := 2*n+1),Nat.cast_nonneg (α := ℝ) n]
 
 def tripleCoeff (n : ℕ) : ℝ := if (n+1)%3 = 0 then -2 else 1
 def tripleLog (x : ℝ) (n : ℕ) := tripleCoeff n*logWeight n x
@@ -60,7 +62,7 @@ lemma tripleConv (i : |x| ≤ 1) : Conv (tripleLog x) := by
       | succ n ih =>
         rw [Nat.mul_succ,step,step,step,ih]
         simp [tripleCoeff,show (3*n+1)%3 ≠ 0 by omega,show (3*n+1+1)%3 ≠ 0 by omega,
-          show (3*n+1+1+1)%3 = 0 by omega]
+          show (3*n+1+1+1)%3 = 0 by omega] <;> norm_num
     have B : boundedPrefixes tripleCoeff 2 := by
       intro k
       obtain ⟨n,w⟩ : ∃ n, k+1 = 3*n ∨ k+1 = 3*n+1 ∨ k+1 = 3*n+2 := ⟨(k+1)/3,by omega⟩
@@ -72,10 +74,10 @@ lemma tripleConv (i : |x| ≤ 1) : Conv (tripleLog x) := by
     have t : Lim (fun n => logWeight n y) 0 := squeeze_zero
       (fun _ => mul_nonneg (pow_nonneg p.1 _) (by unfold harm; positivity))
       (fun _ => mul_le_of_le_one_left (by unfold harm; positivity) (pow_le_one₀ p.1 p.2)) p133_l119.1
-    obtain ⟨z,k⟩ := theorem_3_3_38 (fun n => by unfold logWeight harm; positivity) d t B
-    exact ⟨z,by simpa [tripleLog,mul_comm] using k⟩
+    obtain ⟨z,k⟩ := theorem_3_3_38 (fun n => mul_nonneg (pow_nonneg p.1 _) (by unfold harm; positivity)) d t B
+    exact ⟨z,by rw [show tripleLog y = fun n => logWeight n y*tripleCoeff n by funext n; simp [tripleLog,mul_comm]]; exact k⟩
   rcases lt_or_eq_of_le (abs_le.mp i).2 with q|q
-    by_cases p : 0 ≤ x
+  · by_cases p : 0 ≤ x
     · exact H x ⟨p,q.le⟩
     have c := example_7_3_32_logs.1 x ⟨(abs_le.mp i).1,q⟩
     have d := example_7_3_32_logs.1 (x^3)
@@ -96,7 +98,7 @@ lemma tripleConv (i : |x| ≤ 1) : Conv (tripleLog x) := by
     have M : Tendsto m atTop atTop := tendsto_atTop_mono (fun n => show n/3 ≤ m n by unfold m; omega) J
     have U := L.comp J
     simp only [Function.comp_apply,← triplePrefix] at U
-    refine ⟨_,?_⟩
+    refine ⟨negLog x-negLog (x^3),?_⟩
     have F := (U.add ((t.comp M).abs)).add ((t.comp ((tendsto_add_atTop_nat 1).comp M)).abs)
     have G := (U.sub ((t.comp M).abs)).sub ((t.comp ((tendsto_add_atTop_nat 1).comp M)).abs)
     simp only [abs_zero,add_zero,sub_zero] at F G
@@ -108,8 +110,8 @@ lemma tripleConv (i : |x| ≤ 1) : Conv (tripleLog x) := by
       · nth_rw 1 [h]; rw [step,add_sub_cancel_left]; exact le_add_of_nonneg_right (abs_nonneg _)
       nth_rw 1 [h]; rw [step,step,add_assoc,add_sub_cancel_left]; exact abs_add_le _ _
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le G F
-      (fun n => by change pref _ (m n)-_-_ ≤ _; linarith [(abs_le.mp (V n)).1])
-      (fun n => by change _ ≤ pref _ (m n)+_+_; linarith [(abs_le.mp (V n)).2])
+      (fun n => by change pref _ (m n)-_-_ ≤ _; simp only [Function.comp_apply]; linarith [(abs_le.mp (V n)).1])
+      (fun n => by change _ ≤ pref _ (m n)+_+_; simp only [Function.comp_apply]; linarith [(abs_le.mp (V n)).2])
   exact H x ⟨by linarith,q.le⟩
 
 theorem exercise_7_4_4_c (x : ℝ) :
@@ -119,9 +121,8 @@ theorem exercise_7_4_4_c (x : ℝ) :
     obtain ⟨z,k⟩ := tripleConv p
     have t := tendsto_atTop_mono (fun n : ℕ => show n ≤ 3*n by omega) tendsto_id
     have h := example_7_3_32_logs.1 y ⟨(abs_le.mp p).1,q⟩
-    have l := example_7_3_32_logs.1 (y^3) ⟨by nlinarith [neg_le_abs (y^3),abs_pow y 3,
-      pow_le_one₀ (abs_nonneg _) p (n := 3)],by nlinarith [mul_pos (sub_pos.mpr q)
-      (show 0 < 1+y+y^2 by nlinarith [sq_nonneg (y+1/2)])]⟩
+    have l := example_7_3_32_logs.1 (y^3) ⟨by nlinarith [neg_le_abs (y^3),abs_pow y 3,pow_le_one₀ (abs_nonneg _) p (n := 3)],by
+        nlinarith [mul_pos (sub_pos.mpr q) (show 0 < 1+y+y^2 by nlinarith [sq_nonneg (y+1/2)])]⟩
     have W := tendsto_nhds_unique (k.comp t) (((h.comp t).sub l).congr fun n => (triplePrefix _ n).symm)
     rw [negLog,negLog,show 1-y^3 = (1-y)*(1+y+y^2) by ring,
       log_mul (by linarith) (by nlinarith [sq_nonneg (y+1/2)])] at W
@@ -147,7 +148,9 @@ theorem exercise_7_4_4_c (x : ℝ) :
     apply A.congr; intro n; unfold pref; rw [Finset.sum_mul]
     apply Finset.sum_congr rfl; intro n _; simp [tripleLog,terms,term,logWeight,pow_succ]; ring
   have C : ContinuousAt (fun y : ℝ => log (1+y+y^2)) 1 := by fun_prop (disch := norm_num)
-  rw [← tendsto_nhds_unique H (C.continuousWithinAt (s := Iio 1)),mul_one]; exact h
+  have e := tendsto_nhds_unique H (C.continuousWithinAt (s := Iio 1))
+  change z*1 = log (1+1+(1:ℝ)^2) at e
+  rwa [← e,mul_one]
 
 theorem exercise_7_4_4_d (x : ℝ) :
     let s := fun n => (3:ℝ)^(n+1)-2^(n+1)
@@ -160,11 +163,18 @@ theorem exercise_7_4_4_d (x : ℝ) :
     convert proposition_3_3_3 (corollary_3_3_9 3 a) (corollary_3_3_9 2 b) 1 (-1) using 1
     · ext n; simp [terms,term,s,mul_pow,pow_succ]; ring
     rw [show 1-5*x+6*x^2 = (1-3*x)*(1-2*x) by ring]
-    field_simp [sub_ne_zero.mpr (abs_lt.mp a).2.ne',sub_ne_zero.mpr (abs_lt.mp b).2.ne']; ring
+    have d : 1-3*x ≠ 0 := sub_ne_zero.mpr (abs_lt.mp a).2.ne'
+    have e : 1-2*x ≠ 0 := sub_ne_zero.mpr (abs_lt.mp b).2.ne'
+    change 1/((1-3*x)*(1-2*x)) = 1*(3/(1-3*x))+(-1)*(2/(1-2*x))
+    rw [div_eq_iff (mul_ne_zero d e)]
+    calc
+      _ = 3*(1-2*x)-2*(1-3*x) := by ring
+      _ = _ := by field_simp [d,e] <;> ring
   refine ⟨⟨fun k => lt_of_not_ge fun i => ?_,fun i => ⟨_,A i⟩⟩,A⟩
   apply growTerm _ (proposition_3_3_13 k).1
   apply Eventually.of_forall; intro n
-  have P : (2:ℝ)^(n+1) ≤ 2*3^n := by rw [pow_succ',mul_comm]; gcongr; norm_num
+  have P : (2:ℝ)^(n+1) ≤ 2*3^n := by
+    rw [pow_succ']; exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) (by norm_num) n) (by norm_num)
   rw [terms,term,abs_mul,abs_pow]
   calc
     _ ≤ (3*|x|)^n := one_le_pow₀ (by linarith)
@@ -172,10 +182,10 @@ theorem exercise_7_4_4_d (x : ℝ) :
 
 def facCoeffs (a : ℝ) (n : ℕ) := exp a/(n.factorial:ℝ)
 lemma expRep (a : ℝ) : Rep (facCoeffs a) (fun y => exp (a+y)) (Ioo (-1) 1) := by
-  intro y _
+  intro y _; unfold definition_7_3_5
   convert (exercise_7_4_5_hint y).1.scale (exp a) using 1
   · ext; unfold terms term facCoeffs; ring
-  rw [exp_add]
+  exact exp_add _ _
 
 lemma quotientRep (a r : ℝ) (p : |r| = 1) (x : ℝ) :
     let s := cauchyProduct (facCoeffs a) (fun k => r^k)
@@ -184,10 +194,11 @@ lemma quotientRep (a r : ℝ) (p : |r| = 1) (x : ℝ) :
   intro s
   have G : Rep (fun k => r^k) (fun y => 1/(1-r*y)) (Ioo (-1) 1) := by
     intro y i
+    change SumTo (fun n : ℕ => r^n*y^n) _
     simpa [terms,term,mul_pow] using corollary_3_3_9 1
       (show |r*y| < 1 by rw [abs_mul,p,one_mul]; exact abs_lt.mpr i)
   have A (i : |x| < 1) : SumTo (terms s x) (exp (a+x)/(1-r*x)) := by
-    simpa [s,mul_one_div] using (theorem_7_3_30_1 (expRep a) G).2.2 x (by simpa using abs_lt.mp i)
+    simpa [definition_7_3_5,s,div_eq_mul_inv] using (theorem_7_3_30_1 (expRep a) G).2.2 x (by simpa using abs_lt.mp i)
   have Z : ¬Lim s 0 := by
     intro h
     have V : Lim (fun n => s n*r^n) 0 := by

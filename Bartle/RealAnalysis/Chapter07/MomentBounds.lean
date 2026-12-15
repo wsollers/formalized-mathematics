@@ -55,13 +55,13 @@ theorem eliminate (H : w.Data f P L) (n : ℕ) :
   have A (x : ℝ) (i : x ∈ Icc (0:ℝ) 1) :
       HasDerivAt F (w.b n*w.term f n x-w.a n*w.term f (n-1) x-w.c n*w.term f (n+1) x) x := by
     have U : x^(w.p-1)*x = x^w.p := by rw [← pow_succ,Nat.sub_add_cancel H.degree]
-    convert (H.slope x i).mul (((hasDerivAt_pow w.p x).const_sub 1).pow n) using 1
+    convert (H.slope x i).mul (((hasDerivAt_pow w.p x).const_sub 1).pow n) using 1 <;> try rfl
     rw [H.flux x i]
     cases n with
     | zero => simp [term,b,a,c]; ring
     | succ n =>
       simp only [term,b,a,c,Nat.succ_sub_one,Nat.succ_eq_add_one,Int.cast_add,Int.cast_mul,
-        Int.cast_natCast,Int.cast_one,Int.cast_ofNat,Nat.cast_add,Nat.cast_one,pow_succ]
+        Int.cast_natCast,Int.cast_one,Int.cast_ofNat,Nat.cast_add,Nat.cast_one,pow_succ,Pi.mul_apply,Pi.pow_apply]
       linear_combination ((n:ℝ)+1)*w.p*(1+w.k*x^w.p)*f x*(1-x^w.p)^n*U
   have C := theorem_7_3_1 (F := F) zero_lt_one finite_empty
     (fun x i => (A x i).continuousAt.continuousWithinAt)
@@ -89,7 +89,9 @@ theorem invariant (H : w.Data f P L) (n : ℕ) :
     h.X*J f 0 1-h.Y*P 1 = h.Z*w.M f n ∧
     h.U*J f 0 1-h.V*P 1 = h.Z*w.M f (n-1) := by
   induction n with
-  | zero => simp [row,M,term]
+  | zero =>
+    have e : w.term f 0 = f := by funext x; simp [term]
+    simp [row,M,e]
   | succ n ih =>
     dsimp only [row,Nat.succ_sub_one] at ⊢
     have E := eliminate H n

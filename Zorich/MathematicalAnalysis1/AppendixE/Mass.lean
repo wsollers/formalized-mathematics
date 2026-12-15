@@ -35,7 +35,7 @@ theorem p598_l20 {F : ℝ → ℝ} (h : ¬ ContinuousOn F (Icc a b)) :
     ¬ ∃ p, Proper p a b ∧ ∀ x ∈ Icc a b, (∫ t in a..x, p t) = F x - F a := by
   have d : ¬ ContinuousOn (fun x => F x - F a) (Icc a b) := by
     intro k
-    exact h (by simpa using k.add (continuousOn_const (c := F a)))
+    exact h (by simpa [Pi.add_def] using k.add (continuousOn_const (c := F a)))
   refine ⟨d, ?_⟩
   rintro ⟨p,hp,e⟩
   exact d ((lemma_6_2_3 hp).congr fun x hx => (e x hx).symm)
@@ -78,7 +78,7 @@ theorem p598_l29 :
       refine ⟨by simpa using (tendsto_nhdsWithin_of_tendsto_nhds
         (show Tendsto (fun r : ℝ => 2*r) (𝓝 0) (𝓝 (2*0)) from
           tendsto_const_nhds.mul tendsto_id) (s := Ioi 0)), ?_⟩
-      filter_upwards [self_mem_nhdsWithin] with r hr using mul_pos two_pos hr
+      filter_upwards [self_mem_nhdsWithin] with r hr using mul_pos two_pos (mem_Ioi.mp hr)
     apply (tendsto_inv_nhdsGT_zero.comp h).congr'
     filter_upwards [self_mem_nhdsWithin] with r hr
     have u : 0 < r := hr

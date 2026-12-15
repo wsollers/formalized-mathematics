@@ -19,13 +19,14 @@ theorem p542_l11 (g : E → V) (x : E) (h : DifferentiableAt ℝ g x) :
 
 -- 542:45-58 The derivative of y² at zero and at one give different linear terms at displacement one.
 theorem p542_l45_obstruction : deriv (fun y : ℝ => y^2) 0 * 1 ≠ deriv (fun y : ℝ => y^2) 1 * 1 := by
-  rw [((hasDerivAt_id' (0:ℝ)).pow 2).deriv,((hasDerivAt_id' (1:ℝ)).pow 2).deriv];norm_num
+  have e (t : ℝ) : deriv (fun y : ℝ => y^2) t = 2*t := by simpa using ((hasDerivAt_id' t).pow 2).deriv
+  norm_num [e]
 
 -- 542:45-58 Both graph partials are evaluated at the fixed base point.
 abbrev p542_l45_corrected := @p493_l20
 
 -- 542:61-74 Restrict the inverse chart differential to the horizontal k-plane; injectivity is preserved.
-theorem p542_l61 (L : E × V ≃L[ℝ] E × V) : Function.Injective (fun t : E => L (t,0)) :=
+theorem p542_l61 (L : (E × V) ≃L[ℝ] (E × V)) : Function.Injective (fun t : E => L (t,0)) :=
   fun _ _ e => congrArg Prod.fst (L.injective e)
 
 -- 543:4-8 For a regular parameter chart at zero the tangent plane is the base point translated by the derivative range.
@@ -36,6 +37,7 @@ theorem p543_l09 (g : Point k → Point n) (z : Point n) : z ∈ definition_8_7_
     ∃ v : Point k, z-g 0 = ∑ i, v i • fderiv ℝ g 0 (p447_l32 i) := by
   have e (v : Point k) : fderiv ℝ g 0 v = ∑ i, v i • fderiv ℝ g 0 (p447_l32 i) := by
     conv_lhs => rw [← p447_l39 v,map_sum]; simp
+    simp [p447_l32]
   constructor
   · rintro ⟨v,h⟩; exact ⟨v,h.symm.trans (e v)⟩
   · rintro ⟨v,h⟩; exact ⟨v,(e v).trans h.symm⟩
@@ -53,7 +55,8 @@ theorem p544_l04 (A : E →L[ℝ] V) (u : E) (v : V) : (u,v) ∈ ((ContinuousLin
 theorem p544_l16 (F : E × V → V) (q : E × V) (i : (dy F q).IsInvertible) (v : E × V) :
     fderiv ℝ F q v=0 ↔ v.2= (-(dy F q).inverse ∘L dx F q) v.1 := by
   have e : fderiv ℝ F q v = dx F q v.1+dy F q v.2 := by simp [dx,dy,← map_add]
-  rw [e,ContinuousLinearMap.comp_apply,ContinuousLinearMap.neg_apply,eq_neg_comm,i.inverse_apply_eq,map_neg,eq_neg_iff_add_eq_zero]
+  rw [e]; change _ ↔ v.2 = -((dy F q).inverse (dx F q v.1)); conv_rhs => rw [← map_neg,eq_comm,i.inverse_apply_eq,eq_comm,eq_neg_iff_add_eq_zero]
+  rw [add_comm]
 
 -- 544:35-79 The displacement space for n−k independent rows in n coordinates has dimension k.
 theorem p544_l35 (A : Point n →L[ℝ] Point m) (h : A.range=⊤) (d : n=m+k) : finrank ℝ A.ker=k := by
@@ -95,7 +98,7 @@ theorem p545_l33 (F : E → V) (x v : E) (c : ContDiffAt ℝ 1 F x) (r : (fderiv
   have a : HasDerivAt (fun t : ℝ => t • w) w 0 := by simpa using (hasDerivAt_id' (0:ℝ)).smul_const w
   have b : HasFDerivAt g D.ker.subtypeL ((0:ℝ) • w) := by rw [zero_smul]; exact (d.to_implicitFunction r).hasFDerivAt
   have e : Tendsto (fun t : ℝ => (F x,t • w)) (𝓝 0) (𝓝 (F x,(0:D.ker))) := tendsto_const_nhds.prodMk_nhds (by simpa using a.continuousAt.tendsto)
-  exact ⟨fun t => g (t • w),by simp [g,D],b.comp_hasDerivAt 0 a,e.eventually (d.map_implicitFunction_eq r)⟩
+  exact ⟨fun t => g (t • w),by simp [g,D],by simpa [Function.comp_def,w] using b.comp_hasDerivAt 0 a,e.eventually (d.map_implicitFunction_eq r)⟩
 
 -- 546:35-40 For the graph v=2u, the dependent velocity differs from the free velocity even at the origin.
 theorem p546_l39_obstruction : (∀ t : ℝ, 2*t-2*t=0) ∧ HasDerivAt (fun t : ℝ => t) 1 0 ∧

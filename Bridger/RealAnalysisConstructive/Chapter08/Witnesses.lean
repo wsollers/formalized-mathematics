@@ -44,7 +44,7 @@ theorem proposition_8_2_16_cells (f : CF) (k : ℤ) (z : ℂ) :
     p297_l03 f k z ↔ ∃ w, definition_8_2_8 (fun t => f t*conj (E k t)) (-π) π w ∧
       z = w/(2*π:ℂ) := by
   have e (t : ℝ) : E (-k) t = conj (E k t) := by
-    simp [E,corollary_8_2_4,neg_mul]
+    simp only [E,Int.cast_neg,neg_mul,corollary_8_2_4,Real.cos_neg,Real.sin_neg,Complex.ofReal_neg,map_add,map_mul,Complex.conj_ofReal,Complex.conj_I]; ring
   simp only [p297_l03,e]
 theorem p297_l42_cells {n : ℕ} {u v : ℝ}
     (h : RiemannValue (fun t => f t*C n t) (-π) π u)
@@ -53,9 +53,16 @@ theorem p297_l42_cells {n : ℕ} {u v : ℝ}
     p297_l03 (liftR f) (-(n:ℤ)) ((↑(u/π)+↑(v/π)*Complex.I)/2) := by
   refine ⟨⟨(u:ℂ)-v*Complex.I,?_,by push_cast; ring⟩,
     ⟨(u:ℂ)+v*Complex.I,?_,by push_cast; ring⟩⟩
-  · simpa [definition_8_2_8,Function.comp_def,liftR,E,corollary_8_2_4,C,S,neg_mul]
+  · simpa only [definition_8_2_8,Function.comp_def,liftR,E,Int.cast_neg,Int.cast_natCast,
+      neg_mul,corollary_8_2_4,Real.cos_neg,Real.sin_neg,Complex.ofReal_neg,Complex.mul_re,
+      Complex.mul_im,Complex.add_re,Complex.add_im,Complex.sub_re,Complex.sub_im,
+      Complex.neg_re,Complex.neg_im,Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,
+      mul_one,mul_zero,zero_mul,zero_add,add_zero,sub_zero,zero_sub,neg_zero,mul_neg,C,S]
       using And.intro h (negWitness j)
-  simpa [definition_8_2_8,Function.comp_def,liftR,E,corollary_8_2_4,C,S] using And.intro h j
+  simpa only [definition_8_2_8,Function.comp_def,liftR,E,neg_neg,Int.cast_natCast,
+    corollary_8_2_4,Complex.mul_re,Complex.mul_im,Complex.add_re,Complex.add_im,
+    Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,mul_one,mul_zero,zero_mul,
+    zero_add,add_zero,sub_zero,C,S] using And.intro h j
 theorem proposition_8_2_11_cells {n : ℕ} {u v : ℝ}
     (h : RiemannValue (fun t => f t*C n t) (-π) π u)
     (j : RiemannValue (fun t => f t*S n t) (-π) π v) :
@@ -64,7 +71,7 @@ theorem proposition_8_2_11_cells {n : ℕ} {u v : ℝ}
   obtain ⟨l,r⟩ := p297_l42_cells h j
   refine ⟨_,_,l,r,fun x => ?_⟩
   simp only [E,Int.cast_neg,Int.cast_natCast,neg_mul,corollary_8_2_4,cos_neg,sin_neg,C,S]
-  push_cast; ring_nf; simp [Complex.I_sq]; ring
+  push_cast; ring_nf; simp [Complex.I_sq] <;> ring
 
 abbrev WitnessedCoefficient := @p297_l03
 abbrev PairedCellValues := @p297_l42_cells

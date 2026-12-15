@@ -13,8 +13,8 @@ theorem bellResidual (x : ℝ) (i : x ∈ Icc (0:ℝ) 1) :
   let D : Jet := fun k y => (-1:ℝ)^k*exp (-y)
   have A : SmoothSegment D 11 0 1 := by
     refine ⟨fun k _ => by unfold D; fun_prop,fun k _ y _ => ?_⟩
-    convert ((hasDerivAt_id' y).neg.exp.const_mul ((-1:ℝ)^k)) using 1
-    unfold D; rw [pow_succ]; ring
+    convert ((hasDerivAt_id' y).neg.exp.const_mul ((-1:ℝ)^k)) using 1 <;> try rfl
+    unfold D; simp only [pow_succ,Pi.neg_apply]; ring
   have b : approxBell x = 4*p196_l21 D 11 0 (x^2) := by
     unfold approxBell series p196_l21
     rw [mul_sum]; apply sum_congr rfl
@@ -23,7 +23,7 @@ theorem bellResidual (x : ℝ) (i : x ∈ Icc (0:ℝ) 1) :
   rw [b]
   have U := pow_le_one₀ i.1 i.2 (n := 2)
   rcases (sq_nonneg x).eq_or_lt with e|p
-  · simp [scaledBell,bell,← e,evalCenter,D]
+  · norm_num [scaledBell,bell,← e,evalCenter,D]
   obtain ⟨c,j,h⟩ := theorem_6_4_1_corrected A (by norm_num) ⟨p.le,U⟩ p.ne
   rw [uIoo_of_lt p] at j
   have B := mul_le_one₀ (exp_le_one_iff.mpr (neg_nonpos.mpr j.1.le))
@@ -52,7 +52,7 @@ theorem perturbation (m : ℕ) (p : 0 < m) :
       apply mul_le_mul_of_nonneg_left _ P
       rw [div_le_iff₀ (by norm_num),abs_le]
       unfold u v at *; constructor <;> linarith [B.1,B.2,C.1,C.2,E.1,E.2]
-    _ = _ := by rw [sum_const,card_range,nsmul_eq_mul]; unfold pitch; field_simp
+    _ = _ := by rw [sum_const,card_range,nsmul_eq_mul]; unfold pitch; field_simp <;> ring
 
 set_option maxHeartbeats 4000000 in
 theorem p236_l55 :

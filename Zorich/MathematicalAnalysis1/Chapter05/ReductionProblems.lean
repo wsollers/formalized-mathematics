@@ -38,12 +38,12 @@ theorem exercise_5_7_1_d (h : x ≠ -1) :
     HasDerivAt (fun t => 1/(t+1)-1/(t+1)^2+(t-1)/(2*(t^2+1)))
       (numerator17 x/denominator17 x-(1/(x+1)+(x-1/2)/(x^2+1))) x := by
   have d := hasDerivAt_id' x
-  have r : x+1 ≠ 0 := by linarith
+  have r : x+1 ≠ 0 := by intro e; apply h; linarith
   have o := hasDerivAt_const x (1:ℝ)
-  convert ((o.div (d.add_const 1) r).sub (o.div ((d.add_const 1).pow 2)
+  convert! ((o.div (d.add_const 1) r).sub (o.div ((d.add_const 1).pow 2)
     (pow_ne_zero 2 r))).add ((d.sub_const 1).div (((d.pow 2).add_const 1).const_mul 2)
-    (by positivity)) using 1
-  rw [(example_5_5_17_corrected x h).2]; norm_num; field_simp; ring
+    (by change 2*(x^2+1) ≠ 0; positivity)) using 1
+  rw [(example_5_5_17_corrected x h).2]; norm_num; field_simp <;> ring
 
 -- 346:47-54 exercise EvenNumeratorExtraction | Even/odd grouping P=A+uB, Q=C+uD, where A,…,D depend only on u² and v. Symmetrize away from both poles.
 theorem exercise_5_7_2_a (p : C+u*D ≠ 0) (q : C-u*D ≠ 0)
@@ -108,8 +108,11 @@ theorem exercise_5_7_4_a (m n p : ℚ) (a b : ℝ) (hx : 0 < x) (h : n ≠ 0) :
   have l : (n:ℝ) ≠ 0 := by exact_mod_cast h
   rw [← rpow_mul hx.le]; push_cast
   have e : x^((n:ℝ)*(((m:ℝ)+1)/n-1))*x^((n:ℝ)-1) = x^(m:ℝ) := by
-    rw [← rpow_add hx]; congr 1; field_simp; ring
-  field_simp; linear_combination -(a+b*x^(n:ℝ))^(p:ℝ)*e
+    rw [← rpow_add hx]; congr 1; field_simp <;> ring
+  rw [← e]
+  generalize x^((n:ℝ)*(((m:ℝ)+1)/n-1)) = u
+  generalize x^((n:ℝ)-1) = v
+  field_simp <;> ring
 
 -- 347:53-56 open exercise exercise_5_7_4_b | Chebyshev sufficiency: clear rational exponents by roots of t, a+bt or (a+bt)/t respectively when p, q or p+q is integral; necessity requires nondegenerate data.
 -- 347:53-56 counterexample DegenerateBinomial | For a=1,b=0,p=q=1/3 none of the three numbers is integral but the primitive is a power.
@@ -147,7 +150,7 @@ theorem exercise_5_7_5_c_obstruction (P : ℝ → ℝ) :
 -- 348:4-9 correction QuarticDenominator | Multiply the two transformed quadratic numerators over the fourth power.
 theorem exercise_5_7_5_c_corrected (p q r s z w : ℝ) (h : w ≠ 0) :
     ((z/w)^2+p*(z/w)+q)*((z/w)^2+r*(z/w)+s) =
-    ((z^2+p*z*w+q*w^2)*(z^2+r*z*w+s*w^2))/w^4 := by field_simp; ring
+    ((z^2+p*z*w+q*w^2)*(z^2+r*z*w+s*w^2))/w^4 := by field_simp <;> ring
 
 -- 348:10-22 open exercise exercise_5_7_5_d | Produce a nondegenerate real Möbius chart with even factored quartic under the radical, separating repeated roots and zero constant terms.
 -- 348:23-26 exercise RadicalConjugation | After grouping even and odd powers of √y, multiply by the conjugate, off the conjugate poles.
@@ -158,19 +161,20 @@ theorem exercise_5_7_5_e (p : 0 < y) (q : C^2-y*D^2 ≠ 0) :
     rw [← sq_sub_sq,mul_pow,sq_sqrt p.le]
   have k := left_ne_zero_of_mul (show (C+√y*D)*(C-√y*D) ≠ 0 by rwa [e])
   have u := sqrt_pos.mpr p
-  field_simp; ring_nf; rw [sq_sqrt p.le]; ring
+  field_simp [q,k,u.ne']; ring_nf; rw [sq_sqrt p.le]; field_simp [show -(y*D^2)+C^2 ≠ 0 by intro e; apply q; linarith]; ring
 
 -- 348:27-28 exercise EvenOddSplit | Addition, reflection and scalar multiplication preserve rationality.
 theorem exercise_5_7_5_f (R : ℝ → ℝ) :
     let E := fun x => (R x+R (-x))/2
     let O := fun x => (R x-R (-x))/2
     Function.Even E ∧ Function.Odd O ∧ ∀ x, R x = E x+O x := by
-  dsimp; refine ⟨fun x => ?_,fun x => ?_,fun x => ?_⟩ <;> simp only [neg_neg] <;> ring
+  dsimp only; refine ⟨fun x => ?_,fun x => ?_,fun x => ?_⟩ <;> try simp only [neg_neg]
+  all_goals ring
 
 -- 348:29-30 exercise RationalParity | Paired extraction after multiplication by the conjugate, before cancellation of removable factors.
 theorem exercise_5_7_5_g (p : C+u*D ≠ 0) (q : C-u*D ≠ 0) :
     (A+u*B)/(C+u*D) = (A*C-u^2*B*D)/(C^2-u^2*D^2)+u*((B*C-A*D)/(C^2-u^2*D^2)) := by
-  rw [show C^2-u^2*D^2 = (C+u*D)*(C-u*D) by ring]; field_simp; ring
+  rw [show C^2-u^2*D^2 = (C+u*D)*(C-u*D) by ring]; field_simp <;> ring
 
 -- 348:31-36 exercise RadicalParity | Apply the parity split to the remaining rational numerator of 1/√y.
 theorem exercise_5_7_5_h (p : C+x*D ≠ 0) (q : C-x*D ≠ 0) (r y : ℝ) :
@@ -191,7 +195,7 @@ def ellipticPoly (k x : ℝ) := (1-x^2)*(1-k^2*x^2)
 theorem kernelRate (p : 0 < ellipticPoly k x) :
     HasDerivAt (p345_l05 k) (x*(2*k^2*x^2-(1+k^2))/p345_l05 k x) x := by
   have d := hasDerivAt_pow 2 x
-  convert ((d.const_sub 1).mul ((d.const_mul (k^2)).const_sub 1)).sqrt p.ne' using 1
+  convert! ((d.const_sub 1).mul ((d.const_mul (k^2)).const_sub 1)).sqrt p.ne' using 1
   unfold p345_l05; norm_num; ring
 
 -- 348:66-71 exercise EllipticPowerRecurrence | Differentiate x^(2n+1) times the radical; solve for degree 2n+4 when 0<k<1.
@@ -200,9 +204,9 @@ theorem exercise_5_7_5_k_power (n : ℕ) (p : 0 < ellipticPoly k x) :
       (x^(2*n)*((2*n+1:ℝ)-(2*n+2:ℝ)*(1+k^2)*x^2+(2*n+3:ℝ)*k^2*x^4)/p345_l05 k x) x := by
   have e : 0 < p345_l05 k x := sqrt_pos.mpr p
   have s : p345_l05 k x^2 = (1-x^2)*(1-k^2*x^2) := sq_sqrt p.le
-  convert (hasDerivAt_pow (2*n+1) x).mul (kernelRate p) using 1
+  convert! (hasDerivAt_pow (2*n+1) x).mul (kernelRate p) using 1
   simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_mul,Nat.cast_one,Nat.cast_ofNat,pow_succ x (2*n)]
-  field_simp; ring_nf; rw [s]; ring
+  field_simp <;> ring_nf; rw [s]; ring
 
 -- 348:72-77 exercise EllipticPoleRecurrence | Differentiate x√P/(x²−a)^m. The numerator at x²=a is −2maP, so nonbranch poles lower by one.
 theorem exercise_5_7_5_k_pole (m : ℕ) (p : 0 < ellipticPoly k x) (q : x^2-a ≠ 0) :
@@ -211,9 +215,9 @@ theorem exercise_5_7_5_k_pole (m : ℕ) (p : 0 < ellipticPoly k x) (q : x^2-a �
         ((x^2-a)^(m+1)*p345_l05 k x)) x := by
   have e : 0 < p345_l05 k x := sqrt_pos.mpr p
   have s : p345_l05 k x^2 = ellipticPoly k x := sq_sqrt p.le
-  convert ((hasDerivAt_id' x).mul (kernelRate p)).div
+  convert! ((hasDerivAt_id' x).mul (kernelRate p)).div
     (((hasDerivAt_pow 2 x).sub_const a).pow m) (pow_ne_zero m q) using 1
-  cases m <;> simp only [Nat.cast_zero,Nat.cast_succ,Nat.add_sub_cancel,pow_zero,pow_succ] <;>
+  cases m <;> simp only [Pi.pow_apply,Pi.mul_apply,Pi.one_apply,Nat.cast_zero,Nat.cast_succ,Nat.add_sub_cancel,pow_zero,pow_succ] <;>
     field_simp <;> ring_nf <;> rw [s] <;> ring
 
 -- 348:66-77 open claim p348_l66 | Finish the lowering for a=0,1,1/k² where the usual highest pole coefficient vanishes.
@@ -225,7 +229,8 @@ theorem exercise_5_7_5_m (h : cos x ≠ 0) :
   rw [sin_two_mul,tan_eq_sin_div_cos]
   field_simp
   ring_nf; norm_num [sq_sqrt]
-  linear_combination 3*√3*sin x^2*(sin x^2+cos x^2+1)*(sin_sq_add_cos_sq x)
+  rw [show √(3:ℝ)^3 = 3*√3 by rw [pow_succ, sq_sqrt (by norm_num)]]
+  linear_combination 12*√3*sin x^2*(sin x^2+cos x^2+1)*(sin_sq_add_cos_sq x)
 
 -- 348:94-100 exercise TrigonometricLegendreCharts | Respectively sin x=sin φ/√2 and cos(x/2)=cos(α/2) sin φ, with signs fixed on each branch.
 theorem exercise_5_7_5_n (x α φ : ℝ) :

@@ -22,7 +22,7 @@ theorem p537_l21 (f : E → E × V) (x : E) (c : ContDiffAt ℝ 1 f x) (d : (fde
   obtain ⟨A,B,i,hx,hy,t,⟨o,b,u,v,l,r,_,k⟩,_⟩ := theorem_8_6_1 (c.eventually (by simp)) c.fst one_ne_zero d
   refine ⟨A,B,Prod.snd ∘ f ∘ i,o.mem_nhds hx,b.mem_nhds hy,?_,?_,?_⟩
   · intro y a z q e; exact (l a).symm.trans ((congrArg (i ∘ Prod.fst) e).trans (l q))
-  · exact (show ContDiffOn ℝ 1 f A from fun y hy => (t hy).contDiffWithinAt).snd.comp k v
+  · exact (show ContDiffOn ℝ 1 f A from fun y hy => (show ContDiffAt ℝ 1 f y from t hy).contDiffWithinAt).snd.comp k v
   · ext z; constructor
     · rintro ⟨y,a,rfl⟩; exact ⟨u a,by simp [show i (f y).1=y from l a]⟩
     · rintro ⟨j,w⟩; exact ⟨i z.1,v j,Prod.ext (r j) w.symm⟩
@@ -32,7 +32,7 @@ theorem figure_8_9 : let c := fun t : ℝ => (t^2-1,t*(t^2-1))
     c (-1)=c 1 ∧ ∀ t, HasDerivAt c (2*t,3*t^2-1) t ∧ (2*t,3*t^2-1) ≠ (0:ℝ × ℝ) := by
   intro c; refine ⟨by norm_num [c],fun t => ⟨?_,?_⟩⟩
   · have d := ((hasDerivAt_id' t).pow 2).sub_const 1
-    convert d.prodMk ((hasDerivAt_id' t).mul d) using 1; ext <;> ring
+    convert! d.prodMk ((hasDerivAt_id' t).mul d) using 1 <;> ext <;> simp [c,Pi.pow_apply] <;> ring
   · intro h; have a := congrArg Prod.fst h; have b := congrArg Prod.snd h; dsimp at a b; nlinarith
 
 def cube (n : ℕ) := {u : Point n | ∀ i, |u i| < 1}
@@ -64,7 +64,7 @@ theorem p539_l08_corrected (x a r : ℝ) (h : 0<r) : |(x-a)/r|<1 ↔ |x-a|<r := 
 
 -- 539:8-15 Shrink the target around the chosen point and rescale after translating along the slice.
 theorem p539_l14 {S : Set (Point n)} {l : ℕ∞ω} (dim : k≤n)
-    (h : ∀ x ∈ S, ∃ U V φ i, x∈U ∧ definition_8_6_1 l U V φ i ∧ ∀ y∈U, y∈S ↔ slice k (φ y)) :
+    (h : ∀ x ∈ S, ∃ (U V : Set (Point n)) (φ i : Point n → Point n), x∈U ∧ definition_8_6_1 l U V φ i ∧ ∀ y∈U, y∈S ↔ slice k (φ y)) :
     definition_8_7_1 l k S := by
   refine ⟨dim,fun x hx => ?_⟩
   obtain ⟨U,V,φ,i,z,⟨a,b,f,g,left,right,c,d⟩,e⟩ := h x hx
@@ -74,7 +74,8 @@ theorem p539_l14 {S : Set (Point n)} {l : ℕ∞ω} (dim : k≤n)
   let F := fun y => r⁻¹ • (φ y-φ x)
   let G := fun y => φ x+r • y
   let W := U ∩ F ⁻¹' cube n
-  have fc : ContDiffOn ℝ l F U := contDiffOn_const.smul (c.sub contDiffOn_const)
+  have fc : ContDiffOn ℝ l F U := by
+    unfold F; exact (contDiffOn_const (c := r⁻¹)).smul (c.sub (contDiffOn_const (c := φ x)))
   have gc : ContDiff ℝ l G := by unfold G;fun_prop
   have o : IsOpen (cube n) := by unfold cube; simp only [setOf_forall]; exact isOpen_iInter_of_finite fun j => isOpen_lt (by fun_prop) continuous_const
   have inV : MapsTo G (cube n) V := by
@@ -121,7 +122,7 @@ theorem example_8_7_2 (k : ℕ) (h : k≤n) : definition_8_7_1 ∞ k {x : Point 
     exact ⟨o.preimage (by fun_prop),o,fun _ h => h,fun z h => by simpa [U] using h,fun _ _ => by simp,
       fun _ _ => by simp,by fun_prop,by fun_prop⟩
   refine ⟨U,_,_,by simp [U,cube],d,(figure_8_10 d).mpr fun y _ => ?_⟩
-  change slice k y ↔ slice k (y-x); simp [slice,show ∀ j : Fin n, k ≤ j.val → x j=0 from hx]
+  change slice k y ↔ slice k (y-x); constructor <;> intro H j hj <;> simpa [hx j hj] using H j hj
 
 -- 539:25-540:14 After pivoting, (u,v)↦(u,Au+Bv) straightens the kernel, with explicit inverse via B⁻¹.
 theorem example_8_7_3 (A : E →L[ℝ] V) (B : V ≃L[ℝ] V) : let φ := fun z : E × V => (z.1,A z.1+B z.2)
@@ -150,11 +151,11 @@ theorem example_8_7_7 (F : ℝ × ℝ → ℝ) (d : DifferentiableAt ℝ F (0,0)
   let L := fderiv ℝ F (0,0)
   have a (v : ℝ × ℝ) (h : v.1^2=v.2^2) : L v=0 := by
     have c : HasDerivAt (fun t : ℝ => t • v) v 0 := by simpa using (hasDerivAt_id' (0:ℝ)).smul_const v
-    have r := (show HasFDerivAt F L ((0:ℝ) • v) by simpa [L] using d.hasFDerivAt).comp_hasDerivAt 0 c
+    have r := (show HasFDerivAt F L ((0:ℝ) • v) by rw [zero_smul]; exact d.hasFDerivAt).comp_hasDerivAt 0 c
     apply r.unique ((hasDerivAt_const (0:ℝ) (0:ℝ)).congr_of_eventuallyEq ?_)
-    filter_upwards [c.continuousAt.eventually (by simpa using e : ∀ᶠ z in 𝓝 ((0:ℝ) • v), z.1^2-z.2^2=0 → F z=0)] with t ht
+    filter_upwards [c.continuousAt.eventually (by rw [zero_smul]; exact e : ∀ᶠ z in 𝓝 ((0:ℝ) • v), z.1^2-z.2^2=0 → F z=0)] with t ht
     apply ht; simp [mul_pow,h]
-  ext z; have k := a (1,1) rfl; have l := a (1,-1) (by norm_num)
+  apply ContinuousLinearMap.ext; intro z; have k := a (1,1) rfl; have l := a (1,-1) (by norm_num)
   have j : z=((z.1+z.2)/2) • ((1,1):ℝ × ℝ)+((z.1-z.2)/2) • ((1,-1):ℝ × ℝ) := by ext <;> simp <;> ring
   change L z=0; rw [j,map_add,map_smul,map_smul,k,l];simp
 

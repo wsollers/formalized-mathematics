@@ -162,7 +162,7 @@ private lemma Chain.partition (h : Chain f a b v) : RiemannValue f a b v := by
 private lemma mirrorUC (h : UC f (Icc (-b) (-a))) (e : ∀ x ∈ Icc a b, g x = f (-x)) :
     UC g (Icc a b) :=
   contUC (((ucCont h).comp continuous_neg.continuousOn
-    (fun _ i => ⟨neg_le_neg i.2,neg_le_neg i.1⟩)).congr (fun x i => (e x i).symm))
+    (fun _ i => ⟨neg_le_neg i.2,neg_le_neg i.1⟩)).congr (fun x i => e x i))
 
 private lemma mirrorArea (o : a ≤ b) (h : UC f (Icc (-b) (-a)))
     (e : ∀ x ∈ Icc a b, g x = f (-x)) : area f (-b) (-a) = area g a b := by

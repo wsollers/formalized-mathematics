@@ -33,7 +33,7 @@ theorem midterm_4_1_exp (A : Mat n) : HasFDerivAt NormedSpace.exp
     (continuousMultilinearCurryFin1 ℝ (Mat n) (Mat n) ((expSeries ℝ (Mat n)).changeOrigin A 1)) A := by
   have h := hasFPowerSeriesOnBall_exp_of_radius_pos (expSeries_radius_pos ℝ (Mat n))
   have k := h.changeOrigin (y := A) (by rw [expSeries_radius_eq_top]; simp)
-  simpa only [zero_add] using k.hasFPowerSeriesAt.hasFDerivAt
+  convert! k.hasFPowerSeriesAt.hasFDerivAt using 1 <;> simp
 abbrev NoncommutativeExponentialCorrection := @midterm_4_1_exp
 
 -- 569:46-48 The linear correction to the inverse is H ↦ −A⁻¹HA⁻¹.
@@ -52,7 +52,7 @@ private lemma deletedProduct (σ : Equiv.Perm (Fin n)) (h : σ ≠ 1) (i : Fin n
   have ex : ∃ j, j ≠ i ∧ σ j ≠ j := by
     by_contra! k
     apply h
-    ext j
+    apply Equiv.ext; intro j
     change σ j = j
     by_cases e : j = i
     · subst j
@@ -72,10 +72,11 @@ theorem midterm_4_1_det : HasFDerivAt Matrix.det (∑ i, entry (n := n) i i) (1:
     (HasFDerivAt.finsetProd (u := Finset.univ)
       (fun i _ => (entry (σ i) i).hasFDerivAt (x := (1:Mat n)))).const_mul (s σ)
   have t := HasFDerivAt.fun_sum (u := Finset.univ) (fun σ _ => d σ)
-  convert t using 1
+  convert! t using 1
   · funext A; exact Matrix.det_apply' A
   rw [Finset.sum_eq_single (1 : Equiv.Perm (Fin n))]
   · simp [s,show ∀ i, entry (n := n) i i 1 = 1 from fun i => Matrix.one_apply_eq i]
+    rfl
   · intro σ _ h
     have e (i : Fin n) : (∏ j ∈ Finset.univ.erase i, entry (σ j) j 1) = 0 :=
       deletedProduct σ h i
@@ -114,8 +115,10 @@ theorem midterm_4_2_b :
   refine ⟨?_,by norm_num⟩
   intro x y z hx hy hz
   rw [abs_le] at hx hy hz
-  have l : (4.95:ℝ)*3.96*2.97 ≤ (5+x)*(4+y)*(3+z) := by gcongr <;> linarith
-  have u : (5+x)*(4+y)*(3+z) ≤ (5.05:ℝ)*4.04*3.03 := by gcongr <;> linarith
+  have px : 0 ≤ 5+x := by linarith
+  have py : 0 ≤ 4+y := by linarith
+  have l : (4.95:ℝ)*3.96*2.97 ≤ (5+x)*(4+y)*(3+z) := by gcongr <;> first | positivity | linarith
+  have u : (5+x)*(4+y)*(3+z) ≤ (5.05:ℝ)*4.04*3.03 := by gcongr <;> first | positivity | linarith
   rw [abs_le,div_le_iff₀ (by norm_num),abs_le]
   constructor <;> constructor <;> linarith
 abbrev SharpRoomError := @midterm_4_2_b

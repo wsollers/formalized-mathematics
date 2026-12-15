@@ -16,7 +16,7 @@ lemma inverse_rectangle (hx : 0 ≤ x) (c : ContinuousOn f (Icc 0 x))
     ⟨z ▸ u.monotoneOn (left_mem_Icc.mpr hx) ht ht.1,u.monotoneOn ht (right_mem_Icc.mpr hx) ht.2⟩
   let A := fun s t => t*f t-s*f s-(∫ z in f s..f t, g z)
   have I (s t : ℝ) (l : s ∈ Icc 0 x) (r : t ∈ Icc 0 x) :=
-    (d.mono (uIcc_subset_Icc (M s l) (M t r))).intervalIntegrable volume
+    (d.mono (uIcc_subset_Icc (M s l) (M t r))).intervalIntegrable (μ := volume)
   have H : definition_6_2_1 A 0 x := by
     intro s l t r w q
     unfold A; rw [← integral_add_adjacent_intervals (I s t l r) (I t w r q)]; ring
@@ -30,7 +30,7 @@ lemma inverse_rectangle (hx : 0 ≤ x) (c : ContinuousOn f (Icc 0 x))
       exact ⟨(e s l) ▸ v (M s l) W hw.1,(e t r) ▸ v W (M t r) hw.2⟩
     have U := integral_mono_on K (I s t l r) (intervalIntegrable_const (c := t)) (fun w hw => (L w hw).2)
     have V := integral_mono_on K (intervalIntegrable_const (c := s)) (I s t l r) (fun w hw => (L w hw).1)
-    simp only [integral_const,smul_eq_mul] at U V
+    simp only [intervalIntegral.integral_const,smul_eq_mul] at U V
     unfold A; constructor <;> linarith
   have L := proposition_6_4_1 (corollary_6_1_1 h c) H B
   simp only [A,z,zero_mul,sub_zero] at L; linarith
@@ -46,7 +46,7 @@ theorem exercise_6_4_5_a (hx : 0 ≤ x) (hy : 0 ≤ y)
     (e a ha).symm.trans ((congrArg g p).trans (e b hb)))
   have v := d.strictMonoOn_of_injOn_Icc (hy.trans (le_max_left _ _)) (by rwa [w])
     (fun a ha b hb p => (k a ha).symm.trans ((congrArg f p).trans (k b hb)))
-  have Q := Icc_subset_Icc_right (a := (0:ℝ)) (le_max_right y (f x))
+  have Q : Icc 0 (f x) ⊆ Icc 0 (max y (f x)) := Icc_subset_Icc_right (le_max_right y (f x))
   have U := inverse_rectangle hx c u z (d.mono Q) (v.monotoneOn.mono Q) e
   have V : y ∈ Icc 0 (max y (f x)) := ⟨hy,le_max_left _ _⟩
   have W : f x ∈ Icc 0 (max y (f x)) := ⟨l,le_max_right _ _⟩
@@ -56,8 +56,8 @@ theorem exercise_6_4_5_a (hx : 0 ≤ x) (hy : 0 ≤ y)
     have H := integral_lt_integral_of_continuousOn_of_le_of_exists_lt h (d.mono S)
       (continuousOn_const (c := x)) (fun t ht => (v.monotoneOn (S (Ioc_subset_Icc_self ht)) W ht.2).trans_eq D)
       ⟨y,left_mem_Icc.mpr h.le,(v V W h).trans_eq D⟩
-    rw [integral_const,smul_eq_mul] at H
-    have E := integral_add_adjacent_intervals
+    rw [intervalIntegral.integral_const,smul_eq_mul] at H
+    have E := integral_add_adjacent_intervals (μ := volume)
       ((d.mono (Icc_subset_Icc_right V.2)).intervalIntegrable_of_Icc hy)
       ((d.mono S).intervalIntegrable_of_Icc h.le)
     exact ⟨by linarith,iff_of_false (by linarith) h.ne⟩
@@ -66,8 +66,8 @@ theorem exercise_6_4_5_a (hx : 0 ≤ x) (hy : 0 ≤ y)
   have H := integral_lt_integral_of_continuousOn_of_le_of_exists_lt h (continuousOn_const (c := x))
     (d.mono S) (fun t ht => D.symm.trans_le (v.monotoneOn W (S (Ioc_subset_Icc_self ht)) ht.1.le))
     ⟨y,right_mem_Icc.mpr h.le,D.symm.trans_lt (v W V h)⟩
-  rw [integral_const,smul_eq_mul] at H
-  have E := integral_add_adjacent_intervals ((d.mono Q).intervalIntegrable_of_Icc l)
+  rw [intervalIntegral.integral_const,smul_eq_mul] at H
+  have E := integral_add_adjacent_intervals (μ := volume) ((d.mono Q).intervalIntegrable_of_Icc l)
     ((d.mono S).intervalIntegrable_of_Icc h.le)
   exact ⟨by linarith,iff_of_false (by linarith) h.ne'⟩
 

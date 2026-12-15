@@ -12,7 +12,7 @@ def definition_8_2_14 (f : CF) := √(energy f)
 theorem p297_l79 (f : CF) : bracket f f = ↑(energy f) ∧ 0 ≤ energy f := by
   constructor
   · simp [bracket,definition_8_2_12,energy,Complex.mul_conj,Complex.normSq_eq_norm_sq,
-      intervalIntegral.integral_ofReal]
+      ← Complex.ofReal_pow,intervalIntegral.integral_ofReal]
   exact div_nonneg (integral_nonneg_of_forall orderPi (fun _ => sq_nonneg _)) (by positivity)
 
 def spike (t : ℝ) : ℂ := if sin t = 0 then 1 else 0
@@ -24,7 +24,7 @@ theorem proposition_8_2_13_1_counterexample : Function.Periodic spike (2*π) ∧
   have t : (fun x => ‖spike x‖^2) =ᵐ[volume.restrict (Ioc (-π) π)] 0 := by
     apply ae_restrict_of_ae
     filter_upwards [show ∀ᵐ x ∂volume, x ∉ Set.range (fun k : ℤ => (k:ℝ)*π) from
-      ae_iff.mpr (by simpa using n)] with x i
+      ae_iff.mpr (by simpa only [not_not,Set.setOf_mem_eq] using n)] with x i
     have h : sin x ≠ 0 := fun h => i (sin_eq_zero_iff.mp h)
     simp [spike,h]
   rw [MeasureTheory.integral_congr_ae t]; simp
@@ -38,13 +38,13 @@ theorem proposition_8_2_13_1_corrected
   simp [Filter.EventuallyEq]
 
 theorem proposition_8_2_13_2 (f g : CF) : bracket g f = conj (bracket f g) := by
-  simp [bracket,definition_8_2_12,map_div₀,← intervalIntegral_conj,mul_comm]
+  simp [bracket,definition_8_2_12,map_div₀,← intervalIntegral_conj,mul_comm,map_ofNat]
 
 theorem proposition_8_2_13_3 (a b : ℂ) (u : Pairable f h) (v : Pairable g h) :
     bracket (fun t => a*f t+b*g t) h = a*bracket f h+b*bracket g h := by
   unfold bracket definition_8_2_12
   simp_rw [add_mul,mul_assoc]
-  rw [integral_add (u.const_mul a) (v.const_mul b),integral_const_mul,integral_const_mul]; ring
+  rw [integral_add (u.const_mul a) (v.const_mul b),intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul]; ring
 theorem proposition_8_2_13_4 (a b : ℂ) (u : Pairable f h) (v : Pairable g h) :
     bracket h (fun t => a*f t+b*g t) = conj a*bracket h f+conj b*bracket h g := by
   rw [proposition_8_2_13_2,proposition_8_2_13_3 a b u v,map_add,map_mul,map_mul,
@@ -55,7 +55,8 @@ lemma pairs (u : ContinuousOn f D) (v : ContinuousOn g D) : Pairable f g :=
 def residual (f g : CF) : CF := fun t => f t-bracket f g*g t
 lemma subtractProj (u : Pairable f h) (v : Pairable g h) :
     bracket (residual f g) h = bracket f h-bracket f g*bracket g h := by
-  simpa [residual,sub_eq_add_neg] using proposition_8_2_13_3 1 (-bracket f g) u v
+  change bracket (fun t => f t-bracket f g*g t) h = _
+  simpa [sub_eq_add_neg] using proposition_8_2_13_3 1 (-bracket f g) u v
 
 theorem p298_l62_corrected (ff : Pairable f f) (fg : Pairable f g) (gf : Pairable g f)
     (gg : Pairable g g) (w : bracket g g = 1) :
@@ -90,7 +91,7 @@ theorem theorem_8_2_17_corrected {ι : Type} [DecidableEq ι] {v : ι → CF}
   | empty => simpa using (p297_l79 f).2
   | @insert i s hi ih =>
     have m := Finset.mem_insert_self i s
-    have M {j} (p : j ∈ s) := Finset.mem_insert_of_mem p (a := i)
+    have M {j} (p : j ∈ s) := Finset.mem_insert_of_mem p (b := i)
     have left {h} (u : Pairable f h) (w : Pairable (v i) h) : Pairable (residual f (v i)) h := by
       simpa [Pairable,residual,sub_mul,mul_assoc] using u.sub (w.const_mul (bracket f (v i)))
     have right {h} (u : Pairable h f) (w : Pairable h (v i)) : Pairable h (residual f (v i)) := by

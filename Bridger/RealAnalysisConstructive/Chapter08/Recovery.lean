@@ -104,7 +104,7 @@ lemma halfTest (h : Regular f) {w : ℝ → ℝ} (c : Continuous w) :
   have v := ((IntervalIntegrable.iff_comp_neg (by finiteness)).mp l).symm
   simp only [neg_neg,neg_zero] at v
   rw [integral_add v r,integral_comp_neg (fun x => f x*w x),neg_zero,
-    integral_add_adjacent_intervals l r]; rfl
+    integral_add_adjacent_intervals l r] <;> rfl
 
 theorem p306_l25 (h : Regular f) (k : ℕ) :
     ((∀ t ∈ Icc (0:ℝ) π, f (-t) = f t) →
@@ -120,14 +120,14 @@ theorem p306_l25 (h : Regular f) (k : ℕ) :
       rw [uIcc_of_le pi_pos.le]; intro t j; simp [C,e t j,mul_neg]; ring),
       integral_congr (g := fun _ => (0:ℝ)) (f := fun t => f (-t)*S k (-t)+f t*S k t) (by
       rw [uIcc_of_le pi_pos.le]; intro t j; simp [S,e t j,mul_neg]),
-      integral_const_mul,integral_zero]
+      intervalIntegral.integral_const_mul,intervalIntegral.integral_zero]
     constructor <;> ring
   intro e
   rw [integral_congr (g := fun _ => (0:ℝ)) (f := fun t => f (-t)*C k (-t)+f t*C k t) (by
     rw [uIcc_of_le pi_pos.le]; intro t j; simp [C,e t j,mul_neg]),
-    integral_congr (g := fun t => 2*(f t*S k t)) (by
+    integral_congr (f := fun t => f (-t)*S k (-t)+f t*S k t) (g := fun t => 2*(f t*S k t)) (by
     rw [uIcc_of_le pi_pos.le]; intro t j; simp [S,e t j,mul_neg]; ring),
-    integral_const_mul,integral_zero]
+    intervalIntegral.integral_const_mul,intervalIntegral.integral_zero]
   constructor <;> ring
 
 def realMode (f : ℝ → ℝ) (x : ℝ) : ℕ → ℝ
@@ -153,7 +153,7 @@ lemma realRecovery (c : ContinuousOn f D) (e : f (-π) = f π) (i : x ∈ D)
     funext n
     have a : mode (liftR (wrap f)) x n = mode (liftR f) x n := by cases n <;> simp [mode,m]
     rw [a]
-    have j := c.intervalIntegrable_of_Icc orderPi
+    have j := c.intervalIntegrable_of_Icc (μ := volume) orderPi
     cases n with
     | zero => simp [mode,realMode,p297_l44 j]
     | succ n => exact realPair j x n

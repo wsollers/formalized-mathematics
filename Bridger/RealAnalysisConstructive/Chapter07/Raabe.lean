@@ -13,7 +13,7 @@ theorem p286_l38 (p : ℝ) :
   have d : HasDerivAt (fun x : ℝ => x^p) p 1 := by
     simpa using Real.hasDerivAt_rpow_const (p := p) (x := 1) (Or.inl one_ne_zero)
   have u : Tendsto (fun x : ℝ => -x⁻¹) atTop (𝓝[≠] 0) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using tendsto_inv_atTop_zero.neg,?_⟩
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using (tendsto_inv_atTop_zero (𝕜 := ℝ)).neg,?_⟩
     filter_upwards [eventually_gt_atTop 0] with x i
     exact neg_ne_zero.mpr (inv_ne_zero i.ne')
   apply ((p202_l04.mp d).comp u).congr'
@@ -93,9 +93,13 @@ theorem p286_l33 : (∀ n, 0 < thin n) ∧ Conv thin ∧ Lim (raabe thin) 1 ∧
     rw [mul_zero,sub_zero] at a
     apply a.congr; intro n; unfold harm; push_cast; field_simp; ring
   have H : Lim (raabe harm) 1 := t.congr fun n => by unfold raabe loss ratio harm; push_cast; field_simp; ring
-  refine ⟨fun n => by rw [thinEq]; exact div_pos (by unfold harm; positivity)
-    (mul_pos (heightPos _) (heightPos _)),⟨1,?_⟩,?_,H,p133_l119.2⟩
-  · simpa [SumTo,E] using (tendsto_inv_atTop_zero.comp h).const_sub 1
+  have S (n : ℕ) : 0 < thin n := by
+    rw [thinEq]
+    exact div_pos (by unfold harm; positivity) (mul_pos (heightPos _) (heightPos _))
+  refine ⟨S,⟨1,?_⟩,?_,H,p133_l119.2⟩
+  · change Tendsto (fun n => pref thin n) atTop (𝓝 1)
+    simp_rw [E]
+    simpa using (tendsto_inv_atTop_zero.comp h).const_sub 1
   have W := (((t.add_const 3).div_const 2).div_atTop ((tendsto_add_atTop_iff_nat 2).mpr h))
   have W' := t.add (t.mul W)
   rw [mul_zero,add_zero] at W'
@@ -129,7 +133,7 @@ theorem p286_l04_corrected (k : ∀ n : ℕ, p ≠ n) :
     rw [ratio,binStepAbs t,mul_div_cancel_right₀ _ (H n).ne',harm]; field_simp; ring
   have L := (p133_l119.1.const_mul (p+1)).const_sub 1
   rw [mul_zero,sub_zero] at L
-  refine ⟨H,L.congr' E.symm,?_⟩
+  refine ⟨H,L.congr' (E.mono fun _ e => e.symm),?_⟩
   have T := (p133_l119.1.const_sub 1).const_mul (p+1)
   rw [sub_zero,mul_one] at T
   apply T.congr'; filter_upwards [E] with n t
@@ -144,7 +148,7 @@ theorem p286_l82 : Absolute (binom p) ↔ 0 ≤ p := by
   obtain ⟨u,_,l⟩ := p286_l04_corrected h
   have j := proposition_7_5_16_3 (Eventually.of_forall u) l
   have z : p ≠ 0 := by simpa using h 0
-  exact ⟨fun k => le_of_not_gt (fun i => j.2 (by linarith) k),fun i => j.1 (by linarith)⟩
+  exact ⟨fun k => le_of_not_gt (fun i => j.2 (by linarith) k),fun i => j.1 (by linarith [lt_of_le_of_ne i z.symm])⟩
 
 theorem p286_l93 (h : p ≤ -1) (n : ℕ) : 1 ≤ binAbs p n := by
   induction n with
@@ -174,6 +178,7 @@ theorem p287_l03 (l : -1 < p) (q : p < 0) :
   have L : Lim (loss (binAbs p)) 0 := by rw [E]; simpa using p133_l119.1.const_mul (p+1)
   refine ⟨A,E,(proposition_3_3_41 P A L).mpr ?_⟩
   rw [E]
+  change Tendsto (fun n => ∑ j ∈ Finset.range n, (p+1)*harm j) atTop atTop
   simpa [pref,Finset.mul_sum] using proposition_3_3_16.const_mul_atTop (by linarith : 0 < p+1)
 
 theorem p287_l25 (h : p ≤ -1) : ¬Conv (binom p) :=

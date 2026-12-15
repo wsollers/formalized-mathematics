@@ -74,9 +74,9 @@ theorem p235_l63 :
   obtain ⟨A,B,U,V⟩ := p235_l62
   refine ⟨A.neg,B.neg,?_,?_⟩
   · unfold J; rw [intervalIntegral.integral_neg]
-    norm_num [simpson,spanel,combine,node,pitch,J] at U ⊢; linarith
+    norm_num [simpson,spanel,combine,node,pitch,J] at U ⊢ <;> linarith
   unfold J; rw [intervalIntegral.integral_neg]
-  norm_num [simpson,spanel,combine,node,pitch,J] at V ⊢; linarith
+  norm_num [simpson,spanel,combine,node,pitch,J] at V ⊢ <;> linarith
 
 theorem exercise_7_4_8 (l : a < b) (p : 0 < m) (q : 0 < n)
     (C : ContinuousOn f (Icc a b)) (F : DifferentiableOn ℝ f (Ioo a b))

@@ -92,7 +92,7 @@ theorem exercise_8_5_2_c (f g : Point m → ℝ) (S : Set (Point m)) (G : Set (P
   intro u hu v hv a b ha hb h
   obtain ⟨x,hx,e⟩ := (k _ (c hu hv ha hb h)).1
   have d := (k u hu).2 ⟨x,hx,rfl⟩; have l := (k v hv).2 ⟨x,hx,rfl⟩
-  rw [← e,inner_add_left,real_inner_smul_left,real_inner_smul_left,smul_eq_mul,smul_eq_mul]
+  rw [← e]; dsimp only; rw [inner_add_left,real_inner_smul_left,real_inner_smul_left,smul_eq_mul,smul_eq_mul]
   nlinarith [mul_le_mul_of_nonneg_left d ha,mul_le_mul_of_nonneg_left l hb,congrArg (fun t => t*f x) h]
 
 -- 514:54-71 Along a differentiable dual path, cancel the velocity of the base using ξ=∇f. Subtracting the transformed height twice recovers f.
@@ -101,7 +101,7 @@ theorem exercise_8_5_2_d (f : Point m → ℝ) (x ξ : ℝ → Point m) (t : ℝ
     HasDerivAt (fun s => ⟪ξ s,x s⟫ - f (x s)) ⟪w,x t⟫ t ∧
     ⟪x t,ξ t⟫-(⟪ξ t,x t⟫-f (x t))=f (x t) := by
   refine ⟨?_,by rw [real_inner_comm];ring⟩
-  convert (d.inner ℝ u).sub (k.hasFDerivAt.comp_hasDerivAt t u) using 1
+  convert! (d.inner ℝ u).sub (k.hasFDerivAt.comp_hasDerivAt t u) using 1
   rw [← e,inner_gradient_left]; ring
 
 -- 514:72-515:50 Conjugate points with reciprocal gradients make the duality relation symmetric.
@@ -130,7 +130,7 @@ theorem p515_l54 (f g : Point m → ℝ) (x : Point m)
   rw [eq f x df,eq g _ dg,← Matrix.transpose_mul,← p462_l29 a.hasFDerivAt b.hasFDerivAt]
   have k : definition_8_2_3 (gradient g ∘ gradient f) x = 1 := by
     ext i j
-    have e : (fun y => (gradient g ∘ gradient f) y i) =ᶠ[𝓝 x] (fun y : Point m => y i) := r.mono fun _ l => by rw [l];rfl
+    have e : (fun y => (gradient g ∘ gradient f) y i) =ᶠ[𝓝 x] (fun y : Point m => y i) := r.mono fun _ l => by dsimp only; rw [l]; rfl
     exact (e.lineDeriv_eq (𝕜 := ℝ) (v := p447_l32 j)).trans (by
       simpa [p447_l32,Matrix.one_apply,eq_comm] using ((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 x i).hasLineDerivAt (p447_l32 j)).lineDeriv)
   rw [k,Matrix.transpose_one]
@@ -156,8 +156,8 @@ theorem exercise_8_5_2_g (x y A B C : ℝ) (h : A*C-B^2≠0) : let d := A*C-B^2
 theorem exercise_8_5_3_a (P : ℝ × ℝ × ℝ → ℝ) (x v : ℝ → ℝ) (t a : ℝ) (h : HasDerivAt x (v t) t) (k : HasDerivAt v a t)
     (d : DifferentiableAt ℝ P (t,x t,v t)) : let D := fderiv ℝ P (t,x t,v t)
     HasDerivAt (fun u => P (u,x u,v u)) (D (1,0,0)+D (0,1,0)*v t+D (0,0,1)*a) t := by
-  intro D; convert d.hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id' t).prodMk (h.prodMk k)) using 1
-  rw [mul_comm _ (v t),mul_comm _ a,← smul_eq_mul,← smul_eq_mul,← map_smul,← map_smul,← map_add,← map_add];simp
+  intro D; convert! d.hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id' t).prodMk (h.prodMk k)) using 1
+  rw [mul_comm _ (v t),mul_comm _ a,← smul_eq_mul,← smul_eq_mul,← map_smul,← map_smul,← map_add,← map_add];simp [D]
 
 -- 516:32-517:11 With time fixed, solve the momentum equation for the velocity at a regular Legendre point.
 theorem p516_l32 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -169,8 +169,9 @@ theorem p516_l32 {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Complete
   have u : ContDiffAt ℝ 1 F z := (c.comp z (contDiffAt_fst.fst.prodMk contDiffAt_snd)).sub contDiffAt_fst.snd
   have e : dy F z=dy P (x,v) := by
     have d := ((c.differentiableAt one_ne_zero).hasFDerivAt.comp z
-      (hasFDerivAt_fst.fst.prodMk hasFDerivAt_snd)).sub hasFDerivAt_fst.snd
-    unfold dy F;rw [d.fderiv];ext y;simp [z]
+      ((hasFDerivAt_fst (𝕜 := ℝ) (p := z)).fst.prodMk hasFDerivAt_snd)).sub (hasFDerivAt_fst (𝕜 := ℝ) (p := z)).snd
+    have fd : HasFDerivAt F _ z := d
+    unfold dy;rw [fd.fderiv];apply ContinuousLinearMap.ext; intro y; simp [z]
   have i : (dy F z).IsInvertible := by rw [e]; exact k
   refine ⟨_,u.implicitFunction_apply_self one_ne_zero i,u.contDiffAt_implicitFunction one_ne_zero i,?_⟩
   filter_upwards [u.eventually_apply_implicitFunction one_ne_zero i] with y hy
@@ -183,7 +184,7 @@ theorem p516_l37 {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (h : DifferentiableAt ℝ L (x t,v t))
     (r : ∀ a b, fderiv ℝ L (x t,v t) (a,b) = ⟪A,a⟫ + ⟪p t,b⟫) :
     HasDerivAt (fun s => ⟪p s,v s⟫ - L (x s,v s)) (-⟪A,X⟫+⟪v t,P⟫) t := by
-  convert (d.inner ℝ w).sub (h.hasFDerivAt.comp_hasDerivAt t (u.prodMk w)) using 1
+  convert! (d.inner ℝ w).sub (h.hasFDerivAt.comp_hasDerivAt t (u.prodMk w)) using 1
   rw [r,real_inner_comm P];ring
 
 -- 516:32-47 At fixed time, the coefficients of dH are −Lₓ and v since p=Lᵥ. Thus the Euler equations and Hamilton equations coincide.

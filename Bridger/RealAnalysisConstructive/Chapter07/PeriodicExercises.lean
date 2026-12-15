@@ -12,7 +12,7 @@ def squareWave (n : ℕ) (x : ℝ) := sin ((n+1:ℝ)*x^2)/(1+((n:ℝ)+1)^3)
 def squareSpeed (n : ℕ) (x : ℝ) := 2*x*((n:ℝ)+1)*cos ((n+1:ℝ)*x^2)/(1+((n:ℝ)+1)^3)
 
 theorem exercise_7_5_8_hint (n : ℕ) (x : ℝ) :
-    |cosRow n x| ≤ ps 2 n ∧ |squareSpeed n x| ≤ 2*|x|*ps 2 n := by
+    |cosRow n x| ≤ ps 2 n ∧ |squareSpeed n x| ≤ 2*|x| * ps 2 n := by
   have t : 0 < (n:ℝ)+1 := by positivity
   unfold cosRow squareSpeed ps
   rw [rpow_two,abs_div,abs_of_pos (by positivity : 0 < 1+((n:ℝ)+1)^2),abs_div,
@@ -20,7 +20,7 @@ theorem exercise_7_5_8_hint (n : ℕ) (x : ℝ) :
   constructor
   · gcongr; exact abs_cos_le_one _; linarith
   calc
-    _ ≤ 2*|x|*((n:ℝ)+1)*1/((n:ℝ)+1)^3 := by
+    _ ≤ 2*|x| * ((n:ℝ)+1)*1/((n:ℝ)+1)^3 := by
       rw [abs_of_pos (by norm_num : (0:ℝ)<2)]; gcongr; exact abs_cos_le_one _; linarith
     _ = _ := by field_simp
 
@@ -46,13 +46,14 @@ theorem exercise_7_5_8_a : ∃ f g, U (sums cosRow) f (Icc (π/6) (11*π/6)) ∧
     intro n _ _; unfold cosSpeed; push_cast; field_simp; nlinarith
   obtain ⟨g,k⟩ := H
   have K : U (sums (fun n x => -(cosSpeed n*wave sin x n))) (fun x => -g x) S := by
+    change U (fun n x => ∑ i ∈ Finset.range n, -(cosSpeed i * Chapter03.wave sin x i)) _ _
     simpa [sums,pref] using exercise_7_1_17 k k (-1) 0
   refine ⟨_,_,C,K,corollary_7_2_6 ordConnected_Icc Subset.rfl (prefixUD ?_) C K⟩
   intro n
-  apply smoothD ordConnected_Icc _ (compactUC (by unfold wave; fun_prop))
+  apply smoothD ordConnected_Icc _ (compactUC (by unfold Chapter03.wave; fun_prop))
   intro x _
-  convert (((hasDerivAt_id' x).const_mul ((n:ℝ)+1)).cos.div_const (1+((n:ℝ)+1)^2)) using 1
-  unfold cosSpeed wave; ring
+  apply (((hasDerivAt_id' x).const_mul ((n:ℝ)+1)).cos.div_const (1+((n:ℝ)+1)^2)).congr_deriv
+  unfold cosSpeed Chapter03.wave; ring
 
 lemma boundedSquare {R : ℝ} (q : 0 < R) : ∃ f g, U (sums squareWave) f (Icc (-R) R) ∧
     U (sums squareSpeed) g (Icc (-R) R) ∧ UD f g (Icc (-R) R) := by
@@ -63,7 +64,7 @@ lemma boundedSquare {R : ℝ} (q : 0 < R) : ∃ f g, U (sums squareWave) f (Icc 
     (v := squareSpeed) (fun n => by
       apply smoothD ordConnected_Icc _ (compactUC (by unfold squareSpeed; fun_prop))
       intro x _
-      convert ((((hasDerivAt_id' x).pow 2).const_mul ((n:ℝ)+1)).sin.div_const (1+((n:ℝ)+1)^3)) using 1
+      apply ((((hasDerivAt_id' x).pow 2).const_mul ((n:ℝ)+1)).sin.div_const (1+((n:ℝ)+1)^3)).congr_deriv
       unfold squareSpeed; norm_num; ring)) D (show (0:ℝ) ∈ Icc (-R) R from ⟨by linarith,q.le⟩)
     (show Lim (fun n => sums squareWave n 0) 0 by simp [sums,pref,squareWave,Lim])
   exact ⟨_,_,A.1,D,A.2⟩
@@ -81,8 +82,9 @@ theorem exercise_7_5_8_b : ∃ f, PW (sums squareWave) f univ ∧
     ((psSummable (by norm_num : (1:ℝ)<2)).mul_left (2*|x|)).of_norm_bounded
       (fun n => by rw [Real.norm_eq_abs]; exact (exercise_7_5_8_hint _ _).2)
   rw [← tendsto_nhds_unique (point W x (Ioo_subset_Icc_self (i x))) (ofSum L.hasSum)]
-  exact J.congr_of_eventuallyEq ((Icc_mem_nhds (i x).1 (i x).2).mono
-    fun y j => tendsto_nhds_unique (H y trivial) (point (C x) y j))
+  exact J.congr_of_eventuallyEq (by
+    filter_upwards [Icc_mem_nhds (i x).1 (i x).2] with y j
+    exact tendsto_nhds_unique (H y trivial) (point (C x) y j))
 
 theorem exercise_7_5_8_c (l : -(π/4) < a) (r : b < π/4) (o : a ≤ b) :
     ∃ f g, U (sums (fun n x => √(n:ℝ)*tan x^n)) f (Icc a b) ∧ UD f g (Icc a b) := by
@@ -119,7 +121,7 @@ theorem exercise_7_5_9 : SumTo (fun n : ℕ => (-1:ℝ)^n/(2*n+1:ℝ)) (π/4) :=
     (fun i j p => by unfold a; gcongr) t
   obtain ⟨F,U,K,z,_⟩ := theorem_7_3_35 h
   have u : ContinuousWithinAt (fun x => x*F (x^2)) (Icc 0 1) 1 := by
-    have C := ucCont K
+    have C := Chapter05.ucCont K
     exact continuousWithinAt_id.mul ((C.comp (show ContinuousOn (fun x : ℝ => x^2) (Icc 0 1) by fun_prop)
       (fun _ i => ⟨sq_nonneg _,pow_le_one₀ i.1 i.2⟩)) 1 ⟨zero_le_one,le_rfl⟩)
   have V := u.tendsto.mono_left (nhdsWithin_le_of_mem (mem_of_superset
@@ -130,11 +132,13 @@ theorem exercise_7_5_9 : SumTo (fun n : ℕ => (-1:ℝ)^n/(2*n+1:ℝ)) (π/4) :=
     have H := (show SumTo (terms (signed a) (x^2)) _ from point U _
       ⟨sq_nonneg x,pow_le_one₀ i.1 i.2.le⟩).scale x
     apply tendsto_nhds_unique H
-    convert ofSum (Real.hasSum_arctan (x := x) (by rw [Real.norm_eq_abs,abs_of_nonneg i.1]; exact i.2)) using 1
-    ext n; unfold terms term signed a; rw [pow_succ,pow_mul]; push_cast; ring
+    apply ofSum
+    convert (Real.hasSum_arctan (x := x) (by rw [Real.norm_eq_abs,abs_of_nonneg i.1]; exact i.2)) using 1
+    ext n; unfold terms term signed a; rw [pow_succ x (2*n),pow_mul]; push_cast; ring
   have E := tendsto_nhds_unique W (continuous_arctan.continuousWithinAt (x := 1) (s := Iio 1))
   rw [one_pow,one_mul,z,arctan_one] at E
-  simpa [signed,a,E,div_eq_mul_inv] using h
+  change SumTo (fun n => (-1:ℝ)^n * a n) L at h
+  simpa [a,E,div_eq_mul_inv] using h
 
 theorem p285_l05 (n : ℕ) :
     ¬Conv (fun k => (-1)^k) ∧
@@ -148,9 +152,11 @@ theorem p285_l05 (n : ℕ) :
     simpa [Function.comp_def,harm,a] using p133_l119.1.comp
       (tendsto_atTop_mono (fun j : ℕ => show j ≤ 2*j by omega) tendsto_id)
   obtain ⟨L,k,w⟩ := exercise_3_3_8_c (a := a) (fun j => by unfold a; positivity) d t
-  have E : L = π/4 := tendsto_nhds_unique k (by simpa [signed,a,div_eq_mul_inv] using exercise_7_5_9)
+  have eqs : signed a = (fun n : ℕ => (-1:ℝ)^n/(2*n+1:ℝ)) := by funext n; simp [signed,a,div_eq_mul_inv]
+  rw [eqs] at k w
+  have E : L = π/4 := tendsto_nhds_unique k exercise_7_5_9
   subst L
-  simpa [signed,a,abs_mul,abs_pow,div_eq_mul_inv] using w n (Nat.zero_le _)
+  simpa [a,abs_mul,abs_pow,div_eq_mul_inv,abs_of_pos (by positivity : 0 < 2*(n:ℝ)+1)] using w n (Nat.zero_le _)
 
 theorem exercise_7_5_10_a (x : ℝ) :
     SumTo (fun n : ℕ => (-1:ℝ)^n*x^(6*n+3)/(2*n+1).factorial) (sin (x^3)) := by
@@ -193,9 +199,9 @@ theorem exercise_7_5_10_e (x : ℝ) :
     (Conv (terms s (x-1)) ↔ x ∈ Ioo 0 2) ∧ (x ∈ Ioo 0 2 → SumTo (terms s (x-1)) (cos x/x)) := by
   intro s
   have H : Rep (jet cos 1) (fun t => cos (1+t)) (Ioo (-1) 1) :=
-    fun t _ => by simpa using cosTaylor (1+t)
+    fun t _ => by simpa [definition_7_3_5] using cosTaylor (1+t)
   have A (i : x ∈ Ioo (0:ℝ) 2) : SumTo (terms s (x-1)) (cos x/x) := by
-    simpa [s,pole,show 1+(x-1) = x by ring,mul_one_div] using
+    simpa [definition_7_3_5,s,pole,show 1+(x-1) = x by ring,div_eq_mul_inv] using
       (theorem_7_3_30_1 H example_7_3_15.2.1).2.2 (x-1)
         (by simp only [min_self]; constructor <;> linarith [i.1,i.2])
   have B : ¬Lim s 0 := by
@@ -232,7 +238,9 @@ theorem exercise_7_5_10_f (x : ℝ) :
     ((2*Polynomial.X+1)*(2*Polynomial.X+2) : Polynomial ℝ) r)
   rw [zero_mul] at L
   exact (pow_ne_zero 2 z) (tendsto_nhds_unique (tendsto_const_nhds (x := x^2))
-    (L.congr fun n => by simp [s,terms,term,inv_pow,neg_pow,pow_add,pow_mul]; field_simp))
+    (L.congr fun n => by
+      simp [s,terms,term,inv_pow,neg_pow (x^2),pow_add,pow_mul]; field_simp
+      rw [← mul_pow,← mul_pow]; field_simp <;> norm_num))
 
 theorem exercise_7_5_11_hint : SumTo (fun n => trigRow 1 n 1) (sin 1) ∧
     SumTo (fun n => trigRow 0 n 1) (cos 1) := ⟨ofSum (Real.hasSum_sin _),ofSum (Real.hasSum_cos _)⟩

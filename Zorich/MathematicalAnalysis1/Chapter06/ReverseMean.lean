@@ -50,12 +50,12 @@ theorem exercise_6_2_4_c_reverse_corrected {a b p : ℝ} {f g : ℝ → ℝ}
         (show |g t|/B ∈ Ici (0:ℝ) from div_nonneg (abs_nonneg _) b₁.le)
         (show 0 ≤ u from div_nonneg a₁.le s.le) (show 0 ≤ v from div_nonneg b₁.le s.le) sum
       have eq : u*(|f t|/A)+v*(|g t|/B) = (|f t|+|g t|)/(A+B) := by
-        unfold u v; field_simp; ring
+        unfold u v; field_simp <;> ring
       simp only [smul_eq_mul,eq,Real.div_rpow (abs_nonneg _) a₁.le,
         Real.div_rpow (abs_nonneg _) b₁.le,Real.div_rpow (add_nonneg (abs_nonneg _) (abs_nonneg _)) s.le] at H
       simpa only [W,Pi.add_apply,sign t ht,div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm] using H)
   rw [integral_add ((I f h).const_mul _) ((I g k).const_mul _),
-    integral_const_mul,integral_const_mul,integral_const_mul] at cmp
+    intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul] at cmp
   change u/A^p*N f + v/B^p*N g ≤ ((A+B)^p)⁻¹*N (f+g) at cmp
   rw [← E f,← E g,div_mul_cancel₀ u (rpow_pos_of_pos a₁ p).ne',
     div_mul_cancel₀ v (rpow_pos_of_pos b₁ p).ne',sum,inv_mul_eq_div] at cmp

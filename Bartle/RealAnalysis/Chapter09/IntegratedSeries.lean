@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 namespace Bartle.RealAnalysis.Chapter09
 noncomputable section
+set_option maxRecDepth 2048
 open Chapter03 Chapter07 Chapter08 Filter Topology Set Real
 variable {x y k α : ℝ} {F : Family} {M : SeqR} {f : ℝ → ℝ}
 
@@ -27,7 +28,7 @@ theorem integrateSeries (c : ∀ n, Continuous (F n)) (s : Summable M)
     obtain ⟨r,t⟩ := theorem_9_4_3 l
       (fun n _ => theorem_7_2_6 l (c (n-1)).continuousOn) u
     exact ⟨Or.inr (by simpa [min_eq_left l.le,max_eq_right l.le] using r),by
-      simpa [sumsTo,p101_l37,ps,definition_3_7_1,zeroFamily] using t⟩
+      exact t⟩
   · exact ⟨Or.inl rfl,by simp [seriesLimit,Lim,J]⟩
   · rw [uIcc_of_ge l.le] at u
     obtain ⟨r,t⟩ := theorem_9_4_3 l
@@ -56,11 +57,13 @@ theorem hint_9_4_16 (p : |x| < 1) :
     have q : |-y| < 1 := by rw [abs_neg]; exact (segmentAbs hy).trans_lt p
     have s := (summable_geometric_of_abs_lt_one q).hasSum
     rw [tendsto_nhds_unique s.tendsto_sum_nat (exercise_9_4_15 q)] at s
-    simpa [G,neg_eq_neg_one_mul y,mul_pow,sub_eq_add_neg] using s
+    convert s using 1 <;> try rfl
+    · funext n; unfold G; rw [neg_eq_neg_one_mul y,mul_pow]
+    · simp
   have w := integrateSeries (F := G) (fun n => by unfold G; fun_prop)
     (summable_geometric_of_lt_one (abs_nonneg x) p)
     (fun n y hy => by simp [G,abs_mul,abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) (segmentAbs hy) _) h
-  simpa [G,integrateMonomial] using w.2
+  simpa [G,integrateMonomial,mul_div_assoc] using w.2
 
 -- 285:42-46 LogarithmByIntegration
 theorem exercise_9_4_16 (p : |x| < 1) :
@@ -72,7 +75,8 @@ theorem exercise_9_4_16 (p : |x| < 1) :
     continuousOn_const.div (continuousOn_const.add continuousOn_id) fun y hy => (l y hy).ne'
   have t := hint_9_4_16 p
   rw [J,intervalIntegral.integral_eq_sub_of_hasDerivAt d c.intervalIntegrable] at t
-  simpa [sumsTo,p101_l37,ps,definition_3_7_1,seriesLimit,pow_succ] using t
+  change Lim (fun n => ∑ i ∈ Finset.range n, (-1:ℝ)^(i+1+1)*x^(i+1)/(↑(i+1:ℕ):ℝ)) _
+  simpa [seriesLimit,pow_succ] using t
 
 -- 285:54-57 ArcTangentSeries
 theorem exercise_9_4_17 (p : |x| < 1) :
@@ -117,7 +121,7 @@ theorem exercise_9_4_19 (x : ℝ) : seriesLimit
         Nat.abs_cast,← pow_mul,one_div,← div_eq_inv_mul]
       exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) (segmentAbs hy) _) (by positivity)) v).2
   convert h using 1
-  ext n; unfold F; rw [integrateMonomial]; push_cast; ring
+  ext n; unfold F; rw [integrateMonomial]; push_cast; simp only [div_eq_mul_inv,mul_inv_rev]; ring
 
 -- 285:68-71 IncompleteEllipticIntegral
 def p285_l68 (α k : ℝ) := J (fun x => (1-k^2*sin x^2)^(-1/2:ℝ)) 0 α
@@ -153,12 +157,12 @@ theorem exercise_9_4_20 (h : |k| < 1) :
       ((mul_le_of_le_one_right (sq_nonneg _) (q t)).trans_lt l)
   have t := (integrateSeries (F := F) (fun n => by unfold F; fun_prop)
     (summable_geometric_of_lt_one (sq_nonneg _) l) (fun n y _ => by
-      rw [F,Real.norm_eq_abs,abs_mul,abs_mul,abs_of_pos (halfBound n).1,abs_pow,abs_pow,
+      dsimp only [F]; rw [Real.norm_eq_abs,abs_mul,abs_mul,abs_of_pos (halfBound n).1,abs_pow,abs_pow,
         show |k|^(2*n) = (k^2)^n by rw [pow_mul,sq_abs]]
-      exact (mul_le_of_le_one_right (by positivity) (pow_le_one₀ (abs_nonneg _) (abs_sin_le_one _))).trans
+      exact (mul_le_of_le_one_right (mul_nonneg (halfBound n).1.le (pow_nonneg (sq_nonneg _) _)) (pow_le_one₀ (abs_nonneg _) (abs_sin_le_one _))).trans
         (mul_le_of_le_one_left (by positivity) (halfBound n).2)) v).2
-  convert t using 1
-  ext n; unfold F J; rw [intervalIntegral.integral_const_mul,hint_9_4_20]; ring
+  convert t using 1 <;> try rfl
+  ext n; unfold F J; rw [intervalIntegral.integral_const_mul,← J,hint_9_4_20]; ring
 
 abbrev DirectGeometricLimit := @exercise_9_4_15
 abbrev IntegrateReflectedGeometric := @hint_9_4_16

@@ -31,7 +31,7 @@ theorem example_10_4_6_a : TendstoUniformlyOn broad (fun _ => 0) atTop (Ici 0) �
 
 theorem hint_10_4_7 (n : ℕ) {x : ℝ} (i : x ∈ Ioc (n:ℝ) (index n)) : envelope x = 1/index n := by
   have h : 0 < x := (Nat.cast_nonneg n).trans_lt i.1
-  have q : broad n x = 1/index n := indicator_of_mem (show x ∈ Icc 0 (index n) from ⟨h.le,i.2⟩) _
+  have q : broad n x = 1/index n := indicator_of_mem (show x ∈ Icc 0 (index n) from ⟨h.le,i.2⟩) (fun _ => 1/index n)
   apply le_antisymm
   · apply ciSup_le; intro k; rcases le_or_gt n k with j|j
     · exact (broadBound x k).2.trans (one_div_le_one_div_of_le (indexPos n) (by unfold index; gcongr))
@@ -78,9 +78,9 @@ theorem example_10_4_6_c {a : ℝ} (p : 1 < a) :
   let v n := stopAt (index n) (expApprox a n)
   have M (x : ℝ) (i : 0 ≤ x) : Monotone fun n => v n x := by
     intro n m j; have K : index n ≤ index m := by unfold index; gcongr
-    have := indexPos m; unfold v stopAt expApprox; by_cases l : x ≤ index n
-    · rw [indicator_of_mem ⟨i,l⟩,indicator_of_mem ⟨i,l.trans K⟩]; exact mul_le_mul_of_nonneg_right (eulerRise x i j) (exp_pos _).le
-    rw [indicator_of_notMem (fun q => l q.2)]; exact indicator_nonneg (fun y k => by have := k.1; positivity) _
+    have := indexPos m; dsimp only; unfold v stopAt expApprox; by_cases l : x ≤ index n
+    · rw [indicator_of_mem (show x ∈ Icc 0 (index n) from ⟨i,l⟩),indicator_of_mem (show x ∈ Icc 0 (index m) from ⟨i,l.trans K⟩)]; exact mul_le_mul_of_nonneg_right (eulerRise x i j) (exp_pos _).le
+    rw [indicator_of_notMem (show x ∉ Icc 0 (index n) from fun q => l q.2)]; exact indicator_nonneg (fun y k => by have := k.1; positivity) _
   have T (x : ℝ) (i : 0 ≤ x) : Tendsto (fun n => v n x) atTop (𝓝 (exp ((1-a)*x))) := by
     rw [show (1-a)*x = x+ -a*x by ring,exp_add]
     apply (((tendsto_one_add_div_pow_exp x).comp (tendsto_add_atTop_nat 1)).mul_const _).congr'
@@ -96,7 +96,7 @@ theorem exercise_10_4_5 :
   intro u; constructor
   · intro x i; apply tendsto_const_nhds.congr'
     rcases i.1.eq_or_lt with rfl|j
-    · filter_upwards with n; have W := one_div_pos.mpr (indexPos n); simp [u,elementary,W.not_ge]
+    · filter_upwards with n; have W := one_div_pos.mpr (indexPos n); simp [u,elementary,(indexPos n).not_ge]
     have K : Tendsto (fun n => 2/index n) atTop (𝓝 0) := tendsto_const_nhds.div_atTop indexTop
     filter_upwards [K.eventually (gt_mem_nhds j)] with n h; simp [u,elementary,h.not_ge]
   intro n; have h := indexPos n

@@ -14,7 +14,7 @@ def definition_8_6_4 (f : Point m → ℝ) (x : Point m) := ContDiffAt ℝ 2 f x
 -- 532:21-39 The stationary coordinate expansion also follows from germwise Fréchet C² regularity.
 theorem p532_l21 (f : Point m → ℝ) (x : Point m) (h : ContDiffAt ℝ 2 f x) (d : fderiv ℝ f x=0) :
     secondModel f x (fun u => ∑ i, ∑ j, p515_l51 f x j i*u i*u j) := by
-  obtain ⟨G,b,o,hx⟩ := mem_nhds_iff.mp (h.eventually (by simp))
+  obtain ⟨G,b,o,hx⟩ := _root_.mem_nhds_iff.mp (h.eventually (by simp))
   apply p484_l27 o hx (smoothWords (n:=2) o (fun _ u => by simpa using b u))
   intro i;unfold partialAt definition_8_2_2
   rw [((h.differentiableAt (by norm_num)).hasFDerivAt.hasLineDerivAt _).lineDeriv,d];rfl
@@ -28,14 +28,18 @@ theorem p533_l19 (f : Point m → ℝ) (x : Point m) (z : f 0=0) (h : ∀ t ∈ 
     f x = ∑ i, x i*g i x ∧ ∀ i, g i 0=partialAt f i 0 := by
   intro g
   have c (i) : ContinuousOn (fun t : ℝ => x i * fderiv ℝ f (t • x) (p447_l32 i)) (Icc 0 1) := by
-    intro t ht; exact (continuousAt_const.mul (((h t ht).continuousAt_fderiv one_ne_zero).comp
-      (continuousAt_id.smul continuousAt_const) |>.clm_apply continuousAt_const)).continuousWithinAt
+    intro t ht; exact (continuousAt_const.mul (((h t ht).continuousAt_fderiv one_ne_zero).comp_of_eq
+      (show ContinuousAt (fun s : ℝ => s • x) t from continuousAt_id.smul continuousAt_const) rfl |>.clm_apply continuousAt_const)).continuousWithinAt
   have D (t : ℝ) (ht : t ∈ uIcc (0:ℝ) 1) : HasDerivAt (fun s : ℝ => f (s • x))
       (∑ i, x i * fderiv ℝ f (t • x) (p447_l32 i)) t := by
     rw [uIcc_of_le zero_le_one] at ht
-    convert ((h t ht).differentiableAt one_ne_zero).hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id' t).smul_const x) using 1
-    simp only [one_smul]; conv_rhs => rw [← p447_l39 x,map_sum]
-    simp [map_smul]
+    convert! ((h t ht).differentiableAt one_ne_zero).hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id' t).smul_const x) using 1
+    simp only [one_smul]
+    let L := fderiv ℝ f (t • x)
+    change (∑ i, x i * L (p447_l32 i)) = L x
+    calc
+      _ = L (∑ i, x i • p447_l32 i) := by simp
+      _ = L x := congrArg L (p447_l39 x)
   have k := integral_eq_sub_of_hasDerivAt D ((continuousOn_finsetSum _ (fun i _ => c i)).intervalIntegrable_of_Icc zero_le_one)
   rw [integral_finsetSum (fun i _ => (c i).intervalIntegrable_of_Icc zero_le_one)] at k
   refine ⟨by simpa [g,integral_const_mul,z] using k.symm,fun i => ?_⟩
@@ -68,7 +72,7 @@ theorem p534_l24 (A P : Matrix (Fin m) (Fin m) ℝ) (a : A.det≠0) (b : P.det�
   rw [Matrix.det_mul,Matrix.det_mul,Matrix.det_transpose]; exact mul_ne_zero (mul_ne_zero b a) b
 
 -- 534:60-535:5 One-coordinate update with t the current coordinate, b the off-diagonal contraction and a the nonzero diagonal coefficient.
-def p534_l60 (a b t : ℝ) := √|a|*(t+b/a)
+def p534_l60 (a b t : ℝ) := √|a| * (t+b/a)
 
 -- 535:6-56 Separating the pivot terms produces one signed square and the exact residual correction.
 theorem p535_l06 (a b t : ℝ) (h : a≠0) : a*t^2+2*t*b = (if 0<a then 1 else -1)*(p534_l60 a b t)^2-b^2/a := by
@@ -85,7 +89,10 @@ theorem exercise_8_6_2_a (f : Point m → ℝ) (x : Point m) (h : ContDiffAt ℝ
   exact ⟨d.implicitToOpenPartialHomeomorph f (fderiv ℝ f x) u,d.mem_implicitToOpenPartialHomeomorph_source u,fun z => by rw [d.implicitToOpenPartialHomeomorph_fst u,sub_eq_zero]⟩
 
 -- 535:71-536:5 The real Cauchy–Riemann matrix has determinant a²+b², zero exactly for the zero differential.
-theorem exercise_8_6_3_a (a b : ℝ) : Matrix.det !![a,b;-b,a]=0 ↔ a=0 ∧ b=0 := by rw [Matrix.det_fin_two]; simp; constructor <;> intro h <;> nlinarith
+theorem exercise_8_6_3_a (a b : ℝ) : Matrix.det !![a,b;-b,a]=0 ↔ a=0 ∧ b=0 := by
+  rw [Matrix.det_fin_two]; simp; constructor
+  · intro h; constructor <;> nlinarith [sq_nonneg a,sq_nonneg b]
+  rintro ⟨rfl,rfl⟩; norm_num
 
 -- 536:6-7 For nonzero CR differential the local inverse differential is again of CR shape.
 theorem exercise_8_6_3_b (a b : ℝ) (h : a≠0 ∨ b≠0) : let d := a^2+b^2
@@ -101,22 +108,24 @@ theorem exercise_8_6_4_b (f : Point m → ℝ) (x : Point m) (c : Continuous f) 
   intro h
   have k := h.2 (fun z => z.2-f z.1) (Eventually.of_forall fun _ => (continuous_snd.sub (c.comp continuous_fst)).continuousAt) (Eventually.of_forall fun _ => sub_self _)
   obtain ⟨δ,d,e⟩ := Metric.eventually_nhds_iff.mp k
-  have q := e (y := (x,f x+δ/2)) (by simp [Prod.dist_eq,Real.dist_eq,abs_of_pos d,d];linarith)
+  have q := e (y := (x,f x+δ/2)) (by simp [Prod.dist_eq,Real.dist_eq,abs_of_pos d,d] <;> linarith)
   dsimp at q;linarith
 
 -- 536:20-29 Any function factors through square regular coordinates by composing with the local inverse.
 theorem exercise_8_6_4_d (f : Point m → Point m) (x : Point m) (h : ContDiffAt ℝ 1 f x) (i : (fderiv ℝ f x).IsInvertible) (q : Point m → ℝ) :
-    ∃ F, ∀ᶠ z in 𝓝 x, q z=F (f z) := by
+    ∃ F : Point m → ℝ, ∀ᶠ z in 𝓝 x, q z=F (f z) := by
   obtain ⟨A,B,g,a,b,_,⟨o,_,_,_,s,_⟩,_⟩ := theorem_8_6_1 univ_mem h one_ne_zero i
   exact ⟨q ∘ g,(o.eventually_mem a).mono fun z hz => congrArg q (s hz).symm⟩
 
 -- 536:30-34 The augmented derivative at zero projects onto the horizontal line, yet the second output does not factor through the first.
 theorem exercise_8_6_4_e_obstruction : HasFDerivAt (fun p : ℝ × ℝ => (p.1,p.2^2)) ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod 0) (0,0) ∧
     ¬∃ g : ℝ → ℝ, ∀ᶠ p : ℝ × ℝ in 𝓝 (0,0), p.2^2=g p.1 := by
-  refine ⟨by simpa using (hasFDerivAt_fst (𝕜 := ℝ) (p := ((0:ℝ),0))).prodMk (hasFDerivAt_snd.pow 2),?_⟩
+  have a := (hasFDerivAt_snd (𝕜 := ℝ) (p := ((0:ℝ),(0:ℝ)))).pow 2
+  have b : HasFDerivAt (fun p : ℝ × ℝ => p.2^2) (0 : (ℝ × ℝ) →L[ℝ] ℝ) (0,0) := by simpa using a
+  refine ⟨hasFDerivAt_fst.prodMk b,?_⟩
   rintro ⟨g,h⟩; have z := h.self_of_nhds
   obtain ⟨r,hr,e⟩ := Metric.eventually_nhds_iff.mp h
-  have q := e (y := (0,r/2)) (by simp [Prod.dist_eq,Real.dist_eq,abs_of_pos hr,hr];linarith)
+  have q := e (y := (0,r/2)) (by simp [Prod.dist_eq,Real.dist_eq,abs_of_pos hr,hr] <;> linarith)
   dsimp at z q; nlinarith
 
 -- 536:35-42 After completion, independence of the extra variables follows only with the neighborhood rank condition.
@@ -129,7 +138,8 @@ theorem exercise_8_6_5 (f : Point m → Point n) (x : Point m) (h : ContDiffAt �
   let b := Module.finBasis ℝ A.range
   choose u hu using fun i => (b i).property
   have e : LinearIndependent ℝ (fun i => A (u i)) := by
-    simp_rw [hu]; exact b.linearIndependent.map' A.range.subtype (LinearMap.ker_eq_bot.mpr Subtype.val_injective)
+    have hval (i) : A (u i) = (b i).val := hu i
+    simp_rw [hval]; exact b.linearIndependent.map' A.range.subtype (LinearMap.ker_eq_bot.mpr Subtype.val_injective)
   have c : ContinuousAt (fun y i => fderiv ℝ f y (u i)) x := continuousAt_pi.mpr fun _ =>
     (h.continuousAt_fderiv one_ne_zero).clm_apply continuousAt_const
   filter_upwards [c.eventually e.eventually] with y hy
@@ -157,9 +167,9 @@ theorem exercise_8_6_6_b_ii : ¬ DifferentiableAt ℝ (fun x : ℝ => x*Real.sin
     apply tendsto_const_nhds.congr'
     filter_upwards with n
     have h : a+n*(2*Real.pi) ≠ 0 := by positivity
-    simp [Function.comp_apply,slope_def_field,Real.sin_add_nat_mul_two_pi,h]
+    simp [Function.comp_apply,slope_def_field,Real.sin_add_nat_mul_two_pi,h]; field_simp
   have u := (k (Real.pi/2) (by positivity)).symm.trans (k (2*Real.pi-Real.pi/2) (by linarith [Real.pi_pos]))
-  simp [Real.sin_sub] at u
+  norm_num [Real.sin_sub] at u
 
 -- 536:51-52 All reciprocal full turns are minima. Their stationary derivatives force any second derivative at zero to vanish.
 theorem exercise_8_6_6_b_iii : let f := fun x : ℝ => Real.exp (-(x⁻¹)^2)*(Real.sin x⁻¹)^2
@@ -193,7 +203,7 @@ theorem exercise_8_6_6_c (f : Point m → ℝ) (x : Point m) (h : ContDiffAt ℝ
 
 -- 536:57-537:5 For any two diagonalizations of the same Hessian quadratic form the negative counts coincide by inertia.
 theorem exercise_8_6_6_d (Q : QuadraticForm ℝ (Point m)) (a b : Fin m → ℝ)
-    (u : Q.Equivalent (QuadraticForm.weightedSumSquares ℝ a)) (v : Q.Equivalent (QuadraticForm.weightedSumSquares ℝ b)) :
+    (u : Q.Equivalent (QuadraticMap.weightedSumSquares ℝ a)) (v : Q.Equivalent (QuadraticMap.weightedSumSquares ℝ b)) :
     {i | a i < 0}.ncard={i | b i < 0}.ncard :=
   (QuadraticForm.sigNeg_of_equiv_weightedSumSquares u).symm.trans (QuadraticForm.sigNeg_of_equiv_weightedSumSquares v)
 

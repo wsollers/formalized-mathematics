@@ -38,13 +38,13 @@ variable {f g : ℝ → ℝ} {x d e M : ℝ}
 theorem p305_l39 (u : Continuous f) (h : Regular g) (m : exercise_8_3_3_b g) (x : ℝ) :
     conv f g x-f x = ∫ t in -π..π, (f (x-t)-f x)*g t := by
   simp_rw [sub_mul]
-  rw [integral_sub (h.continuousOn_mul (by fun_prop)) (h.const_mul _),integral_const_mul,m,mul_one]
+  rw [integral_sub (h.continuousOn_mul (by fun_prop)) (h.const_mul _),intervalIntegral.integral_const_mul,m,mul_one]
   rfl
 
 lemma massBound {a b : ℝ} (o : a ≤ b) (h : IntervalIntegrable g volume a b)
     (p : exercise_8_3_3_a g) (w : ∀ t ∈ Icc a b, |f (x-t)-f x| ≤ M) :
     |∫ t in a..b, (f (x-t)-f x)*g t| ≤ M*∫ t in a..b, g t := by
-  rw [← norm_eq_abs,← integral_const_mul]
+  rw [← norm_eq_abs,← intervalIntegral.integral_const_mul]
   apply intervalIntegral.norm_integral_le_of_norm_le o _ (h.const_mul M)
   filter_upwards with t i
   rw [Real.norm_eq_abs,abs_mul,abs_of_nonneg (p t)]
@@ -73,8 +73,8 @@ theorem p305_l112 (u : Continuous f) (h : Regular g) (p : exercise_8_3_3_a g)
     (fun t l => b t ⟨by linarith [l.1],l.2⟩)
   have w : (∫ t in -d..d, g t) ≤ 1 := by
     unfold exercise_8_3_3_b at m
-    linarith [split3 h v q,integral_nonneg_of_forall (show -π ≤ -d by linarith) p,
-      integral_nonneg_of_forall q p]
+    linarith [split3 h v q,integral_nonneg_of_forall (μ := volume) (show -π ≤ -d by linarith) p,
+      integral_nonneg_of_forall (μ := volume) q p]
   rw [p305_l39 u h m,split3 (h.continuousOn_mul (by fun_prop)) v q]
   apply (abs_add_le ..).trans
   apply (add_le_add (abs_add_le ..) C).trans
@@ -96,7 +96,7 @@ theorem approximate {ι : Type} {l : Filter ι} {G : ι → ℝ → ℝ}
   rw [mul_zero] at s
   filter_upwards [h.1,s.eventually (gt_mem_nhds (half_pos r))] with k m n
   rw [Real.dist_eq]
-  refine (p305_l112 u m.1 m.2.1 m.2.2 i j (half_pos r).le ?_ (fun y l => (b y l).le)).trans_lt
+  refine (p305_l112 u m.1 m.2.1 m.2.2 i j (half_pos r).le ?_ (fun y l => b y l)).trans_lt
     (by linarith)
   intro y l
   rw [← Real.dist_eq]; apply le_of_lt; apply w
@@ -122,22 +122,22 @@ lemma leftFacts : exercise_8_3_3_a leftMass ∧ exercise_8_3_3_b leftMass ∧
   have n : -π ≤ 0 := neg_nonpos.mpr pi_pos.le
   have z (d : ℝ) (p : 0 ≤ d) : (∫ t in d..π, leftMass t) = 0 := by
     rw [integral_congr (g := fun _ => (0:ℝ)) (fun t i => a t
-      ((le_min p pi_pos.le).trans i.1)),integral_zero]
+      ((le_min p pi_pos.le).trans i.1)),intervalIntegral.integral_zero]
   refine ⟨fun t => mul_nonneg (by positivity) (le_max_right ..),?_,fun d p => z d p.le,?_⟩
   · unfold exercise_8_3_3_b
     rw [← integral_add_adjacent_intervals (c.intervalIntegrable (-π) 0) (c.intervalIntegrable _ π),
       z 0 le_rfl,integral_congr (g := fun t => 2/π^2*(-t)) (by
-        rw [uIcc_of_le n]; exact fun t i => b t i.2),integral_const_mul,integral_neg,integral_id]
+        rw [uIcc_of_le n]; exact fun t i => b t i.2),intervalIntegral.integral_const_mul,intervalIntegral.integral_neg,integral_id]
     field_simp; ring
   have w : Continuous (fun t => sin (0-t)*leftMass t) := by fun_prop
   unfold conv definition_8_3_5
   rw [← integral_add_adjacent_intervals (w.intervalIntegrable (-π) 0) (w.intervalIntegrable _ π),
     integral_congr (a := 0) (g := fun _ => (0:ℝ)) (by
-      rw [uIcc_of_le pi_pos.le]; intro t i; simp [a t i.1]),integral_zero,
+      rw [uIcc_of_le pi_pos.le]; intro t i; simp [a t i.1]),intervalIntegral.integral_zero,
     integral_congr (g := fun t => 2/π^2*((1*t+0)*S 1 t)) (by
       rw [uIcc_of_le n]; intro t i; simp [S,b t i.2]; ring),
-    integral_const_mul,linearSin _ _ _ _ one_ne_zero]
-  simp [C,S]; field_simp; ring
+    intervalIntegral.integral_const_mul,linearSin _ _ _ _ one_ne_zero]
+  simp [C,S]; field_simp <;> ring
 
 theorem exercise_8_3_3_counterexample :
     (∀ r ∈ Ico (0:ℝ) 1, exercise_8_3_3_a leftMass ∧ exercise_8_3_3_b leftMass) ∧
@@ -146,7 +146,7 @@ theorem exercise_8_3_3_counterexample :
   exact ⟨fun _ _ => ⟨leftFacts.1,leftFacts.2.1⟩,fun d p => by simp [leftFacts.2.2.1 d p],
     contUC continuous_sin.continuousOn,sin_periodic,fun h =>
     (by have e := tendsto_nhds_unique h tendsto_const_nhds
-        simp [leftFacts.2.2.2,pi_ne_zero] at e)⟩
+        simp [leftFacts.2.2.2,pi_ne_zero] at e; exact (by positivity : (0:ℝ) < 2/π).ne e)⟩
 theorem exercise_8_3_4_counterexample : exercise_8_3_4_a (fun _ => leftMass) ∧
     exercise_8_3_4_b (fun _ => leftMass) ∧ exercise_8_3_4_c (fun _ => leftMass) ∧
     UC sin D ∧ Function.Periodic sin (2*π) ∧
@@ -154,7 +154,7 @@ theorem exercise_8_3_4_counterexample : exercise_8_3_4_a (fun _ => leftMass) ∧
   refine ⟨fun _ => leftFacts.1,fun _ => leftFacts.2.1,fun d p => by simp [leftFacts.2.2.1 d p],
     contUC continuous_sin.continuousOn,sin_periodic,fun h => ?_⟩
   have e := tendsto_nhds_unique h tendsto_const_nhds
-  simp [leftFacts.2.2.2,pi_ne_zero] at e
+  simp [leftFacts.2.2.2,pi_ne_zero] at e; exact (by positivity : (0:ℝ) < 2/π).ne e
 
 abbrev PositiveDensity := @exercise_8_3_3_a
 abbrev UnitDensity := @exercise_8_3_3_b

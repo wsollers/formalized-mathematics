@@ -3,6 +3,7 @@ import Bartle.RealAnalysis.Chapter09.Multipliers
 
 namespace Bartle.RealAnalysis.Chapter09
 noncomputable section
+set_option maxRecDepth 2048
 open Chapter03 Filter Topology Real FormalMultilinearSeries
 open scoped ENNReal NNReal
 variable {a : SeqR} {x p q : ℝ}
@@ -69,8 +70,9 @@ theorem harmonicRadius : rad harmCoeff = 1 := by
     rw [add_zero] at t
     apply t.congr'
     filter_upwards [eventually_ge_atTop 1] with n hn
-    simp only [harmCoeff,Nat.cast_add,Nat.cast_one,abs_of_nonneg (by positivity)]
-    field_simp; ring
+    simp only [harmCoeff,Nat.cast_add,Nat.cast_one]
+    rw [abs_of_nonneg (by positivity)]
+    field_simp <;> ring
   simpa using p282_l03 ((eventually_ge_atTop 1).mono fun n hn => by unfold harmCoeff; positivity) h
 -- 281:45-54 OnlyNegativeEndpoint
 theorem p281_l45 : rad harmCoeff = 1 ∧ converges harmCoeff (-1) ∧ ¬ converges harmCoeff 1 := by
@@ -93,7 +95,9 @@ theorem p281_l46 : rad sqCoeff = 1 ∧ ∀ x : ℝ, |x| = 1 → Summable (fun n 
 theorem p281_l54 : rad reflected = 1 ∧ converges reflected 1 ∧ ¬ converges reflected (-1) := by
   have e : root reflected = root harmCoeff := by ext i; simp [root,reflected,abs_mul,abs_pow]
   have w (x) : converges reflected x ↔ converges harmCoeff (-x) := by
-    simp [converges,power,reflected,neg_eq_neg_one_mul x,mul_pow,mul_assoc,mul_comm,mul_left_comm]
+    have e : (fun n => power reflected n x) = fun n => power harmCoeff n (-x) := by
+      funext n; unfold power reflected; rw [neg_eq_neg_one_mul x,mul_pow]; ring
+    unfold converges; rw [e]
   rw [w,w,neg_neg]
   refine ⟨?_,p281_l45.2⟩
   unfold rad definition_9_4_8 growth p281_l13; rw [e]; exact harmonicRadius
@@ -120,7 +124,7 @@ theorem exercise_9_4_6_a : rad (fun n => 1/(n:ℝ)^n) = ∞ := by
   have t : Lim (root (fun n => 1/(n:ℝ)^n)) 0 := by
     apply example_3_1_6_a.congr'
     filter_upwards [eventually_ge_atTop 1] with n hn
-    rw [root,abs_of_pos (by positivity),one_div,one_div,one_div,inv_rpow (by positivity),
+    rw [root,abs_of_pos (by positivity),one_div,one_div,inv_rpow (by positivity),
       pow_rpow_inv_natCast (by positivity) (by omega)]
   simpa [growth,p281_l13,Function.comp_def] using
     (ENNReal.continuous_ofReal.continuousAt.tendsto.comp t).limsup_eq
@@ -135,13 +139,14 @@ theorem exercise_9_4_6_b (α : ℝ) : rad (fun n => (n:ℝ)^α/n.factorial) = �
   apply v.congr'
   filter_upwards [eventually_ge_atTop 1] with n hn
   rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_pos (by positivity),abs_of_pos (by positivity),
-    Nat.factorial_succ,show (1:ℝ)+1/n = (n+1)/n by field_simp; ring,div_rpow (by positivity) (by positivity)]
+    Nat.factorial_succ,show (1:ℝ)+1/n = (n+1)/n by field_simp <;> ring,div_rpow (by positivity) (by positivity)]
   push_cast; field_simp
 -- 284:55-55 SelfPowerFactorialRadius
 theorem exercise_9_4_6_c : rad (fun n => (n:ℝ)^n/n.factorial) = ENNReal.ofReal (1/exp 1) := by
   apply p282_l03 ((eventually_ge_atTop 1).mono fun i hi => by positivity)
   apply ((tendsto_const_nhds (x := (1:ℝ))).div example_3_3_6.2.2.1 (exp_pos 1).ne').congr'
   filter_upwards [eventually_ge_atTop 1] with n hn
+  simp only [Pi.div_apply]
   rw [← reverseEuler n hn,reversePower,abs_of_pos (by positivity),Nat.factorial_succ,pow_succ]
   push_cast; field_simp
 -- 284:55-55 ReciprocalLogRadius
@@ -157,9 +162,10 @@ theorem exercise_9_4_6_d : rad (fun n => (log n)⁻¹) = 1 := by
   filter_upwards [eventually_ge_atTop 2] with n hn
   have l := p n hn
   have b := p (n+1) (by omega)
-  rw [abs_of_pos (by positivity),show (1:ℝ)+1/n = (↑(n+1:ℕ):ℝ)/n by push_cast; field_simp; ring,
+  simp only [Pi.inv_apply]
+  rw [abs_of_pos (by positivity),show (1:ℝ)+1/n = (↑(n+1:ℕ):ℝ)/n by push_cast; field_simp <;> ring,
     log_div (by positivity) (by positivity)]
-  field_simp; ring
+  field_simp <;> ring
 -- 284:56-56 InverseCentralBinomialRadius
 theorem exercise_9_4_6_e : rad (fun n => (n.factorial:ℝ)^2/(2*n).factorial) = 4 := by
   have t := (tendsto_const_nhds (x := (4:ℝ))).sub
@@ -171,18 +177,19 @@ theorem exercise_9_4_6_e : rad (fun n => (n.factorial:ℝ)^2/(2*n).factorial) = 
   filter_upwards with n
   rw [abs_of_pos (by positivity),show 2*(n+1)=2*n+1+1 by omega,Nat.factorial_succ (2*n+1),
     Nat.factorial_succ (2*n),Nat.factorial_succ n]
-  push_cast; field_simp; ring
+  push_cast; field_simp <;> ring
 -- 284:56-56 NegativeSquareRootExponentRadius
 theorem exercise_9_4_6_f : rad (fun n => (n:ℝ)^(-√(n:ℝ))) = 1 := by
   apply limitRadiusOne
   have h := ((isLittleO_log_rpow_rpow_atTop 1 (by norm_num : (0:ℝ)<1/2)).tendsto_div_nhds_zero.comp natTop).neg.exp
-  simp only [neg_zero,exp_zero] at h
+  simp only [neg_zero,NormedSpace.exp_zero] at h
   apply h.congr'
   filter_upwards [eventually_ge_atTop 1] with n hn
   have u : 0 < (n:ℝ) := by positivity
-  simp only [root,abs_of_pos (rpow_pos_of_pos u _),Function.comp_apply,rpow_one,← sqrt_eq_rpow,
-    ← rpow_mul u.le,rpow_def_of_pos u]
-  congr 1; field_simp; rw [sq_sqrt u.le]; ring
+  change NormedSpace.exp (-(log (n:ℝ)^1/(n:ℝ)^(1/2:ℝ))) = root _ n
+  rw [← Real.exp_eq_exp_ℝ,rpow_one,← sqrt_eq_rpow,root,abs_of_pos (rpow_pos_of_pos u _),← rpow_mul u.le,rpow_def_of_pos u]
+  congr 1
+  field_simp [u.ne', (sqrt_pos.mpr u).ne'] <;> nlinarith [congrArg (fun z : ℝ => z*log n) (sq_sqrt u.le)]
 
 theorem boundedRadius (h : ∀ n ≥ 1, |a n| ≤ q) : 1 ≤ rad a := by
   rw [p281_l24,← ENNReal.coe_one]
@@ -227,10 +234,10 @@ theorem exercise_9_4_5 :
     exercise_9_4_9 (q := 2) one_pos (fun i _ => by unfold b; split <;> norm_num),?_⟩
   rintro ⟨L,t⟩
   have u : Lim (fun _ => (1:ℝ)/2) L := by
-    apply (t.comp (show StrictMono (fun n : ℕ => 2*n) by intro i j h; omega).tendsto_atTop).congr'
+    apply (t.comp (show StrictMono (fun n : ℕ => 2*n) by intro i j h; change 2*i < 2*j; omega).tendsto_atTop).congr'
     filter_upwards with n; simp [b,show (2*n+1)%2≠0 by omega]
   have v : Lim (fun _ => (2:ℝ)) L := by
-    apply (t.comp (show StrictMono (fun n : ℕ => 2*n+1) by intro i j h; omega).tendsto_atTop).congr'
+    apply (t.comp (show StrictMono (fun n : ℕ => 2*n+1) by intro i j h; change 2*i+1 < 2*j+1; omega).tendsto_atTop).congr'
     filter_upwards with n; simp [b,show (2*n+1)%2≠0 by omega,show (2*n+1+1)%2=0 by omega]
   linarith [tendsto_nhds_unique u tendsto_const_nhds,tendsto_nhds_unique v tendsto_const_nhds]
 

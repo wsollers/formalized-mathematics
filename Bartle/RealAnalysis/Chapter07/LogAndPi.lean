@@ -17,13 +17,13 @@ theorem logSmooth : Smooth logJet 4 1 2 := by
   have z := P x i
   apply HasDerivAt.hasDerivWithinAt
   interval_cases k
-  · convert (hasDerivAt_id' x).inv z.ne' using 1 <;> simp [logJet,one_div]
-  · convert (hasDerivAt_const x (-1:ℝ)).div (p170_l55 x) (by positivity) using 1
-    norm_num [logJet]; field_simp; ring
-  · convert (hasDerivAt_const x (2:ℝ)).div (hasDerivAt_pow 3 x) (by positivity) using 1
-    norm_num [logJet]; field_simp; ring
-  convert (hasDerivAt_const x (-6:ℝ)).div (hasDerivAt_pow 4 x) (by positivity) using 1
-  norm_num [logJet]; field_simp; ring
+  · convert (hasDerivAt_id' x).inv z.ne' using 1 <;> first | rfl | simp [logJet,one_div,Pi.inv_def]
+  · convert (hasDerivAt_const x (-1:ℝ)).div (p170_l55 x) (by positivity) using 1 <;> try rfl
+    norm_num [logJet] <;> field_simp <;> ring
+  · convert (hasDerivAt_const x (2:ℝ)).div (hasDerivAt_pow 3 x) (by positivity) using 1 <;> try rfl
+    norm_num [logJet] <;> field_simp <;> ring
+  convert (hasDerivAt_const x (-6:ℝ)).div (hasDerivAt_pow 4 x) (by positivity) using 1 <;> try rfl
+  norm_num [logJet] <;> field_simp <;> ring
 
 theorem logArea : J (logJet 0) 1 2 = log 2 := by
   simpa [logJet,J,one_div] using integral_inv_of_pos one_pos (by norm_num : (0:ℝ) < 2)
@@ -54,10 +54,12 @@ theorem exercise_7_4_2 :
   obtain ⟨x,i,e⟩ := theorem_7_4_8 (by norm_num) (by decide : 0 < 4) ⟨2,rfl⟩ logSmooth
   have p : 0 < x := by linarith [i.1]
   have H : logJet 4 x ∈ Icc (24/32:ℝ) 24 := by
-    rw [logJet,mem_Icc,le_div_iff₀ (by positivity),div_le_iff₀ (by positivity)]
+    change 24/x^5 ∈ Icc (24/32:ℝ) 24
+    rw [mem_Icc,le_div_iff₀ (by positivity),div_le_iff₀ (by positivity)]
     constructor <;> linarith [pow_le_pow_left₀ zero_le_one i.1 5,pow_le_pow_left₀ p.le i.2 5]
   rw [logArea,Q] at e; norm_num [pitch] at e
-  rw [Q]; simp only [mem_Icc]; split_ands <;> linarith [H.1,H.2]
+  refine ⟨Q,⟨?_,?_⟩,by norm_num,⟨?_,?_⟩,by norm_num⟩ <;> try rw [Q]
+  all_goals linarith [H.1,H.2]
 
 abbrev atanJet : Jet
   | 0 => fun x => 1/(1+x^2)
@@ -67,19 +69,19 @@ abbrev atanJet : Jet
   | _ => fun x => 24*(5*x^4-10*x^2+1)/(1+x^2)^5
 
 theorem atanSmooth : Smooth atanJet 4 0 1 := by
-  refine ⟨fun k j x _ => ?_,by simp [atanJet]; fun_prop (disch := positivity)⟩
+  refine ⟨fun k j x _ => ?_,by change ContinuousOn (fun x : ℝ => 24*(5*x^4-10*x^2+1)/(1+x^2)^5) _; exact ContinuousOn.div (by fun_prop) (by fun_prop) (fun x _ => by positivity)⟩
   have q := (p170_l55 x).const_add 1
   have u := hasDerivAt_id' x
   apply HasDerivAt.hasDerivWithinAt
   interval_cases k
-  · convert (hasDerivAt_const x (1:ℝ)).div q (by positivity) using 1
-    norm_num [atanJet]; ring
-  · convert (u.const_mul (-2)).div (q.pow 2) (by positivity) using 1
-    norm_num [atanJet]; field_simp; ring
-  · convert ((((p170_l55 x).const_mul 3).sub_const 1).const_mul 2).div (q.pow 3) (by positivity) using 1
-    norm_num [atanJet]; field_simp; ring
-  convert ((u.const_mul 24).mul ((p170_l55 x).const_sub 1)).div (q.pow 4) (by positivity) using 1
-  norm_num [atanJet]; field_simp; ring
+  · convert (hasDerivAt_const x (1:ℝ)).div q (by positivity) using 1 <;> try rfl
+    norm_num [atanJet] <;> ring
+  · convert (u.const_mul (-2)).div (q.pow 2) (by change (1+x^2)^2 ≠ 0; positivity) using 1 <;> try rfl
+    norm_num [atanJet] <;> field_simp <;> ring
+  · convert ((((p170_l55 x).const_mul 3).sub_const 1).const_mul 2).div (q.pow 3) (by change (1+x^2)^3 ≠ 0; positivity) using 1 <;> try rfl
+    norm_num [atanJet] <;> field_simp <;> ring
+  convert ((u.const_mul 24).mul ((p170_l55 x).const_sub 1)).div (q.pow 4) (by change (1+x^2)^4 ≠ 0; positivity) using 1 <;> try rfl
+  norm_num [atanJet] <;> field_simp <;> ring
 
 theorem atanArea : J (atanJet 0) 0 1 = π/4 := by
   simpa [atanJet,add_comm,arctan_one] using HasR.val zero_lt_one (example_7_3_2_b zero_lt_one)
@@ -114,7 +116,7 @@ theorem exercise_7_4_4 (n : ℕ) (p : 0 < n) :
   refine ⟨E,fun q => ?_⟩
   rw [← atanArea]
   apply lt_of_le_of_lt _ (E.mpr q)
-  convert corollary_7_4_4 zero_lt_one p exercise_7_4_3.1 exercise_7_4_3.2.1 using 1; ring
+  convert corollary_7_4_4 zero_lt_one p exercise_7_4_3.1 exercise_7_4_3.2.1 using 1 <;> first | rfl | ring
 
 theorem hint_7_4_4 (n : ℕ) (p : 0 < n) :
     (2/(12*(n:ℝ)^2) < 10^(-6:ℤ) ↔ 1000/√6 < n) ∧
@@ -137,7 +139,8 @@ theorem exercise_7_4_5 :
   have H (x) (i : x ∈ Icc (0:ℝ) 1) : |atanJet 4 x| ≤ 96 := by
     have B : 1 ≤ (1+x^2)^5 := one_le_pow₀ (by nlinarith)
     have W : x^2 ≤ 1 := by nlinarith [i.1,i.2]
-    rw [atanJet,abs_div,abs_of_pos (by positivity : 0 < (1+x^2)^5),div_le_iff₀ (by positivity),abs_le]
+    change |24*(5*x^4-10*x^2+1)/(1+x^2)^5| ≤ _
+    rw [abs_div,abs_of_pos (by positivity : 0 < (1+x^2)^5),div_le_iff₀ (by positivity),abs_le]
     constructor <;> nlinarith [sq_nonneg (x^2-1),sq_nonneg x]
   refine ⟨H,?_,by norm_num⟩
   have E := corollary_7_4_9 zero_lt_one (by decide : 0 < 4) ⟨2,rfl⟩ atanSmooth H
@@ -156,7 +159,7 @@ theorem exercise_7_4_6 (n : ℕ) (p : 0 < n) (e : Even n) :
   refine ⟨E,fun q => ?_⟩
   rw [← atanArea]
   apply lt_of_le_of_lt _ (E.mpr q)
-  convert corollary_7_4_9 zero_lt_one p e atanSmooth exercise_7_4_5.1 using 1; ring
+  convert corollary_7_4_9 zero_lt_one p e atanSmooth exercise_7_4_5.1 using 1 <;> first | rfl | ring
 
 abbrev TrapezoidLogTwo := @exercise_7_4_1
 abbrev SimpsonLogTwo := @exercise_7_4_2

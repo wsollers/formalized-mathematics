@@ -18,7 +18,9 @@ theorem theorem_6_2_1 (h : Proper f a b) (k : Proper g a b) (α β : ℝ) :
   refine ⟨proposition_6_1_4_a (proposition_6_1_4_b h α) (proposition_6_1_4_b k β),?_⟩
   apply Eq.symm
   apply unique h.1
-  simp only [p354_l23,p369_l29]
+  rw [p354_l23]
+  change Tendsto (fun q => definition_6_1_3 (α • f + β • g) q) _ _
+  simp_rw [p369_l29]
   exact ((p354_l23.mp (bridge h).2).const_mul α).add ((p354_l23.mp (bridge k).2).const_mul β)
 
 -- 369:50-57 definition IntegralFunctional | Bundle the real-valued linear map on the proper subspace.
@@ -111,10 +113,10 @@ lemma weighted (h : Proper f a b) (k : Proper g a b) (u : MapsTo f (Icc a b) (Ic
   have v := (bridge (proposition_6_1_4_e h k)).1
   apply ratio (t.1.trans t.2) _ (integral_nonneg h.1.le s)
   constructor
-  · rw [← integral_const_mul]
+  · rw [← intervalIntegral.integral_const_mul]
     exact integral_mono_on h.1.le ((bridge k).1.const_mul _) v
       (fun x hx => mul_le_mul_of_nonneg_right (u hx).1 (s x hx))
-  · rw [← integral_const_mul]
+  · rw [← intervalIntegral.integral_const_mul]
     exact integral_mono_on h.1.le v ((bridge k).1.const_mul _)
       (fun x hx => mul_le_mul_of_nonneg_right (u hx).2 (s x hx))
 
@@ -163,7 +165,7 @@ theorem corollary_6_2_3 (h : ContinuousOn f (uIcc a b)) :
     exact Or.inr (corollary_6_1_1 (min_lt_max.mpr e) h)
   obtain ⟨y,hy,k⟩ := corollary_6_2_2 r
   have K := isCompact_uIcc.image_of_continuousOn h
-  have N := (nonempty_uIcc a b).image f
+  have N := (show (uIcc a b).Nonempty from nonempty_uIcc).image f
   obtain ⟨x,hx,rfl⟩ := (isPreconnected_uIcc.image f h).Icc_subset (K.sInf_mem N) (K.sSup_mem N) hy
   exact ⟨x,hx,k⟩
 abbrev LinearSamples := @p369_l29

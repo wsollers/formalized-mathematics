@@ -17,7 +17,7 @@ def binJet (m : ℝ) : Jet := fun n t => fall m n*(1+t)^(m-n)
 theorem binJetStep (m : ℝ) (n : ℕ) {t : ℝ} (h : 0 ≤ t) :
     HasDerivAt (binJet m n) (binJet m (n+1) t) t := by
   convert (((hasDerivAt_id' t).const_add 1).rpow_const
-    (p := m-n) (Or.inl (by positivity))).const_mul (fall m n) using 1
+    (p := m-n) (Or.inl (by positivity))).const_mul (fall m n) using 1 <;> try rfl
   rw [binJet,fallStep,Nat.cast_add,Nat.cast_one,← sub_sub]; ring
 theorem binCoeff (m : ℝ) (n) : binJet m n 0 / n.factorial = Ring.choose m n := by
   simp [binJet,fall,mul_div_cancel_left₀,Nat.factorial_ne_zero]
@@ -44,7 +44,7 @@ theorem exercise_9_4_14 (m : ℝ) (p : 0 ≤ x) (q : x < 1) :
     rcases p.eq_or_lt with h|h
     · subst x; simpa [(p196_l35 _ _ _).1] using e
     obtain ⟨c,w,g⟩ := localTaylor (D := binJet m) Set.ordConnected_Ici
-      (show (0:ℝ) ∈ Set.Ici 0 from le_rfl) (show x ∈ Set.Ici 0 from p)
+      (show (0:ℝ) ∈ Set.Ici 0 from Set.mem_Ici.mpr le_rfl) (show x ∈ Set.Ici 0 from p)
       (fun i _ t ht => binJetStep m i ht) h.ne
     rw [Set.uIoo_of_lt h] at w
     have b := rpow_le_one_of_one_le_of_nonpos (show 1 ≤ 1+c by linarith [w.1])
@@ -77,7 +77,8 @@ theorem halfCoeff (n) : Ring.choose (-1/2:ℝ) n * (-1:ℝ)^n = halfProduct n :=
       mul_assoc,mul_assoc] at e
     have v := mul_left_cancel₀ (by positivity : (n.factorial:ℝ) ≠ 0) e
     rw [pow_succ,halfStep,← ih]
-    field_simp; linear_combination -2*(-1:ℝ)^n*v
+    rw [← mul_div_assoc, eq_div_iff (by positivity)]
+    linear_combination -2*(-1:ℝ)^n*v
 
 -- 387:49-51 NegativeHalfBinomial
 theorem p387_l49 (p : 0 ≤ x) (q : x < 1) :
@@ -85,12 +86,12 @@ theorem p387_l49 (p : 0 ≤ x) (q : x < 1) :
   have w : -x ∈ Metric.eball (0:ℝ) 1 := by
     simpa [Metric.mem_eball,edist_dist,Real.dist_eq,abs_of_nonneg p] using
       (show ENNReal.ofReal x < 1 by simpa using (ENNReal.ofReal_lt_ofReal_iff one_pos).mpr q)
-  have h := (one_add_rpow_hasFPowerSeriesOnBall_zero (a := (-1/2:ℝ))).hasSum w
+  have h := (Real.one_add_rpow_hasFPowerSeriesOnBall_zero (a := (-1/2:ℝ))).hasSum w
   simp only [binomialSeries,FormalMultilinearSeries.ofScalars_apply_eq,smul_eq_mul,zero_add,
     ← sub_eq_add_neg] at h
-  convert h using 1
-  ext i
-  rw [neg_eq_neg_one_mul x,mul_pow,← mul_assoc,halfCoeff]
+  convert h using 1 <;> try rfl
+  · ext i; rw [neg_eq_neg_one_mul x,mul_pow,← mul_assoc,halfCoeff]
+  · simp [sub_eq_add_neg]
 
 abbrev LagrangeBinomialExpansion := @exercise_9_4_14
 abbrev NegativeHalfBinomial := @p387_l49

@@ -3,7 +3,7 @@ import Bridger.RealAnalysisConstructive.Chapter07.Fourier
 
 namespace Bridger.RealAnalysisConstructive.Chapter08
 noncomputable section
-open Set Real Filter Topology MeasureTheory intervalIntegral Chapter03 Chapter04 Chapter07
+open Set Real Filter Topology MeasureTheory intervalIntegral Chapter03 Chapter04 Chapter05 Chapter07
 variable {a b x : ℝ}
 
 def example_8_3_13 (t : ℝ) := (t ∈ Ioo (-π) 0) ⊕' (t ∈ Ioo 0 π)
@@ -12,7 +12,7 @@ def side {t : ℝ} : example_8_3_13 t → ℝ
   | .inr _ => 1
 
 -- The zero fill below is for integration and limits only.
-def stair (t : ℝ) := if sin t < 0 then -1 else if 0 < sin t then 1 else 0
+def stair (t : ℝ) : ℝ := if sin t < 0 then -1 else if 0 < sin t then 1 else 0
 lemma stairRight (i : x ∈ Ioo 0 π) : stair x = 1 := by
   have p := sin_pos_of_pos_of_lt_pi i.1 i.2
   simp [stair,p,p.not_gt]
@@ -48,7 +48,7 @@ theorem p308_l31 (n : ℕ) : A stair n = 0 ∧ B stair n = 2*(1-(-1:ℝ)^n)/(π*
   obtain ⟨r,s⟩ := lemma_8_3_11_2 stairReg stairOdd n
   refine ⟨r,?_⟩
   by_cases e : n = 0
-  · simp [s,e,S]
+  · subst n; rw [s]; simp [S]
   rw [s,integral_congr_Ioo_of_le pi_pos.le (g := fun t => (0*t+1)*S n t)
     (fun _ i => by simp [stairRight i]),linearSin 0 π 0 1 e]
   simp [C,cos_nat_mul_pi]; field_simp; ring
@@ -61,7 +61,8 @@ theorem p308_l52 (N : ℕ) (x : ℝ) : definition_8_0_2 stair (2*N) x = pulse N 
   | succ N ih =>
     rw [show 2*(N+1) = 2*N+1+1 by omega,Finset.sum_range_succ,Finset.sum_range_succ,
       ← add_assoc,← add_assoc,ih,Finset.sum_range_succ]
-    simp [term,S,(p308_l31 _).1,(p308_l31 _).2,pow_add,pow_mul]; ring
+    rw [mul_add,add_assoc]; congr 1
+    simp [term,S,(p308_l31 _).1,(p308_l31 _).2,pow_add,pow_mul,mul_inv_rev] <;> field_simp <;> ring
 
 lemma pulseSaw (N : ℕ) (x : ℝ) :
     pulse N x = 4/π*(sums saw (2*N) x-1/2*sums saw N (2*x)) := by
@@ -70,8 +71,10 @@ lemma pulseSaw (N : ℕ) (x : ℝ) :
   induction N with
   | zero => simp [pref]
   | succ N ih =>
-    rw [show 2*(N+1) = 2*N+1+1 by omega,step,step,step,Finset.sum_range_succ,ih]
-    simp only [saw,fourier,harm,wave,Nat.cast_add,Nat.cast_mul,Nat.cast_one,Nat.cast_ofNat]
+    rw [show 2*(N+1) = 2*N+1+1 by omega,Chapter03.step,Chapter03.step,Chapter03.step,Finset.sum_range_succ,ih]
+    generalize pref (fun i => saw i x) (2*N) = U
+    generalize pref (fun i => saw i (2*x)) N = V
+    simp only [saw,Chapter03.fourier,harm,Chapter03.wave,Nat.cast_add,Nat.cast_mul,Nat.cast_one,Nat.cast_ofNat]
     rw [show (2*(N:ℝ)+1+1)*x = (N+1:ℝ)*(2*x) by ring,
       show 2*(N:ℝ)+1+1 = 2*(N+1:ℝ) by ring]
     field_simp; ring
@@ -82,8 +85,9 @@ theorem p308_l61 (i : x ∈ Ioo 0 π) : Tendsto (fun n => pulse n x) atTop (𝓝
   have t : Tendsto (fun n : ℕ => 2*n) atTop atTop :=
     tendsto_atTop_mono (fun n => by dsimp; omega) tendsto_id
   simp_rw [pulseSaw]
-  convert ((u.comp t).sub (v.const_mul (1/2))).const_mul (4/π) using 2
-  field_simp; ring
+  have E : 4/π*((π-x)/2-(1/2)*((π-2*x)/2)) = 1 := by field_simp; ring
+  conv_rhs => rw [← E]
+  exact ((u.comp t).sub (v.const_mul (1/2))).const_mul (4/π)
 
 theorem p308_l62 (o : a ≤ b) (h : ∀ k : ℤ, k*π ∉ Icc a b) :
     ∃ f, U pulse f (Icc a b) := by
@@ -106,8 +110,8 @@ theorem p308_l62 (o : a ≤ b) (h : ∀ k : ℤ, k*π ∉ Icc a b) :
 
 lemma pulseShift (n : ℕ) (x : ℝ) (k : ℤ) :
     pulse n (x+k*π) = (-1:ℝ)^k*pulse n x := by
-  unfold pulse; rw [mul_left_comm,Finset.mul_sum]
-  congr 1; apply Finset.sum_congr rfl
+  unfold pulse; rw [mul_left_comm]
+  congr 1; rw [Finset.mul_sum]; apply Finset.sum_congr rfl
   intro j _
   rw [mul_add,show (2*j+1:ℝ)*(k*π) = k*π+(((j:ℤ)*k:ℤ):ℝ)*(2*π) by push_cast; ring,
     ← add_assoc,sin_add_int_mul_two_pi,sin_add_int_mul_pi,mul_div_assoc]
@@ -128,8 +132,7 @@ theorem p309_l03 (k : ℤ) (n : ℕ) : pulse n (k*π) = 0 := by
 theorem p309_l06 : ¬∃ f, U pulse f univ := by
   rintro ⟨f,h⟩
   have z : f 0 = 0 := tendsto_nhds_unique (point h 0 trivial)
-    (by simpa using (show Tendsto (fun n => pulse n ((0:ℤ)*π)) atTop (𝓝 0) by
-      simp [p309_l03]))
+    (by simpa [pulse] using (tendsto_const_nhds (x := (0:ℝ)) (f := atTop (α := ℕ))))
   have u := theorem_7_1_13 (restrictU h (subset_univ (Icc 0 π)))
     (fun _ => contUC (by unfold pulse; fun_prop))
   obtain ⟨d,p,r⟩ := u (1/2) (by norm_num)
@@ -146,13 +149,13 @@ lemma rampSum (n : ℕ) (x : ℝ) : definition_8_0_2 id n x = -2*sums saw n (x+�
   simp only [(exercise_8_0_3_d _).1,zero_div,zero_add,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
-  simp only [term,(exercise_8_0_3_d _).1,(exercise_8_0_3_d _).2,S,saw,fourier,harm,wave,
-    ← Nat.cast_succ,mul_add,sin_add_nat_mul_pi]; ring
+  simp only [term,(exercise_8_0_3_d _).1,(exercise_8_0_3_d _).2,S,saw,Chapter03.fourier,harm,Chapter03.wave,
+    ← Nat.cast_succ,mul_add,sin_add_nat_mul_pi,Nat.add_comm 1 j,pow_succ]; ring
 theorem exercise_8_3_5_d_absolute (h : sin x ≠ 0) :
     Tendsto (fun N => ∑ j ∈ Finset.range N, |term (A id) (B id) (j+1) x|) atTop atTop := by
-  have e (j : ℕ) : term (A id) (B id) (j+1) x = -2*fourier sin (x+π) j := by
+  have e (j : ℕ) : term (A id) (B id) (j+1) x = -2*Chapter03.fourier sin (x+π) j := by
     simp only [term,(exercise_8_0_3_d _).1,(exercise_8_0_3_d _).2,S,
-      fourier,harm,wave,← Nat.cast_succ,mul_add,sin_add_nat_mul_pi]; ring
+      Chapter03.fourier,harm,Chapter03.wave,← Nat.cast_succ,mul_add,sin_add_nat_mul_pi,Nat.add_comm 1 j,pow_succ]; ring
   apply tendsto_atTop_mono _ (exercise_3_3_16 (x := x+π) (by simpa using h))
   intro n; unfold pref; apply Finset.sum_le_sum
   intro j _; rw [e,abs_mul]
@@ -160,8 +163,9 @@ theorem exercise_8_3_5_d_absolute (h : sin x ≠ 0) :
 theorem exercise_8_3_5_d (i : x ∈ Ioo (-π) π) :
     Tendsto (fun n => definition_8_0_2 id n x) atTop (𝓝 x) := by
   simp_rw [rampSum]
-  convert (exercise_7_1_10_b (x := x+π) ⟨by linarith [i.1],by linarith [i.2]⟩).const_mul (-2) using 2
-  ring
+  have E : -2*((π-(x+π))/2) = x := by ring
+  conv_rhs => rw [← E]
+  exact (exercise_7_1_10_b (x := x+π) ⟨by linarith [i.1],by linarith [i.2]⟩).const_mul (-2)
 theorem exercise_8_3_5_d_uniform (l : -π < a) (o : a ≤ b) (r : b < π) :
     U (definition_8_0_2 id) id (Icc a b) := by
   obtain ⟨g,v⟩ := exercise_7_1_10_a_corrected (show a+π ≤ b+π by linarith) (by
@@ -181,7 +185,7 @@ theorem exercise_8_3_5_d_ends : (∀ n, definition_8_0_2 id n (-π) = 0 ∧
     definition_8_0_2 id n π = 0) ∧ ¬∃ f, U (definition_8_0_2 id) f D := by
   have e (n : ℕ) : definition_8_0_2 id n (-π) = 0 ∧ definition_8_0_2 id n π = 0 := by
     rw [rampSum,rampSum,neg_add_cancel,show π+π = 0+2*π by ring,exercise_7_1_10]
-    simp [sums,pref,saw,fourier,wave]
+    simp [sums,pref,saw,Chapter03.fourier,Chapter03.wave]
   refine ⟨e,?_⟩
   rintro ⟨f,h⟩
   have z : f π = 0 := tendsto_nhds_unique (point h π ⟨orderPi,le_rfl⟩)

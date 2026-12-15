@@ -52,7 +52,7 @@ theorem p582_l19 (g v₀ x₀ : ℝ) {m : ℝ} (hm : 0 < m) :
   intro X
   have dx (t) : HasDerivAt X (g*t+v₀) t := by
     have d := hasDerivAt_id' t
-    convert ((((d.pow 2).const_mul g).div_const 2).add (d.const_mul v₀)).add_const x₀ using 1
+    convert ((((d.pow 2).const_mul g).div_const 2).add (d.const_mul v₀)).add_const x₀ using 1 <;> try rfl
     norm_num <;> ring
   have dv (t : ℝ) : HasDerivAt (fun u => g*u+v₀) g t := by
     simpa using ((hasDerivAt_id' t).const_mul g).add_const v₀
@@ -64,10 +64,10 @@ theorem p582_l19 (g v₀ x₀ : ℝ) {m : ℝ} (hm : 0 < m) :
   · have speed (u) (hu : u ∈ Icc 0 t) : v u = g*u+v₀ := by
       have e := Chapter05.constantOnSegment (fun z => v z - (g*z+v₀)) (a := 0) (b := u)
         (fun z hz => by
-          simpa using (h z ⟨hz.1, hz.2.trans hu.2⟩).2.sub (dv z)) hu.1
+          simpa [Pi.sub_def] using (h z ⟨hz.1, hz.2.trans hu.2⟩).2.sub (dv z)) hu.1
       simpa [hv, sub_eq_zero] using e
     have e := Chapter05.constantOnSegment (fun z => x z-X z) (a := 0) (b := t)
-      (fun z hz => by simpa [speed z hz] using (h z hz).1.sub (dx z)) ht
+      (fun z hz => by simpa [speed z hz,Pi.sub_def] using (h z hz).1.sub (dx z)) ht
     simpa [hx, show X 0 = x₀ by simp [X], sub_eq_zero] using e
 abbrev UniformGravityTrajectory := @p582_l19
 
@@ -100,7 +100,7 @@ theorem problem_a_3_3_second_obstruction :
       Tendsto v atTop atTop := by
   refine ⟨fun t => t^2/2, fun t => t, by norm_num, rfl,
     fun t => ⟨?_, 1, hasDerivAt_id' t, by norm_num⟩, tendsto_id⟩
-  convert ((hasDerivAt_id' t).pow 2).div_const 2 using 1
+  convert ((hasDerivAt_id' t).pow 2).div_const 2 using 1 <;> try rfl
   norm_num <;> ring
 abbrev AccelerationDragUnbounded := @problem_a_3_3_second_obstruction
 

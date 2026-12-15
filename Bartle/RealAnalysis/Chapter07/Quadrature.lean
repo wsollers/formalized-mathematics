@@ -111,19 +111,21 @@ theorem p232_l49 (l : a < b) (p : 0 < n) :
   constructor
   · intro H
     have U := p232_l53 l p (.inl H)
-    rwa [uIcc_of_le (sub_nonneg.mp (by rw [p232_l36 _ _ _ p]; exact mul_nonneg z.le
-      (sub_nonneg.mpr (H (left_mem_Icc.mpr l.le) (right_mem_Icc.mpr l.le) l.le))))] at U
+    have diff := p232_l36 f a b p
+    have nonneg := mul_nonneg z.le (sub_nonneg.mpr (H (left_mem_Icc.mpr l.le) (right_mem_Icc.mpr l.le) l.le))
+    rwa [uIcc_of_le (show Lrule f a b n ≤ Rrule f a b n by linarith)] at U
   intro H
   have U := p232_l53 l p (.inr H)
-  rwa [uIcc_of_ge (sub_nonpos.mp (by rw [p232_l36 _ _ _ p]; exact mul_nonpos_of_nonneg_of_nonpos z.le
-    (sub_nonpos.mpr (H (left_mem_Icc.mpr l.le) (right_mem_Icc.mpr l.le) l.le))))] at U
+  have diff := p232_l36 f a b p
+  have nonpos := mul_nonpos_of_nonneg_of_nonpos z.le (sub_nonpos.mpr (H (left_mem_Icc.mpr l.le) (right_mem_Icc.mpr l.le) l.le))
+  rwa [uIcc_of_ge (show Rrule f a b n ≤ Lrule f a b n by linarith)] at U
 
 theorem theorem_7_4_1 (l : a < b) (p : 0 < n) (m : p161_l32 f (Icc a b)) :
-    |J f a b-trap f a b n| ≤ |f b-f a|*((b-a)/(2*n)) := by
+    |J f a b-trap f a b n| ≤ |f b-f a| * ((b-a)/(2*n)) := by
   have H := p232_l53 l p m
-  rw [p232_l45 _ _ _ p,show |f b-f a|*((b-a)/(2*n)) = |Rrule f a b n-Lrule f a b n|/2 by
+  rw [p232_l45 _ _ _ p,show |f b-f a| * ((b-a)/(2*n)) = |Rrule f a b n-Lrule f a b n|/2 by
     rw [p232_l36 _ _ _ p,abs_mul,abs_of_pos (div_pos (sub_pos.mpr l) (by positivity) :
-      0 < pitch a b n)]; unfold pitch; ring]
+      0 < pitch a b n)]; ring]
   unfold uIcc at H; rw [mem_Icc] at H
   rw [abs_le]; cases le_total (Lrule f a b n) (Rrule f a b n) <;>
     simp [min_def,max_def] at H <;> split_ifs at H <;>
@@ -132,7 +134,7 @@ theorem theorem_7_4_1 (l : a < b) (p : 0 < n) (m : p161_l32 f (Icc a b)) :
 theorem p233_l40 (l : a < b) (m c : ℝ) :
     HasR (fun x => m*x+c) a b (tr (fun x => m*x+c) a b) := by
   convert theorem_7_1_4_b (theorem_7_1_4_a (example_7_3_2_a l) m)
-    (example_7_1_3_a c a b) using 1; unfold tr; ring
+    (example_7_1_3_a c a b) using 1 <;> first | rfl | (unfold tr; ring)
 
 theorem p233_l32 (l : a < b) (p : 0 < n) (f : ℝ → ℝ) :
     ∃ g, ContinuousOn g (Icc a b) ∧ (∀ i ≤ n, g (node a b n i) = f (node a b n i)) ∧
@@ -162,8 +164,11 @@ theorem p233_l53_corrected (l : a < b) (p : 0 < n) (C : ContinuousOn g (Icc a b)
   intro i j; have t := mem_range.mp j
   obtain ⟨m,c,K⟩ := A i t
   have z := (grid l p t).2.1
+  have left := K (left_mem_Icc.mpr z.le)
+  have right := K (right_mem_Icc.mpr z.le)
+  dsimp only at left right
   rw [HasR.val z ((p233_l40 z m c).congr K.symm),tr,tr,
-    ← K (left_mem_Icc.mpr z.le),← K (right_mem_Icc.mpr z.le),w i t.le,w (i+1) t]
+    ← left,← right,w i t.le,w (i+1) t]
 
 theorem p233_l53_counterexample :
     let f := fun _ : ℝ => (1:ℝ)
@@ -198,7 +203,7 @@ theorem p235_l24_corrected (a b : ℝ) (n k : ℕ) (q : 0 < k) :
     node a b n (k-1) = a+(k-1:ℝ)*pitch a b n ∧
     (node a b n (k-1)+node a b n k)/2 = a+(k-1/2:ℝ)*pitch a b n := by
   simp only [node,Nat.cast_sub q,Nat.cast_one]
-  exact ⟨rfl,by ring⟩
+  exact ⟨by trivial,by ring⟩
 
 theorem p235_l69 (p : 0 < h) (y z w : ℝ) :
     ∃ A B C : ℝ, let q := fun t => A*t^2+B*t+C
@@ -210,7 +215,7 @@ theorem p235_l69 (p : 0 < h) (y z w : ℝ) :
   dsimp only
   refine ⟨by unfold A B; field_simp; ring,by ring,by unfold A B; field_simp; ring,?_⟩
   convert theorem_7_1_4_b (theorem_7_1_4_b (theorem_7_1_4_a (exercise_7_3_2 l 2) A)
-    (theorem_7_1_4_a (example_7_3_2_a l) B)) (example_7_1_3_a z (-h) h) using 1
+    (theorem_7_1_4_a (example_7_3_2_a l) B)) (example_7_1_3_a z (-h) h) using 1 <;> try rfl
   unfold A B; norm_num; field_simp; ring
 
 theorem pairSum (r : ℕ → ℝ) (n : ℕ) :

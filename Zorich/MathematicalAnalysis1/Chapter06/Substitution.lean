@@ -51,7 +51,7 @@ theorem p387_l16 (h : ContinuousOn φ (Icc c d))
     let Q : Tagged (φ c) (φ d) := ⟨P,φ ∘ q.t,fun i hi =>
       ⟨m.monotoneOn (node_mem p hi.le) (inside p hi (q.mem i hi)) (q.mem i hi).1,
        m.monotoneOn (inside p hi (q.mem i hi)) (node_mem p hi) (q.mem i hi).2⟩⟩
-    exact H Q (Finset.sup'_lt_iff.mpr fun i hi => (le_abs_self _).trans_lt (S i (Finset.mem_range.mp hi)))
+    exact H Q ((Finset.sup'_lt_iff _).mpr fun i hi => (le_abs_self _).trans_lt (S i (Finset.mem_range.mp hi)))
   · have t := (m A B cd).le
     rw [min_eq_right t,max_eq_left t] at H
     let P : Division (φ d) (φ c) :=
@@ -70,7 +70,7 @@ theorem p387_l16 (h : ContinuousOn φ (Icc c d))
       rw [show p.n-i = j+1 by dsimp [j]; omega,show p.n-(i+1) = j by dsimp [j]; omega]
       exact ⟨m.antitoneOn w (node_mem p hj) (q.mem j hj).2,
         m.antitoneOn (node_mem p hj.le) w (q.mem j hj).1⟩⟩
-    have z := H Q (Finset.sup'_lt_iff.mpr (by
+    have z := H Q ((Finset.sup'_lt_iff _).mpr (by
       intro i hi
       have r : i < p.n := Finset.mem_range.mp hi
       change φ (p.x (p.n-(i+1)))-φ (p.x (p.n-i)) < η
@@ -103,7 +103,8 @@ theorem p387_l22 (h : Chapter05.definition_5_7_1 (Icc c d) φ v)
     (fun t ht => ((h t (S (Ioo_subset_Icc_self ht))).mono S).hasDerivAt (Icc_mem_nhds ht.1 ht.2))
   have T := (p356_l50 (proposition_6_1_1 k) q.p r).1
     ⟨x,Ioo_subset_Icc_self hx,q.t i,q.mem i r,rfl⟩
-  rw [← (eq_div_iff (sub_pos.mpr z).ne').mp e,← mul_assoc,← sub_mul,← mul_sub,
+  have eq : v x * dx q.p i = φ (q.p.x (i+1))-φ (q.p.x i) := (eq_div_iff (sub_pos.mpr z).ne').mp e
+  rw [← eq,← mul_assoc,← sub_mul,← mul_sub,
     abs_mul,abs_mul,abs_of_pos (width_pos q.p r),← mul_assoc]
   exact mul_le_mul_of_nonneg_right (mul_le_mul (B _ (S (q.mem i r))) T (abs_nonneg _)
     ((abs_nonneg _).trans (B _ (S (q.mem i r))))) (width_pos q.p r).le

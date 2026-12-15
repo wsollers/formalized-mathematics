@@ -12,8 +12,8 @@ theorem p553_l36 (f : Point n → ℝ) (F : Point n → Point m) (L : Module.Dua
 -- 553:39-61 Fixing λ as in footnote 13 makes the differential of the Lagrangian vanish in every ambient direction, not just the feasible ones.
 theorem p553_l39 (f : Point n → ℝ) (F : Point n → Point m) (L : Module.Dual ℝ (Point m)) (x : Point n)
     (h : DifferentiableAt ℝ f x) (k : DifferentiableAt ℝ F x) (u : ∀ v, fderiv ℝ f x v=L (fderiv ℝ F x v)) :
-    HasFDerivAt (p549_l32 f F L) 0 x := by
-  convert (p549_l44 h k L).1 using 1; ext v; simp [u]
+    HasFDerivAt (p549_l32 f F L) (0 : Point n →L[ℝ] ℝ) x := by
+  convert! (p549_l44 h k L).1 using 1; ext v; simp [u]
 
 private lemma strictLevel [NeZero n] (f L Q : Point n → ℝ) (F : Point n → Point m) (x : Point n)
     (s : F x=0) (same : EqOn L f {z | F z=0}) (d : DifferentiableAt ℝ F x) (e : secondModel L x Q)
@@ -41,7 +41,7 @@ private lemma strictLevel [NeZero n] (f L Q : Point n → ℝ) (F : Point n → 
   have k : F y=0 := h.1
   have hn := norm_pos_iff.mpr (sub_ne_zero.mpr (show y≠x from h.2))
   have ht := mul_pos hb (sq_pos_of_pos hn)
-  have l : ‖D (y-x)‖≤√(b/2)*‖y-x‖ := by simpa [D,s,k] using hz
+  have l : ‖D (y-x)‖≤√(b/2)*‖y-x‖ := by simpa [D,s,k,norm_sub_rev (D x)] using hz
   have t := pow_le_pow_left₀ (norm_nonneg _) l 2
   rw [mul_pow,Real.sq_sqrt (by positivity)] at t
   have r := w (y-x);unfold B at r
@@ -50,7 +50,7 @@ private lemma strictLevel [NeZero n] (f L Q : Point n → ℝ) (F : Point n → 
     · rw [max_eq_left u] at r;nlinarith
     · rw [max_eq_right u] at r;nlinarith
   have eq : |σ*(f y-f x-Q (y-x)/2)|≤b/8*‖y-x‖^2 := by
-    rw [abs_mul,a,one_mul];simpa [same k,same s,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] using hy
+    rw [abs_mul,a,one_mul];simpa [same k,same s,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg (‖y-x‖ : ℝ))] using hy
   nlinarith [(abs_le.mp eq).1]
 
 private lemma signOnLevel (f L Q : Point n → ℝ) (F : Point n → Point m) (x v : Point n)
@@ -78,28 +78,28 @@ private lemma signOnLevel (f L Q : Point n → ℝ) (F : Point n → Point m) (x
   have pos : (0:ℝ)<y := hpos
   rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr pos),mul_pow,q] at hc
   have bound : b*‖γ y-x‖^2<σ*Q (γ y-x)/2 := by
-    apply lt_of_mul_lt_mul_left _ (sq_nonneg (y⁻¹));convert hc using 1 <;> ring
+    apply lt_of_mul_lt_mul_left _ (sq_nonneg (y⁻¹));convert! hc using 1 <;> ring
   have eq : |σ*(f (γ y)-f x-Q (γ y-x)/2)|≤b*‖γ y-x‖^2 := by
-    rw [abs_mul,a,one_mul];simpa [same (k.trans s),same s,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] using hy
+    rw [abs_mul,a,one_mul];simpa [same (k.trans s),same s,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg (‖γ y-x‖ : ℝ))] using hy
   nlinarith [(abs_le.mp eq).1]
 
 -- 553:10-35 Penalize transverse velocities for definiteness and realize the two opposite signs by feasible curves.
-theorem theorem_8_7_2 [NeZero n] (f : Point n → ℝ) (F : Point n → Point m) (λ₀ : Module.Dual ℝ (Point m)) (x : Point n)
+theorem theorem_8_7_2 [NeZero n] (f : Point n → ℝ) (F : Point n → Point m) (multiplier : Module.Dual ℝ (Point m)) (x : Point n)
     (s : F x=0) (c : ContDiffAt ℝ 2 f x) (u : ContDiffAt ℝ 2 F x) (r : (fderiv ℝ F x).range=⊤)
-    (j : ∀ v, fderiv ℝ f x v=λ₀ (fderiv ℝ F x v)) :
-    let Q := fun v : Point n => ∑ i, ∑ k, p515_l51 (p549_l32 f F λ₀) x k i*v i*v k
+    (j : ∀ v, fderiv ℝ f x v=multiplier (fderiv ℝ F x v)) :
+    let Q := fun v : Point n => ∑ i, ∑ k, p515_l51 (p549_l32 f F multiplier) x k i*v i*v k
     (∀ σ : ℝ, |σ|=1 → (∀ v, fderiv ℝ F x v=0 → v≠0 → 0<σ*Q v) → p547_l44 f {y | F y=0} x σ) ∧
     ∀ v w, fderiv ℝ F x v=0 → fderiv ℝ F x w=0 → Q v<0 → 0<Q w → ¬ IsLocalExtrOn f {y | F y=0} x := by
   intro Q
-  let L := p549_l32 f F λ₀
-  have lc : ContDiffAt ℝ 2 L x := c.sub (λ₀.toContinuousLinearMap.contDiff.contDiffAt.comp x u)
-  have e : secondModel L x Q := p532_l21 L x lc (p553_l39 f F λ₀ x (c.differentiableAt (by norm_num))
+  let L := p549_l32 f F multiplier
+  have lc : ContDiffAt ℝ 2 L x := c.sub (multiplier.toContinuousLinearMap.contDiff.contDiffAt.comp x u)
+  have e : secondModel L x Q := p532_l21 L x lc (p553_l39 f F multiplier x (c.differentiableAt (by norm_num))
     (u.differentiableAt (by norm_num)) j).fderiv
   have cont : Continuous Q := by unfold Q;fun_prop
   have scale (t : ℝ) (v : Point n) : Q (t • v)=t^2*Q v := by
     simp only [Q,Finset.mul_sum,PiLp.smul_apply,smul_eq_mul]
     apply Finset.sum_congr rfl;intros;apply Finset.sum_congr rfl;intros;ring
-  have same := p553_l36 f F λ₀
+  have same := p553_l36 f F multiplier
   refine ⟨strictLevel f L Q F x s same (u.differentiableAt (by norm_num)) e cont scale,?_⟩
   have U : ContDiffAt ℝ 1 F x := u.of_le (by norm_num)
   rintro v w a b l h (lo|hi)
@@ -135,7 +135,7 @@ theorem p554_l69 (f : Point k → ℝ) (Q : Point n → ℝ) (A : Point k →L[�
 -- 554:75-555:8 The chart contraction has entries i and j; expanding both displacements gives the double parameter sum.
 theorem p554_l51_corrected (A : Fin n → Fin k → ℝ) (t : Fin k → ℝ) (H : Fin n → Fin n → ℝ) (i j : Fin n) :
     H i j*(∑ a, A i a*t a)*(∑ b, A j b*t b)=∑ a, ∑ b, H i j*A i a*A j b*t a*t b := by
-  rw [Finset.mul_sum,Finset.sum_mul]; apply Finset.sum_congr rfl; intro a _; rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intros; ring
+  simp_rw [Finset.mul_sum,Finset.sum_mul]; rw [Finset.sum_comm]; apply Finset.sum_congr rfl; intro a _; apply Finset.sum_congr rfl; intros; ring
 
 -- 555:10-21 A form indefinite on the ambient plane may be positive definite after restriction to the horizontal tangent.
 theorem p555_l10 (x : ℝ) (h : x≠0) : x^2-(0:ℝ)^2>0 ∧ (0:ℝ)^2-1^2 < 0 := by constructor <;> nlinarith [sq_pos_of_ne_zero h]
@@ -178,7 +178,7 @@ theorem p557_l36 (a b u v : ℝ) (p : 0<a) (h : a<b) (k : u^2+v^2=1) :
 theorem remark_8_7 (x y : ℝ → ℝ) (t u v r s : ℝ) (h : HasDerivAt x u t) (k : HasDerivAt y v t)
     (a : HasDerivAt (deriv x) r t) (b : HasDerivAt (deriv y) s t) :
     HasDerivAt (fun t => 2*x t*deriv x t+2*y t*deriv y t) (2*(u^2+v^2)+2*(x t*r+y t*s)) t := by
-  convert ((h.const_mul 2).mul a).add ((k.const_mul 2).mul b) using 1;rw [h.deriv,k.deriv];ring
+  convert! ((h.const_mul 2).mul a).add ((k.const_mul 2).mul b) using 1;rw [h.deriv,k.deriv];ring
 
 -- 558:9-45 Three distinct positive semiaxes give six stationary points, each associated with its squared length.
 theorem example_8_7_13 (a b c u v w l : ℝ) (p : 0<a) (h : a<b) (j : b<c) (k : u^2+v^2+w^2=1)

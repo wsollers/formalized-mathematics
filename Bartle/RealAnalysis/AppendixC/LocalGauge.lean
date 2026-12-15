@@ -93,7 +93,7 @@ theorem p362_l14_counterexample :
     by_cases e : t = 0
     · subst t
       rw [d]
-      exact ⟨fun _ => ⟨fun x hx => by rw [z x hx]; norm_num [f, box], w.trans he.le⟩,
+      exact ⟨fun _ => ⟨fun x hx => by change |f x - f 0| < _; rw [z x hx]; norm_num [f, box], w.trans he.le⟩,
         fun n => (n.2 c).elim⟩
     simpa only [δ, if_neg e] using H t ht
   · apply oneFine.mpr

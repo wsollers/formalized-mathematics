@@ -15,15 +15,13 @@ abbrev bellJet : Jet
 theorem bellSmooth : Smooth bellJet 4 0 1 := by
   refine ⟨fun k h x _ => ?_,by simp [bellJet,bell]; fun_prop⟩
   have D : HasDerivAt bell (bell x*(-2*x)) x := by
-    convert (p170_l55 x).neg.exp using 1; simp [bell]; ring
+    convert (p170_l55 x).neg.exp using 1 <;> first | rfl | (simp [bell,Pi.neg_apply] <;> ring)
   apply HasDerivAt.hasDerivWithinAt
   interval_cases k
   · exact D
-  · convert D.mul ((hasDerivAt_id' x).const_mul (-2)) using 1; norm_num [bellJet]; ring
-  · convert (D.const_mul 2).mul (((p170_l55 x).const_mul 2).sub_const 1) using 1
-    norm_num [bellJet]; ring
-  convert D.mul (((hasDerivAt_id' x).const_mul 12).sub ((hasDerivAt_pow 3 x).const_mul 8)) using 1
-  norm_num [bellJet]; ring
+  · convert D.mul ((hasDerivAt_id' x).const_mul (-2)) using 1 <;> first | rfl | (norm_num [bellJet,Pi.mul_apply] <;> ring)
+  · convert (D.const_mul 2).mul (((p170_l55 x).const_mul 2).sub_const 1) using 1 <;> first | rfl | (norm_num [bellJet,Pi.mul_apply] <;> ring)
+  convert D.mul (((hasDerivAt_id' x).const_mul 12).sub ((hasDerivAt_pow 3 x).const_mul 8)) using 1 <;> first | rfl | (norm_num [bellJet,Pi.mul_apply] <;> ring)
 
 theorem bellBounds (x : ℝ) (i : x ∈ Icc (0:ℝ) 1) :
     exp (-x) ≤ bell x ∧ bell x ≤ 1 ∧ |bellJet 2 x| ≤ 2 ∧ |bellJet 4 x| ≤ 20 := by
@@ -36,7 +34,8 @@ theorem bellBounds (x : ℝ) (i : x ∈ Icc (0:ℝ) 1) :
     unfold bell at *; nlinarith [abs_nonneg (2*x^2-1)]
   have h : |4*x^4-12*x^2+3| ≤ 5 := abs_le.mpr ⟨by nlinarith [sq_nonneg (x^2-1)],
     by nlinarith [sq_nonneg x]⟩
-  rw [bellJet,abs_mul,abs_of_pos (by unfold bell; positivity : 0 < 4*bell x)]
+  change |4*bell x*(4*x^4-12*x^2+3)| ≤ 20
+  rw [abs_mul,abs_of_pos (mul_pos (by norm_num) p : 0 < 4*bell x)]
   unfold bell at *; nlinarith [abs_nonneg (4*x^4-12*x^2+3)]
 
 theorem p231_l42 :
@@ -44,7 +43,7 @@ theorem p231_l42 :
     |1-1/(2*exp 1)-0.816| < 0.0005 ∧ 1/(2*exp 1) < 0.184 := by
   have L := noExceptions zero_lt_one (F := fun x => -exp (-x))
     (f := fun x => exp (-x)) (by fun_prop)
-    (fun x _ => by simpa using ((hasDerivAt_id' x).neg.exp.neg).hasDerivWithinAt (s := Icc 0 1))
+    (fun x _ => by simpa [Pi.neg_def] using ((hasDerivAt_id' x).neg.exp.neg).hasDerivWithinAt (s := Icc 0 1))
   have B := value zero_lt_one (theorem_7_2_6 zero_lt_one (smoothZero bellSmooth))
   have p : 0 < 2*exp 1 := by positivity
   have e : 0.1835 < 1/(2*exp 1) := (lt_div_iff₀ p).mpr (by linarith [exp_one_lt_d9])
@@ -63,8 +62,8 @@ theorem p231_l52 (y : ℝ) (i : y ∈ Icc (0:ℝ) 1) :
   let D : Jet := fun k x => (-1:ℝ)^k*exp (-x)
   have H : SmoothSegment D 3 0 1 := by
     refine ⟨fun _ _ => by unfold D; fun_prop,fun k _ x _ => ?_⟩
-    convert ((hasDerivAt_id' x).neg.exp.const_mul ((-1:ℝ)^k)) using 1
-    unfold D; rw [pow_succ]; ring
+    convert ((hasDerivAt_id' x).neg.exp.const_mul ((-1:ℝ)^k)) using 1 <;> try rfl
+    unfold D; simp only [pow_succ,Pi.neg_apply]; ring
   obtain ⟨c,j,e⟩ := theorem_6_4_1_corrected H (left_mem_Icc.mpr zero_le_one) i h.ne
   rw [uIoo_of_lt h] at j
   refine ⟨c,⟨j.1.le,j.2.le.trans i.2⟩,?_,by positivity,?_⟩

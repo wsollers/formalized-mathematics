@@ -94,7 +94,7 @@ theorem midterm_4_5_b (a : Point 3) (p : ∀ i, 0 < a i)
     rw [← sqrt_sq (norm_nonneg w),EuclideanSpace.real_norm_sq_eq]
     congr 1; apply Finset.sum_congr rfl
     intro i _; change (a i*a i)^2 = _; ring
-  convert ((contAxes a).tendsto v).comp l using 2
+  convert! ((contAxes a).tendsto v).comp l using 2 <;> try rfl
   ext i; change (a i)^3/_ = a i*(‖w‖⁻¹*(a i*a i))
   rw [e]; ring
 abbrev DistantEllipsoidLimit := @midterm_4_5_b
@@ -116,8 +116,8 @@ theorem midterm_4_6_a (x y : ℝ) (h : x^2+y^2 = 1) :
     (IsLocalExtrOn (fun z : ℝ × ℝ => z.1*z.2) unitRing (x,y) ↔ x^2 = y^2) := by
   have l : -1/2 ≤ x*y := by nlinarith [sq_nonneg (x+y)]
   have u : x*y ≤ 1/2 := by nlinarith [sq_nonneg (x-y)]
-  refine ⟨l,u,⟨fun e => by nlinarith [sq_nonneg (x-y)],fun e => by rw [e] at *; linarith⟩,
-    ⟨fun e => by nlinarith [sq_nonneg (x+y)],fun e => by rw [e] at *; nlinarith⟩,⟨?_,?_⟩⟩
+  refine ⟨l,u,⟨fun e => by nlinarith [sq_nonneg (x-y)],fun e => by rw [e] at h ⊢; nlinarith⟩,
+    ⟨fun e => by nlinarith [sq_nonneg (x+y)],fun e => by rw [e] at h ⊢; nlinarith⟩,⟨?_,?_⟩⟩
   · intro a
     let c := fun t => (x*cos t-y*sin t,x*sin t+y*cos t)
     have z : c 0 = (x,y) := by simp [c]
@@ -128,12 +128,12 @@ theorem midterm_4_6_a (x y : ℝ) (h : x^2+y^2 = 1) :
       linear_combination (sin r^2+cos r^2)*h + sin_sq_add_cos_sq r
     have b : IsLocalExtr (fun r => (c r).1*(c r).2) 0 := by
       rcases a with a|a
-      · left; simpa [c] using t.eventually a
-      · right; simpa [c] using t.eventually a
+      · left; simpa [IsMinFilter,IsMaxFilter,c] using t.eventually a
+      · right; simpa [IsMinFilter,IsMaxFilter,c] using t.eventually a
     have d := b.hasDerivAt_eq_zero
       ((((hasDerivAt_cos 0).const_mul x).sub ((hasDerivAt_sin 0).const_mul y)).mul
         (((hasDerivAt_sin 0).const_mul x).add ((hasDerivAt_cos 0).const_mul y)))
-    simp at d; nlinarith
+    simp [c] at d; nlinarith
   intro e
   rcases eq_or_eq_neg_of_sq_eq_sq x y e with a|a
   · right

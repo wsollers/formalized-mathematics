@@ -54,13 +54,17 @@ lemma den_pos (p : 0 ≤ r) (q : r < 1) (x : ℝ) : 0 < den r x := by
 theorem proposition_8_3_4_hint (p : 0 ≤ r) (q : r < 1) (x : ℝ) :
     HasSum (kernelTerm r x) (1/(1-r*cis x)+1/(1-r*cis (-x))-1) := by
   have t (a : ℝ) := p295_l16 1 (r*cis a) (by simpa [norm_mul,abs_of_nonneg p] using q)
-  convert ((t x).add (t (-x))).sub (hasSum_ite_eq (0:ℕ) (1:ℂ)) using 1
-  funext n; cases n with
+  apply (((t x).add (t (-x))).sub (hasSum_ite_eq (0:ℕ) (1:ℂ))).congr_fun
+  intro n; cases n with
   | zero => simp [kernelTerm]
   | succ n =>
     have k (a : ℝ) : cis a^(n+1) = E (n+1) a := by
-      simpa using (corollary_8_2_6 a ((n:ℤ)+1)).1
-    simp [kernelTerm,mul_pow,k,E,mul_neg,neg_mul]; ring
+      rw [← zpow_natCast]
+      exact (corollary_8_2_6 a ((n+1:ℕ):ℤ)).1
+    have en : E (n+1) (-x) = E (-(n+1)) x := by
+      unfold E; congr 1; push_cast; ring
+    simp only [kernelTerm,one_mul,mul_pow,k,en,Pi.add_apply,Pi.sub_apply,ite_false,Nat.succ_ne_zero,sub_zero]
+    ring
 
 theorem proposition_8_3_4_corrected (p : 0 ≤ r) (q : r < 1) (x : ℝ) :
     HasSum (kernelTerm r x) ↑(raw r x) ∧ definition_8_3_3 r x = ↑(P r x) := by
@@ -77,8 +81,10 @@ theorem proposition_8_3_4_corrected (p : 0 ≤ r) (q : r < 1) (x : ℝ) :
     convert proposition_8_3_4_hint p q x using 1
     rw [raw,Complex.ofReal_div,← c,div_eq_iff (mul_ne_zero z.1 z.2)]
     push_cast
-    field_simp [z.1,z.2]
-    linear_combination (r:ℂ)^2 * b
+    have recip (u v : ℂ) (hu : u ≠ 0) (hv : v ≠ 0) :
+        (1/u+1/v-1)*(u*v) = v+u-u*v := by field_simp
+    rw [recip _ _ z.1 z.2]
+    linear_combination (r:ℂ)^2*b
   exact ⟨t,by rw [definition_8_3_3,t.tsum_eq,P]; push_cast; rfl⟩
 
 theorem proposition_8_3_4_counterexample : definition_8_3_3 0 0 ≠ ↑(raw 0 0) := by
@@ -91,7 +97,7 @@ abbrev conv := definition_8_3_5
 theorem exercise_8_3_1_hint (p : Function.Periodic f (2*π)) (q : Function.Periodic g (2*π))
     (x : ℝ) : (∫ t in x-π..x+π, g (x-t)*f t) = conv g f x := by
   have h : Function.Periodic (fun t => g (x-t)*f t) (2*π) := by
-    intro t; rw [show x-(t+2*π) = x-t+-(2*π) by ring,q.neg,p]
+    intro t; dsimp only; rw [show x-(t+2*π) = x-t+-(2*π) by ring,q.neg,p]
   simpa [conv,definition_8_3_5,show x-π+2*π = x+π by ring,show -π+2*π = π by ring]
     using h.intervalIntegral_add_eq (x-π) (-π)
 theorem proposition_8_3_6 (p : Function.Periodic f (2*π)) (q : Function.Periodic g (2*π)) :
@@ -152,9 +158,9 @@ theorem p303_l77 (h : Regular f) (p : 0 ≤ r) (q : r < 1) (x : ℝ) :
     · exact ae_of_all _ (fun t _ => w.mul_right _)
     · simp_rw [tsum_mul_right]; exact h.abs.const_mul _
     exact ae_of_all _ fun t _ => by
-      convert (((proposition_8_3_4_corrected p q (x-t)).1.mul_right (f t:ℂ)).div_const
-        (2*π:ℂ)) using 1
-      unfold P; push_cast; ring
+      have T := (((proposition_8_3_4_corrected p q (x-t)).1.mul_right (f t:ℂ)).div_const (2*π:ℂ))
+      have e : ((raw r (x-t):ℂ)*(f t:ℂ))/(2*π:ℂ) = ↑(P r (x-t)*f t) := by unfold P; push_cast; ring
+      rwa [← e]
   simp only [F,integrateMode h,intervalIntegral.integral_ofReal] at v
   exact v.tsum_eq
 

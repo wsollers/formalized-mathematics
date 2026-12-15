@@ -104,7 +104,7 @@ lemma stair_error (h : Bounded f a b) (p : Division a b) :
       (FineFilter a b) (𝓝 ((0:ℝ → ℝ) x)) := by
     apply (ae_restrict_iff' measurableSet_Ioc).mpr
     filter_upwards [ae_iff.mpr (show volume {x | ¬ x ∉ range p.x} = 0 by
-      simpa using (countable_range p.x).measure_zero volume)] with x hn hx
+      simpa only [not_not,Set.setOf_mem_eq] using (countable_range p.x).measure_zero volume)] with x hn hx
     obtain ⟨i,hi,xi⟩ := locate p hx
     have r := xi.2.lt_of_ne (fun e => hn ⟨_,e.symm⟩)
     apply tendsto_const_nhds.congr'
@@ -121,6 +121,7 @@ lemma stair_error (h : Bounded f a b) (p : Division a b) :
   have A (q : Tagged a b) : AEStronglyMeasurable (excess f p q.p) μ :=
     ((((stair_int p _).1.sub (stair_int q.p _).1).aestronglyMeasurable).sup
       ((stair_int q.p _).1.sub (stair_int p _).1).aestronglyMeasurable).sup aestronglyMeasurable_const
+  letI : (FineFilter a b).IsCountablyGenerated := by unfold FineFilter p353_l19; infer_instance
   simpa using tendsto_integral_filter_of_dominated_convergence _ (Eventually.of_forall A)
     (Eventually.of_forall K) (show Integrable (fun _ => 2*C) μ from
       integrableOn_const measure_Ioc_lt_top.ne) L
@@ -205,7 +206,7 @@ theorem exercise_6_1_3_b (hab : a < b) (h : Bounded f a b) :
     obtain ⟨_,l,_⟩ := local_extrema B p (Finset.mem_range.mp hi)
     rw [← mul_assoc]
     apply mul_le_mul_of_nonneg_right _ (width_pos p (Finset.mem_range.mp hi)).le
-    split <;> simp_all [spread] <;> linarith
+    dsimp only; split <;> simp_all [spread] <;> linarith
   intro H η u
   let ε := η/2/(b-a)
   obtain ⟨p,k⟩ := H ε (η/2/(2*C+1)) (div_pos (half_pos u) (sub_pos.mpr hab)) (by positivity)
@@ -217,7 +218,7 @@ theorem exercise_6_1_3_b (hab : a < b) (h : Bounded f a b) :
     rw [← mul_assoc,← add_mul]
     apply mul_le_mul_of_nonneg_right _ (width_pos p (Finset.mem_range.mp hi)).le
     have e : 0 < ε := div_pos (half_pos u) (sub_pos.mpr hab)
-    unfold spread; split <;> linarith
+    unfold spread; dsimp only; split <;> linarith
   refine ⟨p,?_⟩
   rw [← gap_eq]
   have U := mul_le_mul_of_nonneg_left k (by positivity : 0 ≤ 2*C)

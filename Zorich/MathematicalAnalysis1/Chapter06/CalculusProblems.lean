@@ -21,7 +21,7 @@ lemma grid_limit (h : ContinuousOn f (Icc a (a+1))) :
     fun i _ => add_lt_add_right (div_lt_div_of_pos_right (by push_cast; linarith) pos) _⟩
   let q : Tagged a (a+1) := ⟨p,fun i => p.x (i+1),fun i hi => right_mem_Icc.mpr (p.inc i hi).le⟩
   have w (i) : dx p i = 1/n := by dsimp [p,dx]; push_cast; ring
-  have L := k q (Finset.sup'_lt_iff.mpr fun i _ => by change dx p i < δ; rwa [w])
+  have L := k q ((Finset.sup'_lt_iff _).mpr fun i _ => by change dx p i < δ; rwa [w])
   rw [Real.dist_eq,abs_sub_comm]
   simpa [definition_6_1_3,q,w,show ∀ j, p.x j = a+j/n from fun _ => rfl] using L
 
@@ -31,7 +31,7 @@ theorem exercise_6_3_1_a :
   have D (t : ℝ) (ht : t ∈ uIcc 1 (1+1:ℝ)) :
       HasDerivAt (fun u : ℝ => -u⁻¹) (1/t^2) t := by
     have ne : t ≠ 0 := (lt_of_lt_of_le (by norm_num : (0:ℝ) < min 1 (1+1)) ht.1).ne'
-    simpa [one_div] using ((hasDerivAt_id' t).inv ne).neg
+    simpa [div_eq_mul_inv,Pi.inv_def,Pi.neg_def] using ((hasDerivAt_id' t).inv ne).neg
   have c : ContinuousOn (fun t : ℝ => 1/t^2) (Icc 1 (1+1)) :=
     continuousOn_const.div (by fun_prop) (fun t ht => pow_ne_zero _ (by linarith [ht.1]))
   have L := grid_limit c
@@ -102,7 +102,7 @@ theorem p375_l86 (h : Proper f a b) (D : ContDiffOn ℝ 1 g (Icc a b)) :
   have R : (∫ t in a..b, p380_l77 f a t*derivWithin g (Icc a b) t) =
       ∫ t in a..b, p380_l77 f a t*deriv g t := by
     apply intervalIntegral.integral_congr_ae
-    filter_upwards [ae_neq (μ := volume) b] with t ht hx
+    filter_upwards [Measure.ae_ne volume b] with t ht hx
     rw [uIoc_of_le h.1.le] at hx
     rw [derivWithin_of_mem_nhds (Icc_mem_nhds hx.1 (hx.2.lt_of_ne ht))]
   rw [L,R,F.integral_mul_deriv_eq_deriv_mul G,show p380_l77 f a a = 0 by simp [p380_l77]]
@@ -126,7 +126,8 @@ theorem exercise_6_3_3 (h : Proper f a b) (D : ContDiffOn ℝ 1 g (Icc a b))
   rw [K] at E
   refine ⟨x,hx,?_⟩
   rw [p375_l86 h D]; unfold p380_l77
-  rw [E,p372_l06 h a (left_mem_Icc.mpr h.1.le) x hx b (right_mem_Icc.mpr h.1.le)]
+  have eq := p372_l06 h a (left_mem_Icc.mpr h.1.le) x hx b (right_mem_Icc.mpr h.1.le)
+  dsimp only at eq; rw [E,eq]
   ring
 -- 392:28-30 exercise UniformAverage | Use uniform continuity on the larger interval, not on the original segment alone.
 theorem exercise_6_3_4 (h : Continuous f) (a b : ℝ) {ε : ℝ} (he : 0 < ε) :
@@ -157,16 +158,16 @@ theorem exercise_6_3_5 :
       let I := ∫ t in (1:ℝ)..y, F t
       F y-F T ≤ I-J ∧ (1-1/T)*(I-J) ≤ F y-F T := by
     have t := zero_lt_one.trans q
-    have A := (C t).intervalIntegrable_of_Icc p
+    have A := (C t).intervalIntegrable_of_Icc (μ := volume) p
     have D : ContinuousOn d (Icc T y) := (C t).mul
       (continuousOn_const.sub (continuousOn_const.div continuousOn_id (fun _ hx => (t.trans_le hx.1).ne')))
-    have U := D.intervalIntegrable_of_Icc p
+    have U := D.intervalIntegrable_of_Icc (μ := volume) p
     have V : (∫ x in T..y, d x) = F y-F T := by
       apply integral_eq_sub_of_hasDerivAt_of_le p (C t) _ U
       intro x hx
       have z := t.trans hx.1
-      convert (hasDerivAt_exp x).div (hasDerivAt_id' x) z.ne' using 1
-      unfold d F; field_simp; ring
+      convert (hasDerivAt_exp x).div (hasDerivAt_id' x) z.ne' using 1 <;> try rfl
+      unfold d F; field_simp <;> ring
     have E := integral_add_adjacent_intervals ((C zero_lt_one).intervalIntegrable_of_Icc q.le) A
     have L := intervalIntegral.integral_mono_on p U A fun x hx =>
       mul_le_of_le_one_right (show 0 ≤ F x from div_nonneg (exp_pos _).le (t.trans_le hx.1).le)
@@ -175,8 +176,8 @@ theorem exercise_6_3_5 :
       change (1-1/T)*F x ≤ F x*(1-1/x)
       rw [mul_comm]; exact mul_le_mul_of_nonneg_left (sub_le_sub_left
         (one_div_le_one_div_of_le t hx.1) _) (div_nonneg (exp_pos _).le (t.trans_le hx.1).le)
-    rw [integral_const_mul] at K
-    dsimp; constructor <;> nlinarith
+    rw [intervalIntegral.integral_const_mul] at K
+    dsimp only; rw [← E,add_sub_cancel_left,← V]; exact ⟨L,K⟩
   apply tendsto_order.mpr; constructor
   · intro l hl
     have Q := (tendsto_const_nhds (x := F 2-(∫ t in (1:ℝ)..2, F t))).div_atTop P
@@ -188,6 +189,7 @@ theorem exercise_6_3_5 :
   obtain ⟨T,hT,ht⟩ := ((eventually_gt_atTop (1:ℝ)).and
     ((tendsto_const_nhds (x := l)).div_atTop tendsto_id |>.eventually (gt_mem_nhds (sub_pos.mpr hl)))).exists
   have p : 0 < T := by linarith
+  change l/T < l-1 at ht
   have A : 0 < (1-1/T)*l-1 := by rw [sub_mul,one_mul,one_div,inv_mul_eq_div]; linarith
   have Q := (tendsto_const_nhds (x := (1-1/T)*(∫ t in (1:ℝ)..T, F t)-F T)).div_atTop P
   filter_upwards [eventually_ge_atTop T,Q.eventually (gt_mem_nhds A)] with y hy hq
@@ -204,7 +206,7 @@ theorem exercise_6_3_7 (h : OnCompacts f) (e : Function.Periodic f T) (t : T ≠
   let m := (∫ x in (0:ℝ)..T, f x)/T
   refine ⟨m,fun x => p380_l77 f a x-m*x,?_,by intro; ring⟩
   intro x
-  unfold p380_l77
+  unfold p380_l77; dsimp only
   rw [← integral_add_adjacent_intervals (ordinary (h a x)) (ordinary (h x (x+T))),
     example_6_3_4 h e,mul_add,show m*T = _ from div_mul_cancel₀ _ t]
   ring
@@ -221,7 +223,7 @@ theorem exercise_6_3_10_a (g : ℝ → ℝ) (n : ℕ) (h a : ℝ) :
   have E (t : ℝ) : (a+h-(a+h*t))^n*g (a+h*t) = h^n*(g (a+t*h)*(1-t)^n) := by
     rw [show a+h-(a+h*t) = h*(1-t) by ring,mul_pow]; ring
   simp_rw [E]
-  rw [integral_const_mul]; ring
+  rw [intervalIntegral.integral_const_mul]; ring
 
 -- 395:16-20 exercise RootRemainder | Substitute t=(1−u)^(n+1) in the smooth direction. No derivative of the inverse power is needed at zero.
 theorem exercise_6_3_10_b (g : ℝ → ℝ) (n : ℕ) (h a : ℝ) (C : ContinuousOn g (uIcc a (a+h))) :
@@ -231,7 +233,7 @@ theorem exercise_6_3_10_b (g : ℝ → ℝ) (n : ℕ) (h a : ℝ) (C : Continuou
   let d := fun u : ℝ => -((n+1:ℕ):ℝ)*(1-u)^n
   let F := fun t : ℝ => g (a+h-h*t^(((n+1:ℕ):ℝ)⁻¹))
   have D (u : ℝ) (_ : u ∈ uIcc (0:ℝ) 1) : HasDerivAt φ (d u) u := by
-    convert ((hasDerivAt_id' u).const_sub 1).pow (n+1) using 1
+    convert ((hasDerivAt_id' u).const_sub 1).pow (n+1) using 1 <;> try rfl
     simp [d]; ring
   have M (u : ℝ) (hu : u ∈ uIcc (0:ℝ) 1) : (φ u)^(((n+1:ℕ):ℝ)⁻¹) = 1-u := by
     rw [uIcc_of_le zero_le_one] at hu
@@ -242,6 +244,7 @@ theorem exercise_6_3_10_b (g : ℝ → ℝ) (n : ℕ) (h a : ℝ) (C : Continuou
       exact continuous_const.sub (continuous_const.mul
         (continuous_id.rpow_const (fun _ => Or.inr (by positivity)))))
     rintro _ ⟨u,hu,rfl⟩
+    dsimp only
     rw [M u hu,show a+h-h*(1-u) = a+u*h by ring]
     rw [uIcc_of_le zero_le_one] at hu
     rcases le_total 0 h with l|l
@@ -251,13 +254,13 @@ theorem exercise_6_3_10_b (g : ℝ → ℝ) (n : ℕ) (h a : ℝ) (C : Continuou
   have V : EqOn (fun t => (F ∘ φ) t*d t)
       (fun t => -((n+1:ℕ):ℝ)*(g (a+t*h)*(1-t)^n)) (uIcc 0 1) := by
     intro t ht; simp only [Function.comp_apply,F,d,M t ht,show a+h-h*(1-t) = a+t*h by ring]; ring
-  rw [integral_congr V,integral_const_mul,show φ 0 = 1 by simp [φ],
+  rw [integral_congr V,intervalIntegral.integral_const_mul,show φ 0 = 1 by simp [φ],
     show φ 1 = 0 by simp [φ],integral_symm 0 1] at E
   rw [exercise_6_3_10_a,Nat.factorial_succ]
   change _ = _ * ∫ t in (0:ℝ)..1, F t
   rw [show (∫ t in (0:ℝ)..1, F t) = ((n+1:ℕ):ℝ)*(∫ t in (0:ℝ)..1, g (a+t*h)*(1-t)^n)
     by linarith]
-  push_cast; field_simp
+  push_cast; field_simp <;> simp only [mul_comm h]
 abbrev ReciprocalGrid := @exercise_6_3_1_a
 abbrev PowerGrid := @exercise_6_3_1_b
 abbrev OpenPrimitive := @exercise_6_3_2_a

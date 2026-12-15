@@ -11,7 +11,7 @@ private def moment (k : ℕ) := ∫ t in (0:ℝ)..π, cos t ^ k
 
 private lemma moment_odd {k : ℕ} (h : Odd k) : moment k = 0 := by
   have A := integral_comp_sub_left (a := 0) (b := π) (fun t => cos t ^ k) π
-  simp only [cos_pi_sub,h.neg_pow,sub_self,sub_zero,integral_neg] at A
+  simp only [cos_pi_sub,h.neg_pow,sub_self,sub_zero,intervalIntegral.integral_neg] at A
   unfold moment; linarith
 
 private def shape (n k : ℕ) : ℝ[X] := (X^2-C 1)^(k/2)*X^(n-k)
@@ -52,11 +52,11 @@ theorem exercise_6_3_8_a (n : ℕ) :
       rcases Nat.even_or_odd k with e|e
       · have p : 0 ≤ moment k :=
           integral_nonneg pi_pos.le fun t _ => e.pow_nonneg _
-        rw [term,coeff_C_mul,(shape_top (Nat.le_of_lt_succ (Finset.mem_range.mp hk)) e).2]
+        simp only [term]; rw [coeff_C_mul,(shape_top (Nat.le_of_lt_succ (Finset.mem_range.mp hk)) e).2]
         positivity
       · simp [term,moment_odd e]
     · refine ⟨0,Finset.mem_range.mpr n.succ_pos,?_⟩
-      rw [term,coeff_C_mul,(shape_top (Nat.zero_le n) even_zero).2]
+      simp only [term]; rw [coeff_C_mul,(shape_top (Nat.zero_le n) (show Even 0 from ⟨0,rfl⟩)).2]
       simp [moment,pi_pos.ne',pi_pos] <;> positivity
   · intro x hx
     have H (t : ℝ) : (x+√(x^2-1)*cos t)^n =
@@ -66,10 +66,10 @@ theorem exercise_6_3_8_a (n : ℕ) :
       rw [mul_pow]; ring
     unfold P
     simp_rw [H]
-    rw [eval_finsetSum,intervalIntegral.integral_finsetSum (fun i _ => by fun_prop),Finset.mul_sum]
+    rw [eval_finsetSum,intervalIntegral.integral_finsetSum (fun i _ => by apply Continuous.intervalIntegrable; fun_prop),Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro k _
-    rw [integral_const_mul,term,eval_mul,eval_C]
+    simp only [term]; rw [intervalIntegral.integral_const_mul,eval_mul,eval_C]
     change _ = 1/π * (_ * moment k)
     rcases Nat.even_or_odd k with e|e
     · have E : √(x^2-1)^k = (x^2-1)^(k/2) := by
@@ -82,8 +82,7 @@ theorem exercise_6_3_8_a (n : ℕ) :
 private lemma twice_atan (u : ℝ) :
     sin (2*arctan u) = 2*u/(1+u^2) ∧ cos (2*arctan u) = 2/(1+u^2)-1 := by
   constructor
-  · rw [sin_two_mul,sin_arctan,cos_arctan,← mul_div_assoc,div_mul_div_comm,
-      ← sq,sq_sqrt (by positivity),mul_one]
+  · rw [sin_two_mul,sin_arctan,cos_arctan]; field_simp; rw [sq_sqrt (by positivity : (0:ℝ) ≤ 1+u^2)]
   · rw [cos_two_mul,cos_sq_arctan]; ring
 
 -- 393:15-23 correction ReciprocalLegendre | The transformed Jacobian contributes one more reciprocal factor, hence exponent n+1.
@@ -110,21 +109,26 @@ theorem exercise_6_3_8_b_corrected (n : ℕ) {x : ℝ} (hx : 1 < x) :
   have E (t : ℝ) : 1+(sin t/(r-cos t))^2 = (r^2+1-2*r*cos t)/(r-cos t)^2 := by
     field_simp [(h t).ne']; nlinarith [sin_sq_add_cos_sq t]
   have J (t : ℝ) : 1/(x-s*cos t) = (r^2-1)/(r^2+1-2*r*cos t) := by
-    rw [Xr,Sr,div_mul_eq_mul_div,← sub_div,one_div,inv_div]; ring
+    rw [Xr,Sr,div_mul_eq_mul_div,← sub_div,one_div,inv_div] <;> ring
   have D (t : ℝ) : HasDerivAt φ (1/(x-s*cos t)) t := by
     rw [J]
     have A := (hasDerivAt_sin t).div ((hasDerivAt_cos t).const_sub r) (h t).ne'
-    convert (hasDerivAt_id' t).add (A.arctan.const_mul 2) using 1
-    rw [E]; field_simp [(q t).ne',(h t).ne']; nlinarith [sin_sq_add_cos_sq t]
+    convert! (hasDerivAt_id' t).add (A.arctan.const_mul 2) using 1
+    simp only [Pi.div_apply]; rw [E]; field_simp [(q t).ne',(h t).ne']
+    field_simp [show r^2+1-r*2*cos t ≠ 0 by nlinarith [q t]]
+    nlinarith [sin_sq_add_cos_sq t]
   have W (t : ℝ) : cos (φ t) = (cos t*(r^2+1)-2*r)/(r^2+1-2*r*cos t) := by
-    rw [φ,cos_add,(twice_atan _).1,(twice_atan _).2,E]
+    dsimp only [φ]; rw [cos_add,(twice_atan _).1,(twice_atan _).2,E]
     field_simp [(q t).ne',(h t).ne']
     ring_nf
     rw [show sin t^2 = 1-cos t^2 by linarith [sin_sq_add_cos_sq t]]
-    ring
+    ring_nf
+    field_simp [show 1-cos t*r*2+r^2 ≠ 0 by nlinarith [q t]] <;> ring
   have Y (t : ℝ) : x+s*cos (φ t) = 1/(x-s*cos t) := by
     rw [J,Xr,Sr,W]
-    field_simp [pr.ne',(q t).ne']; ring
+    field_simp [pr.ne',(q t).ne']
+    ring_nf
+    field_simp [show 1-r*cos t*2+r^2 ≠ 0 by nlinarith [q t]] <;> ring
   have C : Continuous (fun t => 1/(x-s*cos t)) := by
     simp_rw [J]; exact continuous_const.div (by fun_prop) fun t => (q t).ne'
   have A := integral_comp_mul_deriv (a := 0) (b := π) (fun t _ => D t) C.continuousOn

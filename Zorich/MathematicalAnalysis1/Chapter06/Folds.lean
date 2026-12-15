@@ -71,15 +71,15 @@ theorem exercise_6_3_11 (cd : c < d) (D : Chapter05.definition_5_7_1 (Icc c d) �
     rw [show g t = 0 by simp [g,z]]
     apply squeeze_zero_norm' _ (show Tendsto (fun x => B*|v x|) _ (𝓝 0) by simpa [z] using H)
     filter_upwards [self_mem_nhdsWithin] with u hu
-    rw [Real.norm_eq_abs,g,abs_mul]
+    simp only [Real.norm_eq_abs,g,abs_mul]
     exact mul_le_mul_of_nonneg_right (hB _ (M hu)) (abs_nonneg _)
   have Q : Proper g c d := by
     obtain ⟨K,hK⟩ := isCompact_Icc.exists_bound_of_continuousOn V
     apply (theorem_6_1 cd).mpr
     refine ⟨⟨B*K,fun t ht => ?_⟩,?_⟩
-    · rw [g,abs_mul]
+    · simp only [g,abs_mul]
       exact mul_le_mul (hB _ (M ht)) (by simpa using hK t ht) (abs_nonneg _) B0
-    filter_upwards [on_rational_windows g,ae_neq (μ := volume) d] with t h n ht
+    filter_upwards [on_rational_windows g,Measure.ae_ne volume d] with t h n ht
     by_cases z : v t = 0
     · exact critical t (Ioc_subset_Icc_self ht) z
     obtain ⟨l,r,H,s,m⟩ := regular_window D V ⟨ht.1,ht.2.lt_of_ne n⟩ z
@@ -99,7 +99,7 @@ theorem exercise_6_3_11 (cd : c < d) (D : Chapter05.definition_5_7_1 (Icc c d) �
         simp only [Real.norm_eq_abs,slope_def_field,Function.comp_apply,abs_div,← mul_div_assoc]
         exact div_le_div_of_nonneg_right (p376_l25 P hB (M ht') (M hu)) (abs_nonneg _)
       have U := (lemma_6_3_1 Q ht' (critical t ht' z)).hasDerivAt N
-      simpa [Function.comp_def,G,g,z] using A.sub U
+      simpa [Function.comp_def,Pi.sub_def,G,g,z] using A.sub U
     obtain ⟨l,r,J,s,m⟩ := regular_window D V ht z
     apply (hasDerivAt_const t (F (φ l)-G l)).congr_of_eventuallyEq
     filter_upwards [Ioo_mem_nhds J.1 J.2] with u hu
@@ -113,7 +113,7 @@ theorem exercise_6_3_11 (cd : c < d) (D : Chapter05.definition_5_7_1 (Icc c d) �
   have A := (lemma_6_2_3 P).comp C M
   have E := (Chapter05.corollary_5_3_2 (A.sub (lemma_6_2_3 Q))).mp H c
     (left_mem_Icc.mpr cd.le) d (right_mem_Icc.mpr cd.le)
-  simp only [Function.comp_apply,p380_l77,intervalIntegral.integral_same] at E
+  simp only [Pi.sub_apply,Function.comp_apply,p380_l77,intervalIntegral.integral_same] at E
   change (∫ x in φ c..φ d, f x) = ∫ t in c..d, g t
   linarith [p372_l06 P a (left_mem_Icc.mpr P.1.le) _ (M (left_mem_Icc.mpr cd.le))
     _ (M (right_mem_Icc.mpr cd.le))]

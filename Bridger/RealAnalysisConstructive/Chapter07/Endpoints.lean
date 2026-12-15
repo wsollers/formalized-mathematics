@@ -42,7 +42,7 @@ theorem example_7_3_27 :
     US u (Icc (-2) 2) ∧ US (mags u) (Icc (-2) 2) ∧
     ∀ x, Conv (fun n => u n x) ↔ |x| ≤ 2 := by
   intro u
-  have E (n x) : u n x = squareTerm n (x/2) := by unfold u squareTerm; rw [div_pow]; ring
+  have E (n x) : u n x = squareTerm n (x/2) := by unfold u squareTerm; rw [div_pow]; field_simp <;> ring
   have W (x : ℝ) (i : x ∈ Icc (-2:ℝ) 2) : x/2 ∈ Icc (-1:ℝ) 1 :=
     ⟨by linarith [i.1],by linarith [i.2]⟩
   obtain ⟨⟨f,t⟩,⟨g,k⟩⟩ := squares
@@ -73,8 +73,9 @@ theorem example_7_3_32_endpoint_corrected (q : a < 1) :
 theorem p265_l20 : SumTo (fun n => logWeight n (1/2)) (log 2) ∧
     ∀ n, |logWeight n (1/2)| ≤ (1/2:ℝ)^(n+1) := by
   constructor
-  · simpa [negLog,show (1:ℝ)-1/2 = 2⁻¹ by norm_num] using
-      exercise_7_2_3_d.1 (1/2) (by constructor <;> norm_num)
+  · change SumTo (fun n => logWeight n (1/2)) _
+    have K : SumTo (fun n => logWeight n (1/2)) (negLog (1/2)) := exercise_7_2_3_d.1 (1/2) (by constructor <;> norm_num)
+    rw [show negLog (1/2) = log 2 by unfold negLog; rw [show (1:ℝ)-1/2 = 2⁻¹ by norm_num,log_inv,neg_neg]] at K; exact K
   intro n; unfold logWeight harm; rw [abs_of_nonneg (by positivity)]
   exact mul_le_of_le_one_right (by positivity) ((div_le_one (by positivity)).mpr (by simp))
 
@@ -90,7 +91,7 @@ theorem p265_l24 (h : 0 < x) :
 
 theorem p265_l27 (i : |x| < 1) :
     SumTo (fun n : ℕ => (-1:ℝ)^n*x^(2*n)) (1/(1+x^2)) := by
-  simpa [neg_pow,pow_mul,one_div] using ofSum (hasSum_geometric_of_abs_lt_one
+  simp_rw [pow_mul,← mul_pow,neg_one_mul]; simpa only [one_div,sub_neg_eq_add] using ofSum (hasSum_geometric_of_abs_lt_one
     (show |-(x^2)| < 1 by rw [abs_neg,abs_pow]; nlinarith [abs_nonneg x]))
 
 theorem example_7_3_32_arctan (i : |x| ≤ 1) :
@@ -99,7 +100,8 @@ theorem example_7_3_32_arctan (i : |x| ≤ 1) :
   · simpa using ofSum (Real.hasSum_arctan (by rwa [Real.norm_eq_abs] : ‖x‖ < 1))
   rcases (abs_eq (by norm_num : (0:ℝ) ≤ 1)).mp p with rfl|rfl
   · simpa [arctan_one] using exercise_3_3_10_b
-  simpa [SumTo,pref,pow_succ,pow_mul,arctan_one,neg_div] using exercise_3_3_10_b.neg
+  change Tendsto (fun N => ∑ n ∈ Finset.range N, (-1:ℝ)^n*(-1)^(2*n+1)/(2*n+1:ℝ)) atTop _
+  simpa [SumTo,pref,pow_succ,pow_mul,arctan_one,neg_div] using (exercise_3_3_10_b.neg : Tendsto (fun n => -pref (fun i => (-1:ℝ)^i/(2*i+1)) n) atTop (𝓝 (-(π/4))))
 
 theorem example_7_3_33 (a b : ℝ) :
     U Epoly exp (Icc a b) ∧ US (mags (fun n x => x^n/(n.factorial:ℝ))) (Icc a b) ∧
@@ -128,16 +130,17 @@ theorem exercise_7_3_1_counterexample :
 abbrev exercise_7_3_1_corrected := @alternatingU
 theorem exercise_7_3_1_examples :
     Absolute (fun n => (-1:ℝ)^n*(1/2)^n) ∧ Conditional definition_3_3_35 :=
-  ⟨absolute_iff.mpr (by simpa [mul_pow] using (hasSum_geometric_of_abs_lt_one
+  ⟨absolute_iff.mpr (by simpa only [mul_pow] using (hasSum_geometric_of_abs_lt_one
     (by norm_num : |(-1:ℝ)*(1/2)| < 1)).summable),corollary_3_3_36⟩
 
 theorem exercise_7_3_7_a (x : ℝ) : Conv (fun n => x^n) ↔ |x| < 1 := by
-  simpa [terms,term] using exercise_7_3_3_corrected 1 one_ne_zero x
+  simpa only [show terms (fun n : ℕ => (1:Polynomial ℝ).eval (n:ℝ)) x = fun n => x^n by funext n; simp [terms,term]] using exercise_7_3_3_corrected 1 one_ne_zero x
 theorem exercise_7_3_7_b (x : ℝ) : Conv (fun n => squareTerm n x) ↔ |x| ≤ 1 := by
   obtain ⟨_,l⟩ := squares.1
   exact ⟨fun k => le_of_not_gt fun z => beyondOne (p := 2) z k,fun i => ⟨_,point l x (abs_le.mp i)⟩⟩
 theorem exercise_7_3_7_c_counterexample : ¬Conv (fun n => (1/2:ℝ)*harm n) := by
   rintro ⟨L,h⟩; apply p133_l119.2; refine ⟨2*L,?_⟩
+  change Tendsto (fun n => ∑ j ∈ Finset.range n, harm j) atTop _
   simpa [SumTo,pref,Finset.mul_sum,← mul_assoc] using h.const_mul 2
 theorem exercise_7_3_7_c_corrected (x : ℝ) : Conv (fun n => logWeight n x) ↔ x ∈ Ico (-1) 1 := by
   refine ⟨fun h => ?_,fun i => ⟨_,exercise_7_2_3_d.1 _ i⟩⟩
@@ -145,7 +148,7 @@ theorem exercise_7_3_7_c_corrected (x : ℝ) : Conv (fun n => logWeight n x) ↔
     (by simpa [logWeight,harm,div_eq_mul_inv] using h)
   exact ⟨(abs_le.mp l).1,lt_of_le_of_ne (abs_le.mp l).2 (fun z => p133_l119.2 (by simpa [z,logWeight] using h))⟩
 theorem exercise_7_3_7_d (x : ℝ) : Conv (fun n => logWeight n (-x)) ↔ x ∈ Ioc (-1) 1 := by
-  rw [exercise_7_3_7_c_corrected]; simp [and_comm]
+  rw [exercise_7_3_7_c_corrected]; simp only [mem_Ico,mem_Ioc]; constructor <;> rintro ⟨u,v⟩ <;> constructor <;> linarith
 theorem remark_7_3_24_3 (x : ℝ) :
     (Conv (fun n => x^n) ↔ |x| < 1) ∧ (Conv (fun n => squareTerm n x) ↔ |x| ≤ 1) ∧
     (Conv (fun n => logWeight n x) ↔ x ∈ Ico (-1) 1) ∧
@@ -156,7 +159,7 @@ def pairedLog (n : ℕ) (x : ℝ) := x^(2*n+1)/(2*n+1:ℝ)-x^(n+1)/(2*n+2:ℝ)
 theorem exercise_7_3_12_hint (p : |x| < 1) : SumTo (fun n => pairedLog n x) (log (1+x)/2) := by
   have h := ((hasSum_log_sub_log_of_abs_lt_one p).sub (hasSum_pow_div_log_of_abs_lt_one p)).div_const 2
   convert ofSum h using 1
-  · ext n; unfold pairedLog; field_simp; ring
+  · ext n; unfold pairedLog; field_simp <;> ring
   ring
 theorem exercise_7_3_12 (p : 0 < a) (q : a < 1) :
     U (sums pairedLog) (fun x => log (1+x)/2) (Icc (-a) a) := by
@@ -167,8 +170,8 @@ theorem exercise_7_3_12 (p : 0 < a) (q : a < 1) :
     rw [abs_div,abs_pow,abs_of_pos (by linarith : 0 < r)]
     exact (div_le_self (by positivity) d).trans ((pow_le_pow_left₀ (abs_nonneg _) (abs_le.mpr i) m).trans
       (pow_le_pow_of_le_one p.le q.le k))
-  rw [pairedLog,two_mul]; exact (abs_sub _ _).trans
-    (add_le_add (t _ (by omega) _ (by linarith)) (t _ (by omega) _ (by linarith)))
+  rw [pairedLog,show 2*a^n = a^n+a^n by ring]; exact (abs_sub _ _).trans
+    (add_le_add (t (2*n+1) (by omega) (2*n+1) (by linarith [Nat.cast_nonneg (α := ℝ) n])) (t (n+1) (by omega) (2*n+2) (by linarith [Nat.cast_nonneg (α := ℝ) n])))
 
 theorem exercise_7_3_12_endpoint : SumTo (fun n => pairedLog n 1) (log 2) ∧
     ¬∃ s, pairedLog = term s := by

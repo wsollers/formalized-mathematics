@@ -28,7 +28,7 @@ theorem theorem_8_6_1 {f : E → E} {x : E} {G : Set E} (u : G ∈ 𝓝 x) (c : 
   have k : HasFDerivAt f (L : E →L[ℝ] E) x := by rw [hL]; exact (c.differentiableAt hp).hasFDerivAt
   let e := c.toOpenPartialHomeomorph f k hp
   have b : e.source ∈ 𝓝 x := e.open_source.mem_nhds (c.mem_toOpenPartialHomeomorph_source k hp)
-  obtain ⟨A,hA,o,hx⟩ := mem_nhds_iff.mp (inter_mem (inter_mem b u) (inter_mem i (c.eventually (by simp))))
+  obtain ⟨A,hA,o,hx⟩ := _root_.mem_nhds_iff.mp (inter_mem (inter_mem b u) (inter_mem i (c.eventually (by simp))))
   have s : A ⊆ e.source := fun _ h => (hA h).1.1
   have l (y) (hy : y ∈ A) : e.symm (f y)=y := e.left_inv (s hy)
   have r (y) (hy : y ∈ A) : ContDiffAt ℝ p e.symm (f y) ∧ HasFDerivAt e.symm (fderiv ℝ f y).inverse (f y) := by
@@ -81,7 +81,7 @@ def figure_8_6 (r ψ φ : ℝ) := (r*sin ψ*cos φ,r*sin ψ*sin φ,r*cos ψ)
 -- 521:24-26 In column order r,ψ,φ the determinant of the three tangent columns is r² sin ψ.
 theorem p521_l24 (r u v : ℝ) : Matrix.det !![sin u*cos v,r*cos u*cos v,-r*sin u*sin v;
     sin u*sin v,r*cos u*sin v,r*sin u*cos v;cos u,-r*sin u,0] = r^2*sin u := by
-  rw [Matrix.det_fin_three]; linear_combination r^2*sin u*(sin u^2+cos u^2)*(sin_sq_add_cos_sq v) + r^2*sin u*(sin_sq_add_cos_sq u)
+  rw [Matrix.det_fin_three]; norm_num [Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,Matrix.vecHead,Matrix.vecTail]; linear_combination r^2*sin u*(sin u^2+cos u^2)*(sin_sq_add_cos_sq v) + r^2*sin u*(sin_sq_add_cos_sq u)
 
 -- 521:27-35 Coordinate slices satisfy the sphere, azimuth-plane and cone equations. On 0≤ψ≤π the radial projection is nonnegative along the chosen ray.
 theorem p521_l27 (r u v : ℝ) (hr : 0≤r) (h : u ∈ Icc 0 π) : let z := figure_8_6 r u v

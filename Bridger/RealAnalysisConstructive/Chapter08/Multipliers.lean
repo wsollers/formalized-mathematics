@@ -29,12 +29,13 @@ lemma weightedPanel (w : Factor g) {x y d : ℝ} (o : x ≤ y) (u : UC f (Icc x 
   have c := continuousD (theorem_6_3_1 ordConnected_Icc u (left_mem_Icc.mpr o))
   have h := summary_5_1_13_1 o (contUC (w.cont.continuousOn.mul c))
     (L := -(w.bound*d)) (U := w.bound*d) (fun z i => abs_le.mp (by
-      rw [abs_mul]
+      rw [Pi.mul_apply,abs_mul]
       exact mul_le_mul (w.slope z) (s z i).le (abs_nonneg _) w.pos))
   rw [show (fun z => f z*g z) = fun z => g z*f z from funext fun _ => mul_comm ..,
     exercise_6_5_11_hint o t u]
   have j := (abs_le.mp (show |g y*area f x y| ≤ |area f x y| by
     rw [abs_mul]; exact mul_le_of_le_one_left (abs_nonneg _) (w.unit _)))
+  change _ ≤ area (fun z => w.deriv z*area f x z) x y ∧ area (fun z => w.deriv z*area f x z) x y ≤ _ at h
   exact abs_lt.mpr ⟨by linarith [j.1,h.2],by linarith [j.2,h.1]⟩
 
 lemma transferOsc (w : Factor g) {J : Set ℝ} {F G : ℝ → ℝ} {e : ℝ} (p : 0 < e)
@@ -118,11 +119,11 @@ theorem definition_8_2_10_cells (h : RiemannValue f (-π) π v) (n : ℕ) :
       p297_l03 (liftR f) (-(n:ℤ)) ((↑(u/π)+↑(v/π)*Complex.I)/2) := by
   have c : Factor (C n) := ⟨fun t => -sin (n*t)*n,n,by positivity,dc n,by fun_prop,
     fun _ => abs_cos_le_one _,fun t => by
-      rw [abs_mul,abs_neg,abs_natCast]
+      rw [abs_mul,abs_neg,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
       exact mul_le_of_le_one_left (by positivity) (abs_sin_le_one _)⟩
   have s : Factor (S n) := ⟨fun t => cos (n*t)*n,n,by positivity,ds n,by fun_prop,
     fun _ => abs_sin_le_one _,fun t => by
-      rw [abs_mul,abs_natCast]
+      rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
       exact mul_le_of_le_one_left (by positivity) (abs_cos_le_one _)⟩
   obtain ⟨x,r⟩ := p291_l38 c h
   obtain ⟨y,t⟩ := p291_l38 s h

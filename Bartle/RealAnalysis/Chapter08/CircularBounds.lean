@@ -10,7 +10,7 @@ variable {x : ℝ}
 lemma integralCircle (x : ℝ) : J cos 0 x = sin x ∧ J sin 0 x = 1-cos x := by
   constructor
   · rw [primitive hasDerivAt_sin continuous_cos,sin_zero,sub_zero]
-  have d (t) : HasDerivAt (fun u => -cos u) (sin t) t := by simpa using (hasDerivAt_cos t).neg
+  have d (t) : HasDerivAt (fun u => -cos u) (sin t) t := by simpa [Pi.neg_def] using (hasDerivAt_cos t).neg
   rw [primitive d continuous_sin,cos_zero]; ring
 
 theorem theorem_8_4_8_vii (h : 0 ≤ x) : -x ≤ sin x ∧ sin x ≤ x :=
@@ -23,14 +23,17 @@ theorem p262_l30 (h : 0 ≤ x) : Oriented cos 0 x ∧ Oriented sin 0 x ∧
     rw [(integralCircle x).1]; exact theorem_8_4_8_vii h,(integralCircle x).2,?_⟩
   have F : J id 0 x = x^2/2 := by
     have d (t : ℝ) : HasDerivAt (fun y => y^2/2) (id t) t := by
-      convert (hasDerivAt_pow 2 t).div_const 2 using 1; norm_num; ring
+      convert (hasDerivAt_pow 2 t).div_const 2 using 1 <;> first | rfl | (norm_num [id] <;> ring)
     rw [primitive d continuous_id]; norm_num
-  have a := intervalIntegral.integral_mono_on h (continuous_id.neg.intervalIntegrable 0 x)
+  have a := intervalIntegral.integral_mono_on (μ := MeasureTheory.volume) h (continuous_id.neg.intervalIntegrable 0 x)
     (continuous_sin.intervalIntegrable 0 x) (fun t i => (theorem_8_4_8_vii i.1).1)
-  have b := intervalIntegral.integral_mono_on h (continuous_sin.intervalIntegrable 0 x)
+  have b := intervalIntegral.integral_mono_on (μ := MeasureTheory.volume) h (continuous_sin.intervalIntegrable 0 x)
     (continuous_id.intervalIntegrable 0 x) (fun t i => (theorem_8_4_8_vii i.1).2)
   rw [← F]
-  exact ⟨by simpa [J,intervalIntegral.integral_neg] using a,b⟩
+  refine ⟨?_,b⟩
+  change (∫ t in (0:ℝ)..x, -t) ≤ _ at a
+  rw [intervalIntegral.integral_neg] at a
+  exact a
 abbrev CircularIntegralBounds := @p262_l30
 
 theorem theorem_8_4_8_viii (h : 0 ≤ x) : 1-x^2/2 ≤ cos x ∧ cos x ≤ 1 := by
@@ -104,7 +107,7 @@ theorem p262_l51 : IsLeast {x : ℝ | 0 < x ∧ x^2-2 = 0} (√2) ∧
   refine ⟨⟨⟨by positivity,by rw [sq_sqrt (by norm_num),sub_self]⟩,?_⟩,
     ⟨⟨by positivity,?_⟩,?_⟩,?_,?_,sqrt_lt_sqrt c.le (by linarith)⟩
   · rintro t ⟨p,h⟩; exact (sqrt_le_iff.mpr ⟨p.le,by linarith⟩)
-  · rw [show (4:ℕ) = 2*2 by decide,pow_mul,d]; nlinarith
+  · nlinarith [sq_sqrt (show 0 ≤ (3:ℝ) by norm_num),congrArg (fun t : ℝ => t^2) d]
   · rintro t ⟨p,h⟩
     apply sqrt_le_iff.mpr
     refine ⟨p.le,?_⟩

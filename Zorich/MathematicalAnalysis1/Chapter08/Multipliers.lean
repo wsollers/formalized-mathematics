@@ -12,11 +12,12 @@ variable {m n k : ℕ} {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 -- 546:53-547:17 Among positive rectangles of perimeter 2p the square maximizes xy; equality forces x=y=p/2.
 theorem p546_l53 (x y p : ℝ) (h : x+y=p) : x*y ≤ (p/2)^2 ∧ (x*y=(p/2)^2 ↔ x=p/2 ∧ y=p/2) := by
-  refine ⟨by nlinarith [sq_nonneg (x-y)],?_⟩
+  subst p; refine ⟨by nlinarith [sq_nonneg (x-y)],?_⟩
   constructor
   · intro e; have : (x-y)^2=0 := by nlinarith
     constructor <;> linarith [sq_eq_zero_iff.mp this]
-  · rintro ⟨e,k⟩;rw [e,k];ring
+  · rintro ⟨e,k⟩; have t : x=y := by linarith
+    rw [t];ring
 
 -- 547:9-9 At unit width two heights already contradict an identity independent of y.
 theorem p547_l09_obstruction : ¬∃ s : ℝ → ℝ → ℝ, ∀ x h y, s x h=x*y := by rintro ⟨s,k⟩;linarith [k 1 1 1,k 1 1 2]
@@ -109,12 +110,12 @@ theorem figure_8_11_a (c : DifferentiableAt ℝ f x) (γ : ℝ → E) (v : E) (z
 
 -- 552:26-27 A tangent parabola gives a restricted strict maximum of the height at zero.
 theorem figure_8_11_b : HasDerivAt (fun x : ℝ => -x^2) 0 0 ∧ ∀ x : ℝ, x ≠ 0 → -x^2 < 0 :=
-  ⟨by simpa using ((hasDerivAt_id' (0:ℝ)).pow 2).neg,fun _ h => neg_neg_of_pos (sq_pos_of_ne_zero h)⟩
+  ⟨by simpa [Pi.neg_def,Pi.pow_def] using ((hasDerivAt_id' (0:ℝ)).pow 2).neg,fun _ h => neg_neg_of_pos (sq_pos_of_ne_zero h)⟩
 
 -- 552:28-553:6 The height on y=x³ has horizontal tangent but no extremum, although the ambient height differential is nonzero.
 theorem figure_8_12 : HasDerivAt (fun x : ℝ => x^3) 0 0 ∧ ¬IsLocalExtr (fun x : ℝ => x^3) 0 ∧
     HasFDerivAt (fun q : ℝ × ℝ => q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) (0,0) ∧ (ContinuousLinearMap.snd ℝ ℝ ℝ) (0,1)≠0 :=
-  ⟨by simpa using (hasDerivAt_id' (0:ℝ)).pow 3,Chapter05.example_5_4_2.2.2,hasFDerivAt_snd,one_ne_zero⟩
+  ⟨by simpa [Pi.pow_def] using (hasDerivAt_id' (0:ℝ)).pow 3,Chapter05.example_5_4_2.2.2,hasFDerivAt_snd,one_ne_zero⟩
 
 abbrev IsoperimetricRectangle := @p546_l53
 abbrev FreeSideFailure := @p547_l09_obstruction

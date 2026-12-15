@@ -44,7 +44,7 @@ theorem exercise_9_2_1_c : divergent (fun n => (2:ℝ)^(-1/(n:ℝ))) := by
 theorem exercise_9_2_1_d : sumsTo binary 2 := by
   have h := hasSum_coe_mul_geometric_of_norm_lt_one (r := (1/2:ℝ)) (by norm_num)
   norm_num [div_pow,div_eq_mul_inv] at h
-  have g : HasSum binary 2 := by simpa [binary,div_eq_mul_inv] using h
+  have g : HasSum binary 2 := by change HasSum (fun n : ℕ => (n:ℝ)/2^n) 2; simpa [div_eq_mul_inv] using h
   have t := (tendsto_add_atTop_iff_nat 1).mpr g.tendsto_sum_nat
   apply t.congr'
   filter_upwards with n; rw [psRange]; simp [binary]
@@ -56,7 +56,7 @@ theorem exercise_9_2_2_a : divergent (fun n => 1/√((n:ℝ)*(n+1))) := by
     have g := (example_3_1_6_a.const_add 1).sqrt.inv₀ (by norm_num)
     norm_num at g
     apply g.congr'; filter_upwards [eventually_ge_atTop 1] with n hn
-    rw [abs_of_nonneg (by positivity),show (1:ℝ)+1/n = n*(n+1)/n^2 by field_simp; ring,
+    rw [abs_of_nonneg (by positivity),show (1:ℝ)+(n:ℝ)⁻¹ = n*(n+1)/n^2 by field_simp <;> ring,
       sqrt_div (by positivity),sqrt_sq (by positivity)]; field_simp
   exact example_3_7_6_b.2 (theorem_9_1_2 ((theorem_9_2_1_a (fun n hn => by positivity)
     (fun n hn => by positivity) t one_ne_zero).mp ((p266_l03 fun _ _ => by positivity).mpr h)))
@@ -75,7 +75,7 @@ theorem exercise_9_2_2_b : ordered cubicRoot :=
 theorem factRatio (n : ℕ) (hn : 1 ≤ n) :
     ratio factPower n = (1+1/(n:ℝ))⁻¹ ^ n := by
   unfold ratio factPower; rw [Nat.factorial_succ]; push_cast
-  rw [abs_of_nonneg (by positivity),show (1:ℝ)+1/n = (n+1)/n by field_simp; ring,
+  rw [abs_of_nonneg (by positivity),show (1:ℝ)+1/n = (n+1)/n by field_simp <;> ring,
     inv_pow,div_pow,pow_succ]; field_simp
 -- 385:61-61 FactorialRatioLimit
 theorem hint_9_2_2_c : Lim (ratio factPower) (exp 1)⁻¹ ∧ (exp 1)⁻¹ < 1 := by
@@ -113,12 +113,12 @@ theorem hint_9_2_12_a (n : ℕ) : Improper (fun t => t^(-2:ℝ)) ((n:ℝ)+1) (1/
   · have t := intervalIntegral_tendsto_integral_Ioi ((n:ℝ)+1)
       (integrableOn_Ioi_rpow_of_lt (by norm_num : (-2:ℝ)< -1) p) tendsto_id
     rw [integral_Ioi_rpow_of_lt (by norm_num) p,show (-2:ℝ)+1 = -1 by norm_num] at t
-    simpa [J,one_div] using t
+    change Tendsto (fun b => ∫ x in (n:ℝ)+1..b, x^(-2:ℝ)) atTop _; simpa [one_div,Real.rpow_neg (by positivity : 0 ≤ (n:ℝ)+1)] using t
 
 -- 386:31-33 BinaryRatioBounds
 theorem hint_9_2_12_d (n : ℕ) : (4 ≤ n → ratio binary n ≤ 5/8) ∧
     (10 ≤ n → ratio binary n ≤ 11/20) := by
-  constructor <;> intro h <;> unfold ratio binary <;> push_cast <;>
+  constructor <;> intro h <;> have hn := Nat.cast_le (α := ℝ).mpr h <;> norm_num only [Nat.cast_ofNat] at hn <;> unfold ratio binary <;> push_cast <;>
     rw [abs_of_nonneg (by positivity),pow_succ] <;> field_simp <;> linarith
 -- 274:61-63 BinaryWeightErrors
 theorem exercise_9_2_12_d : |2-ps binary 4| ≤ 5/12 ∧
@@ -134,7 +134,7 @@ theorem exercise_9_2_12_d : |2-ps binary 4| ≤ 5/12 ∧
 theorem hint_9_2_13_b {s : ℝ} (t : sumsTo cubicRoot s) (n : ℕ) (hn : 1 ≤ n) :
     |s-ps cubicRoot n| < 2/√(n:ℝ) := by
   let f (x : ℝ) := x^(-(3/2:ℝ))
-  have g : Summable (sample f) := summable_nat_rpow.mpr (by norm_num)
+  have g : Summable (Chapter03.sample f) := summable_nat_rpow.mpr (by norm_num)
   have a : AntitoneOn f (Ici (n:ℝ)) := by
     intro i hi j hj l; exact rpow_le_rpow_of_nonpos (lt_of_lt_of_le (by positivity) hi) l (by norm_num)
   have p : ∀ i ∈ Ioi (n:ℝ), 0 ≤ f i := fun i hi => rpow_nonneg
@@ -146,10 +146,10 @@ theorem hint_9_2_13_b {s : ℝ} (t : sumsTo cubicRoot s) (n : ℕ) (hn : 1 ≤ n
     apply (tailLimit t n).congr'; filter_upwards with k
     rw [p103_l11]; simp [total,add_comm,add_left_comm,add_assoc]
   have v : Summable (fun i => f ↑(i+n+1)) := by
-    simpa only [sample,add_assoc] using (summable_nat_add_iff (n+1)).mpr g
+    simpa only [Chapter03.sample,add_assoc] using (summable_nat_add_iff (n+1)).mpr g
   rw [← b.tsum_eq,abs_of_nonneg (tsum_nonneg fun i => by unfold cubicRoot; positivity)]
   refine (b.summable.tsum_lt_tsum (fun i => (cubicLt _ (by omega)).le)
-    ⟨0,cubicLt _ (by omega)⟩ v).trans_le (u.trans ?_)
+    (i := 0) (cubicLt _ (by omega)) v).trans_le (u.trans ?_)
   unfold f
   rw [integral_Ioi_rpow_of_lt (by norm_num) (by positivity),
     show -(3/2:ℝ)+1 = -(1/2:ℝ) by norm_num,rpow_neg (by positivity),← sqrt_eq_rpow]
@@ -163,7 +163,7 @@ theorem exercise_9_2_13_b {s} (t : sumsTo cubicRoot s) :
     (hint_9_2_13_b t 10 (by decide)).trans_le ?_,fun n h =>
       (hint_9_2_13_b t n (by omega)).trans_le ?_⟩
   all_goals rw [div_le_iff₀ (by positivity)]
-  · norm_num
+  · norm_num <;> nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 4),sqrt_nonneg 4]
   · norm_num; nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 10),sqrt_nonneg 10]
   · have e : (4000000:ℝ) < n := by exact_mod_cast h
     nlinarith [sq_sqrt (Nat.cast_nonneg (α := ℝ) n),sqrt_nonneg n]
@@ -196,7 +196,7 @@ theorem hint_9_2_13_c {s} (t : sumsTo factPower s) (n : ℕ) :
     have b : (1+1/(k:ℝ))^k ≤ (1+1/(n:ℝ))^n := example_3_3_6.1 hk (hk.trans h) h
     have l : 0 < (1+1/(n:ℝ))^n-1 := by linarith
     convert one_div_le_one_div_of_le (sub_pos.mpr a) (sub_le_sub_right b 1) using 1
-    field_simp; ring
+    field_simp <;> ring
   constructor <;> intro h
   · refine (e 4 (by decide) h).trans (mul_le_mul_of_nonneg_right (by norm_num)
       (by unfold factPower; positivity))

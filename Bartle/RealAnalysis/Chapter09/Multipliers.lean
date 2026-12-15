@@ -8,7 +8,7 @@ open Chapter03 Filter Topology Finset Real
 def forward (n : ℕ) := (n:ℝ)^n/(n+1)^(n+1)
 def reversePower (n : ℕ) := ((n:ℝ)+1)^n/(n:ℝ)^n
 theorem reverseEuler (n : ℕ) (hn : 1 ≤ n) : reversePower n = eu n := by
-  rw [reversePower,eu,show (1:ℝ)+1/n = (n+1)/n by field_simp; ring,div_pow]
+  rw [reversePower,eu,show (1:ℝ)+1/n = (n+1)/n by field_simp <;> ring,div_pow]
 theorem forwardEuler (n : ℕ) (hn : 1 ≤ n) : forward n = 1/(eu n*(n+1)) := by
   rw [← reverseEuler n hn,forward,reversePower,pow_succ]; field_simp
 -- 278:43-44 ForwardEulerDiverges
@@ -16,7 +16,7 @@ theorem exercise_9_3_8_b : divergent forward := by
   intro h; apply example_3_7_6_b.2
   apply theorem_3_7_7_a _ (scaleSeries 6 h)
   filter_upwards [eventually_ge_atTop 1] with n hn
-  have a : eu n ≤ 3 := (le_of_tendsto example_3_3_6.2.2.1
+  have a : eu n ≤ 3 := (ge_of_tendsto example_3_3_6.2.2.1
     ((eventually_ge_atTop n).mono fun j l => example_3_3_6.1 hn (hn.trans l) l)).trans
     example_3_3_6.2.2.2.2.1.le
   have b : 0 < eu n := by unfold eu; positivity
@@ -37,7 +37,7 @@ theorem exercise_9_3_8_a : Conditional (fun n => (-1:ℝ)^n*forward n) := by
     have t := tendsto_one_div_add_atTop_nhds_zero_nat.div example_3_3_6.2.2.1 (exp_pos 1).ne'
     rw [zero_div] at t
     apply t.congr'; filter_upwards [eventually_ge_atTop 1] with i hi
-    rw [forwardEuler i hi]; ring
+    rw [forwardEuler i hi]; simp only [Pi.div_apply,div_eq_mul_inv,mul_inv_rev]; ring
   constructor
   · convert scaleSeries (-1) (theorem_9_3_2 p m l) using 1; ext; simp [alt,pow_succ]
   · intro h; apply exercise_9_3_8_b; apply (exercise_3_7_2 _).mpr h
@@ -57,7 +57,7 @@ theorem exercise_9_3_8_d : divergent (fun n => ((n:ℝ)+1)^n/(n:ℝ)^(n+1)) := b
   rw [pow_succ,← div_div]
   refine ⟨by positivity,div_le_div_of_nonneg_right ?_ (by positivity)⟩
   change 1 ≤ reversePower i
-  rw [reverseEuler i hi,eu]; exact one_le_pow₀ (by simp; positivity)
+  rw [reverseEuler i hi,eu]; exact one_le_pow₀ (by simp <;> positivity)
 
 variable {a : SeqR}
 -- 278:71-71 DivideConvergentByIndex
@@ -125,6 +125,7 @@ theorem exercise_9_3_15_e (h : ordered a) : ordered (fun n => (n:ℝ)^(1/(n:ℝ)
   have w := l ((le_max_left _ _).trans (p.le.trans u))
     ((le_max_left _ _).trans (p.le.trans (u.trans v))) v
   have a : (0:ℝ) < i := by linarith [le_max_right K 1]
+  dsimp only
   rw [rpow_def_of_pos (a.trans_le v),rpow_def_of_pos a,exp_le_exp]
   simpa [logWeight,div_eq_mul_inv] using w
 
@@ -166,7 +167,7 @@ theorem exercise_9_3_15_f : sumsTo triple 0 ∧ divergent (fun n => compress (tr
       rw [h] <;> simp only [(triplePartial n).1,(triplePartial n).2.1,(triplePartial n).2.2] <;>
       constructor <;> linarith
   · rintro ⟨s,t⟩
-    have l := theorem_9_1_3 t (k := fun i => 3*i) rfl (by intro i j e; omega)
+    have l := theorem_9_1_3 t (k := fun i => 3*i) rfl (by intro i j e; change 3*i < 3*j; omega)
     apply example_3_7_6_b.2
     apply theorem_3_7_7_a _ (scaleSeries 3 ⟨s,l⟩)
     filter_upwards [eventually_ge_atTop 1] with i hi
@@ -179,7 +180,7 @@ theorem exercise_9_3_15_f : sumsTo triple 0 ∧ divergent (fun n => compress (tr
       simpa [u,invRoots] using one_div_le_one_div_of_le one_pos l
     have a : u^2 = 1/((n+1:ℕ):ℝ) := by unfold u invRoots; rw [div_pow,sq_sqrt (by positivity),one_pow]
     refine ⟨by positivity,?_⟩
-    rw [← a,block,p266_l20,Nat.add_sub_cancel,Nat.mul_succ,(p101_l26 _).2,
+    rw [← a,block,p266_l20,Nat.succ_sub_one,Nat.mul_succ,(p101_l26 _).2,
       (p101_l26 _).2,(p101_l26 _).2]
     have e := triplePartial n
     have f := (triplePartial (n+1)).1

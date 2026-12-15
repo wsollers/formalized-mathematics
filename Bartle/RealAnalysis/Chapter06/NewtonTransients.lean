@@ -18,10 +18,10 @@ theorem jumpBound {x l r u v : ℝ} {n : ℕ} (h : jumpB^[n] x ∈ Icc l r)
   have A (t : ℝ) (ht : t ∈ Icc l r) : HasDerivAt jumpB (G t) t := by
     have H : HasDerivAt cubicB (slopeB t) t := ((p174_l11 t).sub (hasDerivAt_id' t)).sub_const 1
     have K : HasDerivAt slopeB (6*t) t := by
-      convert ((p170_l55 t).const_mul 3).sub_const 1 using 1; ring
-    convert (hasDerivAt_id' t).sub (H.div K (B t ht)) using 1
-    have := B t ht
-    unfold G; field_simp; ring
+      convert ((p170_l55 t).const_mul 3).sub_const 1 using 1 <;> first | rfl | ring
+    have nz := B t ht
+    convert (hasDerivAt_id' t).sub (H.div K nz) using 1 <;> try rfl
+    unfold G; generalize slopeB t = s at nz ⊢; field_simp [nz] <;> ring
   have H : Relative jumpB G (Icc l r) := fun t ht => (A t ht).hasDerivWithinAt
   have P (a b : ℝ) (i : a ∈ Icc l r) (j : b ∈ Icc l r) (z : a ≤ b) :
       (r ≤ 0 → jumpB a ≤ jumpB b) ∧ (0 ≤ l → jumpB b ≤ jumpB a) := by
