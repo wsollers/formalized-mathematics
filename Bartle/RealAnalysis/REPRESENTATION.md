@@ -348,6 +348,50 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Chapter 9
+
+- `ordered` and `sumsTo` still use Chapter 3's one-based partial sums.
+  `terms x i = x (i+1)` indexes the same positions from zero. `Absolute`
+  means ordered convergence of the magnitudes; `absolute_iff` and
+  `absTerms` prove the two `Summable` bridges. No such bridge is used
+  for conditionally convergent series. The first term of `logGap` is
+  zero padding for the sum starting at two.
+- Grouping uses strictly increasing cuts starting at zero. A subseries
+  selects strictly increasing positions, a rearrangement permutes them.
+  The crossing construction takes entries in order from two queues,
+  putting zeros in the nonpositive queue. `p267_l39` separately deletes
+  all zeros and proves divergence of both strict sign selections. For
+  the iterated sum, position `(i,j)` represents book position `(i+1,j+1)`;
+  a bijection with pairs retains multiplicities. `p275_l03` justifies
+  inserting zeros in the digit-restricted reciprocal sums.
+- `root`, `ratio` and `raabe` measure positive indices. Eventual tests
+  ignore finite initial terms; estimates at a specific index retain
+  the cutoff. `Improper f a s` requires proper Chapter 7 Riemann
+  integrability on each forward truncation and convergence of its
+  integral to `s`. The half-line integral bridge is for positive
+  decreasing functions, not arbitrary conditionally integrable tails.
+- Decrease is weak as in §3.3. Alternating remainders use closed
+  brackets. The tests by partial summation keep the endpoint term;
+  the growing sign blocks have unbounded prefixes but sublinear growth.
+- `pref` feeds ordered partial sums to the Chapter 8 pointwise and
+  uniform notions. `zeroFamily` shifts degree zero into the first term;
+  `seriesLimit` sums degrees below the prefix length. Differentiation
+  on closed intervals uses relative derivatives. Integration through
+  zero uses `Oriented` and `J`, including reversed and equal limits.
+- `growth` is the extended nonnegative root limsup. `rad` takes its
+  reciprocal, exchanging zero and infinity. `p281_l15` recovers the
+  bounded real definition, and `p281_l24` identifies the scalar
+  multilinear radius. `inside` excludes boundary points, so the center
+  at radius zero and all four unit-radius endpoint patterns are checked
+  separately. A positive neighborhood is needed to recover coefficients.
+- The Taylor remainder is indexed by the degree retained, so its
+  Lagrange estimate uses the next derivative. Exercise 9.4.14 uses that
+  estimate for nonnegative inputs; `p387_l49` supplies the negative
+  argument needed for the inverse square root. The even sine moments
+  provide the second factor of `halfProduct` in the elliptic integral.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
@@ -416,6 +460,14 @@ record. Repeated conclusions are counted once.
 | 8.3 | 385 | 17 → 5–6 |
 | 8.4 | 263 | 5 → 51–52; 6 → 54–61 (in the exercises) |
 | 8.4 | 385 | 1 → 12–13; 4 → 15–16; 5 → 18–20; 6 → 22–23; 7 → 25; 8 → 27–29; 9 → 30–31 |
+| 9.1 | 385 | 1 → 35–39; 3 → 43–44; 5 → 45; 6 → 46; 9 → 47–48; 11 → 49; 13(a,b) → 50–52; 14 → 53–57 |
+| 9.2 | 274–275 | 15 → 274:72–76; 19 → 275:22–24; 20 → 275:28–29 (in the exercises) |
+| 9.2 | 385 | 1(a,c) → 59; 2(a,c) → 60–61; 3(a) → 62 |
+| 9.2 | 386 | 3(c,e) → 12–15; 4 → 17–22; 6 → 24; 7 → 25; 9 → 26; 12 → 28–33; 13 → 35–39, 43; 14 → 41; 16 → 45–47; 18 → 49–50 |
+| 9.3 | 276 | 2 → 25–28 (note after 9.3.2) |
+| 9.3 | 386 | 1 → 60–61; 2 → 63–64; 5 → 66–67; 7 → 69–70; 8 → 72; 11 → 74–75; 15(a,b,d) → 76–80 |
+| 9.4 | 386 | 1(a) → 84 |
+| 9.4 | 387 | 1(c,d) → 15–19; 4 → 21–23; 5 → 25–27; 6 → 29–30; 8 → 32; 10 → 34; 12 → 36; 13 → 40, 45; 16 → 42–43; 19 → 47; 20 → 49–51 |
 
 The repeated set in the last sentence of the hint to 1.1.2 adds only a
 reflexive equality; `theorem_1_1_4_b` proves both intended inclusions.

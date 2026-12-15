@@ -53,6 +53,12 @@
     {"id":"example_7_4_10","pdf":[236,236],"lines":[44,61],"issue":"The derivative belongs to the unscaled Gaussian. The displayed numerical comparisons remain true even with the printed factor four, by a separate approximation.","counterexample":"example_7_4_10_counterexample","correction":"example_7_4_10_corrected"},
     {"id":"exercise_7_4_11","pdf":[237,237],"lines":[62,67],"issue":"The stated scaling fails for a quartic. Combining the two preceding rules gives a cubic length factor at doubled index.","counterexample":"exercise_7_4_11_counterexample","correction":"exercise_7_4_11_corrected"},
     {"id":"p248_l10","pdf":[248,248],"lines":[3,15],"issue":"The finite norm is defined only for bounded functions. On a nonclosed bounded interval even a single early derivative difference can be unbounded. Apply the estimate on the common Cauchy tail instead.","counterexample":"p248_l10_counterexample","correction":"p248_l10_corrected"},
+    {"id":"exercise_9_1_15","pdf":[268,268],"lines":[67,75],"issue":"Literal set enumeration erases repetitions: constant dyadic rows give a summable range but a divergent first row. Enumerate index pairs bijectively to retain every occurrence.","counterexample":"exercise_9_1_15_counterexample","correction":"exercise_9_1_15_corrected"},
+    {"id":"example_9_3_6_a","pdf":[277,277],"lines":[45,55],"issue":"Zero meets the printed exclusion but gives the divergent harmonic series with decreasing null weights. Exclude every integer multiple of 2π.","counterexample":"example_9_3_6_a_counterexample","correction":"example_9_3_6_a_corrected"},
+    {"id":"p277_l58","pdf":[277,277],"lines":[58,64],"issue":"At zero the divisor vanishes. Apply the bound only for nonzero half-angle sine; at the remaining points all sine terms vanish, so the convergence conclusion itself holds.","counterexample":"p277_l58_counterexample","correction":"p277_l58_corrected"},
+    {"id":"exercise_9_3_2","pdf":[278,278],"lines":[19,21],"issue":"Without monotone magnitudes a single increase at index three invalidates the first bound. Restore the decreasing hypothesis of 9.3.2, as in the note on PDF 276.","counterexample":"exercise_9_3_2_counterexample","correction":"exercise_9_3_2_corrected"},
+    {"id":"exercise_9_4_1_d","pdf":[284,284],"lines":[36,36],"issue":"At −1 every odd denominator is zero. Exclude −1; the corrected analysis also covers zero, where the series diverges.","counterexample":"exercise_9_4_1_d_counterexample","correction":"exercise_9_4_1_d_corrected"},
+    {"id":"exercise_9_4_10","pdf":[284,284],"lines":[67,68],"issue":"A zero radius gives an empty interval; factorial coefficients need not vanish at odd indices. Require a positive neighborhood radius for the uniqueness argument.","counterexample":"exercise_9_4_10_counterexample","correction":"exercise_9_4_10_corrected"},
     {"id":"hint_2_4_14_b","pdf":[374,374],"lines":[34,35],"issue":"The numerical inequalities in the decrement step force an upper bound, not membership in the strict cut. The witness y = 2, m = 5 refutes the arithmetic inference alone; at the actual supremum the large-square case is impossible. Exercise 2.4.14 uses the corrected argument.","counterexample":"hint_2_4_14_b_counterexample","correction":"hint_2_4_14_b_corrected"},
     {"id":"hint_3_1_15","pdf":[375,375],"lines":[7,7],"issue":"At four the two sides agree. The weak bound followed by a strict reciprocal estimate is enough.","counterexample":"hint_3_1_15_counterexample","correction":"hint_3_1_15_corrected"},
     {"id":"hint_3_3_11","pdf":[375,375],"lines":[28,29],"issue":"At n=1 the block contains one term equal to 1/2. Use a weak first comparison and the strict upper bound one.","counterexample":"hint_3_3_11_counterexample","correction":"hint_3_3_11_corrected"},
@@ -66,7 +72,11 @@
     {"id":"hint_7_3_19_c","pdf":[383,383],"lines":[39,40],"issue":"Evenness removes the absolute value, not the coefficient of t. The two continuous integrands differ strictly away from zero.","counterexample":"hint_7_3_19_c_counterexample","correction":"exercise_7_3_19_c"},
     {"id":"p384_l43","pdf":[384,384],"lines":[42,43],"issue":"A radius-one tail need not have diameter one. Use radius one half or directly request a pairwise diameter of one.","counterexample":"p384_l43_counterexample","correction":"p384_l43_corrected"},
     {"id":"p385_l13","pdf":[385,385],"lines":[12,13],"issue":"The scan gives 0.549302; the finite tail bound puts cosine at one within 0.0000005 of 0.540302.","counterexample":"p385_l13_counterexample","correction":"p385_l13_corrected"},
-    {"id":"hint_8_4_6","pdf":[385,385],"lines":[22,23],"issue":"Read literally the strict bound permits A=x=0, making its right side zero. Restore the positive radius from 8.4.1; the convergence conclusion holds also on the singleton.","counterexample":"hint_8_4_6_counterexample","correction":"hint_8_4_6_corrected"}
+    {"id":"hint_8_4_6","pdf":[385,385],"lines":[22,23],"issue":"Read literally the strict bound permits A=x=0, making its right side zero. Restore the positive radius from 8.4.1; the convergence conclusion holds also on the singleton.","counterexample":"hint_8_4_6_counterexample","correction":"hint_8_4_6_corrected"},
+    {"id":"p386_l22","pdf":[386,386],"lines":[22,22],"issue":"The consecutive ratio is at most one half from the first term. The series converges absolutely, unlike the series with linear exponential damping.","counterexample":"p386_l22_counterexample","correction":"p386_l22_corrected"},
+    {"id":"p386_l39","pdf":[386,386],"lines":[39,39],"issue":"The eleventh positive term alone exceeds 0.000023. The indicated ratio factor gives the valid bound 0.00023.","counterexample":"p386_l39_counterexample","correction":"p386_l39_corrected"},
+    {"id":"p386_l63","pdf":[386,386],"lines":[63,64],"issue":"Weak decrease allows equal adjacent pairs. Their even sums coincide and the first error can equal the second magnitude. Use closed brackets and a non-strict error bound.","counterexample":"p386_l63_counterexample","correction":"p386_l63_corrected"},
+    {"id":"p386_l79","pdf":[386,386],"lines":[79,80],"issue":"For aₙ = 1/(n log² n) the radical includes the division by n, giving 1/(n log n) for n≥2. The expressions differ at four; both series diverge.","counterexample":"p386_l79_counterexample","correction":"p386_l79_corrected"}
   ],
   "exclusions": [
     {"pdf":[13,13],"lines":[13,44],"reason":"Chapter roadmap, terminology preferences and reading advice are not separate assertions; the rational enumeration preview is p013_l30."},
@@ -137,6 +147,11 @@
     {"pdf":[257,257],"lines":[14,15],"reason":"Power monotonicity is Exercise 8.3.13. The zero exponent on the next line is recorded separately."},
     {"pdf":[257,257],"lines":[18,18],"reason":"Reference to the existing power graphs of Figure 5.6.8."},
     {"pdf":[258,258],"lines":[62,69],"reason":"Historical and pedagogical comparison of geometric and analytic introductions to trigonometry."},
+    {"pdf":[265,265],"lines":[13,21],"reason":"Chapter overview and invitation to revisit §3.7; the harmonic contrast itself is recorded at p265_l29."},
+    {"pdf":[269,269],"lines":[21,27],"reason":"The opening catalogue repeats §3.7 term, boundedness, Cauchy and comparison tests."},
+    {"pdf":[272,272],"lines":[30,33],"reason":"The threshold-one reminder refers to p270_l14 and p270_l87; the Raabe inequalities are recorded separately."},
+    {"pdf":[276,276],"lines":[25,31],"reason":"The note uses the alternating-test hypotheses restored in exercise_9_3_2_corrected. Its two examples are p265_l29 and p275_l37."},
+    {"pdf":[278,278],"lines":[81,86],"reason":"Transition from sequences to series of functions, made explicit by the prefix definitions on PDF 279."},
     {"pdf":[371,371],"lines":[11,16],"reason":"Advice on when to use hints. Repeated conclusions and proof instructions in the chapter hints are linked in REPRESENTATION.md rather than counted twice; independent steps are recorded separately."},
     {"pdf":[383,383],"lines":[72,72],"reason":"The threshold in the hint is included in Exercise 7.4.6."},
     {"pdf":[383,383],"lines":[80,84],"reason":"Numerical answers are part of the error theorems for Exercises 7.4.14–20; no second records for repeated decimal values."},
@@ -148,6 +163,19 @@
     {"pdf":[384,384],"lines":[64,65],"reason":"Taylor comparison is part of the proof of Exercise 8.3.3."},
     {"pdf":[384,384],"lines":[69,70],"reason":"The logarithmic decimals and cutoff are proved with Exercises 8.3.6 and 7."},
     {"pdf":[384,384],"lines":[75,79],"reason":"The power identities are proved via logarithms in 8.3.11(c) and 8.3.12(b); Exercise 8.3.15 differentiates the given quotient."},
-    {"pdf":[385,385],"lines":[5,6],"reason":"The change of base and its decimal specialization are both covered by Exercise 8.3.17."}
+    {"pdf":[385,385],"lines":[5,6],"reason":"The change of base and its decimal specialization are both covered by Exercise 8.3.17."},
+    {"pdf":[385,385],"lines":[45,45],"reason":"The short answer to 9.1.5 repeats the permutation conclusion proved there."},
+    {"pdf":[385,385],"lines":[59,60],"reason":"The comparisons for 9.2.1(a) and 9.2.2(a) repeat exercise results. The independent root limit is recorded separately."},
+    {"pdf":[386,386],"lines":[15,15],"reason":"The divergent logarithmic series in 9.2.3(e) is the earlier example reused there."},
+    {"pdf":[386,386],"lines":[17,18],"reason":"The classifications for 9.2.4(a–c) are recorded with the exercises; the later factorial error is not silently adopted."},
+    {"pdf":[386,386],"lines":[24,25],"reason":"The test suggestion for 9.2.6 and the four outcomes for 9.2.7 add no new assertion."},
+    {"pdf":[386,386],"lines":[60,61],"reason":"The four convergence classifications are recorded with 9.3.1(a–d)."},
+    {"pdf":[386,386],"lines":[66,67],"reason":"The paired sign pattern and bounded partial sums are included in 9.3.5; the second suggested method is optional."},
+    {"pdf":[386,386],"lines":[72,72],"reason":"The Euler quotient classifications are proved in 9.3.8(a–d)."},
+    {"pdf":[386,386],"lines":[76,76],"reason":"The suggested Abel multiplier is used directly in 9.3.15(a)."},
+    {"pdf":[386,386],"lines":[84,84],"reason":"The inverse-square majorant is used directly in 9.4.1(a)."},
+    {"pdf":[387,387],"lines":[15,19],"reason":"The pointwise and uniform conclusions for 9.4.1(c,d) are included with the exercises and corrected domain."},
+    {"pdf":[387,387],"lines":[29,32],"reason":"The six radii are calculated in 9.4.6 and the root limit cited in 9.4.8 is Example 3.1.11(d)."},
+    {"pdf":[387,387],"lines":[47,47],"reason":"The Gaussian integral series is the answer proved in 9.4.19."}
   ]
 }

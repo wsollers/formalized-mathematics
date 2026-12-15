@@ -15,9 +15,10 @@ and `open` counts original statements not established as written. The
 | 6 | PDF 169–204 (printed 157–192), §§6.1–6.4; hints PDF 380–381 | 289 | 9 | 9 |
 | 7 | PDF 205–238 (printed 193–226), §§7.1–7.4; hints PDF 381–383 | 297 | 8 | 13 |
 | 8 | PDF 239–264 (printed 227–252), §§8.1–8.4; hints PDF 383–385 | 253 | 17 | 4 |
-| **Total** | **2,631 source records** | **2,472** | **92** | **67** |
+| 9 | PDF 265–285 (printed 253–273), §§9.1–9.4; hints PDF 385–387 | 276 | 4 | 10 |
+| **Total** | **2,921 source records** | **2,748** | **96** | **77** |
 
-**Next source:** Chapter 9, PDF 265 (printed 253).
+**Next source:** Chapter 10, PDF 286 (printed 274).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -174,5 +175,31 @@ obstruction and correction:
 
 No separate unfinished mathematical argument was identified in the
 Chapter 8 text pass.
+
+Chapter 9 adds 290 records for the four sections, their 16, 20, 15 and 20
+exercises, all subparts, examples and selected hints. The drafts cover
+ordered and absolute convergence, rearrangements, numerical tests and
+remainders, summation by parts, uniform limits, power series, Taylor
+expansions and termwise integration.
+
+The ten additional [open readings](coverage/issues.json) each have a
+separate obstruction and correction. Some concern implicit hypotheses
+rather than the intended result:
+
+- Exercise 9.1.15: enumerate index pairs, not distinct values.
+- Hints 9.2.4(f) and 9.2.13(c): Gaussian damping overcomes factorial
+  growth; the ten-term bound is 0.00023, not 0.000023.
+- Example 9.3.6: exclude all integer multiples of 2π for the cosine
+  conclusion and for the reciprocal bound in the sine argument. The
+  sine series still converges at the excluded points.
+- Exercise 9.3.2 and its hint: restore monotone magnitudes and allow
+  equality in the brackets and error. The note on PDF 276 does so.
+- Hint 9.3.15(d): the transformed term is `1/(n log n)`; the different
+  printed expression also gives a divergent series.
+- Exercises 9.4.1(d) and 9.4.10: exclude the singular argument −1 and
+  require a nonempty interval for the evenness argument, respectively.
+
+No separate unfinished mathematical argument was identified in the
+Chapter 9 text pass.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**
