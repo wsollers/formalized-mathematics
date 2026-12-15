@@ -8,8 +8,6 @@ Chapter 6 covers PDF 351–428, printed 331–408; Chapter 7 covers PDF
 429–446, printed 409–426; Chapter 8 covers PDF 447–563, printed 427–543.
 The namespaces are `Zorich.MathematicalAnalysis1.Chapter01`, `.Chapter02`,
 `.Chapter03`, `.Chapter04`, `.Chapter05`, `.Chapter06`, `.Chapter07` and `.Chapter08`.
-The folder spelling differs
-from the printed name Zorich.
 
 ## Reading the inventory
 
