@@ -16,9 +16,10 @@ and `open` counts original statements not established as written. The
 | 7 | PDF 205–238 (printed 193–226), §§7.1–7.4; hints PDF 381–383 | 297 | 8 | 13 |
 | 8 | PDF 239–264 (printed 227–252), §§8.1–8.4; hints PDF 383–385 | 253 | 17 | 4 |
 | 9 | PDF 265–285 (printed 253–273), §§9.1–9.4; hints PDF 385–387 | 276 | 4 | 10 |
-| **Total** | **2,921 source records** | **2,748** | **96** | **77** |
+| 10 | PDF 286–323 (printed 274–311), §§10.1–10.4; hints PDF 387–391 | 355 | 0 | 7 |
+| **Total** | **3,283 source records** | **3,103** | **96** | **84** |
 
-**Next source:** Chapter 10, PDF 286 (printed 274).
+**Next source:** Chapter 11, PDF 324 (printed 312).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -201,5 +202,30 @@ rather than the intended result:
 
 No separate unfinished mathematical argument was identified in the
 Chapter 9 text pass.
+
+Chapter 10 adds 362 records across the four sections, including all
+24, 20, 20 and 16 exercises respectively, their subparts, the dyadic
+step diagram and the matching selected hints. The drafts cover the
+finite and infinite gauge criteria, calculus, improper and absolute
+integrals, convergence, parameter integrals and indicator measure.
+The [seven open readings](coverage/issues.json) have separate witnesses
+and corrected conclusions:
+
+- Exercise 10.1.3(a): coalescing repeated tags does not remove every
+  shared boundary that happens to be a tag. The correction preserves
+  fineness and all sums with each tag used just once.
+- Hint 10.1.5(a): closed radius-one windows at 1 and 3 can skip tag 2.
+  Radius 1/2 at the three distinguished points forces all three.
+- Hint 10.1.9: the capped staircase has area `Hₙ`, not `Hₙ₊₁ − 1`.
+  Changing its value at zero permits comparison with the reciprocal.
+- Hint 10.1.17(b): the substitution gives `2 log 3`, without the extra 4.
+- Hint 10.1.19(a): zero is an assigned integrand value, not a derivative;
+  along reciprocal integers the secants alternate between 1 and −1.
+- Hint 10.1.21: the absolute-sine expression excludes the left cusp of
+  each lobe. The function is assigned zero there.
+- Hint 10.2.2(b): the reciprocal integral from `c` to 1 is `−log c`.
+
+No separate unfinished mathematical argument was identified in the
+Chapter 10 text pass.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**

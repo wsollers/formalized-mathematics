@@ -392,6 +392,72 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Chapter 10
+
+- `HasG f a b L` tests the Chapter 7 tagged sum `S` against a positive
+  Chapter 5 gauge. The panels of `Chain` have positive length and use
+  closed windows. `Path` adds only the empty list when `a = b`;
+  `strictG` recovers the nondegenerate criterion. `fineFilter` packages
+  the same quantifiers. `G` asserts existence on ordered segments;
+  `GO` orders the endpoints and `GI` supplies the oriented value.
+  A default value outside the integrable class is not an existence proof.
+  `ofR` identifies ordinary Riemann values on proper segments; no
+  mesh requirement replaces tag-dependent fineness in the converse.
+- For primitives, `Controls` pays local errors with increments of an
+  increasing function. Small summable jumps handle countably many
+  exceptional tags; the oscillation of prefix sums supplies controls
+  for the converse calculus. Derivatives on a segment are relative,
+  including at endpoints. Substitution counts exceptional **parameters**
+  mapping into the outer exceptional set. The multiplier argument uses
+  polynomial approximation of the primitive, not boundedness of its
+  derivative. Lobe `n` corresponds to `k = n+1`, and `hits` counts
+  closed-panel incidences rather than occurrences in the tag list.
+- `improper` requires ordinary integrability of the two truncations
+  and separate one-sided limits. Hake's criteria use gauge integrals
+  on every proper truncation. In Figure 10.2.1, cell `n` is left closed
+  and right open, of width `2^(-(n+1))`, with value zero at the final
+  endpoint. `partials` sums the first `n` entries in order. In the
+  alternating example it is the **negative** first entry that starts
+  the series. Convergence is not replaced by unordered summability.
+- `Leb` means `G` for both the function and its modulus. `p302_l35`
+  relates this to Bochner integrability against `localVol` by a
+  semicontinuous majorant argument in one direction and the derivative
+  of an increasing primitive in the other. Theorem 10.2.6(a) is the
+  common left side of the two equivalences with (b) and (c). `mass`
+  and `gap` act on actual functions: zero distance need not imply
+  equality. `gapRep` transfers distance to L¹ for completeness, and
+  `telescoped` constructs a representative from a subsequence.
+- Infinite endpoints have separate positive radii. `HasRay`, `HasLeft`
+  and `HasLine` use finite tagged sums with reciprocal cutoffs and
+  weak error bounds. `AtEnds` unifies their limits; `farEnds` is a
+  product filter, never a symmetric principal value. A `Region` fixes
+  finite endpoints and exhausts its domain by compact segments.
+  `valueIff` and the four specialization results identify the criteria;
+  `absoluteIff` extends the absolute-integrability bridge. Singular Abel
+  and Chartier–Dirichlet multipliers are used on a positive tail, with
+  a separate proof on the initial segment.
+- Equi-integrability requires one gauge and common tail thresholds for
+  all indices. Monotonicity has one direction throughout the domain.
+  Almost-everywhere limits and bounds use restricted volume. Subtracting
+  the lower gauge bound reduces two-sided domination to absolute
+  domination of differences. Mean convergence needs absolute bounds.
+  Sequence formulas defined at zero may include an initial index zero;
+  `index n = n+1` is used for positive cutoffs and moving intervals.
+  `dominatedFamily` tests only the positive indices, so a failure of
+  domination cannot be caused by an added zeroth term.
+  Singular quotients take the assigned value zero at a zero denominator;
+  `Real.sinc` instead uses the continuous value one at zero.
+- `BookMeas` uses a.e. limits of finite-interval step functions. The
+  continuous approximation and completed-measure bridges are separate
+  results. `forward` extends a primitive constantly past the right end
+  by clipping its argument. `InSigma` includes containment in the fixed
+  segment; `measureB` integrates the characteristic function by `GI`.
+  Countable additivity passes through finite disjoint prefixes. The
+  parameter theorem uses one null exception for the bounds over the
+  full parameter segment, and relative derivatives at its endpoints.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
@@ -468,6 +534,14 @@ record. Repeated conclusions are counted once.
 | 9.3 | 386 | 1 → 60–61; 2 → 63–64; 5 → 66–67; 7 → 69–70; 8 → 72; 11 → 74–75; 15(a,b,d) → 76–80 |
 | 9.4 | 386 | 1(a) → 84 |
 | 9.4 | 387 | 1(c,d) → 15–19; 4 → 21–23; 5 → 25–27; 6 → 29–30; 8 → 32; 10 → 34; 12 → 36; 13 → 40, 45; 16 → 42–43; 19 → 47; 20 → 49–51 |
+| 10.1 | 387 | 1(a,b) → 58–59; 2(b) → 61; 3(a–c) → 63–70; 4 → 72–74; 5(a,b) → 76–77, 85–86; 7(a–f) → 78–80, 92–97; 8 → 99–100 |
+| 10.1 | 388 | 9 → 3; 10 → 5–6; 12 → 8; 13 → 9; 15 → 11–12; 16 → 14–15; 17(a–d) → 17–24, 39; 19(a–c) → 25–28; 20 → 30–33; 21 → 35–38; 22 → 41–44; 23–24 → 46–53 |
+| 10.2 | 388 | 2(a,b) → 56–58; 3 → 60; 5 → 62–64; 6(a,c) → 66–68; 7(a–f) → 69 |
+| 10.2 | 389 | 10 → 15–16; 11(a,b) → 18–21; 13 → 23–27; 16 → 29–32; 18–20 → 34–36 |
+| 10.3 | 389 | 1 → 53–55; 3 → 57–61; 5 → 63–69; 6 → 71–73; 8 → 75; 9(a,b) → 77–80; 12(a,b) → 82–84; 13(a,b) → 86–87; 15 → 89; 16(a–f) → 91–92; 17(a,c) → 94–96; 18(a,c) → 98–102 |
+| 10.3 | 390 | 19 → 3; 20(a,c) → 5–8 |
+| 10.4 | 390 | 1(a,c) → 12–13; 2(a,c) → 15–17; 3(a,c,e) → 19–22; 4(a,b) → 24–27; 6 → 29–32; 7 → 34–35; 10(a–d) → 37–48; 12 → 52–54; 13(a) → 56–59; 14(a–c) → 61–71 |
+| 10.4 | 391 | 15(a,c–f) → 7–22; 16(a–d,f,g) → 26–39 |
 
 The repeated set in the last sentence of the hint to 1.1.2 adds only a
 reflexive equality; `theorem_1_1_4_b` proves both intended inclusions.
