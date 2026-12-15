@@ -260,3 +260,11 @@ import Bartle.RealAnalysis.AppendixB.Pigeonholes
 import Bartle.RealAnalysis.AppendixB.DiagonalCounts
 import Bartle.RealAnalysis.AppendixB.DiagonalInverse
 import Bartle.RealAnalysis.AppendixB.LeastUnused
+import Bartle.RealAnalysis.AppendixC.Retagging
+import Bartle.RealAnalysis.AppendixC.Envelopes
+import Bartle.RealAnalysis.AppendixC.Oscillation
+import Bartle.RealAnalysis.AppendixC.SmallTerms
+import Bartle.RealAnalysis.AppendixC.FiniteCovers
+import Bartle.RealAnalysis.AppendixC.DyadicLevels
+import Bartle.RealAnalysis.AppendixC.LocalGauge
+import Bartle.RealAnalysis.AppendixC.GaugeEstimate

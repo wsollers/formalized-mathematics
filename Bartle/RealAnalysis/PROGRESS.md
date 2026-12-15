@@ -20,9 +20,10 @@ and `open` counts original statements not established as written. The
 | 11 | PDF 324–345 (printed 312–333), §§11.1–11.4; hints PDF 391–392 | 251 | 2 | 9 |
 | A | PDF 346–354 (printed 334–342), logic and proofs | 71 | 12 | 1 |
 | B | PDF 355–358 (printed 343–346), finite and countable sets | 45 | 2 | 3 |
-| **Total** | **3,679 source records** | **3,470** | **112** | **97** |
+| C | PDF 359–362 (printed 347–350), Riemann and Lebesgue criteria | 51 | 2 | 2 |
+| **Total** | **3,734 source records** | **3,521** | **114** | **99** |
 
-**Next source:** AppendixC, PDF 359 (printed 347).
+**Next source:** AppendixD, PDF 363 (printed 351).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -289,6 +290,23 @@ steps, each with a separate obstruction and correction:
   copy of `m`. The empty-set exception to 1.3.2 remains recorded in §1.3.
 - PDF 357: use `kₚ` rather than `kₙ`. At rank five the point is `(2,2)`
   on diagonal three, while rank two is on diagonal two.
+
+No separate unfinished argument was identified in this text review.
+
+Appendix C adds 55 records for C.1(a–c), C.2–C.4 and the two new
+arguments for 7.3.12. The forward argument covers each positive
+dyadic level by finitely many open intervals, including allowances for
+the cuts. The converse uses Gordon's gauge and bounds the lengths of
+the discontinuous-tag cells. No exercises, figures or selected hints
+accompany this appendix.
+
+Both new [open readings](coverage/issues.json) are proof or prose
+issues, each with a counterexample and a separate correction:
+
+- PDF 360: continuity alone does not force small variation on a fixed
+  panel. Uniform continuity controls sufficiently short panels.
+- PDF 362: a closed gauge window may reach a spike outside the open
+  relative ball of the same radius. Use half the radius for fineness.
 
 No separate unfinished argument was identified in this text review.
 

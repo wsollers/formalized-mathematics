@@ -563,6 +563,40 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Appendix C
+
+- In `Bartle.RealAnalysis.AppendixC`, C.1(a) is `Chapter07.R` on
+  `a < b`. A tagged `Chapter05.Chain` represents the underlying partition
+  by its ordered endpoint pairs. C.1(b) quantifies over *both* arbitrary
+  taggings of those pairs, not all partitions with the same mesh.
+  C.1(c) uses extrema over **closed** panels and the strict bound `2ε`.
+  The near-extreme tags need not attain either bound. The two step
+  functions use open interiors and restore `f` at every cut. Their
+  `HasR` witnesses come from rectangle sums and finite changes, not an
+  appeal to the almost-everywhere criterion.
+- `W f U` is the real diameter of the image. For bounded `f` on a
+  containing domain the signed and absolute pair suprema coincide with
+  the difference of bounds. On the empty subset these equalities use
+  Mathlib's zero conventions, not a claim that an empty set has a real
+  least upper bound. At a domain member, each positive-radius relative
+  ball includes its center. `pointOsc` is the infimum over those radii;
+  `p360_l60` identifies its nonnegative extended-real value with
+  `oscillationWithin`. The limit in (4) is from the right.
+- `exceptions` uses `ContinuousWithinAt` even at the two endpoints.
+  `p361_l50` uses level `k = n+1` in the union, with a strict threshold
+  `1/2^k`. Strictness in the `ε/4^k` budget leaves room for open intervals
+  around the missed nodes. `Null` is the Chapter 7 countable open-cover
+  test, not a new integration notion. The bound `M` in `Bnd` is positive
+  even when the integrand is identically zero.
+- For the converse choose radii using the two tag cases, then take
+  `Fine` for **half** those radii. This keeps closed cells inside the
+  original strict balls. The left-open, right-closed versions of the
+  exceptional cells are used only to sum lengths without overlaps;
+  all extrema and tags still use closed panels. The gauge produces
+  partitions for C.1(c), not a generalized integral in place of `R`.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
