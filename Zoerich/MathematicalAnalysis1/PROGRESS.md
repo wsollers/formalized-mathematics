@@ -1,8 +1,9 @@
 # Mathematical Analysis I — progress
 
-The source and proof-text pass covers PDF 22–573, through printed page 554,
-Midterms 4, Problem 9(c). The pass includes examples,
-mathematical figures, proof constructions, exercises, hints and continuations.
+The source and proof-text pass covers PDF 22–577, through printed page 558,
+Examination Topics §2.1, item 30. The pass includes examples,
+mathematical figures, proof constructions, exercises, hints, continuations
+and links from the two semester review lists.
 
 | Coverage | PDF | Implemented | Referenced | Open | Total |
 |---|---|---:|---:|---:|---:|
@@ -52,7 +53,10 @@ mathematical figures, proof constructions, exercises, hints and continuations.
 | Midterms 3: Integration and several variables | 568–569 | 25 | 6 | 1 | 32 |
 | Midterms 4: Several-variable differential calculus | 569–573 | 44 | 15 | 4 | 63 |
 | Midterms | 564–573 | 114 | 25 | 8 | 147 |
-| Cumulative | 22–573 | 2,872 | 188 | 304 | 3,364 |
+| Examination Topics §1.1 (review links only) | 574–575 | 0 | 0 | 0 | 0 |
+| Examination Topics §2.1 (new material) | 576–577 | 22 | 1 | 0 | 23 |
+| Examination Topics | 574–577 | 22 | 1 | 0 | 23 |
+| Cumulative | 22–577 | 2,894 | 189 | 304 | 3,387 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -202,8 +206,24 @@ two repeated coordinate symbols and the Hamiltonian sign convention.
 There is no separate deferred proof step in this unit. The statuses describe
 the written drafts and references, not successful elaboration.
 
+**Examination Topics.** All 29 first-semester and 30 second-semester
+topics are indexed. The [exclusions](coverage/issues.json) give the
+source spans and original manifest IDs for 52 review-only topics.
+Seven topics add material not supplied in that generality by the
+earlier chapters: §2.1 items 9, 11–15 and 24. Only their 23 new
+declarations count, including one direct distribution-space reference.
+There are no new open readings or missing proof steps.
+
+The links do not close earlier issues. In particular, §1.1 items
+19–22 and 25 point to limits of the existing binomial, endpoint Peano,
+higher derivative, l’Hôpital and duality arguments. In §2.1 items
+26–28 the general spherical determinant, choice of adapted charts,
+constant-rank reduction, dependence and elementary factorization
+remain incomplete. Where a reference uses a corrected reading, the
+original retains its earlier status.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
 
-**Next source:** ExaminationTopics, PDF 574, printed page 555.
+**Next source:** AppendixA, PDF 578, printed page 559.

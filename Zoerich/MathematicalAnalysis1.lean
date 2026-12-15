@@ -199,3 +199,6 @@ import Zoerich.MathematicalAnalysis1.Midterms.Fibers
 import Zoerich.MathematicalAnalysis1.Midterms.Closest
 import Zoerich.MathematicalAnalysis1.Midterms.Representatives
 import Zoerich.MathematicalAnalysis1.Midterms.Canonical
+import Zoerich.MathematicalAnalysis1.ExaminationTopics.Stieltjes
+import Zoerich.MathematicalAnalysis1.ExaminationTopics.Topology
+import Zoerich.MathematicalAnalysis1.ExaminationTopics.Operators

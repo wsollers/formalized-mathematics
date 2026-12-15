@@ -28,7 +28,8 @@ from the printed name Zorich.
 - Unresolved originals have no declaration or alias. The
   [issues register](coverage/issues.json) links each obstruction and
   correction separately, including explicit domain clarifications. Its
-  exclusions concern exposition, not skipped mathematical problems.
+  exclusions identify exposition and review-only links to material
+  already indexed, not skipped mathematical problems.
 
 ## Chapter 1
 
@@ -597,6 +598,61 @@ areas, `ω(w,v)=dH(v)` gives `(Hq,−Hp)` while `ω(v,w)=dH(v)` gives
 the Hamilton signs `(−Hq,Hp)` of Problem 9. Momentum inversion is
 local at a regular velocity Hessian, with time held fixed in the
 partial transform.
+
+## Examination Topics
+
+`topic_1_1_N` and `topic_2_1_N` follow the two numbered lists, not the
+chapter numbering. PDF 574–577 correspond to printed pages 555–558.
+For a topic that only recalls earlier material, the
+[exclusions](coverage/issues.json) entry records the exact span, why
+it adds no new claim, and the `dependencies` to look up in the
+[manifest](coverage/manifest.json). These links are not declarations.
+Their targets can include open originals and separate corrections.
+For topics that go beyond earlier statements, the manifest itself gives
+the links and the new results, with suffixes for individual clauses.
+No review prompt changes the hypotheses of the referenced result.
+
+| List and items | PDF:lines | Where to look |
+|---|---|---|
+| §1.1, 1–10 | 574:5–34 | Review links: real numbers through local continuity |
+| §1.1, 11–29 | 575:3–45 | Review links: global continuity through primitives |
+| §2.1, 1–8 | 576:6–25 | Review links: tagged integration and its applications |
+| §2.1, 9 | 576:26–28 | `ExaminationTopics/Stieltjes.lean` |
+| §2.1, 10 | 576:29–31 | Review links: improper limits and convergence tests |
+| §2.1, 11–14 | 576:32–45 | `ExaminationTopics/Topology.lean` |
+| §2.1, 15 | 577:3–5 | `ExaminationTopics/Operators.lean` |
+| §2.1, 16–23 | 577:6–24 | Review links: differentials through interior extrema |
+| §2.1, 24 | 577:25 | `ExaminationTopics/Operators.lean` |
+| §2.1, 25–30 | 577:26–35 | Review links: implicit systems through constrained extrema |
+
+**Integration against increments.** On `a < b` keep Chapter 6 tags
+and mesh but replace the widths by signed increments of `G`. The
+reduction assumes a continuous integrator whose interior derivative
+has a proper Riemann extension `g`, and a proper integrand `f`.
+The cell mean-value points for `g` need not be the tags for `f`;
+their discrepancy costs at most a bound for `|f|` times the weighted
+oscillation sum of `g`. A unit jump at `c ∈ (a,b]` is assigned to
+exactly one cell, even when `c` is a node. Its action on real smooth
+compactly supported tests is the Dirac distribution, not an ordinary
+real-valued density.
+
+**Spaces.** Distances on subtypes are inherited. The open neighborhoods
+of Chapter 7 form a basis of the neighborhood filter. Relative closedness
+is a pullback, not closedness in the ambient space. Use Hausdorff
+separation for compact-implies-closed and the intersection of a nonempty
+directed family of inhabited compact sets. The metric compactness test
+uses `midterm_3_9_grid` with strict radii and internal centers, together
+with completeness. Real and complex tuples carry the Euclidean norm;
+continuous real functions on a closed segment carry the uniform norm.
+Ordinary connectedness and the earlier pairwise path convention have
+separate image statements.
+
+**Operators.** For a bare linear map, finiteness means existence of
+a nonnegative growth bound, not a totalized supremum of a possibly
+unbounded set. For a continuous map in `E →L[𝕜] F`, its operator norm
+is the least such bound. The fixed-point result uses a self-map on a
+nonempty complete metric space, one factor `0 ≤ K < 1` and iteration
+starting at index zero from any point.
 
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**
