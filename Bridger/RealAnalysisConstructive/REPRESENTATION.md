@@ -388,4 +388,59 @@ Lean was not run and the proofs remain unverified.
   for every negative exponent. For nonnegative exponents a common
   magnitude majorant works on the closed unit interval.
 
+## Chapter 8
+
+- A complex presentation is a pair of Chapter 1 `Number`s. `evalZ`
+  compares coordinate agreement with equality in `ℂ`. The inverse
+  uses strict positivity of the sum of squares as apartness evidence,
+  not a test deciding whether an arbitrary coordinate is zero.
+  Rational rectangles split the precision budget between coordinates.
+  `CUC` and `CUD` use strict input radii, weak output bounds and, for
+  difference quotients, distinct arguments. Their component criteria
+  use the Chapter 4 and 6 moduli.
+- `orderedZ` means convergence of consecutive finite prefixes, not
+  unconditional summability. Absolute convergence is separate. On
+  a disk of radius `R` the exponential remainder after `n` terms is
+  bounded by `2Rⁿ/n!` once `2R ≤ n+1`. The geometric comparison uses
+  a radius strictly inside the convergence disk. Powers of a phase
+  have integer exponents unless a logarithm branch is specified.
+- `trigPrefix` includes the raw index zero. The real Fourier prefix
+  instead starts with `A f 0/2`; the complex prefix pairs `k` and
+  `−k` after its constant. These are formal objects until a convergence
+  hypothesis or estimate is given. For half-period `L > 0` the phase
+  uses `πt/L`; the real and complex normalizers are `1/L` and `1/(2L)`.
+- `definition_8_2_8` and `p297_l03` keep the two Chapter 5 value
+  witnesses. For a weight bounded by one with slope bound `M`, a
+  tail oscillation below `d` bounds the weighted tail by
+  `d(1+M(b−a))`. Applying this on each side of each singularity
+  gives sine and cosine certificates. For parity, split into panels
+  with at most one improper end, refine at zero and compare values
+  via one-sided limits. Reflection exchanges the two limit directions.
+- `Regular` is the separate interval-integrable comparison domain.
+  `p292_l37` compares every witnessed partition value on this overlap.
+  The derivative of a convergent series of windowed cosine packets
+  gives a conditional cell outside it. The L¹ Fourier decay theorem
+  cannot be used on arbitrary Chapter 5 data. The bracket is linear
+  in the first slot and averages over one period; `Pairable` names
+  integrability of the relevant products. Energy zero identifies an
+  almost-everywhere class, not a chosen pointwise representative.
+- `raw` is the rational Poisson kernel; `P` divides it by `2π` for
+  convolution against ordinary length. The near/far error bound uses
+  mass on **both** outer intervals. Evenness supplies the second
+  estimate for `P`. For general kernels a density supported to the
+  left shows why the positive tail alone is insufficient.
+- `wrap` uses a half-open period, with endpoint matching for continuity.
+  The step's `side` takes a strict-cell witness; its zero fill `stair`
+  is separate from this partial function. Graphs use functions and
+  exact finite prefixes. Midpoint samples at `π/(2N)` give limiting
+  height `(2/π)∫₀^π sinc`; alternating polynomial bounds place the
+  excess over one strictly between 0.178 and 0.180.
+- Classical comparisons are separate: cardinality for unrestricted
+  coefficient assignments, uniform boundedness for divergence at
+  one point, and Mathlib's whole-line transform at frequency `s/(2π)`.
+  Inversion assumes that the function and its transform are integrable
+  and that the function is continuous at the reconstruction point.
+  None of these comparisons supplies
+  a constructive selector or the almost-everywhere convergence theorem.
+
 Lean was not run and the proofs remain unverified.

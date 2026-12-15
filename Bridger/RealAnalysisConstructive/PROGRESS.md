@@ -15,10 +15,12 @@ counts, not counts of independent errors or computer-checked theorems.
 | Chapter 5, PDF 182–201, §§5.1–5.3 | 245 | 12 | 24 |
 | Chapter 6, PDF 202–238, §§6.1–6.5 | 309 | 40 | 27 |
 | Chapter 7, PDF 240–287, §§7.1–7.5 and local appendix | 412 | 37 | 35 |
-| Cumulative | 2,417 | 195 | 180 |
+| Chapter 8, PDF 288–311, §§8.0–8.3 | 267 | 21 | 22 |
+| Cumulative | 2,684 | 216 | 202 |
 
-The visual and textual review ends at PDF 287, printed page 270.
-The next location is Chapter 8 (`Chapter08`), PDF 288, printed page 271.
+The source pass ends at PDF 311, printed page 294, Exercise 8.3.6.
+There is no next mathematical unit. The 3,102 records count the
+introduction and Chapter 0 proper once, not again in their subtotal.
 `coverage/manifest.json` records proof scripts
 and new definitions as `implemented`, direct reuse as `referenced`, and
 unresolved readings as `open`.
@@ -246,5 +248,77 @@ absolute bound.
   domains, frequency sign and the arctangent summation index.
 - Appendix: the ratio is not defined eventually for a terminating
   coefficient sequence. These finite series include exponent zero.
+
+## Chapter 8
+
+The 310 records include the opening history and examples, four exercise
+sets (5, 4, 9 and 6 exercises), the period-rescaling project, four hints
+and the graph data. Section totals use the start of each source span.
+
+| Section | Implemented | Referenced | Open |
+|---|---:|---:|---:|
+| 8.0, string modes and real coefficients | 55 | 4 | 6 |
+| 8.1, complex coordinates and series | 33 | 5 | 2 |
+| 8.2, complex functions and vectors | 75 | 7 | 5 |
+| 8.3, convergence and transforms | 104 | 5 | 9 |
+
+**Proof gap:** `p301_l46` is the assertion of almost-everywhere
+convergence of symmetric Fourier sums for L² functions, including
+continuous functions. The chapter's Abel estimates do not prove
+Carleson's theorem. The separate continuous divergence construction
+concerns a single point, not a set of positive measure.
+
+The other 21 open records preserve readings with linked obstructions and
+positive replacements, not 21 additional missing proofs:
+
+- §8.0: two historical generality conjectures, both zero-frequency
+  diagonals, extraction of the raw constant and silent sine, and the
+  unrestricted improper-cell version of oscillatory decay. A single
+  endpoint cell has sine moments of magnitude at least 1/8 along
+  fourth powers. This does not contradict the interval-integrable case.
+- §8.1: the squared denominator of the inverse and the distinction
+  between a whole open disk and smaller closed disks.
+- §8.2: definiteness on representatives, normalization in Bessel's
+  bound, the unweighted subtraction instruction, the complex reading
+  of a real minimization argument and normalization of the zero sine.
+- §8.3: division at frequency zero, two kernel normalizations, the
+  oriented tail outside the period, the tent coefficient sign, a
+  singleton at a jump and one-sided concentration in both versions
+  of the approximate-identity exercise.
+
+The improper-integral question in Lemma 8.3.11 is handled separately
+from the interval-integrable formulas. `p291_l38` transfers a tail
+budget to smooth weights, `definition_8_2_10_cells` constructs the
+moment certificates and `lemma_8_3_11_cells` splits, reflects and
+compares their partitions without imposing absolute integrability.
+
+## End of the source pass
+
+The chapter table follows `SOURCE.md`. The supplements below are already
+included in their chapters. No appendix follows Chapter 8.
+
+| Supplement (PDF) | Implemented | Referenced | Open |
+|---|---:|---:|---:|
+| 1, Goldbach (84–85) | 21 | 0 | 0 |
+| 3.I, exponential and logarithm (148–150) | 13 | 3 | 3 |
+| 3.II, rearrangements (151–154) | 29 | 0 | 3 |
+| 4.I (174–177) | 50 | 1 | 5 |
+| 4.II (178–179) | 14 | 0 | 4 |
+| 4.III (180–181) | 20 | 4 | 0 |
+| 7, Raabe and binomial series (286–287) | 16 | 0 | 1 |
+
+PDF 1–13 is front matter; PDF 14–17 supplies the introductory claims.
+PDF 27, 155 and 239 are blank. References and index occupy PDF 312–321.
+The `Bridger` import reaches all 176 chapter modules, including 25
+in Chapter 8. `coverage/issues.json` links all 202 open IDs and lists
+199 excluded spans (44 here), including repeats, headings and context.
+
+Earlier qualifications remain in force. Later results do not supply
+uniform weak-sign selection (`p066_l12_constructive`); absence of a
+witness is not nonmembership (`p169_l16`). The Goldbach examples are
+reductions, not decisions. The unconditional branch at π + e
+(`p176_l68_value`) still requires its rationality classification.
+The chapter summaries and issue links distinguish these limitations
+from counterexamples to printed formulas and corrected hypotheses.
 
 Lean was not run and the proofs remain unverified.
