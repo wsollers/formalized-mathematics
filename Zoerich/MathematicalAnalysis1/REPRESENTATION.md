@@ -5,9 +5,9 @@ PDF 22–55, printed 1–34; Chapter 2 covers PDF 56–99, printed 35–78;
 Chapter 3 covers PDF 100–169, printed 79–148; Chapter 4 covers PDF
 170–191, printed 149–170; Chapter 5 covers PDF 192–350, printed 171–329;
 Chapter 6 covers PDF 351–428, printed 331–408; Chapter 7 covers PDF
-429–446, printed 409–426.
+429–446, printed 409–426; Chapter 8 covers PDF 447–563, printed 427–543.
 The namespaces are `Zoerich.MathematicalAnalysis1.Chapter01`, `.Chapter02`,
-`.Chapter03`, `.Chapter04`, `.Chapter05`, `.Chapter06` and `.Chapter07`.
+`.Chapter03`, `.Chapter04`, `.Chapter05`, `.Chapter06`, `.Chapter07` and `.Chapter08`.
 The folder spelling differs
 from the printed name Zorich.
 
@@ -474,6 +474,65 @@ ensures both signs occur. On radius `r ≥ 0`, the two scaled axes give
 `r²` and `−r²`; on the unit sphere this recovers the displayed values.
 The one-dimensional hemisphere is a singleton, but the full unit sphere
 in that dimension consists of two points.
+
+## Chapter 8
+
+**Linear maps and derivatives.** `Chapter07.Point m` keeps the Euclidean
+norm. `Fin m → ℝ` is used for coefficient arrays and for boxes with the
+supremum norm, not as an implicit Euclidean replacement. Slots are
+zero-based; a Jacobian has one row per output and one column per input.
+The differential on a set requires membership and accumulation at the
+base point. A chosen relative derivative is a continuous linear map with
+a little-oh error along the set. Its uniqueness is not presumed on a
+thin domain. At interior points, coordinate derivatives are line
+derivatives on `p447_l32`; existence is separate from their values.
+
+**Higher derivatives.** A word in `p478_l04` acts from the right.
+`p479_l63` includes continuity at order zero and existence of every
+successive partial through the required order. `smoothWords` obtains
+this condition from Fréchet regularity on an open set. `jet` contracts
+with a displacement recursively. The scalar chord Taylor formula uses
+order `n+1` for a polynomial through degree `n`. The Peano estimate is
+uniform in the direction of the displacement. The multi-index proof
+uses the additive algebra of multisets to group words: multiplication by
+a singleton inserts a letter, permutation invariance identifies the
+partial and the multinomial coefficient counts its orderings. The
+integral version groups terms inside the integral. `secondModel` uses
+half the Hessian quadratic form, with a little-oh remainder of order two.
+
+**Implicit and inverse maps.** `dx` and `dy` restrict the total derivative
+to the two input blocks. `localBranch` uses centered product balls, a
+solution taking values in the second ball, uniqueness there and the
+formula `−(dy F)⁻¹ ∘ dx F` at every solution point. In the alternative
+proof, rows can be sampled at distinct intermediate points; a compact
+subbox bounds the inverse products before continuity of the branch is
+known. Inverse charts state both inverse identities and regularity in
+both directions. Rank means the dimension of the derivative range.
+A selected invertible minor and constant rank nearby are different
+hypotheses. The split chart and fibre lemmas do not by themselves
+select that minor or establish a full normal form.
+
+**Charts and constraints.** `definition_8_7_1` uses an ambient chart onto
+the open unit cube cutting out a coordinate slice. Recentering a chart
+is affine. Graphs on closed parameter blocks need a boundary convention.
+`definition_8_7_2` translates the derivative range to the base point;
+velocities themselves are unshifted and use two-sided curve germs.
+The Lagrangian is `f − λF`, with λ a fixed linear functional. For the
+strict test the auxiliary positive form on the sphere adds the squared
+constraint differential to the positive part of the signed quadratic
+form. On feasible increments the added term is of smaller order. For
+opposite signs, actual feasible curves realize the two tangent vectors.
+Normal translation distinguishes a signed leaf from a distance locus;
+global noncriticality is stronger than regularity on the level alone.
+
+**Applications.** Positive masses are required for the geometric-chain
+maximum. The heat kernel uses positive time and nonzero scale. The fluid
+calculations distinguish pressure from head, include density in gravity
+per unit volume and separate wet-bottom and dry-core volumes. They do
+not model overflow or viscosity. In the determinant exercise the free
+index fixes columns. In mechanics, energy confinement at a strict well
+and instability at a saddle are separate statements. Zero virtual work
+is the mathematical content assigned to the final interpretive question.
 
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**

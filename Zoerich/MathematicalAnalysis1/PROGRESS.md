@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-The source and proof-text pass covers PDF 22–446, through printed page 426,
-§7.2.3 Exercise 3(f). The pass includes examples,
+The source and proof-text pass covers PDF 22–563, through printed page 543,
+§8.7.4 Exercise 12(d). The pass includes examples,
 mathematical figures, proof constructions, exercises, hints and continuations.
 
 | Coverage | PDF | Implemented | Referenced | Open | Total |
@@ -39,7 +39,15 @@ mathematical figures, proof constructions, exercises, hints and continuations.
 | §7.1 Euclidean space and subsets | 429–435 | 63 | 5 | 0 | 68 |
 | §7.2 Multivariable limits and continuity | 436–446 | 92 | 6 | 3 | 101 |
 | Chapter 7 | 429–446 | 155 | 11 | 3 | 169 |
-| Cumulative | 22–446 | 2,265 | 148 | 244 | 2,657 |
+| §8.1 Linear structure | 447–452 | 28 | 4 | 0 | 32 |
+| §8.2 The differential | 452–458 | 20 | 4 | 0 | 24 |
+| §8.3 Differentiation rules | 458–474 | 83 | 0 | 10 | 93 |
+| §8.4 Mean values, Taylor expansion and extrema | 474–500 | 100 | 2 | 7 | 109 |
+| §8.5 Implicit functions | 500–518 | 64 | 0 | 2 | 66 |
+| §8.6 Inverses, rank and Morse reduction | 518–537 | 63 | 1 | 13 | 77 |
+| §8.7 Surfaces and constrained extrema | 537–563 | 135 | 4 | 20 | 159 |
+| Chapter 8 | 447–563 | 493 | 15 | 52 | 560 |
+| Cumulative | 22–563 | 2,758 | 163 | 296 | 3,217 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -159,8 +167,29 @@ compact set; `p445_l39` uses unit vectors where radius-scaled witnesses
 are needed; `exercise_7_2_3_d` needs ambient dimension at least two.
 There are no other unfinished proofs recorded for Chapter 7.
 
+**Chapter 8.** The five exercise lists restart at §8.3.4, §8.4.7, §8.5.5,
+§8.6.6 and §8.7.4. The counts include both hints. The 25 modules cover
+linear maps through the final mechanical interpretation of multipliers.
+Of 52 open records, 30 have a separate obstruction or corrected reading.
+Examples include the gravity term, signed homogeneity, the radial
+exponent, the index condition for Taylor words, negative masses, the
+image at deficient rank, closed graph endpoints and unsigned distance.
+Two further questions lack physical data: rim height for overflow and a
+model of particle settling and boundary flow. The retained-volume cases
+and the ideal tracer calculation have their own records.
+
+The other 20 records concern proof gaps, not necessarily distinct results.
+These include Sylvester’s criterion, the minimal-surface variation, the
+spherical determinant (also requested as Exercise 8.6.1), coordinate
+selection and chart assembly for the rank and dependence theorems,
+elementary factorization, parameter regularity in the Hadamard and Morse
+arguments, surface and sphere chart inverses, the intrinsic distance
+bound, the distance Hessian and the oscillatory contact example. The
+constrained second-variation test is drafted independently of the full
+rank and Morse normal forms.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
 
-**Next source:** Chapter 8 (`Chapter08`), PDF 447, printed page 427.
+**Next source:** Midterms, PDF 564, printed page 545.
