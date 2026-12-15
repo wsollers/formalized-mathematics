@@ -256,3 +256,7 @@ import Bartle.RealAnalysis.AppendixA.Quantifiers
 import Bartle.RealAnalysis.AppendixA.Direct
 import Bartle.RealAnalysis.AppendixA.Indirect
 import Bartle.RealAnalysis.AppendixA.Euclid
+import Bartle.RealAnalysis.AppendixB.Pigeonholes
+import Bartle.RealAnalysis.AppendixB.DiagonalCounts
+import Bartle.RealAnalysis.AppendixB.DiagonalInverse
+import Bartle.RealAnalysis.AppendixB.LeastUnused

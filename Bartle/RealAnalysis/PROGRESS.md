@@ -19,9 +19,10 @@ and `open` counts original statements not established as written. The
 | 10 | PDF 286–323 (printed 274–311), §§10.1–10.4; hints PDF 387–391 | 355 | 0 | 7 |
 | 11 | PDF 324–345 (printed 312–333), §§11.1–11.4; hints PDF 391–392 | 251 | 2 | 9 |
 | A | PDF 346–354 (printed 334–342), logic and proofs | 71 | 12 | 1 |
-| **Total** | **3,629 source records** | **3,425** | **110** | **94** |
+| B | PDF 355–358 (printed 343–346), finite and countable sets | 45 | 2 | 3 |
+| **Total** | **3,679 source records** | **3,470** | **112** | **97** |
 
-**Next source:** AppendixB, PDF 355 (printed 343).
+**Next source:** AppendixC, PDF 359 (printed 347).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -273,5 +274,22 @@ to positive divisors alone would still allow one. A separate correction
 requires a number greater than one and tests its positive divisors.
 Euclid's product argument uses `Nat.Prime`. No separate unfinished
 argument was identified in this text review.
+
+Appendix B adds 50 records covering B.1–B.4 and the new arguments for
+1.3.2, 1.3.3, 1.3.8 and 1.3.9(a,b). They include the two pigeonhole
+cases, the positive ranking in Figure 1.3.1, both numerical examples,
+the inverse by least diagonal and the least-unused enumeration.
+The appendix has no separate exercises or selected hints.
+
+The [three new open readings](coverage/issues.json) concern proof
+steps, each with a separate obstruction and correction:
+
+- PDF 355: induction from one needs the step at one, not just at `k > 1`.
+- PDF 355: the second enumeration needs domain length `n`, not another
+  copy of `m`. The empty-set exception to 1.3.2 remains recorded in §1.3.
+- PDF 357: use `kₚ` rather than `kₙ`. At rank five the point is `(2,2)`
+  on diagonal three, while rank two is on diagonal two.
+
+No separate unfinished argument was identified in this text review.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**

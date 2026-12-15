@@ -537,6 +537,32 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Appendix B
+
+- `Bartle.RealAnalysis.AppendixB` uses the §1.3 shift `p028_l46`:
+  index `i : Fin n` has label `i.val + 1`. The proof of B.1 starts at
+  one. `Fin.castPred` removes an unused output; `Fin.succAbove` skips
+  the unique occupant of the last hole, so earlier labels are unchanged.
+  B.2 restricts an injection on `Ioi (0 : ℕ)` to the first `n+1` labels.
+  The comparison in 1.3.2 uses separate positive lengths; §1.3 already
+  records the result with zero included and the nonempty version.
+- `layer k` and `triangle k` consist of positive pairs on diagonal `k`
+  and through diagonal `k`, respectively. Diagonal one begins at `(1,1)`;
+  `ψ(0) = 0` counts the empty prefix. The earlier `diagonalStart` is
+  this same `ψ`. `p356_l16_sum` relates its natural count to the real
+  sum in 1.2.4(a). `p356_l25` raises both zero-based coordinates and the
+  rank by one. The `BijOn` statement restricts the formula to `lattice`.
+  For `p ≥ 2`, choose the least `k` with `p ≤ ψ(k)`; equality places
+  the point at the end of that diagonal, not the start of the next.
+- In B.3, `Nat.nth` at index `k` supplies the value at positive label
+  `k+1`. `p357_l34` proves it is the minimum after deleting the image of
+  `Iio k`, including the empty deletion. Every member `p` occurs by
+  label `p`. B.4 includes finite and empty subsets. In 1.3.9(a) the
+  restricted map is bijective onto its **own** image. Part (b) is the
+  contrapositive already given in `Chapter01.theorem_1_3_9_b`.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
