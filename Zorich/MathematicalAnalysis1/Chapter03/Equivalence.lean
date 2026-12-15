@@ -53,7 +53,7 @@ theorem example_3_2_40 (r : ℝ) : Tendsto (fun x : ℝ => ((1+x)^r-1)/x) punctu
   · apply (isLittleO_iff_tendsto' (punctureNe.mono fun x k u => (k u).elim)).mpr
     have h := t.sub_const r
     rw [sub_self] at h
-    exact h.congr' (punctureNe.mono fun x p => by simp only [id]; field_simp; ring)
+    exact h.congr' (punctureNe.mono fun x p => by simp only [id]; field_simp <;> ring)
   by_cases k : r = 0
   · subst r; simp; exact IsEquivalent.refl
   apply isEquivalent_of_tendsto_one
@@ -81,16 +81,16 @@ theorem example_3_2_41 :
   have c := example_3_2_38.2.comp b
   have d := example_3_2_9_d.comp squareChange
   have t := ((c.mul (example_3_2_9_d.pow 2)).div d one_ne_zero).const_mul (-1/2:ℝ)
-  norm_num at t
+  rw [one_pow, mul_one, div_one, mul_one] at t
   apply t.congr'
   filter_upwards [n,punctureNe,squareChange.eventually n] with x h p q
-  simp only [Function.comp_apply,show 1 + -(sin x)^2 = cos x^2 by linarith [sin_sq_add_cos_sq x],
+  simp only [Pi.div_apply, Function.comp_apply,show 1 + -(sin x)^2 = cos x^2 by linarith [sin_sq_add_cos_sq x],
     Real.log_pow,Nat.cast_ofNat]
-  field_simp; ring
+  field_simp <;> ring
 
 lemma sqrtScale : ∀ᶠ x : ℝ in atTop, √(x^2+x) = x*√(1+1/x) := by
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x p
-  rw [show x^2+x = x^2*(1+1/x) by field_simp; ring,Real.sqrt_mul (sq_nonneg _),
+  rw [show x^2+x = x^2*(1+1/x) by field_simp <;> ring,Real.sqrt_mul (sq_nonneg _),
     Real.sqrt_sq p.le]
 
 -- 163:79-164:24 example InvalidSubtraction | Rationalization gives a nonzero limit despite equivalent leading terms.
@@ -105,9 +105,11 @@ theorem example_3_2_42 : (fun x : ℝ => √(x^2+x)) ~[atTop] id ∧
   norm_num at r
   apply r.congr'
   filter_upwards [sqrtScale,eventually_gt_atTop (0:ℝ)] with x k p
+  simp only [Pi.div_apply, ← one_div] at *
   rw [k,div_eq_iff (by positivity : √(1+1/x)+1 ≠ 0)]
   have z := Real.sq_sqrt (show 0 ≤ 1+1/x by positivity)
-  linear_combination -x*z + (show (1:ℝ) = x*(1/x) by field_simp)
+  have hx : (1:ℝ) = x*(1/x) := by field_simp
+  linear_combination -x*z + hx
 
 -- 164:27-28 proposition LittleOhAddition | Independent residuals can be added.
 theorem proposition_3_2_4_a (u : f =o[L] h) (v : g =o[L] h) : (f+g) =o[L] h := u.add v
@@ -133,7 +135,7 @@ theorem proposition_3_2_4_e (h : X → ℝ) (_p : ∀ x, h x ≠ 0) :
 -- 164:39-45 counterexample OhNotEquality | Doubling preserves little-oh; big-oh of one need not vanish.
 theorem p164_l39 (u : f =o[L] g) :
     (fun x => 2*f x) =o[L] g ∧ ¬ ((1 : ℕ → ℝ) =o[atTop] (1 : ℕ → ℝ)) := by
-  refine ⟨u.const_mul _,?_⟩
+  refine ⟨u.const_mul_left _,?_⟩
   intro k
   exact one_ne_zero (tendsto_nhds_unique (tendsto_const_nhds (x := (1:ℝ))) (p158_l44.mp k))
 
@@ -142,7 +144,7 @@ theorem p164_l66 : Tendsto (fun x : ℝ => √(x^2+x)-x) atTop (𝓝 (1/2)) := b
   have s := farInv.mono_left (show (atTop : Filter ℝ) ≤ infinityBase from le_sup_left)
   apply ((example_3_2_40 (1/2)).1.comp s).congr'
   filter_upwards [sqrtScale,eventually_gt_atTop (0:ℝ)] with x k p
-  rw [Function.comp_apply,← Real.sqrt_eq_rpow,k]; field_simp; ring
+  rw [Function.comp_apply,← Real.sqrt_eq_rpow,k]; field_simp <;> ring
 
 abbrev SineLinearization := @example_3_2_37
 abbrev LogLinearization := @example_3_2_38

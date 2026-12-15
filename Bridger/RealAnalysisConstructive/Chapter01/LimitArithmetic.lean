@@ -86,7 +86,7 @@ lemma spreadInv (h : away U) (a : spreads U I) : ∃ p, spreads (recip U h) (inv
   have t : (0:ℝ) < U.fst ∨ (U.snd:ℝ) < 0 := by unfold away at h; exact_mod_cast h
   have p : separatedR I := by simp only [separatedR,realLt,valZero]; grind
   refine ⟨p,?_⟩
-  simp only [spreadVal,recip,box,inverseBox,valInv,Rat.cast_div,Rat.cast_one,one_div]
+  simp only [spreadVal,recip,box,inverseBox,valInv,Rat.cast_div,Rat.cast_one,one_div,Rat.cast_inv]
   exact ⟨invCmp v (by grind),invCmp u (by grind)⟩
 lemma limitInverse (b : converges T Y) (h : apart Y) : converges (inverseR T) (invR Y h) := by
   have k : invertibleFam (limitBoxes T) := by

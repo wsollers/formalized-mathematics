@@ -43,12 +43,12 @@ theorem expRemainder (n : ℕ) (hn : 2 ≤ n) :
   rw [← Real.exp_eq_exp_ℝ] at l
   simp only [one_pow] at l
   have m : StrictMono expPrefix := strictMono_nat_of_lt_succ fun k => by
-    unfold expPrefix; rw [sum_range_succ]; exact lt_add_of_pos_right _ (by positivity)
-  have t : Lim expPrefix (Real.exp 1) := (tendsto_add_atTop_iff_nat 1).mpr l
+    unfold expPrefix; rw [sum_range_succ _ (k+1)]; exact lt_add_of_pos_right _ (one_div_pos.mpr (Nat.cast_pos.mpr (Nat.factorial_pos _)) : (0:ℝ) < _)
+  have t : Lim expPrefix (Real.exp 1) := (tendsto_add_atTop_iff_nat (f := fun n => ∑ k ∈ range n, 1/(k.factorial:ℝ)) 1).mpr l
   have p : expPrefix (n+1) ≤ Real.exp 1 := ge_of_tendsto t
     ((eventually_ge_atTop (n+1)).mono fun _ e => m.monotone e)
   have e := Real.exp_bound' (x := 1) zero_le_one le_rfl (Nat.succ_pos n)
-  simp only [one_pow,one_mul,Nat.factorial_succ n,Nat.cast_mul,Nat.cast_add,Nat.cast_one] at e
+  simp only [one_pow,one_mul,Nat.cast_succ,Nat.factorial_succ n,Nat.cast_mul,Nat.cast_add,Nat.cast_one] at e
   have r : Real.exp 1-expPrefix n ≤ ((n:ℝ)+1+1)/(((n:ℝ)+1)*n.factorial*(n+1)) := by
     unfold expPrefix; linarith
   refine ⟨mul_pos (by positivity) (sub_pos.mpr ((m (Nat.lt_succ_self _)).trans_le p)),

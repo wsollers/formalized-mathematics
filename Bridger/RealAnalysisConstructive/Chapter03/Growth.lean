@@ -32,7 +32,7 @@ theorem p148_l33 (n : ℕ) (p : 0 < n) :
   have q : 1/((n:ℝ)+1) < 1 := (div_lt_one (by positivity)).mpr (by simp [p])
   have v := (p148_l23 (by positivity : 0 < 1/((n:ℝ)+1))).2 q
   rw [show 1/((n:ℝ)+1)/(1-1/((n:ℝ)+1)) = 1/n by
-    field_simp [show 1-1/((n:ℝ)+1) ≠ 0 by linarith]; ring] at v
+    field_simp [show 1-1/((n:ℝ)+1) ≠ 0 by linarith, (by positivity : (n:ℝ) ≠ 0)] <;> ring] at v
   constructor
   · simpa using u
   · rw [← rpow_natCast]; simpa using v
@@ -43,7 +43,7 @@ theorem p148_l65 (n : ℕ) (p : 0 < n) :
   rw [pow_succ] at v
   rw [abs_of_nonpos (sub_nonpos.mpr u)]
   constructor
-  · rw [div_eq_mul_one_div]; nlinarith [mul_le_mul_of_nonneg_right u
+  · rw [div_eq_mul_one_div (exp 1)]; nlinarith [mul_le_mul_of_nonneg_right u
       (by positivity : (0:ℝ) ≤ 1/n)]
   · exact div_lt_div_of_pos_right (by linarith [exp_one_lt_three]) (by positivity)
 
@@ -85,7 +85,7 @@ theorem exercise_3_2_9_a (p : 1 < a) (k : ℝ) :
   have h : Tendsto (fun z : ℝ => a^z/z^k) atTop atTop := by
     simp_rw [Real.rpow_def_of_pos (zero_lt_one.trans p)]
     exact tendsto_exp_mul_div_rpow_atTop k _ (log_pos p)
-  exact ⟨h,by simpa [inv_div] using h.inv_tendsto_atTop⟩
+  exact ⟨h,by simpa [inv_div,Pi.inv_def] using h.inv_tendsto_atTop⟩
 
 theorem proposition_3_2_13 (p : 0 < t) (k : ℝ) :
     Tendsto (fun n : ℕ => (1+t)^n/(n:ℝ)^k) atTop atTop := by
@@ -97,7 +97,7 @@ theorem p127_l37 (p : 0 < t) (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ,Nat.cast_succ]
+    rw [pow_succ (1+t),Nat.cast_succ]
     have v : 0 ≤ (n:ℝ)*(n-1) := by
       cases n with
       | zero => simp
@@ -141,7 +141,7 @@ theorem corollary_3_2_14 (p : |x| < 1) (k : ℝ) : Lim (fun n => (n:ℝ)^k*x^n) 
     (Real.rpow_nonneg (Nat.cast_nonneg n) k)
 
 theorem corollary_3_2_15 (k : ℝ) : Tendsto (fun x : ℝ => x^k/exp x) atTop (𝓝 0) := by
-  simpa [inv_div] using (tendsto_exp_div_rpow_atTop k).inv_tendsto_atTop
+  simpa [inv_div,Pi.inv_def] using (tendsto_exp_div_rpow_atTop k).inv_tendsto_atTop
 theorem corollary_3_2_16 (k : ℝ) (p : 0 < k) :
     Tendsto (fun x : ℝ => log x/x^k) atTop (𝓝 0) :=
   (isLittleO_log_rpow_atTop p).tendsto_div_nhds_zero

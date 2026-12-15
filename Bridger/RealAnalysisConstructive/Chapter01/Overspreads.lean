@@ -66,7 +66,7 @@ theorem p077_l37 : allR realCubes cubeTwo := by
   intro I i
   change cubedR I.lo ≤ embed 2 ∧ embed 2 ≤ cubedR I.hi at i
   norm_num [cubedR,realLe] at i
-  rw [memVal]; constructor <;> apply m.le_iff_le.mp <;> dsimp <;> linarith [i.1,i.2]
+  rw [memVal]; constructor <;> apply m.le_iff_le.mp <;> nlinarith [i.1,i.2]
 theorem exercise_1_7_4 : limiting realCubes ∧ converges realCubes cubeTwo ∧
     ∀ Y, allR realCubes Y → Y ≈ cubeTwo := by
   have t : cubedR cubeTwo ≈ embed 2 := p058_l27.1

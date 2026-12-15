@@ -85,7 +85,7 @@ theorem example_3_7_9_b : Lim (fun n => (1/((n:ℝ)^2-n+1))/(1/(n:ℝ)^2)) 1 ∧
     filter_upwards [eventually_gt_atTop 0] with n hn
     have h := quadPos n
     change (1-1/(n:ℝ)+(1/n)^2)⁻¹ = _
-    rw [show 1-1/(n:ℝ)+(1/n)^2 = ((n:ℝ)^2-n+1)/n^2 by field_simp; ring,
+    rw [show 1-1/(n:ℝ)+(1/n)^2 = ((n:ℝ)^2-n+1)/n^2 by field_simp,
       inv_div,one_div,one_div,inv_div_inv]
   exact ⟨l,(theorem_3_7_8_a (x := fun n => 1/((n:ℝ)^2-n+1)) (y := fun n => 1/(n:ℝ)^2)
     (fun n _ => one_div_pos.mpr (quadPos n)) (fun _ _ => by positivity) l one_ne_zero).mpr example_3_7_6_c⟩
@@ -99,7 +99,8 @@ theorem example_3_7_9_c : Lim (fun n => (1/Real.sqrt ((n:ℝ)+1))/(1/Real.sqrt n
     filter_upwards with n
     rw [Real.sqrt_div (by positivity),one_div,one_div,inv_div_inv]
   have h : divergent invRoots := by
-    simpa [invRoots,pTerm,Real.sqrt_eq_rpow] using
+    rw [show invRoots = pTerm (1/2) by funext n; simp [invRoots,pTerm,Real.sqrt_eq_rpow]]
+    exact
       (example_3_7_6_e (by norm_num : (0:ℝ) < 1/2) (by norm_num)).2.1
   exact ⟨t,mt (theorem_3_7_8_a (x := fun n => 1/Real.sqrt ((n:ℝ)+1)) (y := invRoots)
     (fun _ _ => by positivity) (fun _ _ => by unfold invRoots; positivity) t one_ne_zero).mp h⟩

@@ -9,6 +9,8 @@ def descendingTail (f : ℝ → ℝ) :=
 
 def logTier (f : ℝ → ℝ) (x : ℝ) := f (Real.log x)/x
 def sample (f : ℝ → ℝ) : SeqR := fun n => f n
+
+private theorem sample_eq (f : ℝ → ℝ) : sample f = (fun n : ℕ => f n) := rfl
 variable {f : ℝ → ℝ} {c : ℝ}
 
 theorem descendingPowers (hc : 0 < c) : descendingTail (fun x : ℝ => 1/x^c) := by
@@ -21,14 +23,14 @@ theorem descendingLog (h : descendingTail f) : descendingTail (logTier f) := by
   filter_upwards [eventually_gt_atTop 0,Real.tendsto_log_atTop.eventually (eventually_ge_atTop K)] with a ha e
   refine ⟨div_pos (p _ e).1 ha,fun b hb => ?_⟩
   have k := Real.log_le_log ha hb
-  exact div_le_div₀ ((p _ e).2 _ k) (p _ e).1.le ha hb
+  exact div_le_div₀ (p _ e).1.le ((p _ e).2 _ k) ha hb
 
 theorem sampledOrdered (h : descendingTail f) : ordered (sample f) ↔ Summable (sample f) := by
   let g : SeqR := fun n => max 0 (sample f n)
   have e : ∀ᶠ n in atTop, sample f n = g n :=
     (example_3_6_2_a.eventually h).mono fun _ p => (max_eq_right p.1.le).symm
   rw [exercise_3_7_2 e,orderedNonneg (fun _ _ => le_max_left _ _)]
-  exact summable_congr_atTop e.symm
+  exact summable_congr_atTop (e.mono fun _ he => he.symm)
 
 theorem scaleLog (h : descendingTail f) :
     Summable (fun n : ℕ => f (n*Real.log 2)) ↔ Summable (sample f) := by
@@ -62,7 +64,7 @@ theorem p107_l72 (h : descendingTail f) : ordered (sample (logTier f)) ↔ order
   have q : 0 ≤ᶠ[atTop] sample (logTier f) := t.mono fun _ e => e.1.le
   have m : ∀ᶠ n in atTop, sample (logTier f) (n+1) ≤ sample (logTier f) n :=
     t.mono fun n e => e.2 _ (by simp)
-  have e : condensed (sample (logTier f)) = fun n => f (n*Real.log 2) := by
+  have e : condensed (sample (logTier f)) = fun n : ℕ => f (n*Real.log 2) := by
     funext n
     simp only [condensed,sample,logTier,Nat.cast_pow,Nat.cast_ofNat,Real.log_pow]
     field_simp
@@ -80,19 +82,19 @@ theorem hint_3_7_14_a (n : ℕ) : (2:ℝ)^n * (1/(2^n*Real.log (2^n))) = 1/(n*Re
 -- 107:72-76 OneLogDiverges
 theorem exercise_3_7_14_a : divergent (fun n => 1/((n:ℝ)*Real.log n)) := by
   have t := mt (p107_l72 (descendingPowers (c := 1) one_pos)).mp
-    (by simpa [sample] using example_3_7_6_b.2)
-  simpa [sample,logTier,div_div,mul_comm,divergent] using t
+    (by simpa [sample_eq] using example_3_7_6_b.2)
+  simpa [sample_eq,logTier,div_eq_mul_inv,mul_comm,divergent] using t
 -- 107:75-76 TwoLogsDiverge
 theorem exercise_3_7_14_b : divergent (fun n => 1/((n:ℝ)*Real.log n*Real.log (Real.log n))) := by
   have t := mt (p107_l72 (descendingLog (descendingPowers (c := 1) one_pos))).mp
-    (by simpa [sample,logTier,div_div,mul_comm,divergent] using exercise_3_7_14_a)
-  simpa [sample,logTier,div_div,mul_assoc,mul_left_comm,mul_comm,divergent] using t
+    (by simpa [sample_eq,logTier,div_eq_mul_inv,mul_comm,divergent] using exercise_3_7_14_a)
+  simpa [sample_eq,logTier,div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm,divergent] using t
 -- 107:77-78 ThreeLogsDiverge
 theorem exercise_3_7_14_c : divergent (fun n =>
     1/((n:ℝ)*Real.log n*Real.log (Real.log n)*Real.log (Real.log (Real.log n)))) := by
   have t := mt (p107_l72 (descendingLog (descendingLog (descendingPowers (c := 1) one_pos)))).mp
-    (by simpa [sample,logTier,div_div,mul_assoc,mul_left_comm,mul_comm,divergent] using exercise_3_7_14_b)
-  simpa [sample,logTier,div_div,mul_assoc,mul_left_comm,mul_comm,divergent] using t
+    (by simpa [sample_eq,logTier,div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm,divergent] using exercise_3_7_14_b)
+  simpa [sample_eq,logTier,div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm,divergent] using t
 
 -- 377:3-4 CondensedLogPower
 theorem hint_3_7_15_a (c : ℝ) (n : ℕ) :
@@ -102,13 +104,13 @@ theorem hint_3_7_15_a (c : ℝ) (n : ℕ) :
 -- 107:80-83 LogPowerConverges
 theorem exercise_3_7_15_a (p : 1 < c) : ordered (fun n => 1/((n:ℝ)*(Real.log n)^c)) := by
   have t := (p107_l72 (descendingPowers (zero_lt_one.trans p))).mpr (example_3_7_6_d p)
-  simpa [sample,logTier,div_div,mul_comm] using t
+  simpa [sample_eq,logTier,div_eq_mul_inv,mul_comm] using t
 -- 107:80-83 IteratedLogPowerConverges
 theorem exercise_3_7_15_b (p : 1 < c) :
     ordered (fun n => 1/((n:ℝ)*Real.log n*(Real.log (Real.log n))^c)) := by
   have t := (p107_l72 (descendingLog (descendingPowers (zero_lt_one.trans p)))).mpr
-    (by simpa [sample,logTier,div_div,mul_comm] using exercise_3_7_15_a p)
-  simpa [sample,logTier,div_div,mul_assoc,mul_left_comm,mul_comm] using t
+    (by simpa [sample_eq,logTier,div_eq_mul_inv,mul_comm] using exercise_3_7_15_a p)
+  simpa [sample_eq,logTier,div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm] using t
 
 abbrev LogarithmicCondensation := @p107_l72
 abbrev CondensedLogHarmonic := @hint_3_7_14_a

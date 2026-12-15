@@ -44,7 +44,7 @@ theorem p071_l39 (n : ℕ) (hn : 1 < n) :
 theorem hint_3_1_6 (n : ℕ) (hn : 1 ≤ n) :
     1/Real.sqrt ((n:ℝ)+7) < 1/Real.sqrt n ∧
     |2*(n:ℝ)/(n+2)-2| = 4/(n+2) ∧ 4/((n:ℝ)+2) < 4/n ∧
-    Real.sqrt n/((n:ℝ)+1) < 1/Real.sqrt n ∧ |(-1)^n*(n:ℝ)/(n^2+1)| ≤ 1/n := by
+    Real.sqrt n/((n:ℝ)+1) < 1/Real.sqrt n ∧ |(-1:ℝ)^n*(n:ℝ)/(n^2+1)| ≤ 1/(n:ℝ) := by
   refine ⟨one_div_lt_one_div_of_lt (by positivity) (Real.sqrt_lt_sqrt (by positivity) (by linarith)),
     ?_,by field_simp; linarith,?_,?_⟩
   · rw [show 2*(n:ℝ)/(n+2)-2 = -(4/(n+2)) by field_simp; ring,abs_neg,abs_of_pos (by positivity)]
@@ -104,7 +104,7 @@ theorem p091_l18_corrected (v : SeqR) (i : ℕ) (p : a ≤ b) :
 
 -- 376:10-13 SuccessiveSupremumApproximants
 theorem hint_3_4_14 (h : definition_3_2_1 x) (g : IsLUB (x '' Ici 1) a) (e : a ∉ x '' Ici 1) :
-    ∃ f : ℕ → ℕ, StrictMono f ∧ ∀ k ≥ 1, a-1/(k:ℝ) < x (f k) ∧ x (f k) < a := by
+    ∃ f : ℕ → ℕ, StrictMono f ∧ ∀ (k : ℕ), k ≥ 1 → a-1/(k:ℝ) < x (f k) ∧ x (f k) < a := by
   obtain ⟨u,m,t⟩ := exercise_3_4_14 h g e
   obtain ⟨f,q,b⟩ := selectLater (fun k i => 1 ≤ k → a-1/(k:ℝ) < x i) (by
     intro k N
@@ -132,6 +132,7 @@ theorem p093_l03 : CauchySeq x ↔
 theorem p093_l17 (he : 0 < a) (H m n : ℕ) (p : 2/a < H) (q : H < m) (r : H < n) :
     |1/(m:ℝ)-1/n| < a := by
   have g (i : ℕ) (hi : H < i) : 0 < 1/(i:ℝ) ∧ 1/(i:ℝ) < a/2 := by
+    have hipos : 0 < (i:ℝ) := Nat.cast_pos.mpr (by omega)
     have e := (div_lt_iff₀ he).mp (p.trans (by exact_mod_cast hi : (H:ℝ) < i))
     exact ⟨by positivity,(div_lt_iff₀ (by positivity)).mpr (by linarith)⟩
   exact abs_lt.mpr (by constructor <;> linarith [g m q,g n r])

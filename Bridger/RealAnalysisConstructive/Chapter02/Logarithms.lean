@@ -163,14 +163,17 @@ theorem p110_l10 (p : 0 < A) (a : A ≠ 1) : Function.Injective (fun x : ℝ => 
 theorem exercise_2_3_8_a (p : 0 < A) (a : A ≠ 1) (h : 0 < z) (w : ℝ) :
     Real.logb A (z^w) = w*Real.logb A z := by
   apply p110_l10 p a
+  dsimp only
   rw [Real.rpow_logb p a (Real.rpow_pos_of_pos h w),mul_comm,Real.rpow_mul p.le,Real.rpow_logb p a h]
 theorem exercise_2_3_8_b (p : 0 < A) (a : A ≠ 1) (h : 0 < z) (k : 0 < w) :
     Real.logb A (z*w) = Real.logb A z + Real.logb A w := by
   apply p110_l10 p a
+  dsimp only
   rw [Real.rpow_logb p a (mul_pos h k),Real.rpow_add p,Real.rpow_logb p a h,Real.rpow_logb p a k]
 theorem exercise_2_3_8_c (p : 0 < A) (a : A ≠ 1) (h : 0 < z) (k : 0 < w) :
     Real.logb A (z/w) = Real.logb A z - Real.logb A w := by
   apply p110_l10 p a
+  dsimp only
   rw [Real.rpow_logb p a (div_pos h k),Real.rpow_sub p,Real.rpow_logb p a h,Real.rpow_logb p a k]
 theorem exercise_2_3_8_d (p : 0 < A) (a : A ≠ 1) (q : 0 < B) (b : B ≠ 1) (h : 0 < z) :
     Real.logb B z = Real.logb A z / Real.logb A B := by

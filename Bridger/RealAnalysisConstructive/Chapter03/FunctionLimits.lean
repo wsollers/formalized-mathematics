@@ -59,7 +59,7 @@ theorem example_3_2_3 : Tendsto (fun x : ℝ => x^3) atTop atTop ∧
     refine tendsto_atTop_mono' _ ?_ tendsto_id
     filter_upwards [eventually_ge_atTop (1:ℝ)] with x p
     exact le_self_pow₀ p (by decide)
-  exact ⟨h,by simpa [zpow_neg] using h.inv_tendsto_atTop⟩
+  exact ⟨h,by change Tendsto (fun x : ℝ => x^(-((3:ℕ):ℤ))) atTop (𝓝 0); simpa only [zpow_neg, zpow_natCast, Pi.inv_def] using h.inv_tendsto_atTop⟩
 
 def definition_3_2_5 (f : ℝ → ℝ) (a x : ℝ) :=
   ∀ e > 0, ∃ d > 0, ∀ z, 0 < |z-a| → |z-a| < d → |f z-x| < e
@@ -96,7 +96,7 @@ theorem proposition_3_2_8 {l : Filter ℝ} (h : Tendsto f l (𝓝 x)) (k : Tends
 theorem proposition_3_2_9 (u : c ∈ Ioo a b) (t : ∀ z ∈ Ioo a b, f z ≤ g z)
     (h : At f c x) (k : At g c y) : x ≤ y :=
   le_of_tendsto_of_tendsto h k
-    ((mem_nhdsWithin_of_mem_nhds (Ioo_mem_nhds u.1 u.2) : ∀ᶠ z in 𝓝[≠] c, z ∈ Ioo a b).mono t)
+    (Filter.Eventually.mono (mem_nhdsWithin_of_mem_nhds (Ioo_mem_nhds u.1 u.2) : ∀ᶠ z in 𝓝[≠] c, z ∈ Ioo a b) (fun z hz => t z hz))
 
 theorem proposition_3_2_10 (p : 0 < a) :
     At (fun z => a^z) 0 1 ∧ Tendsto (fun z : ℝ => a^(1/z)) atTop (𝓝 1) := by
@@ -108,8 +108,7 @@ theorem proposition_3_2_10 (p : 0 < a) :
 theorem exercise_3_2_1_a (p : 0 < a) : At (fun z => z^3) a (a^3) :=
   ((continuous_id.pow 3).tendsto a).mono_left nhdsWithin_le_nhds
 theorem exercise_3_2_1_b (p : 0 < a) : At (fun z => z^(-2:ℤ)) a (a^(-2:ℤ)) := by
-  simpa [zpow_neg] using (((continuous_id.pow 2).tendsto a).inv₀
-    (by change a^2 ≠ 0; positivity)).mono_left (nhdsWithin_le_nhds (s := {a}ᶜ))
+  exact (continuousAt_zpow₀ a (-2) (.inl p.ne')).continuousWithinAt
 theorem exercise_3_2_1_d (p : 0 < a) (t : ℝ) : At (fun z => z^t) a (a^t) :=
   (tendsto_id.rpow_const (.inl p.ne')).mono_left nhdsWithin_le_nhds
 theorem exercise_3_2_1_c (p : 0 < a) : At (fun z => z^(1/2:ℝ)) a (a^(1/2:ℝ)) :=
@@ -117,17 +116,18 @@ theorem exercise_3_2_1_c (p : 0 < a) : At (fun z => z^(1/2:ℝ)) a (a^(1/2:ℝ))
 
 theorem exercise_3_2_2 (p : 1 < a) :
     Tendsto (fun x : ℝ => a^(-x)) atTop (𝓝 0) ∧ Tendsto (logb a) atTop atTop :=
-  ⟨by simpa [Real.rpow_neg (zero_le_one.trans p.le)] using
+  ⟨by simpa [Real.rpow_neg (zero_le_one.trans p.le),Pi.inv_def] using
     (tendsto_rpow_atTop_of_base_gt_one a p).inv_tendsto_atTop,tendsto_logb_atTop p⟩
 
 theorem exercise_3_2_3_counterexample : (2:ℝ)-4 ≠ 0 ∧ ((2:ℝ)^2-4)/(2-4) = 0 := by norm_num
 theorem exercise_3_2_3_corrected : At (fun z => (z^2-4)/(z-4)) 2 0 := by
   have t : ContinuousAt (fun z : ℝ => (z^2-4)/(z-4)) 2 := by fun_prop (disch := norm_num)
-  simpa only [exercise_3_2_3_counterexample.2] using t.continuousWithinAt (s := {(2:ℝ)}ᶜ)
+  simpa only [At, Function.comp_def, exercise_3_2_3_counterexample.2] using (t.continuousWithinAt (s := {(2:ℝ)}ᶜ)).tendsto
 theorem p128_l25 : At (fun z => (z^2-4)/(z-2)) 2 4 := by
   have h : At (fun z => z+2) 2 4 := by
     have k : ContinuousAt (fun z : ℝ => z+2) 2 := by fun_prop
-    convert k.continuousWithinAt (s := {(2:ℝ)}ᶜ) using 1; norm_num
+    have t := (k.continuousWithinAt (s := {(2:ℝ)}ᶜ)).tendsto
+    norm_num [At] at t ⊢; exact t
   apply remark_3_2_6 h one_pos
   intro z t _
   field_simp [sub_ne_zero.mpr t]; ring

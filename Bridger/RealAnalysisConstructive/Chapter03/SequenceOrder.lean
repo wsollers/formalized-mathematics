@@ -39,10 +39,12 @@ theorem proposition_3_1_16_counterexample :
     ∃ a b : SeqR, ∃ N M, PairMod a N ∧ PairMod b M ∧ Mod a 0 N ∧ Mod b 1 M ∧
       ¬ ∃ e d : ℚ, 0 < e ∧ 0 < d ∧ ∀ i ≥ N e, ∀ j ≥ M d, a j + e + d < b j := by
   refine ⟨fun n => if n = 1 then 2 else 0,fun _ => 1,fun _ => 2,fun _ => 1,?_,?_,?_,?_,?_⟩
-  · intro e p; refine ⟨by decide,fun i l j m => ?_⟩
+  · intro e p; refine ⟨by norm_num,fun i l j m => ?_⟩
+    change 2 ≤ i at l
+    change 2 ≤ j at m
     simp [show i ≠ 1 by omega,show j ≠ 1 by omega,p.le]
   · intro e p; simp [p.le]
-  · intro e p i l; simp [show i ≠ 1 by omega,p.le]
+  · intro e p i l; change 2 ≤ i at l; simp [show i ≠ 1 by omega,p.le]
   · intro e p i l; simp [p.le]
   · rintro ⟨e,d,p,q,t⟩
     have v := t 2 le_rfl 1 le_rfl
@@ -97,12 +99,12 @@ theorem exercise_3_1_1_d : ¬ ∃ z, Lim (fun n => sin (n*π/10)) z := by
       sin_add_nat_mul_two_pi,sin_add_pi,sin_pi_div_two]
 
 theorem exercise_3_1_2 (P Q : Polynomial ℝ) (h : P.degree < Q.degree) :
-    Lim (fun n => P.eval n / Q.eval n) 0 ∧
-    (P ≠ 0 → Tendsto (fun n : ℕ => |Q.eval n / P.eval n|) atTop atTop) ∧
+    Lim (fun n => P.eval (n : ℝ) / Q.eval (n : ℝ)) 0 ∧
+    (P ≠ 0 → Tendsto (fun n : ℕ => |Q.eval (n : ℝ) / P.eval (n : ℝ)|) atTop atTop) ∧
     (0 < Q.leadingCoeff/P.leadingCoeff →
-      Tendsto (fun n : ℕ => Q.eval n / P.eval n) atTop atTop) ∧
+      Tendsto (fun n : ℕ => Q.eval (n : ℝ) / P.eval (n : ℝ)) atTop atTop) ∧
     (Q.leadingCoeff/P.leadingCoeff < 0 →
-      Tendsto (fun n : ℕ => Q.eval n / P.eval n) atTop atBot) :=
+      Tendsto (fun n : ℕ => Q.eval (n : ℝ) / P.eval (n : ℝ)) atTop atBot) :=
   ⟨(P.div_tendsto_atTop_zero_of_degree_lt Q h).comp tendsto_natCast_atTop_atTop,
     fun t => (Q.abs_div_tendsto_atTop_atTop_of_degree_gt P h t).comp tendsto_natCast_atTop_atTop,
     fun t => (Q.div_tendsto_atTop_of_degree_gt' P h t).comp tendsto_natCast_atTop_atTop,
@@ -141,7 +143,7 @@ theorem exercise_3_1_5_a_corrected {r : ℕ → ℕ} (t : Tendsto r atTop atTop)
 
 theorem exercise_3_1_5_b : StrictMono (fun n : ℕ => 2*n) ∧
     Lim (fun n => (-1:ℝ)^(2*n)) 1 ∧ ¬ ∃ z, Lim (fun n => (-1:ℝ)^n) z :=
-  ⟨fun _ _ h => by omega,by simp [pow_mul,Lim],example_3_1_6⟩
+  ⟨fun _ _ h => Nat.mul_lt_mul_of_pos_left h (by decide),by simp [pow_mul,Lim],example_3_1_6⟩
 
 theorem exercise_3_1_5_c (h : Lim a x) (t : {i | a i ≠ b i}.Finite) : Lim b x := by
   obtain ⟨K,k⟩ := t.bddAbove

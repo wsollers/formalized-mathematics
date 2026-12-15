@@ -68,7 +68,7 @@ theorem p129_l56 (k : ℕ) (h : x < min a (-1)) :
     1 ≤ (x^2)^k ∧ x^(2*k+1) = (x^2)^k*x ∧ x^(2*k+1) ≤ x ∧ x < a := by
   obtain ⟨l,u⟩ := lt_min_iff.mp h
   have e : 1 ≤ (x^2)^k := one_le_pow₀ (by nlinarith)
-  rw [pow_succ,pow_mul]
+  rw [pow_succ x (2*k),pow_mul]
   exact ⟨e,rfl,by nlinarith,l⟩
 
 theorem example_4_3_16_b {n : ℕ} (hn : 1 ≤ n) :

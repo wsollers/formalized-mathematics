@@ -22,8 +22,9 @@ abbrev SelectorCriterion := definition_6_6_1_iff
 -- 167:4-14 Even offsets form a subsequence but miss index one.
 theorem example_6_6_2 (a : Stream) :
     Subsequence (fun n => a (2*n)) a ∧ ¬Function.Surjective (fun n : ℕ => 2*n) := by
-  refine ⟨⟨fun n => 2*n,fun _ _ h => by omega,fun _ => rfl⟩,fun h => ?_⟩
+  refine ⟨⟨fun n => 2*n,fun _ _ h => by dsimp only; omega,fun _ => rfl⟩,fun h => ?_⟩
   obtain ⟨n,p⟩ := h 1
+  change 2*n = 1 at p
   omega
 abbrev EvenSelection := example_6_6_2
 
@@ -63,8 +64,8 @@ abbrev SelectionNotSymmetric := p167_l21
 -- 169:8-11 Opposite phases of alternating signs are different but each is a shift of the other.
 theorem exercise_6_6_2 :
     alternating ≠ signsOne ∧ Subsequence alternating signsOne ∧ Subsequence signsOne alternating := by
-  refine ⟨fun h => ?_,⟨fun i => i+1,fun _ _ h => by omega,fun i => ?_⟩,
-    ⟨fun i => i+1,fun _ _ h => by omega,fun i => rfl⟩⟩
+  refine ⟨fun h => ?_,⟨fun i => i+1,fun _ _ h => by dsimp only; omega,fun i => ?_⟩,
+    ⟨fun i => i+1,fun _ _ h => by dsimp only; omega,fun i => rfl⟩⟩
   · have k := congrFun h 0
     norm_num [signsOne,alternating] at k
   · simp [signsOne,alternating,pow_succ]
@@ -187,8 +188,8 @@ abbrev MixedComponentLimits := p166_l27
 
 -- 167:15-20 Using the interleaving on PDF 166, even and odd offsets give the two displayed streams.
 theorem example_6_6_3 : Subsequence envelope mixed ∧ Subsequence (powers (1/10)) mixed := by
-  refine ⟨⟨fun n => 2*n,fun _ _ h => by omega,fun n => ?_⟩,
-    ⟨fun n => 2*n+1,fun _ _ h => by omega,fun n => ?_⟩⟩
+  refine ⟨⟨fun n => 2*n,fun _ _ h => by dsimp only; omega,fun n => ?_⟩,
+    ⟨fun n => 2*n+1,fun _ _ h => by dsimp only; omega,fun n => ?_⟩⟩
   · simp [mixed]
   · simp [mixed,show (2*n+1)%2 ≠ 0 by omega,show (2*n+1)/2 = n by omega]
 abbrev InterleavedSelections := example_6_6_3
@@ -287,7 +288,7 @@ theorem exercise_6_6_3_hint (a : Stream) (h : ¬RealBounded a) :
     IsLeast {n | (0:ℝ) ≤ |a n|} (escapes a h 0) ∧
     ∀ j, IsLeast {n | escapes a h j < n ∧ ((j+1:ℕ):ℝ) ≤ |a n|} (escapes a h (j+1)) := by
   classical
-  refine ⟨⟨abs_nonneg _,fun _ _ => Nat.zero_le _⟩,fun j => ?_⟩
+  refine ⟨⟨show 0 ≤ |a 0| from abs_nonneg _,fun _ _ => Nat.zero_le _⟩,fun j => ?_⟩
   rw [escapes]
   exact ⟨Nat.find_spec _,fun _ q => Nat.find_min' _ q⟩
 abbrev LeastEscapes := exercise_6_6_3_hint

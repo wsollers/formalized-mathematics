@@ -25,7 +25,7 @@ theorem hint_3_7_1 {f : ℕ → ℕ} (e : f 0 = 0) (m : StrictMono f)
   induction n with
   | zero => simp [e,ps,definition_3_7_1]
   | succ n ih =>
-    have q := m (Nat.lt_succ_self n)
+    have q : f n < f (n+1) := m (Nat.lt_succ_self n)
     have b := zeroPlateau m z n (f (n+1)-1) (by omega) (by omega)
     rw [(p101_l26 _).2,ih,y' _ (by omega),← b,← show ps x (f (n+1)) = ps x (f (n+1)-1)+x (f (n+1)) by
       simpa [Nat.sub_add_cancel (show 1 ≤ f (n+1) by omega)] using (p101_l26 x).2 (f (n+1)-1)]
@@ -60,7 +60,9 @@ theorem exercise_3_7_1_finite (N : ℕ) (h : ∀ i > N, x i = 0) :
     | succ k hk ih => rw [(p101_l26 _).2,h _ (by omega),add_zero,ih]
   have e : (∑ i ∈ (range N).filter (fun i => x (i+1) ≠ 0), x (i+1)) = ps x N := by
     rw [sum_filter]
-    simp [ps,definition_3_7_1]
+    apply sum_congr rfl
+    intro i _
+    split <;> simp_all
   rw [e]
   exact ⟨fun g => tendsto_nhds_unique s g,fun g => g ▸ s⟩
 -- 107:11-12 FiniteSeriesEdits
@@ -80,8 +82,9 @@ theorem exercise_3_7_2 (e : ∀ᶠ n in atTop, x n = y n) : ordered x ↔ ordere
 -- 107:12-12 FiniteChangeOfValue
 theorem p107_l12 : sumsTo (fun _ => 0) 0 ∧ sumsTo (fun n => if n = 1 then 1 else 0) 1 := by
   constructor
-  · simp only [sumsTo,p101_l37,Lim,ps,definition_3_7_1,sum_const_zero]; exact tendsto_const_nhds
-  · apply tendsto_const_nhds.congr'
+  · change Tendsto (fun n : ℕ => ∑ _i ∈ range n, (0:ℝ)) atTop (𝓝 0)
+    simpa using (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0:ℝ)) atTop (𝓝 0))
+  · apply (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1)).congr'
     filter_upwards [eventually_ge_atTop 1] with n hn
     simp [ps,definition_3_7_1,show 0 < n from hn]
 
@@ -116,18 +119,19 @@ theorem exercise_3_7_3_c : sumsTo (fun n => 1/((n:ℝ)*(n+1)*(n+2))) (1/4) := by
   let f : SeqR := fun n => 1/((n:ℝ)*(n+1))/2
   have h : Lim f 0 := by
     have g := (example_3_7_2_c.2.2)
-    simpa using (theorem_3_7_3 ⟨1,g⟩).div_const 2
+    simpa [f] using (theorem_3_7_3 ⟨1,g⟩).div_const 2
   have g := ((theorem_3_1_9 1).mpr h).const_sub (f 1)
   rw [sub_zero,show f 1 = 1/4 by norm_num [f]] at g
   apply g.congr'
   filter_upwards with n
-  rw [definition_3_1_8,← telescoping]
+  rw [← show f 1 = 1/4 by norm_num [f]]
+  change f 1 - f (n+1) = _
+  rw [← telescoping]
   unfold ps definition_3_7_1
   apply sum_congr rfl
   intro i hi
   unfold f
   push_cast
-  simp only [← add_assoc,show (1:ℝ)+1 = 2 by norm_num]
   field_simp; ring
 
 -- 376:66-66 CosineTermsNotNull
@@ -183,7 +187,9 @@ theorem exercise_3_7_11 (p : ∀ n ≥ 1, 0 < x n) (_ : ordered x) : divergent (
   intro h
   have t := scaleSeries (x 1)⁻¹ h
   have e : (fun n : ℕ => (x 1)⁻¹*(x 1/n)) = recips := by funext n; unfold recips; field_simp
-  exact example_3_7_6_b.2 (e ▸ t)
+  apply example_3_7_6_b.2
+  rw [e] at t
+  exact t
 
 abbrev NonzeroPartialSubsequence := @hint_3_7_1
 abbrev DeleteZeroTerms := @exercise_3_7_1

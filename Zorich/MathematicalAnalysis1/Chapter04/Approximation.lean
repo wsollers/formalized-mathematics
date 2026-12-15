@@ -81,6 +81,7 @@ lemma leastOnRange {V : Type} [AddCommGroup V] [Module ℝ V] [FiniteDimensional
     intro x
     have d : |k.val x-g.val x| ≤ dist g k := by
       rw [dist_comm]
+      change _ ≤ dist k.val g.val
       simpa [Real.dist_eq] using (ContinuousMap.dist_apply_le_dist (f := k.val) (g := g.val) x)
     exact (abs_sub_le _ _ _).trans (add_le_add (u k x) d)
   have c : Continuous φ := LipschitzWith.continuous (K := 1) (LipschitzWith.of_dist_le_mul

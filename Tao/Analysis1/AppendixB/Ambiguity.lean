@@ -28,7 +28,8 @@ theorem roof_anti (d : Mantissa) : Antitone (roof d) := by
 theorem exercise_B_2_3_bounds (d : Mantissa) (n : ℕ) :
     cut d n ≤ magnitude d ∧ magnitude d ≤ roof d n := by
   have u : Approaches (roof d) (magnitude d) := by
-    simpa only [roof,add_zero] using (cut_limit d).add unit_limit
+    unfold roof
+    simpa only [add_zero] using (cut_limit d).add unit_limit
   exact ⟨le_of_tendsto_of_tendsto tendsto_const_nhds (cut_limit d)
       ((eventually_ge_atTop n).mono fun _ h => cut_mono d h),
     le_of_tendsto_of_tendsto u tendsto_const_nhds

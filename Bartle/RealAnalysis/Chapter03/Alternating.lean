@@ -36,8 +36,8 @@ theorem p104_l66 (p : ∀ n ≥ 1, 0 < x n) (q : StrictAntiOn x (Set.Ici 1)) :
 theorem p104_l79 (p : ∀ n ≥ 1, 0 < x n) (q : StrictAntiOn x (Set.Ici 1)) (t : Lim x 0) :
     ∃ a, Lim (evenSum x) a ∧ Lim (oddSum x) a ∧ sumsTo (alt x) a := by
   obtain ⟨m,_,e⟩ := p104_l66 p q
-  have l := incLim (k := 0) m.monotone.monotoneOn (a := x 1) fun n _ => (e n).2.1.le.trans (e n).2.2
-  have y := t.comp (show StrictMono (fun n : ℕ => 2*n+1) from fun _ _ h => by omega).tendsto_atTop
+  have l := incLim (k := 0) (m.monotone.monotoneOn _) (a := x 1) fun n _ => (e n).2.1.le.trans (e n).2.2
+  have y := t.comp (show StrictMono (fun n : ℕ => 2*n+1) from fun _ _ h => by dsimp only; omega).tendsto_atTop
   have g := l.add y
   rw [add_zero] at g
   have o : Lim (oddSum x) (sSup (evenSum x '' Set.Ici 0)) :=
@@ -46,7 +46,7 @@ theorem p104_l79 (p : ∀ n ≥ 1, 0 < x n) (q : StrictAntiOn x (Set.Ici 1)) (t 
     (y := evenSum x) (fun _ _ => rfl) (fun _ _ => rfl)).mpr ⟨?_,l⟩⟩
   apply (theorem_3_1_9 1).mp
   exact o.congr' (Eventually.of_forall fun n => by
-    unfold oddSum definition_3_1_8; rw [show 2*(n+1)-1 = 2*n+1 by omega])
+    unfold oddSum definition_3_1_8; dsimp only; rw [show 2*(n+1)-1 = 2*n+1 by omega])
 
 abbrev recips : SeqR := fun n => 1/(n:ℝ)
 -- 104:66-78 AlternatingHarmonicEvenSum
@@ -58,7 +58,7 @@ theorem p104_l68 (n : ℕ) : evenSum recips n = blockH n := by
     unfold recips blockH
     rw [show 2*(n+1) = 2*n+1+1 by omega,harmStep (2*n+1),harmStep (2*n),harmStep n]
     push_cast
-    have e : 1/(2*(n:ℝ)+2) = (1/(n+1))/2 := by field_simp; ring
+    have e : 1/(2*(n:ℝ)+2) = (1/(n+1))/2 := by field_simp
     rw [show 2*(n:ℝ)+1+1 = 2*n+2 by ring]; linarith
 -- 104:51-105:4 AlternatingHarmonicSum
 theorem example_3_7_6_f : sumsTo (fun n => (-1:ℝ)^(n+1)/n) (Real.log 2) := by
@@ -67,13 +67,14 @@ theorem example_3_7_6_f : sumsTo (fun n => (-1:ℝ)^(n+1)/n) (Real.log 2) := by
   have s : a = Real.log 2 := tendsto_nhds_unique l (by
     rw [show evenSum recips = blockH from funext p104_l68]; exact exercise_3_3_11.2)
   rw [← s]
-  simpa [alt,recips,div_eq_mul_inv,show (fun n => (-1:ℝ)^(n+1)/n) = alt recips by
-    funext n; simp [alt,recips,div_eq_mul_inv]] using h
+  rw [show (fun n : ℕ => (-1:ℝ)^(n+1)/n) = alt recips by
+    funext n; simp [alt,recips,div_eq_mul_inv]]
+  exact h
 abbrev invRoots : SeqR := fun n => 1/Real.sqrt n
 theorem rootParity : StrictMono (evenSum invRoots) ∧ StrictAnti (oddSum invRoots) ∧
     ∀ n, 0 ≤ evenSum invRoots n ∧ evenSum invRoots n < oddSum invRoots n ∧ oddSum invRoots n ≤ invRoots 1 :=
   p104_l66 (by intro n hn; unfold invRoots; positivity) (fun i hi j _ e =>
-    one_div_lt_one_div_of_lt (by positivity) (Real.sqrt_lt_sqrt (by positivity) (by exact_mod_cast e)))
+    one_div_lt_one_div_of_lt (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hi)) (Real.sqrt_lt_sqrt (by positivity) (by exact_mod_cast e)))
 
 def signedRoots (n : ℕ) := (-1:ℝ)^n/Real.sqrt n
 theorem signFlip (n) : ps signedRoots n = -ps (alt invRoots) n := by
@@ -85,8 +86,8 @@ theorem hint_3_7_7 :
     (∀ n, -1 ≤ s n ∧ s n ≤ 0) ∧ ∀ n, s (2*n)-s (2*n+1) = 1/Real.sqrt (2*n+1) := by
   intro s
   obtain ⟨m,g,e⟩ := rootParity
-  refine ⟨fun i j h => by unfold s; rw [signFlip,signFlip]; exact neg_lt_neg (m h),
-    fun i j h => by unfold s; rw [signFlip,signFlip]; exact neg_lt_neg (g h),?_,?_⟩
+  refine ⟨fun i j h => by dsimp only; unfold s; rw [signFlip,signFlip]; exact neg_lt_neg (m h),
+    fun i j h => by dsimp only; unfold s; rw [signFlip,signFlip]; exact neg_lt_neg (g h),?_,?_⟩
   · intro n
     obtain ⟨p,q,t⟩ := e (n/2)
     have k : invRoots 1 = 1 := by simp [invRoots]
@@ -106,9 +107,10 @@ theorem hint_3_7_7 :
 -- 107:36-44 AlternatingRootSeries
 theorem exercise_3_7_7 : ordered signedRoots := by
   obtain ⟨a,_,_,l⟩ := p104_l79 (x := invRoots) (by intro n hn; unfold invRoots; positivity)
-    (fun _ hi _ _ e => one_div_lt_one_div_of_lt (by positivity)
+    (fun _ hi _ _ e => one_div_lt_one_div_of_lt (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hi))
       (Real.sqrt_lt_sqrt (by positivity) (by exact_mod_cast e)))
-    (by simpa [invRoots,Function.comp_def,one_div] using tendsto_inv_atTop_zero.comp exercise_3_6_4_a)
+    (by change Tendsto (fun n : ℕ => 1/Real.sqrt n) atTop (𝓝 0)
+        simpa [Function.comp_def,one_div] using tendsto_inv_atTop_zero.comp exercise_3_6_4_a)
   exact ⟨-a,l.neg.congr' (Eventually.of_forall fun n => (signFlip n).symm)⟩
 
 abbrev AlternatingBounds := @p104_l66

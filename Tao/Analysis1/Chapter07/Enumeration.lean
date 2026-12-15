@@ -29,15 +29,16 @@ theorem exercise_7_1_2_hint [Fintype X] (g : Set.Icc 1 n ≃ X) (f : X → ℝ) 
     rw [show ((n:ℤ)+1-1).toNat = n by omega,Finset.sum_range]
     refine sum_congr rfl fun i _ => ?_
     have h : 1 ≤ (1:ℤ)+i.val ∧ ((1:ℤ)+i.val-1).toNat < n := by omega
+    dsimp only
     rw [dif_pos h]
-    exact congrArg (fun t => f (g (ShiftCountingLabels n t))) (Fin.ext (by omega))
+    exact congrArg (fun t => f (g (ShiftCountingLabels n t))) (Fin.ext (by dsimp only; omega))
 abbrev EnumerationIntervalBridge := @exercise_7_1_2_hint
 
 def tripleWeights (i : Fin 3) : ℝ := if i = 0 then 2 else if i = 1 then 5 else -1
 
 -- 175:13-25 In the given order the three distinct positions carry 2, 5 and −1.
 theorem example_7_1_7 : (∑ i, tripleWeights i) = 6 := by
-  norm_num [Fin.sum_univ_three,tripleWeights]
+  norm_num [Fin.sum_univ_three,tripleWeights, show (2 : Fin 3) ≠ 0 by decide, show (2 : Fin 3) ≠ 1 by decide]
 abbrev ThreeElementTotal := example_7_1_7
 
 -- 175:26-34 Repeating the last object omits the first and gives three rather than six.
@@ -47,8 +48,8 @@ theorem example_7_1_7_counterexample :
     ¬Function.Surjective h ∧ (∑ i, tripleWeights (h i)) = 3 ∧ (3 : ℝ) ≠ 6 := by
   refine ⟨rfl,rfl,rfl,fun he => (by decide : (0 : Fin 3) ≠ 2) (he rfl),?_,?_,by norm_num⟩
   · intro hs; obtain ⟨i,hi⟩ := hs 0
-    fin_cases i <;> norm_num at hi
-  · norm_num [Fin.sum_univ_three,tripleWeights]
+    fin_cases i <;> norm_num at hi <;> exact (by decide : (2 : Fin 3) ≠ 0) hi
+  · norm_num [Fin.sum_univ_three,tripleWeights, show (2 : Fin 3) ≠ 0 by decide, show (2 : Fin 3) ≠ 1 by decide]
 abbrev RepeatedLastObject := example_7_1_7_counterexample
 
 -- 175:26-34 Swapping the first and third positions is the intended second enumeration.
@@ -57,7 +58,7 @@ theorem example_7_1_7_corrected :
     h 0 = 2 ∧ h 1 = 1 ∧ h 2 = 0 ∧ (∑ i, tripleWeights (h i)) = 6 := by
   intro h
   refine ⟨?_,?_,?_,(Equiv.sum_comp h tripleWeights).trans example_7_1_7⟩
-  all_goals norm_num [h,Equiv.swap_apply_def]
+  all_goals norm_num [h,Equiv.swap_apply_def] <;> decide
 abbrev ReverseThreeObjects := example_7_1_7_corrected
 
 -- 176:90-177:19 Delete j, closing its gap. For j last this just restricts the original map.

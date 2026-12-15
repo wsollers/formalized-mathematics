@@ -16,10 +16,11 @@ theorem p111_l09 (p : 0 < a) (x : ℝ) :
     (∀ h : ℝ, (a^(x+h)-a^x)/h = a^x*secant a h) ∧
     Tendsto (secant a) (𝓝[≠] 0) (𝓝 (Real.log a)) := by
   have d (u : ℝ) := HasDerivAt.const_rpow p (hasDerivAt_id' u)
-  refine ⟨by simpa only [mul_one,mul_comm] using d x,?_,?_⟩
+  refine ⟨by simpa only [one_mul,mul_one,mul_comm] using d x,?_,?_⟩
   · intro h
     rw [Real.rpow_add p,secant]; ring
-  · simpa only [secant,zero_add,Real.rpow_zero,mul_one,smul_eq_mul,div_eq_inv_mul]
+  · unfold secant
+    simpa only [zero_add,Real.rpow_zero,mul_one,smul_eq_mul,div_eq_inv_mul]
       using (d 0).tendsto_slope_zero
 
 theorem p111_l36 (p : 0 < a) (x : ℝ) : secant a (-x) = (a^x)⁻¹*secant a x := by

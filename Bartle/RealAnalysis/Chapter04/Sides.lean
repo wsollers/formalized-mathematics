@@ -132,7 +132,7 @@ theorem exercise_4_3_1 (hc : Accum (A ∩ Ioi c) c) :
   theorem_4_3_2 hc
 
 theorem negativeTrace {u : SeqR} (hu : PathTo (Ioi 0) 0 u) : PathTo (Iio 0) 0 (-u) := by
-  refine ⟨by simpa using hu.1.neg,fun n hn => ?_⟩
+  refine ⟨by simpa [Chapter03.Lim,Pi.neg_def] using hu.1.neg,fun n hn => ?_⟩
   have h := neg_lt_zero.mpr (show 0 < u n from (hu.2 n hn).1)
   exact ⟨h,h.ne⟩
 

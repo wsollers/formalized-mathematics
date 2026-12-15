@@ -125,7 +125,7 @@ theorem figure_4_3_3 (x : ℝ) (hx : x ≠ 0) : 0 < 1/x^2 ∧ 1/(-x)^2 = 1/x^2 �
 
 theorem figure_4_3_4 (x : ℝ) : 1/(-x) = -(1/x) ∧
     StrictAntiOn (fun x : ℝ => 1/x) (Ioi 0) ∧ StrictAntiOn (fun x : ℝ => 1/x) (Iio 0) :=
-  ⟨div_neg _ _,fun _ hx _ _ h => one_div_lt_one_div_of_lt hx h,
+  ⟨div_neg _,fun _ hx _ _ h => one_div_lt_one_div_of_lt hx h,
     fun _ _ _ hy h => one_div_lt_one_div_of_neg_of_lt hy h⟩
 
 abbrev PositiveInfiniteLimit := @definition_4_3_5_i

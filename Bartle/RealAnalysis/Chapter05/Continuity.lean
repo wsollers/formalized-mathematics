@@ -17,8 +17,10 @@ abbrev p132_l29 (f : ℝ → ℝ) (A : Set ℝ) (c : ℝ) :=
 
 theorem theorem_5_1_2 (hc : c ∈ A) : ContinuousWithinAt f A c ↔
     ∀ ε > 0, ∃ δ > 0, f '' (A ∩ Metric.ball c δ) ⊆ Metric.ball (f c) ε := by
-  simp only [definition_5_1_1 hc, Set.image_subset_iff, subset_def, mem_inter_iff,
-    mem_preimage, Metric.mem_ball, Real.dist_eq, and_imp]
+  rw [definition_5_1_1 hc]
+  simp only [subset_def, Set.mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂,
+    mem_inter_iff, Metric.mem_ball, Real.dist_eq]
+  grind
 
 theorem figure_5_1_1 (hc : c ∈ A) (h : ContinuousWithinAt f A c) {ε : ℝ} (he : 0 < ε) :
     ∃ δ > 0, MapsTo f (A ∩ Metric.ball c δ) (Metric.ball (f c) ε) := by
@@ -36,7 +38,7 @@ theorem puncture : ContinuousWithinAt f A c ↔ Has A c f (f c) := by
   · simpa [Real.dist_eq] using H x hx ne (by simpa [Real.dist_eq] using ht)
 
 theorem full : ContinuousAt f c ↔ Has univ c f (f c) :=
-  continuousWithinAt_univ.symm.trans puncture
+  (continuousWithinAt_univ f c).symm.trans puncture
 
 theorem p132_l55 (_ : c ∈ A) (_ : Accum A c) :
     ContinuousWithinAt f A c ↔ Has A c f (f c) := puncture
@@ -67,7 +69,7 @@ theorem theorem_5_1_3 (hc : c ∈ A) : ContinuousWithinAt f A c ↔
 
 theorem theorem_5_1_4 (hc : c ∈ A) : ¬ ContinuousWithinAt f A c ↔
     ∃ u : SeqR, (∀ n ≥ 1, u n ∈ A) ∧ Lim u c ∧ ¬ Lim (f ∘ u) (f c) := by
-  simp only [theorem_5_1_3 hc,not_forall,not_imp]
+  simp only [theorem_5_1_3 hc,_root_.not_imp,not_forall,exists_prop]
 
 abbrev definition_5_1_5 (f : ℝ → ℝ) (A B : Set ℝ) :=
   B ⊆ A ∧ ∀ c ∈ B, ContinuousWithinAt f A c
@@ -81,7 +83,7 @@ theorem example_5_1_6_c : Continuous (fun x : ℝ => x^2) := continuous_id.pow 2
 theorem example_5_1_6_d : ContinuousOn (fun x : ℝ => 1/x) (Ioi 0) :=
   continuousOn_const.div continuousOn_id fun _ hx => ne_of_gt hx
 theorem example_5_1_6_e : (0:ℝ) ∉ Ioi 0 ∧ NoLimit (Ioi 0) 0 (fun x => 1/x) :=
-  ⟨lt_irrefl _,example_4_1_10_a⟩
+  ⟨by simp,example_4_1_10_a⟩
 theorem example_5_1_6_f : Real.sign 0 = 0 ∧ ¬ ContinuousAt Real.sign 0 :=
   ⟨Real.sign_zero,fun h => example_4_1_10_b ⟨_,full.mp h⟩⟩
 theorem p134_l23 (h : c ≠ 0) : ContinuousAt Real.sign c := by
@@ -91,7 +93,7 @@ theorem p134_l23 (h : c ≠ 0) : ContinuousAt Real.sign c := by
   · filter_upwards [lt_mem_nhds r] with x hx using (Real.sign_of_pos hx).trans (Real.sign_of_pos r).symm
 
 theorem fill : ContinuousWithinAt (Function.update f c L) (insert c A) c ↔ Has A c f L := by
-  have e : insert c A \ {c} = A \ {c} := by ext; simp; tauto
+  have e : insert c A \ {c} = A \ {c} := by ext; simp
   rw [puncture,Function.update_self,← p110_l35 (A := insert c A),e,p110_l35]
   exact p110_l34 fun x hx => Function.update_of_ne hx.2 _ _
 
@@ -109,7 +111,7 @@ theorem example_5_1_8_a (L : ℝ) : ¬ ContinuousAt (Function.update waves 0 L) 
 theorem example_5_1_8_b : ContinuousAt (fun x : ℝ => x*sin (1/x)) 0 := by
   apply full.mpr
   rw [← p110_l35]
-  simpa using example_4_2_8_f
+  simpa [Set.compl_eq_univ_sdiff] using example_4_2_8_f
 
 theorem figure_5_1_3 (x : ℝ) (n : ℕ) :
     |x*waves x| ≤ |x| ∧ (-x)*waves (-x) = x*waves x ∧ zeroPhase n*waves (zeroPhase n) = 0 :=

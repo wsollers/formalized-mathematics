@@ -72,7 +72,7 @@ theorem p176_l33 (ha : a ∈ E) : definition_4_1_6 f E a ↔
       Tendsto f (left E a) (𝓝 (f a)) ∧ Tendsto f (right E a) (𝓝 (f a)) := by
     rw [← continuousWithinAt_sdiff_self,
       show E \ {a} = E ∩ Iio a ∪ E ∩ Ioi a by
-        ext x; simp only [mem_sdiff,mem_singleton_iff,mem_union,mem_inter_iff,mem_Iio,mem_Ioi]
+        ext x; simp only [Set.mem_sdiff,mem_singleton_iff,mem_union,mem_inter_iff,mem_Iio,mem_Ioi]
         grind [ne_iff_lt_or_gt], continuousWithinAt_union]
     rfl
   constructor

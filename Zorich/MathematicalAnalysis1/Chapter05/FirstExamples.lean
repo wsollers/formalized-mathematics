@@ -13,12 +13,12 @@ theorem example_5_1_2 : HasDerivAt cos (-sin x) x := hasDerivAt_cos x
 
 -- 204:73-96 example HorizontalSpeed | Differentiate the scaled cosine coordinate, including zero frequency.
 theorem example_5_1_3 : HasDerivAt (fun t => r*cos (ω*t)) (-r*ω*sin (ω*t)) t := by
-  convert (((hasDerivAt_id' t).const_mul ω).cos.const_mul r) using 1
+  convert! (((hasDerivAt_id' t).const_mul ω).cos.const_mul r) using 1
   ring
 
 -- 204:97-205:5 example VerticalSpeed | Scaled sine coordinate.
 theorem example_5_1_4 : HasDerivAt (fun t => r*sin (ω*t)) (r*ω*cos (ω*t)) t := by
-  convert (((hasDerivAt_id' t).const_mul ω).sin.const_mul r) using 1
+  convert! (((hasDerivAt_id' t).const_mul ω).sin.const_mul r) using 1
   ring
 
 -- 205:6-33 example PlaneKinematics | First and second component rates assemble into velocity and acceleration.
@@ -46,7 +46,7 @@ theorem p205_l34 (α : ℝ) (hr : 0 < r) :
   · convert (v.const_mul (-ω)).prodMk (u.const_mul ω) using 1; ext <;> simp <;> ring
   · linear_combination r^2 * sin_sq_add_cos_sq (ω*t+α)
   field_simp
-  linear_combination ω^2*r^2 * sin_sq_add_cos_sq (ω*t+α)
+  linear_combination ω^2 * sin_sq_add_cos_sq (ω*t+α)
 
 -- 206:21-26 example SatelliteSpeed | Speed in metres per second for the rounded input data.
 theorem p206_l21 (v : ℝ) (hv : 0 ≤ v) (h : v^2 = 10*(6400*1000)) : v = 8000 := by
@@ -55,13 +55,13 @@ theorem p206_l21 (v : ℝ) (hv : 0 ≤ v) (h : v^2 = 10*(6400*1000)) : v = 8000 
 -- 206:27-57 example MirrorTangent | (5.25) Tangent of the parabolic mirror.
 theorem example_5_1_6 {p : ℝ} (hp : 0 < p) :
     HasDerivAt (fun z => z^2/(2*p)) (x/p) x := by
-  convert ((hasDerivAt_id' x).pow 2).div_const (2*p) using 1
-  norm_num; ring
+  convert! ((hasDerivAt_id' x).pow 2).div_const (2*p) using 1
+  norm_num <;> field_simp <;> ring
 
 -- 206:4-207:51 figure MirrorReflection | Fig. 5.4: normal orthogonality, focal length and equal projections of the two unit rays.
 theorem figure_5_4 {p : ℝ} (hp : 0 < p) :
     let y := x^2/(2*p)
-    let l := p/2+y
+    let l := p/2+y;
     -x/p + x/p = 0 ∧ 0 < l ∧ x^2+(p/2-y)^2 = l^2 ∧
       (-x/l)*(-x/p)+(p/2-y)/l = 1 := by
   dsimp
@@ -141,7 +141,7 @@ theorem example_5_1_11 (hx : x ≠ 0) : HasDerivAt (fun z => log |z|) (1/x) x :=
 -- 209:52-98 example LogBaseRate | Change of base with nonunit positive base.
 theorem example_5_1_12 (hx : x ≠ 0) {a : ℝ} (ha : 0 < a) (hn : a ≠ 1) :
     HasDerivAt (fun z => logb a |z|) (1/(x*log a)) x := by
-  simpa [logb,div_div_eq_mul_div,div_div] using (example_5_1_11 x hx).div_const (log a)
+  simpa [logb,div_eq_mul_inv,mul_comm] using (example_5_1_11 x hx).div_const (log a)
 
 abbrev SineRate := @example_5_1_1
 abbrev CosineRate := @example_5_1_2

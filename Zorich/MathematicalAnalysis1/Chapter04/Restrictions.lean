@@ -15,7 +15,7 @@ theorem exercise_4_2_1_b :
     let g := fun x => |Real.sign x|
     ContinuousOn g {0} ∧ ContinuousOn g {0}ᶜ ∧ ¬ ContinuousOn g ({0} ∪ {0}ᶜ) := by
   intro g
-  refine ⟨continuousOn_singleton,fun x h => (example_4_1_8 h).2.abs.continuousWithinAt,?_⟩
+  refine ⟨continuousOn_singleton _ _,fun x h => (example_4_1_8 h).2.abs.continuousWithinAt,?_⟩
   rw [union_compl_self,continuousOn_univ]
   exact fun h => example_4_1_9.2.2.1 h.continuousAt
 
@@ -91,7 +91,7 @@ theorem exercise_4_2_3_b :
   intro g
   have h : Monotone g := fun x y i => Int.cast_le.mpr (Int.floor_mono i)
   refine ⟨h,h.countable_not_continuousAt,(infinite_range_of_injective
-    (Int.cast_injective (R := ℝ))).mono ?_⟩
+    (Int.cast_injective (α := ℝ))).mono ?_⟩
   rintro _ ⟨n,rfl⟩ t
   have u := tendsto_nhds_unique (show ContinuousAt g (n:ℝ) from t).continuousWithinAt.tendsto
     (tendsto_floor_left' n)
@@ -118,7 +118,7 @@ theorem exercise_4_2_3_c :
     refine ⟨Iio 1,Iio_mem_nhds zero_lt_one,?_⟩
     rintro x ⟨j,rfl|k⟩
     · rfl
-    exact False.elim ((not_lt_of_ge k) j)
+    exact False.elim ((not_lt_of_ge (show 1 ≤ x from k)) (show x < 1 from j))
   intro t
   have z : g 0 = 0 := inv_zero
   rw [z] at t

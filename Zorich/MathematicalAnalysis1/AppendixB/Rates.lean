@@ -15,7 +15,7 @@ theorem p588_l41_corrected {f : ℝ → ℝ} {r x L μ : ℝ}
   let g := fun y => f y - deriv f x * y
   have dg (y) (hy : y ∈ uIcc x r) :
       HasDerivWithinAt g (deriv f y - deriv f x) (uIcc x r) y := by
-    simpa [g] using ((hd y hy).hasDerivAt.sub
+    simpa [g, Pi.sub_def] using ((hd y hy).hasDerivAt.sub
       ((hasDerivAt_id' y).const_mul (deriv f x))).hasDerivWithinAt (s := uIcc x r)
   have b (y) (hy : y ∈ uIcc x r) : ‖deriv f y - deriv f x‖ ≤ L * |x-r| := by
     rw [Real.norm_eq_abs]

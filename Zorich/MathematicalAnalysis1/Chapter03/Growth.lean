@@ -97,6 +97,7 @@ theorem example_3_2_30 {a : ℝ} (p : 1 < a) (r : ℝ) :
     have q : 0 < x := hx
     simp only [Function.comp_apply,neg_div,one_div,Real.rpow_neg (by linarith : 0 ≤ a),
       Real.inv_rpow q.le,div_eq_mul_inv,mul_comm]
+    simp [Real.rpow_neg (by linarith : 0 ≤ a)]
   exact ⟨(isLittleO_iff_tendsto' (by
     filter_upwards [self_mem_nhdsWithin] with x hx
     exact fun e => ((rpow_pos_of_pos hx r).ne' e).elim)).mpr t,t⟩
@@ -105,7 +106,8 @@ theorem example_3_2_30 {a : ℝ} (p : 1 < a) (r : ℝ) :
 theorem example_3_2_31 (a : ℝ) {r : ℝ} (p : 0 < r) :
     logb a =o[atTop] (fun x => x^r) ∧ Tendsto (fun x : ℝ => logb a x/x^r) atTop (𝓝 0) := by
   have h : logb a =o[atTop] (fun x => x^r) := by
-    simpa [Real.logb,div_eq_mul_inv,mul_comm] using (isLittleO_log_rpow_atTop p).const_mul (log a)⁻¹
+    change (fun x => log x / log a) =o[atTop] _
+    simpa [Real.logb,div_eq_mul_inv,mul_comm] using (isLittleO_log_rpow_atTop p).const_mul_left (log a)⁻¹
   exact ⟨h,h.tendsto_div_nhds_zero⟩
 
 -- 160:62-79 example VanishingPowerLog | Positive power times log tends to zero from the right.
@@ -189,7 +191,7 @@ theorem example_3_2_34 :
 
 -- 161:31-36 definition AsymptoticEquivalence | The multiplier tends to one; no division at zeros is required.
 theorem definition_3_2_25 : f ~[L] g ↔ ∃ u : X → ℝ, Tendsto u L (𝓝 1) ∧ f =ᶠ[L] u*g :=
-  isEquivalent_iff_exists_eq_mul
+  by simpa only [exists_prop] using (isEquivalent_iff_exists_eq_mul (u := f) (v := g) (l := L))
 
 -- 161:37-81 claim EquivalenceLaws | Reflexive, symmetric and transitive on germs.
 theorem p161_l37 (l : Filter X) : Equivalence (fun u v : X → ℝ => u ~[l] v) :=
@@ -208,7 +210,7 @@ theorem example_3_2_35 : (fun x : ℝ => x^2+x) ~[infinityBase] (fun x => x^2) �
   · apply isEquivalent_of_tendsto_one
     have t := (tendsto_nhdsWithin_iff.mp farInv).1.const_add 1
     rw [add_zero] at t
-    exact t.congr' (farNe.mono fun x h => by simp only [Pi.div_apply]; field_simp; ring)
+    exact t.congr' (farNe.mono fun x h => by simp only [Pi.div_apply]; field_simp <;> ring)
   · apply tendsto_atTop.mpr
     intro c; exact infinityTest.mpr ⟨c,fun x k => by simpa using k.le⟩
   intro x
@@ -225,7 +227,7 @@ theorem p158_l12 : (fun x : ℝ => x^2+x+wave x) ~[infinityBase] (fun x => x^2) 
   apply isEquivalent_of_tendsto_one
   have v := (t.const_add 1).add u
   simp only [add_zero] at v
-  exact v.congr' (farNe.mono fun x h => by simp only [Pi.div_apply]; field_simp; ring)
+  exact v.congr' (farNe.mono fun x h => by simp only [Pi.div_apply]; field_simp <;> ring)
 
 -- 158:16-22 counterexample OscillationRelativeFailure | The wave has arbitrarily small positive zeros where the polynomial is nonzero.
 theorem p158_l16_obstruction : ¬ ((fun x : ℝ => x^2+x+wave x) ~[𝓝[≠] 0] wave) := by

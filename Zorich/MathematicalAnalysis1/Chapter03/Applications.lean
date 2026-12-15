@@ -97,7 +97,7 @@ theorem exercise_3_1_2 {h q g : ℝ} (hh : 0 < h) (hg : 0 < g) (l : 0 < q) (u : 
     have z := (hasSum_geometric_of_lt_one p k).mul_left (2*a*r)
     rw [show a*(1+r)/(1-r)-a = 2*a*r*(1-r)⁻¹ by
       have := sub_pos.mpr k; field_simp; ring]
-    exact z.tendsto_sum_nat.congr fun n => Finset.sum_congr rfl fun i _ => by rw [pow_succ]; ring
+    exact z.tendsto_sum_nat.congr fun n => Finset.sum_congr rfl fun i _ => by dsimp only; rw [pow_succ]; ring
   refine ⟨geom h q l.le u,geom _ _ (Real.sqrt_nonneg _)
     ((Real.sqrt_lt' one_pos).mpr (by simpa using u)),fun n => ?_⟩
   rw [show 2*(h*q^n)/g = (2*h/g)*q^n by ring,Real.sqrt_mul (by positivity)]
@@ -130,8 +130,20 @@ theorem exercise_3_1_3 (z : AddCircle (2*Real.pi)) :
   rw [accPt_iff_nhds]
   intro U hu
   obtain ⟨V,s,o,m⟩ := mem_nhds_iff.mp hu
-  have w : (V \ {z}).Nonempty :=
-    nonempty_of_mem (inter_mem_nhdsWithin _ (o.mem_nhds m) : V \ {z} ∈ 𝓝[≠] z)
+  have w : (V \ {z}).Nonempty := by
+    by_contra empty
+    have eq : V = {z} := Subset.antisymm (fun x hx => by
+      by_contra e
+      exact empty ⟨x, hx, e⟩) (singleton_subset_iff.mpr m)
+    have all := IsClopen.eq_univ (s := {z}) ⟨isClosed_singleton, eq ▸ o⟩ (singleton_nonempty z)
+    letI : Nontrivial (AddCircle (2*Real.pi)) := by
+      refine ⟨⟨((2*Real.pi / (2:ℕ) : ℝ) : AddCircle (2*Real.pi)), 0, ?_⟩⟩
+      intro eq
+      have order := AddCircle.addOrderOf_period_div (p := 2*Real.pi) (show 0 < (2:ℕ) by decide)
+      rw [eq] at order
+      norm_num at order
+    obtain ⟨y, hy⟩ := exists_ne z
+    exact hy (show y ∈ ({z} : Set _) by rw [all]; trivial)
   obtain ⟨y,hy,ky⟩ := dense_iff_inter_open.mp d _ (o.sdiff isClosed_singleton) w
   exact ⟨y,⟨s hy.1,ky⟩,hy.2⟩
 

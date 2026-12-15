@@ -55,7 +55,8 @@ lemma evalLift (f : ℚ → ℚ → ℚ) (g : ℝ → ℝ → ℝ) (a b : QSeq)
     (t : Lim (fun n => g (a.seq n) (b.seq n)) (g a.value b.value)) :
     (lift2 f g a b cast t).value = g a.value b.value := by
   apply tendsto_nhds_unique (lift2 f g a b cast t).tends
-  simpa only [QSeq.seq,lift2,cast] using t
+  change Lim (fun n => ((f (a.term n) (b.term n) : ℚ) : ℝ)) _
+  simpa only [cast, QSeq.seq] using t
 
 @[simp] lemma evalA (a b : QSeq) : (qa a b).value = a.value+b.value := evalLift _ _ _ _ _ _
 @[simp] lemma evalS (a b : QSeq) : (qs a b).value = a.value-b.value := evalLift _ _ _ _ _ _

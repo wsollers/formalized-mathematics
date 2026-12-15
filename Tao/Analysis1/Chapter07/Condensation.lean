@@ -156,10 +156,16 @@ def invSquare (i : ℕ) := 1 / ((i:ℝ)+1)^2
 -- 190:41-45 At exponent one the series diverges, whereas reciprocal squares converge.
 theorem p190_l41 : SeriesDiverges unitFrac ∧ SeriesConverges invSquare := by
   constructor
-  · simpa [SeriesDiverges,unitFrac,ReciprocalPowers,corollary_7_3_7_terms] using
-      (mt (corollary_7_3_7 1 one_pos).mp (lt_irrefl 1))
-  · simpa [invSquare,ReciprocalPowers,corollary_7_3_7_terms,Real.rpow_two] using
-      (corollary_7_3_7 2 (by norm_num)).mpr (by norm_num)
+  · have eq : ReciprocalPowers 1 = unitFrac := by
+      funext i
+      simp [ReciprocalPowers,corollary_7_3_7_terms,unitFrac]
+    rw [← eq]
+    exact mt (corollary_7_3_7 1 one_pos).mp (lt_irrefl 1)
+  · have eq : ReciprocalPowers 2 = invSquare := by
+      funext i
+      norm_num [ReciprocalPowers,corollary_7_3_7_terms,invSquare,Real.rpow_two]
+    rw [← eq]
+    exact (corollary_7_3_7 2 (by norm_num)).mpr (by norm_num)
 abbrev HarmonicAndSquareCases := p190_l41
 
 -- 190:46-48 Zeta here is only the value of the convergent rational-exponent series.

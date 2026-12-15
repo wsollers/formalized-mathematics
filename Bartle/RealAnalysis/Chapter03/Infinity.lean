@@ -33,7 +33,7 @@ theorem theorem_3_6_3_a (m : definition_3_3_1_a x) (h : ¬ definition_3_2_1 x) :
   by_contra! t
   refine h ⟨1+|x 1|+|a|,by positivity,fun n hn => ?_⟩
   obtain ⟨j,hj,k⟩ := t n
-  exact abs_le.mpr ⟨by linarith [m le_rfl hn hn,neg_abs_le (x 1),abs_nonneg a],
+  exact abs_le.mpr ⟨by linarith [m (Set.mem_Ici.mpr le_rfl) hn hn,neg_abs_le (x 1),abs_nonneg a],
     by linarith [m hn (hn.trans hj) hj,le_abs_self a,abs_nonneg (x 1)]⟩
 -- 99:31-38 DecreasingUnbounded
 theorem theorem_3_6_3_b (m : definition_3_3_1_b x) (h : ¬ definition_3_2_1 x) :
@@ -90,7 +90,7 @@ theorem p100_l25 : Lim (fun n : ℕ => 1/(n:ℝ)) 0 ∧ Tendsto (fun n : ℕ => 
     fun h => escapes h ⟨_,tendsto_const_nhds⟩⟩
 -- 376:46-46 LargeSubsequence
 theorem hint_3_6_1 (h : ¬ BddAbove (x '' Ici 1)) :
-    ∃ f : ℕ → ℕ, StrictMono f ∧ ∀ k, (k:ℝ) < x (f k) :=
+    ∃ f : ℕ → ℕ, StrictMono f ∧ ∀ k : ℕ, (k:ℝ) < x (f k) :=
   selectLater (fun k n => (k:ℝ) < x n) (fun k N => unboundedAbove h N k)
 -- 100:33-33 ProperSubsequence
 theorem exercise_3_6_1 (h : ¬ definition_3_2_1 x) : ∃ f : ℕ → ℕ, StrictMono f ∧ definition_3_6_1 (x ∘ f) := by

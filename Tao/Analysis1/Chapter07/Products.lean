@@ -61,7 +61,7 @@ theorem exercise_7_1_3_laws (m n : ℤ) (a b : ℤ → ℝ) (c : ℝ) :
     ((∀ i, m ≤ i → i ≤ n → 0 ≤ a i ∧ a i ≤ b i) → IntervalProduct m n a ≤ IntervalProduct m n b) := by
   unfold IntervalProduct exercise_7_1_3_interval
   refine ⟨prod_mul_distrib,by simp [prod_mul_distrib],abs_prod _ _,fun H => ?_⟩
-  apply prod_le_prod
+  apply Finset.prod_le_prod
   · intro i hi; rw [mem_range] at hi; exact (H _ (by omega) (by omega)).1
   · intro i hi; rw [mem_range] at hi; exact (H _ (by omega) (by omega)).2
 abbrev IntervalProductLaws := exercise_7_1_3_laws

@@ -118,7 +118,7 @@ theorem proposition_4_1_8_1 (p : 0 < a) (b c : ℝ) : UC (fun x => a^x) (Icc b c
 theorem example_4_1_10_id (S : Set ℝ) : UC (fun x => x) S :=
   fun e p => ⟨e,p,fun _ _ _ _ t => t.le⟩
 
-theorem p157_l38 (x y : ℝ) : |y^2-x^2| = |y+x|*|y-x| := by
+theorem p157_l38 (x y : ℝ) : |y^2-x^2| = |y+x| * |y-x| := by
   rw [← abs_mul]; congr 1; ring
 
 theorem p158_l06 (x : ℝ) (q : 0 < d) :

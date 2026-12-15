@@ -41,8 +41,8 @@ abbrev CompletenessAndApproximation := @midterm_1_2
 
 -- 564:12-14 In the leading-sign order a bound for every natural has a positive infinitesimal reciprocal.
 theorem midterm_1_2_fraction :
-    ∃ t : RatFunc ℚ, (∀ n : ℕ, positiveFraction (t-n)) ∧ positiveFraction t⁻¹ ∧
-      ∀ n : ℕ, positiveFraction (1-n*t⁻¹) := by
+    ∃ t : RatFunc ℚ, (∀ n : ℕ, positiveFraction (t-(n : RatFunc ℚ))) ∧ positiveFraction t⁻¹ ∧
+      ∀ n : ℕ, positiveFraction (1-(n : RatFunc ℚ)*t⁻¹) := by
   obtain ⟨c,_,t,h⟩ := exercise_2_2_21_d ℚ
   have p : positiveFraction t := by simpa using h 0
   have ht : t ≠ 0 := fun e => c.1 (e ▸ p)
@@ -90,7 +90,7 @@ theorem midterm_1_3 (z : ℂ) (hz : ‖Complex.I*z-z‖ = 1) :
   rw [hd,e]
   have hn : (1:ℂ)-t ≠ 0 := by exact_mod_cast h.ne'
   unfold pursuit
-  convert (a.ofReal_comp.const_mul z).mul b using 1 <;> push_cast <;> field_simp <;> ring
+  convert! (a.ofReal_comp.const_mul z).mul b using 1 <;> (try funext y) <;> simp only [Pi.mul_apply, Pi.neg_apply, Function.comp_apply] <;> push_cast <;> (try field_simp) <;> ring
 abbrev SquarePursuit := @midterm_1_3
 
 -- 564:17-17 Unit speed up to the collision gives unit length, independent of starting corner.

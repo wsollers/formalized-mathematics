@@ -174,7 +174,7 @@ theorem p096_l16_corrected (n m : ℕ) (h : n < m) :
   simp only [p082_l26,harmonic,sum_range_add,Rat.cast_add,add_sub_cancel_left,Rat.cast_sum,
     Rat.cast_inv,Rat.cast_natCast]
   calc
-    _ = ∑ _i ∈ range k, 1/((n+k:ℕ):ℝ) := by simp [mul_div_assoc]
+    _ = ∑ _i ∈ range k, 1/((n+k:ℕ):ℝ) := by simp [div_eq_mul_inv]
     _ ≤ _ := sum_le_sum fun i hi => by
       rw [← one_div (((n+i+1:ℕ):ℝ))]
       exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast

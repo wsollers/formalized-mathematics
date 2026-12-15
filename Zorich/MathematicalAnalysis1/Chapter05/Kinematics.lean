@@ -9,12 +9,14 @@ theorem exercise_5_1_1_a (a b t X Y : ℝ) (ha : 0 < a) (hb : 0 < b) :
     HasDerivAt (fun s => (a*cos s,b*sin s)) (-a*sin t,b*cos t) t ∧
     ((X-a*cos t)*(b*cos t) - (Y-b*sin t)*(-a*sin t) = 0 ↔
       X*(a*cos t)/a^2 + Y*(b*sin t)/b^2 = 1) := by
-  refine ⟨by simpa using ((hasDerivAt_cos t).const_mul a).prodMk
-    ((hasDerivAt_sin t).const_mul b),?_⟩
-  rw [← sub_eq_zero (a := _ + _) (b := 1),← mul_eq_zero_iff_left (mul_pos ha hb).ne']
-  congr 1
+  constructor
+  · simpa using ((hasDerivAt_cos t).const_mul a).prodMk ((hasDerivAt_sin t).const_mul b)
+  have e : (X-a*cos t)*(b*cos t) - (Y-b*sin t)*(-a*sin t) = X*cos t*b + Y*sin t*a - a*b := by
+    linear_combination -a*b * sin_sq_add_cos_sq t
+  rw [e, show X*(a*cos t)/a^2 = X*cos t/a by field_simp <;> ring,
+    show Y*(b*sin t)/b^2 = Y*sin t/b by field_simp <;> ring]
   field_simp
-  linear_combination -a*b * sin_sq_add_cos_sq t
+  constructor <;> intro h <;> linarith
 
 -- 210:8-14 exercise EllipticReflection | Focal distances a±c cos t; the unit directions toward the foci have opposite tangent projections.
 theorem exercise_5_1_1_b (a b t : ℝ) (hb : 0 < b) (h : b < a) :
@@ -60,13 +62,16 @@ theorem exercise_5_1_2_d : HasDerivAt (fun h => cos ((45+h)*(π/180))) (-(√2/2
 -- 210:22-27 exercise RotatingWater | Resolve gravity and normal pressure per unit mass against the centripetal acceleration.
 theorem exercise_5_1_3_a {ω x g p d : ℝ} (hg : 0 < g)
     (radial : -p*d = -ω^2*x) (vertical : p-g = 0) : d = ω^2/g*x := by
-  field_simp; nlinarith
+  have e : p = g := sub_eq_zero.mp vertical
+  subst p
+  field_simp
+  linarith [radial]
 
 -- 210:28-29 exercise WaterProfile | The arbitrary height is independent of the slope condition.
 theorem exercise_5_1_3_b (ω g c x : ℝ) (hg : 0 < g) :
     HasDerivAt (fun u => c + ω^2/(2*g)*u^2) (ω^2/g*x) x := by
-  convert (((hasDerivAt_id' x).pow 2).const_mul (ω^2/(2*g))).const_add c using 1
-  norm_num; ring
+  have h := (((hasDerivAt_id' x).pow 2).const_mul (ω^2/(2*g))).const_add c
+  convert! h using 1 <;> norm_num <;> ring
 
 -- 210:30-31 exercise OffsetAxis | For a parallel displaced axis only the signed distance changes; glass geometry does not enter.
 theorem exercise_5_1_3_c {ω x g p d a : ℝ} (hg : 0 < g)
@@ -94,8 +99,9 @@ theorem exercise_5_1_4_b {H x v X Y g : ℝ} (hg : 0 < g) (hH : 1/12 ≤ H)
   refine ⟨?_,b.le.trans hH,?_⟩
   · rw [(exercise_5_1_4_a ht hn).1]
     unfold A
-    field_simp
-    linear_combination -4*x*energy
+    rw [show (2*x)^2 = 4*x^2 by ring]
+    rw [← neg_div, div_eq_div_iff (by positivity) (by positivity)]
+    linear_combination -4*x*(1+4*x^2)*energy
   have q : 0 ≤ H := by linarith
   unfold A
   rw [abs_div,abs_of_pos (by positivity : 0 < (1+4*x^2)^2),abs_mul,abs_mul,abs_mul,

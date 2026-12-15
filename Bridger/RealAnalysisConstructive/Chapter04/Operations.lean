@@ -70,7 +70,7 @@ def definition_4_1_14 (f : ℝ → ℝ) (S : Set ℝ) := ∃ L > 0, ∀ x ∈ S,
 abbrev Away := definition_4_1_14
 
 theorem exercise_4_1_7_hint (a b c d : ℝ) :
-    |a*b-c*d| ≤ |a-c|*|b|+|b-d|*|c| := by
+    |a*b-c*d| ≤ |a-c| * |b|+|b-d| * |c| := by
   rw [show a*b-c*d = (a-c)*b+(b-d)*c by ring,← abs_mul,← abs_mul]
   exact abs_add_le _ _
 
@@ -119,7 +119,7 @@ theorem p160_l39 :
   refine ⟨example_4_1_10_id _,proposition_4_1_15_2 (example_4_1_10_id _)
     ⟨1/2,by norm_num,fun x (i : 1 ≤ x) => by linarith [le_abs_self x]⟩,?_,?_⟩
   · rintro ⟨K,h⟩
-    exact (h (max K 1) (le_max_right _ _)).not_ge ((le_max_left _ _).trans (le_abs_self _))
+    exact (h (max K 1) (show 1 ≤ max K 1 from le_max_right _ _)).not_ge ((le_max_left _ _).trans (le_abs_self _))
   · apply replaceUC (constantUC 1 _)
     intro x i; have hx : 0 < x := zero_lt_one.trans_le i
     field_simp
@@ -146,7 +146,7 @@ theorem p160_l44 : UC (fun x => 1/x) (Ici 1) ∧ ¬ Away (fun x => 1/x) (Ici 1) 
     UC (fun x => 1/(1/x)) (Ici 1) := by
   refine ⟨p160_l39.2.1,?_,by simpa using example_4_1_10_id (Ici 1)⟩
   rintro ⟨L,p,u⟩
-  have t := u (max 1 (1/L)) (le_max_left _ _)
+  have t := u (max 1 (1/L)) (show 1 ≤ max 1 (1/L) from le_max_left _ _)
   rw [abs_of_pos (by positivity)] at t
   have b := one_div_le_one_div_of_le (by positivity : 0 < 1/L) (le_max_right 1 _)
   exact t.not_ge (by simpa using b)

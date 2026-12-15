@@ -99,7 +99,7 @@ theorem p182_l53_obstruction : (0:ℝ) ∉ ({0}ᶜ : Set ℝ) ∧ (0:ℝ) ∉ Io
 
 -- 182:53-56 correction BoundaryBlowup | The argument works without membership, covering reciprocal and both logarithm regimes.
 theorem p182_l53_corrected (p : 0 < a) (k : a ≠ 1) :
-    (unboundedNear (fun x => 1/x) {0}ᶜ 0 ∧ ¬ UniformContinuousOn (fun x => 1/x) {0}ᶜ) ∧
+    (unboundedNear (fun x => 1/x) {0}ᶜ 0 ∧ ¬ UniformContinuousOn (fun x : ℝ => 1/x) {0}ᶜ) ∧
     (unboundedNear (logb a) (Ioi 0) 0 ∧ ¬ UniformContinuousOn (logb a) (Ioi 0)) := by
   have r : unboundedNear (fun x => 1/x) {0}ᶜ 0 := by
     intro δ q M

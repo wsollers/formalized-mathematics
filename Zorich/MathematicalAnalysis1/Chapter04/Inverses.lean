@@ -88,7 +88,7 @@ theorem example_4_2_11 :
       tendsto_const_nhds.sub (tendsto_id.mono_left nhdsWithin_le_nhds)
     rw [sub_zero] at e
     refine tendsto_nhdsWithin_iff.mpr ⟨e,?_⟩
-    filter_upwards [self_mem_nhdsWithin] with x i using sub_lt_self _ i
+    filter_upwards [self_mem_nhdsWithin] with x i using sub_lt_self _ (show 0 < x from i)
   · apply tendsto_tan_neg_pi_div_two.comp (f := fun x => π/2-x)
     have e : Tendsto (fun x : ℝ => π/2-x) (𝓝[<] π) (𝓝 (π/2-π)) :=
       tendsto_const_nhds.sub (tendsto_id.mono_left nhdsWithin_le_nhds)
@@ -101,7 +101,8 @@ theorem example_4_2_11 :
       (tendsto_arctan_atBot.mono_right nhdsWithin_le_nhds)
     rw [show π/2 - -(π/2) = π by ring] at t
     exact t
-  simpa [arccot] using (tendsto_const_nhds (x := π/2)).sub
+  change Tendsto (fun x => π/2-arctan x) atTop (𝓝 0)
+  simpa using (tendsto_const_nhds (x := π/2)).sub
     (tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds)
 
 -- 188:7-12 remark InverseGraphReflection | Swapping coordinates in the graph gives precisely the inverse graph.
@@ -112,7 +113,7 @@ theorem p188_l07 {E Y : Set ℝ} {f g : ℝ → ℝ} (i : InvOn g f E Y)
   rw [image_image]
   constructor
   · rintro ⟨z,k,h⟩
-    exact ⟨f z,u k,by rw [i.1 k]; exact h⟩
+    exact ⟨f z,u k,by change (f z,g (f z)) = _; rw [i.1 k]; exact h⟩
   rintro ⟨z,k,h⟩
   exact ⟨g z,v k,by simp only [Function.comp_apply,Prod.swap_prod_mk,i.2 k]; exact h⟩
 

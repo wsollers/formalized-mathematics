@@ -9,7 +9,7 @@ open Filter Set Topology Real
 variable {A : Set ℝ} {x c : ℝ} {f g : ℝ → ℝ}
 
 theorem deletedAccum (c : ℝ) : Accum {c}ᶜ c := by
-  simpa using (p109_l59 (A := univ)).mpr (fullAccum c)
+  simpa only [Set.compl_eq_univ_sdiff] using (p109_l59 (A := univ)).mpr (fullAccum c)
 
 theorem absSqueeze (t : Has A c g 0) (e : ∀ᶠ x in approach A c, |f x| ≤ g x) :
     Has A c f 0 :=

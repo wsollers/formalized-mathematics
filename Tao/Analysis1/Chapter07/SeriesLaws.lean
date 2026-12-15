@@ -57,7 +57,7 @@ theorem proposition_7_2_14_b (h : SumsTo a x) (c : ℝ) :
 abbrev ScaleOrderedSum := @proposition_7_2_14_b
 
 theorem subSums (h : SumsTo a x) (k : SumsTo b y) : SumsTo (fun i => a i-b i) (x-y) :=
-  (theorem_6_1_19_d h k).congr fun _ => sum_sub_distrib.symm
+  (theorem_6_1_19_d h k).congr fun n => (sum_sub_distrib (s := range n) (f := a) (g := b)).symm
 
 -- 186:53-53 Split each prefix after k terms and use the limit laws in both directions.
 theorem exercise_7_2_5_hint (a : Stream) (k : ℕ) (L : ℝ) :
@@ -93,6 +93,7 @@ theorem proposition_7_2_14_c_labels (m k : ℤ) (hk : 0 ≤ k) (a : ℤ → ℝ)
   rw [DropPrefixLimit _ k.toNat L,e]
   unfold IntervalTotal definition_7_1_1
   rw [show m+k-1+1-m=k by omega]
+  rfl
 abbrev DropIntegerPrefix := proposition_7_2_14_c_labels
 
 -- 186:22-26 Translating the entire series shifts the starting label by an arbitrary signed integer.

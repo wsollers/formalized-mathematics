@@ -49,7 +49,12 @@ theorem p165_l39 (x : ℝ) :
 theorem p165_l45 (x : ℝ) (p : |x| < 1) :
     HasSum (fun n : ℕ => (-1)^n*x^(n+1)/(n+1)) (log (1+x)) := by
   have h := (Real.hasSum_pow_div_log_of_abs_lt_one (x := -x) (by simpa using p)).neg
-  simpa [neg_pow,pow_succ,mul_neg,neg_div] using h
+  simp only [neg_neg, sub_neg_eq_add] at h
+  convert! h using 1
+  funext n
+  change _ = -((-x)^(n+1)/(n+1))
+  rw [show -x = (-1)*x by ring, mul_pow, pow_succ (-1:ℝ) n]
+  ring
 
 -- 165:51-58 claim BinomialSeries | Differentiate the branch on the unit disk and restrict the resulting series to reals.
 theorem p165_l51 (a x : ℝ) (p : |x| < 1) :
@@ -62,7 +67,7 @@ theorem p165_l51 (a x : ℝ) (p : |x| < 1) :
   have z : (0:ℂ) ∈ Metric.ball 0 1 := Metric.mem_ball_self one_pos
   have q : 0 ≤ 1+x := by linarith [(abs_lt.mp p).1]
   rw [← Complex.hasSum_ofReal,Complex.ofReal_cpow q,Complex.ofReal_add,Complex.ofReal_one]
-  convert u using 1
+  convert! u using 1
   funext n
   rw [shiftedDerivative a n z]
   simp [smul_eq_mul,div_eq_mul_inv,mul_assoc,mul_comm,mul_left_comm]
@@ -94,8 +99,8 @@ lemma tailBound {c : ℕ → ℝ} {d : ℕ → ℕ} (m : Monotone d) {F : ℝ �
   rw [e,pow_add,pow_add,div_mul_eq_mul_div,le_div_iff₀ (by positivity)]
   have l := pow_le_pow_left₀ (abs_nonneg x) h.le (d (i+N)-d N)
   calc
-    _ = (|c (i+N)|*|x|^d N*r^d N)*|x|^(d (i+N)-d N) := by ring
-    _ ≤ (|c (i+N)|*|x|^d N*r^d N)*r^(d (i+N)-d N) :=
+    _ = (|c (i+N)| * |x|^d N*r^d N)*|x|^(d (i+N)-d N) := by ring
+    _ ≤ (|c (i+N)| * |x|^d N*r^d N)*r^(d (i+N)-d N) :=
       mul_le_mul_of_nonneg_left l (by positivity)
     _ = _ := by ring
 
@@ -110,8 +115,8 @@ theorem p165_l69 (k : ℕ) :
       =O[𝓝 0] (fun x => x^(2*k+2)) := by
   simpa [monomial,div_mul_eq_mul_div,Nat.mul_add] using
     (tailBound (c := fun i => (-1:ℝ)^i/(2*i).factorial) (d := fun i => 2*i)
-      (F := cos) (by intro i j h; omega)
-      (fun x _ => by simpa [monomial,div_mul_eq_mul_div] using p165_l34 x) (k+1))
+      (F := cos) (by intro i j h; dsimp only; omega)
+      (fun x _ => by simpa [show monomial = (fun c d x n => c n * x ^ d n) from rfl,div_mul_eq_mul_div] using p165_l34 x) (k+1))
 
 -- 165:76-83 claim SineTruncation | Keep the next odd power in the error.
 theorem p165_l76 (k : ℕ) :
@@ -119,8 +124,8 @@ theorem p165_l76 (k : ℕ) :
       =O[𝓝 0] (fun x => x^(2*k+3)) := by
   simpa [monomial,div_mul_eq_mul_div,Nat.mul_add,add_assoc] using
     (tailBound (c := fun i => (-1:ℝ)^i/(2*i+1).factorial) (d := fun i => 2*i+1)
-      (F := sin) (by intro i j h; omega)
-      (fun x _ => by simpa [monomial,div_mul_eq_mul_div] using p165_l39 x) (k+1))
+      (F := sin) (by intro i j h; dsimp only; omega)
+      (fun x _ => by simpa [show monomial = (fun c d x n => c n * x ^ d n) from rfl,div_mul_eq_mul_div] using p165_l39 x) (k+1))
 
 -- 165:84-91 claim LogTruncation | The logarithm prefix with n terms stops at degree n.
 theorem p165_l84 (n : ℕ) :
@@ -128,8 +133,8 @@ theorem p165_l84 (n : ℕ) :
       =O[𝓝 0] (fun x => x^(n+1)) := by
   simpa [monomial,div_mul_eq_mul_div] using
     (tailBound (c := fun i => (-1:ℝ)^i/((i:ℝ)+1)) (d := fun i => i+1)
-      (F := fun x => log (1+x)) (by intro i j h; omega)
-      (fun x p => by simpa [monomial,div_mul_eq_mul_div] using p165_l45 x p) n)
+      (F := fun x => log (1+x)) (by intro i j h; dsimp only; omega)
+      (fun x p => by simpa [show monomial = (fun c d x n => c n * x ^ d n) from rfl,div_mul_eq_mul_div] using p165_l45 x p) n)
 
 -- 165:92-101 claim BinomialTruncation | Uniform remainder order for each fixed real exponent and degree.
 theorem p165_l92 (a : ℝ) (n : ℕ) :
@@ -138,7 +143,7 @@ theorem p165_l92 (a : ℝ) (n : ℕ) :
   simpa [monomial,div_mul_eq_mul_div] using
     (tailBound (c := fun i => falling a i/i.factorial) (d := id)
       (F := fun x => (1+x)^a) monotone_id
-      (fun x p => by simpa [monomial,div_mul_eq_mul_div] using p165_l51 a x p) (n+1))
+      (fun x p => by simpa [show monomial = (fun c d x n => c n * x ^ d n) from rfl,div_mul_eq_mul_div] using p165_l51 a x p) (n+1))
 
 -- 165:102-104 claim LowerRemainderOrder | Drop one or more positive powers at the cost of a little-oh estimate.
 theorem p165_l102 {f : ℝ → ℝ} {m n : ℕ} (k : m < n)
@@ -153,10 +158,10 @@ lemma cosSlope : Tendsto (fun x : ℝ => (cos x-1)/x^2) puncture (𝓝 (-1/2)) :
   have u := ((p165_l102 (m := 2) (by norm_num) (p165_l69 1)).tendsto_div_nhds_zero).mono_left
     (show puncture ≤ 𝓝 0 from nhdsWithin_le_nhds)
   have t := u.sub_const (1/2)
-  norm_num at t
-  apply t.congr'
+  convert t.congr' ?_ using 1
+  · congr 1 <;> norm_num
   filter_upwards [punctureNe] with x k
-  norm_num [Finset.sum_range_succ,Nat.factorial]; field_simp; ring
+  norm_num [Finset.sum_range_succ,Nat.factorial]; field_simp <;> ring
 
 -- 166:4-23 example CubicSineLimit | Subtract the linear term before dividing by the cube.
 theorem example_3_2_43 : Tendsto (fun x : ℝ => (x-sin x)/x^3) puncture (𝓝 (1/6)) := by
@@ -166,7 +171,7 @@ theorem example_3_2_43 : Tendsto (fun x : ℝ => (x-sin x)/x^3) puncture (𝓝 (
   rw [sub_zero] at t
   apply t.congr'
   filter_upwards [punctureNe] with x k
-  norm_num [Finset.sum_range_succ,Nat.factorial]; field_simp; ring
+  norm_num [Finset.sum_range_succ,Nat.factorial]; field_simp <;> ring
 
 def seventhIncrement (t : ℝ) := (1-t)/(1+t^3)
 
@@ -174,14 +179,15 @@ def seventhIncrement (t : ℝ) := (1-t)/(1+t^3)
 theorem example_3_2_44 :
     Tendsto (fun x : ℝ => x^2*(((x^3+x)/(1+x^3))^(1/7:ℝ)-cos (1/x))) infinityBase (𝓝 (9/14)) := by
   have e : Tendsto seventhIncrement puncture (𝓝 1) := by
-    simpa [seventhIncrement] using ((tendsto_const_nhds (x := (1:ℝ))).sub punctureId).div
+    change Tendsto (fun x : ℝ => (1-x)/(1+x^3)) puncture (𝓝 1)
+    simpa [Pi.div_def, Pi.sub_def] using ((tendsto_const_nhds (x := (1:ℝ))).sub punctureId).div
       ((punctureId.pow 3).const_add 1) (by norm_num)
   have k : Tendsto (fun t => t^2*seventhIncrement t) puncture puncture :=
     tendsto_nhdsWithin_iff.mpr ⟨by simpa using (punctureId.pow 2).mul e,
       (punctureNe.and (e.eventually (eventually_ne_nhds one_ne_zero))).mono fun _ h =>
         mul_ne_zero (pow_ne_zero 2 h.1) h.2⟩
   have r := ((((example_3_2_40 (1/7)).1.comp k).mul e).sub cosSlope).comp farInv
-  norm_num at r
+  rw [show (1/7:ℝ)*1-(-1/2) = 9/14 by norm_num] at r
   apply r.congr'
   filter_upwards [farNe,farInv.eventually (e.eventually (eventually_ne_nhds one_ne_zero)),
     infinityTest.mpr ⟨1,fun x h => h⟩] with x h v p
@@ -194,10 +200,10 @@ theorem example_3_2_44 :
     exact mul_ne_zero l (by nlinarith [sq_nonneg (x-1/2)])
   have w : (x^3+x)/(1+x^3) = 1+(1/x)^2*seventhIncrement (1/x) := by
     unfold seventhIncrement
-    have j : 1+(1/x)^3 ≠ 0 := by rw [div_pow]; field_simp; linarith
-    field_simp; ring
+    rw [show 1+(1/x)^3 = (1+x^3)/x^3 by field_simp <;> ring, div_div_eq_mul_div]
+    field_simp [d] <;> ring
   simp only [Function.comp_apply,w]
-  field_simp; ring
+  field_simp <;> ring
 
 -- 166:132-197 example SecondEulerLimit | A second-order logarithm expansion gives the limiting exponent minus one half.
 theorem example_3_2_45 :
@@ -205,8 +211,8 @@ theorem example_3_2_45 :
   have u := ((p165_l102 (m := 2) (by norm_num) (p165_l84 2)).tendsto_div_nhds_zero).comp
     (tendsto_nhdsWithin_iff.mp farInv).1
   have t := (u.sub_const (1/2)).rexp
-  norm_num at t
-  apply t.congr'
+  convert t.congr' ?_ using 1
+  · congr 1 <;> norm_num
   filter_upwards [farNe,farInv.eventually (punctureId.eventually
     (eventually_gt_nhds (show (-1:ℝ) < 0 by norm_num)))] with x h k
   have p : 0 < 1+1/x := by change -1 < 1/x at k; linarith
@@ -214,7 +220,7 @@ theorem example_3_2_45 :
     (by positivity) (by positivity),Real.log_div one_ne_zero (exp_pos _).ne',Real.log_rpow p,
     log_exp,log_one]
   congr 1
-  norm_num [Function.comp_def,Finset.sum_range_succ]; field_simp; ring
+  norm_num [Function.comp_def,Finset.sum_range_succ]; field_simp <;> ring
 
 abbrev ExponentialSeries := @p165_l29
 abbrev CosineSeries := @p165_l34

@@ -49,7 +49,8 @@ theorem corollary_5_2_3 (u v a b h : ℝ) :
     let D := definition_5_1_02
     D (u+v) h = D u h + D v h ∧ D (u*b+a*v) h = b*D u h + a*D v h ∧
     (b ≠ 0 → D ((u*b-a*v)/b^2) h = (b*D u h-a*D v h)/b^2) := by
-  simp [definition_5_1_02]; constructor <;> intros <;> try constructor <;> intros <;> ring
+  dsimp [definition_5_1_02]
+  refine ⟨by ring, by ring, fun _ => by ring⟩
 
 -- 213:49-214:34 example AffineVelocity | (5.26–28) Each affine coordinate row transforms velocities by its linear part alone.
 theorem example_5_2_1 (a b c : ℝ) (h : HasDerivAt f u x) (k : HasDerivAt g v x) :
@@ -62,8 +63,9 @@ theorem example_5_2_2 (h : cos x ≠ 0) : HasDerivAt tan (1/cos x^2) x := hasDer
 -- 214:56-76 example CotangentRate | Cotangent on its full punctured domain.
 theorem example_5_2_3 (h : sin x ≠ 0) :
     HasDerivAt Chapter04.cotangent (-(1/sin x^2)) x := by
-  simpa [Chapter04.cotangent,cos_pi_div_two_sub] using
-    (hasDerivAt_tan (by simpa using h : cos (π/2-x) ≠ 0)).comp x ((hasDerivAt_id' x).const_sub (π/2))
+  change HasDerivAt (tan ∘ fun z => π/2-z) _ x
+  simpa [cos_pi_div_two_sub] using
+    (hasDerivAt_tan (by simpa [cos_pi_div_two_sub] using h : cos (π/2-x) ≠ 0)).comp x ((hasDerivAt_id' x).const_sub (π/2))
 
 -- 214:77-215:7 example PolynomialRate | Differentiate monomials coefficientwise, including the constant term.
 theorem example_5_2_4 (n : ℕ) (c : ℕ → ℝ) (x : ℝ) :
@@ -109,14 +111,14 @@ theorem example_5_2_6 (a : HasDerivAt f u x) (p : f x ≠ 0) :
 
 -- 217:24-39 example ErrorTransfer | First-order absolute error and the relative error multiplier.
 theorem example_5_2_7 (a : HasDerivAt f u x) (p : f x ≠ 0) (h : ℝ) :
-    |u*h| / |f x| = |u/f x|*|h| ∧
+    |u*h| / |f x| = |u/f x| * |h| ∧
     Asymptotics.IsLittleO (𝓝 0) (fun z => p198_l12 f x z - z*u) (fun z => z) :=
   ⟨by rw [abs_mul,abs_div]; ring,hasDerivAt_iff_isLittleO_nhds_zero.mp a⟩
 
 -- 217:40-55 claim SlideRule | Equal logarithmic steps yield equal relative changes, with linear coefficient one.
 theorem p217_l40 (x h : ℝ) : (exp (x+h)-exp x)/exp x = exp h-1 ∧
     HasDerivAt (fun h => exp h-1) 1 0 :=
-  ⟨by rw [exp_add]; field_simp [exp_ne_zero]; ring,by simpa using (hasDerivAt_exp 0).sub_const 1⟩
+  ⟨by rw [exp_add]; field_simp [exp_ne_zero] <;> ring,by simpa using (hasDerivAt_exp 0).sub_const 1⟩
 
 -- 218:4-16 example VariablePower | Differentiate simultaneously in positive base and exponent.
 theorem example_5_2_8 (a : HasDerivAt f u x) (b : HasDerivAt g v x) (p : 0 < f x) :

@@ -63,8 +63,7 @@ theorem p117_l10 (m : ℕ) (p : 0 < m) :
 
 theorem example_3_1_5 : Lim (fun k => 1 - 1/(k:ℝ)) 1 ∧
     ∀ e : ℝ, 0 < e → ∀ k : ℕ, 1/e < k → |1 - 1/(k:ℝ) - 1| < e := by
-  refine ⟨by simpa using (tendsto_const_nhds (x := (1:ℝ))).sub
-    (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)),?_⟩
+  refine ⟨by simpa using (tendsto_const_nhds (x := (1:ℝ))).sub (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)),?_⟩
   intro e p k h
   have hk : (0:ℝ) < k := lt_trans (by positivity) h
   rw [sub_right_comm, sub_self, zero_sub, abs_neg, abs_of_pos (by positivity)]
@@ -126,7 +125,7 @@ theorem p118_l20_corrected (h : Mod a x N) (k : Mod b y M) :
   calc
     _ = |(a i-x)*b i+(b i-y)*x| := by congr 1; ring
     _ ≤ _ := abs_add_le _ _
-    _ ≤ |a i-x|*(1+|y|)+|b i-y|*(1+|x|) := by
+    _ ≤ |a i-x| * (1+|y|)+|b i-y| * (1+|x|) := by
       rw [abs_mul,abs_mul]; gcongr; linarith
     _ ≤ e := by linarith [(le_div_iff₀ (by positivity : 0 < 1+|y|)).mp u,
       (le_div_iff₀ (by positivity : 0 < 1+|x|)).mp (v.trans (min_le_right _ _))]

@@ -83,8 +83,7 @@ def p191_l33 {R : Type} [CommRing R] (I : AddSubgroup R) (h : ∀ r : R, ∀ x �
 theorem exercise_4_2_14_d (a : ℝ) : ∃ I : Ideal (exercise_4_2_14_c a), I ≠ ⊤ ∧
     ∀ u : exercise_4_2_14_c a, u ∈ I ↔ u.val.value = 0 := by
   let φ : exercise_4_2_14_c a →+* ℝ := Germ.valueRingHom.comp (exercise_4_2_14_c a).subtype
-  refine ⟨RingHom.ker φ,Ideal.ne_top_iff_one.mpr ?_,fun _ => Iff.rfl⟩
-  simp [RingHom.mem_ker]
+  exact ⟨RingHom.ker φ,RingHom.ker_ne_top φ,fun _ => Iff.rfl⟩
 
 -- 191:36-37 definition MaximalIdeal | Maximality means being a coatom in the ideal lattice.
 abbrev p191_l36 := @Ideal.isMaximal_def

@@ -69,7 +69,8 @@ theorem exercise_3_6_6 (h : definition_3_6_1 x) (g : Lim (x*y) L) : Lim y 0 := b
   rw [mul_zero] at s
   apply s.congr'
   filter_upwards [q] with n hn
-  simp [mul_right_comm,hn]
+  change x n * y n * (x n)⁻¹ = y n
+  field_simp
 -- 100:49-50 SmallRatioEscape
 theorem exercise_3_6_7_a (_ : ∀ n ≥ 1, 0 < x n) (q : ∀ n ≥ 1, 0 < y n)
     (t : Lim (fun n => x n/y n) 0) (h : Tendsto x atTop atTop) : Tendsto y atTop atTop := by

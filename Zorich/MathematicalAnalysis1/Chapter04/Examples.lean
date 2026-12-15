@@ -84,14 +84,14 @@ theorem p175_l11 (ha : a ∈ E) : definition_4_1_4 f E a ↔
   rw [definition_4_1_4,and_iff_right ha,definition_4_1_1 ha]
   simp only [image_subset_iff,subset_def,mem_preimage]
   push Not
-  rfl
+  simp only [exists_mem_image]
 
 -- 175:32-39 claim FailedTolerance | In the negation the output inequality is weak.
 theorem p175_l32 (ha : a ∈ E) : definition_4_1_4 f E a ↔
     ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → ∃ x ∈ E, |x-a| < δ ∧ ε ≤ |f x-f a| := by
   rw [definition_4_1_4,and_iff_right ha,p171_l46 ha]
   push Not
-  rfl
+  simp only [exists_mem_image]
 
 -- 175:41-43 example LocallyConstantSign | Away from zero the sign is locally constant.
 theorem example_4_1_8 (ha : a ≠ 0) :

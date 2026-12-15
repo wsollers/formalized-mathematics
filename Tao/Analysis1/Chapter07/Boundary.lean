@@ -34,6 +34,7 @@ theorem proposition_7_5_4 :
     Approaches (fun i => ((i:ℝ)+1)^(((i:ℝ)+1)⁻¹)) 1 := by
   have p (i : ℕ) : 0 < Chapter06.count i := by unfold Chapter06.count; positivity
   have t := p197_l25 1 p p197_l26
+  unfold LabelledRoots theorem_7_5_1_roots rootTail dropTerms at t
   simpa [LabelledRoots,theorem_7_5_1_roots,rootTail,dropTerms,Chapter06.count,
     fun i : ℕ => abs_of_pos (by positivity : 0 < (i:ℝ)+1)] using t
 abbrev NaturalSelfRootLimit := proposition_7_5_4

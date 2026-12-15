@@ -22,11 +22,11 @@ theorem nodeRoot {d i : ℕ} (hi : i ∈ range d) :
 
 theorem largeApproximation (d B : ℕ) (A : ℝ) :
     ∃ (p : ℕ) (n : ℤ) (g : ℤ[X]) (δ : ℝ), B < p ∧ p.Prime ∧ ¬ (p:ℤ) ∣ n ∧ A*δ < 1 ∧
-      ∀ i ∈ range d, |(n:ℝ)*Real.exp 1^(i+1)-(p:ℝ)*(g.eval (i+1):ℝ)| ≤ δ := by
+      ∀ i ∈ range d, |(n:ℝ)*Real.exp 1^(i+1)-(p:ℝ)*((g.eval ((i:ℤ)+1) : ℤ):ℝ)| ≤ δ := by
   obtain ⟨c,h⟩ := LindemannWeierstrass.exp_polynomial_approx _ (nodeNonzero d)
   have t : Lim (fun k => A*(c^k/(Nat.factorial (k-1):ℝ))) 0 := by
     apply (theorem_3_1_9 1).mp
-    have u := (tendsto_pow_div_factorial_atTop c).const_mul (A*c)
+    have u := (FloorSemiring.tendsto_pow_div_factorial_atTop c).const_mul (A*c)
     rw [mul_zero] at u
     apply u.congr'
     filter_upwards with k
@@ -41,7 +41,7 @@ theorem largeApproximation (d B : ℕ) (A : ℝ) :
     rw [Complex.ofReal_pow,Complex.ofReal_exp,Complex.ofReal_one,← Complex.exp_nat_mul]
     simp
   rw [w] at e
-  have m : ‖(((n:ℝ)*Real.exp 1^(i+1)-(p:ℝ)*(g.eval (i+1):ℝ):ℝ):ℂ)‖ ≤
+  have m : ‖(((n:ℝ)*Real.exp 1^(i+1)-(p:ℝ)*((g.eval ((i:ℤ)+1) : ℤ):ℝ):ℝ):ℂ)‖ ≤
       c^p/(Nat.factorial (p-1):ℝ) := by simpa using e
   rwa [Complex.norm_real,Real.norm_eq_abs] at m
 
@@ -54,21 +54,21 @@ theorem p085_l07 : Transcendental ℤ (Real.exp 1) := by
   let D := range q.natDegree
   let A : ℝ := ∑ i ∈ D, |(a i:ℝ)|
   obtain ⟨p,n,g,δ,b,hp,hn,k,w⟩ := largeApproximation q.natDegree (q.coeff 0).natAbs A
-  let T := ∑ i ∈ D, a i*g.eval (i+1)
+  let T := ∑ i ∈ D, a i*g.eval ((i:ℤ)+1)
   let z := n*q.coeff 0 + (p:ℤ)*T
   have u : z ≠ 0 := by
     intro hz
     have v : (p:ℤ) ∣ n*q.coeff 0 := ⟨-T,by unfold z at hz; linarith⟩
     have l := ((Nat.prime_iff_prime_int.mp hp).dvd_or_dvd v).resolve_left hn
     exact b.not_ge (Nat.le_of_dvd (Int.natAbs_pos.mpr hq) (Int.natCast_dvd.mp l))
-  let R := fun i : ℕ => (n:ℝ)*Real.exp 1^(i+1)-(p:ℝ)*(g.eval (i+1):ℝ)
+  let R := fun i : ℕ => (n:ℝ)*Real.exp 1^(i+1)-(p:ℝ)*((g.eval ((i:ℤ)+1) : ℤ):ℝ)
   have v : (∑ i ∈ D, (a i:ℝ)*Real.exp 1^(i+1)) = -(q.coeff 0:ℝ) := by
     rw [aeval_eq_sum_range,sum_range_succ'] at e
     simp only [zsmul_eq_mul,pow_zero,mul_one] at e
     exact eq_neg_of_add_eq_zero_left e
   have j : (∑ i ∈ D, (a i:ℝ)*R i) = -(z:ℝ) := by
     calc
-      _ = ∑ i ∈ D, ((n:ℝ)*((a i:ℝ)*Real.exp 1^(i+1))-(p:ℝ)*((a i:ℝ)*(g.eval (i+1):ℝ))) :=
+      _ = ∑ i ∈ D, ((n:ℝ)*((a i:ℝ)*Real.exp 1^(i+1))-(p:ℝ)*((a i:ℝ)*((g.eval ((i:ℤ)+1) : ℤ):ℝ))) :=
         sum_congr rfl fun i _ => by unfold R; ring
       _ = _ := by
         rw [sum_sub_distrib,← mul_sum,← mul_sum,v]
@@ -82,7 +82,7 @@ theorem p085_l07 : Transcendental ℤ (Real.exp 1) := by
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left (w i hi) (abs_nonneg _)
   have : |z| < (1:ℤ) := by exact_mod_cast t
-  omega
+  exact u (abs_eq_zero.mp (le_antisymm (by omega) (abs_nonneg z)))
 
 abbrev EulerTranscendental := @p085_l07
 

@@ -9,9 +9,9 @@ theorem reciprocalStep {a b : ℝ} (p : 2 ≤ a) (q : 2 ≤ b) :
     |1/a-1/b| ≤ 1/4*|a-b| := by
   have ha : 0 < a := by linarith
   have hb : 0 < b := by linarith
-  rw [show 1/a-1/b = (b-a)/(a*b) by field_simp; ring,abs_div,abs_of_pos (mul_pos ha hb),abs_sub_comm]
+  rw [show 1/a-1/b = (b-a)/(a*b) by field_simp,abs_div,abs_of_pos (mul_pos ha hb),abs_sub_comm]
   rw [div_le_iff₀ (by positivity)]
-  nlinarith [mul_le_mul_of_nonneg_right (show 4 ≤ a*b by nlinarith) (abs_nonneg (b-a))]
+  nlinarith [mul_le_mul_of_nonneg_right (show 4 ≤ a*b by nlinarith) (abs_nonneg (a-b))]
 
 -- 98:63-64 InverseTranslate
 theorem exercise_3_5_12 (p : 0 < x 1) (s : ∀ n ≥ 1, x (n+1) = (2+x n)⁻¹) :
@@ -56,7 +56,7 @@ theorem cubicLimit {q c a : ℝ} (hq : 3 < q) (hc : 0 < c) (e : c+1 < q) (p : a 
   have s (n) (hn : 1 ≤ n) : u (n+1) = (u n^3+c)/q := orbitStep _ _ hn
   have k {b : ℝ} (h : b ∈ Icc (0:ℝ) 1) : (b^3+c)/q ∈ Ioo (0:ℝ) 1 := by
     rcases h with ⟨w,v⟩
-    exact ⟨by positivity,(div_lt_iff₀ z).mpr (by linarith [pow_le_one₀ w v 3])⟩
+    exact ⟨by positivity,(div_lt_iff₀ z).mpr (by linarith [pow_le_one₀ (n := 3) w v])⟩
   have t := preserve (x := u) (P := fun y => y ∈ Ioo (0:ℝ) 1) p
     (by intro n hn w; rw [s n hn]; exact k ⟨w.1.le,w.2.le⟩)
   have h : definition_3_5_7 u (3/q) := by

@@ -197,7 +197,8 @@ theorem p085_l04 :
     intro i; rw [norm_norm,Real.norm_eq_abs]
     have u : |goldDigit P (i+1)*dyad (i+1)| ≤ dyad i :=
       (increment P _).trans (by rw [dyadStep]; linarith [dyadPos i])
-    unfold dyad at u; exact_mod_cast u
+    rw [← Rat.cast_abs]
+    exact (Rat.cast_le.mpr u).trans_eq (by norm_num [dyad])
   rw [hasSum_iff_tendsto_nat_of_summable_norm h,← tendsto_add_atTop_iff_nat 1,tendsto_iff_dist_tendsto_zero]
   refine squeeze_zero (fun _ => dist_nonneg) ?_
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num))

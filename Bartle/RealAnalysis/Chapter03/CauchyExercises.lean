@@ -15,7 +15,8 @@ theorem exercise_3_5_2_a : CauchySeq (fun n : ℕ => ((n:ℝ)+1)/n) := by
   intro ε he
   obtain ⟨k,hk⟩ := exists_nat_gt (1/ε)
   have p (n : ℕ) (hn : k+1 ≤ n) : (1:ℝ) < ((n:ℝ)+1)/n ∧ ((n:ℝ)+1)/n < 1+ε := by
-    have e := (div_lt_iff₀ he).mp (hk.trans_le (by exact_mod_cast (show k ≤ n by omega)))
+    have hnpos : 0 < (n:ℝ) := Nat.cast_pos.mpr (by omega)
+    have e := (div_lt_iff₀ he).mp (hk.trans_le (Nat.cast_le.mpr (show k ≤ n by omega) : (k:ℝ) ≤ n))
     rw [lt_div_iff₀ (by positivity),div_lt_iff₀ (by positivity)]
     constructor <;> linarith
   exact ⟨k+1,fun m hm n hn => abs_lt.mpr (by constructor <;> linarith [p m hm,p n hn])⟩
@@ -125,6 +126,7 @@ theorem exercise_3_5_7 (h : CauchySeq x) (g : ∀ n ≥ 1, ∃ a : ℤ, x n = a)
   have s := t n (by omega) (k+1) (by omega)
   rw [q,p] at s
   have r : |b-a| < (1:ℤ) := by exact_mod_cast s
+  have rr := abs_lt.mp r
   rw [q,show b = a by omega]
 -- 98:49-49 IncreasingCauchyDirect
 theorem exercise_3_5_8 (m : definition_3_3_1_a x) (g : definition_3_2_1 x) : CauchySeq x := by
@@ -132,7 +134,7 @@ theorem exercise_3_5_8 (m : definition_3_3_1_a x) (g : definition_3_2_1 x) : Cau
   have b : BddAbove (x '' Ici 1) := ⟨M,by rintro _ ⟨n,hn,rfl⟩; exact (abs_le.mp (k n hn)).2⟩
   apply definition_3_5_1.mpr
   intro ε he
-  obtain ⟨_,⟨j,hj,rfl⟩,t⟩ := exists_lt_of_lt_csSup (show (x '' Ici 1).Nonempty from ⟨_,1,le_rfl,rfl⟩)
+  obtain ⟨_,⟨j,hj,rfl⟩,t⟩ := exists_lt_of_lt_csSup (show (x '' Ici 1).Nonempty from ⟨_,1,Set.mem_Ici.mpr le_rfl,rfl⟩)
     (sub_lt_self _ he)
   have l (i) (hi : j ≤ i) := And.intro (m hj (le_trans hj hi) hi) (le_csSup b ⟨i,le_trans hj hi,rfl⟩)
   exact ⟨j,fun i hi n hn => abs_lt.mpr (by constructor <;> linarith [l i hi,l n hn])⟩

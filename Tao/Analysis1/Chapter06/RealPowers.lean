@@ -72,7 +72,7 @@ abbrev StrictEstimateOnSteadyTail := p170_l24_witness
 -- 170:16-19 For positive rational unit exponents use the root limit to choose a sufficiently fine step.
 theorem p170_l16 (x : ℝ) (hx : 0 < x) : Approaches (raised x hx qMesh) 1 := by
   have e : raised x hx qMesh = roots x hx :=
-    funext fun i => UnitFractionRoot _ _ _ (Nat.succ_pos i)
+    funext fun i => UnitFractionRoot x hx _ (Nat.succ_pos i)
   rw [e]
   exact RootLimit x hx
 abbrev UnitExponentLimit := p170_l16
@@ -124,7 +124,7 @@ theorem lemma_6_7_1_below (x : ℝ) (hx : 0 < x) (h : x < 1) (q : StreamQ) (α :
     (t : Approaches (embedded q) α) : RealCauchy (raised x hx q) := by
   rw [reflectExponent]
   exact PowersCauchyAbove _ _ ((one_lt_inv₀ hx).mpr h) _ (-α)
-    (by simpa [embedded] using Tendsto.neg t)
+    (by unfold embedded; simpa [embedded] using Tendsto.neg t)
 abbrev PowersCauchyBelow := lemma_6_7_1_below
 
 -- 169:35-40 Completeness supplies a limit for rational powers along any converging rational exponents.
@@ -132,7 +132,7 @@ theorem lemma_6_7_1_exists (x : ℝ) (hx : 0 < x) (q : StreamQ) (α : ℝ)
     (t : Approaches (embedded q) α) : Converges (raised x hx q) := by
   rcases lt_trichotomy x 1 with h|rfl|h
   · exact (RealCompleteness _).mp (PowersCauchyBelow _ _ h _ _ t)
-  · exact ⟨1,by simpa [raised,OneToRational] using ConstantLimit 1⟩
+  · exact ⟨1,by unfold raised; simpa [OneToRational] using ConstantLimit 1⟩
   · exact (RealCompleteness _).mp (PowersCauchyAbove _ _ h _ _ t)
 abbrev PowerLimitExists := lemma_6_7_1_exists
 
@@ -141,7 +141,7 @@ theorem p170_l49 (x : ℝ) (hx : 0 < x) (e : ℝ) (p : 0 < e) :
     ∃ K, ∀ i ≥ K, |RationalPower x hx (qMesh i)-1| ≤ e ∧
       |RationalPower x hx (-qMesh i)-1| ≤ e := by
   have t := UnitExponentLimit x hx
-  have v := theorem_6_1_19_e t one_ne_zero (fun i => (RationalPowerPositive _ _ _).ne')
+  have v := theorem_6_1_19_e t one_ne_zero (fun i => (RationalPowerPositive x hx (qMesh i)).ne')
   rw [inv_one] at v
   obtain ⟨N,H⟩ := (WeakLimitCriterion _ _).mp t _ p
   obtain ⟨M,U⟩ := (WeakLimitCriterion _ _).mp v _ p
@@ -182,7 +182,7 @@ theorem p170_l33 (x : ℝ) (hx : 0 < x) (q r : StreamQ) (α : ℝ)
     (t : Approaches (embedded q) α) (u : Approaches (embedded r) α) :
     Approaches (embedded (fun i => q i-r i)) 0 ∧ Approaches (raised x hx (fun i => q i-r i)) 1 := by
   have h : Approaches (embedded (fun i => q i-r i)) 0 := by
-    simpa [embedded] using theorem_6_1_19_d t u
+    unfold embedded; simpa [embedded] using theorem_6_1_19_d t u
   exact ⟨h,VanishingExponents x hx _ h⟩
 abbrev ExponentDifferenceLimit := p170_l33
 
@@ -230,7 +230,8 @@ abbrev RationalPowerAgreement := p171_l20
 theorem definition_6_7_2_rpow (x : ℝ) (hx : 0 < x) (α : ℝ) : RealPower x hx α = x^α := by
   obtain ⟨q,hq⟩ := RationalApproximants α
   have k := RealPowerByAnyStream _ hx _ q hq
-  simp only [raised,RationalPowerBridge] at k
+  unfold raised at k
+  simp only [RationalPowerBridge] at k
   exact tendsto_nhds_unique k (Tendsto.rpow (ConstantLimit x) hq (.inl hx.ne'))
 abbrev AnalyticPowerBridge := definition_6_7_2_rpow
 
@@ -240,8 +241,9 @@ theorem proposition_6_7_3_b_add (x : ℝ) (hx : 0 < x) (q r : ℝ) :
   obtain ⟨a,h⟩ := RationalApproximants q
   obtain ⟨b,k⟩ := RationalApproximants r
   have t := RealPowerByAnyStream x hx (q+r) (fun i => a i+b i)
-    (by simpa [embedded] using theorem_6_1_19_a h k)
-  simp only [raised,AddRationalExponents] at t
+    (by unfold embedded; simpa [embedded] using theorem_6_1_19_a h k)
+  unfold raised at t
+  simp only [AddRationalExponents] at t
   exact tendsto_nhds_unique t (theorem_6_1_19_b (RealPowerByAnyStream _ hx _ _ h)
     (RealPowerByAnyStream _ hx _ _ k))
 abbrev AddRealExponents := proposition_6_7_3_b_add

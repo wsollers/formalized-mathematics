@@ -127,7 +127,7 @@ lemma betaFacts : beta^2 = beta+1 ∧ |beta| < 1 := by
 theorem exercise_3_1_15_a_counterexample :
     fibRule (fun n => beta^n) 1 ∧ (beta^0 ≠ 0) ∧ CauchySeq (fun n => beta^n) := by
   refine ⟨fun n => ?_,by simp,(tendsto_pow_atTop_nhds_zero_of_abs_lt_one betaFacts.2).cauchySeq⟩
-  rw [pow_add,betaFacts.1,pow_succ]; ring
+  dsimp only; rw [pow_add,betaFacts.1,pow_succ]; ring
 
 theorem exercise_3_1_15_a_corrected (h : fibRule a 1) :
     CauchySeq a ↔ a 1 = beta*a 0 := by
@@ -148,7 +148,7 @@ theorem exercise_3_1_15_a_corrected (h : fibRule a 1) :
     rw [r,abs_mul,abs_of_pos (by linarith : 0 < 1-beta)]
   · intro t
     have k : fibRule (fun n => a 0 * beta^n) 1 := by
-      intro n; rw [pow_add,betaFacts.1,pow_succ]; ring
+      intro n; dsimp only; rw [pow_add,betaFacts.1,pow_succ]; ring
     have eq := fibUnique h k (by simp) (by simp [t,mul_comm])
     exact (((tendsto_pow_atTop_nhds_zero_of_abs_lt_one betaFacts.2).const_mul
       (a 0)).congr (congrFun eq.symm)).cauchySeq
@@ -159,7 +159,7 @@ theorem exercise_3_1_15_b (h : fibRule a (1/2)) :
   let L := (a 0+2*a 1)/3
   let C := 2*(a 0-a 1)/3
   have k : fibRule (fun n => L+C*(-1/2)^n) (1/2) := by
-    intro n; rw [pow_add,pow_succ]; ring
+    intro n; dsimp only; rw [pow_add,pow_succ]; ring
   have eq := fibUnique h k (by unfold L C; ring) (by unfold L C; ring)
   have t : Lim a L := by
     have u := ((tendsto_pow_atTop_nhds_zero_of_abs_lt_one
@@ -187,7 +187,7 @@ theorem exercise_3_1_15_d {p : ℕ} (q : 0 < p) (v : Fin p → ℝ) (t : ∀ i, 
       (fun i _ => pow_nonneg (t i).le n) (mem_univ j)
     have w : 1/(p:ℝ)*v j^n ≤ (∑ i, v i^n)/p := by
       rw [one_div,inv_mul_eq_div]; gcongr
-    simpa [Real.mul_rpow (by positivity : (0:ℝ) ≤ 1/p) (pow_nonneg (t j).le n),
+    simpa only [Real.mul_rpow (by positivity : (0:ℝ) ≤ 1/p) (pow_nonneg (t j).le n),
       Real.pow_rpow_inv_natCast (t j).le hn.ne'] using
       Real.rpow_le_rpow (by have := t j; positivity) w (by positivity : (0:ℝ) ≤ (n:ℝ)⁻¹)
   · filter_upwards [eventually_gt_atTop 0] with n hn

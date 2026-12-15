@@ -77,7 +77,7 @@ theorem p185_l23 (m : MonotoneOn f E) (i : a ∈ E) : ∃ l r, Profile f E a l r
       have t : E ∩ Iio a ∈ left E a := self_mem_nhdsWithin
       have k := theorem_3_2_6_upper t (fun x hx => mem_nhdsWithin_of_mem_nhds
         (le_mem_nhds hx.2)) (m.mono inter_subset_left)
-      exact ⟨_,k.2 ⟨_,u⟩,csSup_le ((nonempty_of_mem t).image f) u,
+      exact ⟨_,k.2 ⟨_,u⟩,csSup_le ((Filter.nonempty_of_mem t).image f) u,
         fun x j q => le_csSup ⟨_,u⟩ ⟨x,⟨j,q⟩,rfl⟩,fun _ => h⟩
     exact ⟨_,p176_l39 h _ _,le_rfl,fun x j k => m j i k.le,fun q => False.elim (lt_irrefl _ q)⟩
   obtain ⟨u,t,w,d,k⟩ := L
@@ -88,7 +88,7 @@ theorem p185_l23 (m : MonotoneOn f E) (i : a ∈ E) : ∃ l r, Profile f E a l r
     have s : E ∩ Ioi a ∈ right E a := self_mem_nhdsWithin
     have z := theorem_3_2_6_lower s (fun x hx => mem_nhdsWithin_of_mem_nhds
       (ge_mem_nhds hx.2)) (m.mono inter_subset_left)
-    exact ⟨u,_,i,t,z.2 ⟨_,v⟩,w,le_csInf ((nonempty_of_mem s).image f) v,d,
+    exact ⟨u,_,i,t,z.2 ⟨_,v⟩,w,le_csInf ((Filter.nonempty_of_mem s).image f) v,d,
       fun x j q => csInf_le ⟨_,v⟩ ⟨x,⟨j,q⟩,rfl⟩,k,fun _ => h⟩
   exact ⟨u,f a,i,t,p176_l39 h _ _,w,le_rfl,d,fun x j q => m i j q.le,k,
     fun q => False.elim (lt_irrefl _ q)⟩
@@ -118,7 +118,7 @@ theorem corollary_4_2_1 (k : Profile f E a l r) (n : definition_4_1_4 f E a) :
       have w := le_antisymm q k.hi
       apply n.2
       rw [← continuousWithinAt_sdiff_self,show E \ {a} = E ∩ Iio a ∪ E ∩ Ioi a by
-        ext x; simp only [mem_sdiff,mem_singleton_iff,mem_union,mem_inter_iff,mem_Iio,mem_Ioi]
+        ext x; simp only [Set.mem_sdiff,mem_singleton_iff,mem_union,mem_inter_iff,mem_Iio,mem_Ioi]
         grind [ne_iff_lt_or_gt],continuousWithinAt_union]
       have lt := k.ltend
       have rt := k.rtend
@@ -140,7 +140,7 @@ theorem p185_l55 (m : AntitoneOn f E) (n : definition_4_1_4 f E a) :
     ∃ l r, Tendsto f (left E a) (𝓝 l) ∧ Tendsto f (right E a) (𝓝 r) ∧
       f a ≤ l ∧ r ≤ f a ∧ (f a < l ∨ r < f a) ∧ Disjoint (holes r (f a) l) (f '' E) := by
   obtain ⟨l,r,k⟩ := p185_l23 (f := fun x => -f x) (fun _ i _ j p => neg_le_neg (m i j p)) n.1
-  have d := corollary_4_2_1 k ⟨n.1,fun h => n.2 (by simpa using h.neg)⟩
+  have d := corollary_4_2_1 k ⟨n.1,fun h => n.2 (by simpa [Pi.neg_def] using h.neg)⟩
   refine ⟨-l,-r,by simpa using k.ltend.neg,by simpa using k.rtend.neg,
     by linarith [k.lo],by linarith [k.hi],?_,?_⟩
   · rcases d.1 with p|p
@@ -189,11 +189,11 @@ lemma continuousOfFilled (m : MonotoneOn f E)
   obtain ⟨l,r,k⟩ := p185_l23 m i
   obtain ⟨p,d⟩ := corollary_4_2_1 k ⟨i,n⟩
   rcases p with ⟨u,w⟩|⟨u,w⟩
-  · obtain ⟨x,j,t⟩ := nonempty_of_mem (show E ∩ Iio a ∈ left E a from self_mem_nhdsWithin)
+  · obtain ⟨x,j,t⟩ := Filter.nonempty_of_mem (show E ∩ Iio a ∈ left E a from self_mem_nhdsWithin)
     obtain ⟨z,s,v⟩ := exists_between w
     exact Set.disjoint_left.mp d (.inl ⟨s,v⟩)
       (h x j a i ⟨(k.before _ j t).trans s.le,v.le⟩)
-  obtain ⟨x,j,t⟩ := nonempty_of_mem (show E ∩ Ioi a ∈ right E a from self_mem_nhdsWithin)
+  obtain ⟨x,j,t⟩ := Filter.nonempty_of_mem (show E ∩ Ioi a ∈ right E a from self_mem_nhdsWithin)
   obtain ⟨z,s,v⟩ := exists_between w
   exact Set.disjoint_left.mp d (.inr ⟨s,v⟩)
     (h a i x j ⟨s.le,v.le.trans (k.after _ j t)⟩)
@@ -208,7 +208,8 @@ lemma continuousOfIntervalImage (m : ordered f E) (k : OrdConnected (f '' E)) :
     obtain ⟨u,w,e⟩ := k.out (mem_image_of_mem f j) (mem_image_of_mem f i)
       (show -z ∈ Icc (f y) (f x) from ⟨by linarith [v.2],by linarith [v.1]⟩)
     exact ⟨u,w,by dsimp; linarith⟩
-  simpa using h.neg
+  intro x hx
+  simpa [Pi.neg_def] using (h x hx).neg
 
 -- 186:32-187:8 proposition MonotoneImageCriterion | The closed interval of endpoint values must be filled exactly.
 theorem proposition_4_2_4 (h : a ≤ b) (m : ordered f (Icc a b)) :

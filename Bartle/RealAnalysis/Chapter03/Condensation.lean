@@ -37,7 +37,7 @@ theorem psPositive (p : ∀ n ≥ 1, 0 ≤ x n) (n : ℕ) : 0 ≤ ps x n :=
   sum_nonneg fun i _ => p _ (by omega)
 
 theorem upperConverges (p : ∀ n ≥ 1, 0 ≤ x n) {M : ℝ} (t : ∀ n ≥ 1, ps x n ≤ M) :
-    ordered x := ⟨_,incLim (theorem_3_7_5 p).1.monotoneOn t⟩
+    ordered x := ⟨_,incLim ((theorem_3_7_5 p).1.monotoneOn _) t⟩
 
 -- 107:59-67 CauchyCondensation
 theorem exercise_3_7_12 (h : definition_3_3_1_b x) (p : ∀ n ≥ 1, 0 < x n) :
@@ -61,8 +61,8 @@ theorem exercise_3_7_12 (h : definition_3_3_1_b x) (p : ∀ n ≥ 1, 0 < x n) :
   have e := (exercise_3_7_12_bounds h p (n+1)).2
   rw [t] at e
   apply ((theorem_3_7_5 u).1 (show n ≤ 2^(n+1) by
-    exact (Nat.le_succ n).trans (Nat.lt_two_pow_self (n+1)).le)).trans
-  linarith [(abs_le.mp (g n hn)).2,h le_rfl (n+1).one_le_two_pow (n+1).one_le_two_pow]
+    exact (Nat.le_succ n).trans (show n+1 < 2^(n+1) from Nat.lt_two_pow_self).le)).trans
+  linarith [(abs_le.mp (g n hn)).2,h (Set.mem_Ici.mpr le_rfl) (n+1).one_le_two_pow (n+1).one_le_two_pow]
 
 def pTerm (p : ℝ) (n : ℕ) := 1/((n:ℝ)^p)
 def dyadicRatio (p : ℝ) := 1/(2:ℝ)^(p-1)
@@ -79,7 +79,7 @@ theorem p104_l12 (p : ℝ) : condensed (pTerm p) = fun n => dyadicRatio p^n := b
   simp only [condensed,pTerm,dyadicRatio,Nat.cast_pow,Nat.cast_ofNat,Real.rpow_sub_one (by norm_num : (2:ℝ) ≠ 0),
     ← Real.rpow_natCast_mul (by norm_num : (0:ℝ) ≤ 2),mul_comm (n:ℝ) p,
     Real.rpow_mul_natCast (by norm_num : (0:ℝ) ≤ 2)]
-  rw [div_pow,div_pow]; ring
+  rw [div_pow,div_pow]; simp [div_eq_mul_inv, mul_comm]
 -- 107:68-70 CondensedPowerCriterion
 theorem exercise_3_7_13 (hp : 0 < p) : ordered (pTerm p) ↔ 1 < p := by
   rw [exercise_3_7_12 (powerDecreases hp) (powerPositive p),p104_l12,
@@ -95,7 +95,10 @@ theorem example_3_7_6_d (hp : 1 < p) : ordered (pTerm p) :=
   (exercise_3_7_13 (zero_lt_one.trans hp)).mpr hp
 -- 103:52-104:4 ReciprocalSquareSeries
 theorem example_3_7_6_c : ordered (fun n => 1/(n:ℝ)^2) := by
-  simpa only [ordered,p101_l36,p066_l31,ps,definition_3_7_1,Nat.cast_add,Nat.cast_one] using exercise_3_3_12.2.2.2
+  obtain ⟨a,ha⟩ := exercise_3_3_12.2.2.2
+  refine ⟨a, ?_⟩
+  change Lim (fun n => ∑ i ∈ range n, 1/((i+1:ℕ):ℝ)^2) a
+  simpa only [Nat.cast_add,Nat.cast_one] using ha
 
 -- 103:63-104:4 FirstPowerBlockEquality
 theorem p103_l63_counterexample (p : ℝ) : ps (pTerm p) (2^1-1) = ∑ i ∈ range 1, dyadicRatio p^i := by
@@ -114,17 +117,17 @@ theorem p103_l63_corrected (hp : 1 < p) (j : ℕ) (hj : 1 ≤ j) :
   rw [p104_l12,show ps (pTerm p) (2^j) = ps (pTerm p) (2^j-1)+pTerm p (2^j) by
     simpa [Nat.sub_add_cancel j.one_le_two_pow] using (p101_l26 (pTerm p)).2 (2^j-1)] at w
   have m := (theorem_3_7_5 (x := pTerm p) (fun _ hn => (powerPositive p _ hn).le)).1
-  have e := Nat.lt_two_pow_self j
-  refine ⟨a,b,(powerPositive p 1 le_rfl).trans_le (by rw [← (p101_l26 _).1]; exact m (by omega)),
+  have e : j < 2^j := Nat.lt_two_pow_self
+  refine ⟨a,b,(powerPositive p 1 le_rfl).trans_le (by rw [← (p101_l26 (pTerm p)).1]; exact m (by omega)),
     le_of_add_le_add_right w,(lt_div_iff₀ (by linarith)).mpr ?_⟩
   linarith [geom_sum_mul r j,pow_pos a j]
 -- 104:34-49 PowerSeriesAtMostOne
 theorem example_3_7_6_e (hp : 0 < p) (hq : p ≤ 1) :
-    (∀ n ≥ 1, 1/(n:ℝ) ≤ pTerm p n) ∧ divergent (pTerm p) ∧ ¬ definition_3_2_1 (ps (pTerm p)) := by
+    (∀ n : ℕ, 1 ≤ n → 1/(n:ℝ) ≤ pTerm p n) ∧ divergent (pTerm p) ∧ ¬ definition_3_2_1 (ps (pTerm p)) := by
   have d := mt (exercise_3_7_13 hp).mp hq.not_gt
   refine ⟨fun n hn => ?_,d,mt (theorem_3_7_5 (x := pTerm p) (fun _ hn =>
     (powerPositive p _ hn).le)).2.1.mpr d⟩
-  exact one_div_le_one_div_of_le (by positivity) ((Real.rpow_le_rpow_of_exponent_le
+  exact one_div_le_one_div_of_le (Real.rpow_pos_of_pos (Nat.cast_pos.mpr hn) _) ((Real.rpow_le_rpow_of_exponent_le
     (by exact_mod_cast hn : (1:ℝ) ≤ n) hq).trans_eq (Real.rpow_one _))
 
 abbrev DyadicGrouping := @exercise_3_7_12_bounds

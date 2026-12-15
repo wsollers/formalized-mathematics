@@ -52,7 +52,7 @@ theorem offPoint {b : ℝ} (h : c ≠ b) : Accum {b}ᶜ c := by
 theorem exercise_4_1_9_b : Has {(-1)}ᶜ 1 (fun x => x/(1+x)) (1/2) := by
   apply (theorem_4_1_8 (offPoint (by norm_num : (1:ℝ) ≠ -1))).mpr
   intro u hu
-  simpa [Function.comp_def,one_add_one_eq_two] using hu.1.div (hu.1.const_add 1) (by norm_num)
+  simpa [Lim,Function.comp_def,Pi.div_def,one_add_one_eq_two] using hu.1.div (hu.1.const_add 1) (by norm_num)
 
 theorem hint_4_1_9_c (h : x ≠ 0) : |x^2/|x|-0| = |x| := by
   have e := abs_pos.mpr h
@@ -65,14 +65,14 @@ theorem exercise_4_1_9_c : Has {0}ᶜ 0 (fun x => x^2/|x|) 0 := by
 theorem exercise_4_1_9_d : Has {(-1)}ᶜ 1 (fun x => (x^2-x+1)/(x+1)) (1/2) := by
   apply (theorem_4_1_8 (offPoint (by norm_num : (1:ℝ) ≠ -1))).mpr
   intro u hu
-  simpa [Function.comp_def,one_add_one_eq_two] using
+  simpa [Lim,Function.comp_def,Pi.div_def,one_add_one_eq_two] using
     (((hu.1.pow 2).sub hu.1).add_const 1).div (hu.1.add_const 1) (by norm_num)
 
 theorem hint_4_1_10_a_counterexample :
     |(2:ℝ)-2| < 1 ∧ ¬ |(2:ℝ)^2+4*2-12| < 9*|2-2| := by norm_num
 
 theorem hint_4_1_10_a_corrected (h : |x-2| < 1) :
-    |x^2+4*x-12| = |x+6|*|x-2| ∧ |x^2+4*x-12| ≤ 9*|x-2| := by
+    |x^2+4*x-12| = |x+6| * |x-2| ∧ |x^2+4*x-12| ≤ 9*|x-2| := by
   obtain ⟨l,u⟩ := abs_lt.mp h
   rw [show x^2+4*x-12 = (x+6)*(x-2) by ring,abs_mul]
   exact ⟨rfl,mul_le_mul_of_nonneg_right (abs_le.mpr ⟨by linarith,by linarith⟩) (abs_nonneg _)⟩
@@ -88,7 +88,7 @@ theorem hint_4_1_10_b_corrected (h : |x+1| < 1/4) :
     |(x+5)/(2*x+3)-4| = 7*|x+1|/|2*x+3| ∧ |(x+5)/(2*x+3)-4| ≤ 14*|x+1| := by
   have p : 1/2 < 2*x+3 := by linarith [(abs_lt.mp h).1]
   have q : 0 < 2*x+3 := by linarith
-  have e : (x+5)/(2*x+3)-4 = -7*(x+1)/(2*x+3) := by field_simp; ring
+  have e : (x+5)/(2*x+3)-4 = -7*(x+1)/(2*x+3) := by rw [eq_div_iff q.ne',sub_mul,div_mul_cancel₀ _ q.ne']; ring
   rw [e,abs_div,abs_mul,abs_neg,abs_of_pos (by norm_num : (0:ℝ) < 7),abs_of_pos q]
   exact ⟨rfl,(div_le_iff₀ q).mpr (by nlinarith [abs_nonneg (x+1)])⟩
 

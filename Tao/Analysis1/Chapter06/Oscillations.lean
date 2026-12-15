@@ -66,7 +66,8 @@ theorem envelopePositive (i : ℕ) : 0 ≤ envelope i := zero_le_one.trans (outs
 theorem envelopeLimit : Approaches envelope 1 := by
   have t := theorem_6_1_19_a (a := fun _ => 1) (x := 1) tendsto_const_nhds
     (GeometricLimit (1/10) (by norm_num) (by norm_num))
-  simpa [envelope] using t
+  unfold envelope
+  simpa [powers] using t
 
 -- 156:40-43 The two parity classes approach opposite signs.
 theorem p156_l40 :
@@ -75,8 +76,9 @@ theorem p156_l40 :
   have e : StrictMono (fun i : ℕ => 2*i) := by intro i j h; dsimp; omega
   have o : StrictMono (fun i : ℕ => 2*i+1) := by intro i j h; dsimp; omega
   simp only [decimalSwing,evenSwing,oddSwing]
-  exact ⟨Tendsto.comp envelopeLimit e.tendsto_atTop,
-    Tendsto.neg (Tendsto.comp envelopeLimit o.tendsto_atTop)⟩
+  have he := Tendsto.comp (g := envelope) envelopeLimit e.tendsto_atTop
+  have ho := Tendsto.comp (g := envelope) envelopeLimit o.tendsto_atTop
+  exact ⟨he,ho.neg⟩
 abbrev OppositeParityLimits := p156_l40
 
 -- 159:4-17 Every upper (lower) tail value is attained at its first positive (negative) term.

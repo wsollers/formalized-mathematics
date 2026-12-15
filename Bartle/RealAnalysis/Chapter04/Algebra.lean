@@ -84,7 +84,7 @@ theorem p119_l52 : Has univ 2 (fun x => 3*x-6) 0 ∧ (3:ℝ)*2-6 = 0 ∧
   · convert ((inputLim univ 2).const_mul 3).sub_const 6 using 2
     norm_num
   · have e : 3*x-6 ≠ 0 := by intro h; apply hx; linarith
-    field_simp
+    rw [div_eq_div_iff e (by norm_num)]
     ring
 
 theorem example_4_2_5_d : Has {2}ᶜ 2 (fun x => (x^2-4)/(3*x-6)) (4/3) := by
@@ -100,6 +100,7 @@ theorem p119_l91 : ¬ definition_4_2_1 {0}ᶜ 0 (fun x => 1/x) := by
       (example_3_6_2_a.eventually (eventually_gt_atTop M)))).exists
   have hx : 0 < reciprocal n := (reciprocalPath.2 n hn).1
   have k := B (reciprocal n) hx.ne' (by rwa [sub_zero,abs_of_pos hx])
+  dsimp only at k
   rw [p114_l51.2,abs_of_nonneg (Nat.cast_nonneg _)] at k
   exact not_lt_of_ge k hM
 

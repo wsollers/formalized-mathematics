@@ -105,7 +105,7 @@ theorem hint_4_3_8 {ε K : ℝ} (hk : 0 < K) :
   · intro h z hz e
     exact h _ ((lt_one_div hk hz).mpr e)
   · intro h x hx
-    simpa using h (1/x) (by positivity) (one_div_lt_one_div_of_lt hk hx)
+    simpa using h (1/x) (one_div_pos.mpr (hk.trans hx)) (one_div_lt_one_div_of_lt hk hx)
 
 theorem exercise_4_3_8 : Tendsto f atTop (𝓝 L) ↔
     Tendsto (fun x => f (1/x)) (𝓝[>] (0:ℝ)) (𝓝 L) := by

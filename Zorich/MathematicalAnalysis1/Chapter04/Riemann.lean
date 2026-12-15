@@ -31,7 +31,7 @@ theorem p177_l30 {U : Set ℝ} (h : Bornology.IsBounded U) (N : ℕ) :
 
 -- 177:34-36 claim ExcludingSmallDenominators | Shrink a deleted neighborhood past all reduced denominators up to N.
 theorem p177_l34 (a : ℝ) (N : ℕ) (p : 0 < N) :
-    ∀ᶠ x in 𝓝[≠] a, (∀ q : ℚ, x = q → N < q.den) ∧ |R x| < 1/(N:ℝ) := by
+    ∀ᶠ x : ℝ in 𝓝[≠] a, (∀ q : ℚ, x = q → N < q.den) ∧ |R x| < 1/(N:ℝ) := by
   have k := p177_l30 (Metric.isBounded_ball (x := a) (r := 1)) (N+1)
   have z : (0:ℝ) < N := by exact_mod_cast p
   filter_upwards [mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds a zero_lt_one),
@@ -84,7 +84,7 @@ theorem p177_l41_obstruction : R 0 = 1 ∧ ¬ ContinuousAt R 0 := by
 -- 176:8-16 counterexample TwoBadPoints | Repair at zero cannot also repair the rational discontinuity at one.
 theorem p176_l08_obstruction : Tendsto R (approach univ 0) (𝓝 0) ∧
     0 ≠ R 0 ∧ ¬ definition_4_1_5 R univ 0 := by
-  refine ⟨by simpa [approach] using p177_l37 0,by rw [p177_l41_obstruction.1]; norm_num,?_⟩
+  refine ⟨by simpa [approach, Set.sdiff_eq] using p177_l37 0,by rw [p177_l41_obstruction.1]; norm_num,?_⟩
   intro h
   have t := (p176_l08_corrected (mem_univ _)).mp h
   have k := t.1 1 ⟨mem_univ _,one_ne_zero⟩

@@ -66,7 +66,7 @@ theorem p180_l17 (h : a ≤ b) (t : ContinuousOn f (Icc a b)) (p : f a*f b < 0) 
       exact ⟨k.1,k.2.2.2⟩
   have step (n : ℕ) := p180_l13 _ (inv n).1 (inv n).2
   have nest : Antitone (fun n => bracket (s n)) := antitone_nat_of_succ_le fun n => by
-    dsimp only; rw [recu]; exact (step n).2.1
+    rw [recu]; exact (step n).2.1
   have bound (n : ℕ) : (s n).2-(s n).1 ≤ (b-a)*(1/2:ℝ)^n := by
     induction n with
     | zero => simp [s]
@@ -107,7 +107,7 @@ theorem p180_l39 :
     ⟨(continuousOn_const (c := (-1:ℝ))).congr fun x hx => if_pos hx.2,
       (continuousOn_const (c := (1:ℝ))).congr fun x hx => if_neg (by linarith [hx.1])⟩,
     by norm_num,by norm_num,?_⟩
-  rintro ⟨x,_,e⟩; split at e <;> norm_num at e
+  rintro ⟨x,_,e⟩; dsimp only at e; split at e <;> norm_num at e
 
 -- 180:47-53 corollary IntermediateLevel | Take either order of the values, and work on the subinterval between the arguments.
 theorem corollary_4_2_theorem_2 {l r : ℝ} (t : ContinuousOn f (Ioo l r))
@@ -175,14 +175,14 @@ theorem p181_l17 {E : Set ℝ} (ne : E.Nonempty) (t : ContinuousOn f E)
         (fun e => n ⟨x,hx,e⟩))) ?_
     intro ε p
     obtain ⟨_,⟨x,i,rfl⟩,j⟩ := exists_lt_of_lt_csSup (ne.image f) (sub_lt_self M p)
-    exact ⟨x,i,by dsimp; linarith⟩
+    exact ⟨x,i,by linarith⟩
   intro n
   refine reciprocalGap ne (t.sub continuousOn_const) (fun x hx =>
     sub_pos.mpr ((csInf_le h.bddBelow (mem_image_of_mem f hx)).lt_of_ne
       (fun e => n ⟨x,hx,e.symm⟩))) ?_
   intro ε p
   obtain ⟨_,⟨x,i,rfl⟩,j⟩ := exists_lt_of_csInf_lt (ne.image f) (lt_add_of_pos_right m p)
-  exact ⟨x,i,by dsimp; linarith⟩
+  exact ⟨x,i,by linarith⟩
 
 -- 181:30-33 counterexample MissingEndpoints | Identity has neither extremum on the unit open interval; reciprocal is unbounded there.
 theorem p181_l30 :

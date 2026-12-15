@@ -24,17 +24,17 @@ theorem p211_l05 (n : ℕ) (x : ℝ) (hx : ∀ k : ℤ, x ≠ k / (2*4^n)) :
   let u := fun z : ℝ => 4^n*z-k
   have lo : 0 < u x := by
     apply lt_of_le_of_ne (sub_nonneg.mpr (Int.floor_le _))
-    intro e; apply hx (2*k); push_cast; field_simp; unfold u at e; linarith
+    intro e; apply hx (2*k); push_cast; field_simp; dsimp only [u,k] at *; linarith
   have hi : u x < 1 := by unfold u k; linarith [Int.lt_floor_add_one ((4:ℝ)^n*x)]
   have mid : u x ≠ 1/2 := by
-    intro e; apply hx (2*k+1); push_cast; field_simp; unfold u at e; linarith
+    intro e; apply hx (2*k+1); push_cast; field_simp; dsimp only [u,k] at *; linarith
   have du : HasDerivAt u (4^n) x := by simpa [u] using
     (((hasDerivAt_id' x).const_mul ((4:ℝ)^n)).sub_const (k:ℝ))
   have eq : p210_l39 n =ᶠ[𝓝 x] fun z => min (u z) (1-u z)/4^n := by
     filter_upwards [du.continuousAt.eventually (Ioo_mem_nhds lo hi)] with z hz
     rw [(p211_l04 n).2,show Int.fract (4^n*z) = u z by
       rw [Int.fract,Int.floor_eq_iff.mpr (show (k:ℝ) ≤ 4^n*z ∧ 4^n*z < (k:ℝ)+1 by
-        unfold u at hz; constructor <;> linarith [hz.1,hz.2])]; rfl]
+        unfold u at hz; constructor <;> linarith [hz.1,hz.2])]]
   rcases lt_or_gt_of_ne mid with hl|hr
   · left
     have h : HasDerivAt (fun z => u z/4^n) 1 x := by simpa using du.div_const ((4:ℝ)^n)
@@ -57,11 +57,12 @@ theorem exercise_5_1_5_continuous :
     intro i x
     rw [Real.norm_eq_abs,p210_l39,abs_of_nonneg (by positivity),div_pow,one_pow,pow_succ]
     field_simp
-    linarith [abs_sub_round ((4:ℝ)^(i+1)*x)]
+    linarith [abs_sub_round ((4:ℝ)^i*4*x)]
   refine ⟨fun x => s.of_norm_bounded fun i => b i x, continuous_tsum ?_ s b⟩
   intro i
   have u : Continuous (fun x : ℝ => min x (1-x)) := by fun_prop
   have v := u.continuousOn.comp_fract'' (by norm_num)
+  change Continuous (fun x => p210_l39 (i+1) x)
   simp_rw [(p211_l04 (i+1)).2]
   exact (v.comp (continuous_const.mul continuous_id)).div_const _
 
@@ -101,12 +102,12 @@ private lemma coarseMidpoint (k d : ℤ) (hd : 0 < d) :
     exact_mod_cast (show k+1-2*d*r ≤ d by omega)
   have eq (s : ℝ) (hs : 0 ≤ s) (h : s ≤ 1) :
       tentDistance ((k+s)/(2*d)) = |(k:ℝ)+s-2*d*r|/(2*d) := by
-    have e : ((k:ℝ)+s)/(2*d)-r = (k+s-2*d*r)/(2*d) := by field_simp; ring
+    have e : ((k:ℝ)+s)/(2*d)-r = (k+s-2*d*r)/(2*d) := by field_simp <;> ring
     rw [nearestClosed _ r (by
       rw [e,abs_div,abs_of_pos (by positivity : 0 < 2*(d:ℝ)),div_le_iff₀ (by positivity),abs_le]
       constructor <;> linarith),e,abs_div,abs_of_pos (by positivity : 0 < 2*(d:ℝ))]
   have l := eq 0 le_rfl zero_le_one
-  rw [add_zero,add_zero] at l
+  simp only [add_zero] at l
   rw [l,eq 1 zero_le_one le_rfl,eq (1/2) (by norm_num) (by norm_num)]
   by_cases b : 2*d*r ≤ k
   · have e : 2*(d:ℝ)*r ≤ k := by exact_mod_cast b
@@ -129,7 +130,7 @@ private lemma gridDifference (n i : ℕ) (k : ℤ) :
         tentDistance ((k+s)/(2*d))/4^i := by
       unfold p210_l39 grid tentDistance
       rw [show (4:ℝ)^i*((k+s)/4^(i+1+j)) = (k+s)/(2*d) by
-        unfold d; push_cast; rw [pow_add,pow_succ]; field_simp; ring]
+        unfold d; push_cast; rw [pow_add,pow_succ]; field_simp <;> ring]
     rw [e,e,e,← mul_div_assoc,← sub_div,← sub_div,add_zero,
       coarseMidpoint k d (by unfold d; positivity),zero_div]
   · have e (s : ℝ) : p210_l39 i (grid i k s) = tentDistance s/4^i := by
@@ -140,7 +141,7 @@ private lemma gridDifference (n i : ℕ) (k : ℤ) :
   obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le (Nat.succ_le_of_lt h)
   have e (s : ℝ) (z : ℤ) (p : 4*s = z) : p210_l39 (n+1+j) (grid n k s) = 0 := by
     have a : (4:ℝ)^(n+1+j)*grid n k s = ↑((4*k+z)*(4:ℤ)^j) := by
-      unfold grid; push_cast; rw [pow_add,pow_succ,← p]; field_simp; ring
+      unfold grid; push_cast; rw [pow_add,pow_succ,← p]; field_simp <;> ring
     rw [p210_l39,a,round_intCast,sub_self,abs_zero,zero_div]
   rw [e (1/2) 2 (by norm_num),e 0 0 (by norm_num),e 1 4 (by norm_num)]; ring
 
@@ -154,7 +155,7 @@ theorem exercise_5_1_5 (x : ℝ) :
     (show HasDerivAt F m x from h.hasDerivAt)).bound (by norm_num : (0:ℝ) < 1/8)
   obtain ⟨δ,hδ,l⟩ := Metric.mem_nhds_iff.mp v
   have w : Tendsto (fun j : ℕ => 1/(4:ℝ)^(j+1)) atTop (𝓝 0) := by
-    simpa [div_pow] using (tendsto_pow_atTop_nhds_zero_of_lt_one
+    simpa [div_pow,Function.comp_def] using (tendsto_pow_atTop_nhds_zero_of_lt_one
       (by norm_num : (0:ℝ) ≤ 1/4) (by norm_num)).comp (tendsto_add_atTop_nat 1)
   obtain ⟨j,hj⟩ := (w.eventually (gt_mem_nhds hδ)).exists
   let n := j+1

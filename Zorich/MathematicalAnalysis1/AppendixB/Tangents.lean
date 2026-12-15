@@ -31,8 +31,11 @@ abbrev NewtonStep := @p588_l45
 theorem p588_l43 {d : ℝ} (hd : d ≠ 0) (y : ℝ) :
     Chapter05.TangentGraph f x d y = 0 ↔ y = x - f x / d := by
   unfold Chapter05.TangentGraph Chapter05.definition_5_1_4
-  rw [eq_sub_iff_add_eq, add_comm y, ← eq_sub_iff_add_eq, div_eq_iff hd]
-  rw [add_eq_zero_iff_eq_neg, show -(d * (y-x)) = (x-y) * d by ring]
+  constructor <;> intro h
+  · field_simp
+    linarith
+  · field_simp at h
+    linarith
 abbrev TangentAxisIntersection := @p588_l43
 
 theorem p588_l44 (u d : ℕ → ℝ) (hu : u 0 = x)

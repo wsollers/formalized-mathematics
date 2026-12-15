@@ -103,7 +103,7 @@ theorem exercise_9_1_4 (a : Absolute x) {ε : ℝ} (e : 0 < ε) :
       unfold k; omega),Nat.add_sub_of_le (hf _ hi)⟩
   refine (abs_sum_le_sum_abs _ _).trans_lt ((sum_le_sum_of_subset_of_nonneg sub
     (fun _ _ _ => abs_nonneg _)).trans_lt ?_)
-  rw [sum_image (by intro i _ j _; omega)]
+  rw [sum_image (by intro i _ j _ h; exact Nat.add_left_cancel h)]
   exact (le_abs_self _).trans_lt (h N le_rfl k (Nat.succ_pos _))
 
 -- 268:23-24 PermutedAbsolute

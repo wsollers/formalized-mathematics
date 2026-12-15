@@ -115,7 +115,7 @@ lemma meshGain (h : ContinuousOn f I) (e : f 0 = f 1) {n : ℕ} (p : 0 < n) :
     | zero => simp
     | succ j ih => exact (ih (by omega)).trans (step j hj).le
   obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero p.ne'
-  have t := (v j (by omega)).trans_lt (step j le_rfl)
+  have t := (v j (by omega)).trans_lt (step j (Nat.lt_succ_self _))
   rw [div_self z.ne',e] at t
   exact lt_irrefl _ t
 
@@ -150,7 +150,8 @@ theorem exercise_4_2_7_b (l : ℝ) (p : 0 < l) (h : ∀ n : ℕ, 0 < n → l ≠
     apply h z.toNat (by omega)
     rw [show (z.toNat:ℝ) = z by exact_mod_cast Int.toNat_of_nonneg s.le,u,one_div_one_div]
   refine ⟨fun x => cos (c*x) + x*(1-cos c),by fun_prop,by simp <;> ring,fun x _ _ w => ?_⟩
-  have t : c*(x+l) = c*x+2*π := by unfold c; field_simp; ring
+  have t : c*(x+l) = c*x+2*π := by unfold c; field_simp <;> ring
+  dsimp only at w
   rw [t,cos_add_two_pi] at w
   have z := mul_ne_zero p.ne' (sub_ne_zero.mpr (Ne.symm k))
   exact z (by linarith)

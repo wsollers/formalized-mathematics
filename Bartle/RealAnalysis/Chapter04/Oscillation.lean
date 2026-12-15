@@ -71,7 +71,8 @@ theorem p115_l39 (n : ℤ) : sin (n*π) = 0 ∧ sin (π/2+2*π*n) = 1 := by
 
 theorem p115_l40 : PathTo (Ioi 0) 0 zeroPhase ∧ ∀ n : ℕ, waves (zeroPhase n) = 0 := by
   have t : Tendsto (fun n : ℕ => n*π) atTop atTop := example_3_6_2_a.atTop_mul_const pi_pos
-  refine ⟨⟨by simpa [zeroPhase,one_div,Function.comp_def] using tendsto_inv_atTop_zero.comp t,
+  refine ⟨⟨by change Tendsto (fun n : ℕ => 1/(n*π)) atTop (𝓝 0)
+              simpa [one_div,Function.comp_def] using tendsto_inv_atTop_zero.comp t,
     fun n hn => ?_⟩, fun n => ?_⟩
   · have p : 0 < zeroPhase n := by unfold zeroPhase; positivity
     exact ⟨p,p.ne'⟩
@@ -81,7 +82,8 @@ theorem p115_l42 : PathTo (Ioi 0) 0 peakPhase ∧ ∀ n : ℕ, waves (peakPhase 
   have t : Tendsto (fun n : ℕ => π/2+n*(2*π)) atTop atTop :=
     tendsto_atTop_mono (fun _ => le_add_of_nonneg_left (half_pos pi_pos).le)
       (example_3_6_2_a.atTop_mul_const (by positivity : 0 < 2*π))
-  refine ⟨⟨by simpa [peakPhase,one_div,Function.comp_def] using tendsto_inv_atTop_zero.comp t,
+  refine ⟨⟨by change Tendsto (fun n : ℕ => 1/(π/2+n*(2*π))) atTop (𝓝 0)
+              simpa [one_div,Function.comp_def] using tendsto_inv_atTop_zero.comp t,
     fun n _ => ?_⟩, fun n => ?_⟩
   · have p : 0 < peakPhase n := by unfold peakPhase; positivity
     exact ⟨p,p.ne'⟩
@@ -94,7 +96,8 @@ theorem figure_4_1_3 : (∀ x, |waves x| ≤ 1 ∧ waves (-x) = -waves x) ∧
     ((p115_l40.1.1.eventually (gt_mem_nhds hd)).and
     (p115_l42.1.1.eventually (gt_mem_nhds hd)))).exists
   exact ⟨_,⟨(p115_l40.1.2 n hn).1,hx⟩,_,⟨(p115_l42.1.2 n hn).1,hy⟩,p115_l40.2 n,
-    p115_l42.2 n,by simpa [waves] using congrArg Neg.neg (p115_l42.2 n)⟩
+    p115_l42.2 n,(show waves (-(peakPhase n)) = -waves (peakPhase n) by unfold waves; rw [div_neg,sin_neg]).trans
+      (congrArg Neg.neg (p115_l42.2 n))⟩
 
 theorem example_4_1_10_c : NoLimit {0}ᶜ 0 waves :=
   p115_l24 (pathMono p115_l40.1 (fun _ h => ne_of_gt h))
@@ -117,15 +120,17 @@ theorem exercise_4_1_11_b : NoLimit (Ioi 0) 0 (fun x => 1/√x) := by
 theorem hint_4_1_11_c : PathTo univ 0 reciprocal ∧ PathTo univ 0 (-reciprocal) ∧
     Lim (fun n => reciprocal n + Real.sign (reciprocal n)) 1 ∧
     Lim (fun n => -reciprocal n + Real.sign (-reciprocal n)) (-1) := by
-  refine ⟨pathMono reciprocalPath (subset_univ _),⟨by simpa using reciprocalPath.1.neg,
+  refine ⟨pathMono reciprocalPath (subset_univ _),⟨by simpa [Lim,Pi.neg_def] using reciprocalPath.1.neg,
     fun n hn => ⟨mem_univ _,neg_ne_zero.mpr (reciprocalPath.2 n hn).2⟩⟩,?_,?_⟩
   · have t := reciprocalPath.1.add_const 1
     rw [zero_add] at t
     exact t.congr' ((eventually_ge_atTop 1).mono fun n hn => by
+      dsimp only
       rw [Real.sign_of_pos (show 0 < reciprocal n from (reciprocalPath.2 n hn).1)])
   · have t := reciprocalPath.1.neg.add_const (-1)
     rw [neg_zero,zero_add] at t
     exact t.congr' ((eventually_ge_atTop 1).mono fun n hn => by
+      dsimp only
       rw [Real.sign_of_neg (neg_lt_zero.mpr (show 0 < reciprocal n from (reciprocalPath.2 n hn).1))])
 
 theorem exercise_4_1_11_c : NoLimit univ 0 (fun x => x + Real.sign x) :=

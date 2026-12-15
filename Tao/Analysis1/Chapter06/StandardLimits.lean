@@ -101,14 +101,16 @@ theorem exercise_6_5_2 (x : ℝ) :
   refine ⟨fun h => ?_,?_,?_,?_⟩
   · by_cases b : x = 0
     · subst x
-      simpa [powers] using ConstantLimit 0
+      unfold powers
+      simpa using ConstantLimit 0
     · exact SignedPowerSqueeze x (abs_pos.mpr b) h
   · rintro rfl
-    simpa [powers] using ConstantLimit 1
+    unfold powers
+    simpa using ConstantLimit 1
   · rintro rfl h
     exact OscillationObstruction.2.2 ((ConvergenceIgnoresPrefix alternating 1).mpr h)
   · rintro h ⟨L,t⟩
-    exact GrowingPowersDiverge _ h ⟨|L|,by simpa [powers,abs_pow] using Tendsto.abs t⟩
+    exact GrowingPowersDiverge _ h ⟨|L|,by unfold powers; simpa [powers,abs_pow] using Tendsto.abs t⟩
 abbrev PowerCases := exercise_6_5_2
 
 -- 165:30-31 Every real base of magnitude below one gives a zero limit.
@@ -146,7 +148,8 @@ abbrev OneSmallRoot := exercise_6_5_3_hint
 theorem exercise_6_5_3_above (x : ℝ) (hx : 0 < x) (h : 1 ≤ x) :
     Approaches (roots x hx) 1 := by
   rcases h.eq_or_lt with rfl|h
-  · simpa [roots,RootOfOne] using ConstantLimit 1
+  · unfold roots
+    simpa [RootOfOne] using ConstantLimit 1
   apply (WeakLimitCriterion _ _).mpr
   intro e he
   obtain ⟨i,H⟩ := OneSmallRoot e x he hx

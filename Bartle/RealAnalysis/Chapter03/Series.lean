@@ -44,7 +44,7 @@ theorem orderedNonneg (p : ∀ n ≥ 1, 0 ≤ x n) : ordered x ↔ Summable x :=
   | succ n => exact (abs_le.mp (t _ (by omega))).2
 
 theorem initialZero (x : SeqR) (n : ℕ) : p101_l53 0 x n = ∑ i ∈ range (n+1), x i := by
-  simp [p101_l53,range_eq_Ico]
+  simp only [p101_l53, ← range_eq_Ico]
 -- 102:6-41 GeometricSum
 theorem example_3_7_2_a (p : |r| < 1) :
     Lim (p101_l53 0 (fun n => r^n)) (1/(1-r)) ∧
@@ -52,7 +52,9 @@ theorem example_3_7_2_a (p : |r| < 1) :
     |p101_l53 0 (fun k => r^k) n-1/(1-r)| = |r|^(n+1)/|1-r| := by
   have q : r ≠ 1 := ne_of_lt (lt_of_le_of_lt (le_abs_self r) p)
   have t := (hasSum_geometric_of_norm_lt_one (by simpa using p : ‖r‖ < 1)).tendsto_sum_nat
-  refine ⟨by simpa only [initialZero,one_div] using (tendsto_add_atTop_iff_nat 1).mpr t,fun n => ?_⟩
+  refine ⟨by
+    change Tendsto (fun n => p101_l53 0 (fun n => r^n) n) atTop _
+    simpa only [initialZero,one_div] using (tendsto_add_atTop_iff_nat 1).mpr t,fun n => ?_⟩
   rw [initialZero]
   have e : (∑ i ∈ range (n+1), r^i)*(1-r) = 1-r^(n+1) := by
     linarith [geom_sum_mul r (n+1)]
@@ -69,7 +71,9 @@ theorem example_3_7_2_b :
     unfold s; rw [initialZero,initialZero]
     have u := geom_sum_mul (-1:ℝ) (2*n+1)
     have v := geom_sum_mul (-1:ℝ) (2*n+1+1)
-    norm_num [pow_succ,pow_mul] at u v
+    have powEven : (-1:ℝ)^(2*n) = 1 := by rw [pow_mul]; norm_num
+    rw [pow_succ, powEven] at u
+    rw [pow_succ, pow_succ, powEven] at v
     constructor <;> linarith
   refine ⟨t,fun ⟨_,h⟩ => ?_⟩
   obtain ⟨k,g⟩ := definition_3_5_1.mp h.cauchySeq 1 one_pos
@@ -131,8 +135,8 @@ theorem theorem_3_7_5 (p : ∀ n ≥ 1, 0 ≤ x n) :
     (ordered x → sumsTo x (sSup (ps x '' Set.Ici 1))) := by
   have m : Monotone (ps x) := monotone_nat_of_le_succ fun i => by
     rw [(p101_l26 _).2]; exact le_add_of_nonneg_right (p _ (by omega))
-  exact ⟨m,theorem_3_3_2 (.inl m.monotoneOn),fun ⟨_,g⟩ =>
-    theorem_3_3_2_a m.monotoneOn (theorem_3_2_2 g)⟩
+  exact ⟨m,theorem_3_3_2 (.inl (m.monotoneOn _)),fun ⟨_,g⟩ =>
+    theorem_3_3_2_a (m.monotoneOn _) (theorem_3_2_2 g)⟩
 
 -- 103:36-37 GeometricDivergence
 theorem example_3_7_6_a (p : 1 ≤ |r|) : ¬ Lim (fun n => r^n) 0 ∧

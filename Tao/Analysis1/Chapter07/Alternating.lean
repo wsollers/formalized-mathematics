@@ -80,7 +80,7 @@ theorem p185_l09_counterexample :
     let z : Stream := fun _ => 0
     (∀ i, 0 ≤ z i) ∧ Antitone z ∧ Approaches z 0 ∧ Even (0:ℤ) ∧
     ¬RealTailSteady (z 1) (Prefix (signed 0 z)) :=
-  ⟨fun _ => le_rfl,fun _ _ _ => le_rfl,tendsto_const_nhds,even_zero,fun h => lt_irrefl _ h.1⟩
+  ⟨fun _ => le_rfl,fun _ _ _ => le_rfl,tendsto_const_nhds,⟨0,rfl⟩,fun h => lt_irrefl _ h.1⟩
 abbrev ZeroToleranceObstruction := p185_l09_counterexample
 
 -- 185:9-11 For every positive budget dominating the next term, the bracket gives steadiness.

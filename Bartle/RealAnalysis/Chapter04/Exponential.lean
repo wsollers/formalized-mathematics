@@ -48,7 +48,8 @@ theorem example_4_3_4_c : Has (Ioi 0) 0 stepCurve 0 ∧ Has (Iio 0) 0 stepCurve 
     theorem_4_2_7 (rightAccum le_rfl) (f := fun _ => 0) tendsto_const_nhds (inputLim _ _)
       fun _ hx _ => ⟨(p125_l27 hx).1.le,((p125_l27 hx).2.1.trans (p125_l27 hx).2.2).le⟩
   have l : Has (Iio 0) 0 stepCurve 1 := by
-    simpa [stepCurve] using (tendsto_const_nhds (x := (1:ℝ))).div
+    change Tendsto (fun x => 1/(spike x+1)) _ _
+    simpa [Pi.div_def] using (tendsto_const_nhds (x := (1:ℝ))).div
       (example_4_3_4_b.2.2.add_const 1) (by norm_num)
   refine ⟨r,l,?_⟩
   rintro ⟨L,h⟩
@@ -65,8 +66,10 @@ theorem figure_4_3_1 :
     fun x hx y hy h => exp_lt_exp.mpr ((figure_4_3_4 0).2.2 hx hy h),
     fun _ hx => one_lt_exp_iff.mpr (div_pos zero_lt_one hx),
     fun _ hx => ⟨exp_pos _,exp_lt_one_iff.mpr (div_neg_of_pos_of_neg zero_lt_one hx)⟩,?_,?_⟩
-  · simpa [spike,one_div] using (tendsto_inv_atTop_zero (𝕜 := ℝ)).rexp
-  · simpa [spike,one_div] using (tendsto_inv_atBot_zero (𝕜 := ℝ)).rexp
+  · change Tendsto (fun x : ℝ => exp (1/x)) _ _
+    simpa [one_div] using (tendsto_inv_atTop_zero (𝕜 := ℝ)).rexp
+  · change Tendsto (fun x : ℝ => exp (1/x)) _ _
+    simpa [one_div] using (tendsto_inv_atBot_zero (𝕜 := ℝ)).rexp
 
 theorem figure_4_3_2 :
     StrictMonoOn stepCurve (Ioi 0) ∧ StrictMonoOn stepCurve (Iio 0) ∧
@@ -81,9 +84,9 @@ theorem figure_4_3_2 :
     fun x hx => ⟨one_div_lt_one_div_of_lt (p x) (by linarith [(l x hx).2]),
       (div_lt_iff₀ (p x)).mpr (by linarith [(l x hx).1])⟩,?_,?_⟩
   · convert (tendsto_const_nhds (x := (1:ℝ))).div (t.add_const 1) (by norm_num) using 2
-    norm_num
+    all_goals first | rfl | norm_num
   · convert (tendsto_const_nhds (x := (1:ℝ))).div (u.add_const 1) (by norm_num) using 2
-    norm_num
+    all_goals first | rfl | norm_num
 
 abbrev ExponentialDominatesInput := @p125_l12
 abbrev ExponentialAlongReciprocals := @p125_l15

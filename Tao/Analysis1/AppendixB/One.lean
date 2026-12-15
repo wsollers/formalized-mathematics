@@ -36,7 +36,7 @@ theorem p355_l10 : RealValue nineDecimal = 1 := by
     exact StreamEquivalence.trans (StreamEquivalence.symm OpposingApproximations)
       NinesRepresentOne.2
   have eq : FormalLimit (pack (rationalCut nineBody) h) = 1 :=
-    ((SameClass _ (fixed 1)).mpr e).trans Real.mk_one
+    ((SameClass (pack (rationalCut nineBody) h) (fixed 1)).mpr e).trans Real.mk_one
   have v := lim.symm.trans eq
   simpa [nineDecimal,RealValue,definition_B_2_1_value,sign] using v
 abbrev OneByFormalLimitOfNines := p355_l10

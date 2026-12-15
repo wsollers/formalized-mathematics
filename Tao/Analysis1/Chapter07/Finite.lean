@@ -22,7 +22,7 @@ theorem definition_7_1_1_domain (m n : ℤ) (f : Set.Icc m n → ℝ) :
     ∃ a : ℤ → ℝ, (∀ i : Set.Icc m n, a i = f i) ∧
       ∀ b : ℤ → ℝ, (∀ i : Set.Icc m n, b i = f i) → IntervalTotal m n a = IntervalTotal m n b := by
   let a (i : ℤ) := if h : i ∈ Set.Icc m n then f ⟨i,h⟩ else 0
-  have ha (i : Set.Icc m n) : a i = f i := by simp [a,i.property]
+  have ha (i : Set.Icc m n) : a i = f i := by simp only [a,dif_pos i.property]
   refine ⟨a,ha,fun b hb => sum_congr rfl fun i hi => ?_⟩
   rw [mem_range] at hi
   let j : Set.Icc m n := ⟨m+i,by rw [Set.mem_Icc]; omega⟩
