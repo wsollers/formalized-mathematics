@@ -12,9 +12,9 @@ theorem figure_8_2_1 (p : 2 ≤ n) :
     (∀ x ∈ Icc (1/(n:ℝ)) (2/n), triangle n x = -(n:ℝ)^2*(x-2/n)) ∧
     (∀ x ≥ 2/(n:ℝ), triangle n x = 0) ∧ triangle n (1/n) = n := by
   have l (x : ℝ) (h : x ∈ Icc (0:ℝ) (1/n)) : triangle n x = (n:ℝ)^2*x := by
-    rw [triangle,min_eq_left (by linarith [h.2]),max_eq_right h.1]
+    rw [triangle,min_eq_left (by linarith [h.2,show 2/(n:ℝ)=2*(1/n) by ring]),max_eq_right h.1]
   refine ⟨l,fun x h => ?_,fun x h => ?_,?_⟩
-  · rw [triangle,min_eq_right (by linarith [h.1]),max_eq_right (by linarith [h.2])]; ring
+  · rw [triangle,min_eq_right (by linarith [h.1,show 2/(n:ℝ)=2*(1/n) by ring]),max_eq_right (by linarith [h.2])]; ring
   · rw [triangle,max_eq_left ((min_le_right _ _).trans (by linarith)),mul_zero]
   rw [l _ (right_mem_Icc.mpr (by positivity))]; field_simp
 abbrev TentPiecesAndPeak := @figure_8_2_1
@@ -67,7 +67,7 @@ abbrev heat : Family := fun n x => 2*n*x*exp (-(n*x^2))
 
 theorem p246_l25 (n : ℕ) (x : ℝ) : HasDerivAt (fun y : ℝ => -exp (-(n*y^2))) (heat n x) x := by
   convert ((hasDerivAt_pow 2 x).const_mul (n:ℝ)).neg.exp.neg using 1
-  norm_num [heat]; ring
+  all_goals first | rfl | (norm_num [heat,Pi.neg_def]; ring)
 abbrev GaussianAntiderivative := @p246_l25
 
 theorem example_8_2_1_d :
@@ -79,12 +79,14 @@ theorem example_8_2_1_d :
     simpa [sub_eq_add_neg,add_comm] using q
   refine ⟨r,fun x hx => ?_,?_,by simp [J]⟩
   · by_cases h : x = 0
-    · simp [h,heat,p239_l35,Lim]
+    · subst x
+      change Tendsto (fun n => heat n 0) atTop (𝓝 _)
+      simp [heat]
     have t := ((tendsto_pow_mul_exp_neg_atTop_nhds_zero 1).comp
       (dilate (sq_pos_of_ne_zero h))).const_mul (2/x)
     rw [mul_zero] at t
     apply t.congr'
-    exact Eventually.of_forall fun n => by dsimp [heat,p239_l35]; field_simp; ring
+    exact Eventually.of_forall fun n => by dsimp [heat,p239_l35]; field_simp
   have t := (tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp
     (tendsto_natCast_atTop_atTop (R := ℝ)))).const_sub 1
   rw [sub_zero] at t
@@ -114,13 +116,15 @@ theorem exercise_8_2_8 : (∀ n ≥ 1, B (needle n) (Ici 0)) ∧
     linarith
   refine ⟨b,fun x hx => ?_,u,fun h => u (boundedLimit h b)⟩
   by_cases h : x = 0
-  · simp [h,Lim,needle,p239_l35]
+  · subst x
+    change Tendsto (fun n => needle n 0) atTop (𝓝 _)
+    simp [needle]
   have t := (tendsto_const_nhds (x := x)).div (example_3_1_6_a.add_const (x^2))
     (by simp [h])
   rw [zero_add,show x/x^2 = 1/x by field_simp] at t
   apply t.congr'
   filter_upwards [eventually_ge_atTop 1] with n p
-  dsimp [p239_l35,needle]; field_simp; ring
+  dsimp [p239_l35,needle]; field_simp
 abbrev BoundedNeedlesUnboundedLimit := @exercise_8_2_8
 
 theorem exercise_8_2_9 :
@@ -130,12 +134,12 @@ theorem exercise_8_2_9 :
       (∀ x : ℝ, HasDerivAt (fun _ => (0:ℝ)) 0 x) ∧ Pointwise G tip (Icc 0 1) ∧ tip 1 ≠ 0 := by
   refine ⟨fun n p x => ?_,majorize example_3_1_6_a ?_,fun x => hasDerivAt_const x 0,
     fun x hx => ?_,by simp [tip]⟩
-  · convert (hasDerivAt_pow n x).div_const (n:ℝ) using 1; field_simp
+  · convert (hasDerivAt_pow n x).div_const (n:ℝ) using 1 <;> first | rfl | field_simp
   · exact Eventually.of_forall fun n x hx => by
       rw [sub_zero,abs_div,abs_of_nonneg (pow_nonneg hx.1 _),abs_of_nonneg (Nat.cast_nonneg n)]
       exact div_le_div_of_nonneg_right (pow_le_one₀ hx.1 hx.2) (by positivity)
   exact (example_8_2_1_a.2.1 x hx).comp (tendsto_atTop.2 fun m =>
-    (eventually_ge_atTop (m+1)).mono fun i hi => by dsimp; omega)
+    (eventually_ge_atTop (m+1)).mono fun i hi => by omega)
 abbrev DifferentDerivativeLimitAtOne := @exercise_8_2_9
 
 theorem exercise_8_2_10 :
@@ -147,14 +151,14 @@ theorem exercise_8_2_10 :
   refine ⟨fun n p x => ?_,majorize example_3_1_6_a ?_,
     fun x hx => (exercise_8_1_7 x hx).neg,?_,(hasDerivAt_const _ _).hasDerivWithinAt,by simp [origin]⟩
   · convert (((hasDerivAt_id' x).const_mul (n:ℝ)).neg.exp.div_const (n:ℝ)) using 1
-    dsimp [zoom,damping]; field_simp
+    all_goals first | rfl | (simp [zoom,damping,Pi.neg_def]; field_simp)
   · exact Eventually.of_forall fun n x hx => by
       rw [sub_zero,abs_div,abs_of_pos (exp_pos _),abs_of_nonneg (Nat.cast_nonneg n)]
       exact div_le_div_of_nonneg_right (exp_le_one_iff.mpr (neg_nonpos.mpr
         (mul_nonneg (by positivity) hx))) (by positivity)
   intro h
   apply (exercise_8_1_17 one_pos).2
-  simpa using h.neg
+  simpa [Pi.neg_def] using h.neg
 abbrev DifferentDerivativeLimitAtZero := @exercise_8_2_10
 
 end

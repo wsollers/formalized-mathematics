@@ -6,6 +6,10 @@ noncomputable section
 open Set Filter Topology MeasureTheory Finset
 variable {a b c d I : ℝ} {f g : ℝ → ℝ}
 
+local instance : (p353_l19 a b).IsCountablyGenerated := by
+  unfold p353_l19
+  infer_instance
+
 def stair (p : Division a b) (v : ℕ → ℝ) (x : ℝ) :=
   ∑ i ∈ range p.n, (Set.Ioc (p.x i) (p.x (i+1))).indicator (fun _ => v i) x
 
@@ -27,9 +31,8 @@ lemma stair_int (p : Division a b) (v : ℕ → ℝ) :
       IntegrableOn ((Set.Ioc (p.x i) (p.x (i+1))).indicator (fun _ => v i)) (Set.Ioc a b) :=
     (integrableOn_const (measure_Ioc_lt_top.ne)).indicator measurableSet_Ioc
   refine ⟨integrable_finsetSum _ H,?_⟩
-  rw [show stair p v = _ from (rfl : stair p v = fun x =>
-    ∑ i ∈ range p.n, (Set.Ioc (p.x i) (p.x (i+1))).indicator (fun _ => v i) x),
-    integral_finsetSum _ H]
+  change (∫ x in Set.Ioc a b, ∑ i ∈ range p.n, (Set.Ioc (p.x i) (p.x (i+1))).indicator (fun _ => v i) x) = _
+  rw [integral_finsetSum _ H]
   apply sum_congr rfl
   intro i hi
   have k := mem_range.mp hi
@@ -85,7 +88,7 @@ theorem proposition_6_1_2_prime (hab : a < b) : Proper f a b ↔ Bounded f a b �
     apply proposition_6_1_2 hab h
     intro ε he
     obtain ⟨δ,hd,k⟩ := fine_basis.eventually_iff.mp (u.eventually (gt_mem_nhds he))
-    exact ⟨δ,hd,fun p hp => k (leftTags p) hp⟩
+    exact ⟨δ,hd,fun p hp => @k (leftTags p) hp⟩
 
 def Regular (f : ℝ → ℝ) (a b : ℝ) :=
   ∀ᵐ x ∂volume, x ∈ Set.Ioc a b → ContinuousWithinAt f (Set.Icc a b) x
@@ -112,13 +115,14 @@ lemma spread_reg (hf : Proper f a b) : Regular f a b := by
         ofReal_integral_eq_lintegral_ofReal (ui q) (nn q)]
       apply lintegral_congr_ae
       filter_upwards [nn q] with x hx
-      rw [← ofReal_norm,Real.norm_eq_abs,abs_of_nonneg hx]; rfl
-    simpa [eq] using (ENNReal.continuous_ofReal.tendsto 0).comp L
+      rw [← ofReal_norm,Real.norm_eq_abs,abs_of_nonneg hx]
+    simp only [sub_zero] at eq
+    simpa [Function.comp_def,eq] using (ENNReal.continuous_ofReal.tendsto 0).comp L
   obtain ⟨q,_,h⟩ := conv.exists_seq_tendsto_ae'
   have cuts : (⋃ n, Set.range (q n).p.x).Countable := countable_iUnion fun _ => countable_range _
   filter_upwards [(ae_restrict_iff' measurableSet_Ioc).mp h,
     ae_iff.mpr (show volume {x | ¬ x ∉ ⋃ n, Set.range (q n).p.x} = 0 by
-      simpa using cuts.measure_zero volume)] with x hx xc hxb
+      simpa only [not_not,Set.setOf_mem_eq] using cuts.measure_zero volume)] with x hx xc hxb
   apply Metric.continuousWithinAt_iff.mpr
   intro ε he
   obtain ⟨n,hn⟩ := ((hx hxb).eventually (gt_mem_nhds (show (0 : ℝ → ℝ) x < ε from he))).exists
@@ -155,7 +159,7 @@ lemma stair_limit (hab : a < b) (B : Bounded f a b) (R : Regular f a b) :
     obtain ⟨i,hi,xi⟩ := locate q.p hxb
     have ti := q.mem i hi
     rw [show u q x = f (q.t i) from stair_at q.p _ hi xi]
-    apply s _ (inside q.p hi ti)
+    apply s (inside q.p hi ti)
     apply lt_of_le_of_lt _ ((width_le q.p hi).trans_lt hq)
     rw [Real.dist_eq,abs_le]; unfold dx
     constructor <;> linarith [xi.1,xi.2,ti.1,ti.2]
@@ -202,7 +206,7 @@ theorem p352_l10 : HasRiemann (fun x => x^2) 0 1 (1/3) ∧
   have h := p351_l06 (g := fun x => x^3/3) (f := fun x => x^2) zero_lt_one
     (fun x _ => by
       apply HasDerivAt.hasDerivWithinAt
-      convert ((hasDerivAt_id' x).pow 3).div_const 3 using 1; ring) (by fun_prop)
+      convert! ((hasDerivAt_id' x).pow 3).div_const 3 using 1; ring) (by fun_prop)
   exact ⟨by simpa using h,fun _ _ hx hy _ => pow_le_pow_left₀ hx hy _⟩
 
 abbrev CrossPartitionOrder := @exercise_6_1_1_a

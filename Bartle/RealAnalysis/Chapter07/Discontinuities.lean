@@ -18,9 +18,8 @@ theorem p223_l61 (x) : HasDerivAt wave (mild x+wild x) x := by
     intro t; rw [wave,show t^2*cos (1/t^2)/t = t*cos (1/t^2) by
       by_cases z : t = 0; simp [z]; field_simp,abs_mul]
     exact mul_le_of_le_one_right (abs_nonneg _) (abs_cos_le_one _)
-  convert (p170_l55 x).mul (((p170_l55 x).inv (pow_ne_zero 2 h)).cos) using 1
-  · simp [wave,one_div]
-  simp only [mild,wild,one_div]; field_simp; ring
+  convert (p170_l55 x).mul (((p170_l55 x).inv (pow_ne_zero 2 h)).cos) using 1 <;> first | rfl | (simp [wave,mild,wild,one_div,Pi.inv_def] <;> field_simp <;> ring)
+  funext t; simp [wave,one_div]
 
 theorem example_7_3_2_e : Differentiable ℝ wave ∧ deriv wave 0 = 0 ∧
     Continuous mild ∧ R mild 0 1 ∧ ¬ Bnd wild 0 1 ∧ ¬ R wild 0 1 ∧ ¬ R (deriv wave) 0 1 := by
@@ -32,7 +31,7 @@ theorem example_7_3_2_e : Differentiable ℝ wave ∧ deriv wave 0 = 0 ∧
       intro ε p
       refine ⟨ε/2,by positivity,fun t i => ?_⟩
       simp [Real.dist_eq,mild,abs_mul] at i ⊢
-      nlinarith [abs_cos_le_one (1/t^2),abs_nonneg t]
+      nlinarith [mul_le_mul_of_nonneg_left (abs_cos_le_one ((t^2)⁻¹)) (abs_nonneg t)]
     unfold mild; fun_prop (disch := positivity)
   have U : ¬ Bnd wild 0 1 := by
     rintro ⟨M,p,H⟩
@@ -51,7 +50,7 @@ theorem example_7_3_2_e : Differentiable ℝ wave ∧ deriv wave 0 = 0 ∧
   refine ⟨fun x => (p223_l61 x).differentiableAt,by simp [(p223_l61 0).deriv,mild,wild],C,Rm,U,n,?_⟩
   intro r
   exact n ⟨_,((value zero_lt_one r).sub (value zero_lt_one Rm)).congr
-    (by intro x _; rw [(p223_l61 x).deriv]; ring)⟩
+    (by intro x _; dsimp only; rw [(p223_l61 x).deriv]; ring)⟩
 
 theorem example_7_3_7_a :
     R Real.sign (-1) 1 ∧ (∀ x ∈ Icc (-1:ℝ) 1, J Real.sign (-1) x = |x|-1) ∧
@@ -73,18 +72,18 @@ theorem example_7_3_7_b :
     ∀ q : ℚ, (q:ℝ) ∈ Icc (0:ℝ) 1 → ¬HasDerivWithinAt (J popcorn 0) (popcorn q) (Icc 0 1) q := by
   have H (x : ℝ) (i : x ∈ Icc (0:ℝ) 1) : J popcorn 0 x = 0 := by
     have Z := (countable_range (fun q : ℚ => (q:ℝ))).ae_notMem volume
-    apply intervalIntegral.integral_eq_zero_of_ae
-    exact (ae_restrict_of_ae Z).mono fun y n => figure_5_1_2.2 y n
+    apply intervalIntegral.integral_zero_ae
+    exact Z.mono fun y n _ => figure_5_1_2.2 y n
   have D : Relative (J popcorn 0) (fun _ => 0) (Icc 0 1) :=
     fun x i => (hasDerivWithinAt_const _ _ (0:ℝ)).congr_of_mem H i
   exact ⟨H,D,fun q i U => (figure_5_1_2.1 q).2.1.ne
-    ((D _ i).unique (uniqueDiffOn_Icc zero_lt_one _ i) U)⟩
+    (UniqueDiffWithinAt.eq_deriv _ (uniqueDiffOn_Icc zero_lt_one _ i) (D _ i) U)⟩
 
 theorem hint_7_3_7 {E : Set ℝ} (n : E.Finite) :
     ∃ q : ℚ, ∃ t, Irrational t ∧ (q:ℝ) < t ∧ Icc (q:ℝ) t ⊆ Icc (0:ℝ) 1 \ E := by
   obtain ⟨x,i,j⟩ := (Ioo_infinite (show (0:ℝ) < 1 by norm_num)).exists_notMem_finite n
-  obtain ⟨u,v,w,s⟩ := ((Ioo_mem_nhds i.1 i.2).inter
-    (n.isClosed.isOpen_compl.mem_nhds j)).exists_Ioo_subset
+  obtain ⟨u,v,w,s⟩ := mem_nhds_iff_exists_Ioo_subset.mp (inter_mem (Ioo_mem_nhds i.1 i.2)
+    (n.isClosed.isOpen_compl.mem_nhds (show x ∈ Eᶜ from j)))
   obtain ⟨q,l,r⟩ := exists_rat_btwn w.1
   obtain ⟨t,h,p,d⟩ := Chapter02.corollary_2_4_9 x v w.2
   refine ⟨q,t,h,r.trans p,fun y a => ?_⟩
@@ -108,7 +107,7 @@ theorem exercise_7_3_7 {E : Set ℝ} (n : E.Finite) :
 theorem denseValue (i : x ∈ Icc (0:ℝ) 1) (C : ContinuousWithinAt f (Icc 0 1) x)
     (T : ∀ u v : ℝ, u < v → ∃ t ∈ Icc u v, f t = c) : f x = c := by
   by_contra h
-  obtain ⟨δ,p,D⟩ := Metric.continuousWithinAt_iff.mp C _ (dist_pos.mpr h.symm)
+  obtain ⟨δ,p,D⟩ := Metric.continuousWithinAt_iff.mp C _ (dist_pos.mpr (Ne.symm h))
   obtain ⟨y,j,k⟩ := T (max 0 (x-δ/2)) (min 1 (x+δ/2))
     (by rw [max_lt_iff]; constructor <;> rw [lt_min_iff] <;> constructor <;> linarith [i.1,i.2])
   rw [mem_Icc,max_le_iff,le_min_iff] at j
@@ -120,12 +119,12 @@ theorem example_7_3_13_a (i : x ∈ Icc (0:ℝ) 3) :
   constructor
   · rintro C rfl
     obtain ⟨d,p,D⟩ := Metric.continuousWithinAt_iff.mp C 1 one_pos
-    obtain ⟨y,h,k⟩ := exists_between (show 1 < min 3 (1+d) by simp; constructor <;> linarith)
+    obtain ⟨y,h,k⟩ := exists_between (show 1 < min 3 (1+d) by rw [lt_min_iff]; constructor <;> linarith)
     have e := D (show y ∈ Icc (0:ℝ) 3 by constructor <;> linarith [(lt_min_iff.mp k).1])
       (by rw [Real.dist_eq,abs_lt]; constructor <;> linarith [(lt_min_iff.mp k).2])
     norm_num [Real.dist_eq,jump,h.not_ge] at e
   intro n; apply ContinuousAt.continuousWithinAt
-  rcases n.lt_or_gt with h|h
+  rcases lt_or_gt_of_ne n with h|h
   · exact (continuousAt_const (y := (2:ℝ))).congr
       ((gt_mem_nhds h).mono fun _ j => (if_pos j.le).symm)
   exact (continuousAt_const (y := (3:ℝ))).congr
@@ -146,7 +145,7 @@ theorem p227_l35 (h : Steps f (Icc a b)) :
   obtain ⟨v,p,V⟩ := exists_lt_of_csInf_lt ⟨x,m⟩ l
   obtain ⟨w,q,W⟩ := exists_lt_of_lt_csSup ⟨x,m⟩ r
   exact False.elim (j (ContinuousAt.continuousWithinAt (continuousAt_const.congr
-    ((Icc_mem_nhds V W).mono fun _ z => (D _ (o.out p q z)).symm))))
+    ((show ∀ᶠ y in 𝓝 x, y ∈ Icc v w from Icc_mem_nhds V W).mono fun _ z => (D _ (o.out p q z)).symm))))
 
 theorem example_7_3_13_b (m : p161_l32 f (Icc a b)) :
     Null {x ∈ Icc a b | ¬ContinuousWithinAt f (Icc a b) x} := p227_l16 (theorem_5_6_4 m)
@@ -193,14 +192,15 @@ theorem example_7_3_13_e (i : x ∈ Icc (0:ℝ) 1) :
   refine ⟨fun C => ?_,fun h => (p135_l12 h).continuousWithinAt⟩
   rintro ⟨q,rfl⟩
   apply (figure_5_1_2.1 q).2.1.ne'
-  exact denseValue i C (fun u v l => by obtain ⟨y,j,h⟩ := irrationalTags u v l
-                                       exact ⟨y,j,figure_5_1_2.2 _ h⟩)
+  exact denseValue i C (fun u v l => by
+    obtain ⟨y,j,h⟩ := irrationalTags u v l
+    exact ⟨y,j,figure_5_1_2.2 _ h⟩)
 
 theorem hint_7_3_22 : Real.sign ∘ popcorn = dirichlet := by
   ext x; by_cases h : Irrational x
   · simp [Function.comp_def,dirichlet,splitRat,h,figure_5_1_2.2 x h]
   obtain ⟨q,rfl⟩ := not_not.mp h
-  simp [dirichlet,splitRat,h,Real.sign_of_pos (figure_5_1_2.1 q).2.1]
+  simp only [Function.comp_apply,dirichlet,splitRat,if_neg h]; exact Real.sign_of_pos (figure_5_1_2.1 q).2.1
 theorem exercise_7_3_22 : ¬R (Real.sign ∘ popcorn) 0 1 := hint_7_3_22.symm ▸ exercise_7_1_12
 
 abbrev UnboundedWaveDerivative := @example_7_3_2_e

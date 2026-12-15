@@ -71,12 +71,13 @@ def dyad (n : ℕ) : ℝ := 1-1/2^n
 abbrev dyadic := stepsAt dyad
 
 theorem dyadM : StrictMono dyad := strictMono_nat_of_lt_succ fun n => by
-  unfold dyad; gcongr; norm_num
+  unfold dyad; rw [pow_succ]; have h : 0 < (2:ℝ)^n := by positivity
+  exact sub_lt_sub_left (one_div_lt_one_div_of_lt h (by linarith)) _
 
 theorem dyadT : Tendsto dyad atTop (𝓝[<] 1) := by
   apply tendsto_nhdsWithin_iff.mpr; constructor
-  · simpa [dyad,div_pow] using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).const_sub 1
-  exact Eventually.of_forall fun n => sub_lt_self _ (by positivity)
+  · unfold dyad; simpa [div_pow] using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).const_sub 1
+  exact Eventually.of_forall fun n => (show dyad n < 1 from sub_lt_self _ (by positivity : (0:ℝ) < 1/2^n))
 
 theorem figure_10_2_1 (v : ℕ → ℝ) : dyadic v 1 = 0 ∧ ∀ n, ∀ t ∈ Ico (dyad n) (dyad (n+1)),
     dyadic v t = 2^(n+1)*v n := by
@@ -93,7 +94,7 @@ theorem example_10_2_2_a : HasG (dyadic v) 0 1 L ↔ Tendsto (partials v) atTop 
   constructor
   · exact fun h => (h.2.comp dyadT).congr (fun n => (stepFull dyadM z v n).val (z ▸ dyadM.monotone (Nat.zero_le n)))
   intro h; refine ⟨fun t i => ?_,stepEnd dyadM z (fun n => mem_nhdsWithin_of_mem_nhds
-    (lt_mem_nhds (show dyad n < 1 from sub_lt_self _ (by positivity)))) (self_mem_nhdsWithin.mono fun _ p => j p) h⟩
+    (lt_mem_nhds (show dyad n < 1 from sub_lt_self _ (by positivity)))) ((show ∀ᶠ t in 𝓝[<] (1:ℝ), t < 1 from self_mem_nhdsWithin).mono fun _ p => j p) h⟩
   obtain ⟨n,k⟩ := findStep z i.1.le (j i.2); obtain ⟨_,_,A⟩ := p301_l53 v k; exact ⟨_,A⟩
 
 theorem example_10_2_2_b : HasG (fun x => |dyadic v x|) 0 1 L ↔ Tendsto (partials (fun n => |v n|)) atTop (𝓝 L) := by
@@ -103,17 +104,18 @@ def alternatingTerm (n : ℕ) := (-1:ℝ)^(n+1)/(n+1:ℝ)
 theorem p302_l13 : G (dyadic alternatingTerm) 0 1 ∧ ¬ G (fun x => |dyadic alternatingTerm x|) 0 1 := by
   have m : Antitone fun n : ℕ => 1/(n+1:ℝ) := fun _ _ h => one_div_le_one_div_of_le (by positivity) (by gcongr)
   obtain ⟨A,h⟩ := m.tendsto_alternating_series_of_tendsto_zero tendsto_one_div_add_atTop_nhds_zero_nat
-  refine ⟨⟨-A,example_10_2_2_a.mpr (by simpa [partials,alternatingTerm,pow_succ,Finset.sum_neg_distrib] using h.neg)⟩,?_⟩
+  refine ⟨⟨-A,example_10_2_2_a.mpr (by apply h.neg.congr; intro n; unfold partials; rw [← Finset.sum_neg_distrib]; apply Finset.sum_congr rfl; intro j _; simp [alternatingTerm,pow_succ,div_eq_mul_inv])⟩,?_⟩
   rintro ⟨L,T⟩; have U := example_10_2_2_b.mp T
   have D : Tendsto (partials (fun n => |alternatingTerm n|)) atTop atTop := by
     have E (n : ℕ) : |alternatingTerm n| = 1/(n+1:ℝ) := by
       rw [alternatingTerm,abs_div,abs_pow,abs_of_pos (by positivity : (0:ℝ)<n+1)]; simp
-    simpa [partials,E] using Real.tendsto_sum_range_one_div_nat_succ_atTop
+    unfold partials
+    simpa [E] using Real.tendsto_sum_range_one_div_nat_succ_atTop
   exact not_tendsto_nhds_of_tendsto_atTop D _ U
 
 theorem exercise_10_2_11_a : G (dyadic alternatingTerm) 0 1 ∧ ¬ G (fun x => max (dyadic alternatingTerm x) 0) 0 1 := by
   refine ⟨p302_l13.1,fun h => p302_l13.2 ?_⟩
-  apply ((h.scale 2).sub p302_l13.1).congr; intro t _; rw [max_def,abs_eq_max_neg]; split_ifs <;> linarith
+  apply ((h.scale 2).sub p302_l13.1).congr; intro t _; dsimp only; rw [abs_eq_max_neg]; simp only [max_def]; split_ifs <;> linarith
 
 theorem exercise_10_2_11_b {f} (h : Leb f 0 1) : Leb (fun x => max (f x) 0) 0 1 :=
   (theorem_10_2_7 zero_lt_one h ((p302_l35 zero_lt_one).mpr (integrable_zero ..))).1

@@ -80,7 +80,7 @@ theorem exercise_9_3_15_c : ∃ a : SeqR, ordered a ∧ divergent (fun n => a n*
     nlinarith [pi_gt_three]
   refine ⟨_,a,fun g => example_3_7_6_b.2 ?_⟩
   convert exercise_3_7_4 (scaleSeries 2 g) (example_9_3_6_a_corrected m example_3_1_6_a h).2 using 1
-  ext n; simp only [Pi.add_apply,mul_comm (n:ℝ) 2,cos_two_mul']; ring
+  ext n; simp only [Pi.add_apply,mul_comm (n:ℝ) 2,cos_two_mul']; linear_combination -(1/(n:ℝ)) * sin_sq_add_cos_sq (n:ℝ)
 
 abbrev FiniteCosineIdentity := @p277_l43
 abbrev FiniteSineIdentity := @p277_l56

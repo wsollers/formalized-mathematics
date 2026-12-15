@@ -47,19 +47,19 @@ theorem exercise_10_4_12 {F : ℝ → ℝ} {u v : ℝ → ℝ → ℝ} (p : a < 
     apply theorem_10_4_5 (u := fun n => q (r n)) (fun n => R _) _ L U (fun n => P _)
     filter_upwards [ae_restrict_mem I.measurable] with x i
     apply ((hasDerivWithinAt_iff_tendsto_slope.mp (D _ i t j)).comp k).congr'
-    filter_upwards [k.eventually self_mem_nhdsWithin] with n h; simp [q,h]
+    filter_upwards [k.eventually self_mem_nhdsWithin] with n h; exact (if_pos (show r n ∈ S from h)).symm
   obtain ⟨r,k⟩ := exists_seq_tendsto (𝓝[S] t); obtain ⟨C,K,_⟩ := T k
   refine ⟨C,K,hasDerivWithinAt_iff_tendsto_slope.mpr ?_⟩
   have V : Tendsto z (𝓝[S] t) (𝓝 C) := by
     apply tendsto_iff_seq_tendsto.mpr; intro r h; obtain ⟨_,Y,Z⟩ := T h; rwa [← Y.unique K]
-  exact V.congr' (self_mem_nhdsWithin.mono fun _ i => if_pos i)
+  exact V.congr' ((show ∀ᶠ x in 𝓝[S] t, x ∈ S from self_mem_nhdsWithin).mono fun _ i => if_pos i)
 
 abbrev lap (f : ℝ → ℝ) (t x : ℝ) := exp (-t*x)*f x
 abbrev Laplace (f : ℝ → ℝ) (t : ℝ) := ∫ x in Ioi (0:ℝ), lap f t x
 abbrev lapD (f : ℝ → ℝ) (t x : ℝ) := -x*exp (-t*x)*f x
 
 theorem lapSlope (f : ℝ → ℝ) (t x : ℝ) : HasDerivAt (fun r => lap f r x) (lapD f t x) t := by
-  convert (((hasDerivAt_id' t).neg.mul_const x).exp.mul_const (f x)) using 1; unfold lapD; ring
+  convert! (((hasDerivAt_id' t).neg.mul_const x).exp.mul_const (f x)) using 1; unfold lapD; simp only [Pi.neg_apply]; ring
 
 theorem lapInt (C : ContinuousOn f (Ici 0)) (m : ∀ x ≥ 0, |f x| ≤ M) (p : 0 < t) : IntegrableOn (lap f t) (Ioi 0) := by
   have H := (rayBridge.mp (exercise_10_3_9_a p).1).mul_const M

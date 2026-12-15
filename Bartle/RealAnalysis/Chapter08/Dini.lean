@@ -54,7 +54,7 @@ theorem theorem_8_2_6 (C : ∀ n ≥ 1, ContinuousOn (F n) (Icc a b))
     rw [abs_of_nonpos (sub_nonpos.mpr z)]
     linarith [m k u n (v.trans hn) x hx]
   rcases (le_of_not_gt l).eq_or_lt with rfl|e
-  · obtain ⟨k,q,r⟩ := lemma_8_1_3.mp h ε p a (left_mem_Icc.mpr le_rfl)
+  · obtain ⟨k,q,r⟩ := lemma_8_1_3.mp h ε p _ (left_mem_Icc.mpr le_rfl)
     exact ⟨k,q,fun n hn x hx => by
       have t := le_antisymm hx.2 hx.1
       rw [t]; exact r n hn⟩
@@ -123,7 +123,7 @@ theorem exercise_8_2_1 :
     Pointwise F threshold (Icc 0 2) ∧ ¬ ContinuousOn threshold (Icc 0 2) ∧
       ¬ UniformLimit F threshold (Icc 0 2) := by
   have t : ¬ ContinuousOn threshold (Icc 0 2) := fun c =>
-    leftJump (fun x hx => if_pos hx.2) (by norm_num [threshold])
+    leftJump (A := Icc (0:ℝ) 2) (fun x hx => if_pos hx.2) (by norm_num [threshold])
       (fun x hx => ⟨hx.1.le,by linarith [hx.2]⟩) (c 1 (by norm_num))
   refine ⟨fun x hx => exercise_8_1_4 x hx.1,t,fun h => t (theorem_8_2_2 ?_ h)⟩
   intro n _
@@ -139,7 +139,8 @@ theorem exercise_8_2_3 :
   · convert h.mul_const (n:ℝ) using 1
     ext t; rw [div_mul_cancel₀ _ (by positivity)]
   exact Eventually.of_forall fun n x _ => by
-    simp only [sub_zero,abs_div,abs_of_nonneg (Nat.cast_nonneg n)]
+    change |dirichlet x / (n:ℝ) - 0| ≤ 1/n
+    simp only [sub_zero,abs_div,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
     exact div_le_div_of_nonneg_right (by unfold dirichlet Chapter05.splitRat; split <;> norm_num)
       (Nat.cast_nonneg n)
 abbrev VanishingDirichletCopies := @exercise_8_2_3
@@ -173,7 +174,7 @@ theorem exercise_8_2_6 :
   constructor
   · intro x hx
     rcases hx.1.eq_or_lt with h|h
-    · subst x; simp [origin,Lim,p239_l35]
+    · subst x; change Tendsto (fun n : ℕ => 1/(1+(0:ℝ))^n) atTop (𝓝 (origin 0)); simp [origin]
     simpa [origin,h.ne',one_div,inv_pow,Lim,p239_l35] using
       (tendsto_pow_atTop_nhds_zero_of_lt_one (show 0 ≤ (1+x)⁻¹ by positivity)
         (inv_lt_one_of_one_lt₀ (by linarith)))
@@ -198,6 +199,7 @@ theorem p384_l43_counterexample : ∃ u : SeqR, Lim u 1 ∧ (∀ n ≥ 1, |u n-1
     filter_upwards [eventually_gt_atTop 2] with n hn
     simp [show n ≠ 1 by omega,hn.ne']
   intro n _
+  dsimp only
   split_ifs <;> norm_num
 abbrev UnitTailRadiusIsNotDiameter := @p384_l43_counterexample
 
@@ -225,14 +227,14 @@ theorem exercise_8_2_17 :
       (by simp [elementary]) (by positivity) (fun x hx => ⟨hx.1.le,hx.2.le.trans (z n p)⟩)
   · intro x hx
     rcases hx.1.eq_or_lt with h|h
-    · subst x; simp [elementary,p239_l35,Lim]
+    · subst x; change Tendsto (fun n : ℕ => elementary (Ioo 0 (1/(n:ℝ))) 0) atTop (𝓝 0); simp [elementary]
     apply tendsto_const_nhds.congr'
     filter_upwards [example_3_1_6_a.eventually (gt_mem_nhds h)] with n hn
     exact (indicator_of_notMem (show x ∉ Ioo (0:ℝ) (1/n) from fun t => hn.not_ge t.2.le) _).symm
   intro n hn
   have t : 0 < 1/(n:ℝ) := by positivity
   have i : (1/(n:ℝ))/2 ∈ Ioo (0:ℝ) (1/n) := ⟨by positivity,by linarith⟩
-  exact ⟨⟨i.1.le,i.2.le.trans (z n hn)⟩,by simp [elementary,i]⟩
+  exact ⟨⟨i.1.le,i.2.le.trans (z n hn)⟩,by simp only [elementary,indicator_of_mem i,sub_zero,abs_one,le_refl]⟩
 abbrev DiniWithoutTermContinuity := @exercise_8_2_17
 
 theorem exercise_8_2_18 : Decreasing powers (Icc 0 1) ∧
@@ -248,7 +250,7 @@ theorem exercise_8_2_19 :
     ¬ UniformLimit F (fun _ => 0) (Ici 0) :=
   ⟨fun m p n h x hx => div_le_div_of_nonneg_left hx (by positivity) (by exact_mod_cast h),
     fun n => by fun_prop,fun x _ => exercise_3_1_4 x,continuous_const,
-    moving one_pos (fun n => n) fun n p => ⟨Nat.cast_nonneg _,by simp [show n ≠ 0 by omega]⟩⟩
+    moving one_pos (fun n => n) fun n p => ⟨mem_Ici.mpr (Nat.cast_nonneg _),by simp [show n ≠ 0 by omega]⟩⟩
 abbrev DiniWithoutBoundedness := @exercise_8_2_19
 
 theorem exercise_8_2_20 : Decreasing powers (Ico 0 1) ∧

@@ -12,7 +12,8 @@ lemma finiteExp (p : 0 < M) (o : 0 ≤ x) :
   have D : UD (fun t => exp (-M*t)/ -M) (fun t => exp (-M*t)) (Icc 0 x) := by
     apply compactD _ (by fun_prop)
     intro t _
-    convert (((hasDerivAt_id' t).const_mul (-M)).exp.div_const (-M)) using 1; field_simp
+    apply (((hasDerivAt_id' t).const_mul (-M)).exp.div_const (-M)).congr_deriv
+    field_simp
   rw [corollary_6_3_6 ordConnected_Icc D (left_mem_Icc.mpr o) (right_mem_Icc.mpr o),mul_zero,exp_zero]
   ring
 
@@ -34,7 +35,8 @@ theorem p234_l46 (p : 0 < M) : |area sinc 0 M-arctan M| ≤ 3/M := by
       unfold p230_l25 H damp
       rcases i.1.eq_or_lt with rfl|q
       · simp [areaConst]
-      · rw [show (fun x => exp (-x*t)*sin (1*t)) = (fun x => sin t*exp (-t*x)) by
+      · dsimp only
+        rw [show (fun x => exp (-x*t)*sin (1*t)) = (fun x => sin t*exp (-t*x)) by
             ext; rw [one_mul,mul_comm]; ring_nf,
           areaScale p.le (by fun_prop),finiteExp q p.le,
           show sinc t-sin t*((1-exp (-t*M))/t) = sinc t*exp (-M*t) by
@@ -68,6 +70,7 @@ theorem p234_l46 (p : 0 < M) : |area sinc 0 M-arctan M| ≤ 3/M := by
   rw [J] at A
   rw [example_6_5_7_atan]
   unfold V at B
+  rw [show 3/M = 3*(1/M) by ring]
   exact abs_le.mpr ⟨by linarith [(abs_le.mp A).1,(abs_le.mp B).1],
     by linarith [(abs_le.mp A).2,(abs_le.mp B).2]⟩
 
@@ -123,7 +126,7 @@ theorem exercise_6_5_13_b : LocalUC p238_l29 (Ici 0) ∧ UC p238_l29 (Icc 0 1) �
         exact (if_neg k.ne).symm
       · have D : ContinuousAt spil x :=
           ContinuousAt.div (by fun_prop) (continuousAt_log j)
-            (log_ne_zero_of_pos_of_ne_one ((mem_Ici.mp hx).lt_of_ne j.symm) i)
+            (log_ne_zero_of_pos_of_ne_one ((mem_Ici.mp hx).lt_of_ne (Ne.symm j)) i)
         rw [show p238_l29 x = spil x by simp [p238_l29,i]]
         apply (D.mono_left nhdsWithin_le_nhds).congr'
         filter_upwards [mem_nhdsWithin_of_mem_nhds (compl_singleton_mem_nhds i)] with y t
@@ -136,8 +139,8 @@ lemma sinePrimitive (i : 2 ≤ x) :
   have D : UD (fun t => -cos (π*t)/π) (fun t => sin (π*t)) (Icc 2 x) := by
     apply compactD _ (by fun_prop)
     intro t _
-    convert ((((hasDerivAt_id' t).const_mul π).cos).neg.div_const π) using 1
-    have := pi_pos; field_simp; ring
+    apply ((((hasDerivAt_id' t).const_mul π).cos).neg.div_const π).congr_deriv
+    have := pi_pos; field_simp <;> ring
   exact corollary_6_3_6 ordConnected_Icc D (left_mem_Icc.mpr i) (right_mem_Icc.mpr i)
 
 theorem exercise_6_5_13_c : AtRight p238_l29 0 := by
@@ -156,7 +159,7 @@ theorem exercise_6_5_13_c : AtRight p238_l29 0 := by
   apply (lemma_5_3_12 exercise_6_5_13_b.1 (show (0:ℝ) ≤ 2 by norm_num)).1.mp
   refine ⟨L,H.congr' ?_⟩
   filter_upwards [eventually_ge_atTop (2:ℝ)] with y o
-  rw [areaEq o (ucCont (exercise_6_5_13_b.1 (by norm_num) (by linarith)))]
+  rw [areaEq o (ucCont (exercise_6_5_13_b.1 (by norm_num) (mem_Ici.mpr (by linarith))))]
   apply intervalIntegral.integral_congr
   rw [uIcc_of_le o]
   intro t i
@@ -178,12 +181,12 @@ theorem exercise_6_5_13_c_abs : Tendsto (area (fun t => |p238_l29 t|) 0) atTop a
   have B := proposition_6_5_1 ordConnected_Icc (Subset.refl _) o (V p (p.trans O))
     (restrictD (exercise_6_1_1_b π) (subset_univ _))
     (fun t i => ⟨mul_le_mul_of_nonneg_left i.1 pi_pos.le,mul_le_mul_of_nonneg_left i.2 pi_pos.le⟩)
-  rw [← localCut ordConnected_Ici V le_rfl (p.trans O) p,add_sub_cancel_left,← B,
-    ← localCut ordConnected_Ici U le_rfl (show 0 ≤ y by linarith) (show (0:ℝ) ≤ 2 by norm_num)]
-  apply le_add_of_nonneg_of_le (areaNonneg (by norm_num) (ucCont (U le_rfl (by norm_num))) (fun _ _ => abs_nonneg _))
+  rw [← localCut ordConnected_Ici V (mem_Ici.mpr le_rfl) (p.trans O) p,add_sub_cancel_left,← B,
+    ← localCut ordConnected_Ici U (mem_Ici.mpr le_rfl) (show 0 ≤ y by linarith) (show (0:ℝ) ≤ 2 by norm_num)]
+  apply le_add_of_nonneg_of_le (areaNonneg (by norm_num) (ucCont (U (mem_Ici.mpr le_rfl) (by norm_num))) (fun _ _ => abs_nonneg _))
   refine areaMono o ((ucCont (V p (p.trans O))).comp (by fun_prop) (fun t i =>
     ⟨mul_le_mul_of_nonneg_left i.1 pi_pos.le,mul_le_mul_of_nonneg_left i.2 pi_pos.le⟩) |>.mul continuousOn_const)
-    (ucCont (U (by norm_num) (by linarith))) ?_
+    (ucCont (U (mem_Ici.mpr (by norm_num)) (mem_Ici.mpr (by linarith)))) ?_
   intro t i
   have q : 1 < t := by linarith [i.1]
   have r := zero_lt_one.trans q

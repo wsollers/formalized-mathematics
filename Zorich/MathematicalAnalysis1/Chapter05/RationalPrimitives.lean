@@ -19,9 +19,9 @@ theorem p336_l04 (h : x-a ≠ 0) (k : ℕ) :
     HasDerivAt (fun t => -1/((k+1:ℝ)*(t-a)^(k+1))) (1/(x-a)^(k+2)) x := by
   have d := (hasDerivAt_id' x).sub_const a
   refine ⟨example_5_2_6 d h,?_⟩
-  convert (hasDerivAt_const x (-1:ℝ)).div ((d.pow (k+1)).const_mul (k+1:ℝ))
+  convert! (hasDerivAt_const x (-1:ℝ)).div ((d.pow (k+1)).const_mul (k+1:ℝ))
     (mul_ne_zero (by positivity) (pow_ne_zero _ h)) using 1
-  simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,pow_succ]; field_simp; ring
+  simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,pow_succ,Pi.mul_apply,Pi.pow_apply]; field_simp <;> ring
 
 -- 336:15-35 claim TranslateQuadratic | Complete the square and translate the numerator simultaneously.
 theorem p336_l15 (b c p q x : ℝ) (k : ℕ) (h : ∀ z, z^2+p*z+q ≠ 0) :
@@ -30,7 +30,7 @@ theorem p336_l15 (b c p q x : ℝ) (k : ℕ) (h : ∀ z, z^2+p*z+q ≠ 0) :
   constructor
   · by_contra! e
     apply h (√(p^2/4-q)-p/2)
-    nlinarith [sq_sqrt (sub_nonneg.mpr e)]
+    nlinarith [sq_sqrt (show 0 ≤ p^2/4-q by linarith)]
   congr 1 <;> ring_nf
 
 -- 336:36-50 claim QuadraticNumeratorPrimitive | (5.175) The odd numerator uses the linear pole formulas and the chain rule.
@@ -41,8 +41,8 @@ theorem p336_l36 (h : x^2+a^2 ≠ 0) (k : ℕ) :
   have e := p336_l04 (x := x^2+a^2) (a := 0) (by simpa) k
   simp only [sub_zero] at e
   constructor
-  · convert (e.1.comp x d).div_const 2 using 1; norm_num; ring
-  convert (e.2.comp x d).div_const 2 using 1; norm_num; ring
+  · convert! (e.1.comp x d).div_const 2 using 1; norm_num; ring
+  convert! (e.2.comp x d).div_const 2 using 1; norm_num; ring
 
 -- 336:51-81 claim QuadraticReduction | (5.176–177) Inductive step for reciprocal powers, k positive and a nonzero.
 theorem p336_l51 (hk : 0 < k) (ha : a ≠ 0) (d : HasDerivAt F (1/(x^2+a^2)^k) x) :
@@ -51,17 +51,17 @@ theorem p336_l51 (hk : 0 < k) (ha : a ≠ 0) (d : HasDerivAt F (1/(x^2+a^2)^k) x
   have p : 0 < x^2+a^2 := by positivity
   have q : (0:ℝ) < k := by exact_mod_cast hk
   have y := (hasDerivAt_pow 2 x).add_const (a^2)
-  convert (((hasDerivAt_id' x).div (y.pow k) (by positivity)).add
+  convert! (((hasDerivAt_id' x).div (y.pow k) (pow_ne_zero _ p.ne')).add
     (d.const_mul (2*k-1:ℝ))).div_const (2*k*a^2) using 1
   have e : (x^2+a^2)^(k-1) = (x^2+a^2)^k/(x^2+a^2) := by
     rw [eq_div_iff p.ne',← pow_succ,Nat.sub_add_cancel hk]
-  rw [e,pow_succ]; norm_num; field_simp; ring
+  rw [e,pow_succ]; norm_num; field_simp <;> ring
 
 -- 336:82-337:5 claim QuadraticBase | (5.178) Initial arctangent primitive.
 theorem p336_l82 (ha : a ≠ 0) (x : ℝ) :
     HasDerivAt (fun t => arctan (t/a)/a) (1/(x^2+a^2)) x := by
-  convert ((example_5_2_11 (x/a)).comp x ((hasDerivAt_id' x).div_const a)).div_const a using 1
-  field_simp; ring
+  convert! ((example_5_2_11 (x/a)).comp x ((hasDerivAt_id' x).div_const a)).div_const a using 1
+  field_simp <;> ring
 
 -- 337:6-11 open proposition proposition_5_7_2 | Assemble the rational, logarithmic and arctangent parts for arbitrary Q and track the common denominator before cancellation, lowering every positive multiplicity by one.
 -- 337:12-52 claim ThreeSimplePoles | (5.179) Residue calculation and uniqueness of the linear system.
@@ -82,9 +82,9 @@ theorem example_5_7_13_corrected (l : x-1 ≠ 0) (r : x+1 ≠ 0) (s : x+2 ≠ 0)
     HasDerivAt (fun t => 2*log |t-1|-log |t+1|+log |t+2|)
       ((2*x^2+5*x+5)/((x^2-1)*(x+2))) x := by
   have d := hasDerivAt_id' x
-  convert (((example_5_2_6 (d.sub_const 1) l).const_mul 2).sub
+  convert! (((example_5_2_6 (d.sub_const 1) l).const_mul 2).sub
     (example_5_2_6 (d.add_const 1) r)).add (example_5_2_6 (d.add_const 2) s) using 1
-  rw [show x^2-1 = (x-1)*(x+1) by ring]; field_simp; ring
+  rw [show x^2-1 = (x-1)*(x+1) by ring]; field_simp <;> ring
 
 def improper14 (x : ℝ) :=
   (x^7-2*x^6+4*x^5-5*x^4+4*x^3-5*x^2-x)/((x-1)^2*(x^2+1)^2)
@@ -92,7 +92,7 @@ def improper14 (x : ℝ) :=
 -- 338:4-60 claim RepeatedFactors | (5.180–182) Quotient x and partial fractions with A=−1,B=1,C=D=F=1,E=0.
 theorem p338_l04 (h : x-1 ≠ 0) :
     improper14 x = x-1/(x-1)^2+1/(x-1)+(x+1)/(x^2+1)^2+1/(x^2+1) := by
-  unfold improper14; field_simp; ring
+  unfold improper14; field_simp <;> ring
 
 -- 339:4-46 open example example_5_7_14 | The rational term in I₂ must have denominator 2(x²+1), not 2(x²+1)²; the final sum also omits −1/(2(x²+1)).
 -- 339:4-46 counterexample RepeatedFactorsMistake | At x=2 compare the rate of the printed primitive with the integrand.
@@ -106,10 +106,10 @@ theorem example_5_7_14_corrected (h : x-1 ≠ 0) :
       (improper14 x) x := by
   have d := (hasDerivAt_id' x).sub_const 1
   have q := hasDerivAt_pow 2 x
-  convert ((((q.div_const 2).add ((hasDerivAt_const x (1:ℝ)).div d h)).add
+  convert! ((((q.div_const 2).add ((hasDerivAt_const x (1:ℝ)).div d h)).add
     (d.div ((q.add_const 1).const_mul 2) (by positivity))).add
     (example_5_2_6 d h)).add ((example_5_2_11 x).const_mul (3/2)) using 1
-  rw [p338_l04 h,add_comm 1 (x^2)]; norm_num; field_simp; ring
+  rw [p338_l04 h,add_comm 1 (x^2)]; norm_num; field_simp <;> ring
 
 -- 339:49-58 definition RationalPair | Rational expressions are quotients of finite linear combinations of bivariate monomials where the denominator is nonzero.
 def p339_l49 (R : ℝ → ℝ → ℝ) :=
@@ -133,7 +133,7 @@ theorem p339_l59 (h : cos (x/2) ≠ 0) :
     rw [a,tan_eq_sin_div_cos]; field_simp; nlinarith [sin_sq_add_cos_sq (x/2)]
   have a := sin_two_mul (x/2)
   rw [mul_div_cancel₀ _ (by norm_num : (2:ℝ) ≠ 0)] at a
-  rw [a,tan_eq_sin_div_cos]; field_simp; ring
+  rw [a,tan_eq_sin_div_cos]; field_simp <;> ring
 
 -- 340:26-65 claim TangentSubstitution | Squared sine and cosine and the differential under t=tan x.
 theorem p340_l26 (h : cos x ≠ 0) : cos x^2 = 1/(1+tan x^2) ∧
@@ -156,16 +156,17 @@ theorem example_5_7_15 (h : cos (x/2) ≠ 0) :
     HasDerivAt (fun y => arctan ((3*tan (y/2)+1)/(2*√2))/√2) (1/(3+sin x)) x := by
   obtain ⟨_,k,d⟩ := p339_l59 h
   have z := ((d.const_mul 3).add_const 1).div_const (2*√2)
-  convert ((example_5_2_11 _).comp x z).div_const (√2) using 1
+  convert! ((example_5_2_11 _).comp x z).div_const (√2) using 1
   have p : 0 < 3+sin x := by linarith [neg_one_le_sin x]
   rw [k] at p ⊢
-  field_simp; ring_nf; norm_num [sq_sqrt]
+  have hn : 3*(1+tan (x/2)^2)+2*tan (x/2) ≠ 0 := by nlinarith [sq_nonneg (tan (x/2)+1)]
+  field_simp [show 0 < 1+tan (x/2)^2 by positivity] <;> ring_nf <;> norm_num [sq_sqrt]
 
 -- 341:49-67 example SquaredSumPrimitive | Tangent chart omits cos x=0; the equivalent quotient −cos x/(sin x+cos x) extends there.
 theorem example_5_7_16 (h : sin x+cos x ≠ 0) :
     HasDerivAt (fun t => -cos t/(sin t+cos t)) (1/(sin x+cos x)^2) x := by
-  convert (p330_l19 x).div ((hasDerivAt_sin x).add (hasDerivAt_cos x)) h using 1
-  field_simp; nlinarith [sin_sq_add_cos_sq x]
+  convert! (p330_l19 x).div ((hasDerivAt_sin x).add (hasDerivAt_cos x)) h using 1
+  simp only [Pi.add_apply]; field_simp; nlinarith [sin_sq_add_cos_sq x]
 
 -- 341:68-145 example TripleAnglePrimitive | Equivalent chart-free ratio with √6/3 for √(2/3); avoid both logarithmic zeros.
 theorem example_5_7_17 (h : 2*sin (3*x)^2-3*cos (3*x)^2+1 ≠ 0) :
@@ -174,27 +175,28 @@ theorem example_5_7_17 (h : 2*sin (3*x)^2-3*cos (3*x)^2+1 ≠ 0) :
     HasDerivAt (fun t => (log |A t|-log |B t|)/(6*√6)) (1/(2*sin (3*x)^2-3*cos (3*x)^2+1)) x := by
   intro A B
   have e : A x*B x = 3*(2*sin (3*x)^2-3*cos (3*x)^2+1) := by
-    unfold A B; ring_nf; norm_num [sq_sqrt]; linarith [sin_sq_add_cos_sq (3*x)]
+    unfold A B; ring_nf; norm_num [sq_sqrt]; linarith [sin_sq_add_cos_sq (x*3)]
   have m : A x*B x ≠ 0 := by rw [e]; exact mul_ne_zero (by norm_num) h
   have d := (hasDerivAt_id' x).const_mul 3
   have s := d.sin.const_mul 3
   have c := d.cos.const_mul (√6)
-  convert ((example_5_2_6 (s.sub c) (left_ne_zero_of_mul m)).sub
+  convert! ((example_5_2_6 (s.sub c) (left_ne_zero_of_mul m)).sub
     (example_5_2_6 (s.add c) (right_ne_zero_of_mul m))).div_const (6*√6) using 1
   rw [show 2*sin (3*x)^2-3*cos (3*x)^2+1 = A x*B x/3 by linarith]
   have l := left_ne_zero_of_mul m
   have r := right_ne_zero_of_mul m
   unfold A B at *
-  field_simp; ring_nf; linear_combination 18*√6 * (sin_sq_add_cos_sq (3*x))
+  simp only [Pi.add_apply,Pi.sub_apply]
+  field_simp <;> ring_nf; linear_combination (-6*√6) * (sin_sq_add_cos_sq (x*3))
 
 -- 342:4-24 example SinePowerPrimitive | Substitute sine and integrate two negative integer powers.
 theorem example_5_7_18 (h : sin x ≠ 0) :
     HasDerivAt (fun t => 1/(4*sin t^4)-1/(6*sin t^6)) (cos x^3/sin x^7) x := by
   have d := hasDerivAt_sin x
   have a := hasDerivAt_const x (1:ℝ)
-  convert (a.div ((d.pow 4).const_mul 4) (by positivity)).sub
-    (a.div ((d.pow 6).const_mul 6) (by positivity)) using 1
-  norm_num; field_simp; ring_nf
+  convert! (a.div ((d.pow 4).const_mul 4) (mul_ne_zero (by norm_num) (pow_ne_zero _ h))).sub
+    (a.div ((d.pow 6).const_mul 6) (mul_ne_zero (by norm_num) (pow_ne_zero _ h))) using 1
+  norm_num; field_simp <;> ring_nf
   rw [show cos x^3 = cos x*(1-sin x^2) by nlinarith [congrArg (fun y => y*cos x) (sin_sq_add_cos_sq x)]]
   ring
 

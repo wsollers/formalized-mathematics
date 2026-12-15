@@ -20,21 +20,21 @@ theorem p263_l41 (s t : SeqR) (n : ℕ) :
   unfold pref
   rw [Finset.sum_mul]
   calc
-    _ ≤ ∑ k ∈ Finset.range n, ∑ j ∈ Finset.range (k+1), |s j|*|t (k-j)| := by
+    _ ≤ ∑ k ∈ Finset.range n, ∑ j ∈ Finset.range (k+1), |s j| * |t (k-j)| := by
       apply Finset.sum_le_sum; intro k _; simpa [cauchyProduct,abs_mul] using
         Finset.abs_sum_le_sum_abs (fun j => s j*t (k-j)) (Finset.range (k+1))
-    _ = ∑ k ∈ Finset.range n, ∑ j ∈ Finset.range n, if j ≤ k then |s j|*|t (k-j)| else 0 := by
+    _ = ∑ k ∈ Finset.range n, ∑ j ∈ Finset.range n, if j ≤ k then |s j| * |t (k-j)| else 0 := by
       apply Finset.sum_congr rfl; intro k i; rw [← Finset.sum_filter]
+      have hn := Finset.mem_range.mp i
       congr 1; ext j; simp; omega
     _ ≤ _ := by
       rw [Finset.sum_comm]; apply Finset.sum_le_sum; intro j h
       rw [← Finset.sum_filter,show (Finset.range n).filter (fun k => j ≤ k) = Finset.Ico j n by
-        ext; simp,← Finset.mul_sum]
+        ext; simp [and_comm],← Finset.mul_sum]
       apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-      rw [← Finset.sum_range_add_sum_Ico _ (Nat.le_of_lt (Finset.mem_range.mp h))] -- split only the outer bound
       have a := Finset.sum_Ico_eq_sum_range (fun k => |t (k-j)|) j n
       simp only [Nat.add_sub_cancel_left] at a
-      rw [a,Finset.sum_range_add_sum_Ico]
+      rw [a]
       exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (Nat.sub_le _ _))
         (fun _ _ _ => abs_nonneg _)
 
@@ -50,10 +50,12 @@ theorem theorem_7_3_30_1 (h : Rep s f (Ioo (-R) R)) (k : Rep t g (Ioo (-T) T)) :
   have A (x) (i : x ∈ D) := lt_min_iff.mp (abs_lt.mpr i)
   constructor
   · intro x i
+    change Tendsto (fun n => ∑ j ∈ Finset.range n, (s j+t j)*x^j) atTop (𝓝 (f x+g x))
     simpa [definition_7_3_5,SumTo,Lim,pref,terms,term,add_mul,Finset.sum_add_distrib] using
       (h x (abs_lt.mp (A x i).1)).add (k x (abs_lt.mp (A x i).2))
   constructor
   · intro x i
+    change Tendsto (fun n => ∑ j ∈ Finset.range n, (s j-t j)*x^j) atTop (𝓝 (f x-g x))
     simpa [definition_7_3_5,SumTo,Lim,pref,terms,term,sub_mul,Finset.sum_sub_distrib] using
       (h x (abs_lt.mp (A x i).1)).sub (k x (abs_lt.mp (A x i).2))
   intro x i
@@ -71,12 +73,14 @@ decreasing_by exact Finset.mem_range.mp j.property
 
 lemma recurseInv (t : SeqR) {n : ℕ} (p : n ≠ 0) :
     inverseCoeffs t n = -(t 0)⁻¹ * ∑ j ∈ Finset.range n, inverseCoeffs t j * t (n-j) := by
-  rw [inverseCoeffs,if_neg p,Finset.sum_attach]
+  rw [inverseCoeffs,if_neg p,Finset.sum_attach _ (fun j => inverseCoeffs t j * t (n-j))]
+
+@[simp] private lemma invZero (t : SeqR) : inverseCoeffs t 0 = (t 0)⁻¹ := by rw [inverseCoeffs]; simp
 
 theorem p264_l03 (p : t 0 ≠ 0) (n : ℕ) :
     cauchyProduct (inverseCoeffs t) t n = if n = 0 then 1 else 0 := by
   by_cases z : n = 0
-  · subst n; simp [cauchyProduct,inverseCoeffs,p]
+  · subst n; simp [cauchyProduct,p]
   rw [if_neg z,cauchyProduct,Finset.sum_range_succ,Nat.sub_self,recurseInv t z]
   field_simp; ring
 
@@ -96,23 +100,23 @@ theorem p264_l35 :
     fun n i => by simp at i; simp [terms,term,t,show n ≠ 0 by omega,show n ≠ 1 by omega]
   refine ⟨by norm_num [t],⟨_,ofSum s.hasSum⟩,fun k => ?_,?_⟩
   · simp only [terms,term,t,one_pow,mul_one]; split_ifs <;> norm_num
-  have w : 1 ≤ Real.sqrt 2 := by nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2),
-    Real.sqrt_nonneg 2]
+  have w : 1 ≤ Real.sqrt 2 := by
+    nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2),Real.sqrt_nonneg 2]
   rw [max_eq_right w,Real.sq_sqrt (by norm_num),recurseInv t one_ne_zero]
-  norm_num [t,inverseCoeffs]
+  norm_num [t]
 
 theorem p264_l26_counterexample : ¬ |inverseCoeffs (fun _ => -1) 0| ≤ 1/(-1) := by
-  norm_num [inverseCoeffs]
+  norm_num
 
 theorem p264_l26_corrected {M a : ℝ} (p : 0 < a) (b : 0 ≤ M)
     (k : ∀ j, |terms t a j| ≤ M) (n : ℕ) :
-    pref (fun j => |terms (inverseCoeffs t) a j|) (n+1) ≤ |(t 0)⁻¹|*(1+|(t 0)⁻¹|*M)^n := by
+    pref (fun j => |terms (inverseCoeffs t) a j|) (n+1) ≤ |(t 0)⁻¹| * (1+|(t 0)⁻¹| * M)^n := by
   let v := inverseCoeffs t
   induction n with
-  | zero => simp [pref,terms,term,inverseCoeffs]
+  | zero => simp [pref,terms,term]
   | succ n ih =>
     let P := pref (fun j => |terms v a j|) (n+1)
-    have w : |terms v a (n+1)| ≤ |(t 0)⁻¹|*(P*M) := by
+    have w : |terms v a (n+1)| ≤ |(t 0)⁻¹| * (P*M) := by
       change |inverseCoeffs t (n+1)*a^(n+1)| ≤ _
       rw [recurseInv t (Nat.succ_ne_zero _),mul_assoc,abs_mul,abs_neg,Finset.sum_mul]
       apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
@@ -121,11 +125,11 @@ theorem p264_l26_corrected {M a : ℝ} (p : 0 < a) (b : 0 ≤ M)
       intro j i
       have u := Finset.mem_range.mp i
       rw [show inverseCoeffs t j*t (n+1-j)*a^(n+1) = terms v a j*terms t a (n+1-j) by
-        unfold terms term v; rw [show a^(n+1) = a^j*a^(n+1-j) by rw [← pow_add]; congr; omega]; ring,abs_mul]
+        unfold terms term v; rw [show a^(n+1) = a^j*a^(n+1-j) by rw [← pow_add, Nat.add_sub_of_le (by omega : j ≤ n+1)]]; ring,abs_mul]
       exact mul_le_mul_of_nonneg_left (k _) (abs_nonneg _)
     rw [step,pow_succ,← mul_assoc]
     exact (add_le_add (le_refl P) w).trans (by
-      rw [show P+|(t 0)⁻¹|*(P*M) = P*(1+|(t 0)⁻¹|*M) by ring]
+      rw [show P+|(t 0)⁻¹| * (P*M) = P*(1+|(t 0)⁻¹| * M) by ring]
       exact mul_le_mul_of_nonneg_right ih (by positivity))
 
 theorem theorem_7_3_30_2 (p : 0 < T) (h : Rep t g (Ioo (-T) T)) (q : t 0 ≠ 0) :
@@ -134,7 +138,7 @@ theorem theorem_7_3_30_2 (p : 0 < T) (h : Rep t g (Ioo (-T) T)) (q : t 0 ≠ 0) 
   obtain ⟨a,j,l⟩ := exists_between p
   obtain ⟨M,k⟩ := (proposition_3_3_13 (interior h a (by rwa [abs_of_pos j]))).2
   have b := (abs_nonneg _).trans (k 0).le
-  let B := 1+|(t 0)⁻¹|*M
+  let B := 1+|(t 0)⁻¹| * M
   have c : 1 ≤ B := le_add_of_nonneg_right (by positivity)
   have e := zero_lt_one.trans_le c
   let r := a/B
@@ -145,7 +149,7 @@ theorem theorem_7_3_30_2 (p : 0 < T) (h : Rep t g (Ioo (-T) T)) (q : t 0 ≠ 0) 
     intro n
     have d := p264_l26_corrected j b (fun n => (k n).le) n
     rw [step] at d
-    have H : |terms (inverseCoeffs t) a n| ≤ |(t 0)⁻¹|*B^n := le_trans
+    have H : |terms (inverseCoeffs t) a n| ≤ |(t 0)⁻¹| * B^n := le_trans
       (le_add_of_nonneg_left (Finset.sum_nonneg fun _ _ => abs_nonneg _)) d
     rw [show terms (inverseCoeffs t) r n = terms (inverseCoeffs t) a n/B^n by
       simp [terms,term,r,div_pow,mul_div_assoc],abs_div,abs_of_pos (pow_pos e n)]
@@ -158,7 +162,7 @@ theorem theorem_7_3_30_2 (p : 0 < T) (h : Rep t g (Ioo (-T) T)) (q : t 0 ≠ 0) 
       simpa [terms,term,p264_l03 q] using ofSum (hasSum_single
         (f := terms (cauchyProduct (inverseCoeffs t) t) x) 0 (fun j z => by simp [terms,term,p264_l03 q,z]))
     exact tendsto_nhds_unique (G x i) Z
-  exact ⟨r,div_pos j e,u,fun x i => by rw [← eq_inv_of_mul_eq_one_left (H x i)]; exact A x i,
+  exact ⟨r,div_pos j e,u,fun x i => by change definition_7_3_5 _ _ (g x)⁻¹; rw [← eq_inv_of_mul_eq_one_left (H x i)]; exact A x i,
     fun x i => right_ne_zero_of_mul_eq_one (H x i)⟩
 
 abbrev exercise_7_3_11 := @p153_l30

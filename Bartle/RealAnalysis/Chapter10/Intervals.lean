@@ -30,7 +30,7 @@ def upperRay (a : ℝ) : Region :=
   ⟨Ici a,ordConnected_Ici,measurableSet_Ici,map (fun t => (a,t)) atTop,inferInstance,inferInstance,
     eventually_map.mpr ((eventually_gt_atTop a).mono fun t i => ⟨i,Icc_subset_Ici_self⟩),
     fun t i => eventually_map.mpr ((eventually_ge_atTop t).mono fun _ j => ⟨i,j⟩),
-    fun _ => a,fun n => a+n+1,fun n => by simp; linarith [Nat.cast_nonneg (α := ℝ) n],by
+    fun _ => a,fun n => a+n+1,fun n => ⟨by linarith [Nat.cast_nonneg (α := ℝ) n],le_refl a,by change a ≤ a+n+1; linarith [Nat.cast_nonneg (α := ℝ) n]⟩,by
       intro t i; obtain ⟨n,h⟩ := exists_nat_gt (t-a); have z : t < a+n+1 := by linarith
       exact ⟨n,⟨i,z.le⟩,by filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds z)] with _ j k using ⟨j,k.le⟩⟩⟩
 
@@ -38,17 +38,18 @@ def lowerRay (b : ℝ) : Region :=
   ⟨Iic b,ordConnected_Iic,measurableSet_Iic,map (fun t => (t,b)) atBot,inferInstance,inferInstance,
     eventually_map.mpr ((eventually_lt_atBot b).mono fun t i => ⟨i,Icc_subset_Iic_self⟩),
     fun t i => eventually_map.mpr ((eventually_le_atBot t).mono fun _ j => ⟨j,i⟩),
-    fun n => b-n-1,fun _ => b,fun n => by simp; linarith [Nat.cast_nonneg (α := ℝ) n],by
+    fun n => b-n-1,fun _ => b,fun n => ⟨by linarith [Nat.cast_nonneg (α := ℝ) n],by change b-n-1 ≤ b; linarith [Nat.cast_nonneg (α := ℝ) n],le_refl b⟩,by
       intro t i; obtain ⟨n,h⟩ := exists_nat_gt (b-t); have z : b-n-1 < t := by linarith
       exact ⟨n,⟨z.le,i⟩,by filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (lt_mem_nhds z)] with _ j k using ⟨k.le,j⟩⟩⟩
 
 def fullLine : Region :=
-  ⟨univ,ordConnected_univ,measurableSet_univ,farEnds,inferInstance,inferInstance,
+  ⟨univ,ordConnected_univ,MeasurableSet.univ,farEnds,inferInstance,inferInstance,
     ((eventually_lt_atBot (0:ℝ)).prod_mk (eventually_gt_atTop (0:ℝ))).mono fun z i => ⟨i.1.trans i.2,subset_univ _⟩,
     fun t _ => (eventually_le_atBot t).prod_mk (eventually_ge_atTop t),fun n => -(n:ℝ)-1,fun n => n+1,
     fun n => ⟨by linarith [Nat.cast_nonneg (α := ℝ) n],trivial,trivial⟩,by
       intro t _; obtain ⟨n,h⟩ := exists_nat_gt |t|; have p : -(n:ℝ)-1 < t := by linarith [abs_lt.mp h]
-      have q : t < n+1 := by linarith [abs_lt.mp h]; exact ⟨n,⟨p.le,q.le⟩,mem_nhdsWithin_of_mem_nhds (Icc_mem_nhds p q)⟩⟩
+      have q : t < n+1 := by linarith [abs_lt.mp h]
+      exact ⟨n,⟨p.le,q.le⟩,mem_nhdsWithin_of_mem_nhds (Icc_mem_nhds p q)⟩⟩
 
 abbrev vol (I : Region) := volume.restrict I.dom
 abbrev Value (I : Region) (f : ℝ → ℝ) (A : ℝ) := AtEnds I.dom I.ends f A
@@ -69,10 +70,10 @@ theorem finiteValue (p : a < b) : Value (closed a b p) f A ↔ HasG f a b A := b
 
 theorem positiveValue : Value (upperRay a) f A ↔ HasRay f a A := by
   rw [valueIff,theorem_10_3_2]; simp only [upperRay,tendsto_map'_iff,Function.comp_def]
-  exact and_congr_left' ⟨fun h y i => h _ le_rfl _ i.le i,fun h x i y _ j => (h _ (lt_of_le_of_lt i j)).subinterval i j.le le_rfl⟩
+  exact and_congr_left' ⟨fun h y i => h _ (le_refl a) _ i.le i,fun h x i y _ j => (h _ (lt_of_le_of_lt i j)).subinterval i j.le le_rfl⟩
 theorem negativeValue : Value (lowerRay b) f A ↔ HasLeft f b A := by
   rw [valueIff,p310_l48]; simp only [lowerRay,tendsto_map'_iff,Function.comp_def]
-  exact and_congr_left' ⟨fun h x i => h _ i.le _ le_rfl i,fun h x _ y i j => (h _ (j.trans_le i)).subinterval le_rfl j.le i⟩
+  exact and_congr_left' ⟨fun h x i => h _ i.le _ (le_refl b) i,fun h x _ y i j => (h _ (j.trans_le i)).subinterval le_rfl j.le i⟩
 theorem fullValue : Value fullLine f A ↔ HasLine f A := by rw [valueIff,theorem_10_3_6]; simp [LocalG,fullLine]
 
 theorem Value.unique (h : Value I f A) (k : Value I f B) : A = B :=

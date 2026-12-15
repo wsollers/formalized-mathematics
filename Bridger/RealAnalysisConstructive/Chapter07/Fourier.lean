@@ -8,17 +8,19 @@ noncomputable section
 open Set Filter Topology Real Chapter03 Chapter04 Chapter05 Chapter06
 variable {x a b z : ℝ} {S : Set ℝ}
 
-def saw (n : ℕ) (x : ℝ) := fourier sin x n
+def saw (n : ℕ) (x : ℝ) := Chapter03.fourier sin x n
 
 theorem exercise_7_1_10 (n : ℕ) : Function.Periodic (sums saw n) (2*π) := by
   intro x
+  unfold sums pref
   apply Finset.sum_congr rfl
   intro i _
-  unfold saw fourier wave
+  unfold saw Chapter03.fourier Chapter03.wave
+  dsimp only
   rw [mul_add,← Nat.cast_succ,sin_add_nat_mul_two_pi]
 
 theorem p247_l66 (p : 0 < a) (h : ∀ x ∈ S, a ≤ |sin (x/2)|) : US saw S := by
-  apply theorem_7_1_21 (u := fun i x => wave sin x i) (v := fun i _ => harm i) (B := 1/a)
+  apply theorem_7_1_21 (u := fun i x => Chapter03.wave sin x i) (v := fun i _ => harm i) (B := 1/a)
   · intro x i n
     apply ((p143_l36 (abs_pos.mp (p.trans_le (h x i)))).1 n).trans
     rw [abs_div,abs_one]; exact one_div_le_one_div_of_le p (h x i)
@@ -42,12 +44,14 @@ theorem example_7_1_22 : US saw (Icc (π/2) (3*π/2)) := by
   rw [show (k:ℝ)*(2*π)/2 = k*π by ring,sin_int_mul_pi] at t; exact lt_irrefl _ t
 
 theorem exercise_7_1_10_b (i : x ∈ Ioo (0:ℝ) (2*π)) :
-    SumTo (fourier sin x) ((π-x)/2) := by
+    SumTo (Chapter03.fourier sin x) ((π-x)/2) := by
   let v : SeqR := fun n => sin (n*x)/n
   obtain ⟨L,t⟩ := (example_3_3_39 x).1
   have w : SumTo v L := by
     rw [proposition_3_3_11_2 _ 1]
-    simpa [tail,pref,v,fourier,harm,wave,div_eq_mul_inv,mul_comm,add_comm] using t
+    convert t using 1
+    · funext n; simp [tail,v,Chapter03.fourier,harm,Chapter03.wave,div_eq_mul_inv,add_comm,mul_comm]
+    · simp [pref,v]
   let u := Complex.exp (x*Complex.I)
   have A : Tendsto (fun r : ℝ => (-(Complex.log (1-u*r))).im) (𝓝[<] 1) (𝓝 L) := by
     apply (Real.tendsto_tsum_powerSeries_nhdsWithin_lt w).congr'
@@ -58,7 +62,8 @@ theorem exercise_7_1_10_b (i : x ∈ Ioo (0:ℝ) (2*π)) :
     rw [← (Complex.hasSum_im D).tsum_eq]
     apply tsum_congr; intro n
     rw [mul_pow,← Complex.exp_nat_mul]
-    simp [v,Complex.exp_im,Complex.div_natCast_im,mul_div_right_comm,div_mul_eq_mul_div]
+    rw [← Complex.ofReal_pow, Complex.div_natCast_im]
+    simp [v,Complex.exp_im,mul_assoc,-Complex.ofReal_pow] <;> ring
   have Lp : 0 < (1-u).re := by
     simp [u,Complex.exp_re]
     exact lt_of_le_of_ne (cos_le_one _) (fun h =>
@@ -66,17 +71,17 @@ theorem exercise_7_1_10_b (i : x ∈ Ioo (0:ℝ) (2*π)) :
   have C : ContinuousAt (fun r : ℝ => (-(Complex.log (1-u*r))).im) 1 := by
     apply Complex.continuous_im.continuousAt.comp
     apply ContinuousAt.neg
-    apply Complex.continuousAt_log.comp
-    · left; simpa using Lp
-    fun_prop
+    apply (continuousAt_clog ?_).comp
+    · fun_prop
+    left; simpa using Lp
   have B := tendsto_nhds_unique A C.continuousWithinAt
-  rw [mul_one,Complex.neg_im,Complex.log_im] at B
+  simp only [Complex.ofReal_one,mul_one,Complex.neg_im,Complex.log_im] at B
   have E : 1-u = (↑(2*sin (x/2)):ℂ)*(Complex.cos (↑(x/2-π/2):ℂ)+
       Complex.sin (↑(x/2-π/2):ℂ)*Complex.I) := by
-    have c : cos x = 2*cos (x/2)^2-1 := by simpa using cos_two_mul (x/2)
-    have s : sin x = 2*sin (x/2)*cos (x/2) := by simpa using sin_two_mul (x/2)
+    have c : cos x = 2*cos (x/2)^2-1 := by simpa only [show 2*(x/2) = x by ring] using cos_two_mul (x/2)
+    have s : sin x = 2*sin (x/2)*cos (x/2) := by simpa only [show 2*(x/2) = x by ring] using sin_two_mul (x/2)
     apply Complex.ext <;> simp [u,Complex.exp_re,Complex.exp_im,← Complex.ofReal_cos,
-      ← Complex.ofReal_sin,cos_sub,sin_sub] <;> nlinarith [sin_sq_add_cos_sq (x/2)]
+      ← Complex.ofReal_sin,-Complex.ofReal_sub,-Complex.ofReal_div,cos_sub,sin_sub] <;> nlinarith [sin_sq_add_cos_sq (x/2)]
   rw [E,Complex.arg_mul_cos_add_sin_mul_I (by
     exact mul_pos two_pos (sin_pos_of_pos_of_lt_pi (by linarith [i.1]) (by linarith [i.2])))
     (by constructor <;> linarith [pi_pos,i.1,i.2])] at B
@@ -92,31 +97,32 @@ theorem p248_l04 (n : ℕ) (p : 0 < n) :
   let B := fun x : ℝ => toothLine x*sin (n*x)/n-cos (n*x)/(2*(n:ℝ)^2)
   let C := fun x : ℝ => -toothLine x*cos (n*x)/n-sin (n*x)/(2*(n:ℝ)^2)
   let I := Icc 0 (2*π)
-  have H (x) : HasDerivAt toothLine (-1/2) x := by
-    simpa [toothLine] using ((hasDerivAt_id' x).const_sub π).div_const 2
+  have H (x : ℝ) : HasDerivAt toothLine (-1/2) x := by
+    change HasDerivAt (fun x : ℝ => (π-x)/2) _ _
+    simpa using ((hasDerivAt_id' x).const_sub π).div_const 2
   have D : UD A toothLine I := by
     apply smoothD ordConnected_Icc _ (compactUC (by unfold toothLine; fun_prop))
     intro x _
-    convert (((hasDerivAt_id' x).const_mul π).div_const 2).sub
-      (((hasDerivAt_id' x).pow 2).div_const 4) using 1
+    apply ((((hasDerivAt_id' x).const_mul π).div_const 2).sub
+      (((hasDerivAt_id' x).pow 2).div_const 4)).congr_deriv
     unfold toothLine; ring
   have E : UD B (fun x => toothLine x*cos (n*x)) I := by
     apply smoothD ordConnected_Icc _ (compactUC (by unfold toothLine; fun_prop))
     intro x _
     have d := (hasDerivAt_id' x).const_mul (n:ℝ)
-    convert (((H x).mul d.sin).div_const (n:ℝ)).sub (d.cos.div_const (2*(n:ℝ)^2)) using 1
+    apply ((((H x).mul d.sin).div_const (n:ℝ)).sub (d.cos.div_const (2*(n:ℝ)^2))).congr_deriv
     field_simp; ring
   have F : UD C (fun x => toothLine x*sin (n*x)) I := by
     apply smoothD ordConnected_Icc _ (compactUC (by unfold toothLine; fun_prop))
     intro x _
     have d := (hasDerivAt_id' x).const_mul (n:ℝ)
-    convert (((H x).neg.mul d.cos).div_const (n:ℝ)).sub (d.sin.div_const (2*(n:ℝ)^2)) using 1
-    field_simp; ring
+    apply ((((H x).neg.mul d.cos).div_const (n:ℝ)).sub (d.sin.div_const (2*(n:ℝ)^2))).congr_deriv
+    simp only [Pi.neg_apply]; field_simp; ring
   have i : (0:ℝ) ∈ I := left_mem_Icc.mpr (by positivity)
   have j : 2*π ∈ I := right_mem_Icc.mpr (by positivity)
   rw [corollary_6_3_6 ordConnected_Icc D i j,corollary_6_3_6 ordConnected_Icc E i j,
     corollary_6_3_6 ordConnected_Icc F i j]
-  simp [A,B,C,toothLine,sin_nat_mul_two_pi,cos_nat_mul_two_pi] <;> constructor <;> field_simp <;> ring
+  simp [A,B,C,toothLine,show sin (n*(2*π)) = 0 by simpa using sin_add_nat_mul_two_pi 0 n,cos_nat_mul_two_pi] <;> constructor <;> field_simp <;> ring
 
 theorem p248_l14_counterexample : ¬∃ f g, UD f g univ ∧ Function.Periodic f (2*π) ∧
     EqOn f toothLine (Ioo 0 (2*π)) := by
@@ -130,7 +136,8 @@ theorem p248_l14_counterexample : ¬∃ f g, UD f g univ ∧ Function.Periodic f
 theorem p248_l14_corrected : UD toothLine (fun _ => -1/2) (Ioo 0 (2*π)) := by
   apply smoothD ordConnected_Ioo _ (constantUC _ _)
   intro x _
-  simpa [toothLine] using ((hasDerivAt_id' x).const_sub π).div_const 2
+  change HasDerivAt (fun x : ℝ => (π-x)/2) _ _
+  simpa using ((hasDerivAt_id' x).const_sub π).div_const 2
 
 def hstep (N : ℕ) := π/N
 
@@ -151,7 +158,7 @@ theorem p248_l25 (N : ℕ) (p : 0 < N) :
   simp only [exercise_7_1_10_c_i_corrected N p,Finset.sum_neg_distrib,abs_neg]
 
 theorem exercise_7_1_10_c_ii {N : ℕ} (p : 2 ≤ N) :
-    N/π ≤ pref (wave sin (hstep N)) N := by
+    N/π ≤ pref (Chapter03.wave sin (hstep N)) N := by
   have t : (2:ℝ) ≤ N := by exact_mod_cast p
   have q : 0 < hstep N := by unfold hstep; positivity
   have A : hstep N ≤ π/2 := by unfold hstep; gcongr
@@ -168,7 +175,8 @@ theorem exercise_7_1_10_c_ii {N : ℕ} (p : 2 ≤ N) :
 theorem exercise_7_1_10_c_iii {N : ℕ} (p : 2 ≤ N) :
     1/(2*π) ≤ |sums saw (N+N) (hstep N)-sums saw N (hstep N)| := by
   have t : (2:ℝ) ≤ N := by exact_mod_cast p
-  change _ ≤ |pref (fourier sin (hstep N)) (N+N)-pref _ N|
+  change _ ≤ |pref (Chapter03.fourier sin (hstep N)) (N+N)-pref (Chapter03.fourier sin (hstep N)) N|
+  try dsimp only
   rw [p132_l03,add_sub_cancel_left]
   apply le_trans _ (neg_le_abs _)
   rw [show 1/(2*π) = (1/(2*N:ℝ))*(N/π) by field_simp]
@@ -178,18 +186,18 @@ theorem exercise_7_1_10_c_iii {N : ℕ} (p : 2 ≤ N) :
   have l : (i:ℝ)+1 ≤ N := by exact_mod_cast Finset.mem_range.mp j
   have r : 0 ≤ sin ((i+1:ℝ)*hstep N) := sin_nonneg_of_nonneg_of_le_pi
     (by unfold hstep; positivity) (by unfold hstep; rw [← mul_div_assoc,div_le_iff₀ (by positivity)]; nlinarith [pi_pos])
-  unfold tail fourier wave harm
-  rw [← Nat.cast_succ,← Nat.cast_succ,← Nat.cast_succ,
-    show i+N+1 = N+(i+1) by omega,exercise_7_1_10_c_i_corrected N (by omega),mul_neg,neg_neg]
+  unfold tail Chapter03.fourier Chapter03.wave harm
+  rw [← Nat.cast_succ,← Nat.cast_succ,
+    show (N+i).succ = N+(i+1) by omega,exercise_7_1_10_c_i_corrected N (by omega),mul_neg,neg_neg]
   push_cast
   exact mul_le_mul_of_nonneg_right (one_div_le_one_div_of_le (by positivity) (by linarith)) r
 
 theorem p248_l54 {N : ℕ} (p : 2 ≤ N) :
     1/(2*π) ≤ |sums saw (N+N) (hstep N)-sums saw (N-1) (hstep N)| := by
   have z : saw (N-1) (hstep N) = 0 := by
-    unfold saw fourier wave
-    rw [← Nat.cast_succ,Nat.sub_add_cancel (by omega),
-      show (N:ℝ)*hstep N = π by have : 0 < N := by omega; unfold hstep; field_simp,sin_pi,mul_zero]
+    unfold saw Chapter03.fourier Chapter03.wave
+    rw [← Nat.cast_succ,show (N-1).succ = N by omega,
+      show (N:ℝ)*hstep N = π by unfold hstep; field_simp [show (N:ℝ) ≠ 0 by exact_mod_cast (by omega : N ≠ 0)],sin_pi,mul_zero]
   have E : sums saw N (hstep N) = sums saw (N-1) (hstep N) :=
     calc
       _ = sums saw (N-1+1) (hstep N) := by rw [Nat.sub_add_cancel (by omega)]
@@ -229,46 +237,46 @@ theorem exercise_7_1_10_c_corrected (k : ℤ) (p : 0 < b)
   have E (n : ℕ) (y : ℝ) := (exercise_7_1_10 n).zsmul k y
   simp only [zsmul_eq_mul] at E
   have D (n y) : sums saw n (-y) = -sums saw n y := by
-    simp [sums,saw,pref,fourier,wave,Finset.sum_neg_distrib]
+    simp [sums,saw,pref,Chapter03.fourier,Chapter03.wave,Finset.sum_neg_distrib]
   have B := exercise_7_1_10_c_iii q
   rcases s _ i with t|t <;>
     have A := r (N+N) (by omega) N j _ t <;>
     simp only [E,D,neg_sub_neg,abs_sub_comm] at A B <;> linarith [show 0 < 1/(2*π) by positivity]
 
 theorem exercise_7_1_22_hint (n : ℕ) (x : ℝ) :
-    |fourier cos x n| = ps (3/2) n*|√(n+1:ℝ)*wave cos x n| := by
+    |Chapter03.fourier cos x n| = ps (3/2) n*|√(n+1:ℝ)*Chapter03.wave cos x n| := by
   have p : 0 < (n+1:ℝ) := by positivity
-  unfold fourier harm ps
+  unfold Chapter03.fourier harm ps
   rw [show (3/2:ℝ) = 1/2+1 by ring,rpow_add p,rpow_one,← sqrt_eq_rpow,abs_mul,abs_mul,
     abs_of_pos (sqrt_pos.mpr p),abs_of_pos (by positivity : 0 < 1/(n+1:ℝ))]
   have := sqrt_pos.mpr p; field_simp
 
-theorem exercise_7_1_22 (x : ℝ) : ¬∃ B, ∀ n, |√(n+1:ℝ)*wave cos x n| ≤ B := by
+theorem exercise_7_1_22 (x : ℝ) : ¬∃ B, ∀ n : ℕ, |√(n+1:ℝ)*Chapter03.wave cos x n| ≤ B := by
   rintro ⟨B,h⟩
   obtain ⟨L,t⟩ := (proposition_3_3_18 (3/2)).1.mpr (by norm_num)
-  apply (escapesUp (s := fun n => |fourier cos x n|) (fun _ => abs_nonneg _)).mpr (exercise_3_3_17 x)
+  apply (escapesUp (s := fun n => |Chapter03.fourier cos x n|) (fun _ => abs_nonneg _)).mpr (exercise_3_3_17 x)
   refine theorem_3_3_17_1 (Eventually.of_forall fun n => ?_) ⟨_,t.scale B⟩
   rw [abs_abs,exercise_7_1_22_hint,mul_comm B]
   exact mul_le_mul_of_nonneg_left (h n) (by unfold ps; positivity)
 
-theorem p250_l13_counterexample : ¬Conv (fourier cos 0) ∧ ∀ n, 0 ≤ √(n+1:ℝ)*wave cos 0 n :=
-  ⟨by simpa [fourier,wave] using p133_l119.2,fun n => by simp [wave]; positivity⟩
+theorem p250_l13_counterexample : ¬Conv (Chapter03.fourier cos 0) ∧ ∀ n : ℕ, 0 ≤ √(n+1:ℝ)*Chapter03.wave cos 0 n :=
+  ⟨by rw [show Chapter03.fourier cos 0 = harm by funext n; simp [Chapter03.fourier,Chapter03.wave]]; exact p133_l119.2,fun n => by simp [Chapter03.wave] <;> positivity⟩
 
 theorem p250_l13_corrected (p : sin (x/2) ≠ 0) :
-    Conv (fourier cos x) ∧ ∀ B : ℝ, (∃ n, B < √(n+1:ℝ)*wave cos x n) ∧
-      ∃ n, √(n+1:ℝ)*wave cos x n < -B := by
+    Conv (Chapter03.fourier cos x) ∧ ∀ B : ℝ, (∃ n : ℕ, B < √(n+1:ℝ)*Chapter03.wave cos x n) ∧
+      ∃ n : ℕ, √(n+1:ℝ)*Chapter03.wave cos x n < -B := by
   have k := exercise_3_3_15 p
   refine ⟨k,fun B => ?_⟩
   obtain ⟨L,t⟩ := (proposition_3_3_18 (3/2)).1.mpr (by norm_num)
   have aux (c : ℝ) (hc : c = 1 ∨ c = -1)
-      (h : ∀ n, c*(√(n+1:ℝ)*wave cos x n) ≤ B) : False := by
-    apply (escapesUp (s := fun n => |fourier cos x n|) (fun _ => abs_nonneg _)).mpr (exercise_3_3_17 x)
+      (h : ∀ n : ℕ, c*(√(n+1:ℝ)*Chapter03.wave cos x n) ≤ B) : False := by
+    apply (escapesUp (s := fun n => |Chapter03.fourier cos x n|) (fun _ => abs_nonneg _)).mpr (exercise_3_3_17 x)
     apply theorem_3_3_17_1 _ (convCombine (show Conv (ps (3/2)) from ⟨_,t⟩) k (2*|B|) (-c))
     refine Eventually.of_forall fun n => ?_
     have H := mul_le_mul_of_nonneg_left ((h n).trans (le_abs_self B))
       (show 0 ≤ ps (3/2) n by unfold ps; positivity)
-    have E : ps (3/2) n*(√(n+1:ℝ)*wave cos x n) = fourier cos x n := by
-      unfold ps fourier harm
+    have E : ps (3/2) n*(√(n+1:ℝ)*Chapter03.wave cos x n) = Chapter03.fourier cos x n := by
+      unfold ps Chapter03.fourier harm
       have w : 0 < (n+1:ℝ) := by positivity
       rw [show (3/2:ℝ) = 1/2+1 by ring,rpow_add w,rpow_one,← sqrt_eq_rpow]
       have := sqrt_pos.mpr w; field_simp
@@ -301,17 +309,19 @@ theorem p250_l30 (l : Lim (fun n => sin (n*x)) z) : sin x = 0 := by
   exact exercise_7_1_23_hint (A.congr fun n => by
     rw [Nat.cast_add,Nat.cast_one,add_mul,one_mul,sin_add]; field_simp; ring)
 
-theorem exercise_7_1_10_d_counterexample : Lim (wave cos 0) 1 := by simp [wave,Lim]
+theorem exercise_7_1_10_d_counterexample : Lim (Chapter03.wave cos 0) 1 := by rw [show Chapter03.wave cos 0 = fun _ => 1 by funext n; simp [Chapter03.wave]]; exact tendsto_const_nhds
 
 theorem exercise_7_1_10_d_corrected (x : ℝ) :
-    (∀ n, HasDerivAt (saw n) (wave cos x n) x) ∧ ¬Conv (wave cos x) := by
+    (∀ n, HasDerivAt (saw n) (Chapter03.wave cos x n) x) ∧ ¬Conv (Chapter03.wave cos x) := by
   constructor
   · intro n
-    convert (((hasDerivAt_id' x).const_mul (n+1:ℝ)).sin.const_mul (harm n)) using 1
-    unfold wave harm; field_simp
+    apply (((hasDerivAt_id' x).const_mul (n+1:ℝ)).sin.const_mul (harm n)).congr_deriv
+    unfold Chapter03.wave harm; field_simp
   intro h
   have k := (proposition_3_3_13 h).1
-  have l : Lim (fun n => cos (n*x)) 0 := (tendsto_add_atTop_iff_nat 1).mp (by simpa [wave] using k)
+  have shift : (fun n : ℕ => cos (((n+1:ℕ):ℝ)*x)) = Chapter03.wave cos x := by
+    funext n; simp only [Chapter03.wave,Nat.cast_add,Nat.cast_one]
+  have l := (tendsto_add_atTop_iff_nat (f := fun n : ℕ => cos ((n:ℝ)*x)) (l := 𝓝 0) 1).mp (shift.symm ▸ k)
   obtain ⟨m,t⟩ := (cos_eq_one_iff _).mp (exercise_7_1_23_hint l)
   subst x
   have A : Lim (fun n : ℕ => cos (n*((m:ℝ)*(2*π)))) 1 :=

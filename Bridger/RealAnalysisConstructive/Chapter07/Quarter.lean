@@ -22,7 +22,7 @@ theorem p281_l16 (i : x ∈ Icc (0:ℝ) 1) : 1-x^2/2 ≤ cos x ∧ cos x ≤ 1 :
 theorem lemma_7_5_8_1 (i : x ∈ Icc (0:ℝ) 2) : 0 ≤ sin x ∧ (0 < x → 0 < sin x) := by
   have h : x/3 ≤ sin x := by
     nlinarith [(p281_l09 i).1,mul_nonneg i.1 (show 0 ≤ 4-x^2 by nlinarith [i.1,i.2])]
-  constructor <;> linarith [i.1]
+  exact ⟨by linarith [i.1],fun p => by linarith⟩
 theorem lemma_7_5_8_2 (i : x ∈ Icc (0:ℝ) 1) : 1/2 ≤ cos x ∧ cos x ≤ 1 :=
   ⟨by nlinarith [(p281_l16 i).1,i.1,i.2],(p281_l16 i).2⟩
 theorem lemma_7_5_8_3 (i : x ∈ Icc (0:ℝ) 1) : 1/2 ≤ sin x+cos x := by
@@ -31,14 +31,14 @@ theorem p281_l33 : 13/24-1/720 ≤ cos 1 ∧ cos 1 ≤ 13/24 ∧ 7/24 ≤ sin 1-
   have h := (trigBrackets (d := 0) (n := 2) (Chapter03.ofSum (Real.hasSum_cos 1)) (by norm_num)).1
   norm_num [trigPoly,sums,Chapter03.pref,Finset.sum_range_succ,trigRow,Nat.factorial,mem_uIcc] at h
   have j := (p281_l09 (x := 1) (by constructor <;> norm_num)).1
-  rcases h with h|h <;> constructor <;> try constructor
-  all_goals linarith [h.1,h.2]
+  exact ⟨by linarith [h.1],by linarith [h.2],by linarith [h.2]⟩
 theorem lemma_7_5_8_4 : sin 0-cos 0 < 0 ∧ 0 < sin 1-cos 1 :=
   ⟨by simp,by linarith [p281_l33.2.2]⟩
 
 def cross (x : ℝ) := sin x-cos x
 lemma crossD : UD cross (fun t => sin t+cos t) (Icc 0 1) := by
-  simpa [cross,add_comm] using restrictD (subD summary_6_2_11_1 summary_6_2_11_2)
+  unfold cross
+  simpa [add_comm] using restrictD (subD summary_6_2_11_1 summary_6_2_11_2)
     (subset_univ (Icc (0:ℝ) 1))
 
 theorem p281_l50 : ∃ g, Chapter02.Mutual cross g 0 1 ∧ UC g (Icc (cross 0) (cross 1)) ∧
@@ -75,12 +75,12 @@ theorem p282_l24 (x : ℝ) : cos x = sin (π/2-x) ∧ cos (π/2+x) = -sin x ∧
 
 theorem exercise_7_5_4 : 3 < π ∧ π < 4 := by
   have i : (3/4:ℝ) ∈ Icc 0 1 := by constructor <;> norm_num
-  have A := (trigBrackets (d := 1) (n := 0) (Chapter03.ofSum (Real.hasSum_sin (3/4))) (by norm_num)).1
+  have A := (trigBrackets (d := 1) (n := 1) (Chapter03.ofSum (Real.hasSum_sin (3/4))) (by norm_num)).1
   have B := (trigBrackets (d := 0) (n := 1) (Chapter03.ofSum (Real.hasSum_cos (3/4))) (by norm_num)).1
   norm_num [trigPoly,sums,Chapter03.pref,Finset.sum_range_succ,trigRow,Nat.factorial,mem_uIcc] at A B
   have t := (corollary_6_3_8 ordConnected_Icc crossD (fun _ => lemma_7_5_8_3)).1 (by norm_num)
   have h : cross (3/4) < cross (π/4) := by
-    unfold cross; rw [definition_7_5_9.2.1]; rcases A with A|A <;> rcases B with B|B <;> linarith
+    unfold cross; rw [definition_7_5_9.2.1]; linarith [A.1,A.2,B.1,B.2]
   have q := (t.lt_iff_lt i definition_7_5_9.1).mp h
   have u := (t.lt_iff_lt definition_7_5_9.1 (right_mem_Icc.mpr zero_le_one)).mp
     (show cross (π/4) < cross 1 by unfold cross; rw [definition_7_5_9.2.1]; linarith [lemma_7_5_8_4.2])
@@ -112,7 +112,9 @@ theorem exercise_7_5_6_c (x y : ℝ) :
       rcases lt_trichotomy y 0 with p|rfl|p
       · obtain ⟨t,⟨i,w⟩,_⟩ := exercise_7_5_6_b h p; exact ⟨t,⟨pi_pos.le.trans i.1.le,i.2⟩,w⟩
       · unfold p284_l17 at h
-        rcases (show x = 1 ∨ x = -1 by exact or_iff_not_imp_left.mpr fun k => by
+        rcases (show x = 1 ∨ x = -1 by
+          apply or_iff_not_imp_left.mpr
+          intro k
           exact sub_eq_zero.mp ((mul_eq_zero.mp (show (x-1)*(x- -1) = 0 by nlinarith)).resolve_left (sub_ne_zero.mpr k))) with rfl|rfl
         · exact ⟨0,⟨le_rfl,by positivity⟩,by simp [coords]⟩
         exact ⟨π,⟨pi_pos.le,by linarith [pi_pos]⟩,by simp [coords]⟩

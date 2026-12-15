@@ -35,7 +35,7 @@ theorem exercise_9_3_14 (e : r < 1) (b : ∀ n ≥ 1, |ps x n| ≤ M*(n:ℝ)^r) 
     apply theorem_3_7_7_a _ (scaleSeries M (example_3_7_6_d (p := 2-r) (by linarith)))
     filter_upwards [eventually_ge_atTop 1] with n hn
     refine ⟨abs_nonneg _,?_⟩
-    rw [correction,abs_div,abs_of_pos (by positivity),pTerm,rpow_sub (by positivity),rpow_two]
+    rw [correction,abs_div,abs_of_pos (by positivity : 0 < (n:ℝ)*(n+1)),pTerm,rpow_sub (by positivity),rpow_two]
     refine (div_le_div_of_nonneg_right (b n hn) (by positivity)).trans ?_
     field_simp; nlinarith [show 0 ≤ M*(n:ℝ)^r by positivity]
   have u : Lim (fun n => ps x n/((n:ℝ)+1)) 0 := by
@@ -43,8 +43,9 @@ theorem exercise_9_3_14 (e : r < 1) (b : ∀ n ≥ 1, |ps x n| ≤ M*(n:ℝ)^r) 
     rw [mul_zero] at t
     apply Metric.tendsto_nhds.mpr; intro ε he
     filter_upwards [eventually_ge_atTop 1,t.eventually (gt_mem_nhds he)] with n hn l
-    rw [Real.dist_eq,sub_zero,abs_div,abs_of_pos (by positivity)]
+    rw [Real.dist_eq,sub_zero,abs_div,abs_of_pos (by positivity : 0 < (n:ℝ)+1)]
     refine (div_le_div_of_nonneg_right (b _ hn) (by positivity)).trans_lt (lt_of_le_of_lt ?_ l)
+    change _ ≤ M*((n:ℝ)^(1-r))⁻¹
     simp only [Function.comp_apply,rpow_sub (by positivity : (0:ℝ)<n),rpow_one]
     field_simp; nlinarith [show 0 ≤ M*(n:ℝ)^r by positivity]
   obtain ⟨_,t⟩ := theorem_9_1_2 a
@@ -87,7 +88,10 @@ theorem hint_9_3_11 : ¬ definition_3_2_1 (ps runs) := by
   rintro ⟨M,p,h⟩
   obtain ⟨k,l⟩ := exists_nat_gt M
   have e : 0 < k := by exact_mod_cast p.trans l
-  have w : 1 ≤ triangle (2*k) := by unfold triangle; have : 2 ≤ 2*k*(2*k+1) := by nlinarith; omega
+  have w : 1 ≤ triangle (2*k) := by
+    unfold triangle
+    have : 2 ≤ 2*k*(2*k+1) := by nlinarith
+    omega
   have t := h _ w
   rw [(boundary k).1,abs_neg,abs_of_nonneg (by positivity)] at t; linarith
 
@@ -116,7 +120,7 @@ theorem exercise_9_3_11 : ¬ definition_3_2_1 (ps runs) ∧ ordered (fun i => ru
   rw [Nat.add_sub_of_le u.le] at r
   rw [r,← sqrt_eq_rpow]
   refine (abs_add_le _ _).trans ?_
-  rw [abs_mul,abs_pow,abs_neg,abs_one,one_pow,mul_one,abs_of_nonneg (by positivity)]
+  rw [abs_mul,abs_pow,abs_neg,abs_one,one_pow,mul_one,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) (n-triangle k))]
   have q : ((n-triangle k:ℕ):ℝ) ≤ k+1 := by exact_mod_cast (show n-triangle k ≤ k+1 by omega)
   linarith [show (1:ℝ) ≤ √(n:ℝ) by simpa using sqrt_le_sqrt (show (1:ℝ) ≤ n by exact_mod_cast hn)]
 

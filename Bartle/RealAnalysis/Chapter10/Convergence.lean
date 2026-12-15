@@ -42,7 +42,8 @@ theorem p315_l12 {P : Panels} (h : ∀ x ∈ I.dom, Tendsto (fun n => u n x) atT
     (p : Chain a b P) (d : Icc a b ⊆ I.dom) : Tendsto (fun n => S (u n) P) atTop (𝓝 (S f P)) := by
   induction p with
   | single l i => simpa only [sOne] using (h _ (d i)).mul_const _
-  | join p q i j => simpa only [sAppend] using (i ((Icc_subset_Icc_right (chainLt q).le).trans d)).add
+  | join p q i j =>
+    simpa only [sAppend] using (i ((Icc_subset_Icc_right (chainLt q).le).trans d)).add
       (j ((Icc_subset_Icc_left (chainLt p).le).trans d))
 
 theorem theorem_10_4_3 (H : definition_10_4_2 I u v) (T : ∀ x ∈ I.dom, Tendsto (fun n => u n x) atTop (𝓝 (f x))) :
@@ -72,7 +73,7 @@ theorem theorem_10_4_5 (H : ∀ n, Value I (u n) (v n)) (T : AlmostLimit I u f)
   have P n : ∀ᵐ x ∂vol I, ‖u n x-g x‖ ≤ w x-g x := by
     filter_upwards [b n] with x i; rw [Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.mpr i.1)]; linarith [i.2]
   have R := T.mono fun x i => i.sub_const (g x)
-  have V := tendsto_integral_of_dominated_convergence _ M P D R
+  have V := tendsto_integral_of_dominated_convergence _ M D P R
   have J := D.mono' (aestronglyMeasurable_of_tendsto_ae _ M R) (by
     filter_upwards [R,ae_all_iff.mpr P] with x i j; exact le_of_tendsto i.norm (Eventually.of_forall j))
   refine ⟨_,by simpa using (regionInt J).add L,(V.add_const A).congr ?_⟩
@@ -89,24 +90,23 @@ theorem p316_l17 (H : ∀ n, Value I (u n) (v n)) (T : AlmostLimit I u f) (L : A
     ⟨ge_of_tendsto i.2 (Eventually.of_forall fun n => (i.1 n).1),le_of_tendsto i.2 (Eventually.of_forall fun n => (i.1 n).2)⟩
   obtain ⟨_,K,_⟩ := theorem_10_4_5 H T L.1.choose_spec U.1.choose_spec b
   have N := (K.sub L.1.choose_spec).positive (V.mono fun _ i => sub_nonneg.mpr i.1)
-  refine ⟨fun n => absoluteIff.mpr (by simpa using (P n).add (absoluteIff.mp L)),
-    absoluteIff.mpr (by simpa using N.add (absoluteIff.mp L)),?_⟩
+  refine ⟨fun n => absoluteIff.mpr (by simpa [← Pi.sub_def,sub_add_cancel] using (P n).add (absoluteIff.mp L)),
+    absoluteIff.mpr (by simpa [← Pi.sub_def,sub_add_cancel] using N.add (absoluteIff.mp L)),?_⟩
   have Z := tendsto_integral_of_dominated_convergence (fun x => w x-g x)
-    (fun n => ((H n).meas.sub K.meas).abs) (by
-      intro n; filter_upwards [V,b n] with x i j; rw [Real.norm_eq_abs,abs_abs]; exact abs_le.mpr (by constructor <;> linarith)) D
+    (fun n => continuous_abs.comp_aestronglyMeasurable ((H n).meas.sub K.meas)) D (by
+      intro n; filter_upwards [V,b n] with x i j; rw [Real.norm_eq_abs,abs_abs]; exact abs_le.mpr (by simp only [Pi.sub_apply]; constructor <;> linarith [i.1,i.2,j.1,j.2]))
     (T.mono fun x i => show Tendsto (fun n => |u n x-f x|) atTop (𝓝 ((fun _ : ℝ => (0:ℝ)) x)) by simpa using (i.sub_const (f x)).abs)
   simpa using Z
 
 theorem p316_l21 (L : Absolute I g) (U : Absolute I w) (b : ∀ n, ∀ᵐ x ∂vol I, g x ≤ u n x ∧ u n x ≤ w x) :
     Absolute I (fun x => max |g x| |w x|) ∧ ∀ n, ∀ᵐ x ∂vol I, |u n x| ≤ max |g x| |w x| := by
   refine ⟨absoluteIff.mpr ((absoluteIff.mp L).abs.sup (absoluteIff.mp U).abs),fun n => ?_⟩
-  filter_upwards [b n] with x i; exact abs_le.mpr (by constructor <;> linarith
-    [le_max_left |g x| |w x|,le_max_right |g x| |w x|,le_abs_self (w x),neg_le_abs (g x)])
+  filter_upwards [b n] with x i; exact abs_le.mpr (by constructor <;> linarith [le_max_left |g x| |w x|,le_max_right |g x| |w x|,le_abs_self (w x),neg_le_abs (g x)])
 
 theorem monoUp (H : ∀ n, Value I (u n) (v n)) (m : ∀ x ∈ I.dom, Monotone (fun n => u n x))
     (T : AlmostLimit I u f) : (ExistsG I f ↔ ∃ M, ∀ n, |v n| ≤ M) ∧
     (∀ C, Value I f C → Tendsto v atTop (𝓝 C)) := by
-  have B n := (ae_restrict_mem I.measurable).mono fun x i => m x i (Nat.zero_le n)
+  have B n := (ae_restrict_mem (μ := volume) I.measurable).mono fun x i => m x i (Nat.zero_le n)
   have U n : ∀ᵐ x ∂vol I, u 0 x ≤ u n x ∧ u n x ≤ f x := by
     filter_upwards [T,ae_restrict_mem I.measurable,B n] with x j i k
     exact ⟨k,ge_of_tendsto j ((eventually_ge_atTop n).mono fun _ p => m _ i p)⟩
@@ -123,7 +123,7 @@ theorem monoUp (H : ∀ n, Value I (u n) (v n)) (m : ∀ x ∈ I.dom, Monotone (
   have P n := ((H n).sub (H 0)).positive ((B n).mono fun _ i => sub_nonneg.mpr i)
   have R : Integrable (fun x => f x-u 0 x) (vol I) := by
     apply integrable_of_tendsto (G := fun n t => u n t-u 0 t) (T.mono fun x j => j.sub_const _) (fun n => (P n).1)
-    apply ne_of_lt; apply lt_of_le_of_lt _ (ENNReal.ofReal_lt_top (M-v 0))
+    apply ne_of_lt; refine lt_of_le_of_lt ?_ (show ENNReal.ofReal (M-v 0) < ∞ from ENNReal.ofReal_lt_top)
     apply liminf_le_of_le (by isBoundedDefault); intro y hy
     obtain ⟨n,i⟩ := hy.exists
     apply i.trans

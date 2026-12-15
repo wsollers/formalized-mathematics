@@ -15,8 +15,8 @@ theorem lemma_7_3_34_counterexample :
   | succ n =>
     have H (k : ℕ) : pref s (k+2) = 0 := by
       induction k with
-      | zero => norm_num [step,s,pref]
-      | succ k ih => rw [step,ih]; simp [s]
+      | zero => norm_num [pref,s,Finset.sum_range_succ]
+      | succ k ih => rw [Chapter03.step,ih]; simp [s]
     rw [H]; simp
 
 theorem lemma_7_3_34_corrected {k n : ℕ} (i : k ≤ n) (d : Antitone t) (p : ∀ j, 0 ≤ t j)
@@ -30,7 +30,7 @@ theorem lemma_7_3_34_corrected {k n : ℕ} (i : k ≤ n) (d : Antitone t) (p : �
     | base => simp [B,A]
     | succ m l ih =>
       have z := ih (by omega)
-      have J := h m ⟨l,by omega⟩
+      have J := h m (Finset.mem_Icc.mpr ⟨l,by omega⟩)
       have v : B (m+1)-A (m+1)*t (m+1) = B m-A m*t m+A m*(t m-t (m+1)) := by
         unfold A B; rw [Finset.sum_Ico_succ_top (by omega : k ≤ m+1),
           Finset.sum_Ico_succ_top (by omega : k ≤ m+1)]; ring
@@ -38,7 +38,7 @@ theorem lemma_7_3_34_corrected {k n : ℕ} (i : k ≤ n) (d : Antitone t) (p : �
       change A m ∈ Icc a b at J
       constructor <;> nlinarith [z.1,z.2,mul_le_mul_of_nonneg_right J.1 P,mul_le_mul_of_nonneg_right J.2 P]
   have z := w n i le_rfl
-  have j : A n ∈ Icc a b := h _ ⟨i,le_rfl⟩
+  have j : A n ∈ Icc a b := h _ (Finset.mem_Icc.mpr ⟨i,le_rfl⟩)
   change B n ∈ _
   constructor <;> nlinarith [z.1,z.2,mul_le_mul_of_nonneg_right j.1 (p n),
     mul_le_mul_of_nonneg_right j.2 (p n)]
@@ -49,11 +49,10 @@ theorem exercise_7_3_13 (h : Conv s) (b : 0 < M) (p : ∀ n x, x ∈ S → u n x
   intro e q
   let r := e/2/M
   have l : 0 < r := by unfold r; positivity
-  obtain ⟨N,w⟩ := proposition_7_3_2_1.mp (u := fun n _ => s n)
-    (S := univ) (fun _ _ => h) 0 trivial r l
+  obtain ⟨N,w⟩ := (proposition_7_3_2_1 (u := fun n _ => s n) (S := univ)).mp (fun _ _ => h) 0 trivial r l
   refine ⟨N,fun k j n i x m => ?_⟩
   have A := lemma_7_3_34_corrected (s := s) i (d x m) (fun n => (p n x m).1)
-    (a := -r) (b := r) (fun a z => abs_le.mp (w k j a z.1).le)
+    (a := -r) (b := r) (fun a z => abs_le.mp (w k j a (Finset.mem_Icc.mp z).1).le)
   have D := mul_le_mul_of_nonneg_left (p k x m).2 l.le
   rw [show r*M = e/2 by unfold r; field_simp] at D
   rw [abs_lt]; constructor <;> nlinarith [A.1,A.2]
@@ -71,7 +70,7 @@ theorem theorem_7_3_35 (h : SumTo s L) : ∃ f, U (sums (term s)) f (Icc 0 1) �
   have v : f 1 = L := tendsto_nhds_unique (point t 1 w) (by simpa [sums] using h)
   refine ⟨f,t,c,v,?_⟩
   rw [← v]
-  exact (ucCont c w).tendsto.mono_left (nhdsWithin_le_of_mem (mem_of_superset
+  exact (ucCont c 1 w).tendsto.mono_left (nhdsWithin_le_of_mem (mem_of_superset
     (Ico_mem_nhdsLT zero_lt_one) Ico_subset_Icc_self))
 
 abbrev exercise_7_3_8 := @theorem_7_3_35
@@ -93,7 +92,7 @@ lemma rayU (h : Conv (terms s R)) : US (term s) (uIcc 0 R) := by
   obtain ⟨N,t⟩ := proposition_7_3_2_2.mp ⟨_,u⟩ e p
   refine ⟨N,fun m j n k x i => ?_⟩
   have a : x/R ∈ Icc (0:ℝ) 1 := by
-    rcases z.lt_or_gt with q|q
+    rcases lt_or_gt_of_ne z with q|q
     · rw [uIcc_of_ge q.le] at i
       exact ⟨div_nonneg_of_nonpos i.2 q.le,(div_le_one_of_neg q).mpr i.1⟩
     rw [uIcc_of_le q.le] at i; exact ⟨div_nonneg i.1 q.le,(div_le_one q).mpr i.2⟩
@@ -143,14 +142,14 @@ theorem exercise_7_3_14 : ¬Conv (fun n => (-1)^n) ∧ Abel (fun n => (-1)^n) (1
   refine ⟨p130_l36.2.1,fun x => pole (-x),fun x i =>
     example_7_3_15.2.1 x ⟨by linarith [i.1],i.2⟩,?_⟩
   have c : ContinuousAt (fun x => pole (-x)) 1 := by unfold pole; fun_prop (disch := norm_num)
-  simpa [pole,show (1:ℝ)- -1 = 2 by norm_num] using c.continuousWithinAt (s := Iio 1)
+  simpa [pole,show (1:ℝ)- -1 = 2 by norm_num] using (c.continuousWithinAt (s := Iio 1)).tendsto
 
 theorem exercise_7_3_10_hint (h : SumTo s L) (k : SumTo t M) (i : x ∈ Ico (0:ℝ) 1) :
     Absolute (terms s x) ∧ Absolute (terms t x) ∧
     terms (cauchyProduct s t) x = cauchyProduct (terms s x) (terms t x) := by
   have l : |x| < |(1:ℝ)| := by rw [abs_of_nonneg i.1,abs_one]; exact i.2
-  exact ⟨(diskAt (s := s) ⟨L,by simpa [terms,term] using h⟩ l).2,
-    (diskAt (s := t) ⟨M,by simpa [terms,term] using k⟩ l).2,p263_l23 _ _ _⟩
+  exact ⟨(diskAt (s := s) ⟨L,by rw [show terms s 1 = s by funext n; simp [terms,term]]; exact h⟩ l).2,
+    (diskAt (s := t) ⟨M,by rw [show terms t 1 = t by funext n; simp [terms,term]]; exact k⟩ l).2,p263_l23 _ _ _⟩
 
 theorem exercise_7_3_10 (h : SumTo s L) (k : SumTo t M) (c : Conv (cauchyProduct s t)) :
     SumTo (cauchyProduct s t) (L*M) := by

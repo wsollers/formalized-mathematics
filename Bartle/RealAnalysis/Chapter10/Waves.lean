@@ -9,15 +9,15 @@ variable {a b r : ℝ} {f g : ℝ → ℝ}
 theorem powerParts (p : 0 < r) (i : 0 < a) (j : a < b) :
     HasG (fun x => sin x*x^(-r)) a b (-cos b*b^(-r)+cos a*a^(-r)-
       GI (fun x => r*cos x*x^(-r-1)) a b) := by
-  have D : Relative (fun x => -cos x) sin (Icc a b) := fun x _ => by simpa using
-    (hasDerivAt_cos x).neg.hasDerivWithinAt (s := Icc a b)
+  have D : Relative (fun x => -cos x) sin (Icc a b) := fun x _ => by simpa [Pi.neg_def] using ((hasDerivAt_cos x).neg.hasDerivWithinAt (s := Icc a b))
   have H : Relative (fun x => x^(-r)) (fun x => -r*x^(-r-1)) (Icc a b) :=
     fun x k => (hasDerivAt_rpow_const (.inl (i.trans_le k.1).ne')).hasDerivWithinAt
   have G : G (fun x => r*cos x*x^(-r-1)) a b := p289_l36 j (.inr (.inl
     ((continuousOn_const.mul continuous_cos.continuousOn).mul (continuousOn_id.rpow_const
       fun x k => .inl (i.trans_le k.1).ne'))))
   have R := (G.val j.le).congr (g := fun x => -cos x*(-r*x^(-r-1))) (by intro; intro; ring)
-  simpa [R.val j.le,sub_eq_add_neg] using (theorem_10_1_15 j D H).2 ⟨_,R⟩
+  have J :=  (theorem_10_1_15 j D H).2 ⟨_,R⟩
+  rw [R.val j.le] at J; convert! J using 1 <;> ring
 
 theorem partsTail (p : 0 < r) : Ray (fun x => sin x*x^(-r)) 1 := by
   have A : RayLeb (fun x => r*cos x*x^(-r-1)) 1 := by
@@ -65,13 +65,13 @@ theorem exercise_10_3_13_a (n : ℕ) : 1/(4*(n+1:ℝ)) < GI (fun x => |sinc x|) 
   have p : a < b := by unfold a b; linarith [pi_pos]
   have q : 0 < b := by unfold b; positivity
   have H : G (fun t => |sinc t|) a b := p289_l36 p (.inr (.inl continuous_sinc.abs.continuousOn))
-  have J := interiorFTC (F := fun x => -cos x) (f := sin) p (by fun_prop) (fun t _ => by simpa using (hasDerivAt_cos t).neg)
+  have J := interiorFTC (F := fun x => -cos x) (f := sin) p (by fun_prop) (fun t _ => by simpa [Pi.neg_def] using (hasDerivAt_cos t).neg)
   have B := absBound p.le (show G (fun x => 1/b*sin x) a b from ⟨_,J.scale (1/b)⟩) H (by
     intro t i; rw [abs_mul,abs_of_pos (one_div_pos.mpr q)]
     by_cases z : t = 0
     · simp [z]
     have h : 0 < t := lt_of_le_of_ne ((show 0 ≤ a by unfold a; positivity).trans i.1) (Ne.symm z)
-    rw [sinc_of_ne_zero z,abs_div,abs_of_pos h,mul_comm,← mul_one_div]; exact
+    rw [sinc_of_ne_zero z,abs_div,abs_of_pos h,mul_comm]; simpa only [div_eq_mul_inv,one_mul] using
       mul_le_mul_of_nonneg_left (one_div_le_one_div_of_le h i.2) (abs_nonneg _))
   rw [(J.scale (1/b)).val p.le,abs_mul,abs_of_pos (one_div_pos.mpr q)] at B
   have E : |-cos b- -cos a| = 2 := by
@@ -82,7 +82,7 @@ theorem exercise_10_3_13_a (n : ℕ) : 1/(4*(n+1:ℝ)) < GI (fun x => |sinc x|) 
 theorem hint_10_3_13_b (n : ℕ) (h : (n:ℝ)*π ≤ b) :
     (∑ k ∈ Finset.range n, (1/(k+1:ℝ)))/4 ≤ GI (fun t => |sinc t|) 0 b := by
   have H {x : ℝ} (q : 0 ≤ x) : G (fun t => |sinc t|) 0 x := by
-    rcases q.eq_or_lt with rfl|q; exact ⟨_,selfG ..⟩; exact p289_l36 q (.inr (.inl continuous_sinc.abs.continuousOn))
+    rcases q.eq_or_lt with rfl|q; exact ⟨_,selfG _ _⟩; exact p289_l36 q (.inr (.inl continuous_sinc.abs.continuousOn))
   induction n generalizing b with
   | zero => simpa using (H (by simpa using h : 0 ≤ b)).pos (by simpa using h) (fun _ _ => abs_nonneg _)
   | succ n ih =>
@@ -91,7 +91,7 @@ theorem hint_10_3_13_b (n : ℕ) (h : (n:ℝ)*π ≤ b) :
     have A := H (q.trans (r.trans h)); have B := A.inc (fun _ _ => abs_nonneg _) ⟨q.trans r,h⟩ ⟨q.trans (r.trans h),le_rfl⟩ h
     rw [Finset.sum_range_succ,add_div]; apply le_trans _ B
     rw [(A.subinterval le_rfl (q.trans r) h).cut q r]
-    exact add_le_add (ih le_rfl) (by simpa [div_div,mul_comm] using (exercise_10_3_13_a n).le)
+    exact add_le_add (ih le_rfl) (by simpa [div_eq_mul_inv,mul_comm] using (exercise_10_3_13_a n).le)
 
 theorem exercise_10_3_13_b : ¬ Ray (fun x => |sinc x|) 0 ∧ ¬ RayLeb sinc 0 := by
   suffices h : ¬ Ray (fun x => |sinc x|) 0 from ⟨h,fun k => h k.2⟩
@@ -102,7 +102,7 @@ theorem exercise_10_3_13_b : ¬ Ray (fun x => |sinc x|) 0 ∧ ¬ RayLeb sinc 0 :
 
 theorem exercise_10_3_14 : Ray (fun t => 1/√t*sin t) 0 := by
   refine (splitRay zero_lt_one).mpr ⟨rootTrig continuous_sin abs_sin_le_one,(partsTail (by norm_num : (0:ℝ)<1/2)).congr ?_⟩
-  intro x i; rw [rootFactor (zero_lt_one.trans_le i),mul_comm]
+  intro x i; dsimp only; rw [rootFactor (zero_lt_one.trans_le i),mul_comm]
 
 theorem squareSub (h : Ray f 0) (C : ∀ x > 0, ContinuousAt f x) (z : ∀ x ≥ 0, f (x^2)*(2*x) = 2*g x) : Ray g 0 := by
   obtain ⟨L,k⟩ := h; obtain ⟨H,T⟩ := theorem_10_3_2.mp k
@@ -111,13 +111,17 @@ theorem squareSub (h : Ray f 0) (C : ∀ x > 0, ContinuousAt f x) (z : ∀ x ≥
     have V := theorem_10_1_12 (E := {0}) (U := ∅) (φ := fun t => t^2) (v := fun t => 2*t) i
       (theorem_10_1_11_a p (H _ p)) (by fun_prop) (by intro t j; exact ⟨sq_nonneg _,pow_le_pow_left₀ j.1 j.2 _⟩)
       (fun x j n => theorem_10_1_11_c (H _ p) j (C _ (lt_of_le_of_ne j.1 (Ne.symm n))).continuousWithinAt)
-      (fun t _ _ => by simpa using ((hasDerivAt_id' t).pow 2).hasDerivWithinAt (s := Icc 0 b)) (by simp)
-    convert (V.2.1.scale (1/2)).congr (g := g) (fun x j => by rw [z _ j.1]; ring) using 1; simp; ring
+      (fun t _ _ => by simpa using (hasDerivAt_pow 2 t).hasDerivWithinAt (s := Icc 0 b)) (by
+        apply (countable_singleton (0:ℝ)).mono
+        intro t ht; rcases ht with h|h
+        · simpa using h.2
+        exact h.elim)
+    convert! (V.2.1.scale (1/2)).congr (g := g) (fun x j => by dsimp only; rw [z _ j.1]; ring) using 1; simp; ring
   exact ⟨L/2,theorem_10_3_2.mpr ⟨fun _ i => ⟨_,W _ i⟩,((T.comp (tendsto_pow_atTop (by decide : (2:ℕ) ≠ 0))).div_const 2).congr'
     ((eventually_gt_atTop 0).mono fun _ i => ((W _ i).val i.le).symm)⟩⟩
 
 theorem exercise_10_3_15 : Ray (fun t => sin (t^2)) 0 := by
-  apply squareSub exercise_10_3_14 (by intro x i; fun_prop (disch := positivity))
+  apply squareSub exercise_10_3_14 (by intro x i; fun_prop (disch := first | positivity | intro x; positivity))
   intro x i; rw [sqrt_sq i]; rcases i.eq_or_lt with rfl|i; simp; field_simp
 
 theorem exercise_10_3_19 : Ray (fun t => √t*sin (t^2)) 0 ∧ ∀ B K : ℝ, ∃ x > K, B < √x*sin (x^2) := by
@@ -126,8 +130,8 @@ theorem exercise_10_3_19 : Ray (fun t => √t*sin (t^2)) 0 ∧ ∀ B K : ℝ, �
       apply (splitRay zero_lt_one).mpr; refine ⟨(dominated (by fun_prop) rootL ?_).1,
         inversePowerTail (by norm_num) (sineControl 1).1 (sineControl 1).2⟩
       intro t i; rw [abs_mul,abs_of_nonneg (rpow_nonneg i.1.le _),← rootFactor i.1]
-      exact (mul_le_of_le_one_left (by positivity) (abs_sin_le_one t)).trans (rpow_le_rpow_of_exponent_ge i.1 i.2.le (by norm_num))
-    apply squareSub H (by intro x i; fun_prop (disch := positivity))
+      exact (mul_le_of_le_one_left (rpow_nonneg i.1.le (-(1/4:ℝ))) (abs_sin_le_one t)).trans (rpow_le_rpow_of_exponent_ge i.1 i.2.le (by norm_num))
+    apply squareSub (g := fun t => √t*sin (t^2)) H (fun x i => continuous_sin.continuousAt.mul (continuousAt_id.rpow_const (.inl i.ne')))
     intro t i; rcases i.eq_or_lt with rfl|i
     · simp
     have E : (t^2)^(-(1/4:ℝ))*t = √t := by
@@ -137,7 +141,7 @@ theorem exercise_10_3_19 : Ray (fun t => √t*sin (t^2)) 0 ∧ ∀ B K : ℝ, �
   have V := tendsto_natCast_atTop_atTop.atTop_mul_const (show (0:ℝ)<2*π by positivity)
   have T := tendsto_sqrt_atTop.comp (tendsto_atTop_add_const_left _ (π/2) V)
   obtain ⟨n,i,j⟩ := ((T.eventually (eventually_gt_atTop K)).and ((tendsto_sqrt_atTop.comp T).eventually (eventually_gt_atTop B))).exists
-  exact ⟨_,i,by rw [sq_sqrt (by positivity),sin_add_nat_mul_two_pi,sin_pi_div_two,mul_one]; exact j⟩
+  exact ⟨_,i,by simp only [Function.comp_apply] at *; rw [sq_sqrt (by positivity),sin_add_nat_mul_two_pi,sin_pi_div_two,mul_one]; exact j⟩
 
 abbrev ConditionalDirichletIntegral := @example_10_3_4_d
 abbrev SincTailByParts := @p309_l25

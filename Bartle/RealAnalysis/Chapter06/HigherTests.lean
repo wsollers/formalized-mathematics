@@ -42,7 +42,7 @@ theorem normalizedLimit (i : OrdConnected I) (u : a ∈ I) (H : p196_l03 D n I)
     rw [z 0 (by omega),sub_zero] at e
     rw [e,mul_div_cancel_right₀ _ (pow_ne_zero _ (sub_ne_zero.mpr hx.2))]
     apply A (segmentSubset i u hx.1 (uIoo_subset_uIcc_self m))
-    rw [Metric.mem_ball,Real.dist_eq,abs_lt] at l
+    rw [Real.dist_eq,abs_lt] at l
     rw [Real.dist_eq,abs_lt]
     rcases hx.2.lt_or_gt with h|h
     · rw [uIoo_of_gt h] at m; constructor <;> linarith [l.1,m.1,m.2]

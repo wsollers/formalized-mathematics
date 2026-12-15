@@ -45,7 +45,7 @@ theorem p202_l38 (i : OrdConnected I) (A : Relative f D I) (B : Relative D E I)
   obtain ⟨c,hc,e⟩ := stepError i u v h A B (abs_pos.mp (p.trans_le L)) z
   have t := U c (segmentSubset i u v (uIoo_subset_uIcc_self hc))
   rw [e,abs_mul,abs_div,abs_mul,abs_pow,abs_of_pos (by norm_num : (0:ℝ) < 2)]
-  exact mul_le_mul_of_nonneg_right (div_le_div₀ t ((abs_nonneg _).trans t)
+  exact mul_le_mul_of_nonneg_right (div_le_div₀ ((abs_nonneg _).trans t) t
     (by positivity) (by linarith)) (sq_nonneg _)
 
 theorem contractOrbit {g : ℝ → ℝ} (p : 0 ≤ K) (q : K < 1)
@@ -99,7 +99,7 @@ theorem theorem_6_4_7 (l : a ≤ b) (A : Relative f D (Icc a b)) (B : Relative D
   refine ⟨r,w,h,?_,?_⟩
   · intro t ht e
     by_contra z
-    rcases z.lt_or_gt with u|u
+    rcases lt_or_gt_of_ne z with u|u
     · obtain ⟨c,k,j⟩ := segment ordConnected_Icc A ht v u
       exact mul_ne_zero (abs_pos.mp (p.trans_le (L _ k))) (sub_ne_zero.mpr u.ne')
         (by rw [← j,h,e,sub_zero])
@@ -147,7 +147,7 @@ theorem figure_6_4_3 :
     F 0 = 0 ∧ (∀ x, HasDerivAt F (G x) x) ∧ Tendsto (runNewton F G 2) atTop atTop := by
   intro F G
   refine ⟨by simp [F],fun x => ?_,?_⟩
-  · convert (hasDerivAt_id' x).mul (hasDerivAt_id' x).neg.exp using 1; unfold G; ring
+  · convert (hasDerivAt_id' x).mul (hasDerivAt_id' x).neg.exp using 1 <;> first | rfl | (unfold G; simp only [Pi.neg_apply]; ring)
   have U (n : ℕ) : (n:ℝ)+2 ≤ runNewton F G 2 n := by
     induction n with
     | zero => norm_num [runNewton]
@@ -170,7 +170,7 @@ theorem figure_6_4_4 :
     F 0 = 0 ∧ (∀ x, HasDerivAt F (G x) x) ∧
       ∀ n : ℕ, runNewton F G 1 (2*n) = 1 ∧ runNewton F G 1 (2*n+1) = -1 := by
   intro F G
-  refine ⟨by simp [F],fun t => by simpa [F,G] using
+  refine ⟨by simp [F],fun t => by simpa [F,G,Pi.sub_def] using
     ((hasDerivAt_id' t).const_mul 5).sub (p174_l11 t),fun n => ?_⟩
   unfold runNewton
   induction n with

@@ -69,7 +69,7 @@ theorem endsHake [E.NeBot] (co : ∀ x ∈ D, ∀ y ∈ D, x < y → ∀ᶠ z in
   have O {x y} (p : x ∈ D) (q : y ∈ D) : GO f x y := by
     rcases lt_trichotomy x y with h|rfl|h
     · simpa [GO,min_eq_left h.le,max_eq_right h.le] using M x p y q h
-    · simpa [GO] using (show G f x x from ⟨_,selfG ..⟩)
+    · simpa [GO] using (show G f x x from ⟨_,selfG _ _⟩)
     simpa [GO,min_eq_right h.le,max_eq_left h.le] using M y q x p h
   let F := GI f (u 0)
   have J {x y} (p : x ∈ D) (q : y ∈ D) : GI f x y = F y-F x := by
@@ -104,11 +104,11 @@ theorem theorem_10_3_2 : HasRay f a L ↔ Prefix f a ∧ Tendsto (GI f a) atTop 
     eventually_map.mpr ((eventually_ge_atTop y).mono fun t k => ⟨i,k⟩)) (eventually_map.mpr
       ((eventually_gt_atTop a).mono fun t j => ⟨j,fun _ k => k.1⟩)) ordConnected_Ici
     (fun _ => a) (fun n => a+n+1) (fun n => by linarith [Nat.cast_nonneg (α := ℝ) n])
-    (fun n => ⟨le_rfl,by simp; linarith [Nat.cast_nonneg (α := ℝ) n]⟩) (by
+    (fun n => ⟨le_refl a,by simp; linarith [Nat.cast_nonneg (α := ℝ) n]⟩) (by
       intro t i; obtain ⟨n,h⟩ := exists_nat_gt (t-a); have z : t < a+n+1 := by linarith
       exact ⟨n,⟨i,z.le⟩,by filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds z)] with x j k using ⟨j,k.le⟩⟩)
   rw [A,R]; simp only [E,tendsto_map'_iff,Function.comp_def]
-  exact and_congr_left' ⟨fun h y i => h _ le_rfl _ i.le i,fun h x i y _ j => (h _ (lt_of_le_of_lt i j)).subinterval i j.le le_rfl⟩
+  exact and_congr_left' ⟨fun h y i => h _ (le_refl a) _ i.le i,fun h x i y _ j => (h _ (lt_of_le_of_lt i j)).subinterval i j.le le_rfl⟩
 
 theorem p310_l48 : HasLeft f b L ↔ (∀ x < b, G f x b) ∧ Tendsto (fun x => GI f x b) atBot (𝓝 L) := by
   let E := map (fun x => (x,b)) (atBot : Filter ℝ)
@@ -124,11 +124,11 @@ theorem p310_l48 : HasLeft f b L ↔ (∀ x < b, G f x b) ∧ Tendsto (fun x => 
     eventually_map.mpr ((eventually_le_atBot x).mono fun t k => ⟨k,i⟩)) (eventually_map.mpr
       ((eventually_lt_atBot b).mono fun t j => ⟨j,fun _ k => k.2⟩)) ordConnected_Iic
     (fun n => b-n-1) (fun _ => b) (fun n => by linarith [Nat.cast_nonneg (α := ℝ) n])
-    (fun n => ⟨by simp; linarith [Nat.cast_nonneg (α := ℝ) n],le_rfl⟩) (by
+    (fun n => ⟨by simp; linarith [Nat.cast_nonneg (α := ℝ) n],le_refl b⟩) (by
       intro t i; obtain ⟨n,h⟩ := exists_nat_gt (b-t); have z : b-n-1 < t := by linarith
       exact ⟨n,⟨z.le,i⟩,by filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (lt_mem_nhds z)] with x j k using ⟨k.le,j⟩⟩)
   rw [A,R]; simp only [E,tendsto_map'_iff,Function.comp_def]
-  exact and_congr_left' ⟨fun h x i => h _ i.le _ le_rfl i,fun h x _ y i j => (h _ (j.trans_le i)).subinterval le_rfl j.le i⟩
+  exact and_congr_left' ⟨fun h x i => h _ i.le _ (le_refl b) i,fun h x _ y i j => (h _ (j.trans_le i)).subinterval le_rfl j.le i⟩
 
 abbrev farEnds : Filter (ℝ × ℝ) := atBot ×ˢ atTop
 
@@ -152,7 +152,8 @@ theorem theorem_10_3_6 : HasLine f L ↔ (∀ x y, x < y → G f x y) ∧
     ordConnected_univ (fun n => -(n:ℝ)-1) (fun n => n+1) (fun n => by linarith [Nat.cast_nonneg (α := ℝ) n])
     (fun _ => ⟨trivial,trivial⟩) (by
       intro t _; obtain ⟨n,h⟩ := exists_nat_gt |t|; have p : -(n:ℝ)-1 < t := by linarith [abs_lt.mp h]
-      have q : t < n+1 := by linarith [abs_lt.mp h]; exact ⟨n,⟨p.le,q.le⟩,mem_nhdsWithin_of_mem_nhds (Icc_mem_nhds p q)⟩)
+      have q : t < n+1 := by linarith [abs_lt.mp h]
+      exact ⟨n,⟨p.le,q.le⟩,mem_nhdsWithin_of_mem_nhds (Icc_mem_nhds p q)⟩)
   rw [A]; simpa [LocalG] using R
 
 abbrev RightRaySubpartition := @rayFine

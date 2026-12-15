@@ -23,9 +23,10 @@ theorem exercise_9_3_1_a : Absolute (fun n => (-1:ℝ)^(n+1)/(n^2+1)) := by
 -- 277:71-80 ShiftedAlternatingHarmonic
 theorem exercise_9_3_1_b : Conditional (fun n => (-1:ℝ)^(n+1)/(n+1)) := by
   constructor
-  · simpa [alt,div_eq_mul_inv] using theorem_9_3_2 (z := fun i => 1/((i:ℝ)+1))
-      (fun _ _ => by positivity) (fun i hi j hj e => by gcongr)
-      tendsto_one_div_add_atTop_nhds_zero_nat
+  · change ordered (fun n : ℕ => (-1:ℝ)^(n+1)/((n:ℝ)+1))
+    convert theorem_9_3_2 (z := fun i => 1/((i:ℝ)+1))
+      (fun _ _ => by positivity) (fun i hi j hj e => one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right e 1)) tendsto_one_div_add_atTop_nhds_zero_nat using 1
+    funext i; simp [alt,div_eq_mul_inv]
   · intro h; apply not_summable_one_div_natCast
     apply (summable_nat_add_iff 1).mp
     have g (i : ℕ) : |(i:ℝ)+1| = i+1 := abs_of_pos (by positivity)
@@ -39,7 +40,7 @@ theorem exercise_9_3_1_c : divergent (fun n => (-1:ℝ)^(n+1)*n/(n+2)) := by
     (g.eventually (gt_mem_nhds (by norm_num : (0:ℝ)<1/2)))).exists
   rw [abs_div,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul,abs_of_nonneg (by positivity),
     abs_of_pos (by positivity)] at t
-  field_simp at t; linarith
+  field_simp at t; linarith [show (2:ℝ) ≤ n by exact_mod_cast e]
 
 def logWeight (p q x : ℝ) := log x ^ p / x^q
 -- 386:69-70 LogWeightDerivative
@@ -58,8 +59,8 @@ theorem hint_9_3_7 (hp : 0 < p) (hq : 0 < q) :
   refine ⟨?_,div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (by positivity) (by linarith))
     (by positivity)⟩
   convert ((hasDerivAt_log a.ne').rpow_const (p := p) (.inl b.ne')).div
-    (hasDerivAt_rpow_const (p := q) (.inl a.ne')) (by positivity) using 1
-  rw [rpow_add a,rpow_sub a,rpow_sub b,rpow_one,rpow_one]; field_simp; ring
+    (hasDerivAt_rpow_const (p := q) (.inl a.ne')) (by positivity) using 1 <;> try rfl
+  rw [rpow_add a,rpow_sub a,rpow_sub b,rpow_one,rpow_one]; field_simp <;> ring
 
 theorem eventuallyAbel (h : ordered x) {w : SeqR} {s : ℝ} (t : Lim w s)
     {K : ℕ} (m : AntitoneOn w (Set.Ici K)) : ordered (fun n => w n*x n) := by
@@ -68,7 +69,7 @@ theorem eventuallyAbel (h : ordered x) {w : SeqR} {s : ℝ} (t : Lim w s)
     (eventually_ge_atTop K).mono fun i hi => by simp [v,max_eq_left hi]
   exact (exercise_3_7_2 (e.mono fun i g => congrArg (· * x i) g)).mpr
     (theorem_9_3_5 (.inr (fun i _ j _ l =>
-      m (le_max_right _ _) (le_max_right _ _) (max_le_max l le_rfl))) (t.congr' e) h)
+      m (Set.mem_Ici.mpr (le_max_right _ _)) (Set.mem_Ici.mpr (le_max_right _ _)) (max_le_max l le_rfl))) (t.congr' e) h)
 
 -- 278:36-36 AlternatingLogPowers
 theorem exercise_9_3_7 (hp : 0 < p) (hq : 0 < q) :
@@ -138,7 +139,8 @@ theorem exercise_9_3_5 :
 theorem exercise_9_3_6 (e : p < q) (h : ordered (fun i => x i/(i:ℝ)^p)) :
     ordered (fun i => x i/(i:ℝ)^q) := by
   have t : Lim (pTerm (q-p)) 0 := by
-    simpa [pTerm,Function.comp_def,one_div] using
+    change Tendsto (fun i : ℕ => 1/(i:ℝ)^(q-p)) atTop (𝓝 0)
+    simpa [Lim,pTerm,Function.comp_def,one_div,Pi.inv_def] using
       ((tendsto_rpow_atTop (sub_pos.mpr e)).comp natTop).inv_tendsto_atTop
   apply (exercise_3_7_2 _).mpr (theorem_9_3_5 (.inr (powerDecreases (sub_pos.mpr e))) t h)
   filter_upwards [eventually_ge_atTop 1] with n hn

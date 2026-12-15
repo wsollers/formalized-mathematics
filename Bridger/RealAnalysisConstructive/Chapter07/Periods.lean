@@ -49,7 +49,7 @@ theorem p282_l48_counterexample :
   · have : x = 0 := by linarith [i.1,j.2]
     simp [F,this]
   · intro x _
-    convert (hasDerivAt_id' x).mul ((hasDerivAt_id' x).const_sub 1) using 1; ring
+    apply ((hasDerivAt_id' x).mul ((hasDerivAt_id' x).const_sub 1)).congr_deriv; ring
   have t := h 0 (by norm_num) (by norm_num)
   norm_num at t
 
@@ -69,7 +69,7 @@ theorem p282_l49 (h : Function.Periodic f P) :
 theorem exercise_7_5_7_hint (w : OrdConnected S) (u : UC f S) (h : PeriodOn f S P)
     (i : a ∈ S) (j : b ∈ S) (l : a+P ∈ S) (r : b+P ∈ S) :
     area f (a+P) (b+P) = area f a b := by
-  have C := ucCont u
+  have C := (p156_l04.mp u).continuousOn
   rw [areaEqUnordered (C.mono (w.uIcc_subset l r)),areaEqUnordered (C.mono (w.uIcc_subset i j)),
     ← intervalIntegral.integral_comp_add_right]
   apply intervalIntegral.integral_congr
@@ -84,7 +84,7 @@ theorem exercise_7_5_7_hint (w : OrdConnected S) (u : UC f S) (h : PeriodOn f S 
 theorem proposition_7_5_13 (w : OrdConnected S) (u : UC f S) (h : PeriodOn f S P)
     (i : a ∈ S) (j : b ∈ S) (l : a+P ∈ S) (r : b+P ∈ S) :
     area f a (a+P) = area f b (b+P) := by
-  linarith [proposition_5_2_1 w (ucCont u) i r l,proposition_5_2_1 w (ucCont u) i r j,
+  linarith [proposition_5_2_1 w ((p156_l04.mp u).continuousOn) i r l,proposition_5_2_1 w ((p156_l04.mp u).continuousOn) i r j,
     exercise_7_5_7_hint w u h i j l r]
 
 theorem exercise_7_5_7 (w : OrdConnected S) (u : UC f S) (h : PeriodOn f S P) :
@@ -99,11 +99,11 @@ theorem p282_l60 (h : cos x ≠ 0) : definition_7_5_14 ⟨x,h⟩ = tan x := (tan
 lemma scaledPeriod (h : LeastPeriod f S P) (p : 0 < b) :
     LeastPeriod (fun t => f (b*t)) {t | b*t ∈ S} (P/b) := by
   refine ⟨⟨div_pos h.1.1 p,fun t i j => ?_⟩,fun q k => ?_⟩
-  · have E : b*(t+P/b) = b*t+P := by field_simp; ring
+  · have E : b*(t+P/b) = b*t+P := by field_simp <;> ring
     change b*(t+P/b) ∈ S at j
     rw [E] at j; change f (b*(t+P/b)) = _; rw [E]; exact h.1.2 _ i j
   rw [div_le_iff₀ p,mul_comm]; apply h.2; refine ⟨mul_pos p k.1,fun t i j => ?_⟩
-  have E : b*(t/b+q) = t+b*q := by field_simp; ring
+  have E : b*(t/b+q) = t+b*q := by field_simp <;> ring
   simpa [E,mul_div_cancel₀ _ p.ne'] using k.2 (t/b)
     (by change b*(t/b) ∈ S; rwa [mul_div_cancel₀ _ p.ne'])
     (by change b*(t/b+q) ∈ S; rwa [E])
@@ -144,8 +144,8 @@ theorem p283_l14 (l : -(π/2) < a) (r : b < π/2) :
   have d : UD tan (fun t => (1/cos t)^2) (Icc a b) := by
     apply smoothD ordConnected_Icc _ (compactUC (by fun_prop (disch := exact C _ ‹_›)))
     intro t i
-    convert (hasDerivAt_sin t).div (hasDerivAt_cos t) (C t i) using 1
-    · ext; rw [tan_eq_sin_div_cos]
+    rw [show tan = sin / cos by funext x; exact tan_eq_sin_div_cos x]
+    apply ((hasDerivAt_sin t).div (hasDerivAt_cos t) (C t i)).congr_deriv
     rw [div_pow,one_pow]; congr 1; nlinarith [sin_sq_add_cos_sq t]
   exact ⟨d,compactUC (continuousD d)⟩
 theorem p283_l21 (x : ℝ) : ∃! t, t ∈ Ioo (-(π/2)) (π/2) ∧ tan t = x :=

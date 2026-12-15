@@ -143,9 +143,9 @@ theorem exercise_6_4_23_a {r : ℝ} (m : r ∈ Ioo (0.8:ℝ) 0.82) (z : cubicC r
   have e : jumpC x-r = (x-r)^2*(2*x+r-1)/(3*x^2-2*x) := by
     unfold jumpC p201_l18 cubicC slopeC; unfold cubicC at z
     rw [show 24*x^2-16*x = 8*(3*x^2-2*x) by ring]
-    field_simp; linear_combination -z
-  have A : r ≤ jumpC x := sub_nonneg.mp (by rw [e]; exact div_nonneg
-    (mul_nonneg (sq_nonneg _) (by linarith)) p.le)
+    rw [eq_div_iff p.ne',← div_div,sub_mul,sub_mul,div_mul_cancel₀ _ p.ne']
+    nlinarith [z]
+  have A : r ≤ jumpC x := sub_nonneg.mp (by rw [e]; exact div_nonneg (mul_nonneg (sq_nonneg _) (by linarith)) p.le)
   refine ⟨A,?_⟩
   rw [abs_of_nonneg (sub_nonneg.mpr A),abs_of_nonneg (sub_nonneg.mpr h),e,div_le_iff₀ p]
   have L : (x-r)*(2*x+r-1) ≤ 3/4*(3*x^2-2*x) := by nlinarith

@@ -65,22 +65,20 @@ theorem exercise_6_4_16 (u : I ∈ 𝓝 a) (H : ∀ x ∈ I, HasDerivAt f (D x) 
   have R : AtZero (fun t => (D (a+t)-D a)/t) d := by
     simpa only [smul_eq_mul,div_eq_inv_mul] using hasDerivAt_iff_tendsto_slope_zero.mp K
   have N : Tendsto (fun t : ℝ => -t) (𝓝[≠] 0) (𝓝[≠] 0) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using continuous_neg.continuousWithinAt
-      (s := ({0}:Set ℝ)ᶜ) (x := 0),eventually_mem_nhdsWithin.mono fun t ht => neg_ne_zero.mpr ht⟩
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using (continuous_neg.tendsto (0:ℝ)).mono_left (show 𝓝[≠] (0:ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds),eventually_mem_nhdsWithin.mono fun t ht => neg_ne_zero.mpr ht⟩
   have U : Tendsto (fun t : ℝ => a+t) (𝓝[≠] 0) (𝓝 a) := by
-    simpa using ((hasDerivAt_id' (0:ℝ)).const_add a).continuousAt.continuousWithinAt
-      (s := ({0}:Set ℝ)ᶜ)
+    simpa using ((hasDerivAt_id' (0:ℝ)).const_add a).continuousAt.tendsto.mono_left (show 𝓝[≠] (0:ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds)
   have C := (H a (mem_of_mem_nhds u)).continuousAt
   refine p190_l50 (D := fun t => D (a+t)-D (a-t)) (E := fun t => 2*t) ?_ ?_ ?_ ?_
   · filter_upwards [U.eventually u,(U.comp N).eventually u,eventually_mem_nhdsWithin] with t p q z
-    have v : a-t ∈ I := by simpa [Function.comp_def,sub_eq_add_neg] using q
+    have v : a-t ∈ I := by simpa [Function.comp_def,sub_eq_add_neg,Pi.add_def] using (show a+(-t) ∈ I from q)
     have G := (H _ v).comp t ((hasDerivAt_id' t).const_sub a)
     refine ⟨?_,p170_l55 t,mul_ne_zero two_ne_zero z⟩
-    simpa [Function.comp_def,sub_eq_add_neg] using
+    simpa [Function.comp_def,sub_eq_add_neg,Pi.add_def] using
       (((H _ p).comp t ((hasDerivAt_id' t).const_add a)).sub_const (2*f a)).add G
   · simpa [Function.comp_def,sub_eq_add_neg,show f a + -(2*f a) + f a = 0 by ring]
       using ((C.tendsto.comp U).sub_const (2*f a)).add (C.tendsto.comp (U.comp N))
-  · simpa using (p170_l55 0).continuousAt.continuousWithinAt (s := ({0}:Set ℝ)ᶜ)
+  · simpa using (p170_l55 0).continuousAt.tendsto.mono_left (show 𝓝[≠] (0:ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds)
   have T := (R.add (R.comp N)).div_const 2
   rw [show (d+d)/2 = d by ring] at T
   apply T.congr'
@@ -96,7 +94,7 @@ theorem exercise_6_4_16_example :
   · exact tendsto_nhds_of_eventually_eq (Eventually.of_forall fun x => by simp)
   have e := funext fun x => (exercise_6_1_8_c x).deriv
   rw [e] at h
-  convert h.const_mul (1/2:ℝ) using 1; funext; ring
+  convert h.const_mul (1/2:ℝ) using 1 <;> first | rfl | (funext t; ring)
 
 theorem theorem_6_4_6 (o : IsOpen I) (i : OrdConnected I) (H : ∀ x ∈ I, HasDerivAt f (D x) x)
     (K : ∀ x ∈ I, HasDerivAt D (E x) x) : ConvexOn ℝ I f ↔ ∀ x ∈ I, 0 ≤ E x := by

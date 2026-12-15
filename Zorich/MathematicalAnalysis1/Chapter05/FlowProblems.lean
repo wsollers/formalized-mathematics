@@ -17,10 +17,10 @@ theorem exercise_5_7_9_a {g : ℝ} (h : 0 < g) :
     ∃! t, t ∈ Icc (20:ℝ) (20+50/g) ∧ linearFall g t = 1000 := by
   have d (t : ℝ) := (((hasDerivAt_id' t).const_mul (-g)).div_const 50).exp
   have p (t : ℝ) : HasDerivAt (linearFall g) (linearSpeed g t) t := by
-    convert ((hasDerivAt_id' t).const_mul 50).sub (((d t).const_sub 1).const_mul (2500/g)) using 1
-    unfold linearSpeed; field_simp; ring
+    convert! ((hasDerivAt_id' t).const_mul 50).sub (((d t).const_sub 1).const_mul (2500/g)) using 1
+    unfold linearSpeed; field_simp <;> ring
   refine ⟨by simp [linearFall],by simp [linearSpeed],fun t => ⟨p t,?_⟩,?_⟩
-  · convert ((d t).const_sub 1).const_mul 50 using 1
+  · convert! ((d t).const_sub 1).const_mul 50 using 1
     unfold linearSpeed; ring
   have a : (20:ℝ) ≤ 20+50/g := le_add_of_nonneg_right (by positivity)
   have c : Continuous (linearFall g) := continuous_iff_continuousAt.mpr fun t => (p t).continuousAt
@@ -28,7 +28,7 @@ theorem exercise_5_7_9_a {g : ℝ} (h : 0 < g) :
     have z : exp (-g*20/50) < 1 := exp_lt_one_iff.mpr (by linarith)
     unfold linearFall; nlinarith [mul_nonneg (show 0 ≤ 2500/g by positivity) (sub_nonneg.mpr z.le)]
   have r : 1000 ≤ linearFall g (20+50/g) := by
-    unfold linearFall; field_simp; linarith [exp_pos (-g*(20+50/g)/50)]
+    unfold linearFall; field_simp; linarith [exp_pos (-((20*g+50)/50))]
   obtain ⟨t,ht,e⟩ := intermediate_value_Icc a c.continuousOn
     (show (1000:ℝ) ∈ Icc (linearFall g 20) (linearFall g (20+50/g)) from ⟨l,r⟩)
   have m : StrictMonoOn (linearFall g) (Ici 0) := by
@@ -51,9 +51,9 @@ theorem exercise_5_7_9_b {g : ℝ} (h : 0 < g) :
     have d := ((hasDerivAt_id' t).const_mul g).div_const 50
     have z := cosh_pos (g*t/50)
     constructor
-    · convert (d.cosh.log z.ne').const_mul (2500/g) using 1
-      unfold squareSpeed; rw [tanh_eq_sinh_div_cosh]; field_simp; ring
-    convert ((p330_l45 _).comp t d).const_mul 50 using 1
+    · convert! (d.cosh.log z.ne').const_mul (2500/g) using 1
+      unfold squareSpeed; rw [tanh_eq_sinh_div_cosh]; field_simp <;> ring
+    convert! ((p330_l45 _).comp t d).const_mul 50 using 1
     unfold squareSpeed; rw [tanh_eq_sinh_div_cosh]; field_simp
     nlinarith [congrArg (fun u => g*u) (cosh_sq_sub_sinh_sq (g*t/50))]
   intro t ht
@@ -64,7 +64,7 @@ theorem exercise_5_7_9_b {g : ℝ} (h : 0 < g) :
     rw [← e,exp_log (cosh_pos _),arcosh_cosh (by positivity)]; field_simp
   intro q; rw [q]; unfold squareFall
   rw [show g*(50/g*arcosh (exp (2*g/5)))/50 = arcosh (exp (2*g/5)) by field_simp,
-    cosh_arcosh (one_le_exp_iff.mpr (by positivity)),log_exp]; field_simp; ring
+    cosh_arcosh (one_le_exp_iff.mpr (by positivity)),log_exp]; field_simp <;> ring
 
 -- 350:20-26 exercise DrainingCylinder | Torricelli balance gives a constant negative derivative of √H up to emptying; the half-volume datum fixes the total minutes.
 theorem exercise_5_7_10 (H : ℝ → ℝ) (c T : ℝ) (hc : 0 < c) (ht : 5 ≤ T)
@@ -76,9 +76,9 @@ theorem exercise_5_7_10 (H : ℝ → ℝ) (c T : ℝ) (hc : 0 < c) (ht : 5 ≤ T
   have v := (corollary_5_3_2 u).mp (by
     intro t h
     obtain ⟨r,s⟩ := p t ⟨h.1.le,h.2⟩
-    convert (s.sqrt r.ne').add ((hasDerivAt_id' t).const_mul c) using 1
+    convert! (s.sqrt r.ne').add ((hasDerivAt_id' t).const_mul c) using 1
     have l := sqrt_pos.mpr r
-    field_simp; ring)
+    field_simp <;> ring)
   have a := v 0 ⟨le_rfl,by linarith⟩ T ⟨by linarith,le_rfl⟩
   have b := v 5 ⟨by norm_num,ht⟩ T ⟨by linarith,le_rfl⟩
   simp only [e,sqrt_zero,mul_zero,add_zero,zero_add,k,sqrt_div (p 0 ⟨le_rfl,by linarith⟩).1.le] at a b
@@ -107,7 +107,7 @@ theorem exercise_5_7_12 (C : ℝ → ℝ) (s : ℝ) (hi : C 0 = 0.04) (hm : C 30
     C 300 = 0.04+0.08*(1-exp (-30))/(1-exp (-3)) := by
   have e (t : ℝ) (h : t ∈ Icc 0 300) : C t = 0.04+10*s*(1-exp (-t/10)) := by
     have k := p314_l19 (f := C) (α := -1/10) (b := s+0.004) h.1 (by
-      intro x hx; convert p x ⟨hx.1,hx.2.trans h.2⟩ using 1; ring)
+      intro x hx; convert! p x ⟨hx.1,hx.2.trans h.2⟩ using 1; ring)
     rw [k,if_neg (by norm_num),hi,show -1/10*t = -t/10 by ring]; ring
   have m := e 30 ⟨by norm_num,by norm_num⟩
   rw [hm,show -(30:ℝ)/10 = -3 by norm_num] at m

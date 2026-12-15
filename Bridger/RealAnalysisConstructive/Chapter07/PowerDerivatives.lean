@@ -31,14 +31,15 @@ lemma lowerPower (s : SeqR) (n : ℕ) (a b : ℝ) :
     UD (sums (term s) (n+1)) (sums (term (ds s)) n) (Icc a b) := by
   induction n with
   | zero =>
-    simp [sums,pref,term]
+    rw [show sums (term s) (0+1) = fun _ => s 0 by funext; simp [sums,pref,term], show sums (term (ds s)) 0 = fun _ => 0 by funext; simp [sums,pref]]
     exact smoothD ordConnected_Icc (fun _ _ => hasDerivAt_const _ _) (constantUC _ _)
   | succ n ih =>
     have h : UD (term s (n+1)) (term (ds s) n) (Icc a b) := by
       apply smoothD ordConnected_Icc _ (compactUC (by unfold term; fun_prop))
       intro x _
-      convert ((hasDerivAt_id' x).pow (n+1)).const_mul (s (n+1)) using 1
+      apply (((hasDerivAt_id' x).pow (n+1)).const_mul (s (n+1))).congr_deriv
       unfold term ds; push_cast; simp; ring
+    change UD (fun x => pref (fun i => term s i x) (n+1+1)) (fun x => pref (fun i => term (ds s) i x) (n+1)) _
     simpa only [sums,step] using theorem_6_2_3_sum ih h
 
 theorem corollary_7_3_13 (p : 0 < R) (h : Rep s f (Ioo (-R) R)) :
@@ -88,8 +89,10 @@ theorem example_7_3_15 : Rep (fun _ => 1) pole (Ioo (-1) 1) ∧
     ¬UC pole (Ioo (-1) 1) ∧ ¬UC (fun x => pole (-x)) (Ioo (-1) 1) := by
   refine ⟨fun x i => ?_,fun x i => ?_,poleNo _ (fun x i => ⟨x,i,rfl⟩),
     poleNo _ (fun x i => ⟨-x,⟨by linarith [i.2],by linarith [i.1]⟩,by simp⟩)⟩
-  · simpa [terms,term,pole,one_div] using ofSum (hasSum_geometric_of_abs_lt_one (abs_lt.mpr i))
-  simpa [terms,term,pole,one_div,neg_pow] using ofSum (hasSum_geometric_of_abs_lt_one
+  · change SumTo (fun n : ℕ => 1*x^n) _
+    simpa [terms,term,pole,one_div] using ofSum (hasSum_geometric_of_abs_lt_one (abs_lt.mpr i))
+  change SumTo (fun n : ℕ => (-1)^n*x^n) _
+  simp_rw [← mul_pow,neg_one_mul]; simpa only [pole,one_div] using ofSum (hasSum_geometric_of_abs_lt_one
     (show |-x| < 1 by rw [abs_neg]; exact abs_lt.mpr i))
 
 theorem p260_l31 (w : f = pole ∨ f = fun x => pole (-x)) :
@@ -117,7 +120,7 @@ lemma integralTerm (s : SeqR) (k : ℕ) (a b : ℝ) :
     UD (integrated s k) (term s k) (Icc a b) := by
   apply smoothD ordConnected_Icc _ (compactUC (by unfold term; fun_prop))
   intro x _
-  convert ((hasDerivAt_id' x).pow (k+1)).const_mul (s k/(k+1:ℝ)) using 1
+  apply (((hasDerivAt_id' x).pow (k+1)).const_mul (s k/(k+1:ℝ))).congr_deriv
   unfold term; simp; field_simp
 
 theorem corollary_7_3_16 (p : 0 < R) (h : Rep s f (Ioo (-R) R)) (l : -R < a) (r : b < R) :

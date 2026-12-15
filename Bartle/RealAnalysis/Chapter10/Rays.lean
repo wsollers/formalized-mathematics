@@ -63,39 +63,39 @@ theorem theorem_10_3_7 (h : E.Countable) (C : Continuous F) (T : Tendsto F atTop
   exact ((H _ _ (i.1.trans i.2)).val (i.1.trans i.2).le).symm
 
 theorem example_10_3_8_a : HasLine (fun x => 1/(x^2+1)) π := by
-  convert theorem_10_3_7 (f := fun x => 1/(x^2+1)) countable_empty continuous_arctan
-    tendsto_arctan_atTop.nhds tendsto_arctan_atBot.nhds (fun t _ => by simpa [add_comm] using hasDerivAt_arctan t) using 1; ring
+  convert! theorem_10_3_7 (f := fun x => 1/(x^2+1)) countable_empty continuous_arctan
+    (tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds) (tendsto_arctan_atBot.mono_right nhdsWithin_le_nhds) (fun t _ => by simpa [add_comm] using hasDerivAt_arctan t) using 1 <;> simp [Pi.neg_apply, Pi.pow_apply] <;> ring
 
 def gaussianPrimitive (x : ℝ) := if 0 ≤ x then (1-exp (-(x^2)))/2 else -(1-exp (-(x^2)))/2
 
-theorem example_10_3_8_b : HasLine (fun x => |x|*exp (-(x^2))) 1 := by
+theorem example_10_3_8_b : HasLine (fun x => |x| * exp (-(x^2))) 1 := by
   have C : Continuous gaussianPrimitive := by
     apply Continuous.if_le (by fun_prop) (by fun_prop) continuous_const continuous_id'
     intro x h; change 0 = x at h; simp [← h]
   have T : Tendsto (fun x : ℝ => exp (-(x^2))) atTop (𝓝 0) := tendsto_exp_atBot.comp
-    (tendsto_pow_atTop (by decide : (2:ℕ) ≠ 0)).neg_atTop
+    (tendsto_neg_atTop_atBot.comp (tendsto_pow_atTop (by decide : (2:ℕ) ≠ 0)))
   have U : Tendsto (fun x : ℝ => exp (-(x^2))) atBot (𝓝 0) := by simpa [Function.comp_def] using T.comp tendsto_neg_atBot_atTop
   have R : Tendsto gaussianPrimitive atTop (𝓝 (1/2)) := by
-    simpa using (((T.const_sub 1).div_const 2).congr' (g := gaussianPrimitive)
+    simpa using (((T.const_sub 1).div_const 2).congr' (f₂ := gaussianPrimitive)
       ((eventually_ge_atTop 0).mono fun _ i => (if_pos i).symm))
   have S : Tendsto gaussianPrimitive atBot (𝓝 (-1/2)) := by
-    simpa using ((((U.const_sub 1).neg).div_const 2).congr' (g := gaussianPrimitive)
+    simpa using ((((U.const_sub 1).neg).div_const 2).congr' (f₂ := gaussianPrimitive)
       ((eventually_lt_atBot 0).mono fun _ i => (if_neg i.not_ge).symm))
   rw [show (1:ℝ) = 1/2-(-1/2) by norm_num] -- value only
   apply theorem_10_3_7 (countable_singleton 0) C R S
   intro x i; have A := ((((hasDerivAt_id' x).pow 2).neg.exp).const_sub 1)
   rcases lt_or_gt_of_ne (show x ≠ 0 from i) with r|r
   · rw [abs_of_neg r]; apply HasDerivAt.congr_of_eventuallyEq _ ((gt_mem_nhds r).mono fun _ j => if_neg j.not_ge)
-    convert A.neg.div_const 2 using 1; ring
+    convert! A.neg.div_const 2 using 1 <;> simp [Pi.neg_apply, Pi.pow_apply] <;> ring
   rw [abs_of_pos r]; apply HasDerivAt.congr_of_eventuallyEq _ ((lt_mem_nhds r).mono fun _ j => if_pos j.le)
-  convert A.div_const 2 using 1; ring
+  convert! A.div_const 2 using 1 <;> simp [Pi.neg_apply, Pi.pow_apply] <;> ring
 
 theorem localValue (p : a < b) (h : Leb f a b) : GI f a b = J f a b := by
   rw [h.val p,J,intervalIntegral.integral_of_le p.le,localVol,integral_Icc_eq_integral_Ioc]
 
 theorem rayFromInt (h : IntegrableOn f (Ioi a)) : HasRay f a (∫ t in Ioi a, f t) := by
   have H (y : ℝ) (i : a < y) : Leb f a y := (p302_l35 i).mpr
-    (integrableOn_Icc_iff_integrableOn_Ioc.mpr (h.mono_set Ioc_subset_Ioi_self))
+    ((integrableOn_Icc_iff_integrableOn_Ioc (by finiteness)).mpr (h.mono_set Ioc_subset_Ioi_self))
   exact theorem_10_3_2.mpr ⟨fun _ i => (H _ i).1,(intervalIntegral_tendsto_integral_Ioi a h tendsto_id).congr'
     ((eventually_gt_atTop a).mono fun x i => (localValue i (H x i)).symm)⟩
 
@@ -119,7 +119,7 @@ theorem rayBridge : RayLeb f a ↔ IntegrableOn f (Ioi a) := by
 theorem example_10_3_4_a {r : ℝ} (p : 1 < r) : HasRay (fun x => x^(-r)) 1 (1/(r-1)) := by
   have H := rayFromInt (integrableOn_Ioi_rpow_of_lt (by linarith : -r < -1) zero_lt_one)
   rw [integral_Ioi_rpow_of_lt (by linarith : -r < -1) zero_lt_one,one_rpow] at H
-  convert H using 1; field_simp; ring
+  rw [show 1/(r-1) = -1/(-r+1) by rw [show -r+1 = -(r-1) by ring,neg_div_neg_eq]] ; exact H
 
 def unitSteps (v : ℕ → ℝ) := stepsAt (fun n => (n:ℝ)) v
 
@@ -143,7 +143,7 @@ theorem example_10_3_4_c {v : ℕ → ℝ} : RayLeb (unitSteps v) 0 ↔ ∃ L, T
   · rintro ⟨_,L,h⟩; rw [E] at h; exact ⟨_,example_10_3_4_b.mp h⟩
   rintro ⟨L,H⟩
   have A : Summable v := Summable.of_norm ((hasSum_iff_tendsto_nat_of_nonneg (fun n => norm_nonneg (v n)) L).mpr
-    (by simpa [partials] using H)).summable
+    (by unfold partials at H; exact H)).summable
   exact ⟨⟨_,example_10_3_4_b.mpr A.tendsto_sum_tsum_nat⟩,⟨L,by rw [E]; exact example_10_3_4_b.mpr H⟩⟩
 
 abbrev AddOnRightRay := @example_10_3_3_a

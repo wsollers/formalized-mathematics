@@ -31,15 +31,15 @@ lemma cosInt (k : ℤ) : (∫ x in -π..π, cos (k*x)) = if k = 0 then 2*π else
 
 lemma oddZero (f : ℝ → ℝ) (h : ∀ x, f (-x) = -f x) : (∫ x in -π..π, f x) = 0 := by
   have e := integral_comp_neg (a := -π) (b := π) f
-  simp only [neg_neg,h,integral_neg] at e; linarith
+  simp only [neg_neg,h,intervalIntegral.integral_neg] at e; linarith
 
 theorem lemma_8_0_1_cos_counterexample : moment (C 0) (C 0) ≠ π := by
-  simp [moment,C]; linarith [pi_pos]
+  simp [moment,C] <;> linarith [pi_pos]
 theorem lemma_8_0_1_cos_corrected (k n : ℕ) :
     moment (C k) (C n) = if k = n then (if n = 0 then 2*π else π) else 0 := by
   unfold moment C
   simp_rw [p291_l09,← add_mul,← sub_mul]
-  rw [integral_const_mul,integral_add (intC (by fun_prop)) (intC (by fun_prop)),
+  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_add (intC (by fun_prop)) (intC (by fun_prop)),
     ← Int.cast_natCast (R := ℝ) k,← Int.cast_natCast (R := ℝ) n,← Int.cast_add,← Int.cast_sub,
     cosInt,cosInt]
   split_ifs <;> first | omega | ring
@@ -49,7 +49,7 @@ theorem lemma_8_0_1_sin_corrected (k n : ℕ) :
     moment (S k) (S n) = if k = n then (if n = 0 then 0 else π) else 0 := by
   unfold moment S
   simp_rw [p291_l05,← add_mul,← sub_mul]
-  rw [integral_const_mul,integral_sub (intC (by fun_prop)) (intC (by fun_prop)),
+  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_sub (intC (by fun_prop)) (intC (by fun_prop)),
     ← Int.cast_natCast (R := ℝ) k,← Int.cast_natCast (R := ℝ) n,← Int.cast_add,← Int.cast_sub,
     cosInt,cosInt]
   split_ifs <;> first | omega | ring
@@ -77,10 +77,10 @@ theorem p290_l44 {g : ℝ → ℝ} (c : Continuous g) (h : exchange f a b g) :
   filter_upwards with N
   unfold moment trigPrefix term
   simp_rw [Finset.sum_mul,add_mul,mul_assoc]
-  rw [integral_finsetSum (fun k _ => intC (by unfold C S; fun_prop)),← Finset.sum_add_distrib]
+  rw [intervalIntegral.integral_finsetSum (fun k _ => intC (by unfold C S; fun_prop)),← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun k _ => by
-    rw [integral_add (intC (by unfold C; fun_prop)) (intC (by unfold S; fun_prop)),
-      integral_const_mul,integral_const_mul]
+    rw [intervalIntegral.integral_add (intC (by unfold C; fun_prop)) (intC (by unfold S; fun_prop)),
+      intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul]
 
 theorem p292_l07 (h : U (trigPrefix a b) f D) {g : ℝ → ℝ} (c : Continuous g)
     (w : ∀ x, |g x| ≤ 1) : exchange f a b g := by
@@ -103,7 +103,7 @@ theorem p291_l67 (h : exchange f a b (C 0)) : a 0 = A f 0/2 := by
     apply tendsto_const_nhds.congr'
     filter_upwards with N
     simp [lemma_8_0_1_cos_corrected,lemma_8_0_1_mixed,mul_ite]
-  unfold A; rw [e]; field_simp; ring
+  unfold A; rw [e]; field_simp <;> ring
 
 theorem exercise_8_0_2_counterexample :
     let a := fun k : ℕ => if k = 0 then (1:ℝ) else 0

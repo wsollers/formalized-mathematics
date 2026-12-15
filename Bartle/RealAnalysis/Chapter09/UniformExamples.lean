@@ -46,7 +46,7 @@ theorem exercise_9_4_1_b :
     change z ≤ |x| at hx
     simp only [F,abs_inv,abs_pow,abs_mul,Nat.abs_cast,mul_pow,mul_inv_rev,one_div]
     gcongr
-  refine ⟨fun x hx => (g _ (abs_pos.mpr hx)).1 x le_rfl,?_,fun z hz => (g z hz).2⟩
+  refine ⟨fun x hx => (g _ (abs_pos.mpr hx)).1 x (show |x| ≤ |x| from le_rfl),?_,fun z hz => (g z hz).2⟩
   intro h
   obtain ⟨n,p,l⟩ := ((eventually_ge_atTop 1).and (uniformTerm h one_pos)).exists
   have u := l (1/n) (by change 1/(n:ℝ) ≠ 0; positivity)
@@ -61,10 +61,10 @@ theorem exercise_9_4_1_c :
   have g (z : ℝ) : definition_9_4_1_b F {x | |x| ≤ z} ∧ UniformSeries F {x | |x| ≤ z} := by
     apply dominated (scaleSeries z example_3_7_6_c)
     intro n hn x hx
-    apply (abs_sin_le_abs _).trans
+    apply abs_sin_le_abs.trans
     rw [abs_div,abs_pow,Nat.abs_cast,← mul_div_assoc,mul_one]
     exact div_le_div_of_nonneg_right hx (by positivity)
-  refine ⟨fun x _ => (g |x|).1 x le_rfl,?_,fun z _ => (g z).2⟩
+  refine ⟨fun x _ => (g |x|).1 x (show |x| ≤ |x| from le_rfl),?_,fun z _ => (g z).2⟩
   intro h
   obtain ⟨n,p,l⟩ := ((eventually_ge_atTop 1).and (uniformTerm h one_pos)).exists
   have u := l (π/2*n^2) (mem_univ _)
@@ -80,7 +80,9 @@ theorem away (e : 1 < y) (n : ℕ) (hn : 1 ≤ n) (x : ℝ) (hx : y ≤ |x|) :
     simpa [abs_pow] using abs_sub (x^n+1) (1:ℝ)
   have v : 0 < |x^n+1| := by linarith
   rw [reciprocalPlus,abs_div,abs_one,inv_pow]
-  field_simp; nlinarith
+  have vy : 0 < y-1 := sub_pos.mpr e
+  rw [← div_eq_mul_inv,div_le_div_iff₀ v (pow_pos p n), one_mul,div_mul_eq_mul_div,le_div_iff₀ vy]
+  nlinarith [mul_le_mul_of_nonneg_right (l.trans w) p.le]
 
 -- 284:36-36 MissingMinusOne
 theorem exercise_9_4_1_d_counterexample : (-1:ℝ) ≠ 0 ∧ ∀ j : ℕ, (-1:ℝ)^(2*j+1)+1 = 0 := by
@@ -93,7 +95,7 @@ theorem exercise_9_4_1_d_corrected :
   have u (y : ℝ) (e : 1 < y) : UniformSeries reciprocalPlus {x | y ≤ |x|} :=
     theorem_9_4_6 (away e) (scaleSeries _ (orderedOfSummable
       (summable_geometric_of_lt_one (inv_nonneg.mpr (by linarith)) (inv_lt_one_of_one_lt₀ e))))
-  refine ⟨fun x _ => ⟨fun h => ?_,fun e => uniformPoint (u _ e) le_rfl⟩,u,?_⟩
+  refine ⟨fun x _ => ⟨fun h => ?_,fun e => uniformPoint (u _ e) (show |x| ≤ |x| from le_rfl)⟩,u,?_⟩
   · by_contra! l
     have t := theorem_3_7_3 h
     obtain ⟨N,w⟩ := eventually_atTop.mp (t.eventually (gt_mem_nhds (by norm_num : (0:ℝ)<1/2)))
@@ -129,10 +131,11 @@ theorem exercise_9_4_1_e :
 theorem exercise_9_4_1_f : UniformSeries (fun n x => (-1:ℝ)^n/(n+x)) (Ici 0) := by
   let w (x : ℝ) (n : ℕ) := 1/((n:ℝ)+x)
   have m (x) (hx : 0 ≤ x) : definition_3_3_1_b (w x) := by
-    intro i hi j hj l; unfold w; gcongr
+    intro i hi j hj l; unfold w
+    exact one_div_le_one_div_of_le (add_pos_of_pos_of_nonneg (by exact_mod_cast (zero_lt_one.trans_le (mem_Ici.mp hi))) hx) (add_le_add_left (show (i:ℝ) ≤ j by exact_mod_cast l) x |> fun h => by simpa [add_comm] using h)
   have t (x) (hx : 0 ≤ x) : ordered (alt (w x)) := by
     apply theorem_9_3_2 (fun n hn => by unfold w; positivity) (m x hx)
-    simpa [w,one_div] using (tendsto_atTop_add_const_right atTop x
+    simpa [w,Lim,one_div,Pi.inv_def] using (tendsto_atTop_add_const_right atTop x
       (tendsto_natCast_atTop_atTop (R := ℝ))).inv_tendsto_atTop
   let f (x : ℝ) := if h : 0 ≤ x then -(t x h).choose else 0
   refine ⟨f,majorize tendsto_one_div_add_atTop_nhds_zero_nat (.of_forall fun n x hx => ?_)⟩
@@ -143,7 +146,7 @@ theorem exercise_9_4_1_f : UniformSeries (fun n x => (-1:ℝ)^n/(n+x)) (Ici 0) :
   change 0 ≤ x at hx
   rw [e,show f x = _ from dif_pos hx,neg_sub_neg]
   apply (exercise_9_3_2_corrected (m x hx) (t x hx).choose_spec n).trans
-  unfold w; push_cast; gcongr; linarith
+  unfold w; push_cast; apply one_div_le_one_div_of_le (by positivity); linarith
 
 -- 284:40-41 AbsoluteFourierSineSeries
 theorem exercise_9_4_2 (h : Absolute a) :
@@ -177,7 +180,7 @@ theorem exercise_9_4_3 (p : ∀ n ≥ 1, 0 < a n) (m : definition_3_3_1_b a)
     rw [show π/2*(↑(k+i+1:ℕ)/n) = ↑(k+i+1:ℕ)*x by unfold x; ring] at z
     have g : (1:ℝ)/2 ≤ ↑(k+i+1:ℕ)/n := by rw [le_div_iff₀ np]; linarith
     rw [div_eq_mul_one_div]
-    exact mul_le_mul (m (by omega) (by omega) u) (g.trans z) (by norm_num) (p _ (by omega)).le
+    exact mul_le_mul (m (mem_Ici.mpr (by omega)) (mem_Ici.mpr (by omega)) u) (g.trans z) (by norm_num) (p _ (by omega)).le
   have l := b.trans_lt ((le_abs_self _).trans_lt e)
   simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul] at l
   have w : (n:ℝ) ≤ 2*↑(n-k:ℕ) := by exact_mod_cast (show n ≤ 2*(n-k) by unfold k; omega)

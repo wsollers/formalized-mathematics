@@ -52,7 +52,7 @@ theorem exercise_10_4_14_c (p : a < b) (H : ∀ n, BookMeas (u n) a b)
   refine ⟨fun n => tan ∘ s n,fun n => ?_,?_⟩
   · obtain ⟨o,J,j,E,V⟩ := B n; refine ⟨o,J,j,E,fun I i => ?_⟩
     obtain ⟨m,c,w⟩ := V I i; exact ⟨m,tan c,fun _ l => congrArg tan (w _ l)⟩
-  filter_upwards [U] with t i; simpa [Function.comp_def] using (continuousAt_tan (cos_arctan_pos (f t)).ne').tendsto.comp i
+  filter_upwards [U] with t i; simpa [Function.comp_def] using (continuousAt_tan.mpr (cos_arctan_pos (f t)).ne').tendsto.comp i
 
 /-- Subset membership is explicit; complements below are relative to the interval. -/
 def InSigma (E : Set ℝ) (a b : ℝ) := E ⊆ Icc a b ∧ BookMeas (elementary E) a b
@@ -70,7 +70,7 @@ theorem exercise_10_4_15_b (p : a < b) (i : a ≤ c) (j : c ≤ d) (k : d ≤ b)
     InSigma (Icc c d) a b ∧ InSigma (Ico c d) a b ∧ InSigma (Ioc c d) a b ∧ InSigma (Ioo c d) a b := by
   have W {I : Set ℝ} (s : Ioo c d ⊆ I) (r : I ⊆ Icc c d) :=
     (exercise_10_4_15_a p (r.trans (Icc_subset_Icc i k))).mpr ⟨_,theorem_10_1_3 p (lemma_7_2_4 i j k s r)⟩
-  exact ⟨⟨empty_subset _,(measBridge p).mpr (by simp [elementary])⟩,W Ioo_subset_Icc_self Subset.rfl,
+  exact ⟨⟨empty_subset _,(measBridge p).mpr (by simpa [elementary] using (aestronglyMeasurable_const (b := (0:ℝ)) (μ := localVol a b)))⟩,W Ioo_subset_Icc_self Subset.rfl,
     W Ioo_subset_Ico_self Ico_subset_Icc_self,W Ioo_subset_Ioc_self Ioc_subset_Icc_self,W Subset.rfl Ioo_subset_Icc_self⟩
 
 theorem hint_10_4_15_c : EqOn (elementary (Icc a b \ E)) (fun x => 1-elementary E x) (Icc a b) := by
@@ -79,7 +79,9 @@ theorem hint_10_4_15_c : EqOn (elementary (Icc a b \ E)) (fun x => 1-elementary 
 theorem exercise_10_4_15_c (p : a < b) (s : E ⊆ Icc a b) : InSigma E a b ↔ InSigma (Icc a b \ E) a b := by
   have V {S : Set ℝ} (h : InSigma S a b) := (exercise_10_4_15_a p (diff_subset (t := S))).mpr
     ((G.sub ⟨_,constG 1 a b⟩ ((exercise_10_4_15_a p h.1).mp h)).congr hint_10_4_15_c.symm)
-  exact ⟨V,fun h => by simpa [diff_diff_self,inter_eq_right.mpr s] using V h⟩
+  have eq : Icc a b \ (Icc a b \ E) = E := by
+    ext t; simp only [mem_diff]; exact ⟨fun h => by by_contra k; exact h.2 ⟨h.1,k⟩,fun h => ⟨s h,fun k => k.2 h⟩⟩
+  exact ⟨V,fun h => eq ▸ V h⟩
 
 theorem hint_10_4_15_d (E F : Set ℝ) : elementary (E ∪ F) = (fun x => max (elementary E x) (elementary F x)) ∧
     elementary (E ∩ F) = (fun x => min (elementary E x) (elementary F x)) := by
@@ -120,7 +122,7 @@ theorem hint_10_4_15_f (p : a < b) (H : ∀ n, InSigma (U n) a b) :
   refine ⟨?_,fun m n i x j => ?_,?_⟩
   · intro n; induction n with
     | zero => simpa [unions] using (exercise_10_4_15_b p le_rfl p.le le_rfl).1
-    | succ n ih => simpa [unions,Set.biUnion_lt_succ] using (exercise_10_4_15_d p ih (H n)).1
+    | succ n ih => simpa only [unions,Set.biUnion_lt_succ] using (exercise_10_4_15_d p ih (H n)).1
   · simp only [unions,mem_iUnion] at *; obtain ⟨t,r,j⟩ := j; exact ⟨t,r.trans_le i,j⟩
   ext x; simp only [unions,mem_iUnion]; exact ⟨fun ⟨_,n,_,i⟩ => ⟨n,i⟩,fun ⟨n,i⟩ => ⟨n+1,n,by omega,i⟩⟩
 
@@ -137,8 +139,7 @@ theorem InSigma.val (p : a < b) (i : InSigma E a b) : HasG (elementary E) a b (m
 
 theorem exercise_10_4_16_a (p : a < b) (i : InSigma E a b) : measureB ∅ a b = 0 ∧ 0 ≤ measureB E a b ∧ measureB E a b ≤ b-a := by
   exact ⟨by simpa [measureB,elementary] using (constG 0 a b).val p.le,
-    G.pos ⟨_,i.val p⟩ p.le (fun x _ => (indBounds _ x).1),by simpa using theorem_10_1_5_c p.le (i.val p)
-      (constG 1 a b) (fun x _ => (indBounds _ x).2)⟩
+    G.pos ⟨_,i.val p⟩ p.le (fun x _ => (indBounds _ x).1),by simpa using theorem_10_1_5_c p.le (i.val p) (constG 1 a b) (fun x _ => (indBounds _ x).2)⟩
 
 theorem exercise_10_4_16_b (p : a < b) (i : a ≤ c) (j : c ≤ d) (k : d ≤ b) :
     measureB (Icc c d) a b = d-c ∧ measureB (Ico c d) a b = d-c ∧ measureB (Ioc c d) a b = d-c ∧ measureB (Ioo c d) a b = d-c := by
@@ -155,7 +156,7 @@ theorem hint_10_4_16_d (E F : Set ℝ) : (fun x => elementary (E ∪ F) x+elemen
 theorem exercise_10_4_16_d (p : a < b) (i : InSigma E a b) (j : InSigma F a b) :
     measureB (E ∪ F) a b+measureB (E ∩ F) a b = measureB E a b+measureB F a b := by
   obtain ⟨h,k,_⟩ := exercise_10_4_15_d p i j
-  exact theorem_10_1_2 p.le (((h.val p).add (k.val p)).congr (hint_10_4_16_d E F).eqOn) ((i.val p).add (j.val p))
+  exact theorem_10_1_2 p.le (((h.val p).add (k.val p)).congr (fun x _ => congrFun (hint_10_4_16_d E F) x)) ((i.val p).add (j.val p))
 theorem exercise_10_4_16_e (p : a < b) (i : InSigma E a b) (j : InSigma F a b) (d : Disjoint E F) :
     measureB (E ∪ F) a b = measureB E a b+measureB F a b := by
   simpa [disjoint_iff_inter_eq_empty.mp d,(exercise_10_4_16_a p i).1] using exercise_10_4_16_d p i j
@@ -174,7 +175,7 @@ theorem hint_10_4_16_g (p : a < b) (H : ∀ n, InSigma (U n) a b) (d : Pairwise 
   | succ n ih =>
     have k : Disjoint (unions U n) (U n) := by
       simp only [unions,disjoint_iUnion_left]; exact fun i j => d j.ne
-    rw [Finset.sum_range_succ,← ih,← exercise_10_4_16_e p ((hint_10_4_15_f p H).1 n) (H n) k]; simp [unions,Set.biUnion_lt_succ]
+    rw [Finset.sum_range_succ,← ih,← exercise_10_4_16_e p ((hint_10_4_15_f p H).1 n) (H n) k]; simp only [unions,Set.biUnion_lt_succ]
 
 theorem exercise_10_4_16_g (p : a < b) (H : ∀ n, InSigma (U n) a b) (d : Pairwise fun i j => Disjoint (U i) (U j)) :
     HasSum (fun i => measureB (U i) a b) (measureB (⋃ i, U i) a b) := by

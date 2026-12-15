@@ -9,11 +9,15 @@ variable {s t : SeqR} {x R L a : ℝ} {m : ℕ → ℕ}
 def definition_7_3_17 (s t : SeqR) := ∃ m : ℕ → ℕ, StrictMono m ∧ t = s ∘ m
 
 theorem example_7_3_18_1 : definition_7_3_17 harm (fun n => 1/((n+1:ℝ)^2)) := by
-  refine ⟨fun n => (n+1)^2-1,strictMono_nat_of_lt_succ fun n => by nlinarith,funext fun n => ?_⟩
-  simp [harm,Nat.cast_sub (by positivity : 1 ≤ (n+1)^2)]; ring
+  refine ⟨fun n => (n+1)^2-1,strictMono_nat_of_lt_succ (fun n => ?_),funext fun n => ?_⟩
+  · change (n+1)^2-1 < (n+1+1)^2-1
+    have : 0 < (n+1)^2 := by positivity
+    have : (n+1)^2 < (n+1+1)^2 := Nat.pow_lt_pow_left (by omega) (by decide)
+    omega
+  simp [harm,Nat.cast_sub (by exact Nat.one_le_of_lt (by positivity) : 1 ≤ (n+1)^2)] <;> ring
 
 theorem example_7_3_18_2 : definition_7_3_17 harm (fun n => 1/(2*n+1:ℝ)) :=
-  ⟨fun n => 2*n,fun _ _ i => by omega,by ext n; simp [harm]⟩
+  ⟨fun n => 2*n,fun _ _ i => by dsimp; omega,by ext n; simp [harm]⟩
 
 theorem example_7_3_18_3_counterexample : (3:ℤ)<4 ∧ (4:ℤ)^2-6*4+1 < 0 := by norm_num
 
@@ -49,7 +53,7 @@ theorem proposition_7_3_20 (p : 0 < R) (h : Inside s R) (k : StrictMono m)
   obtain ⟨n,t,j,a⟩ := ((l.eventually (lt_mem_nhds r)).and
     (k.tendsto_atTop.eventually (w.and (eventually_gt_atTop 0)))).exists
   rw [add_sub_cancel] at j
-  exact j.not_gt (by rw [← undoRoot s a]; exact pow_lt_pow_left₀ t (by positivity) a.ne')
+  exact j.not_gt (by rw [← undoRoot s a]; exact pow_lt_pow_left₀ t ((by positivity : 0 ≤ 1/R).trans q.le) a.ne')
 
 theorem corollary_7_3_21 (p : 0 < R) (h : Inside s R) (k : StrictMono m)
     (l : Lim (root s ∘ m) L) (q : 0 < L) : R ≤ 1/L := by
@@ -86,7 +90,7 @@ theorem p261_l39 (h : Lim (root s) 0) : ∀ x, Conv (terms s x) := by
 
 theorem example_7_3_26 : Rad (fun n => n) 1 ∧
     ∀ x : ℝ, |x| < 1 → SumTo (terms (fun n => n) x) (x/(1-x)^2) := by
-  have t : Lim (root (fun n => n)) 1 := by simpa [root] using proposition_3_2_17
+  have t : Lim (root (fun n => n)) 1 := by change Lim (fun n : ℕ => |(n:ℝ)|^(1/(n:ℝ))) 1; simpa using proposition_3_2_17
   exact ⟨by simpa using corollary_7_3_25 t one_pos,
     fun _ i => ofSum (hasSum_coe_mul_geometric_of_norm_lt_one (by rwa [Real.norm_eq_abs]))⟩
 
@@ -95,8 +99,8 @@ theorem p262_l07 (p : exp 1 < x) :
     (1-log x)/x^2*exp (log x/x) < 0 := by
   have q := (exp_pos _).trans p
   constructor
-  · convert ((Real.hasDerivAt_log q.ne').div (hasDerivAt_id' x) q.ne').exp using 1
-    field_simp
+  · apply ((Real.hasDerivAt_log q.ne').div (hasDerivAt_id' x) q.ne').exp.congr_deriv
+    simp only [Pi.div_apply]; field_simp <;> ring
   exact mul_neg_of_neg_of_pos (div_neg_of_neg_of_pos (sub_neg.mpr ((lt_log_iff_exp_lt q).mpr p))
     (by positivity)) (exp_pos _)
 
@@ -104,7 +108,7 @@ abbrev exercise_7_3_4 := example_7_3_26
 
 lemma unitRadius (h : Inside s 1) (t : ¬Lim s 0) : Rad s 1 := by
   refine ⟨⟨one_pos,h⟩,fun r j => le_of_not_gt fun l => t ?_⟩
-  simpa [terms,term] using (proposition_3_3_13 (j.2 1 (by simpa using l))).1
+  simpa only [show terms s 1 = s by funext n; simp [terms,term]] using (proposition_3_3_13 (j.2 1 (by simpa using l))).1
 
 lemma unitFailure (t : ¬Lim s 0) (p : 1 ≤ |x|) : ¬Conv (terms s x) := by
   intro k
@@ -131,35 +135,36 @@ theorem exercise_7_3_5 (f : ℝ → ℝ) (k : f = sin ∨ f = cos) :
   exact ⟨unitRadius h w,fun x => ⟨fun t => lt_of_not_ge (fun p => unitFailure w p t),h x⟩⟩
 
 theorem exercise_7_3_3_counterexample (x : ℝ) : Conv (terms (fun n => (0 : Polynomial ℝ).eval n) x) :=
-  ⟨0,by simp [SumTo,Lim,terms,term,pref]⟩
+  ⟨0,by change Tendsto (fun n => ∑ j ∈ Finset.range n, (0:Polynomial ℝ).eval (j:ℝ)*x^j) atTop (𝓝 0); simp⟩
 
 lemma polyLower (P : Polynomial ℝ) (p : P ≠ 0) :
-    ∃ c > 0, ∀ᶠ n : ℕ in atTop, c ≤ |P.eval n| := by
+    ∃ c > 0, ∀ᶠ n : ℕ in atTop, c ≤ |P.eval (n:ℝ)| := by
   rcases lt_or_ge 0 P.degree with l|l
   · exact ⟨1,one_pos,((P.abs_tendsto_atTop l).comp tendsto_natCast_atTop_atTop).eventually
       (eventually_ge_atTop 1)⟩
   have h := Polynomial.eq_C_of_degree_le_zero l
   have z : P.coeff 0 ≠ 0 := fun w => p (by rw [h,w,Polynomial.C_0])
   exact ⟨_,abs_pos.mpr z,Eventually.of_forall fun n => by
-    rw [show P.eval n = P.coeff 0 by exact (congrArg (Polynomial.eval n) h).trans (by simp)]⟩
+    rw [show P.eval (n:ℝ) = P.coeff 0 by exact (congrArg (Polynomial.eval (n:ℝ)) h).trans (by simp)]⟩
 
 lemma polyNull (P : Polynomial ℝ) (i : |x| < 1) :
-    Lim (terms (fun n => P.eval n) x) 0 := by
+    Lim (terms (fun n => P.eval (n:ℝ)) x) 0 := by
   induction P using Polynomial.induction_on' with
-  | add P Q h k => simpa [terms,term,add_mul] using h.add k
+  | add P Q h k => change Lim (fun n : ℕ => (P+Q).eval (n:ℝ)*x^n) 0; simpa [terms,term,add_mul] using h.add k
   | monomial m c =>
+    change Lim (fun n : ℕ => (Polynomial.monomial m c).eval (n:ℝ)*x^n) 0
     simpa [terms,term,mul_assoc] using
       (tendsto_pow_const_mul_const_pow_of_abs_lt_one m i).const_mul c
 
 theorem exercise_7_3_3_corrected (P : Polynomial ℝ) (p : P ≠ 0) (x : ℝ) :
-    Conv (terms (fun n => P.eval n) x) ↔ |x| < 1 := by
+    Conv (terms (fun n => P.eval (n:ℝ)) x) ↔ |x| < 1 := by
   obtain ⟨c,q,w⟩ := polyLower P p
-  have z : ¬Lim (fun n => P.eval n) 0 := fun l => q.not_ge (by simpa using ge_of_tendsto l.abs w)
+  have z : ¬Lim (fun n => P.eval (n:ℝ)) 0 := fun l => q.not_ge (by simpa using ge_of_tendsto l.abs w)
   exact ⟨fun h => lt_of_not_ge fun k => unitFailure z k h,
     (theorem_7_3_8 _ one_pos).1.mp (fun _ => polyNull P) x⟩
 
 theorem exercise_7_3_6_hint (P : Polynomial ℝ) (p : P ≠ 0) :
-    Lim (root (fun n => P.eval n)) 1 := by
+    Lim (root (fun n => P.eval (n:ℝ))) 1 := by
   obtain ⟨c,q,w⟩ := polyLower P p
   have t : Lim (fun n => c^(1/(n:ℝ))) 1 := by
     simpa using (tendsto_const_nhds (x := c)).rpow tendsto_one_div_atTop_nhds_zero_nat (Or.inl q.ne')
@@ -169,7 +174,7 @@ theorem exercise_7_3_6_hint (P : Polynomial ℝ) (p : P ≠ 0) :
     exact i.trans_le (rpow_le_rpow q.le h (by positivity))
   intro b i
   obtain ⟨y,l,j⟩ := exists_between i
-  have k := p259_l09 one_pos (s := fun n => P.eval n) (fun _ => polyNull P) _ (sub_pos.mpr l)
+  have k := p259_l09 one_pos (s := fun n => P.eval (n:ℝ)) (fun _ => polyNull P) _ (sub_pos.mpr l)
   filter_upwards [k,eventually_gt_atTop 0] with n h t
   have Y : 0 < y := by linarith
   rw [div_one,add_sub_cancel] at h
@@ -180,12 +185,13 @@ theorem exercise_7_3_6_hint (P : Polynomial ℝ) (p : P ≠ 0) :
 theorem exercise_7_3_6_counterexample (x : ℝ) : Conv (terms (fun _ => 0/1) x) :=
   by simpa using exercise_7_3_3_counterexample x
 
-theorem exercise_7_3_6_corrected (P Q : Polynomial ℝ) (p : P ≠ 0) (q : ∀ n : ℕ, Q.eval n ≠ 0) :
-    Rad (fun n => P.eval n/Q.eval n) 1 := by
+theorem exercise_7_3_6_corrected (P Q : Polynomial ℝ) (p : P ≠ 0) (q : ∀ n : ℕ, Q.eval (n:ℝ) ≠ 0) :
+    Rad (fun n => P.eval (n:ℝ)/Q.eval (n:ℝ)) 1 := by
   have z : Q ≠ 0 := fun h => q 0 (by simp [h])
   have t := (exercise_7_3_6_hint P p).div (exercise_7_3_6_hint Q z) one_ne_zero
-  have l : Lim (root (fun n => P.eval n/Q.eval n)) 1 := by
-    simpa [root,abs_div,Real.div_rpow (abs_nonneg _) (abs_nonneg _)] using t
+  have l : Lim (root (fun n => P.eval (n:ℝ)/Q.eval (n:ℝ))) 1 := by
+    rw [show root (fun n : ℕ => P.eval (n:ℝ)/Q.eval (n:ℝ)) = (root (fun n : ℕ => P.eval (n:ℝ)))/(root (fun n : ℕ => Q.eval (n:ℝ))) by funext n; simp [root,abs_div,Real.div_rpow (abs_nonneg _) (abs_nonneg _)]]
+    simpa using t
   simpa using corollary_7_3_25 l one_pos
 
 abbrev Subsequence := @definition_7_3_17

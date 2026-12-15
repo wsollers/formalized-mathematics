@@ -23,29 +23,41 @@ lemma harmonicParity (a b : ℝ) (n : ℕ) :
     rw [Nat.mul_succ,show 2*n+2+1 = 2*n+1+2 by omega]
     constructor
     · rw [harmonicCoeffs,ih.1,pow_succ,Nat.factorial_succ,Nat.factorial_succ]; push_cast; field_simp; ring
-    rw [harmonicCoeffs,ih.2,pow_succ,Nat.factorial_succ,Nat.factorial_succ]; push_cast; field_simp; ring
+    rw [harmonicCoeffs,ih.2,pow_succ,Nat.factorial_succ (2*n+1+1),Nat.factorial_succ (2*n+1)]; push_cast; field_simp; ring
 
 theorem p278_l10 (n : ℕ) (x : ℝ) : definition_7_3_4 (harmonicCoeffs 0 1) (2*n+1) x = trigPoly 1 n x := by
   unfold definition_7_3_4 trigPoly sums
   induction n with
   | zero => norm_num [pref,Finset.sum_range_succ,term,trigRow,harmonicCoeffs]
   | succ n ih =>
-    rw [step,step,show 2*(n+1) = 2*n+1+1 by omega,ih,step]
-    simp [term,trigRow,harmonicParity,Nat.mul_succ]; ring
+    let u := fun i => term (harmonicCoeffs 0 1) i x
+    let v := fun i => trigRow 1 i x
+    change pref u (2*(n+1)+1+1) = pref v (n+1+1)
+    rw [show 2*(n+1)+1+1 = (2*n+1+1)+1+1 by omega,Chapter03.step u,Chapter03.step u,ih,Chapter03.step v (n+1)]
+    change _ + term (harmonicCoeffs 0 1) (2*(n+1)) x + term (harmonicCoeffs 0 1) (2*(n+1)+1) x = _
+    simp [term,trigRow,(harmonicParity 0 1 (n+1)).1,(harmonicParity 0 1 (n+1)).2,v]
+    <;> ring
+
 
 theorem p278_l23 (n : ℕ) (x : ℝ) : definition_7_3_4 (harmonicCoeffs 1 0) (2*n) x = trigPoly 0 n x := by
   unfold definition_7_3_4 trigPoly sums
   induction n with
   | zero => norm_num [pref,term,trigRow,harmonicCoeffs]
   | succ n ih =>
-    rw [step,show 2*(n+1) = 2*n+1+1 by omega,step,ih,step]
-    simp [term,trigRow,harmonicParity,Nat.mul_succ]; ring
+    let u := fun i => term (harmonicCoeffs 1 0) i x
+    let v := fun i => trigRow 0 i x
+    change pref u (2*(n+1)+1) = pref v (n+1+1)
+    rw [show 2*(n+1)+1 = (2*n+1)+1+1 by omega,Chapter03.step u,Chapter03.step u,ih,Chapter03.step v (n+1)]
+    change _ + term (harmonicCoeffs 1 0) (2*n+1) x + term (harmonicCoeffs 1 0) (2*(n+1)) x = _
+    simp [term,trigRow,(harmonicParity 1 0 n).2,(harmonicParity 1 0 (n+1)).1,v]
+    <;> ring
+
 
 theorem lemma_7_5_1 (d : ℕ) (p : 0 ≤ R) :
     US (trigRow d) (Icc (-R) R) ∧ US (mags (trigRow d)) (Icc (-R) R) := by
   have h := (Real.summable_pow_div_factorial R).comp_injective
-    (show Function.Injective (fun n : ℕ => 2*n+d) from fun i j k => by omega)
-  apply theorem_7_1_19 (fun _ => by positivity) ⟨_,ofSum h.hasSum⟩
+    (show Function.Injective (fun n : ℕ => 2*n+d) from fun i j k => by dsimp only at k; omega)
+  apply theorem_7_1_19 (M := fun n : ℕ => R^(2*n+d) / ((2*n+d).factorial:ℝ)) (fun n => by positivity) ⟨_,ofSum h.hasSum⟩
   intro n x i; simp [trigRow,abs_div,abs_mul,abs_pow]; gcongr; exact abs_le.mpr i
 
 theorem p278_l49 (x : ℝ) :
@@ -72,7 +84,7 @@ lemma trigBrackets {d : ℕ} {y : ℝ} (h : SumTo (fun k => trigRow d k x) y)
   have t : falling (fun k => trigRow d k x) n := by
     apply p139_l36.mpr
     intro k l
-    refine ⟨_,?_,by exact div_nonpos_of_nonpos_of_nonneg
+    refine ⟨_,?_,div_nonpos_of_nonpos_of_nonneg
       (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (sq_nonneg _)) (by positivity)) (by positivity),p279_l33 d k x⟩
     rw [le_div_iff₀ (by positivity),le_div_iff₀ (by positivity)]
     have w : x^2 ≤ (((2*k+d:ℕ):ℝ)+1)*(((2*k+d:ℕ):ℝ)+2) := q.trans (by gcongr)
@@ -81,7 +93,7 @@ lemma trigBrackets {d : ℕ} {y : ℝ} (h : SumTo (fun k => trigRow d k x) y)
   obtain rfl := tendsto_nhds_unique h k
   obtain ⟨A,B⟩ := w (n+1) (by omega)
   refine ⟨?_,B⟩
-  rw [step _ (n+1)] at A; unfold trigPoly sums; rw [step _ (n+1),mem_uIcc]
+  rw [Chapter03.step _ (n+1)] at A; unfold trigPoly sums; rw [Chapter03.step _ (n+1),mem_uIcc]
   rcases le_total 0 (trigRow d (n+1) x) with l|l
   · rw [abs_of_nonneg l] at A
     left; constructor <;> linarith [le_abs_self (pref (fun k => trigRow d k x) (n+1)+trigRow d (n+1) x-y),
@@ -97,16 +109,16 @@ theorem p278_l38 (i : |x| ≤ n) :
     |trigPoly 0 n x-cos x| ≤ |trigRow 0 (n+1) x| := by
   have w (d : ℕ) : x^2 ≤ (((2*n+d:ℕ):ℝ)+1)*(((2*n+d:ℕ):ℝ)+2) := by
     rw [← sq_abs,sq]; push_cast; gcongr <;> linarith
-  exact ⟨(trigBrackets (ofSum (Real.hasSum_sin x)) (w 1)).2,
-    (trigBrackets (ofSum (Real.hasSum_cos x)) (w 0)).2⟩
+  exact ⟨(trigBrackets (d := 1) (n := n) (ofSum (Real.hasSum_sin x)) (w 1)).2,
+    (trigBrackets (d := 0) (n := n) (ofSum (Real.hasSum_cos x)) (w 0)).2⟩
 
 theorem proposition_7_5_3_1 (p : 0 < R) (r : R ≤ n) (i : x ∈ Ioo (-R) R) :
     sin x ∈ uIcc (trigPoly 1 n x) (trigPoly 1 (n+1) x) ∧
     cos x ∈ uIcc (trigPoly 0 n x) (trigPoly 0 (n+1) x) := by
   have w (d : ℕ) : x^2 ≤ (((2*n+d:ℕ):ℝ)+1)*(((2*n+d:ℕ):ℝ)+2) := by
     rw [← sq_abs,sq]; push_cast; gcongr <;> linarith [abs_lt.mpr i]
-  exact ⟨(trigBrackets (ofSum (Real.hasSum_sin x)) (w 1)).1,
-    (trigBrackets (ofSum (Real.hasSum_cos x)) (w 0)).1⟩
+  exact ⟨(trigBrackets (d := 1) (n := n) (ofSum (Real.hasSum_sin x)) (w 1)).1,
+    (trigBrackets (d := 0) (n := n) (ofSum (Real.hasSum_cos x)) (w 0)).1⟩
 
 theorem proposition_7_5_3_2 : sin 0 = 0 ∧ cos 0 = 1 := ⟨sin_zero,cos_zero⟩
 theorem proposition_7_5_3_3 (x : ℝ) : sin (-x) = -sin x ∧ cos (-x) = cos x := ⟨sin_neg x,cos_neg x⟩
@@ -129,7 +141,7 @@ theorem proposition_7_5_5 (x : ℝ) : sin x^2+cos x^2 = 1 := by
   have t : UD (fun x => sin x^2+cos x^2) (fun _ => 0) univ := by
     apply smoothD ordConnected_univ _ (constantUC _ _)
     intro y _
-    convert ((hasDerivAt_sin y).pow 2).add ((hasDerivAt_cos y).pow 2) using 1
+    apply (((hasDerivAt_sin y).pow 2).add ((hasDerivAt_cos y).pow 2)).congr_deriv
     norm_num; ring
   simpa using corollary_6_3_3 ordConnected_univ t (fun _ _ => rfl) (x := x) trivial (y := 0) trivial
 
@@ -149,7 +161,7 @@ theorem proposition_7_5_6 {f g : ℝ → ℝ} {S : Set ℝ} (w : OrdConnected S)
     intro t l
     have C := withinD (restrictD A (w.uIcc_subset i j)) l
     have D := withinD (restrictD B (w.uIcc_subset i j)) l
-    convert (C.pow 2).add (D.pow 2) using 1; norm_num; ring
+    apply ((C.pow 2).add (D.pow 2)).congr_deriv; norm_num; ring
   have Z := corollary_6_3_3 ordConnected_Icc E (fun _ _ => rfl) right_mem_uIcc left_mem_uIcc
   have Y : F x^2+G x^2 = 0 := by simpa [F,G] using Z
   have Q : F x = 0 := by nlinarith [sq_nonneg (G x)]
@@ -163,12 +175,12 @@ theorem exercise_7_5_2 (a b : ℝ) :
     sin (a+b) = sin a*cos b+cos a*sin b ∧ cos (a+b) = cos a*cos b-sin a*sin b := by
   have u : UD (fun t => sin (a+t)) (fun t => cos (a+t)) univ := by
     intro e p; obtain ⟨r,q,k⟩ := summary_6_2_11_1 e p
-    exact ⟨r,q,fun x _ y _ n l => by simpa [dq,definition_6_1_1] using
-      k (a+x) trivial (a+y) trivial (by simpa using n) (by simpa using l)⟩
+    exact ⟨r,q,fun x _ y _ n l => by
+      simpa [dq,definition_6_1_1] using k (a+x) trivial (a+y) trivial (by simpa using n) (by simpa using l)⟩
   have v : UD (fun t => cos (a+t)) (fun t => -sin (a+t)) univ := by
     intro e p; obtain ⟨r,q,k⟩ := summary_6_2_11_2 e p
-    exact ⟨r,q,fun x _ y _ n l => by simpa [dq,definition_6_1_1] using
-      k (a+x) trivial (a+y) trivial (by simpa using n) (by simpa using l)⟩
+    exact ⟨r,q,fun x _ y _ n l => by
+      simpa [dq,definition_6_1_1] using k (a+x) trivial (a+y) trivial (by simpa using n) (by simpa using l)⟩
   have w : UD (fun t => -sin (a+t)) (fun t => -cos (a+t)) univ := by simpa using scaleD (-1) u
   exact ⟨by simpa using proposition_7_5_6 ordConnected_univ trivial u v (mem_univ b),
     by simpa [sub_eq_add_neg] using proposition_7_5_6 ordConnected_univ trivial v w (mem_univ b)⟩

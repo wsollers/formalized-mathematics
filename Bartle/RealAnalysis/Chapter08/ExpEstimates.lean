@@ -120,7 +120,7 @@ lemma logPolyD (n : ℕ) (x : ℝ) :
     HasDerivAt (logPoly n) (∑ k ∈ range n, (-x)^k) x := by
   apply HasDerivAt.fun_sum
   intro i _
-  convert ((hasDerivAt_pow (i+1) x).const_mul ((-1:ℝ)^i)).div_const ((i:ℝ)+1) using 1
+  convert ((hasDerivAt_pow (i+1) x).const_mul ((-1:ℝ)^i)).div_const ((i:ℝ)+1) using 1 <;> try rfl
   rw [neg_eq_neg_one_mul x,mul_pow]
   simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one]
   field_simp
@@ -137,7 +137,7 @@ theorem exercise_8_3_5_integral (h : 0 ≤ x) (n : ℕ) :
     have d : Relative (fun t => log (t+1)-logPoly n t) (fun t => (-t)^n/(1+t)) (Icc 0 x) := by
       intro t ht
       have D := (((hasDerivAt_id' t).add_const 1).log (by linarith [ht.1])).sub (logPolyD n t)
-      convert D.hasDerivWithinAt using 1
+      convert D.hasDerivWithinAt using 1 <;> try rfl
       linarith [exercise_8_3_5_geom ht.1 n]
     simpa [show logPoly n 0 = 0 by simp [logPoly]] using noExceptions h C d
   exact ⟨Or.inr (by rw [min_eq_left h.le,max_eq_right h.le]; exact ⟨_,t⟩),
@@ -166,8 +166,11 @@ theorem exercise_8_3_6_cutoff (n : ℕ) :
     (1/((n:ℝ)+1) < 0.00005 ↔ 19999 < n) ∧
     (19999 < n → |log 2-logPoly n 1| < 0.00005) := by
   have q : 1/((n:ℝ)+1) < 0.00005 ↔ 19999 < n := by
-    rw [div_lt_iff₀ (by positivity),← Nat.cast_lt (α := ℝ)]
-    norm_num; constructor <;> intro h <;> linarith
+    rw [div_lt_iff₀ (by positivity)]
+    constructor
+    · intro h; exact_mod_cast (show (19999:ℝ) < n by linarith)
+    · intro h; have hn : (19999:ℝ) < n := by exact_mod_cast h
+      linarith
   refine ⟨q,fun h => ?_⟩
   have t := exercise_8_3_5_bound zero_le_one n
   rw [one_pow,one_add_one_eq_two] at t

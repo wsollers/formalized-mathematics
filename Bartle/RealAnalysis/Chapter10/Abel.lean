@@ -29,8 +29,8 @@ theorem primitiveBound (i : a < b) (H : G f a b) (m : MonotoneOn g (Icc a b)) (p
     exact p294_l15 s.1 s.2 (k (E x) (E s) s.1) (k (E s) (E y') s.2)
       (V _ (E s) _ (E x) (inWindow.mp (l I y x))) (V _ (E s) _ (E y') (inWindow.mp (l I y y'))))
   rw [giSelf,zero_mul,sub_zero] at S
-  have Y := mul_le_mul_of_nonneg_left (show g b-g a ≤ 2*M by linarith
-    [abs_le.mp (B a (left_mem_Icc.mpr i.le)),abs_le.mp (B b (right_mem_Icc.mpr i.le))]) q.le
+  have Y := mul_le_mul_of_nonneg_left (show g b-g a ≤ 2*M by
+    linarith [(abs_le.mp (B a (left_mem_Icc.mpr i.le))).1,(abs_le.mp (B b (right_mem_Icc.mpr i.le))).2]) q.le
   have X := mul_le_mul (D _ (right_mem_Icc.mpr i.le)) (B _ (right_mem_Icc.mpr i.le)) (abs_nonneg _) q.le
   rw [← abs_mul] at X
   exact abs_le.mpr (by constructor <;> linarith [abs_le.mp S,abs_lt.mp (W _ t j),abs_le.mp X,mul_lt_mul_of_pos_left w p])
@@ -56,6 +56,7 @@ theorem p313_l25 (H : Ray f a) (m : p161_l32 g (Ici a)) (h : ∃ B, ∀ x ≥ a,
   refine ⟨K,i,fun x j y l => ?_⟩; have k := i.trans j
   apply lt_of_le_of_lt (variationBound l ((H.prefix y (k.trans_lt l)).subinterval k l.le le_rfl)
     (restrictMono m k _) n q (fun t u => (U t (k.trans u.1)).trans (by linarith)) ?_) _
+  swap
   · have A := div_mul_cancel₀ e (by positivity : 6*(B+1) ≠ 0); nlinarith [mul_pos n q]
   intro t u; rcases u.1.eq_or_lt with rfl|r
   · simpa using q.le
@@ -70,13 +71,14 @@ theorem p313_l36 (H : Prefix f a) (B : ∃ M, ∀ x ≥ a, |GI f a x| ≤ M) (m 
   refine ⟨max a K,le_max_left ..,fun x j y l => ?_⟩; obtain ⟨k,i⟩ := max_le_iff.mp j
   apply lt_of_le_of_lt (variationBound l ((H y (k.trans_lt l)).subinterval k l.le le_rfl)
     (restrictMono m k _) q n (fun t u => by simpa [Real.dist_eq] using (W _ (i.trans u.1)).le) ?_) _
+  swap
   · have A := div_mul_cancel₀ e (by positivity : 6*(2*M+1) ≠ 0); nlinarith [mul_pos n q]
   intro t u; have A := ((H _ (k.trans_lt l)).increment k u.1 u.2).val u.1
   rw [A]; exact abs_le.mpr (by constructor <;> linarith [abs_le.mp (U x k),abs_le.mp (U t (k.trans u.1))])
 
 theorem sineControl (a : ℝ) : Prefix sin a ∧ ∀ x ≥ a, |GI sin a x| ≤ 2 := by
   have A (x) (i : a < x) := interiorFTC (F := fun t => -cos t) (f := sin) i (by fun_prop)
-    fun t _ => by simpa using (hasDerivAt_cos t).neg
+    fun t _ => by simpa [Pi.neg_def] using (hasDerivAt_cos t).neg
   refine ⟨fun x i => ⟨_,A _ i⟩,fun x i => ?_⟩; rcases i.eq_or_lt with rfl|i
   · simp
   rw [(A _ i).val i.le]; exact abs_le.mpr (by constructor <;> linarith [abs_le.mp (abs_cos_le_one a),abs_le.mp (abs_cos_le_one x)])
@@ -90,7 +92,7 @@ theorem cosineControl (a : ℝ) : Prefix cos a ∧ ∀ x ≥ a, |GI cos a x| ≤
 theorem inversePowerTail {r : ℝ} (p : 0 < r) (H : Prefix f 1) (B : ∀ x ≥ 1, |GI f 1 x| ≤ 2) :
     Ray (fun t => f t*t^(-r)) 1 :=
   p313_l36 H ⟨_,B⟩ (.inr ((antitoneOn_rpow_Ioi_of_exponent_nonpos (neg_nonpos.mpr p.le)).mono
-    (fun _ i => zero_lt_one.trans_le i))) (tendsto_rpow_neg_atTop p)
+    (fun _ i => mem_Ioi.mpr (zero_lt_one.trans_le i)))) (tendsto_rpow_neg_atTop p)
 
 theorem sincEq {x : ℝ} (i : 0 < x) : sin x*x^(-(1:ℝ)) = sinc x := by
   rw [sinc_of_ne_zero i.ne',rpow_neg i.le,rpow_one,div_eq_mul_inv]
@@ -102,10 +104,10 @@ theorem exercise_10_3_18_a : Ray sinc 0 := by
 theorem exercise_10_3_18_b : Ray (fun x => 1/log x*sin x) 2 := by
   apply (p313_l36 (g := fun x => 1/log x) (sineControl 2).1 ⟨_,(sineControl 2).2⟩
     (.inr fun x i y _ k => one_div_le_one_div_of_le (log_pos (lt_of_lt_of_le (by norm_num : (1:ℝ)<2) i))
-      (log_le_log (lt_of_lt_of_le (by norm_num : (0:ℝ)<2) i) k)) (by simpa [one_div] using tendsto_log_atTop.inv_tendsto_atTop)).congr
+      (log_le_log (lt_of_lt_of_le (by norm_num : (0:ℝ)<2) i) k)) (by simpa [one_div,Pi.inv_def] using tendsto_log_atTop.inv_tendsto_atTop)).congr
   exact fun _ _ => mul_comm ..
 
-theorem rootFactor {x : ℝ} (p : 0 < x) : x^(-(1/2:ℝ)) = 1/√x := by rw [rpow_neg p.le,sqrt_eq_rpow,one_div]
+theorem rootFactor {x : ℝ} (p : 0 < x) : x^(-(1/2:ℝ)) = 1/√x := by simp [rpow_neg p.le,sqrt_eq_rpow,one_div]
 
 theorem rootTrig {g : ℝ → ℝ} (C : Continuous g) (B : ∀ t, |g t| ≤ 1) : G (fun t => 1/√t*g t) 0 1 :=
   (dominated (by fun_prop) rootL fun x i => by
@@ -114,11 +116,11 @@ theorem rootTrig {g : ℝ → ℝ} (C : Continuous g) (B : ∀ t, |g t| ≤ 1) :
 theorem exercise_10_3_18_c : Ray (fun t => 1/√t*cos t) 0 := by
   refine (splitRay zero_lt_one).mpr ⟨rootTrig continuous_cos abs_cos_le_one,
     (inversePowerTail (by norm_num : (0:ℝ)<1/2) (cosineControl 1).1 (cosineControl 1).2).congr ?_⟩
-  intro x i; rw [rootFactor (zero_lt_one.trans_le i),mul_comm]
+  intro x i; dsimp only; rw [rootFactor (zero_lt_one.trans_le i),mul_comm]
 
 theorem ratioTail : Tendsto (fun x : ℝ => x/(x+1)) atTop (𝓝 1) := by
   have T := (tendsto_atTop_add_const_right atTop 1 tendsto_id).inv_tendsto_atTop.const_sub (1:ℝ)
-  rw [sub_zero] at T; apply T.congr'; filter_upwards [eventually_gt_atTop (0:ℝ)] with x i; field_simp; ring
+  rw [sub_zero] at T; apply T.congr'; filter_upwards [eventually_gt_atTop (0:ℝ)] with x i; change 1 - (x+1)⁻¹ = x/(x+1); field_simp; ring
 
 theorem exercise_10_3_18_d : Tendsto (fun x : ℝ => x/(x+1)) atTop (𝓝 1) ∧
     ¬ Tendsto (fun x : ℝ => x/(x+1)) atTop (𝓝 0) :=

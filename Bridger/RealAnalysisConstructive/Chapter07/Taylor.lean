@@ -31,7 +31,7 @@ theorem theorem_7_4_2 (p : 0 < R) (h : centeredRep s f c (Ioo (c-R) (c+R))) (k :
   rw [← p271_l50 f c]
   apply theorem_7_3_28 p
   intro y i
-  simpa using h (c+y) ⟨by linarith [i.1],by linarith [i.2]⟩
+  simpa [definition_7_3_5] using h (c+y) ⟨by linarith [i.1],by linarith [i.2]⟩
 
 lemma shiftIntegral (f : ℝ → ℝ) (c : ℝ) (h : ContinuousOn f (uIcc x y)) :
     area (fun t => f (t+c)) (x-c) (y-c) = area f x y := by
@@ -47,14 +47,14 @@ theorem corollary_7_4_3 (h : centeredRep s f c (Icc a b)) (i : x ∈ Icc a b) (j
     SumTo (fun k => area (centered s c k) x y) (area f x y) ∧
     SumTo (fun k => s k/(k+1:ℝ)*((y-c)^(k+1)-(x-c)^(k+1))) (area f x y) := by
   have H : Rep s (fun t => f (t+c)) (Icc (a-c) (b-c)) := fun t l => by
-    simpa using h (t+c) ⟨by linarith [l.1],by linarith [l.2]⟩
+    simpa [definition_7_3_5] using h (t+c) ⟨by linarith [l.1],by linarith [l.2]⟩
   have o := i.1.trans i.2
   have U := identify (joinRays ⟨_,H _ (left_mem_Icc.mpr (sub_le_sub_right o c))⟩
     ⟨_,H _ (right_mem_Icc.mpr (sub_le_sub_right o c))⟩) H
   have W := ucCont (theorem_7_1_13 U (fun n => compactUC (by unfold sums pref term; fun_prop)))
   have C : ContinuousOn f (uIcc x y) := by
     have A := ordConnected_Icc.uIcc_subset i j
-    simpa [Function.comp] using W.comp (show ContinuousOn (fun t => t-c) (uIcc x y) by fun_prop)
+    simpa only [show ((fun t => f (t+c)) ∘ fun t => t-c) = f by funext t; simp] using W.comp (show ContinuousOn (fun t => t-c) (uIcc x y) by fun_prop)
       (fun t l => ⟨sub_le_sub_right (A l).1 _,sub_le_sub_right (A l).2 _⟩)
   have t := corollary_7_3_31 H (x := x-c) (y := y-c)
     ⟨by linarith [i.1],by linarith [i.2]⟩ ⟨by linarith [j.1],by linarith [j.2]⟩
@@ -84,9 +84,10 @@ lemma polyJet (s : SeqR) (c : ℝ) (n k : ℕ) (p : k ≤ n) :
   have w : centeredRep a (polyAt s n c) c (Ioo (c-1) (c+1)) := by
     intro x _
     apply ofSum
-    have z := hasSum_sum_of_ne_finset_zero (f := terms a (x-c)) (s := Finset.range (n+1))
+    have z : HasSum (terms a (x-c)) (∑ i ∈ Finset.range (n+1), terms a (x-c) i) := hasSum_sum_of_ne_finset_zero (f := terms a (x-c)) (s := Finset.range (n+1))
       (fun j h => by simp [terms,term,a,show ¬j ≤ n by simp at h; omega])
     convert z using 1
+    unfold polyAt pref
     apply Finset.sum_congr rfl; intro j i
     simp [a,terms,term,Nat.le_of_lt_succ (Finset.mem_range.mp i)]
   exact (theorem_7_4_2 one_pos w k).symm.trans (if_pos p)
@@ -96,7 +97,7 @@ theorem proposition_7_4_5_corrected (f : ℝ → ℝ) (n : ℕ) (c : ℝ) :
     (∀ k ≤ n, jet (Tpol f n c) c k = jet f c k) ∧
     ∀ s, (∀ k ≤ n, jet (polyAt s n c) c k = jet f c k) → polyAt s n c = Tpol f n c := by
   refine ⟨fun k l => polyJet _ _ _ _ l,fun s h => ?_⟩
-  ext x; apply Finset.sum_congr rfl; intro k i
+  ext x; unfold Tpol definition_7_4_4 polyAt pref; apply Finset.sum_congr rfl; intro k i
   have p := Nat.le_of_lt_succ (Finset.mem_range.mp i)
   unfold terms term; rw [← polyJet s c n k p,h k p]
 
@@ -156,15 +157,16 @@ theorem p276_l14 (d : JetD f (n+1) S) (i : c ∈ S) (x : ℝ) :
     have H := ih (fun k j => d k (by omega))
     have t := H.add (((d (n+1) (by omega) c i).div_const ((n+1).factorial:ℝ)).mul
       (((hasDerivAt_id' c).const_sub x).pow (n+1)).hasDerivWithinAt)
-    convert t using 1
-    · ext t; exact (p272_l77 f t x n).2
+    rw [show (fun u => Tpol f (n+1) u x) = (fun u => Tpol f n u x) + (fun u => iteratedDeriv (n+1) f u / ((n+1).factorial:ℝ)) * (fun u => (x-u)^(n+1)) by funext t; exact (p272_l77 f t x n).2]
+    apply t.congr_deriv
     unfold kernel; rw [Nat.factorial_succ]; push_cast; simp; field_simp; ring
 
 theorem p276_l16_counterexample :
     HasDerivAt (fun _ : ℝ => id (1:ℝ)-id (1:ℝ)) 0 0 ∧
     HasDerivAt (fun t => remT id 0 t 1) (-1) 0 ∧ (-1:ℝ) ≠ 0 := by
   refine ⟨hasDerivAt_const _ _,?_,by norm_num⟩
-  simpa [remT,funext (fun t => (p272_l77 id t 1 0).1)] using ((hasDerivAt_id' (0:ℝ)).const_sub 1)
+  rw [show (fun t => remT id 0 t 1) = (fun t => 1-t) by funext t; rw [remT,(p272_l77 id t 1 0).1]; rfl]
+  simpa using ((hasDerivAt_id' (0:ℝ)).const_sub 1)
 theorem p276_l16_corrected (d : JetD f (n+1) S) (i : c ∈ S) (x : ℝ) :
     HasDerivWithinAt (fun t => remT f n t x) (-kernel f n x c) S c :=
   (p276_l14 d i x).const_sub (f x)
@@ -187,13 +189,13 @@ theorem theorem_7_4_8 (d : JetD f (n+1) S) (w : OrdConnected S) (i : c ∈ S) (j
   intro D
   by_cases z : c = x
   · subst x; simp [D,remT,taylorSelf]
-  have P : D ≠ 0 := div_ne_zero (pow_ne_zero _ (sub_ne_zero.mpr z.symm)) (by positivity)
+  have P : D ≠ 0 := div_ne_zero (pow_ne_zero _ (sub_ne_zero.mpr (Ne.symm z))) (by positivity)
   let B := remT f n c x/D
   let g := fun t => Tpol f n t x+B*((x-t)^(n+1)/((n+1).factorial:ℝ))
   have H (t) (l : t ∈ uIcc c x) :
       HasDerivWithinAt g ((iteratedDeriv (n+1) f t-B)*(x-t)^n/n.factorial) S t := by
-    convert (p276_l14 d (w.uIcc_subset i j l) x).add
-      (((((hasDerivAt_id' t).const_sub x).pow (n+1)).div_const ((n+1).factorial:ℝ)).const_mul B).hasDerivWithinAt using 1
+    apply ((p276_l14 d (w.uIcc_subset i j l) x).add
+      (((((hasDerivAt_id' t).const_sub x).pow (n+1)).div_const ((n+1).factorial:ℝ)).const_mul B).hasDerivWithinAt).congr_deriv
     unfold kernel; rw [Nat.factorial_succ]; push_cast; simp; field_simp; ring
   have E : g c = g x := by
     have T : B*D = remT f n c x := div_mul_cancel₀ _ P
@@ -223,15 +225,15 @@ theorem p274_l36_counterexample : (∀ x : ℝ, HasDerivAt id 1 x) ∧ |remT id 
   ⟨hasDerivAt_id,by rw [remT,(p272_l77 _ _ _ 0).1]; norm_num⟩
 theorem p274_l36_corrected (d : JetD f (n+1) S) (w : OrdConnected S) (i : c ∈ S) (j : x ∈ S)
     (h : ∀ t ∈ S, iteratedDeriv (n+1) f t ∈ Icc m M) :
-    |remT f n c x| ≤ max |m| |M|*|x-c|^(n+1)/((n+1).factorial:ℝ) := by
+    |remT f n c x| ≤ max |m| |M| * |x-c|^(n+1)/((n+1).factorial:ℝ) := by
   have H := theorem_7_4_8 d w i j h
   let D := (x-c)^(n+1)/((n+1).factorial:ℝ)
   have t : |remT f n c x| ≤ max |m*D| |M*D| := by
     rcases le_total (m*D) (M*D) with k|k
     · exact unitBound ((uIcc_of_le k) ▸ H)
     rw [max_comm]; exact unitBound ((uIcc_of_ge k) ▸ H)
-  simpa [abs_mul,abs_div,abs_pow,abs_of_pos (by positivity : 0 < ((n+1).factorial:ℝ)),
-    D,← max_mul_of_nonneg _ _ (by positivity),mul_div_assoc] using t
+  rw [abs_mul,abs_mul,← max_mul_of_nonneg _ _ (abs_nonneg D)] at t
+  simpa only [D,abs_div,abs_pow,abs_of_pos (by positivity : 0 < ((n+1).factorial:ℝ)),mul_div_assoc] using t
 
 abbrev TranslatedPower := @p270_l88
 abbrev TranslatedAbel := @corollary_7_4_1

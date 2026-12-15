@@ -59,7 +59,7 @@ theorem exercise_9_2_3_f : ordered (fun n => ((n:ℝ)*log n*log (log n)^2)⁻¹)
 -- 274:32-33 ExponentiallyDampedTwo
 theorem exercise_9_2_4_a : ordered (fun n => 2^n*exp (-(n:ℝ))) := by
   have g : 2 < exp 1 := Chapter08.figure_8_3_1.2.1
-  simpa [div_pow,div_eq_mul_inv,exp_neg] using orderedOfSummable
+  simpa [div_pow,div_eq_mul_inv,mul_pow,inv_pow,← exp_nat_mul, exp_neg] using orderedOfSummable
     (summable_geometric_of_lt_one (by positivity : 0 ≤ 2/exp 1) ((div_lt_one (exp_pos _)).mpr g))
 -- 274:33-33 IndexPowerOutgrowsExponential
 theorem exercise_9_2_4_b : divergent (fun n => (n:ℝ)^n*exp (-(n:ℝ))) := by
@@ -100,7 +100,7 @@ theorem p386_l22_counterexample (n : ℕ) (hn : 1 ≤ n) : ratio dampFact n ≤ 
   rw [ratio,dampFact,dampFact,Nat.factorial_succ]; push_cast
   rw [abs_of_nonneg (by positivity),show -((n:ℝ)+1)^2 = -((n:ℝ)^2) + -(2*n+1) by ring,
     exp_add,exp_neg (2*n+1)]
-  field_simp; linarith
+  field_simp; rw [mul_comm (n:ℝ) 2]; linarith
 -- 386:22-22 CorrectDampedFactorialHint
 theorem p386_l22_corrected : Absolute dampFact :=
   theorem_9_2_4_a (fun _ _ => by unfold dampFact; positivity) (by norm_num) (by norm_num)
@@ -115,7 +115,7 @@ theorem exercise_9_2_6 {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (p : ℝ) :
     have g := ((example_3_1_6_a.const_mul b).const_add a).rpow_const (p := -p) (.inl (by positivity))
     simp only [mul_zero,add_zero] at g
     apply g.congr'; filter_upwards [eventually_ge_atTop 1] with n hn
-    rw [show a+b*(1/(n:ℝ)) = (a*n+b)/n by field_simp; ring,
+    rw [show a+b*(1/(n:ℝ)) = (a*n+b)/n by field_simp,
       div_rpow (by positivity) (by positivity),rpow_neg (Nat.cast_nonneg n),pTerm,
       abs_of_nonneg (by positivity),one_div]
   rw [← p266_l03 (fun _ _ => by positivity),

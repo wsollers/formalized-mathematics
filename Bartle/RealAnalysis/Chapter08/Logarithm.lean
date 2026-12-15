@@ -133,7 +133,7 @@ abbrev LogBaseInverseLaws := @exercise_8_3_14
 
 theorem exercise_8_3_15 (p : 0 < a) (q : a ≠ 1) (h : 0 < x) :
     HasDerivAt (logb a) (1/(x*log a)) x := by
-  convert (theorem_8_3_9_vii h).div_const (log a) using 1; ring
+  convert (theorem_8_3_9_vii h).div_const (log a) using 1 <;> first | rfl | ring
 abbrev LogBaseDerivative := @exercise_8_3_15
 
 theorem exercise_8_3_16 (p : 0 < a) (q : a ≠ 1) (h : 0 < x) (k : 0 < y) :

@@ -98,7 +98,8 @@ theorem exercise_6_4_21 : ∃ r : ℝ, 1 < r ∧ |r-1.32471796| < 0.000000005 �
 
 theorem jumpIdentity (x : ℝ) (h : slopeB x ≠ 0) :
     jumpB x = (2*x^3+1)/(3*x^2-1) := by
-  unfold jumpB p201_l18 cubicB slopeB; unfold slopeB at h; field_simp; ring
+  unfold jumpB p201_l18 cubicB slopeB; unfold slopeB at h
+  rw [eq_div_iff h,sub_mul,div_mul_cancel₀ _ h]; ring
 
 theorem shiftNewton {g : ℝ → ℝ} {x r : ℝ} (n : ℕ)
     (T : Tendsto (fun k => g^[k] (g^[n] x)) atTop (𝓝 r)) :
@@ -112,7 +113,7 @@ theorem positiveBasin {x r : ℝ} (p : 1 < x) (u : 1 < r) (z : cubicB r = 0) :
     rw [jumpIdentity _ (R t l).ne']
     have d := R t l
     unfold cubicB at z
-    field_simp; linear_combination -z
+    rw [eq_div_iff d.ne',sub_mul,div_mul_cancel₀ _ d.ne']; linear_combination -z
   have B (t : ℝ) (l : 1 < t) : r ≤ jumpB t := by
     apply sub_nonneg.mp; rw [A _ l]
     exact div_nonneg (mul_nonneg (sq_nonneg _) (by linarith)) (R _ l).le

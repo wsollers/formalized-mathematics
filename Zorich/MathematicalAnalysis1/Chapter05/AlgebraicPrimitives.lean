@@ -30,15 +30,19 @@ theorem example_5_7_19 (e : 1-t^3 ≠ 0) :
   have w := hasDerivAt_pow 3 t
   refine ⟨?_,?_,?_⟩
   · unfold cubeChart
-    rw [show (t^3+1)/(1-t^3)+1 = 2/(1-t^3) by field_simp; ring]
-    field_simp; ring
-  · convert (w.add_const 1).div (w.const_sub 1) e using 1; norm_num; field_simp; ring
+    rw [show (t^3+1)/(1-t^3)+1 = 2/(1-t^3) by field_simp <;> ring]
+    field_simp <;> ring
+  · convert! (w.add_const 1).div (w.const_sub 1) e using 1; norm_num; field_simp <;> ring
   have l := (example_5_2_6 (d.const_sub 1) z).const_mul (2/3)
   have r := ((((d.pow 2).add d).add_const 1).log p.ne').const_mul (1/3)
   have j := ((example_5_2_11 _).comp t (((d.const_mul 2).add_const 1).div_const (√3))).const_mul (2/√3)
-  convert ((((d.const_mul 2).div (w.const_sub 1) e).add l).sub r).sub j using 1
+  convert! ((((d.const_mul 2).div (w.const_sub 1) e).add l).sub r).sub j using 1
   have m : 1-t^3 = (1-t)*(t^2+t+1) := by ring
-  norm_num; rw [m]; field_simp; ring_nf; norm_num [sq_sqrt]; ring
+  have p₁ : 1+t+t^2 ≠ 0 := by linarith
+  have p₂ : 1+t*2+t^2*3+t^3*2+t^4 ≠ 0 := by
+    rw [show 1+t*2+t^2*3+t^3*2+t^4 = (1+t+t^2)^2 by ring]
+    exact pow_ne_zero _ p₁
+  simp only [Pi.add_apply,Pi.pow_apply]; norm_num; rw [m]; field_simp <;> ring_nf <;> norm_num [sq_sqrt] <;> field_simp [p₁,p₂] <;> ring
 
 private def cubicIso : ℝ ≃o ℝ :=
   StrictMono.orderIsoOfSurjective (fun x : ℝ => x^3) (by decide : Odd 3).strictMono_pow (by
@@ -46,7 +50,7 @@ private def cubicIso : ℝ ≃o ℝ :=
     rcases le_total 0 x with h|h
     · exact ⟨_,Real.rpow_inv_natCast_pow h (by decide : 3 ≠ (0:ℕ))⟩
     have k := Real.rpow_inv_natCast_pow (neg_nonneg.mpr h) (by decide : 3 ≠ (0:ℕ))
-    exact ⟨-((-x)^((↑(3:ℕ):ℝ)⁻¹)),by rw [neg_pow,k]; norm_num⟩)
+    exact ⟨-((-x)^((↑(3:ℕ):ℝ)⁻¹)),by dsimp only; rw [neg_pow,k]; norm_num⟩)
 
 def cubeParameter (x : ℝ) := cubicIso.symm ((x-1)/(x+1))
 
@@ -55,16 +59,16 @@ private lemma cubeParameter_spec (x : ℝ) (h : x+1 ≠ 0) :
     cubeChart (cubeParameter x) = x := by
   have e : cubeParameter x^3 = (x-1)/(x+1) := cubicIso.apply_symm_apply _
   have k : 1-(x-1)/(x+1) ≠ 0 := by
-    rw [show 1-(x-1)/(x+1) = 2/(x+1) by field_simp; ring]
+    rw [show 1-(x-1)/(x+1) = 2/(x+1) by field_simp <;> ring]
     exact div_ne_zero (by norm_num) h
   refine ⟨e,by rwa [e],?_⟩
-  rw [cubeChart,e,div_eq_iff k]; field_simp; ring
+  rw [cubeChart,e,div_eq_iff k]; field_simp <;> ring
 
 -- 343:44-58 claim CubeRootBackSubstitution | Recover the derivative in x, including x=1 where the chart derivative vanishes, by a punctured quotient in t.
 theorem p343_l44 (hx : x ≠ -1) :
     cubeParameter x ^ 3 = (x-1)/(x+1) ∧
     HasDerivAt (cubeAnswer ∘ cubeParameter) (cubeParameter x) x := by
-  have h : x+1 ≠ 0 := by linarith
+  have h : x+1 ≠ 0 := by intro e; apply hx; linarith
   obtain ⟨e,p,q⟩ := cubeParameter_spec x h
   let a := cubeParameter x
   let J := fun t : ℝ => 6*t^2/(1-t^3)^2
@@ -106,7 +110,7 @@ theorem p343_l44 (hx : x ≠ -1) :
 
 -- 343:59-96 claim QuadraticRadicand | (5.183) Completed square; the signs of a and the residual determine the three nondegenerate real charts.
 theorem p343_l59 (ha : a ≠ 0) (b c x : ℝ) :
-    a*x^2+b*x+c = a*(x+b/(2*a))^2+(c-b^2/(4*a)) := by field_simp; ring
+    a*x^2+b*x+c = a*(x+b/(2*a))^2+(c-b^2/(4*a)) := by field_simp <;> ring
 
 -- 343:97-124 claim EulerCharts | A line through a known point yields the rational second intersection for all finite slopes with t²≠a.
 theorem p343_l97 {X Y : ℝ} (h : Y^2 = a*X^2+b*X+c) (p : y^2 = a*x^2+b*x+c)
@@ -125,8 +129,8 @@ theorem p343_l125 (h : 0 < 1-u^2) :
     (1+u^2)/(1-u^2) = 2*u/(1-u^2)*u+1 := by
   constructor
   · apply (sqrt_eq_iff_eq_sq (by positivity) (by positivity)).mpr
-    field_simp; ring
-  field_simp; ring
+    field_simp <;> ring
+  field_simp <;> ring
 
 -- 344:6-20 claim AlternativeCharts | Absolute values record the branch needed for sinh, cosh, sine or cosine substitution.
 theorem p344_l06 (x : ℝ) :
@@ -149,13 +153,13 @@ theorem example_5_7_20 (hu : 0 < u) (p : u-1 ≠ 0) :
   refine ⟨?_,?_,?_⟩
   · have e : √((X u+1)^2+1) = (u^2+1)/(2*u) := by
       apply (sqrt_eq_iff_eq_sq (by positivity) (by positivity)).mpr
-      unfold X; field_simp; ring
-    rw [e]; unfold X; field_simp; ring
-  · convert ((((d.pow 2).sub_const 1).div (d.const_mul 2) (by positivity)).sub_const 1) using 1
-    unfold J; norm_num; field_simp; ring
-  convert ((example_5_2_6 (d.sub_const 1) p).sub ((hasDerivAt_log hu.ne').div_const 2)).add
+      unfold X; field_simp <;> ring
+    rw [e]; unfold X; field_simp <;> ring
+  · convert! ((((d.pow 2).sub_const 1).div (d.const_mul 2) (by positivity)).sub_const 1) using 1
+    unfold J; norm_num; field_simp <;> ring
+  convert! ((example_5_2_6 (d.sub_const 1) p).sub ((hasDerivAt_log hu.ne').div_const 2)).add
     ((hasDerivAt_const u (1:ℝ)).div (d.const_mul 2) (by positivity)) using 1
-  unfold J; field_simp; ring
+  unfold J; field_simp <;> ring
 
 -- 344:75-91 claim QuadraticBackSubstitution | The positive coordinate u has a differentiable inverse chart on each side of the pole.
 theorem p344_l75 (h : x+√((x+1)^2+1) ≠ 0) :
@@ -177,7 +181,7 @@ theorem p344_l75 (h : x+√((x+1)^2+1) ≠ 0) :
   have j : (1+1/(U x)^2)/2 ≠ 0 := by positivity
   have d := HasDerivAt.of_local_left_inverse (show ContinuousAt U x by unfold U; fun_prop)
     (show HasDerivAt X ((1+1/(U x)^2)/2) (U x) from v.1) j (Eventually.of_forall q)
-  convert v.2.comp x d using 1
+  convert! v.2.comp x d using 1
   rw [k]; field_simp
 
 -- 344:92-106 definition EllipticClass | (5.184) Degree three or four is elliptic; higher degrees hyperelliptic. Restrict to P≥0 and avoid poles of R.
@@ -203,7 +207,8 @@ theorem p345_l26 (hk : k ∈ Ioo 0 1) (hc : 0 < cos x) (hp : 1+h*sin x^2 ≠ 0) 
   dsimp [p345_l05]
   rw [show 1-sin x^2 = cos x^2 by linarith [sin_sq_add_cos_sq x],sqrt_mul (sq_nonneg _),sqrt_sq hc.le]
   refine ⟨by field_simp,?_,by field_simp⟩
-  field_simp; nlinarith [sq_sqrt e.le]
+  rw [mul_comm (k^2) (sin x^2)] at e z ⊢
+  field_simp [z.ne',hc.ne',k0.ne']; rw [sq_sqrt e.le] <;> ring
 
 -- 345:44-50 definition LegendrePrimitives | First and second kinds normalized at angle zero, in contrast to arbitrary additive constants.
 def p345_l44 (k : ℝ) (F E : ℝ → ℝ) :=

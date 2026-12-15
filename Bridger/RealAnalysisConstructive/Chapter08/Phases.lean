@@ -38,14 +38,14 @@ theorem proposition_8_2_2 : CUD f g J ↔ UD (re ∘ f) (re ∘ g) J ∧ UD (im 
   · intro h
     constructor <;> intro e p <;> obtain ⟨d,q,w⟩ := h e p <;>
       refine ⟨d,q,fun x i y j n k => ?_⟩
-    · simpa [dq,definition_6_1_1] using (abs_re_le_norm _).trans (w x i y j n k)
-    simpa [dq,definition_6_1_1] using (abs_im_le_norm _).trans (w x i y j n k)
+    · simpa only [dq,definition_6_1_1, Function.comp_apply, sub_re, sub_im, div_ofReal_re, div_ofReal_im] using (abs_re_le_norm _).trans (w x i y j n k)
+    simpa only [dq,definition_6_1_1, Function.comp_apply, sub_re, sub_im, div_ofReal_re, div_ofReal_im] using (abs_im_le_norm _).trans (w x i y j n k)
   rintro ⟨a,b⟩ e p
   obtain ⟨d,q,u⟩ := a _ (half_pos p)
   obtain ⟨r,s,v⟩ := b _ (half_pos p)
   refine ⟨_,lt_min q s,fun x i y j n k => ?_⟩
   apply (norm_le_abs_re_add_abs_im _).trans
-  simpa [dq,definition_6_1_1] using (add_le_add (u x i y j n (lt_min_iff.mp k).1)
+  simpa only [dq,definition_6_1_1, Function.comp_apply, sub_re, sub_im, div_ofReal_re, div_ofReal_im] using (add_le_add (u x i y j n (lt_min_iff.mp k).1)
     (v x i y j n (lt_min_iff.mp k).2)).trans_eq (add_halves _)
 
 theorem p295_l43 (s : OrdConnected J) (d : CUD f g J) (z : ∀ t ∈ J, g t = 0)
@@ -61,10 +61,11 @@ def polar (z : ℂ) (t : ℝ) := (Real.exp (z.re*t):ℂ)*
 
 theorem p295_l48 (z : ℂ) (t : ℝ) :
     HasSum (fun k : ℕ => (t:ℂ)^k*z^k/k.factorial) (exp (t*z)) := by
-  simpa [expTerm,mul_pow] using (theorem_8_1_5_abs (t*z)).1
+  change HasSum (fun k : ℕ => _) _
+  simpa only [show expTerm (↑t*z) = (fun k : ℕ => (↑t*z)^k/k.factorial) from rfl,mul_pow] using (theorem_8_1_5_abs (t*z)).1
 
 theorem proposition_8_2_3 (z : ℂ) (t : ℝ) : exp (t*z) = polar z t := by
-  ext <;> simp [polar,exp_re,exp_im,mul_comm]
+  apply Complex.ext <;> simp [polar,exp_re,exp_im,mul_comm,← ofReal_mul,← ofReal_cos,← ofReal_sin]
 theorem p296_l03 (z : ℂ) (t : ℝ) :
     HasDerivAt (fun y : ℝ => exp (y*z)) (z*exp (t*z)) t ∧
     HasDerivAt (polar z) (z*polar z t) t := by
@@ -75,11 +76,11 @@ theorem p296_l09 (z : ℂ) (t : ℝ) : polar z t ≠ 0 ∧ exp (t*z)/polar z t =
     HasDerivAt (fun y : ℝ => exp (y*z)/polar z y) 0 t ∧ polar z 0 = 1 := by
   have n : polar z t ≠ 0 := by rw [← proposition_8_2_3]; exact exp_ne_zero _
   exact ⟨n,by rw [proposition_8_2_3,div_self n],
-    by convert (p296_l03 z t).1.div (p296_l03 z t).2 n using 1; ring,
+    by apply ((p296_l03 z t).1.div (p296_l03 z t).2 n).congr_deriv; rw [proposition_8_2_3]; ring,
     by simp [polar]⟩
 
 theorem corollary_8_2_4 (x : ℝ) : cis x = (Real.cos x : ℂ)+Real.sin x*I := by
-  ext <;> simp [cis,exp_re,exp_im]
+  apply Complex.ext <;> simp [cis,exp_re,exp_im,← ofReal_cos,← ofReal_sin]
 abbrev corollary_8_2_5 := Complex.exp_add
 theorem corollary_8_2_6 (x : ℝ) (n : ℤ) :
     cis x ^ n = E n x ∧ E n x = (Real.cos (n*x):ℂ)+Real.sin (n*x)*I := by
@@ -100,7 +101,7 @@ theorem corollary_8_2_7_1 (r x : ℝ) (k : ℤ) :
     ((r:ℂ)*cis x)^k = (r:ℂ)^k*E k x := by rw [mul_zpow,(corollary_8_2_6 x k).1]
 theorem corollary_8_2_7_2 (r x : ℝ) (k : ℤ) :
     (conj ((r:ℂ)*cis x))^k = (r:ℂ)^k*E (-k) x := by
-  rw [← map_zpow,corollary_8_2_7_1]; simp
+  rw [← map_zpow₀,corollary_8_2_7_1]; simp
 
 theorem exercise_8_2_4 (x : ℝ) : cis x = (Real.cos x:ℂ)+Real.sin x*I := by
   have h := (theorem_8_1_5_abs ((x:ℂ)*I)).1.tendsto_sum_nat.comp
@@ -116,12 +117,12 @@ theorem exercise_8_2_4 (x : ℝ) : cis x = (Real.cos x:ℂ)+Real.sin x*I := by
   | zero => simp
   | succ n ih =>
     rw [Nat.mul_succ,Finset.sum_range_succ,Finset.sum_range_succ,Finset.sum_range_succ,ih]
-    simp only [expTerm,mul_pow,pow_succ,pow_mul,I_sq]
-    push_cast; ring
+    simp only [expTerm,mul_pow,pow_succ,pow_mul,I_sq,show I^(2*n) = (-1 : ℂ)^n by rw [pow_mul,I_sq]]
+    push_cast; ring_nf <;> simp [pow_mul,I_sq,show (I^n)^2 = (-1:ℂ)^n by rw [← pow_mul,mul_comm,pow_mul,I_sq]] <;> ring
 
 theorem exercise_8_2_5 (z w : ℂ) : exp (z+w) = exp z * exp w := by
   have h (x : ℂ) : exp x = polar x 1 := by simpa using proposition_8_2_3 x 1
-  rw [h,h,h]; ext <;> simp [polar,Real.exp_add,Real.sin_add,Real.cos_add] <;> ring
+  rw [h,h,h]; apply Complex.ext <;> simp [polar,Real.exp_add,Real.sin_add,Real.cos_add] <;> ring
 
 abbrev ComplexUniformContinuity := @CUC
 abbrev ComplexUniformDerivative := @CUD

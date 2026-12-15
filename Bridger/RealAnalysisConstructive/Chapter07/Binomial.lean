@@ -64,7 +64,7 @@ theorem p275_l10_counterexample :
 theorem p275_l09 (p x : ℝ) :
     Lim (fun n : ℕ => |(p-n)/(n+1:ℝ)*x|) |x| ∧
     ∀ n : ℕ, p < n → |terms (binom p) x (n+1)| =
-      ((n-p)/(n+1:ℝ))*|x|*|terms (binom p) x n| := by
+      ((n-p)/(n+1:ℝ))*|x| * |terms (binom p) x n| := by
   constructor
   · have h := ((((p133_l119.1.const_mul (p+1)).sub_const 1).mul_const x).abs)
     simp only [mul_zero,zero_sub,neg_mul,one_mul,abs_neg] at h
@@ -92,12 +92,13 @@ theorem p275_l27 {B : ℝ → ℝ} (h : Rep (binom p) B (Ioo (-1) 1)) (i : |x| <
     (1+x)*deriv B x = p*B x := by
   have H := (corollary_7_3_13 one_pos h).1 x (abs_lt.mp i)
   have K := h x (abs_lt.mp i)
-  let v := fun k => (k:ℝ)*terms (binom p) x k
+  let v := fun k : ℕ => (k:ℝ)*terms (binom p) x k
   have V : SumTo v (x*deriv B x) := by
     rw [proposition_3_3_11_2 v 1]
     have E : tail v 1 = fun n => x * terms (ds (binom p)) x n := by
       ext n; simp [tail,v,terms,term,ds,add_comm 1 n,pow_succ]; ring
     rw [E,show pref v 1 = 0 by simp [pref,v],sub_zero]
+    change Tendsto (fun N => ∑ j ∈ Finset.range N, x*terms (ds (binom p)) x j) atTop _
     simpa [SumTo,pref,Finset.mul_sum] using H.const_mul x
   have W := H.add V
   rw [add_mul,one_mul]
@@ -116,10 +117,10 @@ theorem example_7_4_12 (p : ℝ) : Rep (binom p) (fun x => (1+x)^p) (Ioo (-1) 1)
     have k := (withinD ((corollary_7_3_13 one_pos h).2 _ _ u v)
       ⟨l.le,r.le⟩).hasDerivAt (Icc_mem_nhds l r)
     have t : 0 < 1+x := by linarith [i.1]
-    convert k.div (((hasDerivAt_id' x).const_add 1).rpow_const (p := p) (Or.inl t.ne'))
-      (Real.rpow_pos_of_pos t p).ne' using 1
+    apply (k.div (((hasDerivAt_id' x).const_add 1).rpow_const (p := p) (Or.inl t.ne'))
+      (Real.rpow_pos_of_pos t p).ne').congr_deriv
     rw [Real.rpow_sub_one t.ne']; field_simp
-    linear_combination -(1+x)^p*p275_l27 h (abs_lt.mpr i)
+    linear_combination p275_l27 h (abs_lt.mpr i)
   obtain ⟨z,w⟩ := isOpen_Ioo.exists_is_const_of_deriv_eq_zero isPreconnected_Ioo
     (fun x i => (A x i).differentiableAt.differentiableWithinAt) (fun x i => (A x i).deriv)
   have i : (0:ℝ) ∈ Ioo (-1) 1 := by constructor <;> norm_num
@@ -129,6 +130,7 @@ theorem example_7_4_12 (p : ℝ) : Rep (binom p) (fun x => (1+x)^p) (Ioo (-1) 1)
   have W : B x = (1+x)^p := by
     have P := Real.rpow_pos_of_pos (by linarith [j.1] : 0 < 1+x) p
     simpa using (div_eq_iff P.ne').mp ((w _ j).trans Z)
+  try dsimp only
   rw [← W]; exact h x j
 
 theorem p275_l26_counterexample : ¬US (term (binom (-1))) (Ioo (-1) 1) := by

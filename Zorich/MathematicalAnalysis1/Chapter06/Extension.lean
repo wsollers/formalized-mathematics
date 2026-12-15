@@ -22,7 +22,7 @@ lemma glue (p : Division a c) (q : Division c b) :
     rw [Nat.add_assoc,U,U]; exact q.inc j (by omega)
   let r : Division a b := ⟨p.n+q.n,Nat.add_pos_left p.pos _,x,
     (L 0 (Nat.zero_le _)).trans p.first,(U _).trans q.last,D⟩
-  refine ⟨r,rfl,L,fun i _ => U i,sup'_le_iff.mpr ?_⟩
+  refine ⟨r,rfl,L,fun i _ => U i,(sup'_le_iff _ _).mpr ?_⟩
   intro i hi
   have h : i < p.n+q.n := mem_range.mp hi
   change x (i+1)-x i ≤ _
@@ -67,7 +67,7 @@ theorem p363_l14 (L : a ≤ c) (U : d ≤ b) (p : Division c d) (B : Bounded f a
         exact mem_range.mpr (by omega)
       intro k hk _
       have l := mem_range.mp hk
-      obtain ⟨s,t⟩ := bounds B q l (left_mem_Icc.mpr (q.inc k l).le)
+      obtain ⟨s,t⟩ := bounds B q l (Set.left_mem_Icc.mpr (q.inc k l).le)
       exact mul_nonneg (sub_nonneg.mpr (s.trans t)) (width_pos q l).le
 
 abbrev ExtendDivision := @p363_l14

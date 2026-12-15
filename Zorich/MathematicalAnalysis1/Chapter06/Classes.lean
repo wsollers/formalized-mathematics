@@ -128,6 +128,7 @@ theorem p359_l80 :
   refine ⟨H,corollary_6_1_3 zero_lt_one (.inl H),?_,fun n => ⟨E n,?_⟩⟩
   · refine le_antisymm (csSup_le ⟨_,mem_range_self 0,(u 0).le⟩ (fun _ h => h.2)) ?_
     have T : Tendsto dyadicCut atTop (𝓝 1) := by
+      change Tendsto (fun n => dyadicCut n) atTop (𝓝 1)
       simpa [dyadicCut] using (tendsto_pow_atTop_nhds_zero_of_lt_one
         (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).const_sub 1
     exact le_of_tendsto T (Eventually.of_forall fun n => le_csSup (B 1) ⟨mem_range_self n,(u n).le⟩)
@@ -148,12 +149,14 @@ theorem proposition_6_1_4_a (h : Proper f a b) (k : Proper g a b) : Proper (f+g)
   obtain ⟨I,u⟩ := h.2
   obtain ⟨J,v⟩ := k.2
   refine ⟨h.1,I+J,p354_l23.mpr ?_⟩
+  change Tendsto (fun q => definition_6_1_3 (f+g) q) _ _
   simpa [definition_6_1_3,add_mul,Finset.sum_add_distrib] using (p354_l23.mp u).add (p354_l23.mp v)
 
 -- 362:32-32 proposition ProperScaling | Arbitrary real coefficient.
 theorem proposition_6_1_4_b (h : Proper f a b) (c : ℝ) : Proper (c • f) a b := by
   obtain ⟨I,u⟩ := h.2
   refine ⟨h.1,c*I,p354_l23.mpr ?_⟩
+  change Tendsto (fun q => definition_6_1_3 (c • f) q) _ _
   simpa [definition_6_1_3,mul_assoc,Finset.mul_sum] using (p354_l23.mp u).const_mul c
 
 -- 362:33-33 proposition ProperModulus | Absolute values preserve boundedness and relative continuity.
@@ -179,7 +182,7 @@ theorem proposition_6_1_4_e (h : Proper f a b) (k : Proper g a b) : Proper (f*g)
     exact (u hx).mul (v hx)
 
 -- 363:4-13 estimate ModulusContraction | Cellwise difference cannot increase.
-theorem p363_l04 (x y : ℝ) : ||x|-|y|| ≤ |x-y| := abs_abs_sub_abs_le_abs_sub x y
+theorem p363_l04 (x y : ℝ) : abs (|x|-|y|) ≤ |x-y| := abs_abs_sub_abs_le_abs_sub x y
 
 -- 363:33-67 estimate SquareSpreadBound | Factor before estimating squares on a bounded image.
 theorem p363_l33 {x y C : ℝ} (u : |x| ≤ C) (v : |y| ≤ C) :
@@ -239,7 +242,7 @@ theorem example_6_1_3 (h : Proper f a b) (m : MapsTo f (Icc a b) (Icc c d))
     (g' : ContinuousOn g (Icc c d)) : Proper (g ∘ f) a b := by
   obtain ⟨C,u⟩ := isCompact_Icc.exists_bound_of_continuousOn g'
   exact (theorem_6_1 h.1).mpr ⟨⟨C,fun x hx => by simpa using u _ (m hx)⟩,
-    (spread_reg h).mono fun _ k hx => (g' _ (m (Ioc_subset_Icc_self hx))).comp _ (k hx) m⟩
+    (spread_reg h).mono fun _ k hx => (g' _ (m (Ioc_subset_Icc_self hx))).comp (k hx) m⟩
 
 -- 367:16-22 counterexample DiscontinuousOuter | The nonzero indicator composed with reciprocal denominators on [1,2] gives Dirichlet.
 theorem p367_l16 : ∃ G : ℝ → ℝ, Proper R 1 2 ∧ MapsTo R (Icc 1 2) (Icc 0 1) ∧

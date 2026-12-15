@@ -25,8 +25,9 @@ theorem proposition_7_3_2_1 : (∀ x ∈ S, Conv (fun n => u n x)) ↔
   · intro h x i e p
     obtain ⟨z,l⟩ := h x i
     obtain ⟨N,k⟩ := Metric.cauchySeq_iff.mp l.cauchySeq e p
-    exact ⟨N,fun m j n t => by rw [← p132_l49 _ (by omega : m ≤ n+1),← Real.dist_eq]
-                                exact k _ (by omega) _ j⟩
+    exact ⟨N,fun m j n t => by
+      rw [← p132_l49 _ (by omega : m ≤ n+1),← Real.dist_eq]
+      exact k _ (by omega) _ j⟩
   intro h x i
   exact proposition_3_3_12.mpr fun e p => by
     obtain ⟨N,k⟩ := h x i e p
@@ -78,14 +79,15 @@ def ds (s : SeqR) (n : ℕ) := (n+1:ℝ)*s (n+1)
 
 theorem example_7_3_6_counterexample : SumTo (terms (fun _ => 1) 0) 1 ∧
     (1:ℝ) ≠ 1/(1-1/2) := by
-  simpa [terms,term] using And.intro (ofSum (hasSum_geometric_of_abs_lt_one
+  rw [show terms (fun _ => 1) 0 = fun n : ℕ => (0:ℝ)^n by funext; simp [terms,term]]
+  simpa using And.intro (ofSum (hasSum_geometric_of_abs_lt_one
     (by norm_num : |(0:ℝ)| < 1))) (by norm_num : (1:ℝ) ≠ 1/(1-1/2))
 
 theorem example_7_3_6_corrected (a : ℝ) (p : 0 ≤ r) (q : r < 1) :
     U (definition_7_3_4 (fun _ => a)) (fun x => a/(1-x)) (Icc (-r) r) ∧
-    ∀ n x, |x| ≤ r → |a*geo n x-a/(1-x)| ≤ |a|*r^(n+1)/(1-r) := by
+    ∀ n x, |x| ≤ r → |a*geo n x-a/(1-x)| ≤ |a| * r^(n+1)/(1-r) := by
   have h := diskGeo (S := Icc (-r) r) p q (fun _ i => abs_le.mpr i)
-  refine ⟨by simpa [definition_7_3_4,sums,pref,term,geo,pole,Finset.mul_sum,div_eq_mul_inv] using
+  refine ⟨by change U (fun n x => ∑ k ∈ Finset.range (n+1), a*x^k) _ _; simpa [definition_7_3_4,sums,pref,term,geo,pole,Finset.mul_sum,div_eq_mul_inv] using
     exercise_7_1_17 h h a 0,fun n x i => ?_⟩
   have t := (le_abs_self x).trans i
   have z : x ≠ 1 := (t.trans_lt q).ne
@@ -135,7 +137,7 @@ theorem p259_l09 (p : 0 < R) (h : ∀ x, |x| < R → Lim (terms s x) 0) : coeffB
 
 lemma growthRoom (p : 0 < R) (q : |x| < R) : ∃ e > 0, (1/R+e)*|x| < 1 := by
   have h : 1/R*|x| < 1 := by rw [one_div,inv_mul_eq_div,div_lt_one p]; exact q
-  obtain ⟨e,t,k⟩ := ((self_mem_nhdsWithin (s := Ioi 0) (a := (0:ℝ))).and
+  obtain ⟨e,t,k⟩ := ((eventually_mem_nhdsWithin (s := Ioi 0) (a := (0:ℝ))).and
     (((show ContinuousAt (fun e : ℝ => (1/R+e)*|x|) 0 by fun_prop).continuousWithinAt).eventually
       (gt_mem_nhds (by simpa using h)))).exists
   exact ⟨e,t,k⟩
@@ -188,10 +190,10 @@ theorem corollary_7_3_9 (h : ∀ n, |terms s a n| ≤ B) : Inside s |a| := by
   exact ⟨_,point t x (abs_le.mp le_rfl)⟩
 
 theorem corollary_7_3_10 (p : 0 < a)
-    (h : ∀ n, pref (fun k => |s k|*a^k) (n+1) ≤ B) : Inside s a := by
+    (h : ∀ n, pref (fun k => |s k| * a^k) (n+1) ≤ B) : Inside s a := by
   rw [← abs_of_pos p]; apply corollary_7_3_9 (B := B); intro n
   rw [terms,term,abs_mul,abs_pow,abs_of_pos p]
-  exact le_trans (Finset.single_le_sum (f := fun k => |s k|*a^k) (fun _ _ => by positivity)
+  exact le_trans (Finset.single_le_sum (f := fun k => |s k| * a^k) (fun _ _ => by positivity)
     (Finset.mem_range.mpr (Nat.lt_succ_self n))) (h n)
 
 theorem remark_7_3_11 (s : SeqR) :

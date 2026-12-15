@@ -50,7 +50,7 @@ theorem exercise_10_3_4 (h : Prefix f a) (k : Prefix (fun x => |f x|) a) : RayLe
     rcases i.eq_or_lt with rfl|i
     · simp [mass]
     rw [abs_of_nonneg (theorem_10_2_10_i i.le (P x i))]; apply le_trans _ (le_max_left ..)
-    apply le_of_tendsto (theorem_10_3_2.mp H).2; filter_upwards [eventually_gt_atTop x] with y j
+    apply ge_of_tendsto (theorem_10_3_2.mp H).2; filter_upwards [eventually_gt_atTop x] with y j
     exact (k _ (i.trans j)).inc (fun _ _ => abs_nonneg _) ⟨i.le,j.le⟩ ⟨(i.trans j).le,le_rfl⟩ j.le
   rintro ⟨B,U⟩; apply rayBridge.mpr
   apply integrableOn_Ioi_of_intervalIntegral_norm_bounded B a _ tendsto_id
@@ -94,7 +94,7 @@ theorem exercise_10_3_7 (h : ContinuousOn f (Ici 1)) (m : ∀ x ≥ 1, |f x| ≤
 
 theorem sinPrefix (i : 0 < b) : HasG sin 0 b (1-cos b) := by
   simpa [sub_eq_add_neg,add_comm] using interiorFTC (F := fun x => -cos x) (f := sin) i (by fun_prop)
-    (fun t _ => by simpa using (hasDerivAt_cos t).neg)
+    (fun t _ => by simpa [Pi.neg_def] using (hasDerivAt_cos t).neg)
 theorem cosPrefix (i : 0 < b) : HasG cos 0 b (sin b) := by
   simpa using interiorFTC (F := sin) (f := cos) i continuous_sin.continuousOn (fun t _ => hasDerivAt_sin t)
 
@@ -111,7 +111,7 @@ theorem exercise_10_3_8 : ¬ Ray cos 0 := by
   exact (theorem_10_3_2.mp H).2.congr' ((eventually_gt_atTop 0).mono fun y i => (cosPrefix i).val i.le)
 
 theorem noSin : ¬ Ray sin 0 := by
-  rintro ⟨L,H⟩; apply noPeriodic (L := 1-L) cos_periodic (a := 0) (b := π) (by simp)
+  rintro ⟨L,H⟩; apply noPeriodic (L := 1-L) cos_periodic (a := 0) (b := π) (by norm_num)
   apply ((theorem_10_3_2.mp H).2.const_sub 1).congr'; filter_upwards [eventually_gt_atTop (0:ℝ)] with y i
   rw [(sinPrefix i).val i.le]; ring
 

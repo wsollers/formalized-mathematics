@@ -69,7 +69,7 @@ theorem p289_l23 {L c : ℝ} (l : 0 < L) (p : 0 < c) (w : ℕ → ℝ) (N : ℕ)
   intro y
   apply sum_congr rfl; intro k _
   unfold p289_l26
-  rw [mul_add,show c*(k*π/L)*(2*L/c) = k*(2*π) by field_simp; ring,cos_add_nat_mul_two_pi]
+  rw [mul_add,show c*(k*π/L)*(2*L/c) = k*(2*π) by field_simp <;> ring,cos_add_nat_mul_two_pi]
 
 theorem p289_l39 (L c : ℝ) (k : ℕ) (x : ℝ) :
     p289_l26 L c k x 0 = sin (k*π/L*x) := by simp [p289_l26]

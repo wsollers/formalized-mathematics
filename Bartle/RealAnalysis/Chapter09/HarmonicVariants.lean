@@ -19,6 +19,7 @@ theorem hint_9_2_14 : Tendsto (fun n => ps thirds (3*n)) atTop atTop := by
         if_neg (show (3*n+1+1)%3 ≠ 0 by omega),if_neg (show (3*n+1)%3 ≠ 0 by omega)]
       push_cast
       have e : 1/((n:ℝ)+1)/3 = 1/(3*n+1+1+1) := by field_simp; ring
+      rw [show (3:ℝ)*n+2+1 = 3*n+1+1+1 by ring]
       linarith [one_div_le_one_div_of_le (by positivity : (0:ℝ) < 3*n+1)
         (by linarith : (3:ℝ)*n+1 ≤ 3*n+1+1+1),
         one_div_le_one_div_of_le (by positivity : (0:ℝ) < 3*n+1+1)
@@ -28,7 +29,7 @@ theorem hint_9_2_14 : Tendsto (fun n => ps thirds (3*n)) atTop atTop := by
 theorem exercise_9_2_14 : divergent thirds := by
   rintro ⟨_,t⟩
   exact not_tendsto_atTop_of_tendsto_nhds
-    (t.comp (show StrictMono (fun n : ℕ => 3*n) by intro i j e; omega).tendsto_atTop) hint_9_2_14
+    (t.comp (show StrictMono (fun n : ℕ => 3*n) by intro i j e; change 3*i < 3*j; omega).tendsto_atTop) hint_9_2_14
 
 -- 274:68-70 EulerConstant
 abbrev p274_l69 := eulerMascheroniConstant
@@ -62,7 +63,7 @@ theorem hint_9_2_15 (n : ℕ) (hn : 1 ≤ n) :
 -- 274:70-76 AlternatingEulerLimit
 theorem exercise_9_2_15_b : Lim (evenSum recips) (log 2) := by
   have t := exercise_9_2_15_a.2.2
-  have g := ((t.comp (show StrictMono (fun n : ℕ => 2*n) by intro i j e; omega).tendsto_atTop).sub t).add_const (log 2)
+  have g := ((t.comp (show StrictMono (fun n : ℕ => 2*n) by intro i j e; change 2*i < 2*j; omega).tendsto_atTop).sub t).add_const (log 2)
   rw [sub_self,zero_add] at g
   exact g.congr' ((eventually_ge_atTop 1).mono fun n hn => (hint_9_2_15 n hn).symm)
 
@@ -85,7 +86,7 @@ theorem p275_l03 (p : ℕ → Prop) [DecidablePred p] {j : ℕ → ℕ} (i : Fun
     exact if_neg (fun l => h ⟨by omega,l⟩)
   have w : ps (filteredRecip p) = fun n => total (filteredRecip p) (n+1) := by
     ext n; rw [total,psRange,z,add_zero]
-  rw [← u,positiveSum (fun n => b _),i.hasSum_iff v,sumsTo,p101_l37,w,← positiveSum b]
+  rw [← u,positiveSum (f := filteredRecip p ∘ j) (fun n => b _),i.hasSum_iff v,sumsTo,p101_l37,w,← positiveSum b]
   exact (tendsto_add_atTop_iff_nat 1).symm
 
 def noSix (n : ℕ) := filteredRecip (fun m => 6 ∉ Nat.digits 10 m) n
@@ -103,7 +104,8 @@ theorem decade (k : ℕ) (hk : 0 < k) :
       noSix (10*k+j) ≤ if j = 6 then 0 else noSix k/10 := by
     have a := mem_range.mp hj
     unfold noSix filteredRecip
-    rw [Nat.digits_eq_cons_digits_div (by decide) (by omega),
+    dsimp only
+    simp only [Nat.digits_eq_cons_digits_div (b := 10) (n := 10*k+j) (by decide) (by omega),
       show (10*k+j)%10=j by omega,show (10*k+j)/10=k by omega]
     simp only [List.mem_cons,not_or]
     by_cases h : j = 6
@@ -119,7 +121,7 @@ theorem decadeSum (m : ℕ) : total noSix (10*m) =
     ∑ k ∈ range m, ∑ j ∈ range 10, noSix (10*k+j) := by
   induction m with
   | zero => simp [total]
-  | succ m ih => unfold total at *; rw [Nat.mul_succ,sum_range_add,ih,sum_range_succ]
+  | succ m ih => unfold total at *; rw [Nat.mul_succ,sum_range_add,ih,sum_range_succ (n := m)]
 
 theorem digitBound (n : ℕ) : total noSix n ≤ 70 := by
   induction n using Nat.strong_induction_on with
@@ -154,13 +156,13 @@ theorem lastDigit (p : ℕ → Prop) [DecidablePred p] (d : ℕ) (hd : d < 10)
   intro t
   have u := (orderedNonneg (x := filteredRecip p)
     (fun _ _ => by unfold filteredRecip; split <;> positivity)).mp t
-  have b := u.comp_injective (i := fun n => 10*n+d) (by intro i j e; omega)
+  have b := u.comp_injective (i := fun n => 10*n+d) (by intro i j e; dsimp only at e; omega)
   apply example_3_7_6_b.2
   apply theorem_3_7_7_a _ (scaleSeries 20 (orderedOfSummable b))
   filter_upwards [eventually_ge_atTop 1] with n hn
   simp only [Function.comp_apply,filteredRecip,if_pos (h n)]
   push_cast
-  exact ⟨by positivity,by field_simp; exact_mod_cast (show 10*n+d ≤ 20*n by omega)⟩
+  exact ⟨by positivity,by field_simp; exact_mod_cast (show n*10+d ≤ n*20 by omega)⟩
 -- 275:4-5 EndingSixDivergence
 theorem exercise_9_2_16_b : divergent (filteredRecip (fun n => n%10 = 6)) :=
   lastDigit _ 6 (by decide) fun n => by omega
