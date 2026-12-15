@@ -1,0 +1,380 @@
+# Mathematical Analysis I — progress
+
+The source and proof-text pass covers PDF 22–614, ending at printed page 599,
+Appendix F Problem 6(b). This is the end of the mathematical source,
+not a claim of proof completion. The pass includes examples,
+mathematical figures, proof constructions, exercises, hints, continuations
+and links from the two semester review lists.
+
+| Coverage | PDF | Implemented | Referenced | Open | Total |
+|---|---|---:|---:|---:|---:|
+| §1.1 Logic | 22–26 | 16 | 2 | 0 | 18 |
+| §1.2 Sets | 26–33 | 59 | 4 | 3 | 66 |
+| §1.3 Mappings | 33–46 | 115 | 18 | 6 | 139 |
+| §1.4 Supplementary material | 46–55 | 82 | 1 | 7 | 90 |
+| Chapter 1 | 22–55 | 272 | 25 | 16 | 313 |
+| §2.1 Axioms and properties | 56–67 | 42 | 10 | 4 | 56 |
+| §2.2 Number classes and computations | 67–91 | 188 | 5 | 23 | 216 |
+| §2.3 Completeness lemmas | 91–95 | 26 | 2 | 4 | 32 |
+| §2.4 Countable and uncountable sets | 95–99 | 45 | 1 | 7 | 53 |
+| Chapter 2 | 56–99 | 301 | 18 | 38 | 357 |
+| §3.1 Limit of a sequence | 100–127 | 152 | 8 | 13 | 173 |
+| §3.2 Limit of a function | 127–169 | 218 | 4 | 14 | 236 |
+| Chapter 3 | 100–169 | 370 | 12 | 27 | 409 |
+| §4.1 Basic definitions and examples | 170–177 | 60 | 3 | 3 | 66 |
+| §4.2 Properties of continuous functions | 178–191 | 133 | 4 | 7 | 144 |
+| Chapter 4 | 170–191 | 193 | 7 | 10 | 210 |
+| §5.1 Differentiability | 192–211 | 63 | 2 | 2 | 67 |
+| §5.2 Differentiation rules | 211–232 | 79 | 18 | 9 | 106 |
+| §5.3 Main theorems | 232–255 | 63 | 4 | 40 | 107 |
+| §5.4 Study of functions | 255–284 | 94 | 20 | 33 | 147 |
+| §5.5 Complex numbers and elementary functions | 284–308 | 110 | 19 | 11 | 140 |
+| §5.6 Natural science applications | 308–326 | 66 | 0 | 11 | 77 |
+| §5.7 Primitives | 327–350 | 122 | 10 | 25 | 157 |
+| Chapter 5 | 192–350 | 597 | 73 | 131 | 801 |
+| §6.1 Tagged sums and integrability | 351–369 | 85 | 1 | 2 | 88 |
+| §6.2 Linearity, additivity and monotonicity | 369–380 | 41 | 0 | 4 | 45 |
+| §6.3 The integral and the derivative | 380–395 | 70 | 1 | 6 | 77 |
+| §6.4 Applications of integration | 395–413 | 91 | 0 | 4 | 95 |
+| §6.5 Improper integrals | 413–428 | 90 | 0 | 3 | 93 |
+| Chapter 6 | 351–428 | 377 | 2 | 19 | 398 |
+| §7.1 Euclidean space and subsets | 429–435 | 63 | 5 | 0 | 68 |
+| §7.2 Multivariable limits and continuity | 436–446 | 92 | 6 | 3 | 101 |
+| Chapter 7 | 429–446 | 155 | 11 | 3 | 169 |
+| §8.1 Linear structure | 447–452 | 28 | 4 | 0 | 32 |
+| §8.2 The differential | 452–458 | 20 | 4 | 0 | 24 |
+| §8.3 Differentiation rules | 458–474 | 83 | 0 | 10 | 93 |
+| §8.4 Mean values, Taylor expansion and extrema | 474–500 | 100 | 2 | 7 | 109 |
+| §8.5 Implicit functions | 500–518 | 64 | 0 | 2 | 66 |
+| §8.6 Inverses, rank and Morse reduction | 518–537 | 63 | 1 | 13 | 77 |
+| §8.7 Surfaces and constrained extrema | 537–563 | 135 | 4 | 20 | 159 |
+| Chapter 8 | 447–563 | 493 | 15 | 52 | 560 |
+| Midterms 1: Introduction | 564–565 | 23 | 1 | 0 | 24 |
+| Midterms 2: One-variable differential calculus | 565–568 | 22 | 3 | 3 | 28 |
+| Midterms 3: Integration and several variables | 568–569 | 25 | 6 | 1 | 32 |
+| Midterms 4: Several-variable differential calculus | 569–573 | 44 | 15 | 4 | 63 |
+| Midterms | 564–573 | 114 | 25 | 8 | 147 |
+| Examination Topics §1.1 (review links only) | 574–575 | 0 | 0 | 0 | 0 |
+| Examination Topics §2.1 (new material) | 576–577 | 22 | 1 | 0 | 23 |
+| Examination Topics | 574–577 | 22 | 1 | 0 | 23 |
+| §A.1 Abstraction | 578–579 | 2 | 0 | 0 | 2 |
+| §A.2 Number, function and law | 579 | 3 | 0 | 0 | 3 |
+| §A.3 Modeling and differential equations | 580–582 | 18 | 0 | 2 | 20 |
+| §A.4 Derivatives and Table A.1 | 582–584 | 25 | 0 | 4 | 29 |
+| §A.5 Taylor and series, including A.5.1–2 | 584–586 | 11 | 0 | 1 | 12 |
+| Appendix A | 578–586 | 59 | 0 | 7 | 66 |
+| §B.1 Roots and fixed points | 587 | 3 | 0 | 0 | 3 |
+| §B.2 Contractions and iteration | 587–588 | 14 | 0 | 2 | 16 |
+| §B.3 Tangent and frozen-slope methods | 588–589 | 29 | 0 | 6 | 35 |
+| Appendix B | 587–589 | 46 | 0 | 8 | 54 |
+| §C.1 Legendre transform and Young inequality | 590 | 3 | 3 | 0 | 6 |
+| §C.2 Convex contact and examples | 591 | 10 | 1 | 1 | 12 |
+| §C.3 Involution and problems | 591–592 | 17 | 0 | 4 | 21 |
+| §C.4 Differential and dual pairings | 592 | 7 | 0 | 0 | 7 |
+| Appendix C | 590–592 | 37 | 4 | 5 | 46 |
+| §D.1 Bernoulli numbers | 593 | 10 | 4 | 3 | 17 |
+| §D.2 Bernoulli polynomials | 593–594 | 6 | 3 | 0 | 9 |
+| §D.3 Operators and their series | 594 | 9 | 2 | 2 | 13 |
+| §D.4 Series and one panel | 594–595 | 4 | 0 | 1 | 5 |
+| §D.5 Integer intervals | 595 | 3 | 0 | 0 | 3 |
+| §D.6 Applications | 595–596 | 15 | 1 | 4 | 20 |
+| §D.7 Trapezoids and periodic primitives | 596–597 | 15 | 0 | 1 | 16 |
+| Appendix D | 593–597 | 62 | 10 | 11 | 83 |
+| §E.1 Mass and tagged Stieltjes sums | 598–600 | 20 | 0 | 2 | 22 |
+| §E.2 Smooth integrators | 600 | 4 | 0 | 0 | 4 |
+| §E.3 Integration against a step | 601 | 6 | 2 | 1 | 9 |
+| §E.4 Delta heuristic and step slopes | 601–602 | 3 | 0 | 0 | 3 |
+| §E.5 Test functions and shrinking averages | 602–603 | 9 | 1 | 1 | 11 |
+| §E.6 Functionals, representation and moments | 603 | 15 | 3 | 1 | 19 |
+| §E.7 Distributional differentiation | 604 | 7 | 1 | 1 | 9 |
+| §E.8 Step and delta derivatives, biduals | 604–605 | 12 | 1 | 1 | 14 |
+| Appendix E | 598–605 | 76 | 8 | 7 | 91 |
+| §F.1 and §F.2 through Problem 1 | 606–608 | 12 | 0 | 1 | 13 |
+| §F.2.1 Fixed points and Picard iteration | 608–610 | 21 | 1 | 3 | 25 |
+| §§F.3.1–2 Local graph by contraction | 610–612 | 12 | 0 | 1 | 13 |
+| §§F.3.3–4 Continuity and differential | 612–613 | 8 | 0 | 1 | 9 |
+| §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
+| Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
+| Appendix F | 606–614 | 72 | 1 | 6 | 79 |
+| Cumulative | 22–614 | 3,246 | 212 | 348 | 3,806 |
+
+**Chapter 1.** Fifteen original readings have linked obstructions and corrected
+statements: unrestricted comprehension, two empty-product exceptions,
+the Lorentz domain, rectifiability, global energy, the argument type,
+image monotonicity, deterministic flow, the mixed-pair bound in two
+locations, the reversed limit, the missing zeroth layer, the empty
+minimum and the scope of extensionality. The remaining gap is
+`p050_l28`: independence of choice from the listed principles, not
+settled by the construction of a choice set in `ZFSet`.
+
+**Chapter 2.** Thirty original readings have linked obstructions and
+corrections. They concern quantifier scope and empty sets, fraction
+representatives, the square-cut calculation, calibration and signs,
+error bounds, positional notation and carries, rational cuts, integer
+rank budgets, interval endpoints, bisection and ternary expansions.
+The other eight entries remain open:
+
+- `p057_l32`: nonsolvability of the generic equation in each degree above four.
+- `p060_l14`: an internal real-number construction from the stated set axioms.
+- `p073_l15`, `p073_l16`, `p073_l19`, `p073_l34`: transcendence of π,
+  Gelfond–Schneider and its example, and the geometric construction
+  bridge for rectifying and squaring the circle.
+- `p098_l04`, `p098_l09`: the two independence claims, respectively for
+  the continuum hypothesis and the parallel postulate.
+
+**Chapter 3.** The pass covers §3.1 Definitions 1–21, Examples 1–28 and
+Exercises 1–8, and §3.2 Definitions 1–25, Examples 1–45 and Exercises
+1–11, including the four figures and the base table. The 24 disputed
+originals have separate witnesses and corrections. They concern strict
+versus attained bounds, signs, ranks, continued fractions, exponent
+rescaling, logarithmic intervals, empty families, included endpoints,
+absolute versus relative error, substitutions, inconsistent sequence
+letters and a zero factor in a product. Three entries concern two
+unproved results:
+
+- `p124_l55`: transcendence of Euler’s number. Irrationality is separate.
+- `p157_l45` and `example_3_2_36`: the prime number theorem. Counting
+  divergence and the equivalence of two formulations do not prove the
+  asymptotic law.
+
+**Chapter 4.** The pass includes §4.1 Definitions 0–7, Examples 1–12 and
+Fig. 4.1; §4.2 Definition 1, Theorems 1–5, Propositions 1–4, the
+intermediate-value and jump corollaries, Examples 1–11 and Exercises
+1–15 with their subparts. Ten disputed readings remain open, each
+with a separate obstruction and correction:
+
+- `p173_l30`: equality of a constant image with a singleton needs a point
+  in the domain.
+- `p176_l08`: repairing the limit at one point does not repair other
+  discontinuities as required by the whole-domain reading of Definition 5.
+- `p177_l41` and `exercise_4_2_1_c`: the reduced denominator of zero is
+  one. Both the real and rational restrictions have a discontinuity there;
+  one-point repair is local.
+- `p182_l53`: the reciprocal and logarithm examples use an omitted
+  boundary, not a point of the stated domains.
+- `exercise_4_2_10_a`, `_c`, `_d`: exact degree excludes zero and is not a
+  closed degree bound. Existence is given for degree at most n.
+- `exercise_4_2_12_d`: the polynomial must be normalized and the error
+  minimized in the monic class, not over all degree-n polynomials.
+- `exercise_4_2_13_b`: a singleton admits a best fit but not an alternant.
+  The two directions are given for a nondegenerate interval.
+
+**Chapter 5.** Reviewed rendered pages and numbered text through PDF 350:33.
+The inventory includes Figs. 5.1–34, Tables 5.1–4 and all parts of the
+5, 7, 15, 9, 8, 7 and 12 exercises in the seven sections, respectively.
+Of 131 open items, 42 have linked obstructions, 38 of those also have
+separate corrections. The other 89 record proof, interpretation or model
+gaps. A linked obstruction need not settle every clause of the problem.
+
+- §§5.1–2: mirror normalization, exponential base-point notation and two
+  inverse hyperbolic rows have separate readings. The general pointwise
+  product formula, arctangent recurrence, reciprocal-variable identity,
+  last-order jet and many-body work arguments still need proofs.
+- §5.3: the continuous-jet Taylor result does not prove the requested
+  endpoint Peano theorem. Other gaps include coefficient uniqueness,
+  convergence estimates, higher jets, interpolation with multiplicities,
+  sharp derivative bounds and finite differences.
+- §5.4: reverse inequalities and equality cases, the divergent-denominator
+  limit rule, full sign and curvature charts, conjugate duality and loss
+  of contact remain incomplete. The constant-vector obstruction to strict
+  increase of power means is separate from the nonconstant result.
+- §5.5: the derived-series and translated-series arguments, the large-circle
+  estimate and winding in Fig. 5.32, and ellipse traversal are still open.
+  The boundary test and Example 17 have explicit countercalculations.
+- §5.6: idealized optimization and missing physical data, spatial orbits,
+  the time change and the elliptic converse remain. The numerical observations
+  in the representation notes are not proofs of long-time motion.
+- §5.7: gaps include the general rational split and its coefficient system,
+  algebraic closure of the substitutions, non-elementarity and the remaining
+  elliptic chart, pole and Jacobian arguments. The two lowering recurrences
+  in Exercise 5(k) are indexed individually.
+
+**Chapter 6.** The five exercise sequences restart at 1 and end at 6,
+4, 11, 6 and 6 respectively. The smooth-weight hint on PDF 375 belongs
+to §6.3 Exercise 3; the Hölder specialization on PDF 380 belongs to §6.2.
+The quadrature argument gives a separate interior-point remainder
+(`p393_l38`) under the hypotheses stated here. It does not change the
+earlier Chapter 5 inventory.
+
+Seventeen original readings have linked obstructions and corrections:
+the oscillation neighborhood and the rational spike at zero; Abel indices,
+sample choice, monotonicity and reverse Minkowski; a strict estimate, a
+Taylor power, the reciprocal Legendre exponent, interpolation degree and
+midpoint error; the double angle, signed motion and escape work; the
+pendulum radicand and its endpoint coefficient; and error-function parity.
+Two proofs remain missing: `p390_l48` for the primitive of `sin(t²)` and
+`p403_l43` for the general elliptic integral of the second kind. Neither
+the local expansions nor evaluation at special parameters proves
+non-elementarity. Both need a differential-algebraic obstruction.
+
+**Chapter 7.** The two exercise lists restart at 1. The first ends
+with the dimension criterion for two equidistant spheres, §7.1.4
+Exercise 4(b); the second ends with the frontier-crossing theorem,
+§7.2.3 Exercise 3(f). Three original readings remain open, each with a
+separate obstruction and correction: `global_7_2_c` needs a nonempty
+compact set; `p445_l39` uses unit vectors where radius-scaled witnesses
+are needed; `exercise_7_2_3_d` needs ambient dimension at least two.
+There are no other unfinished proofs recorded for Chapter 7.
+
+**Chapter 8.** The five exercise lists restart at §8.3.4, §8.4.7, §8.5.5,
+§8.6.6 and §8.7.4. The counts include both hints. The 25 modules cover
+linear maps through the final mechanical interpretation of multipliers.
+Of 52 open records, 30 have a separate obstruction or corrected reading.
+Examples include the gravity term, signed homogeneity, the radial
+exponent, the index condition for Taylor words, negative masses, the
+image at deficient rank, closed graph endpoints and unsigned distance.
+Two further questions lack physical data: rim height for overflow and a
+model of particle settling and boundary flow. The retained-volume cases
+and the ideal tracer calculation have their own records.
+
+The other 20 records concern proof gaps at the Chapter 8 pass, not
+necessarily distinct results. Two have later drafts in Appendix F.
+These include Sylvester’s criterion, the minimal-surface variation, the
+spherical determinant (also requested as Exercise 8.6.1), coordinate
+selection and chart assembly for the rank and dependence theorems,
+elementary factorization, parameter regularity in the Hadamard and Morse
+arguments, surface and sphere chart inverses, the intrinsic distance
+bound, the distance Hessian and the oscillatory contact example. The
+constrained second-variation test is drafted independently of the full
+rank and Morse normal forms.
+
+**Midterms.** All four examinations (13, 13, 11 and 9 problems) include
+their lettered parts and continuations. The eight open records retain
+original readings with separate obstructions and corrections: the endpoint
+hint for the Rodrigues polynomial, release at exact rest, the name of the
+order-zero mean, grid witness membership, unrestricted dual representation,
+two repeated coordinate symbols and the Hamiltonian sign convention.
+There is no separate deferred proof step in this unit. The statuses describe
+the written drafts and references, not successful elaboration.
+
+**Examination Topics.** All 29 first-semester and 30 second-semester
+topics are indexed. The [exclusions](coverage/issues.json) give the
+source spans and original manifest IDs for 52 review-only topics.
+Seven topics add material not supplied in that generality by the
+earlier chapters: §2.1 items 9, 11–15 and 24. Only their 23 new
+declarations count, including one direct distribution-space reference.
+There are no new open readings or missing proof steps.
+
+The links do not close earlier issues. In particular, §1.1 items
+19–22 and 25 point to limits of the existing binomial, endpoint Peano,
+higher derivative, l’Hôpital and duality arguments. In §2.1 items
+26–28 the general spherical determinant, choice of adapted charts,
+constant-rank reduction, dependence and elementary factorization
+remain incomplete. Where a reference uses a corrected reading, the
+original retains its earlier status.
+
+**Appendix A.** The introductory lecture includes the glass puzzle,
+Examples 1–3, Problems 1–6, calculations 1–7, the six rows of Table A.1
+and formulas (A.1)–(A.13). Review links in the exclusions point to the
+original function, derivative and series results without counting them
+again. The closing §A.5.2 is a discussion of study, not a new exercise.
+
+Seven readings remain open, each with a separate obstruction and
+correction: unrestricted iteration after one differentiation, literal
+acceleration drag, signed displacement called distance, the two bases
+in (A.5), the cubic rate, unrestricted zero evaluation in the real-power
+row and the scope of the factorial in (A.12). No additional proof step
+is deferred for this unit. The local two-sided Taylor argument does not
+resolve the earlier relative endpoint problem in §5.3.
+
+**Appendix B.** Reviewed PDF 587:1–589:53, including the unnumbered
+tangent calculation, both radical formulas, the error estimates and
+the examples requested in the discussion of nonconvergence. The review
+of bisection links to §4.2; its midpoint error estimate is separate.
+There is no numbered exercise or hint list.
+
+Eight original readings have linked obstructions and corrections. The
+finite and limiting strict bounds (`p588_l10`, `p588_l20`) can be attained.
+Convexity alone does not justify an arbitrary start (`p588_l37`), literal
+decimal doubling (`p588_l40`) or a general quadratic estimate (`p588_l41`).
+Both radical recurrences need a plus sign (`p589_l04`, `p589_l16`).
+The final neighborhood argument (`p589_l51`) requires completeness.
+No further proof step is deferred for this appendix.
+
+**Appendix C.** Reviewed PDF 590:1–592:53, including (C.1)–(C.9),
+Problems 1(a–d), 2(a–c) and 3(a–e), the graph construction, both
+asymptote directions and the envelope at its flat parameter. There is
+no separate hint list. The power contact in `problem_c_2_2_a` supplies
+the construction requested earlier at `p282_l59`; the Chapter 5 ledger
+and its original issues are unchanged.
+
+Five original readings have linked obstructions and corrections.
+Strict increase gives uniqueness but not every finite slope (`p591_l23`).
+An open endpoint may enter the double dual (`p592_l11`). Problem 3(c)
+needs a derivative mark on the dual, and 3(d) needs the nonzero curvature
+condition from (c) and a cube rather than a square in the last denominator.
+No other proof step is deferred for Appendix C.
+
+**Appendix D.** Reviewed PDF 593:1–597:83, including Problems 1,
+2(a,b), 3(a–c), 4, 5, 6(a–d) and 7(a–e). The inline hints, both
+requested geometric descriptions and the inverse-square, harmonic
+and factorial applications are included. The strict error fractions
+come from comparing consecutive truncations, not from assuming the
+formal series converges.
+
+Eleven original readings have linked obstructions and corrections:
+the missing recursion sum, inclusion of B₀ in sign alternation, the
+first zeta sign, unrestricted Taylor translation, the inverse
+operator index, fixed unit endpoints in the series, the extra power-sum
+constant, the harmonic correction sign, the half-log and omitted-term
+signs for the factorial and the unmatched trapezoid endpoint. No
+independent proof step is deferred for Appendix D.
+
+**Appendix E.** Reviewed PDF 598:1–605:38, including Example 4,
+Problem 1 by finite increments, §E.4.1, Problem 2(a–c) and (E.1–10).
+The pass distinguishes the heuristic delta density from the derivative
+of the step on tests. It includes the compact-interval representation
+of continuous linear functionals, mechanical and probability moments,
+their determinacy on a compact interval, and the final bidual comparison.
+
+Seven original readings remain open with linked obstructions and
+corrections: the missing initial value of the potential, the negative
+half of the string, right node versus tag, the singleton pulse, pointwise
+rather than almost-everywhere identification and the two omitted minus
+signs in derivative calculations. No independent proof step is deferred
+for Appendix E.
+
+**Appendix F.** Reviewed PDF 606:1–614:37, including the review links,
+(F.1)–(F.15) and both primed estimates, Definition 1, Example 1 and
+Problems 1, 2(a,b), 3, 4(a,b), 5 and 6(a,b), including both dimension
+questions. The proof of (F.9) constructs one branch by frozen-slope
+contractions, not by the Chapter 8 theorem. There is no separate hint list.
+
+Six original readings have separate obstructions and corrected results:
+`p607_l44` (iterate index), `p609_l08` (existence without a starting
+point on the empty carrier), `p610_l04` (polynomial degree), `problem_f_3`
+(time regularity), `p611_l52` (open versus closed section) and `p613_l58`
+(strict comparison at zero slope). No independent proof step is deferred
+for this appendix.
+
+## End of the source pass
+
+The totals above reconcile the eight chapters, both examination units and
+six appendices in [SOURCE.md](SOURCE.md). The book imports all 253 modules,
+including the nine in Appendix F. Of 333 exclusion records, 329 cover
+exposition and review links within PDF 22–614, including 27 in F. The
+other four identify the front matter (1–21), references (615–618),
+subject index (619–628) and name index (629–630).
+
+Of the 348 open originals, 217 have both a linked obstruction and a
+correction. Five have an obstruction only (`p267_l04`, `exercise_5_7_1_a`,
+`exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
+correction only (`example_8_7_8`). These links do not establish every
+clause of the originals, especially the remaining integration constructions.
+
+The other 125 records concern proofs, missing model assumptions or
+interpretations: Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 8, 3, 89, 2
+and 22 respectively. Three have later constructions without changing the
+original IDs or issue records: `problem_c_2_2_a` supplies `p282_l59`;
+`p614_l35_patch` completes independent equations locally for
+`exercise_8_6_4_c` (the given rows come last); `p614_l36` supplies the
+ambient cube charts of `p540_l33`. This leaves 122 records in that
+group without such a follow-up, not 122 distinct theorems. The
+full-row-rank argument does not choose a prescribed coordinate minor,
+straighten a deficient constant rank, or settle the converse chart
+problems. The jet computation does not resolve the relative endpoint
+Taylor problem in §5.3.
+
+See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
+and [representation](REPRESENTATION.md) for the individual source spans and
+remaining obligations. **Lean was not run and the proofs remain unverified.**

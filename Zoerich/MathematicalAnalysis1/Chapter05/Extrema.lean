@@ -1,0 +1,222 @@
+import Zoerich.MathematicalAnalysis1.Chapter05.Mean
+import Mathlib.Analysis.Calculus.DerivativeTest
+import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.Convex.SpecificFunctions.Pow
+
+namespace Zoerich.MathematicalAnalysis1.Chapter05
+noncomputable section
+open Real Set Topology Filter
+variable {a b c x p q : ℝ} {f : ℝ → ℝ}
+
+-- 255:26-256:13 proposition DerivativeSignChart | Both strict implications, weak equivalences and constancy criterion on an open interval.
+theorem proposition_5_4_1 (h : DifferentiableOn ℝ f (Ioo a b)) :
+    ((∀ x ∈ Ioo a b, 0 < deriv f x) → StrictMonoOn f (Ioo a b)) ∧
+    ((∀ x ∈ Ioo a b, deriv f x < 0) → StrictAntiOn f (Ioo a b)) ∧
+    (MonotoneOn f (Ioo a b) ↔ ∀ x ∈ Ioo a b, 0 ≤ deriv f x) ∧
+    (AntitoneOn f (Ioo a b) ↔ ∀ x ∈ Ioo a b, deriv f x ≤ 0) ∧
+    ((∀ x ∈ Ioo a b, deriv f x = 0) ↔ ∀ x ∈ Ioo a b, ∀ y ∈ Ioo a b, f x = f y) := by
+  have k := corollary_5_3_1 (convex_Ioo a b) h.continuousOn (by simpa using h)
+  rw [isOpen_Ioo.interior_eq] at k
+  have m : MonotoneOn f (Ioo a b) ↔ ∀ x ∈ Ioo a b, 0 ≤ deriv f x :=
+    ⟨fun u x hx => by rw [← derivWithin_of_isOpen isOpen_Ioo hx]; exact u.derivWithin_nonneg,k.1⟩
+  have n : AntitoneOn f (Ioo a b) ↔ ∀ x ∈ Ioo a b, deriv f x ≤ 0 :=
+    ⟨fun u x hx => by rw [← derivWithin_of_isOpen isOpen_Ioo hx]; exact u.derivWithin_nonpos,k.2.2.1⟩
+  refine ⟨k.2.1,k.2.2.2,m,n,?_⟩
+  constructor
+  · intro e x hx y hy
+    have l := m.mpr fun t ht => (e t ht).ge
+    have r := n.mpr fun t ht => (e t ht).le
+    rcases le_total x y with u|u
+    · exact le_antisymm (l hx hy u) (r hx hy u)
+    exact le_antisymm (r hy hx u) (l hy hx u)
+  intro e x hx
+  exact le_antisymm (n.mp (fun i hi j hj _ => (e i hi j hj).ge) x hx)
+    (m.mp (fun i hi j hj _ => (e i hi j hj).le) x hx)
+
+-- 256:14-17 example CubicChart | The cubic increases on both exterior rays and decreases between the turning points.
+theorem example_5_4_1 : let g := fun x : ℝ => x^3-3*x+2
+    StrictMonoOn g (Iio (-1)) ∧ StrictAntiOn g (Ioo (-1) 1) ∧ StrictMonoOn g (Ioi 1) := by
+  intro g
+  have h (t : ℝ) : deriv g t = 3*t^2-3 := by
+    unfold g; simp [deriv_sub,deriv_const_mul,deriv_pow]
+  have k : Continuous g := by unfold g; fun_prop
+  refine ⟨strictMonoOn_of_deriv_pos (convex_Iio _) k.continuousOn ?_,
+    strictAntiOn_of_deriv_neg (convex_Ioo _ _) k.continuousOn ?_,
+    strictMonoOn_of_deriv_pos (convex_Ioi _) k.continuousOn ?_⟩ <;>
+    intro t ht <;> simp at ht <;> rw [h] <;> nlinarith
+
+-- 256:21-25 proposition CriticalPoint | A local extremum is singular or stationary.
+theorem proposition_5_4_2 (h : IsLocalExtr f x) :
+    ¬ DifferentiableAt ℝ f x ∨ HasDerivAt f 0 x :=
+  or_iff_not_imp_left.mpr fun k => by rw [← h.deriv_eq_zero]; exact (not_not.mp k).hasDerivAt
+
+lemma increasingNotExtreme (u : StrictMono f) (a : ℝ) : ¬ IsLocalExtr f a := by
+  rintro (h|h)
+  · obtain ⟨t,k,p⟩ := (h.filter_mono (nhdsWithin_le_nhds (s := Iio a)) |>.and self_mem_nhdsWithin).exists
+    exact (u p).not_ge k
+  obtain ⟨t,k,p⟩ := (h.filter_mono (nhdsWithin_le_nhds (s := Ioi a)) |>.and self_mem_nhdsWithin).exists
+  exact (u p).not_ge k
+
+-- 255:59-256:27 counterexample CubicStationary | Strictly increasing cube has stationary zero and no extremum.
+theorem example_5_4_2 : StrictMono (fun x : ℝ => x^3) ∧ HasDerivAt (fun x : ℝ => x^3) 0 0 ∧
+    ¬ IsLocalExtr (fun x : ℝ => x^3) 0 := by
+  have h := (by decide : Odd 3).strictMono_pow (α := ℝ)
+  exact ⟨h,by simpa using hasDerivAt_pow 3 (0:ℝ),increasingNotExtreme h _⟩
+
+-- 256:28-36 open example example_5_4_3 | Both displayed branches exclude zero. Without an assigned value the bend is not a member and the pointwise question is undefined.
+-- 256:28-36 counterexample MissingBendValue | Assigning one instead gives a strict maximum.
+theorem example_5_4_3_obstruction :
+    ∀ᶠ z in 𝓝[≠] (0:ℝ), (if z = 0 then 1 else if 0 < z then z else 2*z) < 1 := by
+  filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (by norm_num : (0:ℝ)<1))]
+    with z (hz : z ≠ 0) (h : z < 1)
+  split_ifs <;> grind
+
+-- 256:28-36 correction IncreasingCorner | Zero completion gives incompatible slopes and no extremum.
+theorem example_5_4_3_corrected : let g := fun z : ℝ => if 0 < z then z else 2*z
+    ¬ DifferentiableAt ℝ g 0 ∧ ¬ IsLocalExtr g 0 := by
+  intro g
+  have h : StrictMono g := by intro x y k; unfold g; split_ifs <;> linarith
+  refine ⟨fun k => ?_,increasingNotExtreme h 0⟩
+  apply not_differentiableAt_abs_zero
+  have e : (abs : ℝ → ℝ) = fun z => 3*z-2*g z := by
+    ext z; unfold g; split_ifs with q
+    · rw [abs_of_pos q]; ring
+    rw [abs_of_nonpos (le_of_not_gt q)]; ring
+  rw [e]; fun_prop
+
+-- 256:37-257:7 example SquareEndpoint | The maximum on [−2,1] is four at the left endpoint.
+theorem example_5_4_4 : IsGreatest ((fun x : ℝ => x^2) '' Icc (-2) 1) 4 := by
+  refine ⟨⟨-2,by norm_num,by norm_num⟩,?_⟩
+  rintro _ ⟨x,⟨l,r⟩,rfl⟩; nlinarith
+
+lemma oneSide (h : ContinuousAt f c) (l : a < c) (r : c < b)
+    (d : ∀ x ∈ Ioo a b, x ≠ c → DifferentiableAt ℝ f x)
+    {x : ℝ} (hx : x ∈ Ioo a b) (ne : x ≠ c) :
+    ∃ t ∈ uIoo c x, f x - f c = deriv f t*(x-c) := by
+  have k : ContinuousOn f (Icc a b ∩ Ioo a b) := by
+    intro z hz
+    by_cases e : z = c
+    · subst z; exact h.continuousWithinAt
+    exact (d z hz.2 e).continuousAt.continuousWithinAt
+  rcases ne.lt_or_gt with p|p
+  · rw [uIoo_of_ge p.le]
+    obtain ⟨t,i,j⟩ := theorem_5_3_1 p (k.mono (by intro y hy; constructor <;> constructor <;>
+      linarith [hx.1,hy.1,hy.2])) (fun y hy => (d y ⟨hx.1.trans hy.1,hy.2.trans r⟩ hy.2.ne).differentiableWithinAt)
+    exact ⟨t,i,by linear_combination -j⟩
+  rw [uIoo_of_le p.le]
+  exact theorem_5_3_1 p (k.mono (by intro y hy; constructor <;> constructor <;>
+    linarith [hx.2,hy.1,hy.2])) (fun y hy => (d y ⟨l.trans hy.1,hy.2.trans hx.2⟩ hy.1.ne').differentiableWithinAt)
+
+-- 257:11-258:11 proposition FirstSignTest | All four sign patterns (a–d) via the signed difference on the two punctured sides.
+theorem proposition_5_4_3 (h : ContinuousAt f c) (l : a < c) (r : c < b)
+    (d : ∀ x ∈ Ioo a b, x ≠ c → DifferentiableAt ℝ f x)
+    (P Q : Prop) [Decidable P] [Decidable Q]
+    (hL : ∀ t ∈ Ioo a c, if P then 0 < deriv f t else deriv f t < 0)
+    (hR : ∀ t ∈ Ioo c b, if Q then 0 < deriv f t else deriv f t < 0) :
+    (∀ x ∈ Ioo a c, if P then f x < f c else f c < f x) ∧
+    (∀ x ∈ Ioo c b, if Q then f c < f x else f x < f c) := by
+  constructor
+  · intro x hx
+    obtain ⟨t,ht,e⟩ := oneSide h l r d ⟨hx.1,hx.2.trans r⟩ hx.2.ne
+    rw [uIoo_of_ge hx.2.le] at ht
+    have k := hL t ⟨hx.1.trans ht.1,ht.2⟩
+    split_ifs at * <;> nlinarith [hx.2]
+  intro x hx
+  obtain ⟨t,ht,e⟩ := oneSide h l r d ⟨l.trans hx.1,hx.2⟩ hx.1.ne'
+  rw [uIoo_of_le hx.1.le] at ht
+  have k := hR t ⟨ht.1,ht.2.trans hx.2⟩
+  split_ifs at * <;> nlinarith [hx.1]
+
+-- 257:29-43 example OscillatingMinimum | The quadratic envelope forces a strict minimum; the derivative away from zero has an oscillating cosine term.
+theorem example_5_4_5 (x : ℝ) (hx : x ≠ 0) : 0 < 2*x^2+ripple x ∧
+    HasDerivAt (fun t => 2*t^2+ripple t) (4*x+2*x*sin x⁻¹-cos x⁻¹) x := by
+  refine ⟨by nlinarith [(abs_le.mp (figure_5_5 x)).1,sq_pos_of_ne_zero hx],?_⟩
+  convert ((hasDerivAt_pow 2 x).const_mul 2).add (exercise_5_2_2_b x) using 1
+  simp [hx]; ring
+
+-- 257:36-43 open claim p257_l36 | Exhibit sequences on each side where the derivative takes both signs arbitrarily close to the strict minimum.
+-- 258:12-41 open proposition proposition_5_4_4 | Derive the first nonzero derivative test using pointwise Peano: odd order gives neither extremum; even order gives strict minimum for positive coefficient and strict maximum for negative.
+-- 258:42-259:15 figure OpticalTravelTime | Fig. 5.10: two straight segments on opposite sides of the interface with speeds c₁,c₂.
+def figure_5_10 (a h k u v t : ℝ) := √(h^2+t^2)/u + √(k^2+(a-t)^2)/v
+
+-- 259:16-42 example SnellStationarity | A least-time interface point equates the two signed sines divided by their propagation speeds.
+theorem example_5_4_6 {h k u v : ℝ} (hh : 0 < h) (hk : 0 < k) (hu : 0 < u) (hv : 0 < v)
+    (m : IsMinOn (figure_5_10 a h k u v) univ x) :
+    x / √(h^2+x^2) / u = (a-x) / √(k^2+(a-x)^2) / v := by
+  have z := hasDerivAt_id' x
+  have l := (((z.pow 2).const_add (h^2)).sqrt (by positivity)).div_const u
+  have r := ((((z.const_sub a).pow 2).const_add (k^2)).sqrt (by positivity)).div_const v
+  have e := (m.isLocalMin univ_mem).hasDerivAt_eq_zero (l.add r)
+  norm_num at e
+  field_simp at e ⊢
+  linarith
+
+-- 259:36-42 open claim p259_l36 | Existence and uniqueness of the absolute minimum require coercivity and strict convexity, not just stationarity. Ratio form needs a nonzero second sine.
+-- 259:43-61 example PositiveBernoulli | Tangent comparison is strict off one for positive exponents other than one.
+theorem example_5_4_7 (hx : 0 < x) (hn : x ≠ 1) :
+    (0 < p → p < 1 → x^p-p*x+p-1 < 0) ∧ (1 < p → 0 < x^p-p*x+p-1) := by
+  have e : -1 ≤ x-1 := by linarith
+  have k := sub_ne_zero.mpr hn
+  constructor
+  · intro l r
+    have z := rpow_one_add_lt_one_add_mul_self e k l r
+    rw [show 1+(x-1) = x by ring] at z; nlinarith
+  intro l
+  have z := one_add_mul_self_lt_rpow_one_add e k l
+  rw [show 1+(x-1) = x by ring] at z; nlinarith
+
+-- 259:43-61 claim NegativeBernoulli | Strict lower tangent inequality for negative exponent on positive inputs other than one.
+theorem p259_l46 (hx : 0 < x) (hn : x ≠ 1) (hp : p < 0) : 0 < x^p-p*x+p-1 := by
+  have k := mul_lt_mul_of_neg_left (log_lt_sub_one_of_pos hx hn) hp
+  rw [rpow_def_of_pos hx]
+  linarith [add_one_le_exp (log x * p)]
+-- 260:7-35 claim WeightedYoung | (5.86) Positive conjugate weights.
+theorem p260_l07 (ha : 0 < a) (hb : 0 < b) (h : p.HolderConjugate q) :
+    a^(1/p)*b^(1/q) ≤ 1/p*a+1/q*b :=
+  geom_mean_le_arith_mean2_weighted (by have := h.pos; positivity)
+    (by have := h.symm.pos; positivity) ha.le hb.le h.one_div_add_one_div
+
+-- 260:7-35 open claim p260_l08 | Prove reverse (5.87) for p<1, p≠0 and characterize equality as a=b in both directions.
+-- 260:36-261:16 claim FiniteHolder | (5.88) Nonnegative vectors including zero norms.
+theorem p260_l36 {n : ℕ} (X Y : Fin n → ℝ) (hx : ∀ i, 0 ≤ X i) (hy : ∀ i, 0 ≤ Y i)
+    (h : p.HolderConjugate q) :
+    ∑ i, X i*Y i ≤ (∑ i, X i^p)^(1/p)*(∑ i, Y i^q)^(1/q) :=
+  inner_le_Lp_mul_Lq_of_nonneg Finset.univ X Y h (fun i _ => hx i) (fun i _ => hy i)
+
+-- 260:36-261:16 open claim p260_l37 | Reverse Hölder requires positivity for whichever vector has negative exponent (also y for 0<p<1). Prove proportionality of power vectors in equality cases including zero vectors.
+-- 261:17-119 claim FiniteMinkowski | (5.90) Includes the n=3,p=2 triangle inequality for nonnegative coordinates.
+theorem p261_l17 {n : ℕ} (X Y : Fin n → ℝ) (hx : ∀ i, 0 ≤ X i) (hy : ∀ i, 0 ≤ Y i)
+    (h : 1 < p) : (∑ i, (X i+Y i)^p)^(1/p) ≤ (∑ i, X i^p)^(1/p)+(∑ i, Y i^p)^(1/p) :=
+  Lp_add_le_of_nonneg Finset.univ X Y h.le (fun i _ => hx i) (fun i _ => hy i)
+
+-- 261:17-119 open claim p261_l18 | Reverse Minkowski (5.91) for p<1 excluding zero, positive entries for negative p, and exact collinearity conditions for equality remain.
+-- 262:5-11 example SineExtrema | At cosine zeros the value must be ±1, giving the corresponding global extremum.
+theorem example_5_4_8 (h : cos x = 0) :
+    (sin x = 1 ∧ IsLocalMax sin x) ∨ (sin x = -1 ∧ IsLocalMin sin x) := by
+  have e := sin_sq_add_cos_sq x
+  rw [h] at e
+  rcases mul_eq_zero.mp (show (sin x-1)*(sin x- -1) = 0 by nlinarith) with k|k <;>
+    replace k := sub_eq_zero.mp k
+  · exact .inl ⟨k,.of_forall fun t => k.symm ▸ sin_le_one t⟩
+  exact .inr ⟨k,.of_forall fun t => k.symm ▸ neg_one_le_sin t⟩
+
+abbrev DerivativeSignChart := @proposition_5_4_1
+abbrev CubicChart := @example_5_4_1
+abbrev CriticalPoint := @proposition_5_4_2
+abbrev CubicStationary := @example_5_4_2
+abbrev MissingBendValue := @example_5_4_3_obstruction
+abbrev IncreasingCorner := @example_5_4_3_corrected
+abbrev SquareEndpoint := @example_5_4_4
+abbrev FirstSignTest := @proposition_5_4_3
+abbrev OscillatingMinimum := @example_5_4_5
+abbrev OpticalTravelTime := @figure_5_10
+abbrev SnellStationarity := @example_5_4_6
+abbrev PositiveBernoulli := @example_5_4_7
+abbrev NegativeBernoulli := @p259_l46
+abbrev WeightedYoung := @p260_l07
+abbrev FiniteHolder := @p260_l36
+abbrev FiniteMinkowski := @p261_l17
+abbrev SineExtrema := @example_5_4_8
+
+end
+end Zoerich.MathematicalAnalysis1.Chapter05

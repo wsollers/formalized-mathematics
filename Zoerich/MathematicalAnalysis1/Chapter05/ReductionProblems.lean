@@ -1,0 +1,274 @@
+import Zoerich.MathematicalAnalysis1.Chapter05.AlgebraicPrimitives
+import Zoerich.MathematicalAnalysis1.Chapter04.Alternants
+
+namespace Zoerich.MathematicalAnalysis1.Chapter05
+noncomputable section
+open Real Set Polynomial
+variable {x y t a b c d k u v A B C D : ℝ}
+
+-- 345:60-346:26 open exercise exercise_5_7_1_a | (5.191) Existence of the proper Ostrogradskii split needs a general polynomial construction. The remainder need not be transcendental if p=0.
+-- 346:9-26 counterexample NoResidualLogarithm | The proper fraction 1/x² is already a rational derivative with zero residual numerator.
+theorem exercise_5_7_1_a_obstruction (hx : x ≠ 0) :
+    HasDerivAt (fun t => -1/t) (1/x^2) x ∧ HasDerivAt (fun _ : ℝ => (0:ℝ)) (0/x) x := by
+  simpa using And.intro ((p336_l04 (a := 0) (x := x) (by simpa) 0).2)
+    (hasDerivAt_const x (0:ℝ))
+
+-- 346:27-38 exercise DenominatorCancellation | Given Q₁ ∣ qQ₁′ (root multiplicities), cancellation gives the denominator qQ₁.
+theorem exercise_5_7_1_b (h : c ≠ 0) (k : d ≠ 0) (e : c*v = d*u) (p : ℝ) :
+    (a*c-b*u)/c^2+p/d = (a*d-b*v+p*c)/(d*c) := by
+  field_simp; nlinarith [congrArg (fun z => b*z) e]
+
+-- 346:27-38 claim DerivativeDivisor | With Q₁ = gcd(Q,Q′) and q = Q/Q₁, differentiate Q = Q₁q and subtract the part divisible by Q₁. This includes constant Q₁.
+theorem p346_l37 {K : Type*} [Field K] [CharZero K] [DecidableEq K] (Q : K[X]) (h : Q ≠ 0) :
+    let D := EuclideanDomain.gcd Q Q.derivative
+    D ∣ (Q/D)*D.derivative := by
+  let D := EuclideanDomain.gcd Q Q.derivative
+  have k : D*(Q/D) = Q := (exercise_5_3_12_c Q h).1
+  have a : D ∣ Q.derivative := EuclideanDomain.gcd_dvd_right _ _
+  have e := congrArg Polynomial.derivative k
+  rw [derivative_mul] at e
+  change D ∣ (Q/D)*D.derivative
+  rw [mul_comm,show D.derivative*(Q/D) = Q.derivative-D*(Q/D).derivative by
+    rw [← e,add_sub_cancel_right]]
+  exact dvd_sub a (dvd_mul_right _ _)
+
+-- 346:39-42 open exercise exercise_5_7_1_c | The gcd construction gives q and Q₁ without roots. Still need solvability of the cleared linear equations for the two degree-bounded numerators.
+-- 346:43-46 exercise OstrogradskiiExample | Rational part 1/(x+1)−1/(x+1)²+(x−1)/(2(x²+1)); the remaining simple-pole terms use the corrected Example 17.
+theorem exercise_5_7_1_d (h : x ≠ -1) :
+    HasDerivAt (fun t => 1/(t+1)-1/(t+1)^2+(t-1)/(2*(t^2+1)))
+      (numerator17 x/denominator17 x-(1/(x+1)+(x-1/2)/(x^2+1))) x := by
+  have d := hasDerivAt_id' x
+  have r : x+1 ≠ 0 := by linarith
+  have o := hasDerivAt_const x (1:ℝ)
+  convert ((o.div (d.add_const 1) r).sub (o.div ((d.add_const 1).pow 2)
+    (pow_ne_zero 2 r))).add ((d.sub_const 1).div (((d.pow 2).add_const 1).const_mul 2)
+    (by positivity)) using 1
+  rw [(example_5_5_17_corrected x h).2]; norm_num; field_simp; ring
+
+-- 346:47-54 exercise EvenNumeratorExtraction | Even/odd grouping P=A+uB, Q=C+uD, where A,…,D depend only on u² and v. Symmetrize away from both poles.
+theorem exercise_5_7_2_a (p : C+u*D ≠ 0) (q : C-u*D ≠ 0)
+    (h : (A-u*B)/(C-u*D) = (A+u*B)/(C+u*D)) :
+    (A+u*B)/(C+u*D) = (A*C-u^2*B*D)/(C^2-u^2*D^2) := by
+  rw [show C^2-u^2*D^2 = (C+u*D)*(C-u*D) by ring]
+  field_simp at h ⊢; linarith
+
+-- 346:55-56 exercise OddNumeratorExtraction | Odd dependence extracts one u; at u=cos x it supplies exactly d(sin x).
+theorem exercise_5_7_2_b (p : C+u*D ≠ 0) (q : C-u*D ≠ 0)
+    (h : (A-u*B)/(C-u*D) = -(A+u*B)/(C+u*D)) :
+    (A+u*B)/(C+u*D) = u*((B*C-A*D)/(C^2-u^2*D^2)) := by
+  rw [show C^2-u^2*D^2 = (C+u*D)*(C-u*D) by ring]
+  field_simp at h ⊢; linarith
+
+-- 346:57-59 exercise SimultaneousSign | In the chart v≠0 use u/v as a fixed parameter and apply even extraction in v. On the circle u/v=cot x.
+theorem exercise_5_7_2_c (R : ℝ → ℝ → ℝ) (e : ∀ u v, R (-u) (-v) = R u v) (u v : ℝ)
+    (p : v ≠ 0) :
+    R ((u/v)*v) v = R u v ∧ ∀ z w, R (z*(-w)) (-w) = R (z*w) w := by
+  rw [div_mul_cancel₀ _ p]; exact ⟨rfl,fun z w => by rw [mul_neg,e]⟩
+
+-- 346:54-59 open claim p346_l54 | Lift the even/odd scalar identities to a rational-function representation on maximal charts, clearing removable denominator factors at reflected poles.
+-- 346:60-347:12 open exercise exercise_5_7_3_a | Second Euler substitution repeats x₂ and requires a nonnegative ratio; on a bounded real branch of a downward-opening quadratic this ratio is negative.
+-- 347:9-12 counterexample WrongRootRatio | For 1−x² at x=0 the radicand is positive but the root ratio is −1.
+theorem exercise_5_7_3_a_obstruction : 1-(-1:ℝ)^2 = 0 ∧ 1-(1:ℝ)^2 = 0 ∧
+    0 < 1-(0:ℝ)^2 ∧ ((0:ℝ)-(-1))/(0-1) < 0 := by norm_num
+
+-- 347:4-12 correction EulerInversion | For s=±√a use t=y+sx. For roots r and w take t²=ε(x−r)/(x−w) on its real chart, ε=±1.
+theorem exercise_5_7_3_a_corrected (s b c x y t : ℝ) (h : y^2=s^2*x^2+b*x+c)
+    (e : t=y+s*x) (p : b+2*s*t ≠ 0) :
+    x=(t^2-c)/(b+2*s*t) ∧ y=t-s*x ∧
+    ∀ r w ε v : ℝ, x-w ≠ 0 → v^2 ≠ ε → v^2=ε*(x-r)/(x-w) →
+      x=(v^2*w-ε*r)/(v^2-ε) := by
+  refine ⟨?_,by linarith,?_⟩
+  · rw [eq_div_iff p,e]; nlinarith
+  intro r w ε v l m z
+  rw [eq_div_iff l] at z; rw [eq_div_iff (sub_ne_zero.mpr m)]; nlinarith
+
+-- 347:13-16 exercise SecantParametrization | At a real root take Y=0; at a nonzero intercept the same formula gives the intercept version of Euler substitution.
+abbrev exercise_5_7_3_b := @p343_l97
+
+-- 347:17-23 definition UnicursalChart | Rational parametrization of the selected real branch, not merely containment of an image in the curve.
+def p347_l17 (P : ℝ → ℝ → ℝ) (S : Set (ℝ × ℝ)) :=
+  ∃ A B C D : ℝ[X], ∃ T : Set ℝ, (∀ t ∈ T, B.eval t ≠ 0 ∧ D.eval t ≠ 0) ∧
+    S = (fun t => (A.eval t/B.eval t,C.eval t/D.eval t)) '' T ∧
+    ∀ z ∈ S, P z.1 z.2 = 0
+
+-- 347:17-23 exercise RationalParametricRate | The transformed integrand is R(A/B,C/D) times this rational Jacobian by the chain rule.
+theorem exercise_5_7_3_c (A B : ℝ[X]) (p : B.eval t ≠ 0) :
+    HasDerivAt (fun z => A.eval z/B.eval z)
+      (((derivative A).eval t*B.eval t-A.eval t*(derivative B).eval t)/B.eval t^2) t :=
+  (A.hasDerivAt t).div (B.hasDerivAt t) p
+
+-- 347:19-23 open claim p347_l19 | For a general rational R show that substitution of two rational coordinate functions and multiplication by the Jacobian is representable by one polynomial quotient off the poles.
+-- 347:24-42 open exercise exercise_5_7_3_d | Rationalize the denominator, split off the rational part, and reduce the radical denominator to polynomial, linear pole and irreducible quadratic pole families; the last displayed constant need not equal a.
+-- 347:43-52 exercise BinomialReduction | (5.194) t=x^n with q=(m+1)/n−1, on the positive branch. n=0 already has constant binomial factor.
+theorem exercise_5_7_4_a (m n p : ℚ) (a b : ℝ) (hx : 0 < x) (h : n ≠ 0) :
+    let q : ℚ := (m+1)/n-1
+    x^(m:ℝ)*(a+b*x^(n:ℝ))^(p:ℝ) =
+    ((a+b*x^(n:ℝ))^(p:ℝ)*(x^(n:ℝ))^(q:ℝ)/n)*(n*x^((n:ℝ)-1)) := by
+  dsimp
+  have l : (n:ℝ) ≠ 0 := by exact_mod_cast h
+  rw [← rpow_mul hx.le]; push_cast
+  have e : x^((n:ℝ)*(((m:ℝ)+1)/n-1))*x^((n:ℝ)-1) = x^(m:ℝ) := by
+    rw [← rpow_add hx]; congr 1; field_simp; ring
+  field_simp; linear_combination -(a+b*x^(n:ℝ))^(p:ℝ)*e
+
+-- 347:53-56 open exercise exercise_5_7_4_b | Chebyshev sufficiency: clear rational exponents by roots of t, a+bt or (a+bt)/t respectively when p, q or p+q is integral; necessity requires nondegenerate data.
+-- 347:53-56 counterexample DegenerateBinomial | For a=1,b=0,p=q=1/3 none of the three numbers is integral but the primitive is a power.
+theorem exercise_5_7_4_b_obstruction (hx : 0 < x) :
+    (∀ n : ℤ, (n:ℝ) ≠ 1/3 ∧ (n:ℝ) ≠ 2/3) ∧
+    HasDerivAt (fun t : ℝ => t^((1/3:ℝ)+1)/((1/3:ℝ)+1))
+      ((1+0*x)^(1/3:ℝ)*x^(1/3:ℝ)) x := by
+  constructor
+  · intro n
+    rcases le_or_gt n 0 with h|h
+    · have z : (n:ℝ) ≤ 0 := by exact_mod_cast h
+      constructor <;> linarith
+    have z : (1:ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
+    constructor <;> linarith
+  simpa using p330_l05 (a := 1/3) hx (by norm_num)
+
+-- 347:57-60 exercise CubicReduction | Odd-degree existence from Chapter 4, followed by the exact quartic identity for x=x₀+t².
+theorem exercise_5_7_5_a (P : ℝ[X]) (hp : P.natDegree = 3) :
+    (∃ r : ℝ, P.IsRoot r) ∧
+    ∀ a b c d r t : ℝ, a*r^3+b*r^2+c*r+d=0 →
+    a*(r+t^2)^3+b*(r+t^2)^2+c*(r+t^2)+d =
+      t^2*(a*t^4+(3*a*r+b)*t^2+(3*a*r^2+2*b*r+c)) := by
+  refine ⟨Chapter04.exercise_4_2_11_a (P := P) (by rw [hp]; decide),?_⟩
+  intro a b c d r t h; linear_combination h
+
+-- 347:61-65 exercise PullOutSquare | Cubic chart t≥0; reflect x−r if using the lower branch. Quartic input requires no substitution.
+theorem exercise_5_7_5_b (R : ℝ → ℝ → ℝ) (r t q : ℝ) (h : 0 ≤ t) :
+    R (r+t^2) (√(t^2*q)) = R (r+t^2) (t*√q) := by rw [sqrt_mul (sq_nonneg t),sqrt_sq h]
+
+-- 348:4-9 open exercise exercise_5_7_5_c | A generic quartic after fractional-linear substitution has denominator of fourth, not second, degree. Simultaneous removal of odd terms still needs separate degeneracy analysis.
+-- 348:4-9 counterexample QuarticPole | After x=t/(t+1), clearing the denominator of x⁴+1 leaves a numerator nonzero at −1, ruling out a denominator square.
+theorem exercise_5_7_5_c_obstruction (P : ℝ → ℝ) :
+    ¬ ∀ t : ℝ, t^4+(t+1)^4 = P t*(t+1)^2 := by intro h; simpa using h (-1)
+
+-- 348:4-9 correction QuarticDenominator | Multiply the two transformed quadratic numerators over the fourth power.
+theorem exercise_5_7_5_c_corrected (p q r s z w : ℝ) (h : w ≠ 0) :
+    ((z/w)^2+p*(z/w)+q)*((z/w)^2+r*(z/w)+s) =
+    ((z^2+p*z*w+q*w^2)*(z^2+r*z*w+s*w^2))/w^4 := by field_simp; ring
+
+-- 348:10-22 open exercise exercise_5_7_5_d | Produce a nondegenerate real Möbius chart with even factored quartic under the radical, separating repeated roots and zero constant terms.
+-- 348:23-26 exercise RadicalConjugation | After grouping even and odd powers of √y, multiply by the conjugate, off the conjugate poles.
+theorem exercise_5_7_5_e (p : 0 < y) (q : C^2-y*D^2 ≠ 0) :
+    (A+√y*B)/(C+√y*D) = (A*C-y*B*D)/(C^2-y*D^2)+
+      (y*(B*C-A*D)/(C^2-y*D^2))/√y := by
+  have e : (C+√y*D)*(C-√y*D) = C^2-y*D^2 := by
+    rw [← sq_sub_sq,mul_pow,sq_sqrt p.le]
+  have k := left_ne_zero_of_mul (show (C+√y*D)*(C-√y*D) ≠ 0 by rwa [e])
+  have u := sqrt_pos.mpr p
+  field_simp; ring_nf; rw [sq_sqrt p.le]; ring
+
+-- 348:27-28 exercise EvenOddSplit | Addition, reflection and scalar multiplication preserve rationality.
+theorem exercise_5_7_5_f (R : ℝ → ℝ) :
+    let E := fun x => (R x+R (-x))/2
+    let O := fun x => (R x-R (-x))/2
+    Function.Even E ∧ Function.Odd O ∧ ∀ x, R x = E x+O x := by
+  dsimp; refine ⟨fun x => ?_,fun x => ?_,fun x => ?_⟩ <;> simp only [neg_neg] <;> ring
+
+-- 348:29-30 exercise RationalParity | Paired extraction after multiplication by the conjugate, before cancellation of removable factors.
+theorem exercise_5_7_5_g (p : C+u*D ≠ 0) (q : C-u*D ≠ 0) :
+    (A+u*B)/(C+u*D) = (A*C-u^2*B*D)/(C^2-u^2*D^2)+u*((B*C-A*D)/(C^2-u^2*D^2)) := by
+  rw [show C^2-u^2*D^2 = (C+u*D)*(C-u*D) by ring]; field_simp; ring
+
+-- 348:31-36 exercise RadicalParity | Apply the parity split to the remaining rational numerator of 1/√y.
+theorem exercise_5_7_5_h (p : C+x*D ≠ 0) (q : C-x*D ≠ 0) (r y : ℝ) :
+    r+((A+x*B)/(C+x*D))/√y =
+    r+((A*C-x^2*B*D)/(C^2-x^2*D^2))/√y+((B*C-A*D)/(C^2-x^2*D^2))/√y*x := by
+  rw [exercise_5_7_5_g p q]; ring
+
+-- 348:23-36 open claim p348_l23 | Construct even and odd polynomial groups for the rational numerator and denominator in (e–h), then prove rationality of both square-variable coefficients after cancellation.
+-- 348:37-46 open exercise exercise_5_7_5_i | The odd part uses t² as variable and a quadratic radical. Complete the reduction modulo elementary terms, including A normalization to ±1.
+-- 348:47-65 open exercise exercise_5_7_5_j | The four real changes of variable as written fail for m₁<0; need sign-dependent charts, permitted intervals and 0<k<1.
+-- 348:47-65 counterexample NegativeLeadingParameter | m₁=−2,m₂=−1 satisfy the size condition, but √m₁ has no real value.
+theorem exercise_5_7_5_j_obstruction : |(-2:ℝ)| > |(-1:ℝ)| ∧ 0 < |(-1:ℝ)| ∧
+    ¬ ∃ z : ℝ, z^2 = -2 := by
+  refine ⟨by norm_num,by norm_num,?_⟩; rintro ⟨z,h⟩; nlinarith [sq_nonneg z]
+
+def ellipticPoly (k x : ℝ) := (1-x^2)*(1-k^2*x^2)
+
+theorem kernelRate (p : 0 < ellipticPoly k x) :
+    HasDerivAt (p345_l05 k) (x*(2*k^2*x^2-(1+k^2))/p345_l05 k x) x := by
+  have d := hasDerivAt_pow 2 x
+  convert ((d.const_sub 1).mul ((d.const_mul (k^2)).const_sub 1)).sqrt p.ne' using 1
+  unfold p345_l05; norm_num; ring
+
+-- 348:66-71 exercise EllipticPowerRecurrence | Differentiate x^(2n+1) times the radical; solve for degree 2n+4 when 0<k<1.
+theorem exercise_5_7_5_k_power (n : ℕ) (p : 0 < ellipticPoly k x) :
+    HasDerivAt (fun t => t^(2*n+1)*p345_l05 k t)
+      (x^(2*n)*((2*n+1:ℝ)-(2*n+2:ℝ)*(1+k^2)*x^2+(2*n+3:ℝ)*k^2*x^4)/p345_l05 k x) x := by
+  have e : 0 < p345_l05 k x := sqrt_pos.mpr p
+  have s : p345_l05 k x^2 = (1-x^2)*(1-k^2*x^2) := sq_sqrt p.le
+  convert (hasDerivAt_pow (2*n+1) x).mul (kernelRate p) using 1
+  simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_mul,Nat.cast_one,Nat.cast_ofNat,pow_succ x (2*n)]
+  field_simp; ring_nf; rw [s]; ring
+
+-- 348:72-77 exercise EllipticPoleRecurrence | Differentiate x√P/(x²−a)^m. The numerator at x²=a is −2maP, so nonbranch poles lower by one.
+theorem exercise_5_7_5_k_pole (m : ℕ) (p : 0 < ellipticPoly k x) (q : x^2-a ≠ 0) :
+    HasDerivAt (fun t => t*p345_l05 k t/(t^2-a)^m)
+      ((((ellipticPoly k x+x^2*(2*k^2*x^2-(1+k^2)))*(x^2-a)-2*m*x^2*ellipticPoly k x))/
+        ((x^2-a)^(m+1)*p345_l05 k x)) x := by
+  have e : 0 < p345_l05 k x := sqrt_pos.mpr p
+  have s : p345_l05 k x^2 = ellipticPoly k x := sq_sqrt p.le
+  convert ((hasDerivAt_id' x).mul (kernelRate p)).div
+    (((hasDerivAt_pow 2 x).sub_const a).pow m) (pow_ne_zero m q) using 1
+  cases m <;> simp only [Nat.cast_zero,Nat.cast_succ,Nat.add_sub_cancel,pow_zero,pow_succ] <;>
+    field_simp <;> ring_nf <;> rw [s] <;> ring
+
+-- 348:66-77 open claim p348_l66 | Finish the lowering for a=0,1,1/k² where the usual highest pole coefficient vanishes.
+-- 348:78-88 open exercise exercise_5_7_5_l | Full Legendre reduction needs a linear combination in general, not necessarily a single canonical integral; branch-point and conjugate poles remain.
+-- 348:89-93 exercise CubicLegendreChart | For x=√3 tan² φ−1, k²=(2+√3)/4, the transformed radical after clearing cos⁴ φ is the first-kind kernel at 2φ.
+theorem exercise_5_7_5_m (h : cos x ≠ 0) :
+    (1+(√3*tan x^2-1)^3)*cos x^4 =
+      3*√3*tan x^2*(1-((2+√3)/4)*sin (2*x)^2) := by
+  rw [sin_two_mul,tan_eq_sin_div_cos]
+  field_simp
+  ring_nf; norm_num [sq_sqrt]
+  linear_combination 3*√3*sin x^2*(sin x^2+cos x^2+1)*(sin_sq_add_cos_sq x)
+
+-- 348:94-100 exercise TrigonometricLegendreCharts | Respectively sin x=sin φ/√2 and cos(x/2)=cos(α/2) sin φ, with signs fixed on each branch.
+theorem exercise_5_7_5_n (x α φ : ℝ) :
+    (sin x = sin φ/√2 → cos (2*x) = cos φ^2) ∧
+    (cos (x/2) = cos (α/2)*sin φ → cos α-cos x = 2*cos (α/2)^2*cos φ^2) := by
+  constructor
+  · intro h; rw [cos_two_mul_eq_one_sub,h,div_pow,sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+    linarith [sin_sq_add_cos_sq φ]
+  intro h
+  have q : cos α = 2*cos (α/2)^2-1 := by simpa [mul_div_cancel₀] using cos_two_mul (α/2)
+  have p : cos x = 2*cos (x/2)^2-1 := by simpa [mul_div_cancel₀] using cos_two_mul (x/2)
+  rw [q,p,h]; linear_combination -2*cos (α/2)^2*(sin_sq_add_cos_sq φ)
+
+-- 348:89-93 open claim p348_l89 | Supply the oriented primitive 3^(−1/4) F(k,2φ) in the cubic chart and extend across the allowed real branch.
+-- 348:94-100 open claim p348_l94 | Verify the Jacobians giving F(1/√2,φ)/√2 and −√2 F(|cos(α/2)|,φ), including limiting parameters and reflected branches.
+
+abbrev NoResidualLogarithm := @exercise_5_7_1_a_obstruction
+abbrev DenominatorCancellation := @exercise_5_7_1_b
+abbrev DerivativeDivisor := @p346_l37
+abbrev OstrogradskiiExample := @exercise_5_7_1_d
+abbrev EvenNumeratorExtraction := @exercise_5_7_2_a
+abbrev OddNumeratorExtraction := @exercise_5_7_2_b
+abbrev SimultaneousSign := @exercise_5_7_2_c
+abbrev WrongRootRatio := @exercise_5_7_3_a_obstruction
+abbrev EulerInversion := @exercise_5_7_3_a_corrected
+abbrev SecantParametrization := @exercise_5_7_3_b
+abbrev UnicursalChart := @p347_l17
+abbrev RationalParametricRate := @exercise_5_7_3_c
+abbrev BinomialReduction := @exercise_5_7_4_a
+abbrev DegenerateBinomial := @exercise_5_7_4_b_obstruction
+abbrev CubicReduction := @exercise_5_7_5_a
+abbrev PullOutSquare := @exercise_5_7_5_b
+abbrev QuarticPole := @exercise_5_7_5_c_obstruction
+abbrev QuarticDenominator := @exercise_5_7_5_c_corrected
+abbrev RadicalConjugation := @exercise_5_7_5_e
+abbrev EvenOddSplit := @exercise_5_7_5_f
+abbrev RationalParity := @exercise_5_7_5_g
+abbrev RadicalParity := @exercise_5_7_5_h
+abbrev NegativeLeadingParameter := @exercise_5_7_5_j_obstruction
+abbrev EllipticPowerRecurrence := @exercise_5_7_5_k_power
+abbrev EllipticPoleRecurrence := @exercise_5_7_5_k_pole
+abbrev CubicLegendreChart := @exercise_5_7_5_m
+abbrev TrigonometricLegendreCharts := @exercise_5_7_5_n
+
+end
+end Zoerich.MathematicalAnalysis1.Chapter05
