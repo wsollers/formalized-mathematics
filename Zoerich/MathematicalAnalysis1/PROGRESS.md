@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-The source and proof-text pass covers PDF 22–592, through printed page 575,
-Appendix C §C.4. The pass includes examples,
+The source and proof-text pass covers PDF 22–597, through printed page 581,
+Appendix D §D.7. The pass includes examples,
 mathematical figures, proof constructions, exercises, hints, continuations
 and links from the two semester review lists.
 
@@ -71,7 +71,15 @@ and links from the two semester review lists.
 | §C.3 Involution and problems | 591–592 | 17 | 0 | 4 | 21 |
 | §C.4 Differential and dual pairings | 592 | 7 | 0 | 0 | 7 |
 | Appendix C | 590–592 | 37 | 4 | 5 | 46 |
-| Cumulative | 22–592 | 3,036 | 193 | 324 | 3,553 |
+| §D.1 Bernoulli numbers | 593 | 10 | 4 | 3 | 17 |
+| §D.2 Bernoulli polynomials | 593–594 | 6 | 3 | 0 | 9 |
+| §D.3 Operators and their series | 594 | 9 | 2 | 2 | 13 |
+| §D.4 Series and one panel | 594–595 | 4 | 0 | 1 | 5 |
+| §D.5 Integer intervals | 595 | 3 | 0 | 0 | 3 |
+| §D.6 Applications | 595–596 | 15 | 1 | 4 | 20 |
+| §D.7 Trapezoids and periodic primitives | 596–597 | 15 | 0 | 1 | 16 |
+| Appendix D | 593–597 | 62 | 10 | 11 | 83 |
+| Cumulative | 22–597 | 3,098 | 203 | 335 | 3,636 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -279,8 +287,23 @@ needs a derivative mark on the dual, and 3(d) needs the nonzero curvature
 condition from (c) and a cube rather than a square in the last denominator.
 No other proof step is deferred for Appendix C.
 
+**Appendix D.** Reviewed PDF 593:1–597:83, including Problems 1,
+2(a,b), 3(a–c), 4, 5, 6(a–d) and 7(a–e). The inline hints, both
+requested geometric descriptions and the inverse-square, harmonic
+and factorial applications are included. The strict error fractions
+come from comparing consecutive truncations, not from assuming the
+formal series converges.
+
+Eleven original readings have linked obstructions and corrections:
+the missing recursion sum, inclusion of B₀ in sign alternation, the
+first zeta sign, unrestricted Taylor translation, the inverse
+operator index, fixed unit endpoints in the series, the extra power-sum
+constant, the harmonic correction sign, the half-log and omitted-term
+signs for the factorial and the unmatched trapezoid endpoint. No
+independent proof step is deferred for Appendix D.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
 
-**Next source:** AppendixD, PDF 593, printed page 577.
+**Next source:** AppendixE, PDF 598, printed page 583.

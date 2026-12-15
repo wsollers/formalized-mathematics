@@ -223,3 +223,13 @@ import Zoerich.MathematicalAnalysis1.AppendixC.Involution
 import Zoerich.MathematicalAnalysis1.AppendixC.Rates
 import Zoerich.MathematicalAnalysis1.AppendixC.Envelope
 import Zoerich.MathematicalAnalysis1.AppendixC.Pairing
+import Zoerich.MathematicalAnalysis1.AppendixD.Numbers
+import Zoerich.MathematicalAnalysis1.AppendixD.Polynomials
+import Zoerich.MathematicalAnalysis1.AppendixD.Operators
+import Zoerich.MathematicalAnalysis1.AppendixD.Panel
+import Zoerich.MathematicalAnalysis1.AppendixD.Summation
+import Zoerich.MathematicalAnalysis1.AppendixD.Applications
+import Zoerich.MathematicalAnalysis1.AppendixD.Bracketing
+import Zoerich.MathematicalAnalysis1.AppendixD.InversePowers
+import Zoerich.MathematicalAnalysis1.AppendixD.Factorials
+import Zoerich.MathematicalAnalysis1.AppendixD.Trapezoids

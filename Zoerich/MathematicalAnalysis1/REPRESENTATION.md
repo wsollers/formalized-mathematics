@@ -818,5 +818,73 @@ continuous part. The finite domain is a subset of that dual. No choice of
 coordinates, finite-dimensionality, completeness or surjectivity of the
 map from vectors to functionals is needed.
 
+## Appendix D
+
+`Zoerich.MathematicalAnalysis1.AppendixD` covers PDF 593–597, printed
+577–581. Problem numbers run across §§D.1–7. The first index in
+`problem_d_6_6_c_corrected` denotes the section, the next the problem.
+
+**D.1–2.** Use `bernoulli : ℕ → ℚ` with B₁ = −1/2, `Polynomial.bernoulli`
+and its real evaluation `bernoulliFun`. Positive powers allow exclusion
+of zero in the opening sum. The corrected recursion sums earlier indices
+`i = n−k`, using binomial symmetry. Alternate the even signs from B₂.
+Index zero would meet the pole of zeta; at index one the convention
+matters. The stated zeta identity works from index two.
+
+Clear the denominator before comparing formal power series. A geometric
+coefficient bound also gives ordinary complex sums for `‖z‖ < 1/2`,
+a neighborhood for Taylor expansion, not a claim about maximal radius.
+The removable value is one. Differentiate in the parameter coefficient
+by coefficient, so only finite sums are differentiated. The zero mean
+fixes the additive constant at each positive degree. For the alternating
+double sum, the finite logarithm of the shift differentiates every
+monomial of degree at most the cutoff. Apply it to Bₙ₊₁ and expand the
+forward differences of the resulting power.
+
+**D.3–5.** Indefinite summation on ℝ requires a value on each integer
+orbit. Use zero on `[0,1)` for a particular inverse; the ambiguity is a
+periodic function, not just a scalar. Polynomial summation in Problem
+3(b) uses Bₙ₊₁/(n+1) instead. Translation by an exponential of D needs
+Taylor error tending to zero. The inverse series after integration starts
+with order zero, and the series for a sum uses jumps at a and b. Pointwise
+convergence and vanishing remainder are separate hypotheses.
+
+`Ladder f m a b` packages the Chapter 6 `JetStep` conditions for every
+order below m: `f 0` is the function, `f i` the continuous extension of
+the ith derivative, and differentiation is on the open interval. This
+avoids requiring a differentiable extension beyond the endpoints.
+`W k` divides the real polynomial by k!, `B k` is its constant term and
+`PeriodicWeight k` evaluates it on `Int.fract`. The positive order
+one-panel identity is proved inductively by differentiating products
+and integrating. Translate it to each cell, use equality on the open
+cell for integrals (important at order one), then join cells. The
+general formula uses `Finset.Ico a b` on ℤ for a ≤ b.
+
+**D.6.** Set m = n+1 for the power xⁿ. For a = 0 the final constant
+still cancels. Inclusive sums add the right endpoint; `edge f m` gathers
+the first m even-index corrections. The whole-line comparison uses
+symmetric exhaustion with decaying boundary contribution. No convergence
+of the infinite series of corrections is inferred.
+
+For positive real z and the inverse-square tail, and positive integer n
+in the harmonic and log-factorial formulas, the next term bounds the
+error strictly at every truncation, including the empty truncation.
+`Bracketing` compares the even polynomial with its endpoint by the cosine
+series, obtains strictness at the midpoint, then takes limits of signed
+increments. Strictness survives by keeping the first increment. Use the
+Euler–Mascheroni limit and the normalized Stirling limit to identify the
+two constants. The harmonic finite correction is subtracted. For the
+inclusive sum of logarithms add both the half-log and the signed fraction
+of the next term. Exponentiation retains that fraction.
+
+**D.7.** Match the integration endpoint to the last sample n. The
+trapezoids are signed chord areas, with a quantitative small-slope
+bound. The sawtooth graph includes the left end of each segment, not the
+right. The second periodic primitive starts at 1/12 and is continuous
+across integers. Each continuous next primitive is unique: two choices
+differ by a constant on the unit interval, their zero means remove it,
+and periodicity extends equality to ℝ. In the final comparison `i = s−1`
+and the half jump absorbs the B₁ term.
+
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**
