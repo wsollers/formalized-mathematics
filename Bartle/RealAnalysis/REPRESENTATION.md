@@ -508,6 +508,35 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Appendix A
+
+- `Bartle.RealAnalysis.AppendixA` uses `Prop`, classical excluded
+  middle, `Iff`, `Not`, `And`, inclusive `Or` and the ordinary binders
+  `→`, `∀` and `∃`. Truth over assignments is expressed by quantifying
+  over the context type. The empirical examples interpret supplied truth
+  labels, an office entry or proper inclusion of regions; they do not
+  establish historical or geographical facts. `p347_l11` establishes
+  bivalence of the twin-prime assertion, not either alternative alone.
+- The integer cancellation examples retain the two binder orders
+  and both successive negations. The symmetric interval has strict
+  endpoints and a strictly positive radius. A finite direct argument
+  uses intermediate labels `1,…,n`; the auxiliary families in `p352_l33`
+  use `Fin` because only a matching pair of indices matters.
+- `theorem_a_1` through `theorem_a_6` follow the printed numbering.
+  For all integers, shift the `Odd` witness to the form `2k−1`.
+  Theorem 3 keeps both nonnegativity conditions and uses `a/2` in
+  the contrapositive, unlike the proof of `theorem_2_1_9`. Theorem 4
+  uses positive natural inputs with inclusive thresholds 20 and 10.
+  Theorem 5 derives `1 ≤ 0` from a nonpositive reciprocal.
+- The prime set lives in `ℕ`; every `Nat.Prime` exceeds one.
+  `p354_l32_corrected` proves the positive-divisor criterion with
+  that lower bound, separately from the signed reading. For Theorem 6,
+  the finite-set assumption supplies an actual `Finset` of all primes.
+  The product's successor exceeds each entry; a prime factor would
+  divide both numbers, hence one. No factorial replaces this product.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise

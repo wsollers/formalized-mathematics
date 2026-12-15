@@ -250,3 +250,9 @@ import Bartle.RealAnalysis.Chapter11.FunctionMetrics
 import Bartle.RealAnalysis.Chapter11.Ramps
 import Bartle.RealAnalysis.Chapter11.MetricTopology
 import Bartle.RealAnalysis.Chapter11.Semimetrics
+import Bartle.RealAnalysis.AppendixA.Statements
+import Bartle.RealAnalysis.AppendixA.Implications
+import Bartle.RealAnalysis.AppendixA.Quantifiers
+import Bartle.RealAnalysis.AppendixA.Direct
+import Bartle.RealAnalysis.AppendixA.Indirect
+import Bartle.RealAnalysis.AppendixA.Euclid

@@ -18,9 +18,10 @@ and `open` counts original statements not established as written. The
 | 9 | PDF 265–285 (printed 253–273), §§9.1–9.4; hints PDF 385–387 | 276 | 4 | 10 |
 | 10 | PDF 286–323 (printed 274–311), §§10.1–10.4; hints PDF 387–391 | 355 | 0 | 7 |
 | 11 | PDF 324–345 (printed 312–333), §§11.1–11.4; hints PDF 391–392 | 251 | 2 | 9 |
-| **Total** | **3,545 source records** | **3,354** | **98** | **93** |
+| A | PDF 346–354 (printed 334–342), logic and proofs | 71 | 12 | 1 |
+| **Total** | **3,629 source records** | **3,425** | **110** | **94** |
 
-**Next source:** AppendixA, PDF 346 (printed 334).
+**Next source:** AppendixB, PDF 355 (printed 343).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -260,5 +261,17 @@ and correction:
 No separate unfinished argument was identified in the Chapter 11
 text review. The missing and overprinted transitions on PDFs 328
 and 344 are recorded as reconstruction limits.
+
+Appendix A adds 84 records. The pass covers the connective examples,
+both inline exercises on PDF 349, quantifier order and its negations,
+direct and indirect proof methods, and Theorems 1–6. There are no
+separate exercise lists, diagrams or selected hints for this appendix.
+
+The [one new open reading](coverage/issues.json) is the prime
+characterization on PDF 354. Negative one divides two, and restricting
+to positive divisors alone would still allow one. A separate correction
+requires a number greater than one and tests its positive divisors.
+Euclid's product argument uses `Nat.Prime`. No separate unfinished
+argument was identified in this text review.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**
