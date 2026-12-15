@@ -42,7 +42,10 @@
     {"id":"example_9_8_4_domain","pdf":[259,259],"lines":[17,19],"issue":"For 0 < R < 1 the inverse on [0,Rⁿ] can miss inputs in [0,R]. Use the actual image or enlarge the segment, as in p259_l18.","counterexample":"example_9_8_4_counterexample","correction":"example_9_8_4_corrected"},
     {"id":"example_9_9_1","pdf":[261,261],"lines":[6,16],"issue":"Closed input balls contain the lower endpoints, attaining the upper reciprocal bounds. The final weak tolerances remain valid.","counterexample":"example_9_9_1_counterexample","correction":"example_9_9_1_corrected"},
     {"id":"remark_9_9_9_unrestricted","pdf":[263,263],"lines":[17,20],"issue":"The input limit must lie in the domain. The reciprocal on (0,2) sends the null unit fractions to an unbounded stream.","counterexample":"remark_9_9_9_counterexample","correction":"remark_9_9_9_corrected"},
-    {"id":"remark_9_9_17","pdf":[266,266],"lines":[4,6],"issue":"Apply Proposition 9.9.15 to the whole bounded segment after Theorem 9.9.16. This gives Lemma 9.6.3.","counterexample":"remark_9_9_17_counterexample","correction":"remark_9_9_17_corrected"}
+    {"id":"remark_9_9_17","pdf":[266,266],"lines":[4,6],"issue":"Apply Proposition 9.9.15 to the whole bounded segment after Theorem 9.9.16. This gives Lemma 9.6.3.","counterexample":"remark_9_9_17_counterexample","correction":"remark_9_9_17_corrected"},
+    {"id":"exercise_10_1_6","pdf":[274,274],"lines":[27,29],"issue":"The given domain excludes zero; not even the reciprocal admits a differentiable filling. Restrict the global claim to the punctured line.","counterexample":"exercise_10_1_6_counterexample","correction":"exercise_10_1_6_corrected"},
+    {"id":"exercise_10_4_2_b","pdf":[281,281],"lines":[18,20],"issue":"The quotient is undefined at one. Even totalized division fails the full-domain limit for exponent one. Delete the center as in part (a) of Exercise 10.4.3.","counterexample":"exercise_10_4_2_b_counterexample","correction":"exercise_10_4_2_b_corrected"},
+    {"id":"p282_l46","pdf":[282,282],"lines":[37,46],"issue":"The sequence test here needs convergence to a, not to an unspecified x. Even a constant sequence elsewhere can give a different quotient limit.","counterexample":"p282_l46_counterexample","correction":"p282_l46_corrected"}
   ],
   "exclusions": [
     {"pdf":[18,18],"lines":[1,25],"reason":"Subject descriptions and the course overview give no theorem about Fourier synthesis or other fields of analysis. The concrete function-space structure is recorded at p018_l12."},
@@ -187,6 +190,23 @@
     {"pdf":[260,260],"lines":[33,36],"reason":"The closed-segment result repeats Lemma 9.6.3 and Proposition 9.6.7; p260_l37 treats the open case."},
     {"pdf":[261,262],"lines":[35,6],"reason":"The weak inequalities in the comparison use Proposition 9.4.7(d), equivalent to (c)."},
     {"pdf":[262,262],"lines":[12,20],"reason":"The earlier sequence criteria are recalled as motivation; the unrestricted real pair relation is new."},
-    {"pdf":[266,266],"lines":[25,31],"reason":"Motivation and a forward reference, not an additional claim about limits."}
+    {"pdf":[266,266],"lines":[25,31],"reason":"Motivation and a forward reference, not an additional claim about limits."},
+    {"pdf":[268,268],"lines":[5,16],"reason":"Comparison of geometric and analytic motivation; the two-coordinate extension is treated at remark_10_1_17."},
+    {"pdf":[269,269],"lines":[8,11],"reason":"Reuse Lemma 9.1.21 for nondegenerate intervals; a singleton would be isolated."},
+    {"pdf":[270,270],"lines":[5,15],"reason":"Notational warning and preview of vector fields."},
+    {"pdf":[270,270],"lines":[44,49],"reason":"The simplified negative quotient is constant on either punctured ray. Use the negative ray throughout the left-limit calculation."},
+    {"pdf":[271,271],"lines":[12,14],"reason":"Remark 10.1.8 is historical attribution."},
+    {"pdf":[271,271],"lines":[16,18],"reason":"Remark 10.1.9 paraphrases Proposition 10.1.7."},
+    {"pdf":[272,272],"lines":[33,35],"reason":"Remark 10.1.14 supplies an alternative name and attribution."},
+    {"pdf":[273,273],"lines":[33,44],"reason":"The scalar notation restates Theorem 10.1.15 and does not define separate real differentials."},
+    {"pdf":[273,274],"lines":[54,5],"reason":"Discussion of infinitesimal and tangent interpretations, not additional hypotheses or a theorem."},
+    {"pdf":[274,275],"lines":[38,6],"reason":"Motivation and recall of Definition 9.6.5."},
+    {"pdf":[276,276],"lines":[7,8],"reason":"Differentiability is essential; the counterexample is exercise_10_2_2."},
+    {"pdf":[276,276],"lines":[14,15],"reason":"Failure of the converse is recorded at exercise_10_2_3."},
+    {"pdf":[277,277],"lines":[29,33],"reason":"Informal sign rules are made precise in Propositions 10.3.1 and 10.3.3."},
+    {"pdf":[278,278],"lines":[4,7],"reason":"The counterexample to strict positivity is exercise_10_3_3."},
+    {"pdf":[278,278],"lines":[35,39],"reason":"The inverse question and root application are answered in Theorem 10.4.2 and Exercise 10.4.1."},
+    {"pdf":[279,279],"lines":[23,36],"reason":"Reciprocal notation and discussion of which hypotheses the two inverse results require."},
+    {"pdf":[283,283],"lines":[20,21],"reason":"The cross-reference calls 1.2.12 an exercise. The affine and oscillatory cases are in Example 1.2.12; both are addressed here."}
   ]
 }

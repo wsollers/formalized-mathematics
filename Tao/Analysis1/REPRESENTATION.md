@@ -309,4 +309,36 @@ source-labelled declaration; helpers and aliases do not add records.
   nontrivial. Natural floor extends a zero-based stream to the line;
   only the natural inputs are tested for the limit comparison.
 
+## Chapter 10: Differentiation of functions
+
+- `HasSlope X f x L` uses Chapter 9's `HasValue` on `X \ {x}` and
+  requires `x ∈ X`. `RelativeDerivativeBridge` identifies it with
+  `HasDerivWithinAt` **plus** membership and accumulation. `SlopeValue`
+  needs a proof of existence. `DomainDifferentiable` tests only accumulating
+  members; continuity on the domain still includes isolated members.
+  Newton's error and input bounds are both weak, including at the center.
+  The chain proof fills the outer secant at its center, so even repeated
+  returns to that point cause no division by zero.
+- Local extrema include membership and are equivalent to Chapter 9
+  extrema on an intersected open window. Stationarity uses interior
+  points. Rolle requires continuity at both ends but derivatives only
+  inside. Subsegment arguments transport derivatives by restriction
+  and uniqueness. The monotonicity results use no integration.
+- Inverses retain both mapping directions and both identities. The
+  inverse theorem proves image accumulation, not just convergence of
+  inverse secants conditional on a stream. The streams on PDF 280 and
+  282–283 use offset `j : ℕ` for source label `j+1`.
+- Natural powers include the constant degree zero with natural subtraction.
+  Negative exponents use `ℤ` off zero. On positive bases use the Chapter 5
+  rational and Chapter 6 real power bridges to `Real.rpow`. First invert
+  a positive integral power; then compose the denominator root with the
+  signed numerator power. Rational bounds on both sides of a real exponent
+  squeeze the secant at one. Rescaling proves the general real power rule.
+- The first quotient limit uses a deleted relative window with a proof
+  of nonvanishing. In the second, `F` and `G` are specified by `HasSlope`
+  throughout the closed segment. Rolle on the hull of the common zero
+  and each input supplies intermediate witnesses, for either orientation
+  and for a two-sided limit. The oscillatory example uses the zero filling
+  and separately proves failure of even the right derivative-ratio limit.
+
 **Lean was not run and the proofs remain unverified.**

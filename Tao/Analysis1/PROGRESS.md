@@ -16,9 +16,10 @@ source records, not distinct problems or independent errors.
 | 7 | PDF 172–197, §§7.1–7.5, including all 18 exercises, subparts and hints | 211 | 6 | 6 |
 | 8 | PDF 198–227, §§8.1–8.5, including all 44 exercises, subparts and hints | 282 | 9 | 5 |
 | 9 | PDF 228–267, §§9.1–9.10, including all 44 exercises, subparts and hints | 323 | 20 | 9 |
-| **Total** | **2238 source records** | **2124** | **71** | **43** |
+| 10 | PDF 268–283, §§10.1–10.5, including all 24 exercises, subparts and hints | 135 | 0 | 3 |
+| **Total** | **2376 source records** | **2259** | **71** | **46** |
 
-Next: Chapter 10 (`Chapter10`), PDF 268 (printed 251).
+Next: Chapter 11 (`Chapter11`), PDF 284 (printed 267).
 
 Chapter 1 distinguishes an exceptional integral slice and a local power
 limit from unrestricted readings. The mixed-partial example needs a scalar
@@ -122,6 +123,18 @@ endpoint equality (261), and ordinary continuity needs the input limit
 in the domain (263). Uniform continuity on a segment together with
 bounded-image preservation implies the segment bound (266). No separate
 unfinished proof step was identified in Chapter 9.
+
+Chapter 10 covers printed pages 251–266. Its 138 records include the
+punctured slope criterion, Newton approximation, derivative rules, local
+extrema, Rolle and mean value arguments, monotonicity, inverse functions,
+power laws and both quotient limit rules. The last exercise distinguishes
+the derivative at the common zero from convergence of nearby derivatives.
+
+Three literal readings remain open with counterexamples and corrected
+statements. Negative integer powers require deletion of zero (PDF 274);
+the rational secant limit requires deletion of one (281); and the input
+stream in the second quotient proof must approach the common zero `a`
+(282). No separate unfinished proof step was identified in Chapter 10.
 
 Review covered rendered pages, source spans, names, dependencies and
 proof text only. **Lean was not run and the proofs remain unverified.**

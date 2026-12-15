@@ -104,3 +104,12 @@ import Tao.Analysis1.Chapter09.Uniform
 import Tao.Analysis1.Chapter09.UniformExamples
 import Tao.Analysis1.Chapter09.HeineCantor
 import Tao.Analysis1.Chapter09.Infinity
+import Tao.Analysis1.Chapter10.Differentiation
+import Tao.Analysis1.Chapter10.Rules
+import Tao.Analysis1.Chapter10.Extrema
+import Tao.Analysis1.Chapter10.MeanValue
+import Tao.Analysis1.Chapter10.Monotonicity
+import Tao.Analysis1.Chapter10.Inverse
+import Tao.Analysis1.Chapter10.Powers
+import Tao.Analysis1.Chapter10.Quotients
+import Tao.Analysis1.Chapter10.Oscillation
