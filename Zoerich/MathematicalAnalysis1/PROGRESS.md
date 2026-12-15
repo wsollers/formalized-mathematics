@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-The source and proof-text pass covers PDF 22–428, through printed page 408,
-§6.5.4 Exercise 6(b). The pass includes examples,
+The source and proof-text pass covers PDF 22–446, through printed page 426,
+§7.2.3 Exercise 3(f). The pass includes examples,
 mathematical figures, proof constructions, exercises, hints and continuations.
 
 | Coverage | PDF | Implemented | Referenced | Open | Total |
@@ -36,7 +36,10 @@ mathematical figures, proof constructions, exercises, hints and continuations.
 | §6.4 Applications of integration | 395–413 | 91 | 0 | 4 | 95 |
 | §6.5 Improper integrals | 413–428 | 90 | 0 | 3 | 93 |
 | Chapter 6 | 351–428 | 377 | 2 | 19 | 398 |
-| Cumulative | 22–428 | 2,110 | 137 | 241 | 2,488 |
+| §7.1 Euclidean space and subsets | 429–435 | 63 | 5 | 0 | 68 |
+| §7.2 Multivariable limits and continuity | 436–446 | 92 | 6 | 3 | 101 |
+| Chapter 7 | 429–446 | 155 | 11 | 3 | 169 |
+| Cumulative | 22–446 | 2,265 | 148 | 244 | 2,657 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -147,8 +150,17 @@ Two proofs remain missing: `p390_l48` for the primitive of `sin(t²)` and
 the local expansions nor evaluation at special parameters proves
 non-elementarity. Both need a differential-algebraic obstruction.
 
+**Chapter 7.** The two exercise lists restart at 1. The first ends
+with the dimension criterion for two equidistant spheres, §7.1.4
+Exercise 4(b); the second ends with the frontier-crossing theorem,
+§7.2.3 Exercise 3(f). Three original readings remain open, each with a
+separate obstruction and correction: `global_7_2_c` needs a nonempty
+compact set; `p445_l39` uses unit vectors where radius-scaled witnesses
+are needed; `exercise_7_2_3_d` needs ambient dimension at least two.
+There are no other unfinished proofs recorded for Chapter 7.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
 
-**Next source:** Chapter 7, PDF 429, printed page 409.
+**Next source:** Chapter 8 (`Chapter08`), PDF 447, printed page 427.

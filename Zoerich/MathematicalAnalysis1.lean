@@ -146,3 +146,14 @@ import Zoerich.MathematicalAnalysis1.Chapter06.OscillatoryProblems
 import Zoerich.MathematicalAnalysis1.Chapter06.SpecialFunctions
 import Zoerich.MathematicalAnalysis1.Chapter06.ErrorFunction
 import Zoerich.MathematicalAnalysis1.Chapter06.LogarithmicPole
+import Zoerich.MathematicalAnalysis1.Chapter07.Distance
+import Zoerich.MathematicalAnalysis1.Chapter07.Neighborhoods
+import Zoerich.MathematicalAnalysis1.Chapter07.Compact
+import Zoerich.MathematicalAnalysis1.Chapter07.SpaceProblems
+import Zoerich.MathematicalAnalysis1.Chapter07.Limits
+import Zoerich.MathematicalAnalysis1.Chapter07.Approach
+import Zoerich.MathematicalAnalysis1.Chapter07.Iterated
+import Zoerich.MathematicalAnalysis1.Chapter07.Local
+import Zoerich.MathematicalAnalysis1.Chapter07.Global
+import Zoerich.MathematicalAnalysis1.Chapter07.Spheres
+import Zoerich.MathematicalAnalysis1.Chapter07.ContinuityProblems

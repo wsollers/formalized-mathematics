@@ -240,7 +240,10 @@
     {"id":"p410_l77","pdf":[410,410],"lines":[77,80],"issue":"The displayed endpoint order contradicts the negative primitive immediately above and the positive escape work on the next page.","counterexample":"p410_l77_obstruction","correction":"p410_l44"},
     {"id":"example_6_5_11","pdf":[422,422],"lines":[32,44],"issue":"Equation (6.75) prints a product, not a difference. It would introduce a reciprocal-sine singularity at zero and fails the height identity (6.65).","counterexample":"p422_l32_divergence","correction":"p422_l45_corrected"},
     {"id":"p422_l45","pdf":[422,422],"lines":[45,52],"issue":"Equation (6.76) misses a factor of 1/√2; the square of the actual coefficient is (sin φ)/2.","counterexample":"p422_l45_obstruction","correction":"p422_l45_corrected"},
-    {"id":"exercise_6_5_5_a","pdf":[427,427],"lines":[86,92],"issue":"The stated parity is false. Reversing the oriented interval negates the integral and its limit is one, not zero.","counterexample":"exercise_6_5_5_a_obstruction","correction":"exercise_6_5_5_a_corrected"}
+    {"id":"exercise_6_5_5_a","pdf":[427,427],"lines":[86,92],"issue":"The stated parity is false. Reversing the oriented interval negates the integral and its limit is one, not zero.","counterexample":"exercise_6_5_5_a_obstruction","correction":"exercise_6_5_5_a_corrected"},
+    {"id":"global_7_2_c","pdf":[444,444],"lines":[103,104],"issue":"Compactness does not require a member. The empty compact domain prevents attainment; require nonemptiness.","counterexample":"global_7_2_c_obstruction","correction":"global_7_2_c_corrected"},
+    {"id":"p445_l39","pdf":[445,445],"lines":[39,40],"issue":"The two values on unit axes are correct, but these points lie on the specified sphere only for r = 1. Scale both axes by the radius; assume the displayed split has both signs.","counterexample":"p445_l39_obstruction","correction":"p445_l39_corrected"},
+    {"id":"exercise_7_2_3_d","pdf":[446,446],"lines":[18,18],"issue":"The unit sphere in a real line consists of two separated points. Require m ≥ 2.","counterexample":"exercise_7_2_3_d_obstruction","correction":"exercise_7_2_3_d_corrected"}
   ],
   "exclusions": [
     {"pdf":[22,22],"lines":[6,7],"reason":"Introductory comments on the language of the text."},
@@ -338,6 +341,17 @@
     {"pdf":[412,412],"lines":[37,37],"reason":"Note 10 is biographical."},
     {"pdf":[413,413],"lines":[50,50],"reason":"Note 11 is biographical."},
     {"pdf":[417,417],"lines":[69,80],"reason":"Shorthand for the two power thresholds already treated in Examples 1 and 2."},
-    {"pdf":[418,418],"lines":[6,14],"reason":"Restatement of definition_6_5_3 to introduce the Cauchy criterion."}
+    {"pdf":[418,418],"lines":[6,14],"reason":"Restatement of definition_6_5_3 to introduce the Cauchy criterion."},
+    {"pdf":[429,429],"lines":[4,6],"reason":"Recap of scalar maps before the multivariable setup."},
+    {"pdf":[429,429],"lines":[21,24],"reason":"Statement of chapter aims; the Euclidean domain model follows."},
+    {"pdf":[430,430],"lines":[42,48],"reason":"Scope and forward reference to abstract metric spaces in Part 2."},
+    {"pdf":[433,433],"lines":[12,13],"reason":"Transition to the closed-set criterion."},
+    {"pdf":[436,436],"lines":[6,12],"reason":"Review of §3.2 bases before the vector definition."},
+    {"pdf":[438,438],"lines":[36,38],"reason":"Change of domain convention from arbitrary sets to Euclidean subsets."},
+    {"pdf":[442,442],"lines":[15,17],"reason":"Introduction to the list of local properties; the five properties have separate records."},
+    {"pdf":[442,442],"lines":[27,27],"reason":"Scalar specialization heading for local properties (d) and (e)."},
+    {"pdf":[443,443],"lines":[31,32],"reason":"Transition from local to global statements."},
+    {"pdf":[444,444],"lines":[97,98],"reason":"Heading before the four global properties."},
+    {"pdf":[444,444],"lines":[108,114],"reason":"Proof transfer note for (a)–(c); the new path argument for (d) is covered separately."}
   ]
 }

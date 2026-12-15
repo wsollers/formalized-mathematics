@@ -4,9 +4,10 @@ Use the edition and page table in [SOURCE.md](SOURCE.md). Chapter 1 covers
 PDF 22–55, printed 1–34; Chapter 2 covers PDF 56–99, printed 35–78;
 Chapter 3 covers PDF 100–169, printed 79–148; Chapter 4 covers PDF
 170–191, printed 149–170; Chapter 5 covers PDF 192–350, printed 171–329;
-Chapter 6 covers PDF 351–428, printed 331–408.
+Chapter 6 covers PDF 351–428, printed 331–408; Chapter 7 covers PDF
+429–446, printed 409–426.
 The namespaces are `Zoerich.MathematicalAnalysis1.Chapter01`, `.Chapter02`,
-`.Chapter03`, `.Chapter04`, `.Chapter05` and `.Chapter06`.
+`.Chapter03`, `.Chapter04`, `.Chapter05`, `.Chapter06` and `.Chapter07`.
 The folder spelling differs
 from the printed name Zorich.
 
@@ -436,6 +437,43 @@ In the pendulum integral use a **difference** of squared half-angle
 sines. At amplitude `φ` in `(0,π)` its square root has leading coefficient
 `√(sin φ / 2)` against `√(φ−x)`. The printed product diverges at zero.
 The error function uses oriented endpoints `−x` and `x`, so is odd.
+
+## Chapter 7
+
+**Euclidean geometry.** `Point m` is `EuclideanSpace ℝ (Fin m)`, not the
+function type with its supremum metric. Slot `i` corresponds to coordinate
+`i+1`. Dimension one is identified with `ℝ` by isometric evaluation.
+The book uses positive dimensions; statements that also work for empty
+tuples need no positivity premise. A block is a product of closed
+segments, and `Fin m → Bool` indexes its coordinate halves. Diameters
+may be infinite; the distance between the two nonempty sets in §7.1.4
+is a real infimum. `fixedCrossDistance` places spheres of intrinsic
+dimensions `m,n` in translated subspaces of dimensions `m+1,n+1`.
+It allows distinct centers. The radii are prescribed and positive;
+antipodes force the necessary dimension bound even without a common
+center. Orthogonal subspaces through zero give sufficiency.
+
+**Approach and oscillation.** Use the Chapter 3 base filter, with
+`NeBot` for a proper base. An open neighborhood itself contains the
+point. `𝓝[E] a` tests continuity, while `𝓝[E \ {a}] a` tests a deleted
+limit. `cobounded` means escape from balls, not the ordered limit
+`atTop` required in §7.2.3 Exercise 1(d). `iterated` requires an inner
+limit for all sufficiently close nonzero outer arguments; `flip` swaps
+the two orders. Real division by zero gives the specified zero extensions
+of the quotients in Examples 2, 3 and 5. In Definition 7 the target
+dimension stays fixed at `n`; only the ball radius `r` tends to zero from
+above. Oscillation is the extended diameter limit, so Exercise 1(e)
+requires no boundedness or continuity assumption.
+
+**Paths and spheres.** Connectedness here means pairwise `JoinedIn`,
+not simple connectivity. The empty case is vacuous, whereas Mathlib's
+`IsPathConnected` additionally requires a point. Path support is the
+image of the parameter interval. The real interval classification
+includes rays as in Chapter 2. For a signed quadratic form, `0 < k < m`
+ensures both signs occur. On radius `r ≥ 0`, the two scaled axes give
+`r²` and `−r²`; on the unit sphere this recovers the displayed values.
+The one-dimensional hemisphere is a singleton, but the full unit sphere
+in that dimension consists of two points.
 
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**
