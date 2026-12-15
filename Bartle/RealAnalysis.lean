@@ -268,3 +268,8 @@ import Bartle.RealAnalysis.AppendixC.FiniteCovers
 import Bartle.RealAnalysis.AppendixC.DyadicLevels
 import Bartle.RealAnalysis.AppendixC.LocalGauge
 import Bartle.RealAnalysis.AppendixC.GaugeEstimate
+import Bartle.RealAnalysis.AppendixD.Comparison
+import Bartle.RealAnalysis.AppendixD.Trapezoid
+import Bartle.RealAnalysis.AppendixD.Symmetric
+import Bartle.RealAnalysis.AppendixD.Midpoint
+import Bartle.RealAnalysis.AppendixD.Simpson

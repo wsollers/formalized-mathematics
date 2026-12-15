@@ -21,9 +21,10 @@ and `open` counts original statements not established as written. The
 | A | PDF 346–354 (printed 334–342), logic and proofs | 71 | 12 | 1 |
 | B | PDF 355–358 (printed 343–346), finite and countable sets | 45 | 2 | 3 |
 | C | PDF 359–362 (printed 347–350), Riemann and Lebesgue criteria | 51 | 2 | 2 |
-| **Total** | **3,734 source records** | **3,521** | **114** | **99** |
+| D | PDF 363–365 (printed 351–353), approximate integration | 36 | 1 | 2 |
+| **Total** | **3,773 source records** | **3,557** | **115** | **101** |
 
-**Next source:** AppendixD, PDF 363 (printed 351).
+**Next source:** AppendixE, PDF 366 (printed 354).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -307,6 +308,22 @@ issues, each with a counterexample and a separate correction:
   panel. Uniform continuity controls sufficiently short panels.
 - PDF 362: a closed gauge window may reach a spike outside the open
   relative ball of the same radius. Use half the radius for fineness.
+
+No separate unfinished argument was identified in this text review.
+
+Appendix D adds 39 records for the proofs of 7.4.3, 7.4.6 and 7.4.8.
+The drafts differentiate the three growing-panel errors, integrate
+their signed bounds, sum over the grid and recover the derivative
+witnesses in §7.4 (4), (7) and (10). There are no additional exercises,
+examples, figures or selected hints in this appendix.
+
+The [two new open readings](coverage/issues.json) affect intermediate
+steps, not the three conclusions. Each has an obstruction and correction:
+
+- PDF 363: the sum of all `n` trapezoid defects uses `Tₙ`, not `Tₖ`
+  with a free `k`. The square on `[0,2]` distinguishes the two counts.
+- PDF 364: the midpoint mean-value point is strictly inside the
+  symmetric window only for positive radius. At zero use the center.
 
 No separate unfinished argument was identified in this text review.
 

@@ -597,6 +597,35 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Appendix D
+
+- `Bartle.RealAnalysis.AppendixD` supplies the growing-panel arguments
+  for the three error formulas in §7.4, independently of the fixed
+  polynomial kernels. Use the same `Chapter07.Smooth` jets, `a < b`,
+  positive `n` and `h = pitch a b n`. Derivatives are relative even at
+  the endpoints. The primitive `J` is used with the ordinary Riemann
+  bridge: continuity gives `R`, and changes of base retain orientation.
+- For trapezoids and midpoints, `i` in `Finset.range n` represents
+  label `k = i+1`. The trapezoid grows from `node a b n i` by `t ∈ [0,h]`.
+  `p363_l18` specializes Mathlib's signed `trapezoidal_error`; `p363_l21`
+  checks the formula. The midpoint window grows about `halfCenter`
+  through radius `h/2`. Its sign is **integral minus rule**, opposite to
+  the other two. The interior mean-value argument requires `t > 0`;
+  `p364_l25_corrected` takes the center at zero.
+- Simpson requires even `n`. For `0 ≤ k < n/2`, `oddCenter` is node
+  `2k+1` of the fine grid. Its radius `h` reaches two successive nodes
+  of the coarser grid (`p364_l49`). Thus the factor `h⁵/90` is counted
+  `n/2` times, not `n` times.
+- `integrateBand` uses §7.3 and the Riemann power integral at each
+  positive radius; the initial data handle zero. `Band` allows any
+  enclosing constants of either sign. `p363_l32` gives the attained
+  extrema on the full segment for order two or four. After summation
+  `Chapter07.realize` applies the closed-range form of Bolzano's theorem
+  to the error divided by the positive factor, including equality at
+  either extremum.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
