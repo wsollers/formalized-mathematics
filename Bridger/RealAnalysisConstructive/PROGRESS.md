@@ -13,11 +13,12 @@ counts, not counts of independent errors or computer-checked theorems.
 | Chapter 3, PDF 116–154, §§3.1–3.3 and Appendices I–II | 332 | 16 | 36 |
 | Chapter 4, PDF 156–181, §§4.1–4.2 and Appendices I–III | 312 | 17 | 29 |
 | Chapter 5, PDF 182–201, §§5.1–5.3 | 245 | 12 | 24 |
-| Cumulative | 1,696 | 118 | 118 |
+| Chapter 6, PDF 202–238, §§6.1–6.5 | 309 | 40 | 27 |
+| Cumulative | 2,005 | 158 | 145 |
 
-**Paused after Chapter 5.** The visual and textual review ends at PDF 201,
-printed page 184. The next location, only if requested, is Chapter 6,
-PDF 202, printed page 185. `coverage/manifest.json` records proof scripts
+The visual and textual review ends at PDF 238, printed page 221.
+The next location is Chapter 7 (`Chapter07`), PDF 240, printed page 223.
+`coverage/manifest.json` records proof scripts
 and new definitions as `implemented`, direct reuse as `referenced`, and
 unresolved readings as `open`.
 
@@ -171,5 +172,39 @@ and a separate correction linked in `coverage/issues.json`:
 
 No additional proof was intentionally left unfinished. These counts
 describe a source pass, not a successful compilation.
+
+## Chapter 6
+
+The differentiation chapter adds 376 records, bringing the book to 2,308.
+PDF 202–238 (printed 185–221) includes the five exercise sets, both
+projects, the transform table and the final sine-over-logarithm problem.
+No local appendix follows. PDF 239 is blank.
+
+| Scope | Implemented | Referenced | Open |
+|---|---:|---:|---:|
+| §6.1, PDF 202–208, Exercises 1–10 | 55 | 3 | 5 |
+| §6.2, PDF 208–213, Exercises 1–9 | 44 | 4 | 2 |
+| §6.3, PDF 213–220, Exercises 1–9 | 53 | 15 | 7 |
+| §6.4, PDF 221–227, Exercises 1–12 | 61 | 5 | 7 |
+| §6.5, PDF 228–238, Exercises 1–13 | 96 | 13 | 6 |
+
+All 27 open records are original readings with separate obstructions and
+corrections in `coverage/issues.json`. No additional proof gap was left
+intentionally unresolved.
+
+- §6.1: strictness at unit error, the direction of the logarithmic secant
+  bounds, the squared cutoff, the fixed square-root displacement and the
+  limit of the cosine error quotient.
+- §6.2: the reciprocal difference divisor and the ray for bases below one.
+- §6.3: division by a zero bound, a missing intervening segment, uniqueness
+  from an empty half-open interval, reversed power comparison, one-sided
+  corners, the primitive's missing half and negative inputs to real powers.
+- §6.4: strict comparison at the center, the two reversed curvature tests,
+  the chord sign and endpoints, zero mass on a singleton, half versus
+  double exponents, and differentiating a quotient at a common zero.
+- §6.5: the integrated cube, sector orientation, existence of the improper
+  function integrals and the majorant's variable, the half-integer gamma
+  coefficient, local regularity of transform inputs and the power
+  transform's lower endpoint.
 
 Lean was not run and the proofs remain unverified.

@@ -284,4 +284,58 @@ The namespace is `Bridger.RealAnalysisConstructive.Chapter05`.
   Chapter 4's branch data on the interiors; no choice of a shared value
   at a jump is needed for the primitive.
 
+## Chapter 6
+
+- `UD f F S` retains the specified derivative and one positive radius for
+  every error budget. `DR` uses a strict input radius, a weak output
+  bound and distinct inputs in the domain. `Small` leaves the diagonal
+  free. The increment, secant and factored remainder forms are related
+  before using them. Uniqueness requires arbitrarily close distinct
+  samples; it is not built into the definition.
+- `withinD` is the comparison with a Mathlib derivative relative to the
+  domain. `smoothD` and `compactD` are classical transfers, using a
+  mean-value argument and, on compact segments, uniform continuity.
+  They do not identify mere pointwise differentiability with `UD`.
+  The bounded-change proof uses Chapter 0's mesh and `exercise_6_1_10`
+  transfers an actual derivative-continuity radius back to the secants.
+  Inversion uses Chapter 2's interval construction and positive lower
+  slope. Gluing and extension keep both functions and derivatives.
+- `area` and its Chapter 5 comparison with `intervalIntegral` supply
+  the integral values. The first fundamental theorem keeps the original
+  continuity radius, and the second allows oriented endpoints. A
+  separate fine-chain argument needs only short partitions within the
+  set. The oscillatory signed-domain power comparison uses Chapter 4's
+  total real power. For the rough primitive example a uniformly summable
+  cosine series has two candidate shifts per level; both freeze all
+  higher terms, and one forces an unbounded sequence of secant slopes.
+- Strict extrema use punctured neighborhoods. The two quotient derivative
+  formulas refer to removable fillings, not to division by zero. In
+  Hölder normalization use the powers `p,q` for the masses and their
+  reciprocals for the two weights. The zero-length case needs no
+  vanishing-integrand inference. The final integral comparison uses
+  Mathlib's nonnegative Hölder inequality after the compact bridge.
+- `Joint` requires a common radius in both coordinates; `PartialD` starts
+  with uniform differentiation for each fixed integration input. Joint
+  control of the partial supplies the common radius. `CommonLimit` keeps
+  the cutoff independent of the parameter, including on a half-open
+  interval. A bound for partial derivatives does not imply convergence
+  of the function integrals. For decreasing integrators with jumps the
+  comparison uses Mathlib interval integrals and right-tag Stieltjes
+  sums with an explicit mesh-times-variation error. On differentiable
+  inputs the result returns to `area`; a second proof uses parts.
+- The gamma recursion passes the finite parts formula to reciprocal and
+  increasing cutoffs. The negative strips use recurrence, not a convergent
+  integral at zero. The compact derivative comparison uses an integrable
+  logarithmic envelope. Laplace regularity is on compact parameter
+  intervals above the growth bound; the power row requires exponent
+  greater than −1. In the independent project `ilog` integrates the
+  reciprocal and `iexp` inverts it. Signed rational values are integer
+  powers of positive roots of the new base, and density gives agreement
+  of uniform extensions. No old exponential or logarithm law is assumed
+  for these functions.
+- The sine integral uses the filled `Real.sinc`; finite rectangle
+  integration bounds its difference from arctangent by `3/M`. The last
+  problem uses value zero at zero and `−π` at one on the nonnegative
+  ray, with separate signed convergence and absolute divergence proofs.
+
 Lean was not run and the proofs remain unverified.
