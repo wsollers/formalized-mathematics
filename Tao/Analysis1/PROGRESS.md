@@ -15,9 +15,10 @@ source records, not distinct problems or independent errors.
 | 6 | PDF 143–171, §§6.1–6.7, including all 35 exercises, subparts and hints | 264 | 6 | 5 |
 | 7 | PDF 172–197, §§7.1–7.5, including all 18 exercises, subparts and hints | 211 | 6 | 6 |
 | 8 | PDF 198–227, §§8.1–8.5, including all 44 exercises, subparts and hints | 282 | 9 | 5 |
-| **Total** | **1886 source records** | **1801** | **51** | **34** |
+| 9 | PDF 228–267, §§9.1–9.10, including all 44 exercises, subparts and hints | 323 | 20 | 9 |
+| **Total** | **2238 source records** | **2124** | **71** | **43** |
 
-Next: Chapter 9 (`Chapter09`), PDF 228 (printed 211).
+Next: Chapter 10 (`Chapter10`), PDF 268 (printed 251).
 
 Chapter 1 distinguishes an exceptional integral slice and a local power
 limit from unrestricted readings. The mixed-partial example needs a scalar
@@ -105,6 +106,22 @@ One proof gap remains: the converse of Exercise 8.4.3 (PDF 219) asks
 for choice from the bare existence of reverse injections. The section
 version is proved separately. The example showing that an injection
 need not choose from the right fibers does not refute the implication.
+
+Chapter 9 covers printed pages 211–250. Its 352 records include relative
+limits and sequential envelopes, compactness, one-sided limits, extrema,
+intermediate values, monotone inverses, dense rational jumps, uniform
+continuity and limits at infinity.
+
+Nine literal readings have separate obstructions and corrections. A
+radius of zero is not positive (PDF 233), and a bounded set can be empty
+(234). Delete the actual pole at minus one and start the two quotient
+streams at one (243). The reciprocal has a singularity at an excluded
+point, not a discontinuous domain member (251). The inverse power map
+needs its actual image or a larger segment (259). Weak closeness allows
+endpoint equality (261), and ordinary continuity needs the input limit
+in the domain (263). Uniform continuity on a segment together with
+bounded-image preservation implies the segment bound (266). No separate
+unfinished proof step was identified in Chapter 9.
 
 Review covered rendered pages, source spans, names, dependencies and
 proof text only. **Lean was not run and the proofs remain unverified.**

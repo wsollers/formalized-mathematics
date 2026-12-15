@@ -275,4 +275,38 @@ source-labelled declaration; helpers and aliases do not add records.
   end extension preserves whole lower columns, equivalently equality
   or restriction before the first new point.
 
+## Chapter 9: Continuous functions on the real line
+
+- Intervals with extended endpoints are sets of `EReal`. Images under
+  `Real.toEReal` distinguish an open infinite end from an included
+  infinity. Ordinary closure and compactness are on `ℝ`. `AdherentTo`
+  uses weak distance bounds; `AdherenceBridge` identifies it with
+  closure membership. `Cluster` deletes the center first.
+- Real functions use ambient maps and explicit subsets. `AmbientExtension`
+  extends a subtype function and proves independence of the extension
+  for relative limits. Codomain restrictions use a range proof. Quotient
+  rules retain nonvanishing on the domain as well as at the limit.
+- `HasValue E f x L` requires adherence and tests **all** of `E` near
+  `x`, including `x` when present. Strict input and weak output bounds
+  give `Tendsto f (𝓝[E] x) (𝓝 L)`. The two sides intersect with strict
+  rays. `DiscontinuousIn` requires membership; a deleted singularity
+  can instead preclude any continuous extension. Relative upper and
+  lower limits lie in `EReal` and are attained as sequential envelopes.
+- The extremum and crossing arguments use real suprema with nonempty,
+  bounded-above sets. Monotonicity allows either direction; strict
+  monotonicity excludes ties. Inverses act on the actual image interval.
+  Exercise 9.8.5 uses an equivalence from `ℕ` to `ℚ`, gives the first
+  atom weight one, and sums strictly to the left. The weight threshold
+  at index `n` includes that index. Absolute summability justifies
+  reindexing and the geometric error bound.
+- `CommonRadius` has weak input and output inequalities. Equivalent
+  sequences on integer labels from `m` pass to natural offsets; the
+  difference lemma starts at one, the pair criterion at zero. The
+  latter uses direct tolerance selection, without the difference lemma.
+  The Cauchy and boundary arguments do not require a limit in the domain.
+- Infinite adherence is unboundedness in the specified direction.
+  The restricted tail filters `atTop ⊓ 𝓟 X` and `atBot ⊓ 𝓟 X` must be
+  nontrivial. Natural floor extends a zero-based stream to the line;
+  only the natural inputs are tested for the limit comparison.
+
 **Lean was not run and the proofs remain unverified.**
