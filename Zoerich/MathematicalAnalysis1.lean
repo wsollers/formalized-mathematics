@@ -233,3 +233,12 @@ import Zoerich.MathematicalAnalysis1.AppendixD.Bracketing
 import Zoerich.MathematicalAnalysis1.AppendixD.InversePowers
 import Zoerich.MathematicalAnalysis1.AppendixD.Factorials
 import Zoerich.MathematicalAnalysis1.AppendixD.Trapezoids
+import Zoerich.MathematicalAnalysis1.AppendixE.Mass
+import Zoerich.MathematicalAnalysis1.AppendixE.Reduction
+import Zoerich.MathematicalAnalysis1.AppendixE.Jump
+import Zoerich.MathematicalAnalysis1.AppendixE.Kernels
+import Zoerich.MathematicalAnalysis1.AppendixE.Functionals
+import Zoerich.MathematicalAnalysis1.AppendixE.Representation
+import Zoerich.MathematicalAnalysis1.AppendixE.Moments
+import Zoerich.MathematicalAnalysis1.AppendixE.Differentiation
+import Zoerich.MathematicalAnalysis1.AppendixE.Delta

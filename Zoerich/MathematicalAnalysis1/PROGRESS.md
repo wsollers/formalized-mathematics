@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-The source and proof-text pass covers PDF 22–597, through printed page 581,
-Appendix D §D.7. The pass includes examples,
+The source and proof-text pass covers PDF 22–605, through printed page 590,
+Appendix E §E.8. The pass includes examples,
 mathematical figures, proof constructions, exercises, hints, continuations
 and links from the two semester review lists.
 
@@ -79,7 +79,16 @@ and links from the two semester review lists.
 | §D.6 Applications | 595–596 | 15 | 1 | 4 | 20 |
 | §D.7 Trapezoids and periodic primitives | 596–597 | 15 | 0 | 1 | 16 |
 | Appendix D | 593–597 | 62 | 10 | 11 | 83 |
-| Cumulative | 22–597 | 3,098 | 203 | 335 | 3,636 |
+| §E.1 Mass and tagged Stieltjes sums | 598–600 | 20 | 0 | 2 | 22 |
+| §E.2 Smooth integrators | 600 | 4 | 0 | 0 | 4 |
+| §E.3 Integration against a step | 601 | 6 | 2 | 1 | 9 |
+| §E.4 Delta heuristic and step slopes | 601–602 | 3 | 0 | 0 | 3 |
+| §E.5 Test functions and shrinking averages | 602–603 | 9 | 1 | 1 | 11 |
+| §E.6 Functionals, representation and moments | 603 | 15 | 3 | 1 | 19 |
+| §E.7 Distributional differentiation | 604 | 7 | 1 | 1 | 9 |
+| §E.8 Step and delta derivatives, biduals | 604–605 | 12 | 1 | 1 | 14 |
+| Appendix E | 598–605 | 76 | 8 | 7 | 91 |
+| Cumulative | 22–605 | 3,174 | 211 | 342 | 3,727 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -302,8 +311,22 @@ constant, the harmonic correction sign, the half-log and omitted-term
 signs for the factorial and the unmatched trapezoid endpoint. No
 independent proof step is deferred for Appendix D.
 
+**Appendix E.** Reviewed PDF 598:1–605:38, including Example 4,
+Problem 1 by finite increments, §E.4.1, Problem 2(a–c) and (E.1–10).
+The pass distinguishes the heuristic delta density from the derivative
+of the step on tests. It includes the compact-interval representation
+of continuous linear functionals, mechanical and probability moments,
+their determinacy on a compact interval, and the final bidual comparison.
+
+Seven original readings remain open with linked obstructions and
+corrections: the missing initial value of the potential, the negative
+half of the string, right node versus tag, the singleton pulse, pointwise
+rather than almost-everywhere identification and the two omitted minus
+signs in derivative calculations. No independent proof step is deferred
+for Appendix E.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
 
-**Next source:** AppendixE, PDF 598, printed page 583.
+**Next source:** AppendixF, PDF 606, printed page 591.

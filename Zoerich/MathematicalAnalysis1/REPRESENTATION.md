@@ -886,5 +886,72 @@ differ by a constant on the unit interval, their zero means remove it,
 and periodicity extends equality to ℝ. In the final comparison `i = s−1`
 and the half jump absorbs the B₁ term.
 
+## Appendix E
+
+`Zoerich.MathematicalAnalysis1.AppendixE` covers PDF 598–605, printed
+583–590. Retain Example 4 and Problems 1 and 2(a–c) as numbered.
+
+**E.1–2.** An oriented increment determines a potential up to a constant.
+The potential based at a starts at zero. On the string the left endpoint
+is −1. Shrinking mass-to-length ratios diverge at the bead, not values of
+a real density. Particle motion uses `Fin n`, constant masses of positive
+total, differentiable trajectories and velocities differentiable at the
+time in question. For spatial mass use a measure, finite positive mass
+and an integrable position in a complete real normed space.
+
+Keep the Chapter 6 mesh filter on a < b. Cell i has nodes i and i+1
+and an independent closed-cell tag. Pair a vector tag value with a
+vector increment by a continuous real bilinear map. Real multiplication
+recovers `topic_2_1_9`; scalar action with identity integrator recovers
+`p360_l18`. For Problem 1 the integrand and product spaces are finite
+dimensional, with arbitrary real norms. The integrator may take values in
+any real normed space and has a continuous derivative relative to the
+closed interval. This includes complex multiplication over ℝ. Apply the
+finite increment bound after subtracting the tangent at the tag; the
+scalar mean-value sample does not generalize to vectors.
+
+**E.3–4.** H is right-continuous with H(0) = 1. The active cell contains
+zero in its left-open, right-closed part. Its contribution is the tag
+value, not the right-node value. The common-discontinuity argument is
+for real factors and compares retaggings of one inserted cell. Whole-line
+integration against H has the stated value on every truncation straddling
+zero. In (E.4) δ dx denotes this action. The left slope diverges, but
+the right slope is zero; (E.5) is asserted only distributionally in E.8.
+
+**E.5.** `p602_l36` uses globally smooth tests supported compactly inside
+(a,b). Extend the density by zero and use the proper-integral bridge
+before taking whole-line pairings. The symmetric averages in Problem 2
+use positive radii and continuity on an integrable neighborhood. At a
+relative endpoint where zero extension breaks continuity, recovery from
+the action instead uses shrinking tests centered just inside the interval.
+The intended pulse on [−r,r] has mass one. Approximate in L¹ by normalizing
+a smooth bump with outer radius r and plateau radius r/(1+η/4), for
+error less than η. Part (c) reflects the kernel; no symmetry is required.
+
+**E.6.** `Tests` denotes smooth compactly supported real tests on ℝ.
+Keep the algebraic dual separate from Mathlib's continuous distributions;
+`asForm` forgets continuity. Regular forms are represented by locally
+integrable functions modulo null changes. Tests off zero followed by one
+test nonzero at zero rule out a regular representative of δ.
+
+For a continuous linear functional on `C(Icc a b, ℝ)`, embed isometrically
+in bounded functions on a discrete copy of the interval. A Hahn–Banach
+extension acts on cumulative indicators. The prefix at a is empty and
+the first nonempty prefix includes a, so no endpoint mass is lost.
+For actual finite measures the same cuts give the cumulative mass and
+the tagged sums converge to the measure integral. Compact support of
+the law matters for the polynomial-density proof of moment determinacy.
+
+**E.7–8.** Negative precomposition with unit-direction test differentiation
+acts on the full algebraic dual and agrees with the continuous distribution
+derivative. Integration by parts for compactly supported C¹ densities and
+the positive half-line boundary calculation both retain the minus sign.
+Iterating gives (−1)ⁿ times the nth test derivative at zero for δ⁽ⁿ⁾.
+The final vector space and field share a universe. Evaluation embeds the
+space canonically in the algebraic bidual; a basis identifies it with
+its dual in finite dimension. In infinite dimension strict rank growth
+precludes surjectivity. The strict inclusion of regular forms is a
+separate assertion witnessed by δ.
+
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**

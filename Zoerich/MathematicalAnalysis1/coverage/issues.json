@@ -334,7 +334,14 @@
     {"id":"problem_d_6_6_c","pdf":[596,596],"lines":[46,60],"issue":"The finite harmonic correction must have a minus sign. The remainder already has the right sign.","counterexample":"problem_d_6_6_c_obstruction","correction":"problem_d_6_6_c_corrected"},
     {"id":"problem_d_6_6_d","pdf":[596,596],"lines":[61,78],"issue":"For the inclusive sum the half-log is positive. The next signed term must also be added.","counterexample":"problem_d_6_6_d_obstruction","correction":"problem_d_6_6_d_corrected"},
     {"id":"p596_l71","pdf":[596,596],"lines":[71,76],"issue":"The remainder is a positive fraction of the next signed term, not its negative.","counterexample":"p596_l71_obstruction","correction":"problem_d_6_6_d_corrected"},
-    {"id":"problem_d_7_7_a","pdf":[596,596],"lines":[82,89],"issue":"The endpoints must agree: use n for b. Interpret slow variation by a uniform small slope bound.","counterexample":"problem_d_7_7_a_obstruction","correction":"problem_d_7_7_a_corrected"}
+    {"id":"problem_d_7_7_a","pdf":[596,596],"lines":[82,89],"issue":"The endpoints must agree: use n for b. Interpret slow variation by a uniform small slope bound.","counterexample":"problem_d_7_7_a_obstruction","correction":"problem_d_7_7_a_corrected"},
+    {"id":"p598_l19","pdf":[598,598],"lines":[18,19],"issue":"The increment has value zero at a, independently of the potential.","counterexample":"p598_l19_obstruction","correction":"p598_l19_corrected"},
+    {"id":"p598_l28","pdf":[598,598],"lines":[26,28],"issue":"The printed negative range starts at positive one, hence is empty. Use −1.","counterexample":"p598_l28_obstruction","correction":"p598_l28_corrected"},
+    {"id":"p601_l16","pdf":[601,601],"lines":[16,18],"issue":"The sample is the independent tag ξᵢ, not xᵢ.","counterexample":"p601_l16_obstruction","correction":"p601_l16_corrected"},
+    {"id":"problem_e_5_2_b","pdf":[603,603],"lines":[4,11],"issue":"[ε,ε] has length zero. The normalization requires [−ε,ε]; approximation is in L¹, not uniform.","counterexample":"problem_e_5_2_b_obstruction","correction":"problem_e_5_2_b_corrected"},
+    {"id":"p603_l34","pdf":[603,603],"lines":[33,34],"issue":"The action forgets all null modifications. Use almost-everywhere classes.","counterexample":"p603_l34_obstruction","correction":"p603_l34_corrected"},
+    {"id":"p604_l24","pdf":[604,604],"lines":[24,30],"issue":"The unsigned equality contradicts the positive square example. Retain the minus as in (E.8).","counterexample":"p604_l24_obstruction","correction":"equation_e_8"},
+    {"id":"p604_l76","pdf":[604,604],"lines":[76,78],"issue":"A minus is missing immediately before the whole-line integral, although the next half-line expression has it.","counterexample":"p604_l76_obstruction","correction":"p604_l68_corrected"}
   ],
   "exclusions": [
     {"pdf":[22,22],"lines":[6,7],"reason":"Introductory comments on the language of the text."},
@@ -614,6 +621,30 @@
     {"pdf":[596,596],"printed":["580","580"],"lines":[1,3],"reason":"Running title and folio."},
     {"pdf":[596,596],"printed":["580","580"],"lines":[25,28],"reason":"Qualitative discussion of elementary computability; the concrete inverse-square example and its integral are separate claims."},
     {"pdf":[596,596],"printed":["580","580"],"lines":[81,81],"reason":"D.7 heading."},
-    {"pdf":[597,597],"printed":["581","581"],"lines":[1,3],"reason":"Running title and folio."}
+    {"pdf":[597,597],"printed":["581","581"],"lines":[1,3],"reason":"Running title and folio."},
+    {"pdf":[598,598],"printed":["583","583"],"lines":[1,6],"reason":"Appendix and subsection headings."},
+    {"pdf":[598,598],"printed":["583","583"],"lines":[7,16],"reason":"Review of integral applications, additivity, parameter invariance and elliptic length. The earlier non-elementarity issue is unchanged.","dependencies":["p398_l31","proposition_6_4_2","example_6_4_4","p403_l43","p404_l04","p404_l57","example_6_4_8","example_6_4_10","p410_l84","exercise_6_4_2"]},
+    {"pdf":[598,598],"printed":["583","583"],"lines":[33,34],"reason":"Terminology and historical attribution; the actual interval prescription follows.","dependencies":["p599_l04"]},
+    {"pdf":[598,598],"printed":["583","583"],"lines":[35,38],"reason":"Publication information and folio."},
+    {"pdf":[599,599],"printed":["584","584"],"lines":[1,3],"reason":"Running title and folio."},
+    {"pdf":[599,599],"printed":["584","584"],"lines":[91,91],"reason":"Transition to the definition."},
+    {"pdf":[599,599],"printed":["584","584"],"lines":[95,95],"reason":"Footnote 1 is biographical only."},
+    {"pdf":[600,600],"printed":["585","585"],"lines":[1,3],"reason":"Running title and folio."},
+    {"pdf":[600,600],"printed":["585","585"],"lines":[23,24],"reason":"E.2 heading."},
+    {"pdf":[601,601],"printed":["586","586"],"lines":[1,5],"reason":"Running title, folio and E.3 heading."},
+    {"pdf":[601,601],"printed":["586","586"],"lines":[36,37],"reason":"E.4 and E.4.1 headings."},
+    {"pdf":[601,601],"printed":["586","586"],"lines":[38,50],"reason":"Historical heuristic and repetition of the bead density and interval law, not a real-valued function with an infinite value.","dependencies":["p598_l29","p599_l04","p599_l11"]},
+    {"pdf":[602,602],"printed":["587","587"],"lines":[1,3],"reason":"Running title and folio."},
+    {"pdf":[602,602],"printed":["587","587"],"lines":[15,18],"reason":"Heuristic anticipation (E.5); the distributional identity is proved in E.8.","dependencies":["p605_l04"]},
+    {"pdf":[602,602],"printed":["587","587"],"lines":[22,28],"reason":"E.5 heading and informal input-response analogy."},
+    {"pdf":[603,603],"printed":["588","588"],"lines":[1,3],"reason":"Running title and folio."},
+    {"pdf":[603,603],"printed":["588","588"],"lines":[16,16],"reason":"E.6 heading."},
+    {"pdf":[603,603],"printed":["588","588"],"lines":[23,24],"reason":"Interpretive restatement of the recovery principle.","dependencies":["p602_l47"]},
+    {"pdf":[603,603],"printed":["588","588"],"lines":[35,40],"reason":"Transition and discussion of the scope of test spaces."},
+    {"pdf":[603,603],"printed":["588","588"],"lines":[46,49],"reason":"The step representation of evaluation was established in (E.3).","dependencies":["equation_e_3","topic_2_1_9_delta"]},
+    {"pdf":[603,603],"printed":["588","588"],"lines":[50,53],"reason":"Review of the center-of-mass integral.","dependencies":["p599_l78"]},
+    {"pdf":[604,604],"printed":["589","589"],"lines":[1,4],"reason":"Running title, folio and E.7 heading."},
+    {"pdf":[604,604],"printed":["589","589"],"lines":[61,61],"reason":"E.8 heading."},
+    {"pdf":[605,605],"printed":["590","590"],"lines":[1,3],"reason":"Running title and folio."}
   ]
 }
