@@ -65,7 +65,7 @@ private theorem closePairs {J : ℝ} (h : topic_2_1_9 f g a b J) (ε : ℝ) (e :
       subst i; simpa using xy⟩
     have m : Mesh p < δ := by
       rw [dist_comm,Real.dist_eq,abs_of_pos (sub_pos.mpr xy)] at r
-      apply Finset.sup'_lt_iff.mpr
+      apply (Finset.sup'_lt_iff _).mpr
       intro i hi
       have : i = 0 := by simpa [p] using hi
       subst i; exact r
@@ -78,10 +78,10 @@ private theorem closePairs {J : ℝ} (h : topic_2_1_9 f g a b J) (ε : ℝ) (e :
       intro j hj
       by_cases w : j = i
       · subst j; simp [cell,l,t,xy.le]
-      · simpa [w] using (leftTags q).mem j hj⟩
+      · simpa [w,leftTags] using (leftTags q).mem j hj⟩
     have C : dist (weightedSum f g s) (weightedSum f g (leftTags q)) < ε :=
       (dist_triangle_right _ _ J).trans_lt
-        ((add_lt_add (H s (u.trans_lt m)) (H (leftTags q) (u.trans_lt m))).trans_eq (add_halves ε))
+        ((add_lt_add (@H s (u.trans_lt m)) (@H (leftTags q) (u.trans_lt m))).trans_eq (add_halves ε))
     rw [Real.dist_eq, weightedSum, weightedSum] at C
     dsimp only [s,leftTags] at C
     rw [← Finset.sum_sub_distrib, Finset.sum_eq_single_of_mem i (Finset.mem_range.mpr hi)

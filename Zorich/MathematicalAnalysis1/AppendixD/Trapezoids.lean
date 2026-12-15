@@ -50,7 +50,7 @@ abbrev ChordAreasGiveHalfWeights := @problem_d_7_7_a_picture
 
 theorem p597_l39 (x : ℝ) :
     PeriodicWeight 1 x = x - ⌊x⌋ - 1/2 ∧ PeriodicWeight 1 x = Int.fract x - 1/2 := by
-  simp [PeriodicWeight,p595_l53,W,Int.fract]
+  simp only [PeriodicWeight,p595_l53,W,bernoulliFun_one,Nat.factorial_one,Nat.cast_one,div_one,Int.fract] <;> norm_num
 abbrev SawtoothWeight := @p597_l39
 
 theorem problem_d_7_7_b_graph (x y : ℝ) :
@@ -75,7 +75,7 @@ theorem problem_d_7_7_b (j : ℤ) (h : Ladder f 1 j (j+1)) :
       ∫ x in (j : ℝ)..j+1, PeriodicWeight 1 x * f 1 x := by
     apply integral_congr_Ioo_of_le (by linarith)
     intro x hx
-    rw [(p597_l39 x).1, Int.floor_eq_iff.mpr ⟨hx.1.le,hx.2⟩]
+    dsimp only; rw [(p597_l39 x).1, Int.floor_eq_iff.mpr ⟨hx.1.le,hx.2⟩]
   rw [eq]
   constructor <;> linarith
 abbrev OneStepTrapezoidParts := @problem_d_7_7_b
@@ -93,7 +93,7 @@ theorem problem_d_7_7_a_corrected (h : a < n) (d : Ladder f 1 a n) {ε : ℝ}
   have l : (a : ℝ) ≤ n := by exact_mod_cast h.le
   rw [p597_l43 h d, add_sub_cancel_left, ← Real.norm_eq_abs,
     ← abs_of_nonneg (sub_nonneg.mpr l)]
-  apply norm_integral_le_of_norm_le_const
+  apply intervalIntegral.norm_integral_le_of_norm_le_const
   rw [uIoc_of_le l]
   intro x hx
   have e : |PeriodicWeight 1 x| ≤ 1/2 := by
@@ -112,7 +112,7 @@ theorem p597_l59 (j : ℤ) :
     rw [← e]
     apply integral_congr_Ioo_of_le zero_le_one
     intro x hx
-    rw [(p597_l39 _).2, Int.fract_intCast_add, Int.fract_eq_self.mpr ⟨hx.1.le,hx.2⟩]
+    dsimp only; rw [(p597_l39 _).2, Int.fract_intCast_add, Int.fract_eq_self.mpr ⟨hx.1.le,hx.2⟩]
   simpa using integral_bernoulliFun_eq_zero (by decide : 1 ≠ 0)
 abbrev UnitSawtoothHasZeroMean := @p597_l59
 
@@ -138,8 +138,8 @@ theorem problem_d_7_7_c_primitive (j : ℤ) {x : ℝ}
         apply integral_eq_sub_of_hasDerivAt (f := fun t : ℝ => W 2 (t-j)) _
           (c.intervalIntegrable _ _)
         intro t _
-        simpa using (w_deriv 1 (t-j)).comp t ((hasDerivAt_id' t).sub_const (j : ℝ))
-  rw [e, sub_self, w_zero]; norm_num [B, Nat.factorial]; ring
+        simpa [Function.comp_def] using (w_deriv 1 (t-j)).comp t ((hasDerivAt_id' t).sub_const (j : ℝ))
+  rw [e, sub_self, w_zero]; norm_num [B, Nat.factorial] <;> ring
 abbrev ContinuousSecondPeriodicPrimitive := @problem_d_7_7_c_primitive
 
 theorem problem_d_7_7_c (j : ℤ) (h : Ladder f 2 j (j+1)) :
@@ -180,7 +180,7 @@ lemma weight_deriv (k : ℕ) (j : ℤ) (t : ℝ) (ht : t ∈ Set.Ioo (j : ℝ) (
       fun _ hx => cell_weight j (k+1) ⟨hx.1.le,hx.2⟩
   rw [cell_weight j k ⟨ht.1.le,ht.2⟩]
   apply HasDerivAt.congr_of_eventuallyEq _ e
-  simpa using (w_deriv k (t-j)).comp t ((hasDerivAt_id' t).sub_const (j : ℝ))
+  simpa [Function.comp_def] using (w_deriv k (t-j)).comp t ((hasDerivAt_id' t).sub_const (j : ℝ))
 
 theorem problem_d_7_7_e {k : ℕ} (hk : 0 < k) (x : ℝ) :
     PeriodicWeight k x = 1 / (k.factorial : ℝ) * bernoulliFun k (Int.fract x) ∧
@@ -200,10 +200,10 @@ theorem problem_d_7_7_e {k : ℕ} (hk : 0 < k) (x : ℝ) :
   have eq (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) : g t = g 0 := by
     have d (y : ℝ) (hy : y ∈ Set.Ioo (0 : ℝ) t) : HasDerivAt g 0 y := by
       have r : y ∈ Set.Ioo (0 : ℝ) 1 := ⟨hy.1,hy.2.trans_le ht.2⟩
-      simpa [g] using (du y r).sub (weight_deriv k 0 y (by simpa using r))
+      simpa [g,Pi.sub_def] using (du y r).sub (weight_deriv k 0 y (by simpa using r))
     have e := integral_eq_sub_of_hasDerivAt_of_le (f' := fun _ => (0 : ℝ)) ht.1
       c.continuousOn d (continuous_const.intervalIntegrable _ _)
-    rw [integral_zero] at e
+    rw [intervalIntegral.integral_zero] at e
     exact sub_eq_zero.mp e.symm
   have z : g 0 = 0 := by
     calc
@@ -218,7 +218,7 @@ theorem problem_d_7_7_e {k : ℕ} (hk : 0 < k) (x : ℝ) :
   funext y
   have e := sub_eq_zero.mp ((eq (Int.fract y)
     ⟨Int.fract_nonneg y, (Int.fract_lt_one y).le⟩).trans z)
-  rwa [show Int.fract y = y - ⌊y⌋ • (1 : ℝ) by simp [Int.fract, zsmul_eq_mul],
+  rwa [show Int.fract y = y - ⌊y⌋ • (1 : ℝ) by rw [Int.fract,zsmul_eq_mul,mul_one],
     pu.sub_zsmul_eq, (weight_period (k+1)).sub_zsmul_eq] at e
 abbrev NormalizedPeriodicPrimitives := @problem_d_7_7_e
 

@@ -20,8 +20,9 @@ lemma kernel_mean (h : a < b) (C : ContinuousOn f (Icc a b)) (G : ContinuousOn g
   obtain ⟨y,_,e,H⟩ := theorem_6_2_5 (corollary_6_1_1 h G)
     (corollary_6_1_1 h B.continuousOn) S
   obtain ⟨ξ,p,rfl⟩ := H G
-  have M := C.intervalIntegrable_of_Icc h.le
-  have N := (G.mul B.continuousOn).intervalIntegrable_of_Icc h.le
+  have M := C.intervalIntegrable_of_Icc (μ := volume) h.le
+  have N := (G.mul B.continuousOn).intervalIntegrable_of_Icc (μ := volume) h.le
+  simp only [Pi.mul_def] at N
   have E := integral_eq_sub_of_hasDerivAt_of_le h.le A D (M.add N)
   rw [integral_add M N,e,integral_eq_sub_of_hasDerivAt (fun t _ => U t)
     (B.intervalIntegrable a b)] at E
@@ -47,8 +48,8 @@ lemma two_halves (h : a < b) (C : ContinuousOn f (Icc a b)) (G : ContinuousOn g 
       · rw [uIcc_of_le e]; constructor <;> linarith
       rw [uIcc_of_ge e]; constructor <;> linarith)
   have E := integral_add_adjacent_intervals
-    ((C.mono (Icc_subset_Icc_right n)).intervalIntegrable_of_Icc m)
-    ((C.mono (Icc_subset_Icc_left m)).intervalIntegrable_of_Icc n)
+    ((C.mono (Icc_subset_Icc_right n)).intervalIntegrable_of_Icc (μ := volume) m)
+    ((C.mono (Icc_subset_Icc_left m)).intervalIntegrable_of_Icc (μ := volume) n)
   exact ⟨ξ,H q,by rw [← E,X,Y,w]; ring⟩
 
 lemma midpoint_half (h : a < b) (D : JetStep f u a b) (E : JetStep u v a b) (z : ℝ) :
@@ -61,9 +62,9 @@ lemma midpoint_half (h : a < b) (D : JetStep f u a b) (E : JetStep u v a b) (z :
     (.inr fun t _ => div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (sq_nonneg _)) (by norm_num))
   · intro t ht
     have X := (hasDerivAt_id' t).sub_const z
-    convert (X.mul (D.2.2 t ht)).sub (((X.pow 2).div_const 2).mul (E.2.2 t ht)) using 1
-    ring
-  intro t; convert ((((hasDerivAt_id' t).sub_const z).pow 3).neg.div_const 6) using 1; ring
+    convert (X.mul (D.2.2 t ht)).sub (((X.pow 2).div_const 2).mul (E.2.2 t ht)) using 1 <;> try rfl
+    simp only [Pi.pow_apply] <;> ring
+  intro t; convert ((((hasDerivAt_id' t).sub_const z).pow 3).neg.div_const 6) using 1 <;> first | rfl | ring
 
 -- 394:8-19 correction MidpointSecondOrder | The symmetric panel cancels the linear term. The positive quadratic kernel has mass (b−a)³/24.
 theorem exercise_6_3_9_c_1_corrected (h : a < b) (D : JetStep f u a b) (E : JetStep u v a b) :
@@ -91,13 +92,13 @@ theorem exercise_6_3_9_c_2 (h : a < b) (D : JetStep f u a b) (E : JetStep u v a 
   have G := D.2.1
   have J (t) : HasDerivAt K (k t) t := by
     have X := (hasDerivAt_id' t).sub_const a
-    convert (((X.pow 2).const_mul (b-a)).div_const 4).sub ((X.pow 3).div_const 6) using 1
-    unfold k; ring
+    convert (((X.pow 2).const_mul (b-a)).div_const 4).sub ((X.pow 3).div_const 6) using 1 <;> try rfl
+    unfold k; (try simp only [Pi.mul_apply,Pi.sub_apply,Pi.pow_apply,Pi.add_apply]); ring
   have A (t) (ht : t ∈ Ioo a b) : HasDerivAt F (f t+v t*k t) t := by
     have X := hasDerivAt_id' t
     convert ((X.sub_const ((a+b)/2)).mul (D.2.2 t ht)).add
-      ((((X.sub_const a).mul (X.const_sub b)).div_const 2).mul (E.2.2 t ht)) using 1
-    unfold k; ring
+      ((((X.sub_const a).mul (X.const_sub b)).div_const 2).mul (E.2.2 t ht)) using 1 <;> try rfl
+    unfold k; (try simp only [Pi.mul_apply,Pi.sub_apply,Pi.pow_apply,Pi.add_apply]); ring
   obtain ⟨ξ,q,Z⟩ := kernel_mean h C E.2.1 F K k (by unfold F k; fun_prop)
     (by unfold k; fun_prop) (.inl fun t ht =>
       div_nonneg (mul_nonneg (sub_nonneg.mpr ht.1) (sub_nonneg.mpr ht.2)) (by norm_num)) A J
@@ -131,12 +132,12 @@ lemma simpson_half (h : a < b) (D : JetStep f u a b) (E : JetStep u v a b)
     have B := A.add ((((X.pow 3).div_const 6).sub
       (((X.pow 2).const_mul l).div_const 2)).mul (G.2.2 t ht))
     convert B.add (((((X.pow 3).const_mul l).div_const 6).sub
-      ((X.pow 4).div_const 24)).mul (H.2.2 t ht)) using 1
-    unfold k; ring
+      ((X.pow 4).div_const 24)).mul (H.2.2 t ht)) using 1 <;> try rfl
+    unfold k; (try simp only [Pi.mul_apply,Pi.sub_apply,Pi.pow_apply,Pi.add_apply]); ring
   intro t
   have X := (hasDerivAt_id' t).sub_const z
-  convert (((X.pow 4).const_mul l).div_const 24).sub ((X.pow 5).div_const 120) using 1
-  unfold k; ring
+  convert (((X.pow 4).const_mul l).div_const 24).sub ((X.pow 5).div_const 120) using 1 <;> try rfl
+  unfold k; (try simp only [Pi.mul_apply,Pi.sub_apply,Pi.pow_apply,Pi.add_apply]); ring
 
 -- 394:17-19 exercise SimpsonRemainder | Reflect the quartic weight at mid-panel. The two middle jets cancel except for the value term.
 theorem exercise_6_3_9_c_3 (h : a < b) (D : JetStep f u a b) (E : JetStep u v a b)

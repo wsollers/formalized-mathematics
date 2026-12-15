@@ -23,7 +23,8 @@ theorem p603_l58 (m : ℝ → ℝ) {M J : ℝ} (pos : 0 < M)
     p599_l70 m a b M (J/M) := by
   refine ⟨pos,by simpa [p603_l53] using z,?_⟩
   rw [mul_div_cancel₀ _ pos.ne']
-  simpa [p603_l53,id] using w
+  change topic_2_1_9 (fun x : ℝ => x) m a b J
+  simpa [p603_l53] using w
 abbrev CenterFromFirstTwoMoments := @p603_l58
 
 private def expectationMap (μ : Measure (Icc a b)) [IsFiniteMeasure μ] :

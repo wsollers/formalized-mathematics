@@ -37,7 +37,7 @@ theorem exercise_6_5_1_b : ∃ C, ∀ x, HasTail sinc x .infinity (C-p380_l77 si
     (H.2.sub_const _).congr' ?_⟩⟩
   exact Eventually.of_forall fun t => by
     unfold p380_l77
-    linarith [integral_add_adjacent_intervals (continuous_sinc.intervalIntegrable 0 x)
+    linarith [integral_add_adjacent_intervals (μ := volume) (continuous_sinc.intervalIntegrable 0 x)
       (continuous_sinc.intervalIntegrable x t)]
 
 -- 427:4-12 exercise CosineIntegralError | Integration by parts bounds the remainder by ∫ₓ^∞ t⁻²dt=1/x. Thus x>10⁴ is sufficient.
@@ -52,14 +52,14 @@ theorem exercise_6_5_1_c (h : 10000 < x) :
     filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht
     simp only [Real.norm_eq_abs,abs_mul,abs_inv,abs_of_pos ht]
     exact mul_le_of_le_one_right (by positivity) (abs_sin_le_one t)
-  have A := (p417_l12 (a := x) (ω := .infinity) (I := I) (f := fun t => t⁻¹)
+  have A := (p417_l12 (a := x) («ω» := .infinity) (I := I) (f := fun t => t⁻¹)
     (u := fun t => -(1/t^2)) (g := sin) (v := cos) (by trivial)
-    (fun t ht => by simpa [one_div] using ((hasDerivAt_id' t).inv (q t ht).ne').hasDerivWithinAt)
+    (fun t ht => by simpa [Pi.inv_def,div_eq_mul_inv] using ((hasDerivAt_id' t).inv (q t ht).ne').hasDerivWithinAt)
     (fun t _ => (hasDerivAt_sin t).hasDerivWithinAt)
     ((continuousOn_const.div (by fun_prop) (fun t ht => pow_ne_zero _ (q t ht).ne')).neg)
     continuous_cos.continuousOn Z).mp (by simpa [div_eq_mul_inv,mul_comm] using H)
-  have B := proposition_6_5_1_c (example_6_5_1.mpr (p := 2) (I := 1) (by norm_num))
-    (c := x) ⟨by linarith,trivial⟩
+  have B := proposition_6_5_1_c ((example_6_5_1 (p := 2) (I := 1)).mpr (by norm_num))
+    (c := x) ⟨(by linarith : (1:ℝ) ≤ x),trivial⟩
   obtain ⟨_,J,K,U,V⟩ := (absoluteCompare A.1 B (by
     intro t ht
     have := q t ht
@@ -77,18 +77,18 @@ lemma unweight (C : Continuous f) (l : p ≤ 0)
     (h : Converges (fun t => f t/t^p) 1 .infinity) : Converges f 1 .infinity := by
   have G : Local (fun t => t^p) 1 .infinity :=
     localContinuous (by trivial) fun t ht => continuousWithinAt_id.rpow_const
-      (Or.inl (one_pos.trans_le ht.1).ne')
+      (Or.inl (one_pos.trans_le (show 1 ≤ t from ht.1)).ne')
   have U : AntitoneOn (fun t => t^p) (part 1 .infinity) :=
     fun x hx y _ e => rpow_le_rpow_of_nonpos (one_pos.trans_le hx.1) e l
   have B : TailBound (fun t => t^p) 1 .infinity := by
     refine ⟨1,fun t ht => ?_⟩
-    rw [abs_of_pos (rpow_pos_of_pos (one_pos.trans_le ht.1) _)]
-    simpa using U (show (1:ℝ) ∈ part 1 .infinity from ⟨le_rfl,trivial⟩) ht ht.1
+    rw [abs_of_pos (rpow_pos_of_pos (one_pos.trans_le (show 1 ≤ t from ht.1)) _)]
+    simpa using U (show (1:ℝ) ∈ part 1 .infinity from ⟨show (1:ℝ) ≤ 1 from le_rfl,trivial⟩) ht ht.1
   obtain ⟨I,H⟩ := proposition_6_5_4_a h G (.inr U) B
   refine ⟨I,localContinuous (by trivial) C.continuousOn,H.2.congr' ?_⟩
   filter_upwards [eventually_gt_atTop (1:ℝ)] with b hb
   apply integral_congr; rw [uIcc_of_le hb.le]
-  exact fun t ht => div_mul_cancel₀ _ (rpow_pos_of_pos (one_pos.trans_le ht.1) _).ne'
+  exact fun t ht => div_mul_cancel₀ _ (rpow_pos_of_pos (one_pos.trans_le (show 1 ≤ t from ht.1)) _).ne'
 
 lemma periodic_failure (T : ℝ) (h : 0 < T) (x y : ℝ)
     (u : ∀ n : ℕ, |∫ t in (x+n*T)..(y+n*T), f t| ≥ 1) :
@@ -106,16 +106,16 @@ lemma absolutePower (C : Continuous f) (B : ∀ x, |f x| ≤ 1)
     definition_6_5_4 (fun t => f t/t^p) 1 .infinity ↔ 1 < p := by
   have L : Local (fun t => f t/t^p) 1 .infinity := by
     apply localContinuous (by trivial)
-    intro t ht; have r := one_pos.trans_le ht.1
+    intro t ht; have r := one_pos.trans_le (show 1 ≤ t from ht.1)
     exact C.continuousWithinAt.div (continuousWithinAt_id.rpow_const (Or.inl r.ne')) (rpow_pos_of_pos r _).ne'
   constructor
   · rintro ⟨_,I,H⟩
     by_contra! l
     have K : Local (fun t => |f t/t|) 1 .infinity := localContinuous (by trivial)
-      (C.continuousOn.div continuousOn_id (fun t ht => (one_pos.trans_le ht.1).ne')).abs
+      (C.continuousOn.div continuousOn_id (fun t ht => (one_pos.trans_le (show 1 ≤ t from ht.1)).ne')).abs
     obtain ⟨J,M,_⟩ := theorem_6_5_1 K H (by
       intro t ht
-      have r := one_pos.trans_le ht.1
+      have r := one_pos.trans_le (show 1 ≤ t from ht.1)
       refine ⟨abs_nonneg _,?_⟩
       rw [abs_div,abs_div,abs_of_pos r,abs_of_pos (rpow_pos_of_pos r _)]
       exact div_le_div_of_nonneg_left (abs_nonneg _) (rpow_pos_of_pos r _)
@@ -124,7 +124,7 @@ lemma absolutePower (C : Continuous f) (B : ∀ x, |f x| ≤ 1)
   intro r
   exact (absoluteCompare L (example_6_5_1.mpr ⟨r,rfl⟩) (by
     intro t ht
-    have w := rpow_pos_of_pos (one_pos.trans_le ht.1) p
+    have w := rpow_pos_of_pos (one_pos.trans_le (show 1 ≤ t from ht.1)) p
     rw [abs_div,abs_of_pos w]
     exact div_le_div_of_nonneg_right (B _) w.le)).1
 
@@ -137,7 +137,7 @@ theorem exercise_6_5_2_a (p : ℝ) :
   refine ⟨⟨?_,fun l => trigPower one_pos l continuous_sin (sinBound _)⟩,
     ⟨?_,fun l => trigPower one_pos l continuous_cos (cosBound _)⟩,
     absolutePower continuous_sin abs_sin_le_one (trigonometric_not_abs le_rfl continuous_sin (-1)
-      abs_sin_le_one (by intro t; rw [cos_two_mul']; ring)),
+      abs_sin_le_one (by intro t; rw [cos_two_mul']; nlinarith [sin_sq_add_cos_sq t])),
     absolutePower continuous_cos abs_cos_le_one (trigonometric_not_abs le_rfl continuous_cos 1
       abs_cos_le_one (by intro t; rw [cos_two_mul]; ring))⟩
   · intro H; by_contra! l
@@ -161,14 +161,14 @@ lemma fresnel_limit (C : ContDiff ℝ ∞ f) (D : TailBound (p380_l77 f 1) 1 .in
   filter_upwards [eventually_gt_atTop (1:ℝ)] with b hb
   have S : MapsTo sqrt (uIcc 1 b) (Icc 1 (√b)) := by
     rw [uIcc_of_le hb.le]; exact fun t ht => ⟨by simpa using sqrt_le_sqrt ht.1,sqrt_le_sqrt ht.2⟩
-  have P (t) (ht : t ∈ uIcc 1 b) : 0 < t := by rw [uIcc_of_le hb.le] at ht; exact one_pos.trans_le ht.1
+  have P (t) (ht : t ∈ uIcc 1 b) : 0 < t := by rw [uIcc_of_le hb.le] at ht; exact one_pos.trans_le (show 1 ≤ t from ht.1)
   have E := (proposition_6_3_3 (φ := sqrt) (v := fun t => 1/(2*√t))
     (fun t ht => ((hasDerivAt_id' t).sqrt (P t ht).ne').hasDerivWithinAt)
     (continuousOn_const.div (by fun_prop) fun t ht => by have := P t ht; positivity)
     S sqrt_one rfl U.continuous.continuousOn).2
   have W : p380_l77 (fun t => f t/t^((1:ℝ)/2)) 1 b / 2 = ∫ t in (1:ℝ)..√b, F t := by
-    rw [E,p380_l77,← integral_div]
-    apply integral_congr; intro t ht; unfold F
+    rw [E,p380_l77,← intervalIntegral.integral_div]
+    apply integral_congr; intro t ht; dsimp only; unfold F
     rw [sq_sqrt (P t ht).le,← sqrt_eq_rpow]; ring
   unfold fresnel; rw [W]
   exact congrArg (fun z => 1/√2*z) (integral_add_adjacent_intervals

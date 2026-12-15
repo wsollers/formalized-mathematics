@@ -33,7 +33,7 @@ theorem midterm_3_1_jensen {a b : ℝ} (f g : ℝ → ℝ) (h : Proper g a b)
     (w := fun i => dx v.p i/(b-a)) (p := fun i => g (v.t i))
     (fun i hi => div_nonneg (width_pos _ (Finset.mem_range.mp hi)).le p.le)
     (by rw [← Finset.sum_div,widths,div_self p.ne']) (fun _ _ => mem_univ _)
-  simpa [definition_6_1_3,Finset.sum_div,div_eq_mul_inv,smul_eq_mul,mul_assoc,mul_comm,
+  simpa [definition_6_1_3,Finset.sum_div,Finset.mul_sum,Finset.sum_mul,div_eq_mul_inv,smul_eq_mul,mul_assoc,mul_comm,
     mul_left_comm] using t
 abbrev TaggedIntegralJensen := @midterm_3_1_jensen
 
@@ -42,7 +42,9 @@ private lemma bellBand (t : ℝ) : 1-t^2 ≤ bell t ∧ bell t ≤ 1-t^2+t^4/2 :
     apply monotoneOn_of_deriv_nonneg (convex_Ici _) (by fun_prop) (by fun_prop)
     intro x _
     have d := hasDerivAt_id' x
-    rw [(((d.const_sub 1).add ((d.pow 2).div_const 2)).sub d.neg.exp).deriv]
+    have eq := (((d.const_sub 1).add ((d.pow 2).div_const 2)).sub d.neg.exp).deriv
+    simp only [Pi.add_def,Pi.sub_def,Pi.pow_apply,Pi.neg_apply] at eq
+    rw [eq]
     norm_num; linarith [add_one_le_exp (-x)]
   have b := m left_mem_Ici (mem_Ici.mpr (sq_nonneg t)) (sq_nonneg t)
   unfold bell; norm_num at b
@@ -53,15 +55,15 @@ theorem midterm_3_2 : let I := ∫ t in (0:ℝ)..1, bell t
     0 < I ∧ |I-0.72|/I < 0.1 := by
   intro I
   have c : Continuous bell := by unfold bell; fun_prop
-  have e := integral_mono_on zero_le_one
-    ((show Continuous (fun t : ℝ => 1-t^2) by fun_prop).intervalIntegrable 0 1)
-    (c.intervalIntegrable 0 1) (fun t _ => (bellBand t).1)
-  have u := integral_mono_on zero_le_one (c.intervalIntegrable 0 1)
-    ((show Continuous (fun t : ℝ => 1-t^2+t^4/2) by fun_prop).intervalIntegrable 0 1)
+  have e := integral_mono_on (μ := volume) zero_le_one
+    ((show Continuous (fun t : ℝ => 1-t^2) by fun_prop).intervalIntegrable (μ := volume) 0 1)
+    (c.intervalIntegrable (μ := volume) 0 1) (fun t _ => (bellBand t).1)
+  have u := integral_mono_on (μ := volume) zero_le_one (c.intervalIntegrable (μ := volume) 0 1)
+    ((show Continuous (fun t : ℝ => 1-t^2+t^4/2) by fun_prop).intervalIntegrable (μ := volume) 0 1)
     (fun t _ => (bellBand t).2)
-  have k (n : ℕ) := (show Continuous (fun t : ℝ => t^n) by fun_prop).intervalIntegrable 0 1
-  rw [integral_add (intervalIntegrable_const.sub (k 2)) ((k 4).div_const 2),integral_div] at u
-  rw [integral_sub intervalIntegrable_const (k 2)] at e u
+  have k (n : ℕ) := (show Continuous (fun t : ℝ => t^n) by fun_prop).intervalIntegrable (μ := volume) 0 1
+  rw [integral_add (intervalIntegrable_const.sub (k 2)) ((k 4).div_const 2),intervalIntegral.integral_div] at u
+  rw [intervalIntegral.integral_sub intervalIntegrable_const (k 2)] at e u
   norm_num [integral_pow] at e u
   unfold I
   have h : 0 < ∫ t in (0:ℝ)..1, bell t := by linarith
@@ -97,18 +99,18 @@ private lemma tailD (n : ℕ) {x : ℝ} (h : 0 < x) :
     HasDerivAt (tailError n) (-(4/√π)*coeff n*bell x/x^(2*n)) x := by
   induction n with
   | zero =>
-    convert (midterm_3_3.2.2.2.2 x).const_sub 1 using 1
+    convert! (midterm_3_3.2.2.2.2 x).const_sub 1 using 1
     · funext t; simp [tailError]
-    · simp [coeff]; ring
+    · norm_num [coeff] <;> ring <;> simp
   | succ n ih =>
     have e : tailError (n+1) = fun t => tailError n t-2/√π*bell t*(coeff n/t^(2*n+1)) := by
       funext t; rw [tailError,Finset.sum_range_succ,tailError]; ring
     rw [e]
-    convert ih.sub (((bell_derivative x).const_mul (2/√π)).mul
-      ((hasDerivAt_const x (coeff n)).div ((hasDerivAt_id' x).pow (2*n+1)) (by positivity))) using 1
-    simp only [coeff,Nat.add_sub_cancel,Nat.cast_add,Nat.cast_mul,Nat.cast_one,Nat.cast_ofNat,
+    convert! ih.sub (((bell_derivative x).const_mul (2/√π)).mul
+      ((hasDerivAt_const x (coeff n)).div ((hasDerivAt_id' x).pow (2*n+1)) (show x^(2*n+1) ≠ 0 from pow_ne_zero _ h.ne'))) using 1
+    simp only [Pi.div_apply,Pi.pow_apply,Pi.mul_apply,coeff,Nat.add_sub_cancel,Nat.cast_add,Nat.cast_mul,Nat.cast_one,Nat.cast_ofNat,
       Nat.mul_add,pow_add,pow_one]
-    field_simp; ring
+    field_simp <;> ring
 
 -- 568:46-47 The recurrence gives an asymptotic expansion to every finite order.
 theorem midterm_3_3_series (n : ℕ) :
@@ -122,8 +124,8 @@ theorem midterm_3_3_series (n : ℕ) :
   let m := 2*n+1
   have d (t : ℝ) (h : 0 < t) :
       HasDerivAt (fun x => bell x/x^m) (-(bell t*(2*t^2+m))/t^(m+1)) t := by
-    convert (bell_derivative t).div ((hasDerivAt_id' t).pow m) (by positivity) using 1
-    unfold m; rw [Nat.add_sub_cancel,pow_succ,pow_succ]; field_simp; ring
+    convert! (bell_derivative t).div ((hasDerivAt_id' t).pow m) (show t^m ≠ 0 from pow_ne_zero _ h.ne') using 1
+    simp only [Pi.pow_apply]; unfold m; rw [Nat.add_sub_cancel,pow_succ,pow_succ]; field_simp <;> ring
   apply HasDerivAt.lhopital_zero_atTop
     (f' := fun t => -(4/√π)*coeff (n+1)*bell t/t^(2*(n+1)))
     (g' := fun t => -(bell t*(2*t^2+m))/t^(m+1))
@@ -131,7 +133,8 @@ theorem midterm_3_3_series (n : ℕ) :
     ((eventually_gt_atTop (0:ℝ)).mono fun _ ht => d _ ht)
   · filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht
     unfold bell; exact div_ne_zero (neg_ne_zero.mpr (by positivity)) (by positivity)
-  · simpa [tailError] using (midterm_3_3.2.2.1.const_sub 1).sub ((b.const_mul (2/√π)).mul s)
+  · unfold tailError
+    simpa only [tailError,sub_self,mul_zero,zero_mul,sub_zero] using (midterm_3_3.2.2.1.const_sub 1).sub ((b.const_mul (2/√π)).mul s)
   · exact b.div_atTop (tendsto_pow_atTop (by omega))
   have t : Tendsto (fun x : ℝ => 2*x^2+m) atTop atTop :=
     tendsto_atTop_add_const_right _ _ ((tendsto_pow_atTop (by decide : 2 ≠ 0)).const_mul_atTop
@@ -139,7 +142,7 @@ theorem midterm_3_3_series (n : ℕ) :
   apply ((tendsto_const_nhds (x := 4/√π*coeff (n+1))).div_atTop t).congr'
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   have : 0 < bell x := exp_pos _
-  rw [show 2*(n+1) = m+1 by unfold m; omega]; field_simp; ring
+  rw [show 2*(n+1) = m+1 by unfold m; omega]; field_simp <;> ring
 abbrev AllGaussianCorrections := @midterm_3_3_series
 
 -- 568:46-47 Zero is outside the domain; at every other real argument the terms fail to vanish.
@@ -158,10 +161,10 @@ theorem midterm_3_3_diverges (x : ℝ) (h : x ≠ 0) :
       apply ih.trans
       have p : x^2 < n := l.trans_le (by exact_mod_cast hn)
       unfold u
-      rw [coeff,show 2*(n+1)+1 = (2*n+1)+2 by omega,pow_add,abs_div,abs_div,abs_div,
+      rw [coeff,show 2*(n+1)+1 = (2*n+1)+2 by omega,pow_add x (2*n+1) 2,abs_div,abs_div,abs_div,
         abs_mul,abs_neg,abs_mul,abs_of_pos (sq_pos_of_ne_zero h),
         abs_of_pos (show (0:ℝ) < 2*n+1 by positivity)]
-      norm_num; field_simp; nlinarith [abs_nonneg (coeff n)]
+      norm_num; field_simp; rw [le_div_iff₀ (sq_pos_of_ne_zero h)]; nlinarith [mul_le_mul_of_nonneg_left p.le (abs_nonneg (coeff n))]
   intro t
   have j : 0 < u N := abs_pos.mpr (div_ne_zero (k N) (by positivity))
   have a := ge_of_tendsto t.abs ((eventually_ge_atTop N).mono b)

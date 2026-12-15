@@ -18,18 +18,18 @@ lemma sliding_bound (x : ℝ) (H : 2 < |x|) : |sliding x-edgeTerm x| ≤ 2/x^2 :
     rw [uIcc_of_le h] at ht
     rcases lt_abs.mp H with l|l
     · exact ⟨by nlinarith [ht.1],by linarith [ht.1]⟩
-    exact ⟨by nlinarith [ht.2,mul_nonneg (show 0 ≤ x-2*t by linarith [ht.2])
-      (show 0 ≤ -x-2*t by linarith [ht.2])],by linarith [ht.2]⟩
+    have prod := mul_nonneg (show 0 ≤ x-2*t by linarith [ht.2]) (show 0 ≤ -x-2*t by linarith [ht.2])
+    exact ⟨by nlinarith,by linarith [ht.2]⟩
   have I : IntervalIntegrable k volume x (x+1) :=
     (show ContinuousOn k (uIcc x (x+1)) from
       (by apply ContinuousOn.div (by fun_prop) (by fun_prop)
-          intro t ht; exact mul_ne_zero (by norm_num) (pow_ne_zero _ (N t ht).2))).intervalIntegrable _
+          intro t ht; exact mul_ne_zero (by norm_num) (pow_ne_zero _ (N t ht).2))).intervalIntegrable
   have C : Continuous (fun t : ℝ => sin (t^2)) := by fun_prop
   have D (t) (ht : t ∈ uIcc x (x+1)) : HasDerivAt F (sin (t^2)+k t) t := by
     have T := hasDerivAt_id' t
-    convert (T.pow 2).cos.neg.div (T.const_mul 2)
+    convert! (T.pow 2).cos.neg.div (T.const_mul 2)
       (mul_ne_zero (by norm_num) (N t ht).2) using 1
-    unfold k; field_simp [(N t ht).2]; ring
+    simp only [Pi.pow_apply,Pi.neg_apply]; unfold k; field_simp [(N t ht).2]; ring
   have A := integral_eq_sub_of_hasDerivAt D ((C.intervalIntegrable _ _).add I)
   rw [integral_add (C.intervalIntegrable _ _) I] at A
   have E : sliding x-edgeTerm x = -(∫ t in x..(x+1), k t) := by
@@ -74,7 +74,7 @@ lemma phase_error (ε : ℝ) (h : 0 < ε) :
   apply lt_of_le_of_lt (abs_add_le _ _)
   rw [abs_mul,abs_div,abs_mul,abs_of_pos (by norm_num : (0:ℝ) < 2)]
   have D := mul_le_mul_of_nonneg_left (sliding_bound x hx) X.le
-  have B : |x|*(2/x^2) = 2/|x| := by rw [← sq_abs x]; field_simp
+  have B : |x| * (2/x^2) = 2/|x| := by rw [← sq_abs x]; field_simp
   rw [B] at D
   have K := div_le_div₀ zero_le_one (abs_cos_le_one ((x+1)^2)) X U
   apply (add_le_add D K).trans_lt
@@ -121,8 +121,8 @@ theorem exercise_6_3_6_b :
     obtain ⟨b,k⟩ := eventually_atTop.1 (eventually_sup.mp (phase_error _ (half_pos h))).1
     obtain ⟨x,l,r⟩ := realize_phase p (max B b) _ (half_pos h)
     obtain ⟨q,s⟩ := max_lt_iff.mp l
-    exact ⟨x,q,by simpa using (abs_sub_le (x*sliding x) (differenceWave x) (cos p)).trans_lt
-      (add_lt_add (k x s.le) r)⟩
+    refine ⟨x,q,?_⟩
+    linarith [(abs_sub_le (x*sliding x) (differenceWave x) (cos p)),k x s.le,r]
   have A (y : ℝ) (h : y < -1) : y ∈ L := by
     filter_upwards [phase_error (-1-y) (by linarith)] with x hx
     have := (abs_lt.mp hx).1; unfold differenceWave at this

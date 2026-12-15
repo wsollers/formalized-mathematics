@@ -48,23 +48,26 @@ def eapprox (n : ℕ) (t : ℝ) :=
 lemma exp_piece (n : ℕ) (h : 0 < x) :
     HasDerivAt (fun t => exp (-t)/t^(n+1))
       (-(exp (-x)/x^(n+1))-((n:ℝ)+1)*exp (-x)/x^(n+2)) x := by
-  convert (hasDerivAt_id' x).neg.exp.div ((hasDerivAt_id' x).pow (n+1)) (by positivity) using 1
-  simp only [Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel,pow_succ]
-  field_simp; ring
+  apply ((hasDerivAt_id' x).neg.exp.div ((hasDerivAt_id' x).pow (n+1))
+    (show x^(n+1) ≠ 0 from pow_ne_zero _ h.ne')).congr_deriv
+  simp only [Pi.pow_apply,Pi.neg_apply,Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel,pow_succ]
+  field_simp <;> ring
 
 lemma approx_derivative (n : ℕ) (h : 0 < x) :
     HasDerivAt (eapprox n) (-(exp (-x)/x)+ecoef (n+1)*exp (-x)/x^(n+2)) x := by
   induction n with
   | zero =>
-    convert exp_piece 0 h using 1
-    · ext; simp [eapprox,ecoef]
-    · norm_num [ecoef]; ring
+    rw [show eapprox 0 = fun t => exp (-t)/t^(0+1) by funext t; simp [eapprox,ecoef]]
+    apply (exp_piece 0 h).congr_deriv
+    norm_num [ecoef]; ring
   | succ n ih =>
-    convert ih.add ((exp_piece (n+1) h).const_mul (ecoef (n+1))) using 1
-    · ext; simp only [eapprox,Finset.sum_range_succ]
-    · rw [show ecoef (n+1+1) = -((n:ℝ)+2)*ecoef (n+1) by
-        unfold ecoef; rw [Nat.factorial_succ,pow_succ]; push_cast; ring]
-      push_cast; ring
+    have e : eapprox (n+1) = fun t => eapprox n t + ecoef (n+1)*(exp (-t)/t^(n+2)) := by
+      funext t; unfold eapprox; rw [Finset.sum_range_succ]
+    rw [e]
+    apply (ih.add ((exp_piece (n+1) h).const_mul (ecoef (n+1)))).congr_deriv
+    rw [show ecoef (n+1+1) = -((n:ℝ)+2)*ecoef (n+1) by
+      unfold ecoef; rw [Nat.factorial_succ,pow_succ]; push_cast; ring]
+    push_cast; ring
 
 lemma exp_piece_limit (n : ℕ) : Tendsto (fun t : ℝ => exp (-t)/t^(n+1)) atTop (𝓝 0) :=
   (tendsto_exp_atBot.comp tendsto_neg_atTop_atBot).div_atTop (tendsto_pow_atTop (by omega))
@@ -77,18 +80,20 @@ theorem exercise_6_5_4_b (n : ℕ) :
       (show Tendsto (fun t : ℝ => -t) atTop atBot from tendsto_neg_atTop_atBot)
     simpa [ei] using D.neg
   have K : Tendsto (eapprox n) atTop (𝓝 0) := by
+    change Tendsto (fun t => eapprox n t) atTop (𝓝 0)
     simpa [eapprox] using tendsto_finsetSum (Finset.range (n+1))
       (fun i _ => (exp_piece_limit i).const_mul (ecoef i))
   apply HasDerivAt.lhopital_zero_atTop
     (f' := fun x => -(ecoef (n+1)*exp (-x)/x^(n+2)))
     (g' := fun x => -(exp (-x)/x^(n+1))-((n:ℝ)+1)*exp (-x)/x^(n+2))
   · filter_upwards [eventually_gt_atTop (0:ℝ)] with x h
-    convert ((ei_derivative (neg_lt_zero.mpr h)).comp x (hasDerivAt_id' x).neg).neg.sub
-      (approx_derivative n h) using 1
-    field_simp; ring
+    apply ((((ei_derivative (neg_lt_zero.mpr h)).comp x (hasDerivAt_id' x).neg).neg).sub
+      (approx_derivative n h)).congr_deriv
+    try simp only [Pi.neg_apply]
+    field_simp <;> ring
   · exact (eventually_gt_atTop (0:ℝ)).mono fun _ ht => exp_piece n ht
   · filter_upwards [eventually_gt_atTop (0:ℝ)] with t h
-    exact (sub_neg_of_neg_of_pos (by exact neg_neg_of_pos (by positivity)) (by positivity)).ne
+    exact (sub_neg.mpr (lt_trans (by exact neg_neg_of_pos (by positivity)) (by positivity))).ne
   · simpa using H.sub K
   · exact exp_piece_limit n
   have U : Tendsto (fun x : ℝ => ecoef (n+1)/(x+(n+1:ℝ))) atTop (𝓝 0) :=
@@ -96,7 +101,7 @@ theorem exercise_6_5_4_b (n : ℕ) :
   apply U.congr'
   filter_upwards [eventually_gt_atTop (0:ℝ)] with t h
   have z : -(exp (-t)/t^(n+1))-((n:ℝ)+1)*exp (-t)/t^(n+2) ≠ 0 :=
-    (sub_neg_of_neg_of_pos (neg_neg_of_pos (by positivity)) (by positivity)).ne
+    (sub_neg.mpr (lt_trans (neg_neg_of_pos (by positivity)) (by positivity))).ne
   rw [div_eq_div_iff (by positivity) z]
   simp only [pow_succ]; field_simp; ring
 
@@ -110,7 +115,7 @@ theorem exercise_6_5_4_c (x : ℝ) :
   have W : Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 0) := by
     rw [mul_zero] at D
     apply D.congr'; exact Eventually.of_forall fun n => by
-      unfold ecoef; rw [neg_eq_neg_one_mul x,mul_pow]
+      dsimp only; unfold ecoef; rw [neg_eq_neg_one_mul x,mul_pow]
       have P : (n.factorial:ℝ) ≠ 0 := by positivity
       have e : (-1:ℝ)^n*(-1)^n = 1 := by rw [← mul_pow]; norm_num
       field_simp
@@ -121,7 +126,7 @@ lemma log_inverse_continuity : ContinuousOn (fun t : ℝ => 1/log t) (Ico 0 1) :
   intro t ht
   rcases ht.1.eq_or_lt with rfl|l
   · have H : Tendsto (fun t : ℝ => 1/log t) (𝓝[>] 0) (𝓝 (1/log 0)) := by
-      simpa [one_div] using tendsto_log_nhdsGT_zero.inv_tendsto_atBot
+      simpa [one_div,Pi.inv_def] using tendsto_log_nhdsGT_zero.inv_tendsto_atBot
     apply (show ContinuousWithinAt (fun t : ℝ => 1/log t) (Ici 0) 0 from by
       rw [show Ici (0:ℝ) = insert 0 (Ioi 0) by ext t; simp [le_iff_eq_or_lt,eq_comm],
         continuousWithinAt_insert_self]; exact H).mono
@@ -138,8 +143,7 @@ theorem p426_l38 (h : x ∈ Ioo (0:ℝ) 1) : example_6_5_21 x (∫ t in (0:ℝ).
 -- 427:81-84 exercise LowerLiEquivalent | The derivative quotient is log x/(log x−1), tending to one.
 theorem exercise_6_5_4_d :
     Tendsto (fun x : ℝ => (∫ t in (0:ℝ)..x, 1/log t)/(x/log x)) (𝓝[>] 0) (𝓝 1) := by
-  have E := earlier (α := .finite 0) (x := 1) one_pos
-  have H : ∀ᶠ x in 𝓝[>] (0:ℝ), x ∈ Ioo (0:ℝ) 1 := E.mono fun _ h => ⟨h.2,h.1⟩
+  have H : ∀ᶠ x in 𝓝[>] (0:ℝ), x ∈ Ioo (0:ℝ) 1 := Ioo_mem_nhdsGT one_pos
   apply HasDerivAt.lhopital_zero_nhdsGT (f' := fun x => 1/log x)
     (g' := fun x => (log x-1)/(log x)^2)
   · filter_upwards [H] with x h
@@ -149,18 +153,19 @@ theorem exercise_6_5_4_d :
       ⟨univ,univ_mem,(measurable_const.div measurable_log).aestronglyMeasurable⟩
       (continuousAt_const.div (continuousAt_log h.1.ne') (log_neg h.1 h.2).ne)
   · filter_upwards [H] with x h
-    convert (hasDerivAt_id' x).div (hasDerivAt_log h.1.ne') (log_neg h.1 h.2).ne using 1
-    field_simp [h.1.ne']; ring
+    convert! (hasDerivAt_id' x).div (hasDerivAt_log h.1.ne') (log_neg h.1 h.2).ne using 1
+    field_simp [h.1.ne'] <;> ring
   · filter_upwards [H] with x h
     have N := log_neg h.1 h.2
     exact div_ne_zero (by linarith) (pow_ne_zero 2 N.ne)
   · have C := log_inverse_continuity.mono (show Icc 0 (1/2) ⊆ Ico (0:ℝ) 1 from
       fun t ht => ⟨ht.1,ht.2.trans_lt (by norm_num)⟩)
-    have D := continuousOn_primitive_interval' (C.intervalIntegrable_of_Icc (by norm_num : (0:ℝ) ≤ 1/2))
+    have D := continuousOn_primitive_interval' (C.intervalIntegrable_of_Icc (μ := volume) (by norm_num : (0:ℝ) ≤ 1/2))
       left_mem_uIcc 0 left_mem_uIcc
     rw [uIcc_of_le (by norm_num : (0:ℝ) ≤ 1/2)] at D
+    have ev : ∀ᶠ x : ℝ in 𝓝[>] 0, x ∈ Ioo 0 (1/2:ℝ) := Ioo_mem_nhdsGT (by norm_num)
     simpa using D.mono_left (le_inf nhdsWithin_le_nhds (le_principal_iff.mpr
-      ((earlier (α := .finite 0) (x := 1/2) (by norm_num)).mono fun _ h => ⟨le_of_lt h.2,h.1.le⟩)))
+      (ev.mono fun _ h => ⟨h.1.le,h.2.le⟩)))
   · simpa [div_eq_mul_inv] using (tendsto_nhdsWithin_of_tendsto_nhds (a := (0:ℝ))
       (s := Ioi 0) tendsto_id).mul tendsto_log_nhdsGT_zero.inv_tendsto_atBot
   have Q := (tendsto_log_nhdsGT_zero.inv_tendsto_atBot.const_sub 1).inv₀ (by norm_num)
@@ -169,7 +174,9 @@ theorem exercise_6_5_4_d :
   filter_upwards [H] with x h
   have N := log_neg h.1 h.2
   have W : log x-1 ≠ 0 := by linarith
-  field_simp; ring
+  change (1-(log x)⁻¹)⁻¹ = (1/log x)/((log x-1)/(log x)^2)
+  rw [show 1-(log x)⁻¹ = (log x-1)/log x by field_simp [N.ne]]
+  field_simp [N.ne,W] <;> ring
 abbrev ExponentialIntegral := @exercise_6_5_4_a
 abbrev EiExpansion := @exercise_6_5_4_b
 abbrev DivergentEiSeries := @exercise_6_5_4_c

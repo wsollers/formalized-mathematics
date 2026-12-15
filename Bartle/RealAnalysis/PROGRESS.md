@@ -1,6 +1,6 @@
 # Introduction to Real Analysis: coverage
 
-**Lean was not run and the proofs remain unverified.** `implemented` counts
+The global Lake build checks the declarations imported by the Bartle book root. `implemented` counts
 written definitions and proof scripts, `referenced` counts reused notions,
 and `open` counts original statements not established as written. The
 [manifest](coverage/manifest.json) counts source records, not problems.
@@ -368,4 +368,4 @@ versions: for example, Appendix B still needs the empty-set convention
 in §1.3, and the shifted ternary code in Appendix E needs a zero prefix.
 No independent unfinished mathematical proof was identified in this pass.
 
-This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**
+This is a source and proof-text pass only. The global Lake build now checks the resulting declarations.

@@ -9,13 +9,13 @@ variable {a b k φ d : ℝ} {u : ℝ → ℝ}
 
 lemma rootTail (h : a < b) : HasTail (fun x => 1/√(b-x)) a (.finite b) (2*√(b-a)) := by
   have D (t) (ht : t < b) : HasDerivAt (fun x => -2*√(b-x)) (1/√(b-t)) t := by
-    convert ((((hasDerivAt_id' t).const_sub b).sqrt (sub_pos.mpr ht).ne').const_mul (-2))
-      using 1; ring
+    convert! ((((hasDerivAt_id' t).const_sub b).sqrt (sub_pos.mpr ht).ne').const_mul (-2))
+      using 1 <;> (try simp only [Pi.pow_apply,Pi.div_apply,Pi.neg_apply,Pi.mul_apply]) <;> ring
   have L : Local (fun x => 1/√(b-x)) a (.finite b) := localContinuous h
     (continuousOn_const.div (by fun_prop) fun t ht => (sqrt_pos.mpr (sub_pos.mpr ht.2)).ne')
   have C : Continuous (fun t => -2*√(b-t)-(-2*√(b-a))) := by fun_prop
   have H : Tendsto (fun t => -2*√(b-t)-(-2*√(b-a))) (𝓝[<] b) (𝓝 (2*√(b-a))) := by
-    simpa using C.continuousWithinAt (x := b) (s := Iio b)
+    simpa using C.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (a := b) (s := Iio b))
   refine ⟨L,H.congr' ?_⟩
   filter_upwards [later L.1] with x hx
   exact (integral_eq_sub_of_hasDerivAt_of_le hx.1.le (by fun_prop)
@@ -50,8 +50,8 @@ lemma simpleRoot (h : a < b) (hd : 0 < d) (C : ContinuousOn u (Ico a b))
 def ellipticDensity (k t : ℝ) := 1/√((1-t^2)*(1-k^2*t^2))
 lemma ellipse_positive (h : k^2 < 1) (x : ℝ) (hx : x ∈ Ico (0:ℝ) 1) :
     0 < (1-x^2)*(1-k^2*x^2) :=
-  mul_pos (by nlinarith [hx.1,hx.2]) (by nlinarith [mul_le_mul_of_nonneg_left
-    (show x^2 ≤ 1 by nlinarith [hx.1,hx.2]) (sq_nonneg k)])
+  mul_pos (by nlinarith [hx.1,hx.2]) (by
+    nlinarith [mul_le_mul_of_nonneg_left (show x^2 ≤ 1 by nlinarith [hx.1,hx.2]) (sq_nonneg k)])
 
 -- 421:56-422:14 example EllipticRoot | The factor at the vanishing endpoint has slope −2(1−k²).
 theorem example_6_5_9 (h : k^2 < 1) :
@@ -59,7 +59,7 @@ theorem example_6_5_9 (h : k^2 < 1) :
     Converges (ellipticDensity k) 0 (.finite 1) := by
   apply simpleRoot one_pos (by linarith) (by fun_prop) (ellipse_positive h) (by simp)
   have p := (hasDerivAt_id' (1:ℝ)).pow 2
-  convert (p.const_sub 1).mul ((p.const_mul (k^2)).const_sub 1) using 1; ring
+  convert! (p.const_sub 1).mul ((p.const_mul (k^2)).const_sub 1) using 1 <;> (try simp only [Pi.pow_apply,Pi.div_apply,Pi.neg_apply,Pi.mul_apply]) <;> ring
 
 -- 422:15-31 example PendulumRoot | A simple root for the physical branch 0<φ<π.
 theorem example_6_5_10 (l : 0 < φ) (h : φ < π) :
@@ -110,10 +110,10 @@ theorem p422_l45_corrected (l : 0 < φ) (h : φ < π) :
     Converges (fun x => 1/√(swing φ x)) 0 (.finite φ) := by
   have E : swing φ = fun x => (cos x-cos φ)/2 := by
     ext x
-    have D (t : ℝ) : cos t = 1-2*sin (t/2)^2 := by simpa using cos_two_mul' (t/2)
+    have D (t : ℝ) : cos t = 1-2*sin (t/2)^2 := by have eq := cos_two_mul (t/2); rw [show 2*(t/2)=t by ring] at eq; nlinarith [sin_sq_add_cos_sq (t/2)]
     unfold swing; rw [D x,D φ]; ring
   rw [E]
-  apply simpleRoot l (half_pos (sin_pos_of_pos_of_lt_pi l h)) (by fun_prop) _ (by simp)
+  apply simpleRoot l (half_pos (sin_pos_of_pos_of_lt_pi l h)) (by fun_prop) ?_ (by simp) ?_
   · intro t ht
     exact half_pos (sub_pos.mpr (strictAntiOn_cos ⟨ht.1,ht.2.le.trans h.le⟩ ⟨l.le,h.le⟩ ht.2))
   simpa [neg_div] using ((hasDerivAt_cos φ).sub_const (cos φ)).div_const 2
@@ -157,6 +157,7 @@ lemma elliptic_truncation (h : k^2 < 1) (l : 0 ≤ φ) (r : φ < π/2) :
   have c := cos_pos_of_mem_Ioo (show t ∈ Ioo (-(π/2)) (π/2) from
     ⟨by linarith [ht.1,pi_pos],ht.2.trans_lt r⟩)
   unfold ellipticDensity
+  dsimp only
   rw [← cos_sq',sqrt_mul (sq_nonneg _),sqrt_sq c.le]
   simp only [div_eq_mul_inv,mul_inv_rev]; field_simp
 
@@ -172,12 +173,12 @@ theorem exercise_6_5_3_a (h : 0 ≤ k) (u : k < 1) (l : 0 ≤ φ) (r : φ ≤ π
     refine continuous_const.div (by fun_prop) fun t => (sqrt_pos.mpr ?_).ne'
     nlinarith [mul_le_mul_of_nonneg_left (show sin t^2 ≤ 1 by nlinarith [sin_sq_add_cos_sq t])
       (sq_nonneg k)]
-  have A := (continuous_primitive D.intervalIntegrable 0).continuousAt (x := π/2)
+  have A := (continuous_primitive (D.intervalIntegrable (μ := volume)) 0).continuousAt (x := π/2)
   have B : Tendsto (p380_l77 (ellipticDensity k) 0) (𝓝[<] 1) (𝓝 (ellipticK k)) := by
     have L : Tendsto arcsin (𝓝[<] 1) (𝓝 (π/2)) := by
-      simpa using continuous_arcsin.continuousWithinAt (x := 1) (s := Iio 1)
+      simpa using continuous_arcsin.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (a := 1) (s := Iio 1))
     apply (A.tendsto.comp L).congr'
-    filter_upwards [later (ω := .finite 1) (a := 0) one_pos] with t ht
+    filter_upwards [later (ω := .finite 1) (a := 0) (show (0:ℝ)<1 from one_pos)] with t ht
     have E := elliptic_truncation K (arcsin_nonneg.mpr ht.1.le) (arcsin_lt_pi_div_two.mpr ht.2)
     rw [sin_arcsin (by linarith [ht.1]) (le_of_lt ht.2)] at E
     exact E.symm
@@ -193,18 +194,19 @@ theorem exercise_6_5_3_b : Tendsto ellipticK (𝓝[<] 1) atTop := by
   have L : M ≤ ∫ t in (0:ℝ)..(π/2), 1/(π/2+δ-t) := by
     have U (t : ℝ) (ht : t ∈ Ioo 0 (π/2)) :
         HasDerivAt (fun s => -log (π/2+δ-s)) (1/(π/2+δ-t)) t := by
-      convert (((hasDerivAt_id' t).const_sub (π/2+δ)).log (D t (Ioo_subset_Icc_self ht)).ne').neg
-        using 1; ring
+      convert! (((hasDerivAt_id' t).const_sub (π/2+δ)).log (D t (Ioo_subset_Icc_self ht)).ne').neg
+        using 1 <;> (try simp only [Pi.pow_apply,Pi.div_apply,Pi.neg_apply,Pi.mul_apply]) <;> ring
     rw [integral_eq_sub_of_hasDerivAt_of_le pi_div_two_pos.le
       ((show ContinuousOn (fun s => π/2+δ-s) (Icc 0 (π/2)) by fun_prop).log
         (fun t ht => (D t ht).ne') |>.neg) U
       ((continuousOn_const.div (by fun_prop) (fun t ht => (D t ht).ne')).intervalIntegrable_of_Icc
-        pi_div_two_pos.le),sub_zero,add_sub_cancel_left]
+        pi_div_two_pos.le)]
+    simp only [Pi.neg_apply,sub_zero,add_sub_cancel_left]
     have V := log_le_log pi_div_two_pos (show π/2 ≤ π/2+δ by linarith)
     have W : log δ = log (π/2)-M := by unfold δ; rw [log_div pi_div_two_pos.ne' (exp_pos M).ne',log_exp]
     linarith
   have C : Continuous (fun k : ℝ => 1-k^2) := by fun_prop
-  filter_upwards [later (ω := .finite 1) (a := 0) one_pos,
+  filter_upwards [later (ω := .finite 1) (a := 0) (show (0:ℝ)<1 from one_pos),
     (C.continuousWithinAt (x := 1) (s := Iio 1)).eventually
       (gt_mem_nhds (show 1-(1:ℝ)^2 < δ^2 by nlinarith))] with k hk h
   have K : k^2 < 1 := by nlinarith [hk.1,show k < 1 from hk.2]
@@ -229,8 +231,8 @@ theorem p422_l63 {R g : ℝ} (r : 0 < R) (u : 0 < g) :
   have D : Tendsto (fun φ => sin (φ/2)) (𝓝[<] π) (𝓝[<] 1) := by
     apply tendsto_nhdsWithin_iff.mpr
     refine ⟨by simpa using (show Continuous (fun φ : ℝ => sin (φ/2)) by
-      fun_prop).continuousWithinAt (x := π) (s := Iio π),?_⟩
-    filter_upwards [later (ω := .finite π) (a := 0) pi_pos] with t ht
+      fun_prop).continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := Iio π) (a := π)),?_⟩
+    filter_upwards [later (ω := .finite π) (a := 0) (show (0:ℝ)<π from pi_pos)] with t ht
     change sin (t/2) < 1
     rw [← sin_pi_div_two]
     have := show t < π from ht.2

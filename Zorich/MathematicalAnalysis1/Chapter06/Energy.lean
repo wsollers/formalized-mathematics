@@ -14,17 +14,17 @@ def p405_l46 (F d : Space) := ⟪F,d⟫
 -- 405:55-59 example LiftingWork | Upward displacement along a unit direction in a uniform field.
 theorem example_6_4_7 (e : Space) (u : ‖e‖ = 1) :
     p405_l46 ((m*g) • e) ((b-a) • e) = m*g*(b-a) := by
-  simp [p405_l46,real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq,u]
+  simp [p405_l46,real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq,u,mul_comm]
 
 -- 406:4-36 example HookeWork | External work, elastic work and the derivative of the potential.
 theorem example_6_4_8 (h : a < b) {A : ℝ → ℝ → ℝ} (k : ℝ)
     (e : definition_6_2_1 A a b) (u : Between A (fun x => k*x) a b) :
     A a b = k*b^2/2-k*a^2/2 ∧ (∫ t in a..b, -k*t) = -A a b ∧
       ∀ x, HasDerivAt (fun t => k*t^2/2) (-(-k*x)) x := by
-  rw [proposition_6_4_1 (corollary_6_1_1 h (by fun_prop)) e u,integral_const_mul,integral_const_mul,
+  rw [proposition_6_4_1 (corollary_6_1_1 h (by fun_prop)) e u,intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,
     integral_id]
   refine ⟨by ring,by ring,fun x => ?_⟩
-  convert (((hasDerivAt_id' x).pow 2).const_mul k).div_const 2 using 1; ring
+  convert! (((hasDerivAt_id' x).pow 2).const_mul k).div_const 2 using 1 <;> (try simp only [Pi.pow_apply,Pi.div_apply,Pi.neg_apply,Pi.mul_apply]) <;> ring
 
 -- 406:54-407:23 example ConservativeMotion | Unit mass gives (6.61–62); include the mass in the kinetic term for a general track.
 theorem example_6_4_9 {s v z U f : ℝ → ℝ} (h : a ≤ b)
@@ -34,7 +34,7 @@ theorem example_6_4_9 {s v z U f : ℝ → ℝ} (h : a ≤ b)
   let E := fun t => m*v t^2/2+U (s t)
   have D (t) (ht : t ∈ Icc a b) : HasDerivWithinAt E 0 (Icc a b) t := by
     obtain ⟨D,V,F,P⟩ := d t ht
-    convert (((V.pow 2).const_mul m).div_const 2).add (P.comp_hasDerivWithinAt t D) using 1
+    convert! (((V.pow 2).const_mul m).div_const 2).add (P.comp_hasDerivWithinAt t D) using 1
     rw [← F]; ring
   have H := integral_eq_sub_of_hasDerivAt_of_le (f := E) (f' := fun _ => 0) h
     (fun t ht => (D t ht).continuousWithinAt) (fun t ht => (D t (Ioo_subset_Icc_self ht)).hasDerivAt
@@ -59,19 +59,18 @@ theorem p407_l33 {s v U : ℝ → ℝ} (E σ : ℝ) (h : a < b)
   have M : MapsTo s (Icc a b) (uIcc (s a) (s b)) := by
     rcases (u a (left_mem_Icc.mpr h.le)).2.2 with l|l
     · have H := monotoneOn_of_deriv_nonneg (convex_Icc a b) cs (fun t ht =>
-        (((u t (interior_subset ht)).1.hasDerivAt (mem_interior_iff_mem_nhds.mp ht))).differentiableAt)
+        (((u t (interior_subset ht)).1.hasDerivAt (mem_interior_iff_mem_nhds.mp ht))).differentiableAt.differentiableWithinAt)
         (fun t ht => by
           rw [((u t (interior_subset ht)).1.hasDerivAt (mem_interior_iff_mem_nhds.mp ht)).deriv]
           rcases (u t (interior_subset ht)).2.2 with k|k <;> linarith)
       exact fun t ht => mem_uIcc_of_le (H (left_mem_Icc.mpr h.le) ht ht.1)
         (H ht (right_mem_Icc.mpr h.le) ht.2)
     · have H := antitoneOn_of_deriv_nonpos (convex_Icc a b) cs (fun t ht =>
-        (((u t (interior_subset ht)).1.hasDerivAt (mem_interior_iff_mem_nhds.mp ht))).differentiableAt)
+        (((u t (interior_subset ht)).1.hasDerivAt (mem_interior_iff_mem_nhds.mp ht))).differentiableAt.differentiableWithinAt)
         (fun t ht => by
           rw [((u t (interior_subset ht)).1.hasDerivAt (mem_interior_iff_mem_nhds.mp ht)).deriv]
           rcases (u t (interior_subset ht)).2.2 with k|k <;> linarith)
-      exact fun t ht => mem_uIcc_of_ge (H (left_mem_Icc.mpr h.le) ht ht.1)
-        (H ht (right_mem_Icc.mpr h.le) ht.2)
+      exact fun t ht => mem_uIcc_of_ge (H ht (right_mem_Icc.mpr h.le) ht.2) (H (left_mem_Icc.mpr h.le) ht ht.1)
   let f := fun x => σ/√(2*(E-U x))
   have P : ContinuousOn f (uIcc (s a) (s b)) := by
     apply continuousOn_const.div (by fun_prop)
@@ -88,14 +87,15 @@ theorem p407_l33 {s v U : ℝ → ℝ} (E σ : ℝ) (h : a < b)
     rw [z] at q
     unfold f; rw [← q,inv_mul_cancel₀ l]
   have V : ContinuousOn v (Icc a b) := by
-    apply ((P.comp cs M).inv₀ (fun t ht => left_ne_zero_of_mul (by rw [D t ht]; norm_num))).congr
+    apply ((P.comp cs M).inv₀ (fun t ht => show f (s t) ≠ 0 from left_ne_zero_of_mul (show f (s t)*v t ≠ 0 by rw [D t ht]; norm_num))).congr
     intro t ht
-    exact eq_inv_of_mul_eq_one_left (D t ht)
+    exact eq_inv_of_mul_eq_one_left (by rw [mul_comm]; exact D t ht)
   have J := integral_comp_mul_deriv'' (f := s) (f' := v) (g := f)
     (a := a) (b := b) (by rwa [uIcc_of_le h.le])
     (by rw [min_eq_left h.le,max_eq_right h.le]; intro t ht
         exact ((u t (Ioo_subset_Icc_self ht)).1.hasDerivAt (Icc_mem_nhds ht.1 ht.2)).hasDerivWithinAt)
     (by rwa [uIcc_of_le h.le]) (by rw [uIcc_of_le h.le]; exact P.mono M.image_subset)
+  simp only [Function.comp_def] at J
   rw [← J,integral_congr (show EqOn (fun t => f (s t)*v t) (fun _ => 1) (uIcc a b)
     by rw [uIcc_of_le h.le]; exact D)]; simp
 
@@ -115,7 +115,8 @@ theorem p408_l28 (ψ : ℝ) :
     2*g*(R*(1-cos (-θ))-R*(1-cos ψ)) =
       4*g*R*(sin (θ/2)^2-sin (ψ/2)^2) := by
   have D (x : ℝ) : cos x = 1-2*sin (x/2)^2 := by
-    simpa using cos_two_mul' (x/2)
+    have e := cos_two_mul (x/2)
+    rw [show 2*(x/2)=x by ring] at e; nlinarith [sin_sq_add_cos_sq (x/2)]
   rw [cos_neg,D θ,D ψ]; ring
 
 -- 408:42-43 definition NaturalParameter | Footnote 9: arc length counted from the fixed origin.
@@ -137,7 +138,7 @@ theorem p409_l73 (h : 0 < θ) (u : θ < π) :
   apply tendsto_inv_nhdsGT_zero.comp
   apply tendsto_nhdsWithin_iff.mpr
   refine ⟨by simpa using (show Continuous (fun ψ : ℝ => √(sin (θ/2)^2-sin (ψ/2)^2))
-    by fun_prop).continuousWithinAt (x := θ) (s := Iio θ),?_⟩
+    by fun_prop).continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (a := θ) (s := Iio θ)),?_⟩
   filter_upwards [self_mem_nhdsWithin,eventually_nhdsWithin_of_eventually_nhds
     (lt_mem_nhds h)] with ψ (l : ψ < θ) (p : 0 < ψ)
   have L := strictMonoOn_sin (show ψ/2 ∈ Icc (-(π/2)) (π/2) by constructor <;> linarith)
@@ -165,7 +166,7 @@ theorem p410_l44 {r v : ℝ → Space} (C : ℝ) (h : a < b) (u : Velocity r v (
     have D := (u.2 t l).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
     have S := D.norm_sq.sqrt (pow_ne_zero 2 (z t l))
     simp only [sqrt_sq (norm_nonneg _)] at S
-    convert (hasDerivAt_const t (-C)).div S (z t l) using 1
+    convert! (hasDerivAt_const t (-C)).div S (z t l) using 1
     rw [real_inner_smul_left]; field_simp [z t l]; ring
   · apply ContinuousOn.intervalIntegrable
     rw [uIcc_of_le h.le]
@@ -187,7 +188,7 @@ theorem p411_l19 (h : 0 < R) :
     Tendsto (fun r : ℝ => m*(g*R^2/R-g*R^2/r)) atTop (𝓝 (m*g*R)) := by
   have H := (tendsto_const_nhds (x := g*R^2/R) |>.sub
     (tendsto_const_nhds (x := g*R^2) |>.div_atTop tendsto_id)).const_mul m
-  convert H using 2; field_simp; ring
+  convert! H using 2; field_simp <;> ring
 abbrev ConstantWork := @p405_l46
 abbrev LiftingWork := @example_6_4_7
 abbrev HookeWork := @example_6_4_8

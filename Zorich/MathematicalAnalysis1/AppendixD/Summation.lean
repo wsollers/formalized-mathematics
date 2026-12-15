@@ -22,7 +22,7 @@ lemma panel_integrable {g : ℝ → ℝ} (j : ℤ) (m : ℕ)
   have l : (j : ℝ) ≤ j+1 := by linarith
   apply ((c.continuousOn.mul h).intervalIntegrable_of_Icc l).congr_uIoo
   rw [uIoo_of_le l]
-  exact fun x hx => by rw [cell_weight j m ⟨hx.1.le,hx.2⟩]
+  exact fun x hx => by dsimp only [Pi.mul_apply]; rw [cell_weight j m ⟨hx.1.le,hx.2⟩]
 
 theorem problem_d_5_5_hint (j : ℤ) (m : ℕ) (f : Jet) :
     panel (shift f j) m = ∫ x in (j : ℝ)..(j+1), PeriodicWeight m x * f m x := by

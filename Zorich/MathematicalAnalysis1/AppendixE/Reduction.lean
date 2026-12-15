@@ -62,7 +62,7 @@ private theorem mapsRegular (L : V →L[ℝ] W) (w : ℝ → V)
   obtain ⟨⟨C,k⟩,u⟩ := h
   refine ⟨⟨‖L‖ * C, fun x hx => (L.le_opNorm _).trans
     (mul_le_mul_of_nonneg_left (k x hx) (norm_nonneg _))⟩, ?_⟩
-  filter_upwards [u] with x hx using fun t => L.continuous.comp_continuousWithinAt (hx t)
+  filter_upwards [u] with x hx using fun t => L.continuous.continuousAt.comp_continuousWithinAt (hx t)
 
 private theorem finiteTest [FiniteDimensional ℝ V] (hab : a < b) (v : ℝ → V) :
     (∃ I, p360_l18 v a b I) ↔ (∃ C : ℝ, ∀ x ∈ Icc a b, ‖v x‖ ≤ C) ∧
@@ -93,7 +93,7 @@ private theorem vectorError (B : V →L[ℝ] W →L[ℝ] U) (f : ℝ → V) (g D
   let v := D (q.t i)
   have H (x) (hx : x ∈ cell q.p i) :
       HasDerivWithinAt (fun t => g t - t • v) (D x - v) (cell q.p i) x := by
-    simpa using ((dg x (sub hx)).mono sub).sub
+    simpa [Pi.sub_def] using ((dg x (sub hx)).mono sub).sub
       (((hasDerivAt_id' x).smul_const v).hasDerivWithinAt (s := cell q.p i))
   have K (x) (hx : x ∈ Ico (q.p.x i) (q.p.x (i+1))) : ‖D x - v‖ ≤ η := by
     rw [← dist_eq_norm]
@@ -119,7 +119,7 @@ theorem problem_e_2_1 [FiniteDimensional ℝ V] [FiniteDimensional ℝ U]
     refine ⟨⟨‖B‖ * C * M, fun x hx => B.le_of_opNorm₂_le_of_le le_rfl (k x hx) (m x hx)⟩, ?_⟩
     filter_upwards [u] with x hx
     intro t
-    exact (B.continuous.comp_continuousWithinAt (hx t)).clm_apply (hD x (Ioc_subset_Icc_self t)))
+    exact (B.continuous.continuousAt.comp_continuousWithinAt (hx t)).clm_apply (hD x (Ioc_subset_Icc_self t)))
   refine ⟨J,hJ,hab,Metric.tendsto_nhds.mpr fun ε he => ?_⟩
   have C0 := (norm_nonneg _).trans (k a (left_mem_Icc.mpr hab.le))
   let A := ‖B‖ * C * (b-a)

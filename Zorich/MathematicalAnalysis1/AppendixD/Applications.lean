@@ -106,11 +106,11 @@ theorem p596_l24 (f : Jet) (m : ℕ) (S I : ℝ)
   · intro s
     have l := (s.sub i).sub a
     rw [sub_zero] at l
-    exact l.congr fun n => by dsimp; linarith [e n]
+    exact l.congr fun n => by first | linarith [e n] | simp only [Pi.add_apply,Pi.sub_apply] <;> linarith [e n]
   intro r
   have l := (i.add a).add r
   rw [add_zero, show I + (S-I) = S by ring] at l
-  exact l.congr fun n => by dsimp; linarith [e n]
+  exact l.congr fun n => by first | linarith [e n] | simp only [Pi.add_apply,Pi.sub_apply] <;> linarith [e n]
 abbrev SymmetricWholeLineRemainder := @p596_l24
 
 end

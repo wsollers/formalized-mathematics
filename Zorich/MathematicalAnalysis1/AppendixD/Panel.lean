@@ -35,9 +35,10 @@ lemma w_deriv (k x) : HasDerivAt (W (k+1)) (W k x) x := by
 
 lemma parts (f : Jet) (k : ℕ) (h : Chapter06.JetStep (f k) (f (k+1)) 0 1) :
     panel f k + panel f (k+1) = W (k+1) 1 * f k 1 - W (k+1) 0 * f k 0 := by
-  have A := ((w_cont k).continuousOn.mul h.1).intervalIntegrable_of_Icc zero_le_one
-  have C := ((w_cont (k+1)).continuousOn.mul h.2.1).intervalIntegrable_of_Icc zero_le_one
+  have A := ((w_cont k).continuousOn.mul h.1).intervalIntegrable_of_Icc (μ := MeasureTheory.volume) zero_le_one
+  have C := ((w_cont (k+1)).continuousOn.mul h.2.1).intervalIntegrable_of_Icc (μ := MeasureTheory.volume) zero_le_one
   unfold panel
+  simp only [Pi.mul_def] at A C
   rw [← integral_add A C]
   apply integral_eq_sub_of_hasDerivAt_of_le zero_le_one ((w_cont (k+1)).continuousOn.mul h.1)
     _ (A.add C)

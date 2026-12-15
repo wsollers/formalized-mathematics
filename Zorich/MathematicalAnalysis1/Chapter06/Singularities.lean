@@ -44,7 +44,7 @@ lemma split_unique (h : p424_l23 f α ω x I) (k : p424_l23 f α ω y J) (l : x 
     apply (A.data.2.2.add_const _).congr'
     filter_upwards [earlier A.data.1] with t ht
     exact integral_add_adjacent_intervals (bridge (A.data.2.1 t ht.2 ht.1)).1
-      (B.1.ordinary ⟨le_rfl,B.1.1⟩ W)
+      (B.1.ordinary ⟨show x ≤ x from le_rfl,B.1.1⟩ W)
   linarith [tendsto_nhds_unique H C.data.2.2]
 
 -- 424:39-41 claim IndependentCut | Moving a regular cut transfers equal and opposite finite increments.
@@ -59,7 +59,7 @@ private lemma glue_at_cut (h : Proper f a c) (k : Proper f c b) : Proper f a b :
   · rcases le_total t c with u|u
     · exact (l t ⟨ht.1,u⟩).trans (le_max_left _ _)
     exact (r t ⟨u,ht.2⟩).trans (le_max_right _ _)
-  filter_upwards [spread_reg h,spread_reg k,ae_neq (μ := volume) c,ae_neq (μ := volume) b]
+  filter_upwards [spread_reg h,spread_reg k,Measure.ae_ne volume c,Measure.ae_ne volume b]
     with t p q n m ht
   rcases lt_or_gt_of_ne n with u|u
   · exact ((p ⟨ht.1,u.le⟩).continuousAt (Icc_mem_nhds ht.1 u)).continuousWithinAt
@@ -109,21 +109,23 @@ theorem example_6_5_13 : p424_l23 arcDensity (.finite (-1)) (.finite 1) 0 π := 
   have T : Tendsto (fun t => arcsin t-arcsin 0) (𝓝[<] (1:ℝ)) (𝓝 (π/2)) := by
     simpa using (continuous_arcsin.continuousWithinAt (x := 1) (s := Iio 1)).sub_const (arcsin 0)
   apply T.congr'
-  filter_upwards [later (ω := .finite 1) (a := 0) one_pos] with t ht
+  filter_upwards [later (ω := .finite 1) (a := 0) (show (0:ℝ) < 1 from one_pos)] with t ht
   exact (p400_l34 h ht.2 ht.1).2.symm
 
 def bell (t : ℝ) := exp (-(t^2))
 lemma bell_integrable : Integrable bell := by
-  simpa [bell] using integrable_exp_neg_mul_sq (b := 1) one_pos
+  change Integrable (fun t : ℝ => exp (-(t^2)))
+  simpa using integrable_exp_neg_mul_sq (b := 1) one_pos
 lemma bell_integral : (∫ t, bell t) = √π := by simpa [bell] using integral_gaussian 1
 
 -- 424:65-70 example EulerPoisson | Use independent limits, not just a symmetric exhaustion.
 theorem example_6_5_14 : p424_l23 bell .infinity .infinity 0 (√π) := by
+  letI : EndPoint.infinity.near.IsCountablyGenerated := by change (atTop : Filter ℝ).IsCountablyGenerated; infer_instance
   have C : Continuous bell := by unfold bell; fun_prop
   refine ⟨_,_,⟨fun t ht => corollary_6_1_1 ht C.continuousOn,
     intervalIntegral_tendsto_integral_Iic 0 bell_integrable.integrableOn tendsto_id⟩,
     ⟨localContinuous (by trivial) C.continuousOn,
-    intervalIntegral_tendsto_integral_Ioi 0 bell_integrable.integrableOn tendsto_id⟩,?_⟩
+    intervalIntegral_tendsto_integral_Ioi (μ := volume) 0 bell_integrable.integrableOn tendsto_id⟩,?_⟩
   rw [integral_Iic_add_Ioi bell_integrable.integrableOn bell_integrable.integrableOn,bell_integral]
 
 -- 425:4-19 example IncompatiblePowers | The two conditions on p cannot hold together at the split 1.
@@ -147,7 +149,7 @@ theorem example_6_5_16 (l : 0 < p) (r : p < 2) :
     apply U.mono' ((show ContinuousOn F (Ioc 0 1) from fun t ht =>
       (C t ht.1).continuousWithinAt).aestronglyMeasurable measurableSet_Ioc)
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
-    rw [Real.norm_eq_abs,F,abs_div,abs_of_pos (rpow_pos_of_pos ht.1 _),rpow_sub ht.1,rpow_one]
+    dsimp only [F]; rw [Real.norm_eq_abs,abs_div,abs_of_pos (rpow_pos_of_pos ht.1 _),rpow_sub ht.1,rpow_one]
     exact div_le_div_of_nonneg_right (by simpa [abs_of_pos ht.1] using (abs_sin_le_abs (x := t)))
       (rpow_pos_of_pos ht.1 _).le
   exact ⟨_,_,R,leftLimit one_pos (fun x hx => corollary_6_1_1 hx.2 fun t ht =>
@@ -176,22 +178,24 @@ theorem example_6_5_17 : p425_l44 (fun t => 1/√|t|) (-1) 1 0 4 := by
     continuousAt_const.div continuousAt_id.abs.sqrt (sqrt_pos.mpr (abs_pos.mpr h)).ne'
   have T : Tendsto (fun x => ∫ t in x..1, g t) (𝓝[>] 0) (𝓝 2) := by
     apply P.2.2.congr'
-    filter_upwards [earlier (α := .finite 0) (x := 1) one_pos] with x hx
+    filter_upwards [earlier (α := .finite 0) (x := 1) (show (0:ℝ) < 1 from one_pos)] with x hx
     apply integral_congr; rw [uIcc_of_le hx.1.le]
     intro t ht; simp [g,reciprocalPower,sqrt_eq_rpow,abs_of_pos ((show 0 < x from hx.2).trans_le ht.1)]
   refine ⟨2,2,⟨by norm_num,fun _ ht => corollary_6_1_1 ht.1 fun t hp =>
     (C _ (hp.2.trans_lt ht.2).ne).continuousWithinAt,?_⟩,⟨one_pos,fun _ ht =>
     corollary_6_1_1 ht.2 fun t hp => (C _ (ht.1.trans_le hp.1).ne').continuousWithinAt,T⟩,by norm_num⟩
   have L : Tendsto (fun t : ℝ => -t) (𝓝[<] 0) (𝓝[>] 0) :=
-    tendsto_nhdsWithin_iff.mpr ⟨by simpa using continuous_neg.continuousWithinAt
-      (x := (0:ℝ)) (s := Iio 0),self_mem_nhdsWithin.mono fun t ht => neg_pos.mpr ht⟩
+    tendsto_nhdsWithin_iff.mpr ⟨by simpa using (continuous_neg.continuousWithinAt (x := (0:ℝ)) (s := Iio 0)).tendsto,
+      (show ∀ᶠ t in 𝓝[<] (0:ℝ), t < 0 from self_mem_nhdsWithin).mono fun t ht => neg_pos.mpr ht⟩
   apply (T.comp L).congr'
   exact Eventually.of_forall fun x => by simpa [g,p380_l77] using integral_comp_neg (a := -1) (b := x) g |>.symm
 
 -- 425:62-66 example InteriorPole | A divergent right piece suffices, regardless of cancellation.
 theorem example_6_5_18 (I : ℝ) : ¬ p425_l44 (fun t => 1/t) (-1) 1 0 I := by
   rintro ⟨_,R,_,K,_⟩
-  have P : p414_l58 (reciprocalPower 1) 0 1 R := by simpa [reciprocalPower] using K
+  have P : p414_l58 (reciprocalPower 1) 0 1 R := by
+    change p414_l58 (fun t => 1/t^(1:ℝ)) 0 1 R
+    simpa only [rpow_one] using K
   exact lt_irrefl _ (example_6_5_2.mp P).1
 
 -- 425:67-426:7 definition PrincipalInterior | (6.82) Use a common radius rather than independent cutoffs.
@@ -207,8 +211,10 @@ theorem example_6_5_19 : p425_l67 (fun t => 1/t) (-1) 1 0 0 := by
   apply tendsto_const_nhds.congr'
   exact Eventually.of_forall fun δ => by
     have E := integral_comp_neg (a := δ) (b := 1) (fun t : ℝ => 1/t)
-    simp only [div_neg,integral_neg] at E
-    simp [← E]
+    simp only [div_neg,intervalIntegral.integral_neg] at E
+    simp only [div_neg,one_div] at E
+    simp only [zero_sub,zero_add,one_div]
+    linarith
 
 -- 426:15-25 definition PrincipalInfinity | (6.83) Centered exhaustion of the line, with every compact integral proper.
 def p426_l15 (f : ℝ → ℝ) (I : ℝ) :=

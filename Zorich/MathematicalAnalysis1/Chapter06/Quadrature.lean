@@ -16,14 +16,14 @@ theorem exercise_6_3_8_b_obstruction :
   have p (t : ℝ) : 0 < 5/3-4/3*cos t := by linarith [cos_le_one t]
   have D (t) : HasDerivAt F (1/(5/3-4/3*cos t)) t := by
     have L := (hasDerivAt_sin t).div ((hasDerivAt_cos t).const_sub 2) (nz t).ne'
-    convert (hasDerivAt_id' t).add ((L.arctan).const_mul 2) using 1
+    convert (hasDerivAt_id' t).add ((L.arctan).const_mul 2) using 1 <;> try rfl
     have H : 1+(sin t/(2-cos t))^2 = (5-4*cos t)/(2-cos t)^2 := by
       field_simp [(nz t).ne']; nlinarith [sin_sq_add_cos_sq t]
     have K : 0 < 5-4*cos t := by linarith [cos_le_one t]
-    rw [H]; field_simp [(nz t).ne',(p t).ne']
+    simp only [Pi.div_apply] ; rw [H]; field_simp [(nz t).ne',(p t).ne']
     ring_nf; nlinarith [sin_sq_add_cos_sq t]
   refine ⟨5/3,by norm_num,?_⟩
-  rw [sq,integral_add intervalIntegrable_const (by fun_prop),integral_const,integral_const_mul,
+  rw [sq,integral_add intervalIntegrable_const (show IntervalIntegrable (fun t : ℝ => 4/3*cos t) volume 0 π from Continuous.intervalIntegrable (by fun_prop) _ _),intervalIntegral.integral_const,intervalIntegral.integral_const_mul,
     integral_cos,integral_eq_sub_of_hasDerivAt (fun t _ => D t)
       ((continuous_const.div (by fun_prop) (fun t => (p t).ne')).intervalIntegrable _ _)]
   simp [F,smul_eq_mul]
@@ -51,7 +51,9 @@ theorem p393_l24 {m : ℕ} {x : Fin m → ℝ} (e : Function.Injective x) (f : �
 -- 393:24-26 open p393_l26 | Literal degree m−1 fails for lower-degree data, even nonzero constants. The interpolation polynomial has degree at most m−1.
 -- 393:24-26 counterexample ConstantInterpolant | Two equal samples at distinct nodes 0 and 1 give a constant.
 theorem p393_l26_obstruction (x : ℝ) : interpolant ![0,1] (fun _ => 1) x = 1 := by
-  simp [interpolant,Fin.sum_univ_two,basis,Finset.univ_fin2]; ring
+  have e : (Finset.univ.erase (1:Fin 2)) = {0} := by decide
+  have z : (Finset.univ.erase (0:Fin 2)) = {1} := by decide
+  simp [interpolant,Fin.sum_univ_two,basis,e,z] <;> ring
 
 -- 393:45-69 exercise NormalizedWeights | The free index on c is j, not the dummy product index i. Each ratio is invariant under the affine chart.
 theorem exercise_6_3_9_a {m : ℕ} (θ : Fin m → ℝ) (e : Function.Injective θ)
@@ -72,10 +74,10 @@ theorem exercise_6_3_9_a {m : ℕ} (θ : Fin m → ℝ) (e : Function.Injective 
   rw [show c+d*(-1) = a by unfold c d; ring,show c+d*1 = b by unfold c d; ring,smul_eq_mul] at L
   rw [← L]
   simp only [interpolant,E]
-  rw [intervalIntegral.integral_finsetSum (by intro i _; unfold basis; fun_prop)]
+  rw [intervalIntegral.integral_finsetSum (by intro i _; apply Continuous.intervalIntegrable; unfold basis; fun_prop)]
   congr 1
   apply Finset.sum_congr rfl
-  intro i _; rw [integral_const_mul,mul_comm]
+  intro i _; rw [intervalIntegral.integral_const_mul,mul_comm]
 
 -- 393:71-74 exercise MidpointPanel | Constant interpolant on a single panel.
 theorem exercise_6_3_9_a_1 (f : ℝ → ℝ) :
@@ -88,8 +90,8 @@ theorem exercise_6_3_9_a_2 (A B : ℝ) :
       (A*(1-t)/2+B*(1+t)/2) t := by
     have h := hasDerivAt_id' t
     convert ((h.const_mul (A+B)).div_const 2).add (((h.pow 2).const_mul (B-A)).div_const 4)
-      using 1; ring
-  rw [integral_eq_sub_of_hasDerivAt (fun t _ => D t) (by fun_prop)]; ring
+      using 1 <;> first | rfl | ring
+  rw [integral_eq_sub_of_hasDerivAt (fun t _ => D t) (Continuous.intervalIntegrable (by fun_prop) _ _)]; ring
 
 -- 393:79-84 exercise SimpsonPanel | The three basis polynomials are t(t−1)/2, 1−t² and t(t+1)/2.
 theorem exercise_6_3_9_a_3 (A B C : ℝ) :
@@ -99,8 +101,8 @@ theorem exercise_6_3_9_a_3 (A B C : ℝ) :
       (A*t*(t-1)/2+B*(1-t^2)+C*t*(t+1)/2) t := by
     have h := hasDerivAt_id' t
     convert ((h.const_mul B).add (((h.pow 2).const_mul (C-A)).div_const 4)).add
-      (((h.pow 3).const_mul (A+C-2*B)).div_const 6) using 1; ring
-  rw [integral_eq_sub_of_hasDerivAt (fun t _ => D t) (by fun_prop)]; ring
+      (((h.pow 3).const_mul (A+C-2*B)).div_const 6) using 1 <;> first | rfl | ring
+  rw [integral_eq_sub_of_hasDerivAt (fun t _ => D t) (Continuous.intervalIntegrable (by fun_prop) _ _)]; ring
 
 -- 394:8-19 open exercise_6_3_9_c_1 | No point realizes the proposed first-derivative midpoint error for f(t)=t. A valid second-order kernel uses coefficient 1/24.
 -- 394:8-19 counterexample LinearMidpoint | On [0,1] the identity has zero error and derivative one throughout.
@@ -141,21 +143,23 @@ lemma leftPiBound {n : ℕ} (N : 0 < n) :
     unfold J
     rw [sum_integral_adjacent_intervals (fun i _ => C.intervalIntegrable _ _)]
     simp only [x,Nat.cast_zero,zero_div,div_self k.ne']
-    rw [p394_l56,← integral_const_mul]
+    rw [p394_l56,← intervalIntegral.integral_const_mul]
     apply integral_congr; intro t _; unfold f; ring
   have P (i : ℕ) : 0 ≤ ordinate n i/n-J i ∧
       ordinate n i/n-J i ≤ (ordinate n i-ordinate n (i+1))/n := by
     have D : x (i+1)-x i = 1/n := by unfold x; push_cast; ring
     have q : x i ≤ x (i+1) := sub_nonneg.mp (by rw [D]; positivity)
     have m : x i ∈ Ici (0:ℝ) := by change 0 ≤ (i:ℝ)/n; positivity
-    have L := intervalIntegral.integral_mono_on q (C.intervalIntegrable _ _)
+    have L := intervalIntegral.integral_mono_on (μ := volume) q (C.intervalIntegrable _ _)
       (intervalIntegrable_const (c := f (x i))) fun t ht =>
         M m (le_trans m ht.1) ht.1
-    have U := intervalIntegral.integral_mono_on q (intervalIntegrable_const (c := f (x (i+1))))
+    have U := intervalIntegral.integral_mono_on (μ := volume) q (intervalIntegrable_const (c := f (x (i+1))))
       (C.intervalIntegrable _ _) fun t ht => M (le_trans m ht.1) (le_trans m q) ht.2
-    rw [integral_const,smul_eq_mul,D] at L U
+    rw [intervalIntegral.integral_const,smul_eq_mul,D] at L U
     change 0 ≤ f (x i)/n-J i ∧ f (x i)/n-J i ≤ (f (x i)-f (x (i+1)))/n
-    unfold J; constructor <;> linarith
+    unfold J; rw [sub_div]
+    simp only [one_div_mul_eq_div] at L U
+    constructor <;> linarith
   rw [← S,Finset.sum_div,← Finset.sum_sub_distrib,abs_of_nonneg
     (Finset.sum_nonneg (fun i _ => (P i).1))]
   apply (Finset.sum_le_sum (fun i _ => (P i).2)).trans

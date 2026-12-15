@@ -92,7 +92,7 @@ theorem problem_e_5_2_b_corrected (hr : 0 < r) (ε : ℝ) (he : 0 < ε) :
     apply intervalIntegral.integral_congr
     intro t ht
     rw [uIcc_of_le (by linarith : -r ≤ r)] at ht
-    rw [p603_l04, indicator_of_mem ht] <;> rfl
+    dsimp only; rw [p603_l04, indicator_of_mem ht] <;> rfl
   rw [E]
   have P : IntervalIntegrable (fun t => |k t - c|) volume (-r) r :=
     (K.1.continuous.sub continuous_const).abs.intervalIntegrable _ _
@@ -153,7 +153,7 @@ theorem problem_e_5_2_a (hf : IntervalIntegrable f volume a b) (hx : x ∈ Ioo a
     intro r hr
     refine ⟨continuous_const,fun _ => by positivity,?_⟩
     rw [intervalIntegral.integral_const,smul_eq_mul]; field_simp; ring)
-  simpa only [intervalIntegral.integral_mul_const,one_div,← div_eq_mul_inv,example_6_3_6] using W
+  simpa only [one_div,example_6_3_6,div_eq_mul_inv,intervalIntegral.integral_mul_const,one_mul] using W
 abbrev LocalMeanAtContinuity := @problem_e_5_2_a
 
 theorem problem_e_5_2_c (hf : IntervalIntegrable f volume a b) (hx : x ∈ Ioo a b)

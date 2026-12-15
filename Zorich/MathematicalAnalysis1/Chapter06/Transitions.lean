@@ -65,11 +65,11 @@ theorem p401_l62 (h : a ≤ b) (k : c ≤ d) (P : p401_l41 S (Icc a b) r)
   have n := norm_ne_zero_iff.mpr (sub_ne_zero.mpr (show s x ≠ s t from
     fun e => ne (Q.1.2 hx.1 ht e)))
   have e (y) (hy : y ∈ Icc c d) : r (T y) = s y := (E hy).symm
-  simp only [Function.comp_apply,slope_def_module,slope_def_field,norm_smul,norm_inv,
+  simp only [smul_eq_mul,Pi.div_apply,Function.comp_apply,slope_def_module,slope_def_field,norm_smul,norm_inv,
     Real.norm_eq_abs,e x hx.1,e t ht]
   rcases ne.lt_or_gt with v|v
   · rw [abs_of_neg (sub_neg.mpr v),abs_of_neg (sub_neg.mpr (J hx.1 ht v))]
-    field_simp [n,sub_ne_zero.mpr v.ne,sub_ne_zero.mpr (J hx.1 ht v).ne]; ring
+    field_simp [n,sub_ne_zero.mpr v.ne,sub_ne_zero.mpr (J hx.1 ht v).ne] <;> ring
   rw [abs_of_pos (sub_pos.mpr v),abs_of_pos (sub_pos.mpr (J ht hx.1 v))]
   field_simp [n,sub_ne_zero.mpr v.ne',sub_ne_zero.mpr (J ht hx.1 v).ne']
 

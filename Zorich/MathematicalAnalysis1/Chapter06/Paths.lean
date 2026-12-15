@@ -37,7 +37,7 @@ theorem p398_l06 : ∃ r : ℝ → Space, definition_6_4_1 (Icc 0 1) r ∧
     (t := Icc 0 1) (fun x => (u (cantorSetHomeomorphNatToBool x) i).property)
     (nonempty_Icc.mpr zero_le_one) isClosed_cantorSet
   let r : ℝ → Space := fun x => WithLp.toLp 2 (fun i => g i x)
-  have C : Continuous r := PiLp.continuous_toLp.comp (continuous_pi fun i => (g i).continuous)
+  have C : Continuous r := (PiLp.continuous_toLp 2 (fun _ : Fin 3 => ℝ)).comp (continuous_pi fun i => (g i).continuous)
   refine ⟨r,⟨ordConnected_Icc,C.continuousOn⟩,Set.Subset.antisymm ?_ ?_⟩
   · rintro _ ⟨x,_,rfl⟩ i; exact G i x
   intro y hy
@@ -76,7 +76,7 @@ theorem p398_l08 {I : Set ℝ} (D : DifferentiableOn ℝ r I) :
     let δ := 1/(p.2+1 : ℝ)
     have pos : 0 < δ := by unfold δ; positivity
     refine ⟨(p.1 : ℝ≥0),Metric.ball x (δ/2) ∩ U p,
-      inter_mem (mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds x (half_pos pos)))
+      Filter.inter_mem (mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds x (half_pos pos)))
         self_mem_nhdsWithin,lipschitzOnWith_iff_dist_le_mul.mpr ?_⟩
     intro y hy z hz
     have L : dist y z < δ := by
@@ -148,8 +148,8 @@ theorem example_6_4_3 (R : ℝ) (h : 0 ≤ R) :
   · intro t
     have D := (hasDerivAt_id' t).const_mul (2*π)
     constructor
-    · convert D.cos.const_mul R using 1; unfold u; ring
-    · convert D.sin.const_mul R using 1; unfold w; ring
+    · convert! D.cos.const_mul R using 1; unfold u; ring
+    · convert! D.sin.const_mul R using 1; unfold w; ring
   have S (t) : (u t)^2+(w t)^2 = (2*π*R)^2 := by
     unfold u w
     linear_combination (2*π*R)^2 * sin_sq_add_cos_sq (2*π*t)
@@ -201,7 +201,8 @@ theorem proposition_6_4_2 (h : c < d) (u : Velocity r v (Icc a b)) (k : Velocity
   apply integral_congr
   rw [Z]; intro t ht
   have F := ((u.2 _ (M ht)).scomp t (D t ht).2 M).congr E (E ht)
-  rw [(k.2 t ht).unique (uniqueDiffOn_Icc h t ht) F,norm_smul,Real.norm_eq_abs,
+  dsimp only
+  rw [((k.2 t ht).derivWithin (uniqueDiffOn_Icc h t ht)).symm.trans (F.derivWithin (uniqueDiffOn_Icc h t ht)),norm_smul,Real.norm_eq_abs,
     abs_of_pos (D t ht).1,mul_comm]
 
 -- 402:92-93 definition BrokenLength | The summands use their own one-sided endpoint velocities.

@@ -24,8 +24,8 @@ theorem p414_l12 (p : ℝ) (h : 0 < a) (u : 0 < b) :
   · next e => simp [e,integral_inv z,one_div]
   · next e =>
     rw [integral_congr (show EqOn (fun x : ℝ => 1/x^p) (fun x => x^(-p)) (uIcc a b)
-      from fun x hx => by rw [rpow_neg (n _ hx).le,one_div]),
-      integral_rpow (Or.inr ⟨by linarith,z⟩),show -p+1 = 1-p by ring]
+      from fun x hx => by dsimp only; rw [rpow_neg (n _ hx).le,one_div]),
+      integral_rpow (Or.inr ⟨fun eq => e (by linarith),z⟩),show -p+1 = 1-p by ring]
 
 -- 414:4-44 example PowerAtInfinity | (6.69) Classification and exact value. A finite limit would also force the scaled endpoint power to have a finite limit.
 theorem example_6_5_1 : HasTail (reciprocalPower p) 1 .infinity I ↔
@@ -33,7 +33,7 @@ theorem example_6_5_1 : HasTail (reciprocalPower p) 1 .infinity I ↔
   rw [p415_l56]
   have L (h : 1 < p) : Tendsto (p380_l77 (reciprocalPower p) 1) atTop (𝓝 (1/(p-1))) := by
     have T := ((tendsto_rpow_neg_atTop (sub_pos.mpr h)).sub_const 1).div_const (1-p)
-    rw [show ((0:ℝ)-1)/(1-p) = 1/(p-1) by rw [show 1-p = -(p-1) by ring]; ring] at T
+    rw [show ((0:ℝ)-1)/(1-p) = 1/(p-1) by field_simp [h.ne,h.ne',sub_ne_zero.mpr h.ne,sub_ne_zero.mpr h.ne'] <;> ring] at T
     apply T.congr'
     filter_upwards [eventually_gt_atTop (0:ℝ)] with b hb
     rw [p414_l12 p one_pos hb,if_neg h.ne',one_rpow,show -(p-1) = 1-p by ring]
@@ -57,12 +57,12 @@ theorem example_6_5_2 : p414_l58 (reciprocalPower p) 0 1 I ↔ p < 1 ∧ I = 1/(
   have L (h : p < 1) :
       Tendsto (fun a => ∫ t in a..(1:ℝ), reciprocalPower p t) (𝓝[>] 0) (𝓝 (1/(1-p))) := by
     have T : Tendsto (fun t : ℝ => t^(1-p)) (𝓝[>] 0) (𝓝 0) := by
-      simpa [zero_rpow (sub_pos.mpr h).ne'] using (continuous_id.rpow_const
-        (fun t : ℝ => Or.inr (sub_pos.mpr h).le)).continuousWithinAt (s := Ioi 0) (x := 0)
+      simpa [zero_rpow (sub_pos.mpr h).ne'] using ((continuous_id.rpow_const
+        (fun t : ℝ => Or.inr (sub_pos.mpr h).le)).continuousWithinAt (s := Ioi 0) (x := 0)).tendsto
     apply (show Tendsto (fun t : ℝ => (1-t^(1-p))/(1-p)) (𝓝[>] 0) _ from
       by simpa using (T.const_sub 1).div_const (1-p)).congr'
     filter_upwards [self_mem_nhdsWithin] with a (ha : 0 < a)
-    exact (by simpa [h.ne] using (p414_l12 p ha one_pos).symm)
+    exact (by simpa [h.ne,p380_l77] using (p414_l12 p ha one_pos).symm)
   constructor
   · rintro ⟨_,_,D⟩
     rcases lt_trichotomy p 1 with h|rfl|h
@@ -76,7 +76,7 @@ theorem example_6_5_2 : p414_l58 (reciprocalPower p) 0 1 I ↔ p < 1 ∧ I = 1/(
     apply ((D.mul_const (1-p)).const_sub 1).congr'
     filter_upwards [self_mem_nhdsWithin] with a (ha : 0 < a)
     change 1-p380_l77 _ a 1*(1-p) = _
-    rw [p414_l12 p ha one_pos,if_neg h.ne',one_rpow,div_mul_cancel₀ _ (sub_neg.mpr h).ne',
+    rw [p414_l12 p ha one_pos,if_neg h.ne',one_rpow,div_mul_cancel₀ _ (sub_neg.mpr h).ne,
       sub_sub_cancel]
   rintro ⟨h,rfl⟩
   exact ⟨one_pos,fun _ ha => powerLocal p ha.1 ha.2,L h⟩
@@ -97,15 +97,15 @@ theorem p417_l81 (c : ℝ) :
   · rintro ⟨_,_,D⟩
     have T : Tendsto (fun t : ℝ => c+t) (𝓝[>] 0) (𝓝[>] c) :=
       tendsto_nhdsWithin_iff.mpr ⟨by simpa using
-        (tendsto_nhdsWithin_of_tendsto_nhds (s := Ioi 0) tendsto_id).const_add c,
-        self_mem_nhdsWithin.mono fun _ ht => lt_add_of_pos_right _ ht⟩
+        (tendsto_nhdsWithin_of_tendsto_nhds (s := Ioi 0) (show Tendsto id (𝓝 (0:ℝ)) (𝓝 0) from tendsto_id)).const_add c,
+        (show ∀ᶠ t in 𝓝[>] (0:ℝ), 0 < t from self_mem_nhdsWithin).mono fun _ ht => lt_add_of_pos_right _ ht⟩
     refine ⟨one_pos,fun _ ha => powerLocal p ha.1 ha.2,?_⟩
     simpa [Function.comp_def,E] using D.comp T
   rintro ⟨_,_,D⟩
   have T : Tendsto (fun t : ℝ => t-c) (𝓝[>] c) (𝓝[>] 0) :=
     tendsto_nhdsWithin_iff.mpr ⟨by simpa using
-      (tendsto_nhdsWithin_of_tendsto_nhds (s := Ioi c) tendsto_id).sub_const c,
-      self_mem_nhdsWithin.mono fun _ ht => sub_pos.mpr ht⟩
+      (tendsto_nhdsWithin_of_tendsto_nhds (s := Ioi c) (show Tendsto id (𝓝 c) (𝓝 c) from tendsto_id)).sub_const c,
+      (show ∀ᶠ t in 𝓝[>] c, c < t from self_mem_nhdsWithin).mono fun _ ht => sub_pos.mpr ht⟩
   refine ⟨by linarith,fun a ha => corollary_6_1_1 ha.2 ?_,?_⟩
   · intro t ht
     have k := sub_pos.mpr (ha.1.trans_le ht.1)

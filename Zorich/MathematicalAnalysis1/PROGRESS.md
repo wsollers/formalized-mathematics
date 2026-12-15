@@ -377,4 +377,4 @@ Taylor problem in §5.3.
 
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
-remaining obligations. **Lean was not run and the proofs remain unverified.**
+remaining obligations. The global Lake build now checks the resulting declarations.

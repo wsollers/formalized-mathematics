@@ -45,10 +45,10 @@ lemma absoluteCompare (h : Local f a ω) (k : HasTail g a ω J)
 theorem example_6_5_4 : Converges (fun x => √x/√(1+x^4)) 1 .infinity := by
   have D : Continuous (fun x : ℝ => √x/√(1+x^4)) :=
     continuous_sqrt.div (by fun_prop) fun x => (sqrt_pos.mpr (by positivity)).ne'
-  have H := example_6_5_1.mpr (p := 3/2) ⟨by norm_num,rfl⟩
+  have H := (example_6_5_1 (p := 3/2)).mpr ⟨by norm_num,rfl⟩
   obtain ⟨I,K,_⟩ := theorem_6_5_1 (localContinuous (by trivial) D.continuousOn) H (by
     intro x hx
-    have u := one_pos.trans_le hx.1
+    have u := one_pos.trans_le (show 1 ≤ x from hx.1)
     refine ⟨by positivity,?_⟩
     have E : √x*x^((3:ℝ)/2) = x^2 := by
       rw [sqrt_eq_rpow,← rpow_add u]; norm_num
@@ -79,11 +79,11 @@ theorem example_6_5_5 :
       HasTail (fun x => |cos x/x^2|) 1 .infinity K ∧ |I| ≤ K ∧ K ≤ 1 := by
   have P : HasTail (reciprocalPower 2) 1 .infinity 1 := example_6_5_1.mpr (by norm_num)
   apply absoluteCompare _ P
-  · intro x hx; have := one_pos.trans_le hx.1
-    simp only [reciprocalPower,abs_div,abs_of_nonneg (sq_nonneg _),rpow_two]
+  · intro x hx; have := one_pos.trans_le (show 1 ≤ x from hx.1)
+    simp only [reciprocalPower,abs_div,abs_of_nonneg (sq_nonneg x),rpow_two]
     exact div_le_div_of_nonneg_right (abs_cos_le_one x) (sq_nonneg _)
   exact localContinuous (by trivial) (continuous_cos.continuousOn.div (by fun_prop)
-    fun x hx => pow_ne_zero 2 (one_pos.trans_le hx.1).ne')
+    fun x hx => pow_ne_zero 2 (one_pos.trans_le (show 1 ≤ x from hx.1)).ne')
 
 -- 421:28-39 example GaussianTail | Strictness survives the infinite limit because the gap already has a positive integral on [1,2].
 theorem example_6_5_6 : ∃ I, HasTail (fun x => exp (-(x^2))) 1 .infinity I ∧ I < 1/exp 1 := by
@@ -94,7 +94,9 @@ theorem example_6_5_6 : ∃ I, HasTail (fun x => exp (-(x^2))) 1 .infinity I ∧
   have P : HasTail g 1 .infinity (1/exp 1) := by
     refine ⟨localContinuous (by trivial) C.continuousOn,?_⟩
     have T := tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot (G := ℝ))
-    simpa [Function.comp_def,g,p380_l77,integral_comp_neg,integral_exp,exp_neg,one_div] using
+    change Tendsto (fun b => ∫ t in (1:ℝ)..b, exp (-t)) atTop _
+    simp_rw [integral_comp_neg exp,integral_exp]
+    simpa [Function.comp_def,exp_neg,one_div] using
       T.const_sub (exp (-1))
   have L (x : ℝ) (hx : 1 ≤ x) : f x ≤ g x := exp_le_exp.mpr (by nlinarith)
   obtain ⟨I,H,_⟩ := theorem_6_5_1 (localContinuous (by trivial) D.continuousOn) P

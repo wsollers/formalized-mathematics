@@ -85,7 +85,7 @@ theorem exercise_6_4_1_c_dynamics (h : a < x) (k : x < b)
     with p hp q
   intro T t s v s₀ v₀ O M
   have cons (u : ℝ) (hu : u ∈ Icc 0 T) : (v u)^2/2+U (s u) = E p := by
-    have i := Icc_subset_Icc_right (a := (0:ℝ)) hu.2
+    have i : Icc 0 u ⊆ Icc 0 T := Icc_subset_Icc_right hu.2
     have R := example_6_4_9 (s := s) (v := v) (z := F ∘ s) (m := 1) (f := F)
       (U := U) hu.1 (fun w hw => ⟨(O w (i hw)).1.mono i,(O w (i hw)).2.mono i,
         one_mul _,M w (i hw)⟩)
@@ -130,10 +130,10 @@ theorem exercise_6_4_1_c_exit (h : x < b)
   have J (y) (hy : y ∈ Icc x b) : HasDerivAt V (-F y/V y) y := by
     have N : HasDerivAt W (2*(-F y)) y :=
       (((D y hy).sub_const (U x)).const_mul 2).const_add _
-    convert N.sqrt (A y hy).ne' using 1
+    convert! N.sqrt (A y hy).ne' using 1
     have : 0 < √(W y) := B y hy
     unfold V
-    field_simp; ring
+    field_simp <;> ring
   have C : ContinuousOn (fun y => (V y)⁻¹) (Icc x b) :=
     (show ContinuousOn V (Icc x b) from fun y hy =>
       (J y hy).continuousAt.continuousWithinAt).inv₀ (fun y hy => (B y hy).ne')
@@ -142,7 +142,7 @@ theorem exercise_6_4_1_c_exit (h : x < b)
     (by simp [T,p380_l77])
   have H : (V ∘ s) 0 = δ/2 := by simp [V,W,z,sqrt_sq (half_pos d).le]
   refine ⟨T b,p,s,V ∘ s,z,H.symm ▸ half_pos d,H.symm ▸ half_lt_self d,e,fun t ht => ⟨L t ht,?_⟩⟩
-  convert (J _ (M ht)).comp_hasDerivWithinAt t (L t ht) using 1
+  convert! (J _ (M ht)).comp_hasDerivWithinAt t (L t ht) using 1
   exact (div_mul_cancel₀ _ (B _ (M ht)).ne').symm
 abbrev UnstableCrest := @exercise_6_4_1_c_exit
 

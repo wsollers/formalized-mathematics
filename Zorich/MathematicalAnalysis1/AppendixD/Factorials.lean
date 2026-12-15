@@ -25,7 +25,7 @@ lemma log_term (i : ℕ) (x : ℝ) :
   rw [logarithm, reciprocal, alt_even, Nat.factorial_succ (2*i+1), Nat.factorial_succ (2*i)]
   push_cast
   rw [show 2*(i : ℝ)+1+1 = 2*i+2 by ring]
-  field_simp; ring
+  field_simp <;> ring
 
 def sigma := Real.log (√(2*π))
 def centeredLog (n : ℕ) := Real.log n.factorial - n * Real.log n + n - Real.log n/2

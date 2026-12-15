@@ -17,9 +17,9 @@ lemma four_quarters (g : ℝ → ℝ) (c : Continuous g)
   have q := integral_comp_add_left (a := 0) (b := π) g π
   simp only [u,sub_zero,show π-π/2 = π/2 by ring] at p
   simp only [v,add_zero,← two_mul] at q
-  linarith [integral_add_adjacent_intervals (c.intervalIntegrable 0 (π/2))
-    (c.intervalIntegrable (π/2) π),integral_add_adjacent_intervals
-    (c.intervalIntegrable 0 π) (c.intervalIntegrable π (2*π))]
+  linarith [integral_add_adjacent_intervals (c.intervalIntegrable (μ := volume) 0 (π/2))
+    (c.intervalIntegrable (μ := volume) (π/2) π),integral_add_adjacent_intervals
+    (c.intervalIntegrable (μ := volume) 0 π) (c.intervalIntegrable (μ := volume) π (2*π))]
 
 -- 403:5-48 example EllipsePerimeter | (6.56) x=a sin t, y=b cos t; the eccentricity is nonnegative.
 theorem example_6_4_4 (hb : 0 < b) (h : b ≤ a) :
@@ -37,12 +37,12 @@ theorem example_6_4_4 (hb : 0 < b) (h : b ≤ a) :
     unfold g
     have E : (a*cos t)^2+(-b*sin t)^2 = a^2*(1-(1-b^2/a^2)*sin t^2) := by
       rw [mul_pow,show cos t^2 = 1-sin t^2 by linarith [sin_sq_add_cos_sq t]]
-      field_simp; ring
+      field_simp <;> ring
     rw [E,sqrt_mul (sq_nonneg _),sqrt_sq ha.le]
   unfold planeLength ellipticE p403_l37
-  simp only [E,sq_sqrt n,integral_const_mul]
+  simp only [E,sq_sqrt n,intervalIntegral.integral_const_mul]
   rw [four_quarters g (by unfold g; fun_prop) (by intro t; simp [g,sin_pi_sub])
-    (by intro t; simp [g,sin_pi_add])]
+    (by intro t; simp [g,sin_add])]
   unfold g; ring
 
 -- 403:43-45 open p403_l43 | Non-elementarity for generic elliptic modulus needs a differential-algebraic proof. The circle k=0 is an elementary specialization, not covered by that reading.
@@ -66,7 +66,7 @@ theorem example_6_4_5 (hb : 0 < b) (h : b ≤ a) :
     (fun x => √(b^2*(1-x^2/a^2))) a
   have E (t : ℝ) : √(b^2*(1-(a*t)^2/a^2)) = b*√(1-t^2) := by
     rw [mul_pow,mul_div_cancel_left₀ _ (by positivity),sqrt_mul (sq_nonneg _),sqrt_sq hb.le]
-  simp only [mul_zero,mul_one,smul_eq_mul,E,integral_const_mul] at D
+  simp only [mul_zero,mul_one,smul_eq_mul,E,intervalIntegral.integral_const_mul] at D
   rw [← D,disk_segment (by norm_num) le_rfl zero_le_one]
   simp; ring
 
@@ -89,7 +89,7 @@ theorem p404_l50 (h : Proper f a b) :
     ext x; by_cases k : 0 ≤ f x
     · rw [abs_of_nonneg k,max_eq_right (neg_nonpos.mpr k)]; ring
     · rw [abs_of_nonpos (le_of_not_ge k),max_eq_left (by linarith)]; ring
-  rw [p,q,integral_div,integral_div,integral_add J H,integral_sub J H]; ring
+  rw [p,q,intervalIntegral.integral_div,intervalIntegral.integral_div,intervalIntegral.integral_add J H,intervalIntegral.integral_sub J H]; ring
 
 -- 404:57-405:28 claim RevolutionVolume | (6.58) Move πr² through the infimum and supremum using nonnegative radii.
 theorem p404_l57 (h : Proper f a b) (u : ∀ x ∈ Icc a b, 0 ≤ f x)
@@ -97,9 +97,9 @@ theorem p404_l57 (h : Proper f a b) (u : ∀ x ∈ Icc a b, 0 ≤ f x)
     (w : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, x ≤ y →
       V x y ∈ Icc (π*sInf (f '' Icc x y)^2*(y-x)) (π*sSup (f '' Icc x y)^2*(y-x))) :
     V a b = π*∫ t in a..b, f t^2 := by
-  rw [← integral_const_mul]
+  rw [← intervalIntegral.integral_const_mul]
   have P : Proper (fun t => π*f t^2) a b := by
-    simpa [sq] using proposition_6_1_4_b (proposition_6_1_4_e h h) π
+    simpa [sq,Pi.smul_def,Pi.mul_def,smul_eq_mul] using proposition_6_1_4_b (proposition_6_1_4_e h h) π
   apply proposition_6_4_1 P k
   intro x hx y hy e
   let A := f '' Icc x y
@@ -126,7 +126,7 @@ theorem example_6_4_6 (h : 0 ≤ R) :
     rw [uIcc_of_le (neg_le_self h)]
     intro x hx
     exact sq_sqrt (by nlinarith [hx.1,hx.2])
-  rw [integral_congr E,integral_sub intervalIntegrable_const (by fun_prop),integral_const,
+  rw [integral_congr E,intervalIntegral.integral_sub intervalIntegrable_const ((show Continuous (fun x : ℝ => x^2) by fun_prop).intervalIntegrable _ _),intervalIntegral.integral_const,
     integral_pow,smul_eq_mul]; norm_num; ring
 abbrev EllipticSecond := @p403_l37
 abbrev EllipsePerimeter := @example_6_4_4

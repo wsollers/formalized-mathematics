@@ -21,7 +21,7 @@ lemma reciprocal_deriv (i : ℕ) {x : ℝ} (hx : 0 < x) :
   convert! (hasDerivAt_const x ((-1 : ℝ)^i * i.factorial)).div (hasDerivAt_pow (i+1) x)
     (by positivity) using 1
   rw [reciprocal, Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ, Nat.add_sub_cancel]
-  simp only [pow_succ]; field_simp; ring
+  simp only [pow_succ]; field_simp <;> ring
 
 lemma reciprocal_vanish (i : ℕ) : Tendsto (reciprocal i) atTop (𝓝 0) :=
   tendsto_const_nhds.div_atTop (tendsto_pow_atTop (Nat.succ_ne_zero i))
@@ -30,10 +30,10 @@ lemma alt_even (i : ℕ) : (-1 : ℝ)^(2*i) = 1 := by rw [pow_mul]; norm_num
 
 lemma reciprocal_positive (i : ℕ) {x : ℝ} (hx : 0 < x) :
     0 < reciprocal (2*i+2) x := by
-  rw [reciprocal, pow_add, alt_even]; norm_num; positivity
+  rw [reciprocal, pow_add, alt_even]; norm_num <;> first | positivity | linarith
 
 lemma square_zero (z : ℝ) : inverseSquare z 0 = fun x => 1 / (z+x)^2 := by
-  ext x; norm_num [inverseSquare, reciprocal]
+  ext x; norm_num [inverseSquare, reciprocal,div_eq_mul_inv]
 
 lemma square_deriv {z x : ℝ} (h : 0 < z+x) (i : ℕ) :
     HasDerivAt (inverseSquare z i) (inverseSquare z (i+1) x) x :=
@@ -94,20 +94,20 @@ theorem p596_l29 {z : ℝ} (hz : 0 < z) (m : ℕ) :
     have c : ContinuousOn (fun t : ℝ => 1/(z+t)^2) (Set.uIcc (n : ℝ) (n+1)) :=
       continuousOn_const.div (by fun_prop) (fun x hx => pow_ne_zero _ (a x hx).ne')
     rw [increment, square_zero, integral_eq_sub_of_hasDerivAt
-      (fun x hx => square_primitive (a x hx)) (c.intervalIntegrable _)]
+      (fun x hx => square_primitive (a x hx)) c.intervalIntegrable]
     simp only [H, u, sum_range_succ, Nat.cast_succ]; ring
   obtain ⟨θ,hθ,hθ',e⟩ := bracket (inverseSquare z) H _ 1 0 m
     (fun k _ => d k) (fun i x hx => by
       have p : 0 < z+x := by norm_num at hx; linarith
       rw [inverseSquare, reciprocal, pow_succ (-1 : ℝ) (2*i+2), pow_add (-1 : ℝ) (2*i) 2,
-        alt_even]; norm_num; positivity)
+        alt_even]; norm_num [neg_div] <;> positivity)
     inc l (fun i => by
       simpa [inverseSquare, Function.comp_def] using
         ((reciprocal_vanish (2*i+2)).comp
           (tendsto_atTop_add_const_left atTop z tendsto_natCast_atTop_atTop)).neg)
   refine ⟨s, θ, hθ, hθ', ?_⟩
   simp only [Nat.cast_zero, edge, square_term, neg_div, sum_neg_distrib, H, u,
-    range_zero, sum_empty, add_zero, zero_add] at e
+    Finset.range_zero, sum_empty, add_zero, zero_add] at e
   rw [show 1/z = z⁻¹ from one_div _, show 1/(2*z^2) = 1/z^2/2 by ring]
   linarith
 abbrev ShiftedInverseSquareExpansion := @p596_l29
@@ -123,7 +123,7 @@ lemma harmonic_term (i : ℕ) (x : ℝ) :
   rw [show (2*(i : ℝ)+1+1) = 2*i+2 by ring]
   simp only [div_eq_mul_inv, mul_inv_rev]
   have p : ((2*i+1).factorial : ℝ) ≠ 0 := by positivity
-  field_simp; ring
+  field_simp <;> ring
 
 theorem problem_d_6_6_c_corrected {n : ℕ} (hn : 0 < n) (m : ℕ) :
     ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧
@@ -138,11 +138,12 @@ theorem problem_d_6_6_c_corrected {n : ℕ} (hn : 0 < n) (m : ℕ) :
     rw [increment, show reciprocal 0 = fun x => x⁻¹ by ext; simp [reciprocal],
       integral_inv_of_pos pk (by positivity), Real.log_div (by positivity) pk.ne']
     unfold H; rw [harmonic_succ]; push_cast; ring
-  obtain ⟨θ,u,v,e⟩ := bracket reciprocal H _ 1 n m
+  obtain ⟨θ,u,v,e⟩ := bracket reciprocal H eulerMascheroniConstant 1 n m
     (fun k hk j => jet_from_derivatives _ _ _ fun i x hx =>
       reciprocal_deriv i ((show 0 < (k : ℝ) by exact_mod_cast hn.trans_le hk).trans_le hx))
-    (fun i x hx => by rw [one_mul]; exact reciprocal_positive i
-      ((show 0 < (n : ℝ) by positivity).trans_le hx)) s l
+    (fun i x hx => by
+      rw [one_mul]
+      exact reciprocal_positive i ((show 0 < (n : ℝ) by positivity).trans_le hx)) s l
     (fun i => (reciprocal_vanish _).comp tendsto_natCast_atTop_atTop)
   refine ⟨θ,u,v,?_⟩
   simp only [H, edge, harmonic_term, sum_neg_distrib] at e

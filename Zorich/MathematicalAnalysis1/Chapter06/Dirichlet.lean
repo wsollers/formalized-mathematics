@@ -1,5 +1,6 @@
 import Zorich.MathematicalAnalysis1.Chapter06.ComparisonExamples
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace Zorich.MathematicalAnalysis1.Chapter06
 noncomputable section
@@ -74,7 +75,8 @@ lemma trigPower (h : 0 < a) (u : 0 < p) (C : Continuous f)
     one_div_le_one_div_of_le (rpow_pos_of_pos (h.trans_le hx.1) _)
       (rpow_le_rpow (h.le.trans hx.1) l u.le)
   have L : Tendsto (reciprocalPower p) atTop (𝓝 0) := by
-    simpa [reciprocalPower,one_div] using (tendsto_rpow_atTop u).inv_tendsto_atTop
+    change Tendsto (fun x => 1/x^p) atTop _
+    simpa [Pi.inv_def,reciprocalPower,one_div] using (tendsto_rpow_atTop u).inv_tendsto_atTop
   simpa [reciprocalPower,div_eq_mul_inv] using
     proposition_6_5_4_b (localContinuous (by trivial) C.continuousOn) K (.inr M) B L
 
@@ -111,7 +113,9 @@ lemma trigonometric_not_abs (h : 1 ≤ a) (C : Continuous f) (σ : ℝ)
       abs_div,abs_of_pos p]
     refine ⟨by positivity,?_⟩
     field_simp
-    nlinarith [E x,sq_abs (f x),B x,abs_nonneg (f x)])
+    have eq := E x
+    rw [mul_comm 2 x] at eq
+    nlinarith [sq_abs (f x),mul_nonneg (abs_nonneg (f x)) (sub_nonneg.mpr (B x))])
   obtain ⟨_,L⟩ := (p417_l56 Z A).mpr ⟨K,P⟩
   exact lt_irrefl _ (example_6_5_1.mp L).1
 
@@ -126,11 +130,12 @@ theorem p423_l04 (I : ℝ) : HasTail (fun t => sin t/t) (π/2) .infinity I ↔
     exact mul_le_of_le_one_right (by positivity) (abs_cos_le_one t)
   have D := p417_l12 (a := π/2) (ω := .infinity) (I := I) (f := fun x => x⁻¹)
     (u := fun x => -(1/x^2)) (g := fun x => -cos x) (v := sin) (by trivial)
-    (fun t ht => by simpa [one_div] using ((hasDerivAt_id' t).inv (P t ht).ne').hasDerivWithinAt)
-    (fun t _ => by simpa using (hasDerivAt_cos t).neg.hasDerivWithinAt)
+    (fun t ht => by simpa [Pi.inv_def,div_eq_mul_inv] using ((hasDerivAt_id' t).inv (P t ht).ne').hasDerivWithinAt)
+    (fun t _ => by simpa [Pi.neg_def] using (hasDerivAt_cos t).neg.hasDerivWithinAt)
     ((continuousOn_const.div (by fun_prop) (fun t ht => pow_ne_zero _ (P t ht).ne')).neg)
     continuous_sin.continuousOn B
-  simpa [cos_pi_div_two,div_eq_mul_inv,mul_comm] using D
+  simp only [cos_pi_div_two,neg_zero,mul_zero,sub_zero,zero_sub] at D
+  simpa [div_eq_mul_inv,mul_comm] using D
 
 -- 423:35-59 estimate SineLowerBound | (6.78) Square first and integrate the double-angle identity.
 theorem p423_l35 (h : π/2 ≤ b) :
@@ -142,20 +147,21 @@ theorem p423_l35 (h : π/2 ≤ b) :
   have C : IntervalIntegrable (fun t => cos (2*t)/t) volume (π/2) b :=
     ((show Continuous (fun t : ℝ => cos (2*t)) by fun_prop).continuousOn.div continuousOn_id
       (fun t ht => (P t ht).ne')).intervalIntegrable_of_Icc h
-  rw [← integral_sub A C,← integral_div]
+  rw [← integral_sub A C,← intervalIntegral.integral_div]
   apply integral_mono_on h ((A.sub C).div_const 2)
     ((continuous_sin.continuousOn.div continuousOn_id (fun t ht => (P t ht).ne')).abs.intervalIntegrable_of_Icc h)
   intro t ht
   have := P t ht
+  simp only [Pi.div_apply,id_eq]
   rw [abs_div,abs_of_pos this,cos_two_mul']
-  field_simp; nlinarith [sq_abs (sin t),abs_sin_le_one t,abs_nonneg (sin t)]
+  field_simp; nlinarith [sq_abs (sin t),sin_sq_add_cos_sq t,mul_nonneg (abs_nonneg (sin t)) (sub_nonneg.mpr (abs_sin_le_one t))]
 
 -- 423:4-68 example ConditionalSine | Both the bare and absolute assertions; the cosine correction converges by a bounded primitive.
 theorem example_6_5_12 : definition_6_5_5 (fun t => sin t/t) (π/2) .infinity := by
   have H := trigPower pi_div_two_pos (p := 1) one_pos continuous_sin (sinBound _)
   simp only [rpow_one] at H
   exact ⟨H,fun u => trigonometric_not_abs (by linarith [pi_gt_three]) continuous_sin (-1)
-    abs_sin_le_one (by intro t; rw [cos_two_mul']; ring) u.2⟩
+    abs_sin_le_one (by intro t; rw [cos_two_mul']; nlinarith [sin_sq_add_cos_sq t]) u.2⟩
 abbrev AbelTest := @proposition_6_5_4_a
 abbrev DirichletTest := @proposition_6_5_4_b
 abbrev SineByParts := @p423_l04

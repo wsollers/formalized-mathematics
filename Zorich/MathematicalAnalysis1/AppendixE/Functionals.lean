@@ -164,7 +164,7 @@ theorem p603_l34_obstruction :
   let f := ({0} : Set ℝ).indicator (fun _ => (1:ℝ))
   have e : f =ᵐ[volume] (fun _ => (0:ℝ)) := by
     filter_upwards [volume.ae_ne (0 : ℝ)] with x hx; simp [f,hx]
-  have z : Integrable (fun _ => (0:ℝ)) volume := integrable_zero _ _ _
+  have z : Integrable (fun _ : ℝ => (0:ℝ)) volume := integrable_zero _ _ _
   have w := (z.congr e.symm).locallyIntegrable
   refine ⟨f,_,w,z.locallyIntegrable,fun h => ?_,(p603_l34_corrected w z.locallyIntegrable).mpr e⟩
   simpa [f] using congrFun h 0

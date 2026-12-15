@@ -27,7 +27,7 @@ theorem p290_l33 : ∃ f : ℝ → ℝ, Function.Periodic f (2*π) ∧
     unfold Pairs X
     rw [Cardinal.mk_Ioo_real (by linarith [pi_pos]),Cardinal.mk_prod,← Cardinal.power_def,
       Cardinal.mk_real,Cardinal.mk_nat,Cardinal.continuum_power_aleph0,
-      Cardinal.continuum_mul_self]
+      Cardinal.lift_id,Cardinal.continuum_mul_self]
   obtain ⟨e⟩ := Cardinal.eq.mp c
   let g (x : ℝ) : ℝ := if i : x ∈ X then
       if Tendsto (fun N => trigPrefix (e ⟨x,i⟩).1 (e ⟨x,i⟩).2 N x) atTop (𝓝 1) then 0 else 1
@@ -56,7 +56,7 @@ theorem p301_l50 : ∃ f : ℝ → ℝ, Function.Periodic f (2*π) ∧ f 0 = 1 �
     have v : (fun x => f x*g x) =ᵐ[volume.restrict (Ioc (-π) π)] 0 := by
       apply ae_restrict_of_ae
       filter_upwards [show ∀ᵐ x ∂volume, x ∉ Set.range (fun k : ℤ => (k:ℝ)*π) from
-        ae_iff.mpr (by simpa using m)] with x i
+        ae_iff.mpr (by simpa only [not_not,Set.setOf_mem_eq] using m)] with x i
       simp [f,show sin x ≠ 0 from fun h => i (sin_eq_zero_iff.mp h)]
     rw [moment,intervalIntegral.integral_of_le orderPi,integral_congr_ae v]; simp
   intro n; simp [definition_8_0_2,Chapter08.term,A,B,z]
@@ -87,7 +87,7 @@ theorem p310_l16 {f : CF} (h : Integrable f) (s : ℝ) :
     (Eventually.of_forall fun t => (cis_norm _).le),?_⟩
   rw [p310_l07,Real.fourier_real_eq_integral_exp_smul]
   apply integral_congr_ae; filter_upwards with t
-  rw [show -2*π*t*(s/(2*π)) = -(s*t) by field_simp; ring,smul_eq_mul,mul_comm]; rfl
+  rw [show -2*π*t*(s/(2*π)) = -(s*t) by field_simp <;> ring,smul_eq_mul,mul_comm]; rfl
 
 theorem p310_l17 {f : CF} {t : ℝ} (h : Integrable f) (v : Integrable (𝓕 f))
     (c : ContinuousAt f t) : f t = (1/(2*π:ℂ))*(∫ s : ℝ, p310_l07 f s*cis (s*t)) := by
@@ -111,7 +111,7 @@ theorem p310_l26 {f g : CF} (h : Integrable f) (k : Integrable g) (s : ℝ) :
   rw [(p310_l16 h _).2,(p310_l16 k _).2,← Real.fourier_mul_convolution_eq h k,
     Real.fourier_real_eq_integral_exp_smul,p310_l07]
   apply integral_congr_ae; filter_upwards with t
-  rw [show -2*π*t*(s/(2*π)) = -(s*t) by field_simp; ring,smul_eq_mul,mul_comm]; rfl
+  rw [show -2*π*t*(s/(2*π)) = -(s*t) by field_simp <;> ring,smul_eq_mul,mul_comm]; rfl
 
 theorem exercise_8_3_2 (u v : SeqR) :
     let w := fun n => ∑ k ∈ Finset.range (n+1), u (n-k)*v k

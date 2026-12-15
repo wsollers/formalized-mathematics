@@ -1,6 +1,6 @@
 # Real Analysis: A Constructive Approach Through Interval Arithmetic
 
-**Lean was not run and the proofs remain unverified.** These are source-record
+The global Lake build checks the declarations imported by the Bridger book root. These are source-record
 counts, not counts of independent errors or computer-checked theorems.
 
 | Scope | Implemented | Referenced | Open |
@@ -210,7 +210,7 @@ intentionally unresolved.
   coefficient, local regularity of transform inputs and the power
   transform's lower endpoint.
 
-Lean was not run and the proofs remain unverified.
+The source review recorded the obligations below before the Lean build was repaired.
 
 ## Chapter 7
 
@@ -321,4 +321,4 @@ reductions, not decisions. The unconditional branch at π + e
 The chapter summaries and issue links distinguish these limitations
 from counterexamples to printed formulas and corrected hypotheses.
 
-Lean was not run and the proofs remain unverified.
+The Bridger book root now builds successfully.

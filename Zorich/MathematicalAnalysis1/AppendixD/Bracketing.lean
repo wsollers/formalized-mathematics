@@ -62,8 +62,11 @@ lemma signed_step (m : ℕ) (x q : ℝ) (f : Jet) (h : Ladder f (2*m+2) x (x+1))
   have eq : increment f x - (edge f m (x+1) - edge f m x) =
       ∫ t in (0 : ℝ)..1, (B (2*m+2) - W (2*m+2) t) * g (2*m+2) t := by
     simp_rw [sub_mul]
+    change _ = ∫ t in (0:ℝ)..1, (((fun _ : ℝ => B (2*m+2)) * g (2*m+2)) t - (W (2*m+2)*g (2*m+2)) t)
     rw [integral_sub ((continuousOn_const.mul c).intervalIntegrable_of_Icc zero_le_one)
-      (((w_cont _).continuousOn.mul c).intervalIntegrable_of_Icc zero_le_one), integral_const_mul, a]
+      (((w_cont _).continuousOn.mul c).intervalIntegrable_of_Icc zero_le_one)]
+    simp only [Pi.mul_apply]
+    rw [integral_const_mul,a]
     have r : (∫ t in (0 : ℝ)..1, g 0 t) = ∫ y in x..x+1, f 0 y := by
       simpa [g, shift] using integral_comp_add_left (a := 0) (b := 1) (f 0) x
     rw [r, show edge g m 1 = edge f m (x+1) from rfl,

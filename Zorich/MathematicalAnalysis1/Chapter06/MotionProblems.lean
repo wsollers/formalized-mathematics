@@ -88,7 +88,7 @@ def wheel (r θ : ℝ) := (r*(θ+sin θ),r*(1+cos θ))
 theorem exercise_6_4_4_a (hr : 0 < r) (t : ℝ) :
     wheel r 0 = (0,2*r) ∧ wheel r (v*t/r) =
       (v*t+r*sin (v*t/r),r+r*cos (v*t/r)) := by
-  unfold wheel; simp; constructor <;> field_simp <;> ring
+  simp [wheel,mul_add,hr.ne',mul_div_cancel₀,mul_comm,mul_left_comm,add_comm] <;> field_simp <;> ring
 
 -- 412:17-17 exercise CycloidVelocity | Both components with clock time as parameter.
 theorem exercise_6_4_4_b (hr : 0 < r) (t : ℝ) :
@@ -96,21 +96,20 @@ theorem exercise_6_4_4_b (hr : 0 < r) (t : ℝ) :
     HasDerivAt (fun s => (wheel r (v*s/r)).2) (-v*sin (v*t/r)) t := by
   have d := ((hasDerivAt_id' t).const_mul v).div_const r
   constructor
-  · convert (d.add d.sin).const_mul r using 1; field_simp; ring
-  convert (d.cos.const_add 1).const_mul r using 1; field_simp; ring
+  · convert! (d.add d.sin).const_mul r using 1; field_simp <;> ring
+  convert! (d.cos.const_add 1).const_mul r using 1; field_simp <;> ring
 
 -- 412:18-18 exercise CycloidArches | Contacts, crest, symmetry, and horizontal repeat.
 theorem exercise_6_4_4_c (θ : ℝ) :
     wheel r (-π) = (-π*r,0) ∧ wheel r π = (π*r,0) ∧ wheel r 0 = (0,2*r) ∧
     wheel r (-θ) = (-(wheel r θ).1,(wheel r θ).2) ∧
     wheel r (θ+2*π) = ((wheel r θ).1+2*π*r,(wheel r θ).2) := by
-  simp [wheel,sin_add_two_pi,cos_add_two_pi]; all_goals constructor <;> ring
+  simp [wheel,sin_add_two_pi,cos_add_two_pi]; all_goals (repeat' constructor) <;> ring <;> simp
 
 lemma cycloid_speed (hr : 0 < r) {t : ℝ} (ht : t ∈ Icc (-π) π) :
     √((r*(1+cos t))^2+(-r*sin t)^2) = 2*r*cos (t/2) := by
-  have c := cos_nonneg_of_neg_pi_div_two_le_of_le_pi_div_two (show -(π/2) ≤ t/2 by
-    linarith [ht.1]) (by linarith [ht.2])
-  have e : cos t = 2*cos (t/2)^2-1 := by simpa using cos_two_mul (t/2)
+  have c := cos_nonneg_of_mem_Icc (x := t/2) ⟨by linarith [ht.1],by linarith [ht.2]⟩
+  have e : cos t = 2*cos (t/2)^2-1 := by simpa only [show 2*(t/2)=t by ring] using cos_two_mul (t/2)
   apply (sqrt_eq_iff_eq_sq (by positivity) (by positivity)).mpr
   linear_combination r^2 * sin_sq_add_cos_sq t + 2*r^2*e
 
@@ -118,11 +117,11 @@ lemma cycloid_speed (hr : 0 < r) {t : ℝ} (ht : t ∈ Icc (-π) π) :
 theorem exercise_6_4_4_d (hr : 0 < r) :
     planeLength (fun t => r*(1+cos t)) (fun t => -r*sin t) (-π) π = 8*r := by
   have d (t : ℝ) : HasDerivAt (fun x => 4*r*sin (x/2)) (2*r*cos (t/2)) t := by
-    convert (((hasDerivAt_id' t).div_const 2).sin).const_mul (4*r) using 1; ring
+    convert! (((hasDerivAt_id' t).div_const 2).sin).const_mul (4*r) using 1 <;> (try simp only [Pi.pow_apply,Pi.div_apply,Pi.neg_apply,Pi.mul_apply]) <;> ring
   unfold planeLength
   rw [integral_congr (show EqOn _ (fun t => 2*r*cos (t/2)) (uIcc (-π) π) by
     rw [uIcc_of_le (neg_le_self pi_pos.le)]; exact fun t ht => cycloid_speed hr ht),
-    integral_eq_sub_of_hasDerivAt (fun t _ => d t) (by fun_prop)]
+    integral_eq_sub_of_hasDerivAt (fun t _ => d t) ((show Continuous (fun t : ℝ => 2*r*cos (t/2)) by fun_prop).intervalIntegrable _ _)]
   rw [neg_div,sin_neg,sin_pi_div_two]; ring
 
 -- 412:21-25 exercise CycloidHeight | Invert the arch: height is quadratic in signed arc length, so its potential is harmonic with stiffness mg/(4r).
@@ -130,9 +129,9 @@ theorem exercise_6_4_4_e_height (hr : 0 < r) (t : ℝ) :
     r*(1-cos t) = (4*r*sin (t/2))^2/(8*r) ∧
     HasDerivAt (fun z => 4*r*sin (z/2)) (2*r*cos (t/2)) t := by
   constructor
-  · rw [show cos t = 1-2*sin (t/2)^2 by simpa using cos_two_mul' (t/2)]
-    field_simp; ring
-  convert (((hasDerivAt_id' t).div_const 2).sin).const_mul (4*r) using 1; ring
+  · rw [show cos t = 1-2*sin (t/2)^2 by have eq := cos_two_mul (t/2); rw [show 2*(t/2)=t by ring] at eq; nlinarith [sin_sq_add_cos_sq (t/2)]]
+    field_simp <;> ring
+  convert! (((hasDerivAt_id' t).div_const 2).sin).const_mul (4*r) using 1 <;> (try simp only [Pi.pow_apply,Pi.div_apply,Pi.neg_apply,Pi.mul_apply]) <;> ring
 
 
 -- 413:12-22 exercise BuffonNeedle | For each angle the crossing strip has width ℓ sin θ in a cell of width h. Divide its area by πh and invert the probability.
@@ -140,7 +139,7 @@ theorem exercise_6_4_6 {ℓ h : ℝ} (u : 0 < ℓ) (k : ℓ < h) :
     let p := (∫ θ in (0:ℝ)..π, ℓ*sin θ)/(π*h)
     (∀ θ ∈ Icc (0:ℝ) π, ℓ*sin θ ∈ Icc 0 h) ∧ p = 2*ℓ/(π*h) ∧ π = 2*ℓ/(p*h) := by
   intro p
-  have H : p = 2*ℓ/(π*h) := by unfold p; rw [integral_const_mul,integral_sin]; simp; ring
+  have H : p = 2*ℓ/(π*h) := by unfold p; rw [intervalIntegral.integral_const_mul,integral_sin]; simp; ring
   refine ⟨fun θ ht => ⟨mul_nonneg u.le (sin_nonneg_of_nonneg_of_le_pi ht.1 ht.2),
     (mul_le_of_le_one_right u.le (sin_le_one θ)).trans k.le⟩,H,?_⟩
   have := u.trans k

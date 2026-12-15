@@ -43,7 +43,7 @@ theorem p409_l19 (r : 0 < R) (u : 0 < g) (q : 0 < θ) (p : θ < π) :
     have H : V t < 1 := (M (Ioo_subset_Icc_self ht) (right_mem_Icc.mpr q.le) ht.2).trans_eq z
     let d := fun x => (cos (x/2)/2)/k
     have D (x : ℝ) : HasDerivAt V (d x) x := by
-      convert ((hasDerivAt_id' x).div_const 2).sin.div_const k using 1
+      convert! ((hasDerivAt_id' x).div_const 2).sin.div_const k using 1
       unfold d; ring
     have P : MapsTo V (uIcc 0 t) (Icc 0 (V t)) := by
       rw [uIcc_of_le ht.1.le]
@@ -56,7 +56,7 @@ theorem p409_l19 (r : 0 < R) (u : 0 < g) (q : 0 < θ) (p : θ < π) :
         (ellipse_positive (by nlinarith : k^2 < 1) y ⟨hy.1,hy.2.trans_lt H⟩)).ne'
     unfold p380_l77
     rw [(proposition_6_3_3 (fun t _ => (D t).hasDerivWithinAt)
-      (by unfold d; fun_prop) P e rfl C).2,← integral_const_mul]
+      (by unfold d; fun_prop) P e rfl C).2,← intervalIntegral.integral_const_mul]
     apply integral_congr
     intro x hx
     have A := P hx
@@ -71,10 +71,11 @@ theorem p409_l19 (r : 0 < R) (u : 0 < g) (q : 0 < θ) (p : θ < π) :
       change (1-(sin (x/2)/k)^2)*(1-k^2*(sin (x/2)/k)^2) =
         (k^2-sin (x/2)^2)*cos (x/2)^2/k^2
       rw [show cos (x/2)^2 = 1-sin (x/2)^2 by linarith [sin_sq_add_cos_sq (x/2)]]
-      field_simp; ring
+      field_simp <;> ring
     unfold F ellipticDensity d
+    dsimp only
     rw [W,sqrt_div (by positivity),sqrt_mul U.le,sqrt_sq N.le,sqrt_sq K.le]
-    field_simp; ring
+    field_simp <;> ring
   have A : Tendsto (p380_l77 F 0) (𝓝[<] θ) (𝓝 (2*ellipticK k)) := by
     apply ((B.2.comp T).const_mul 2).congr'
     filter_upwards [later L.1] with t ht; exact (E t ht).symm
@@ -85,11 +86,10 @@ theorem p409_l19 (r : 0 < R) (u : 0 < g) (q : 0 < θ) (p : θ < π) :
     have n := strictAntiOn_cos (show -x ∈ Icc (0:ℝ) π by constructor <;> linarith [ht.1,hx.1,hx.2])
       (show θ ∈ Icc 0 π from ⟨q.le,p.le⟩) (by linarith [ht.1,hx.1])
     rw [cos_neg] at n
-    have B (t : ℝ) : cos t = 1-2*sin (t/2)^2 := by simpa using cos_two_mul' (t/2)
+    have B (t : ℝ) : cos t = 1-2*sin (t/2)^2 := by have eq := cos_two_mul (t/2); rw [show 2*(t/2)=t by ring] at eq; nlinarith [sin_sq_add_cos_sq (t/2)]
     apply (sqrt_pos.mpr _).ne'; unfold swing; linarith [B x,B θ]
   have U : Tendsto (fun t : ℝ => -t) (𝓝[>] (-θ)) (𝓝[<] θ) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using continuous_neg.continuousWithinAt
-      (x := -θ) (s := Ioi (-θ)),self_mem_nhdsWithin.mono fun t ht => ?_⟩
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using (continuous_neg.continuousAt (x := -θ)).tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (-θ))),(show ∀ᶠ t in 𝓝[>] (-θ), -θ < t from self_mem_nhdsWithin).mono fun t ht => ?_⟩
     change -t < θ; change -θ < t at ht; linarith
   apply (A.comp U).congr'
   exact Eventually.of_forall fun t => by
@@ -108,7 +108,7 @@ theorem exercise_6_5_6_a (h : a < b) (r : 0 < g) {T u : ℝ → ℝ}
     have U : Icc x b ⊆ Icc a b := Icc_subset_Icc_left hx.1.le
     exact ((((V.mono U).pow 2).add ((W.mono U).pow 2)).div
       (continuousOn_const.mul (continuousOn_const.sub (Y.mono U)))
-      (fun t ht => by have := sub_pos.mpr (D t ⟨hx.1.trans_le ht.1,ht.2⟩); positivity)).sqrt
+      (fun t ht => show 2*g*(y a-y t) ≠ 0 from mul_ne_zero (by positivity) (sub_ne_zero.mpr (D t ⟨hx.1.trans_le ht.1,ht.2⟩).ne'))).sqrt
   have L : Tendsto T (𝓝[>] a) (𝓝 0) := by
     rw [← z]; apply (C a (left_mem_Icc.mpr h.le)).mono_left
     exact nhdsWithin_le_iff.mpr ((earlier (α := .finite a) (x := b) h).mono fun t ht =>
@@ -127,7 +127,7 @@ theorem exercise_6_5_6_a (h : a < b) (r : 0 < g) {T u : ℝ → ℝ}
   obtain ⟨p,q,E⟩ := k t ⟨U,ht.2⟩
   have N := sub_pos.mpr (D t ⟨U,ht.2.le⟩)
   have P : 0 < 2*g*(y a-y t) := by positivity
-  convert q using 1
+  convert! q using 1
   unfold flightRate; apply (sqrt_eq_iff_eq_sq (by positivity) (by positivity)).mpr
   field_simp; linarith
 
@@ -166,7 +166,8 @@ theorem p408_l22 (h : a < b) (r : 0 < g) {T u : ℝ → ℝ}
     p414_l58 (fun t => 1/√(2*g*(y a-y t))) a b (T b) := by
   have E := exercise_6_5_6_a (v := fun _ => 1) (w := fun _ => 0) h r
     continuousOn_const continuousOn_const Y D C z (u := u) (by simpa using k)
-  simpa [flightRate,Real.sqrt_div zero_le_one] using E
+  convert! E using 2
+  simp only [flightRate,one_pow,zero_pow (by decide : 2 ≠ 0),add_zero,Real.sqrt_div zero_le_one,Real.sqrt_one]
 
 -- 428:41-44 exercise ReleaseIntegrability | Independent of the clock: a regular descending initial tangent gives an integrable square-root singularity. Orient the parameter along descent.
 theorem exercise_6_5_6_a_root (h : a < b) (r : 0 < g)
@@ -188,7 +189,7 @@ theorem exercise_6_5_6_a_root (h : a < b) (r : 0 < g)
     have U : Ioc a b ⊆ Icc a b := Ioc_subset_Icc_self
     exact ((((V.mono U).pow 2).add ((W.mono U).pow 2)).div
       (continuousOn_const.mul (continuousOn_const.sub (Y.mono U)))
-      (fun t ht => by have := sub_pos.mpr (D t ht); positivity)).sqrt
+      (fun t ht => show 2*g*(y a-y t) ≠ 0 from mul_ne_zero (by positivity) (sub_ne_zero.mpr (D t ht).ne'))).sqrt
   let G := fun t => (v t^2+w t^2)/(2*g*(-slope y a t))
   have T : Tendsto G (𝓝[>] a) (𝓝 ((v a^2+w a^2)/(2*g*(-w a)))) := by
     have L : 𝓝[>] a ≤ 𝓝[Icc a b] a := nhdsWithin_le_iff.mpr
@@ -196,7 +197,7 @@ theorem exercise_6_5_6_a_root (h : a < b) (r : 0 < g)
     have S := (hasDerivAt_iff_tendsto_slope.mp d).mono_left
       (nhdsWithin_mono a (show Ioi a ⊆ {a}ᶜ from fun t ht => ne_of_gt ht))
     exact (((V a (left_mem_Icc.mpr h.le)).mono_left L).pow 2 |>.add
-      (((W a (left_mem_Icc.mpr h.le)).mono_left L).pow 2)).div (S.neg.const_mul _) (by positivity)
+      (((W a (left_mem_Icc.mpr h.le)).mono_left L).pow 2)).div (S.neg.const_mul _) (show 2*g*(-w a) ≠ 0 from mul_ne_zero (by positivity) (neg_ne_zero.mpr nz))
   let M := (v a^2+w a^2)/(2*g*(-w a))+1
   obtain ⟨c,hc,H⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp
     (T.eventually (gt_mem_nhds (show (v a^2+w a^2)/(2*g*(-w a)) < M by unfold M; linarith)))
@@ -228,7 +229,7 @@ theorem exercise_6_5_6_a_root (h : a < b) (r : 0 < g)
 theorem exercise_6_5_6_a_reverse (f : ℝ → ℝ) (I : ℝ) (h : p414_l58 f a b I) :
     Tendsto (fun t => -(∫ x in -t..(-b), f (-x))) (𝓝[>] a) (𝓝 I) := by
   apply h.2.2.congr'
-  exact Eventually.of_forall fun t => by rw [integral_comp_neg,neg_neg,neg_neg,integral_symm t b,neg_neg]
+  exact Eventually.of_forall fun t => by dsimp only; rw [integral_comp_neg,neg_neg,neg_neg,integral_symm t b,neg_neg]
 
 -- 428:45-53 exercise CycloidalWell | On a nontrivial swing put s=4R sin(θ/2). Height above the bottom is s²/(8R); the normalized inverse clock is the semicircle density.
 theorem exercise_6_5_6_b (r : 0 < R) (u : 0 < g) (q : 0 < θ) (p : θ ≤ π) :
@@ -250,20 +251,20 @@ theorem exercise_6_5_6_b (r : 0 < R) (u : 0 < g) (q : 0 < θ) (p : θ ≤ π) :
   refine ⟨hA,?_,?_,?_,by ring⟩
   · intro t ht
     refine ⟨(((hasDerivAt_id' t).add_const π).add (hasDerivAt_sin t)).const_mul R,?_,?_,?_⟩
-    · convert ((hasDerivAt_cos t).const_add 1).const_mul (-R) using 1; ring
+    · convert! ((hasDerivAt_cos t).const_add 1).const_mul (-R) using 1 <;> (try simp only [Pi.pow_apply,Pi.div_apply,Pi.neg_apply,Pi.mul_apply]) <;> ring
     · simpa [neg_mul] using cycloid_speed r ht
     · linarith [(exercise_6_4_4_e_height r t).1]
   · intro z hz
     have Q : 0 < 1-z^2 := by nlinarith [hz.1,hz.2]
-    have E : 2*g*(A^2/(8*R)-(A*z)^2/(8*R)) = (A/2)^2*(1-z^2)/(R/g) := by field_simp; ring
+    have E : 2*g*(A^2/(8*R)-(A*z)^2/(8*R)) = (A/2)^2*(1-z^2)/(R/g) := by field_simp <;> ring
     rw [E,sqrt_div (by positivity),sqrt_mul (sq_nonneg _),sqrt_sq (by positivity),arcDensity]
-    field_simp; ring
+    field_simp <;> ring
   obtain ⟨L,M,H,K,E⟩ := example_6_5_13
   let d := 2*√(R/g)
   refine ⟨d*L,d*M,⟨H.1,fun t ht => proposition_6_1_4_b (H.2.1 t ht) d,?_⟩,
     ⟨⟨K.1.1,fun t ht l => proposition_6_1_4_b (K.1.2 _ ht l) d⟩,?_⟩,?_⟩
-  · simpa only [integral_const_mul] using H.2.2.const_mul d
-  · simpa only [p380_l77,integral_const_mul] using K.2.const_mul d
+  · simpa only [intervalIntegral.integral_const_mul] using H.2.2.const_mul d
+  · unfold p380_l77; simpa only [d,p380_l77,intervalIntegral.integral_const_mul] using K.2.const_mul d
   · unfold d; linear_combination 2*√(R/g)*E
 
 -- 412:21-25 exercise IsochronousArch | Invert and translate the rolling arch. Every nonstationary amplitude gives the same half-period, with the two turning points treated independently.

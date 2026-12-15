@@ -11,6 +11,7 @@ def Full (f : ℝ → ℝ) :=
     (fun x => ∑' n, realMode f x n) atTop univ ∧
   (∀ x ∈ D, HasSum (realMode f x) (f x))
 
+set_option maxHeartbeats 1000000 in
 lemma decayFull {f : ℝ → ℝ} (c : Continuous f) (e : f (-π) = f π) {K : ℝ}
     (h : ∀ n : ℕ, 0 < n → (|A f n|+|B f n|)*(n:ℝ)^2 ≤ K) : Full f := by
   let u (n : ℕ) := if n = 0 then |A f 0/2| else K*(1/(n:ℝ)^2)
@@ -23,7 +24,8 @@ lemma decayFull {f : ℝ → ℝ} (c : Continuous f) (e : f (-π) = f π) {K : �
     cases n with
     | zero => simp [realMode,u]
     | succ k =>
-      rw [realMode,term,u,if_neg (Nat.succ_ne_zero _),← mul_div_assoc,mul_one]
+      unfold u
+      rw [realMode,term,if_neg (Nat.succ_ne_zero _),← mul_div_assoc,mul_one]
       refine (abs_add_le ..).trans ?_
       rw [abs_mul,abs_mul]
       exact (add_le_add (mul_le_of_le_one_right (abs_nonneg _) (abs_cos_le_one _))
@@ -56,7 +58,7 @@ theorem exercise_8_3_5_c : Full (fun x => sin x^2) := by
   split_ifs <;> first | omega | subst_vars; norm_num
 
 lemma alternationBound (n : ℕ) : |(-1:ℝ)^n-1| ≤ 2 := by
-  simpa using (abs_sub _ _ : |(-1:ℝ)^n-1| ≤ |(-1:ℝ)^n|+|1|)
+  simpa [← two_mul (1:ℝ)] using (abs_sub _ _ : |(-1:ℝ)^n-1| ≤ |(-1:ℝ)^n|+|1|)
 theorem exercise_8_3_5_e : Full abs := by
   apply decayFull continuous_abs (abs_neg _) (K := 4/π)
   intro n p
@@ -106,7 +108,7 @@ lemma oddReduction {f : ℝ → ℝ} {u : ℝ → ℕ → ℝ} {x : ℝ} (h : Fu
     (o : ∀ k, realMode f x (2*k+1) = 4/π*u x k) :
     HasSum (fun k => 4/π*u x k) (f x-realMode f x 0) := by
   have a : Summable (fun k => 4/π*u x k) := by
-    simp_rw [← o]; exact (h.2.2 x i).summable.comp_injective (by intro j k e; omega)
+    simp_rw [← o]; exact (h.2.2 x i).summable.comp_injective (by intro j k e; dsimp only at e; omega)
   have t (n : ℕ) : (∑ k ∈ range (2*n+1), realMode f x k) =
       realMode f x 0+∑ k ∈ range n, 4/π*u x k := by
     induction n with
@@ -128,12 +130,12 @@ theorem p307_l29 {x : ℝ} (i : x ∈ D) :
   apply oddReduction exercise_8_3_5_f i
   · intro k; simp [realMode,term,(exercise_8_0_3_f _).1,(exercise_8_0_3_f _).2,pow_add,pow_mul]
   intro k; simp [realMode,term,(exercise_8_0_3_f _).1,(exercise_8_0_3_f _).2,pow_add,pow_mul,C,oddCos]
-  ring
+  simp only [mul_inv_rev,div_eq_mul_inv]; ring
 theorem p307_l41 : Summable (fun k : ℕ => 1/(2*k+1:ℝ)^2) ∧
     ∀ x k, |oddCos x k| ≤ 1/(2*k+1:ℝ)^2 := by
   constructor
-  · simpa using (Real.summable_one_div_nat_pow.mpr (by decide : 1 < 2)).comp_injective
-      (show Function.Injective (fun k : ℕ => 2*k+1) by intro a b e; omega)
+  · simpa [Function.comp_def] using (Real.summable_one_div_nat_pow.mpr (by decide : 1 < 2)).comp_injective
+      (show Function.Injective (fun k : ℕ => 2*k+1) by intro a b e; dsimp only at e; omega)
   intro x k
   rw [oddCos,abs_div,abs_of_pos (by positivity : 0 < (2*k+1:ℝ)^2)]
   gcongr; exact abs_cos_le_one _
@@ -159,18 +161,19 @@ theorem exercise_8_3_6 {x : ℝ} (i : x ∈ D) :
       (K := 4/π)
     intro n p; rw [(exercise_8_2_8 n).1,(exercise_8_2_8 n).2,abs_div,abs_mul,
       abs_of_pos (by positivity : 0 < π*(n:ℝ)^2)]
-    norm_num; field_simp; linarith [abs_sin_le_one (n*(π/2))]
+    norm_num; field_simp; linarith [abs_sin_le_one ((n:ℝ)*π/2)]
   refine ⟨?_,t⟩
   have z : realMode tri x 0 = 0 := by simp [realMode,(exercise_8_2_8 0).1]
   convert oddReduction (u := oddTri) t i ?_ ?_ using 1
   · simp [z]
   · intro k
-    simp [realMode,term,(exercise_8_2_8 _).1,(exercise_8_2_8 _).2,
+    have Z : sin (((k:ℝ)+1)*π) = 0 := by simpa only [Nat.cast_succ] using sin_nat_mul_pi (k+1)
+    simp [realMode,term,(exercise_8_2_8 _).1,(exercise_8_2_8 _).2,Z,
       show ∀ k : ℕ, (2*(k:ℝ)+1+1)*(π/2) = (k+1:ℕ)*π by intro; push_cast; ring,sin_nat_mul_pi]
   intro k
   simp [realMode,term,(exercise_8_2_8 _).1,(exercise_8_2_8 _).2,S,oddTri,
     show (2*(k:ℝ)+1)*(π/2) = k*π+π/2 by ring,sin_add_pi_div_two,cos_nat_mul_pi]
-  ring
+  simp only [mul_inv_rev,div_eq_mul_inv]; ring
 def exercise_8_3_6_plots (x : D) :=
   (x.val,tri x.val,[1,5,15].map fun N => 4/π*∑ k ∈ range N, oddTri x.val k)
 
@@ -200,12 +203,13 @@ theorem p307_l29_global :
   have h (n : ℕ) : Function.Periodic (fun x => oddCos x n) (2*π) := by
     intro t
     unfold oddCos
+    try dsimp only
     rw [mul_add,show (2*n+1:ℝ)*(2*π) = ((2*n+1:ℕ):ℝ)*(2*π) by simp,
       cos_add_nat_mul_two_pi]
   have v := (globalOddRows (g := fun x => example_8_3_12 x-π/2)
     (fun _ i => p307_l29 i) h p307_l41.2).2
   rwa [wrapEq (show Function.Periodic (fun x => example_8_3_12 x-π/2) (2*π)
-    from fun x => by rw [p307_l03.2.2.1 x])] at v
+    from fun x => by dsimp only; rw [p307_l03.2.2.1 x])] at v
 
 theorem exercise_8_3_6_global :
     (∀ x, HasSum (fun n => 4/π*oddTri x n) (wrap tri x)) ∧
@@ -213,6 +217,7 @@ theorem exercise_8_3_6_global :
   refine globalOddRows (fun _ i => (exercise_8_3_6 i).1) ?_ ?_
   · intro n t
     unfold oddTri
+    try dsimp only
     rw [mul_add,show (2*n+1:ℝ)*(2*π) = ((2*n+1:ℕ):ℝ)*(2*π) by simp,
       sin_add_nat_mul_two_pi]
   intro x n

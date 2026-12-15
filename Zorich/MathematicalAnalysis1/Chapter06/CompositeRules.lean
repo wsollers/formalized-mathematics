@@ -55,8 +55,8 @@ lemma left_panel (p : a < b) (D : JetStep f u a b) :
   have C := D.1
   obtain ⟨ξ,q,Z⟩ := kernel_mean p C D.2.1 (fun t => (t-b)*f t) (fun t => (t-b)^2/2)
     (fun t => t-b) (by fun_prop) (by fun_prop) (.inr fun t ht => sub_nonpos.mpr ht.2)
-    (fun t ht => by convert ((hasDerivAt_id' t).sub_const b).mul (D.2.2 t ht) using 1; ring)
-    (fun t => by convert (((hasDerivAt_id' t).sub_const b).pow 2).div_const 2 using 1; ring)
+    (fun t ht => by convert ((hasDerivAt_id' t).sub_const b).mul (D.2.2 t ht) using 1 <;> first | rfl | ring)
+    (fun t => by convert (((hasDerivAt_id' t).sub_const b).pow 2).div_const 2 using 1 <;> first | rfl | ring)
   exact ⟨ξ,q,by rw [Z]; ring⟩
 
 lemma grid_end (p : a < b) (N : 0 < n) :

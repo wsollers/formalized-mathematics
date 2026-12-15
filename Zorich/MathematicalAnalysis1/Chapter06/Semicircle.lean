@@ -14,7 +14,7 @@ theorem p400_l04 (h : |x| < 1) :
   have u : 0 < 1-x^2 := by nlinarith [(abs_lt.mp h).1,(abs_lt.mp h).2]
   have v := sqrt_pos.mpr u
   constructor
-  · convert (((hasDerivAt_id' x).pow 2).const_sub 1).sqrt u.ne' using 1; ring
+  · convert! (((hasDerivAt_id' x).pow 2).const_sub 1).sqrt u.ne' using 1 <;> (try simp only [Pi.pow_apply,Pi.div_apply,Pi.neg_apply,Pi.mul_apply]) <;> ring
   · unfold arcDensity
     apply (sqrt_eq_iff_eq_sq (by positivity) (by positivity)).mpr
     field_simp
@@ -25,7 +25,7 @@ theorem p400_l27 : ¬ Proper arcDensity (-1) 1 := by
   have D : Tendsto (fun x : ℝ => √(1-x^2)) (𝓝[<] 1) (𝓝[>] 0) := by
     apply tendsto_nhdsWithin_iff.mpr
     refine ⟨by simpa using (show Continuous (fun x : ℝ => √(1-x^2)) by
-      fun_prop).continuousWithinAt (s := Iio (1:ℝ)) (x := 1),?_⟩
+      fun_prop).continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := Iio (1:ℝ)) (a := 1)),?_⟩
     filter_upwards [self_mem_nhdsWithin,eventually_nhdsWithin_of_eventually_nhds
       (lt_mem_nhds (show (-1:ℝ) < 1 by norm_num))] with t (ht : t < 1) (u : -1 < t)
     exact sqrt_pos.mpr (by nlinarith)
@@ -57,7 +57,7 @@ lemma disk_segment (ha : -1 ≤ a) (hb : b ≤ 1) (h : a ≤ b) :
     (∫ t in a..b, √(1-t^2)) =
       (b*√(1-b^2)+arcsin b)/2-(a*√(1-a^2)+arcsin a)/2 :=
   integral_eq_sub_of_hasDerivAt_of_le h (by fun_prop)
-    (fun t ht => p388_l54 (abs_lt.mpr ⟨ha.trans_lt ht.1,ht.2.trans_le hb⟩)) (by fun_prop)
+    (fun t ht => p388_l54 (abs_lt.mpr ⟨ha.trans_lt ht.1,ht.2.trans_le hb⟩)) ((show Continuous (fun t : ℝ => √(1-t^2)) by fun_prop).intervalIntegrable _ _)
 
 -- 400:56-87 claim ArcArea | Removing the endpoint term converts the singular integral to an ordinary area integral.
 theorem p400_l56 (ha : -1 < a) (hb : b < 1) (h : a < b) :
@@ -70,7 +70,7 @@ theorem p400_l88 :
     π = 2*∫ t in (-1:ℝ)..1, √(1-t^2) := by
   refine ⟨?_,by rw [example_6_3_1]; ring⟩
   have C : Continuous (fun δ : ℝ => arcsin (1-δ)-arcsin (-1+δ)) := by fun_prop
-  have L : arcsin (1-0)-arcsin (-1+0) = π := by simp [arcsin_neg_one]; ring
+  have L : arcsin (1-0)-arcsin (-1+0) = π := by simp [arcsin_neg_one] <;> ring
   have D := C.continuousAt (x := 0) |>.continuousWithinAt (s := Ioi 0)
   rw [← L]; apply Tendsto.congr' _ D
   filter_upwards [self_mem_nhdsWithin,eventually_nhdsWithin_of_eventually_nhds

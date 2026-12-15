@@ -20,7 +20,7 @@ abbrev ClockIndependentVariation := @midterm_3_4
 theorem midterm_3_5_step (d : ℕ → ℝ) (n : ℕ)
     (h : d (n+1) = (d n+1)*((n:ℝ)+2)/(n+1)) :
     d (n+1)/(100000*((n:ℝ)+2)) = d n/(100000*((n:ℝ)+1))+1/(100000*((n:ℝ)+1)) := by
-  rw [h]; field_simp; ring
+  rw [h]; field_simp <;> ring
 abbrev UniformBandDilation := @midterm_3_5_step
 
 -- 568:50-54 Uniform stretching preserves fraction traveled. N is the first whole second allowing arrival.
@@ -31,7 +31,7 @@ theorem midterm_3_5 (u : ℕ → ℝ) (init : u 0 = 0)
   have e (n) : u n = (harmonic n:ℝ)/100000 := by
     induction n with
     | zero => simp [init]
-    | succ n ih => rw [step,ih,harmonic_succ]; push_cast; ring
+    | succ n ih => rw [step,ih,harmonic_succ]; push_cast; field_simp <;> ring
   have ex : ∃ n, 1 ≤ u n := by
     obtain ⟨n,h⟩ := exists_nat_gt (exp 100000)
     have a := lt_trans h (show (n:ℝ) < ↑(n+1) by push_cast; linarith)
@@ -44,7 +44,7 @@ theorem midterm_3_5 (u : ℕ → ℝ) (init : u 0 = 0)
   have h : 0 < N := Nat.pos_of_ne_zero (by intro z; rw [z,init] at p; norm_num at p)
   refine ⟨e,N,p,q,?_,?_⟩
   · rw [e] at p
-    exact (exp_le_iff_le_log (by positivity : 0 < (N:ℝ))).mpr
+    exact (le_log_iff_exp_le (by positivity : 0 < (N:ℝ))).mp
       (by linarith [harmonic_le_one_add_log N])
   · have k := q (N-1) (by omega)
     rw [e] at k
@@ -71,7 +71,7 @@ theorem midterm_3_11_a :
     let a := step 1.5
     let b := step a
     a = 17/12 ∧ b = 577/408 ∧ a-√2 ∈ Ioo 0.001 0.01 ∧ b-√2 ∈ Ioo 0.000001 0.00001 := by
-  have l : 1.4142135 < √2 := (lt_sqrt (by norm_num) (by norm_num)).mpr (by norm_num)
+  have l : 1.4142135 < √2 := (lt_sqrt (by norm_num)).mpr (by norm_num)
   have u : √2 < 1.4142136 := (sqrt_lt (by norm_num) (by norm_num)).mpr (by norm_num)
   norm_num [mem_Ioo]; constructor <;> constructor <;> linarith
 abbrev TwoNewtonRefinements := @midterm_3_11_a
@@ -89,11 +89,11 @@ theorem midterm_3_11_b (x : ℝ) :
     rw [Finset.sum_range_succ',integral_finsetSum]
     · rw [add_comm]
       congr 1
+      · simp
       · apply Finset.sum_congr rfl
         intro i _
         rw [integral_div,integral_pow,Nat.factorial_succ (i+1)]
-        push_cast; rw [zero_pow (by omega : i+1+1 ≠ 0)]; ring
-      · simp
+        push_cast; rw [zero_pow (by omega : i+1+1 ≠ 0)]; field_simp <;> ring
     exact fun i _ => (show Continuous (fun t : ℝ => t^(i+1)/((i+1).factorial:ℝ)) by
       fun_prop).intervalIntegrable _ _
   · have h := ((Chapter03.p165_l29 x).tendsto_sum_nat.comp
@@ -102,7 +102,7 @@ theorem midterm_3_11_b (x : ℝ) :
     intro n
     simp [Function.comp_apply,Finset.sum_range_succ',picard]
   rw [integral_sub (continuous_exp.intervalIntegrable _ _) intervalIntegrable_const,
-    integral_exp,integral_const]; simp; ring
+    integral_exp,integral_const]; simp <;> ring
 abbrev IntegralPicardSolution := @midterm_3_11_b
 
 end

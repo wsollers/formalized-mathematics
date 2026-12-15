@@ -1,6 +1,6 @@
 # Analysis I: coverage
 
-**Lean was not run and the proofs remain unverified.** `Implemented` counts
+The global Lake build checks the declarations imported by the Tao book root. `Implemented` counts
 written definitions and proof scripts. `Referenced` counts reused notions.
 `Open` counts original claims not established as stated. Totals count
 source records, not distinct problems or independent errors.
@@ -189,4 +189,4 @@ use selection or equivalent principles, not a derivation of a section
 from such an injection. Neither appendix supplies the missing implication.
 
 Review covered rendered pages, source spans, names, dependencies and
-proof text only. **Lean was not run and the proofs remain unverified.**
+proof text only. The global Lake build now checks the resulting declarations.

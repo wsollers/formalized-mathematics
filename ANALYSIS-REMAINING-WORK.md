@@ -2,8 +2,11 @@
 
 Snapshot: [15 December 2026, `9417142`][snapshot]. All four books have been
 read through their final mathematical units. The snapshot records draft
-coverage before compilation. Check the [Lean build][ci] for compilation
-status and the issue records below for unresolved mathematical readings.
+coverage before compilation. The global [Lake build][lake] includes all 863
+Lean modules under the four book directories through their author roots.
+[GitHub Actions][ci] runs that build on each push. A passing build verifies
+the statements as formalized. The issue records below track which original
+readings still need a proof, a source check, or a comparison of hypotheses.
 
 **Start the proof work with Zorich §5.3.** Its endpoint Taylor result and
 coefficient uniqueness argument support several later exercises. For

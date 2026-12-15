@@ -26,9 +26,13 @@ private def copyToSteps (a b : ℝ) : C(Icc a b, ℝ) →ₗᵢ[ℝ] Steps a b w
     apply le_antisymm
     · exact (BoundedContinuousFunction.norm_le (norm_nonneg _)).mpr fun x =>
         f.norm_coe_le_norm x.point
-    · apply (f.norm_le (norm_nonneg _)).mpr
+    · suffices bound : ∀ G : Steps a b, (∀ x, G x = f x.point) → ‖f‖ ≤ ‖G‖ from
+        bound _ (fun _ => rfl)
+      intro G eqG
+      apply (f.norm_le (norm_nonneg G)).mpr
       intro x
-      exact BoundedContinuousFunction.norm_coe_le_norm _ (⟨x⟩ : Site a b)
+      rw [← eqG (⟨x⟩ : Site a b)]
+      exact G.norm_coe_le_norm _
 
 -- The first cut includes a, but the initial cumulative function itself is zero.
 private def prefixStep (a b t : ℝ) : Steps a b :=
@@ -127,7 +131,9 @@ theorem p599_l78_measure (hab : a < b) (μ : Measure (Icc a b)) [IsFiniteMeasure
   let P (t : ℝ) := {x : Icc a b | a < t ∧ (x : ℝ) ≤ t}
   have meas (t : ℝ) : MeasurableSet (P t) := by
     by_cases h : a < t
-    · simpa [P,h] using (measurableSet_Iic (a := t)).preimage
+    · simp only [P,h,true_and]
+      change MeasurableSet ((fun x : Icc a b => (x : ℝ)) ⁻¹' Iic t)
+      exact (measurableSet_Iic (a := t)).preimage
         (measurable_subtype_coe : Measurable (fun x : Icc a b => (x : ℝ)))
     simp [P,h]
   let v (t : ℝ) := (P t).indicator (fun _ => (1 : ℝ))
@@ -148,7 +154,7 @@ theorem p599_l78_measure (hab : a < b) (μ : Measure (Icc a b)) [IsFiniteMeasure
     rw [integral_finsetSum _ (G q)]
     apply Finset.sum_congr rfl
     intro i _
-    rw [F,integral_const_mul,integral_sub (I _) (I _),V,V]
+    dsimp only [F]; rw [integral_const_mul,integral_sub (I _) (I _),V,V]
   have J : Integrable (fun x : Icc a b => f x) μ :=
     (continuousOn_iff_continuous_restrict.mp hf).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
@@ -169,7 +175,8 @@ theorem p599_l78_measure (hab : a < b) (μ : Measure (Icc a b)) [IsFiniteMeasure
       rw [approximate,map_sum] at e
       refine Eq.trans (Finset.sum_congr rfl ?_) e
       intro i _
-      rw [F,cut,cut,map_smul,map_sub] <;> rfl
+      dsimp only [F]; rw [cut,cut,map_smul,map_sub] <;> rfl
+    change ‖S q x - f x‖ ≤ η
     rw [val,← dist_eq_norm]
     exact (H _ ht _ x.property (l.trans_lt hq)).le
   · have e : η * (μ.real univ + 1) = ε := div_mul_cancel₀ _ (by positivity)

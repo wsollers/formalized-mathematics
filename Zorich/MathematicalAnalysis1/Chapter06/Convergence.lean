@@ -67,7 +67,7 @@ theorem proposition_6_5_3 (h : Local f a ω) (p : ∀ x ∈ part a ω, 0 ≤ f x
   constructor
   · rintro ⟨I,u⟩; exact ⟨I,by rintro _ ⟨x,m,rfl⟩; exact truncation_le u p m⟩
   intro B
-  have M : a ∈ part a ω := ⟨le_rfl,h.1⟩
+  have M : a ∈ part a ω := ⟨show a ≤ a from le_rfl,h.1⟩
   refine ⟨sSup (p380_l77 f a '' part a ω),h,tendsto_order.mpr ⟨?_,?_⟩⟩
   · intro b hb
     obtain ⟨_,⟨x,hx,rfl⟩,k⟩ := exists_lt_of_lt_csSup ((Set.nonempty_of_mem M).image _) hb
@@ -86,7 +86,7 @@ theorem p419_l23 (h : Local f 1 .infinity) (u : AntitoneOn f (Ici 1)) (k : ℕ) 
   | succ k ih =>
     have z : (1:ℝ) ≤ ↑k+1 := by simp
     have a : (↑k+1:ℝ) ∈ part 1 .infinity := ⟨z,trivial⟩
-    have b : (↑k+2:ℝ) ∈ part 1 .infinity := ⟨by linarith,trivial⟩
+    have b : (↑k+2:ℝ) ∈ part 1 .infinity := ⟨show (1:ℝ) ≤ ↑k+2 by linarith,trivial⟩
     have l : (↑k+1:ℝ) < ↑k+2 := by linarith
     have t := h.segment a b l
     have B := corollary_6_2_1 (f := f) (m := f (↑k+2)) (M := f (↑k+1)) l.le
@@ -113,9 +113,10 @@ theorem corollary_6_5_1 (h : Local f 1 .infinity) (u : AntitoneOn f (Ici 1))
   rintro ⟨C,B⟩
   rw [← summable_nat_add_iff 1]
   apply summable_of_sum_range_le (c := C)
-  · intro i; apply n; simp
+  · intro i; apply n; simp <;> positivity
   intro k
-  simpa [Nat.cast_add,add_assoc] using (p419_l23 h u k).1.trans
+  norm_num [Nat.cast_add,add_assoc]
+  simpa using (p419_l23 h u k).1.trans
     (B (mem_image_of_mem _ (show (↑k+1:ℝ) ∈ part 1 .infinity from ⟨by simp,trivial⟩)))
 
 -- 419:49-56 claim SeriesPowerLink | Same parameter threshold as the earlier series criterion.
@@ -127,7 +128,7 @@ theorem p419_l49 (p : ℝ) : Chapter03.conv (fun n => 1/(Chapter03.rank n)^p) �
 -- 420:4-28 theorem TailComparison | Compare values as well as convergence; contrapositive transfers divergence upward.
 theorem theorem_6_5_1 (h : Local f a ω) (k : HasTail g a ω J)
     (p : ∀ x ∈ part a ω, 0 ≤ f x ∧ f x ≤ g x) : ∃ I, HasTail f a ω I ∧ I ≤ J := by
-  have M : a ∈ part a ω := ⟨le_rfl,h.1⟩
+  have M : a ∈ part a ω := ⟨show a ≤ a from le_rfl,h.1⟩
   have L (x) (hx : x ∈ part a ω) : p380_l77 f a x ≤ p380_l77 g a x :=
     integral_mono_on hx.1 (h.ordinary M hx) (k.1.ordinary M hx) fun t ht =>
       (p _ (portion M hx (by rwa [uIcc_of_le hx.1]))).2

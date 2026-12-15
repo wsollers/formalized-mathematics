@@ -18,7 +18,7 @@ private lemma between_zeros (A : ℕ → ℝ → ℝ) (n : ℕ)
   | zero => exact ⟨z 0,le_rfl,le_rfl,by simp,h 0⟩
   | succ n ih =>
     have pair (i : Fin (n+1)) : ∃ y ∈ Ioo (z i.castSucc) (z i.succ), A 1 y = 0 := by
-      apply exists_hasDerivAt_eq_zero (s (Fin.castSucc_lt_succ i))
+      apply exists_hasDerivAt_eq_zero (s (show i.castSucc < i.succ from Fin.castSucc_lt_succ))
         ((C₀ 0 (Nat.succ_pos n)).mono (Icc_subset_Icc (l _).1 (l _).2))
         ((h _).trans (h _).symm)
       exact fun x hx => D 0 (Nat.succ_pos n) x
@@ -99,7 +99,7 @@ theorem p393_l38 (ab : a < b) (hm : 0 < m) {u : Fin m → ℝ}
     have d := ((h.differentiableOn_iteratedDerivWithin (m := j) (by exact_mod_cast hj)
       (uniqueDiffOn_Icc ab)) t (Ioo_subset_Icc_self ht)).hasDerivWithinAt.hasDerivAt
       (Icc_mem_nhds ht.1 ht.2)
-    simpa only [A,iteratedDerivWithin_succ,Function.iterate_succ_apply'] using
+    simpa only [A,Pi.sub_def,iteratedDerivWithin_succ,Function.iterate_succ_apply'] using
       (d.sub ((derivative^[j] L).hasDerivAt t)).sub
         (((derivative^[j] W).hasDerivAt t).const_mul K)
   let S := insert x (Finset.univ.image u)
@@ -112,8 +112,8 @@ theorem p393_l38 (ab : a < b) (hm : 0 < m) {u : Fin m → ℝ}
     simp only [S,Finset.mem_insert,Finset.mem_image,Finset.mem_univ,true_and] at ht
     rcases ht with rfl|⟨i,rfl⟩
     · exact ⟨hx,by simp [A,K,div_mul_cancel₀ _ nz]⟩
-    · exact ⟨mem i,by simp [A,L,W,Lagrange.eval_interpolate_at_node (f ∘ u) inj.injOn,
-        Lagrange.eval_nodal_at_node]⟩
+    · have v : (L.eval (u i)) = f (u i) := Lagrange.eval_interpolate_at_node (f ∘ u) inj.injOn (Finset.mem_univ i)
+      exact ⟨mem i,by simp [A,v,W,Lagrange.eval_nodal_at_node]⟩
   obtain ⟨y,_,_,hy,Y⟩ := between_zeros A m C₀ D (S.orderEmbOfFin card)
     (S.orderEmbOfFin card).strictMono (fun i => (roots _ (S.orderEmbOfFin_mem card i)).1)
     (fun i => (roots _ (S.orderEmbOfFin_mem card i)).2)
@@ -132,18 +132,18 @@ theorem exercise_6_3_9_b (ab : a < b) (hm : 0 < m) {u : Fin m → ℝ}
     (bound : ∀ x ∈ Icc a b, |iteratedDerivWithin m f (Icc a b) x| ≤ M) :
     |(∫ x in a..b, f x) - (∫ x in a..b, interpolant u f x)| ≤
       M / m.factorial * ∫ x in a..b, |∏ i, (x-u i)| := by
-  have H := h.continuousOn.intervalIntegrable_of_Icc ab.le
+  have H := h.continuousOn.intervalIntegrable_of_Icc (μ := volume) ab.le
   have I : IntervalIntegrable (interpolant u f) volume a b := by
     obtain ⟨P,_,e⟩ := p393_l26_corrected u inj f
     rw [← (show (fun x => P.eval x) = interpolant u f from funext e)]
     exact P.continuous.intervalIntegrable a b
   rw [← intervalIntegral.integral_sub H I,← intervalIntegral.integral_const_mul]
   apply (abs_integral_le_integral_abs ab.le).trans
-  apply integral_mono_on ab.le (H.sub I).abs (by fun_prop)
+  apply integral_mono_on ab.le (H.sub I).abs (Continuous.intervalIntegrable (by fun_prop) _ _)
   intro x hx
   obtain ⟨y,hy,e⟩ := p393_l38 ab hm inj mem h x hx
   change |f x - interpolant u f x| ≤ _
-  rw [e,abs_mul,abs_div,abs_of_nonneg (Nat.cast_nonneg _)]
+  rw [e,abs_mul,abs_div,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) m.factorial)]
   exact mul_le_mul_of_nonneg_right
     (div_le_div_of_nonneg_right (bound y (Ioo_subset_Icc_self hy)) (Nat.cast_nonneg _))
     (abs_nonneg _)

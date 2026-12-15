@@ -23,7 +23,8 @@ theorem exercise_6_5_5_a_corrected : OnCompacts bell ∧ Function.Odd erf ∧ Co
     exact contDiff_const.mul ((smoothPrimitive H 0).sub ((smoothPrimitive H 0).comp contDiff_neg))
   have L := intervalIntegral_tendsto_integral bell_integrable tendsto_neg_atTop_atBot tendsto_id
   rw [bell_integral] at L
-  simpa [erf,one_div,(sqrt_pos.mpr pi_pos).ne'] using L.const_mul (1/√π)
+  unfold erf
+  simpa [one_div,(sqrt_pos.mpr pi_pos).ne'] using L.const_mul (1/√π)
 
 -- 427:86-92 counterexample ErrorNotEven | A positive value is forced by the limit at infinity.
 theorem exercise_6_5_5_a_obstruction : ¬ Function.Even erf := by
@@ -43,7 +44,8 @@ theorem exercise_6_5_5_b_half (x : ℝ) : erf x = 2/√π * p380_l77 bell 0 x :=
 def gaussTerms (x : ℝ) := 1/(2*x)-1/(4*x^3)+3/(8*x^5)-15/(16*x^7)
 
 lemma bell_derivative (x : ℝ) : HasDerivAt bell (-2*x*bell x) x := by
-  convert (((hasDerivAt_id' x).pow 2).neg.exp) using 1; unfold bell; ring
+  apply (((hasDerivAt_id' x).pow 2).neg.exp).congr_deriv
+  simp [Pi.neg_apply,Pi.pow_apply,bell]; ring
 
 lemma gaussTermDerivative (u : 0 < x) :
     HasDerivAt (fun t => 1-erf t-2/√π*bell t*gaussTerms t)
@@ -54,12 +56,12 @@ lemma gaussTermDerivative (u : 0 < x) :
     exact (integral_hasDerivAt_right (H.intervalIntegrable 0 x)
       ⟨univ,univ_mem,H.aestronglyMeasurable⟩ H.continuousAt).const_mul _
   have X := hasDerivAt_id' x
-  have D := ((hasDerivAt_const x (1:ℝ)).div (X.const_mul 2) (by positivity)).sub
-    ((hasDerivAt_const x (1:ℝ)).div ((X.pow 3).const_mul 4) (by positivity))
-  have K := (D.add ((hasDerivAt_const x (3:ℝ)).div ((X.pow 5).const_mul 8) (by positivity))).sub
-    ((hasDerivAt_const x (15:ℝ)).div ((X.pow 7).const_mul 16) (by positivity))
-  convert (E.const_sub 1).sub (((bell_derivative x).const_mul (2/√π)).mul K) using 1
-  norm_num; field_simp; ring
+  have D := ((hasDerivAt_const x (1:ℝ)).div (X.const_mul 2) (by change 2*x ≠ 0; positivity)).sub
+    ((hasDerivAt_const x (1:ℝ)).div ((X.pow 3).const_mul 4) (by change 4*x^3 ≠ 0; positivity))
+  have K := (D.add ((hasDerivAt_const x (3:ℝ)).div ((X.pow 5).const_mul 8) (by change 8*x^5 ≠ 0; positivity))).sub
+    ((hasDerivAt_const x (15:ℝ)).div ((X.pow 7).const_mul 16) (by change 16*x^7 ≠ 0; positivity))
+  apply ((E.const_sub 1).sub (((bell_derivative x).const_mul (2/√π)).mul K)).congr_deriv
+  norm_num [Pi.pow_apply,gaussTerms]; field_simp <;> ring
 
 -- 428:4-27 exercise ErrorExpansion | Four terms with alternating signs. Divide the residual by the full exterior scale exp(−x²)/x⁷ before taking its limit.
 theorem exercise_6_5_5_b :
@@ -70,11 +72,12 @@ theorem exercise_6_5_5_b :
     have L (c d : ℝ) (u : 0 < d) (n : ℕ) (h : n ≠ 0) :
         Tendsto (fun x : ℝ => c/(d*x^n)) atTop (𝓝 0) :=
       tendsto_const_nhds.div_atTop ((tendsto_pow_atTop h).const_mul_atTop u)
+    change Tendsto (fun t => gaussTerms t) atTop (𝓝 0)
     simpa [gaussTerms] using (((L 1 2 (by norm_num) 1 (by decide)).sub (L 1 4 (by norm_num) 3
       (by decide))).add (L 3 8 (by norm_num) 5 (by decide))).sub (L 15 16 (by norm_num) 7 (by decide))
   have D (t) (ht : 0 < t) : HasDerivAt (fun z => bell z/z^7) (-(bell t*(2*t^2+7))/t^8) t := by
-    convert (bell_derivative t).div ((hasDerivAt_id' t).pow 7) (by positivity) using 1
-    norm_num; field_simp; ring
+    apply ((bell_derivative t).div ((hasDerivAt_id' t).pow 7) (show t^7 ≠ 0 from pow_ne_zero _ ht.ne')).congr_deriv
+    norm_num [Pi.pow_apply,gaussTerms]; field_simp <;> ring
   apply HasDerivAt.lhopital_zero_atTop
     (f' := fun t => -(105/(8*√π))*bell t/t^8) (g' := fun t => -(bell t*(2*t^2+7))/t^8)
     ((eventually_gt_atTop (0:ℝ)).mono fun _ ht => gaussTermDerivative ht)
@@ -89,7 +92,7 @@ theorem exercise_6_5_5_b :
   apply ((tendsto_const_nhds (x := 105/(8*√π))).div_atTop G).congr'
   filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht
   have P : 0 < bell t := exp_pos _
-  field_simp; ring
+  field_simp <;> ring
 abbrev CorrectErrorFunction := @exercise_6_5_5_a_corrected
 abbrev ErrorNotEven := @exercise_6_5_5_a_obstruction
 abbrev GaussianHalf := @exercise_6_5_5_b_half
