@@ -17,9 +17,10 @@ source records, not distinct problems or independent errors.
 | 8 | PDF 198–227, §§8.1–8.5, including all 44 exercises, subparts and hints | 282 | 9 | 5 |
 | 9 | PDF 228–267, §§9.1–9.10, including all 44 exercises, subparts and hints | 323 | 20 | 9 |
 | 10 | PDF 268–283, §§10.1–10.5, including all 24 exercises, subparts and hints | 135 | 0 | 3 |
-| **Total** | **2376 source records** | **2259** | **71** | **46** |
+| 11 | PDF 284–321, §§11.1–11.10, including all 35 exercises, subparts and hints | 211 | 1 | 6 |
+| **Total** | **2594 source records** | **2470** | **72** | **52** |
 
-Next: Chapter 11 (`Chapter11`), PDF 284 (printed 267).
+Next: Appendix A (`AppendixA`), PDF 322 (printed 305).
 
 Chapter 1 distinguishes an exceptional integral slice and a local power
 limit from unrestricted readings. The mixed-partial example needs a scalar
@@ -135,6 +136,23 @@ statements. Negative integer powers require deletion of zero (PDF 274);
 the rational secant limit requires deletion of one (281); and the input
 stream in the second quotient proof must approach the common zero `a`
 (282). No separate unfinished proof step was identified in Chapter 10.
+
+Chapter 11 covers printed pages 267–304. Its 218 records include the
+finite interval partitions, step and Darboux constructions, integrability
+criteria, series tests, the rational indicator, Stieltjes increments,
+both fundamental theorems, integration by parts and substitution in both
+directions. The 21 hint records include the alternative argument for
+uniqueness of primitives without assuming an integrable derivative.
+
+Six literal readings remain open, each linked to an obstruction and
+correction. On PDF 309 an omitted endpoint of the interval need not be
+in the integrator's domain. On 312, extension by zero still works for
+one fixed increasing integrator on the larger hull. The staircase
+primitive has both relative endpoint derivatives (Example 11.9.2 on
+314 and Exercise 11.9.1 on 317). A singleton has no punctured slope
+(316). The converse in Exercise 11.9.3 on 317 holds in the interior
+but an endpoint jump need not affect the primitive. No separate
+unfinished proof step was identified in Chapter 11.
 
 Review covered rendered pages, source spans, names, dependencies and
 proof text only. **Lean was not run and the proofs remain unverified.**

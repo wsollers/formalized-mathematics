@@ -341,4 +341,46 @@ source-labelled declaration; helpers and aliases do not add records.
   and for a two-sided limit. The oscillatory example uses the zero filling
   and separately proves failure of even the right derivative-ratio limit.
 
+## Chapter 11
+
+- `Box I` combines two bounds with `Set.OrdConnected`; `Edges I a b`
+  records the open interior and closed hull without fixing endpoint
+  membership. `Part I P` uses a finite set of intervals, with containment
+  and unique coverage. Points and the empty cell are allowed. Refinement
+  is cell containment for partitions of the same interval.
+- Functions are total representatives restricted by membership. `Flat`
+  records cellwise constants, `PC` an adapted partition. `total` samples
+  one point in each nonempty cell; `cellValue` removes the choice, even
+  on an empty cell. The common refinement proves partition independence
+  for signed increments before any order assumption on the integrator.
+- `inc α I` is the difference of the integrator at the two extreme
+  endpoints, not the mass of a half-open set under a measure. Its value
+  is zero for a point or the empty set. When an endpoint is omitted,
+  supply the integrator there too; agreement on the hull makes extensions
+  immaterial. `PositiveOn` tests all interval increments and is equivalent
+  to monotonicity on the hull. Ordinary length uses the identity map.
+- `Has α I f t` requires boundedness and the common value `t` of the
+  supremum of minorizing step integrals and infimum of majorizing ones.
+  `RI` specializes the integrator to the identity. Partition sums use
+  only nonempty cells; their extrema are proved equivalent to the step
+  envelopes. No measure-theoretic interval integral is substituted.
+  A uniform mesh controls distances by ordinary length, but errors
+  sum with the chosen increments, including for discontinuous weights.
+- `finiteArea` bounds all positive real cutoffs. The integral test
+  samples at naturals starting at zero; the real power series shifts by
+  one. Dyadic estimates apply the integral test without changing order.
+  Natural spikes and their complement separately refute the two
+  implications without monotonicity.
+- `primitive a f` uses closed initial segments; a shared endpoint has
+  zero integral. `Antiderivative` uses Chapter 10's punctured `HasSlope`
+  at every member. For an increasing integrand the primitive's side
+  derivatives are the supremum on the strict left and infimum on the
+  strict right. Only an interior point tests both sides. The second
+  fundamental theorem applies mean value on each cell's closed hull.
+- Substitution pulls cells back within the source segment. Surjectivity
+  and continuity at closure points recover the target widths even on
+  flat fibers. Reflection preserves ordinary integrals. For decreasing
+  substitution the derivative factor retains its sign: the result is
+  minus the integral on the target interval in increasing order.
+
 **Lean was not run and the proofs remain unverified.**

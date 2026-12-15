@@ -45,7 +45,13 @@
     {"id":"remark_9_9_17","pdf":[266,266],"lines":[4,6],"issue":"Apply Proposition 9.9.15 to the whole bounded segment after Theorem 9.9.16. This gives Lemma 9.6.3.","counterexample":"remark_9_9_17_counterexample","correction":"remark_9_9_17_corrected"},
     {"id":"exercise_10_1_6","pdf":[274,274],"lines":[27,29],"issue":"The given domain excludes zero; not even the reciprocal admits a differentiable filling. Restrict the global claim to the punctured line.","counterexample":"exercise_10_1_6_counterexample","correction":"exercise_10_1_6_corrected"},
     {"id":"exercise_10_4_2_b","pdf":[281,281],"lines":[18,20],"issue":"The quotient is undefined at one. Even totalized division fails the full-domain limit for exponent one. Delete the center as in part (a) of Exercise 10.4.3.","counterexample":"exercise_10_4_2_b_counterexample","correction":"exercise_10_4_2_b_corrected"},
-    {"id":"p282_l46","pdf":[282,282],"lines":[37,46],"issue":"The sequence test here needs convergence to a, not to an unspecified x. Even a constant sequence elsewhere can give a different quotient limit.","counterexample":"p282_l46_counterexample","correction":"p282_l46_corrected"}
+    {"id":"p282_l46","pdf":[282,282],"lines":[37,46],"issue":"The sequence test here needs convergence to a, not to an unspecified x. Even a constant sequence elsewhere can give a different quotient limit.","counterexample":"p282_l46_counterexample","correction":"p282_l46_corrected"},
+    {"id":"definition_11_8_1_domain","pdf":[309,309],"lines":[39,43],"issue":"A missing endpoint value cannot be recovered from the interval, even with increasing extensions. Supply the endpoint hull or fix one representative there.","counterexample":"definition_11_8_1_counterexample","correction":"definition_11_8_1_corrected"},
+    {"id":"p312_l16","pdf":[312,312],"lines":[16,17],"issue":"For the same integrator on the larger hull, the step extension identity survives approximation. Changing the endpoint data would change the original integral.","counterexample":"p312_l16_counterexample","correction":"p312_l16_corrected"},
+    {"id":"example_11_9_2_rational","pdf":[314,314],"lines":[41,42],"issue":"Relative differentiation at zero and one uses only the interior-facing side. Both slopes exist; the jump argument works in the interior.","counterexample":"exercise_11_9_1_counterexample","correction":"exercise_11_9_1_corrected"},
+    {"id":"p316_l27","pdf":[316,316],"lines":[27,29],"issue":"For singletons there is no relative slope under Definition 10.1.1. The claim holds on nontrivial intervals, and vacuously on the empty interval.","counterexample":"p316_l27_counterexample","correction":"p316_l27_corrected"},
+    {"id":"exercise_11_9_1","pdf":[317,317],"lines":[5,9],"issue":"Both rational endpoints admit one-sided derivatives. Restrict the exclusion to interior rational points.","counterexample":"exercise_11_9_1_counterexample","correction":"exercise_11_9_1_corrected"},
+    {"id":"exercise_11_9_3","pdf":[317,317],"lines":[14,20],"issue":"Altering the endpoint value can create a jump without changing any integral; the equivalence holds in the interior.","counterexample":"exercise_11_9_3_counterexample","correction":"exercise_11_9_3_corrected"}
   ],
   "exclusions": [
     {"pdf":[18,18],"lines":[1,25],"reason":"Subject descriptions and the course overview give no theorem about Fourier synthesis or other fields of analysis. The concrete function-space structure is recorded at p018_l12."},
@@ -207,6 +213,32 @@
     {"pdf":[278,278],"lines":[4,7],"reason":"The counterexample to strict positivity is exercise_10_3_3."},
     {"pdf":[278,278],"lines":[35,39],"reason":"The inverse question and root application are answered in Theorem 10.4.2 and Exercise 10.4.1."},
     {"pdf":[279,279],"lines":[23,36],"reason":"Reciprocal notation and discussion of which hypotheses the two inverse results require."},
-    {"pdf":[283,283],"lines":[20,21],"reason":"The cross-reference calls 1.2.12 an exercise. The affine and oscillatory cases are in Example 1.2.12; both are addressed here."}
+    {"pdf":[283,283],"lines":[20,21],"reason":"The cross-reference calls 1.2.12 an exercise. The affine and oscillatory cases are in Example 1.2.12; both are addressed here."},
+    {"pdf":[284,285],"lines":[3,5],"reason":"Orientation, integral notation, history, prospective Lebesgue comparison and roadmap. The asserted nonintegrability and generalization are treated in §§11.7–8; 11.45 is not a section of this volume."},
+    {"pdf":[285,285],"lines":[8,12],"reason":"The bounded interval convention is built into Box and Part, not a change to Chapter 9."},
+    {"pdf":[285,285],"lines":[17,18],"reason":"Remark 11.1.2 points to a later metric-space treatment, not a new criterion here. The printed reference to §11.11 goes beyond this chapter."},
+    {"pdf":[288,288],"lines":[4,6],"reason":"Transition to the two definitions that follow."},
+    {"pdf":[290,291],"lines":[41,7],"reason":"The bracket notation distinguishes the partition from its interval; the independent empty-cell observation is remark_11_2_10."},
+    {"pdf":[291,291],"lines":[38,40],"reason":"Motivation for Proposition 11.2.13."},
+    {"pdf":[293,293],"lines":[33,44],"reason":"Analogy between envelope limits and upper and lower integrals, not a separate identification."},
+    {"pdf":[295,295],"lines":[6,10],"reason":"Review of proposition_6_4_12_f at a common finite real limit; equality at an infinite extended value would not give real convergence."},
+    {"pdf":[295,295],"lines":[16,18],"reason":"Prospective treatment of improper integrals, not an assertion that every unbounded function has a finite integral."},
+    {"pdf":[295,295],"lines":[28,35],"reason":"Notation after the step agreement theorem; the point and empty cases are separately recorded."},
+    {"pdf":[297,297],"lines":[19,22],"reason":"Forward reference to later Lebesgue laws outside this volume, not another exercise."},
+    {"pdf":[298,298],"lines":[29,38],"reason":"Remark 11.4.2 abbreviates restriction and repeats the preceding linear laws. Membership in each cell already restricts the representative."},
+    {"pdf":[302,302],"lines":[38,43],"reason":"Transition from steps to the continuity criteria."},
+    {"pdf":[302,302],"lines":[46,46],"reason":"For boundedness on an arbitrary bounded interval, use exercise_9_9_5 rather than the segment-only citation."},
+    {"pdf":[309,309],"lines":[15,24],"reason":"Remark 11.7.2 is qualitative and historical; the weighted generalization is made precise in §11.8."},
+    {"pdf":[309,309],"lines":[27,38],"reason":"Preview of the endpoint convention, identity case and subsequent weighted theory; the domain issue is definition_11_8_1_domain."},
+    {"pdf":[310,310],"lines":[7,14],"reason":"Alternative endpoint notation and recall of theorem_11_1_13."},
+    {"pdf":[311,311],"lines":[12,18],"reason":"The independence assertion is the result requested in exercise_11_8_2."},
+    {"pdf":[311,311],"lines":[34,41],"reason":"The eight weighted laws are recorded with exercise_11_8_3."},
+    {"pdf":[312,312],"lines":[4,15],"reason":"Notational conventions and informal transfer of results. Specific claims, including the extension issue, are tracked separately."},
+    {"pdf":[312,313],"lines":[54,5],"reason":"Introduction to the two fundamental theorems."},
+    {"pdf":[315,315],"lines":[4,14],"reason":"Informal restatement of the preceding theorem and preview of the reverse direction."},
+    {"pdf":[316,316],"lines":[25,27],"reason":"Computing with a known primitive repeats theorem_11_9_4."},
+    {"pdf":[317,317],"lines":[21,26],"reason":"Transition to integration by parts."},
+    {"pdf":[318,318],"lines":[20,22],"reason":"The finite ordinary integral identity uses exercise_11_4_3, not just the two-cell step identity cited here. The product calculation is p318_l21."},
+    {"pdf":[321,321],"lines":[57,59],"reason":"No assertion of a formula for a general nonmonotone substitution."}
   ]
 }
