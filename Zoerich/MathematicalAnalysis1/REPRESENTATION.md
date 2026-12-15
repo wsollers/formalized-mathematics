@@ -760,5 +760,63 @@ example `x+x²` at one shows why invariance of an open interval alone
 does not suffice. On a closed invariant interval, project the restricted
 orbit back to the real line to recover convergence of the actual update.
 
+## Appendix C
+
+`Zoerich.MathematicalAnalysis1.AppendixC` covers PDF 590–592, printed
+573–575. The three problems are numbered across sections. For example,
+`problem_c_2_2_a` is §C.2, Problem 2(a). The slope parameter is `p` or `t`.
+
+**C.1.** `YoungDual` is the domain-value pair from §5.4 Exercise 8.
+Start with a nonempty set of abscissae. Its dual domain consists of
+the slopes with a bounded-above family of real gaps. Use the real `sSup`
+only on that domain. The drawing in Problem 1(b) is specified by pairs
+of points on `Function.graph` with a common abscissa. The displacement
+is signed; its least upper bound need not be a maximum. The same number
+is the least downward shift of the line that puts it below the graph.
+
+**C.2.** An interior maximizer yields (C.3) by Fermat's theorem. For the
+converse, use the convex secant inequalities, with a derivative at the
+contact point. Strict convexity makes that derivative injective on the
+domain of differentiability; it need not reach a limiting slope. The
+exponential has finite dual value zero at slope zero but no such tangent.
+Its logarithmic formula and (C.6) use strictly positive slopes.
+
+For general real powers take `x ≥ 0` and `Real.HolderConjugate α β`,
+equivalently `1 < α` and reciprocal sum one. Solve at `t^(β−1)` for
+nonnegative slopes and use the endpoint zero for negative slopes.
+Apply (C.2) only after computing the sharp contact to get (C.5), including
+both axes. In Problem 2(b) the additive errors at the two ends tend to
+zero. Bound the remaining compact segment separately. The answer is
+the **closed** slope interval, not the range of the derivative.
+
+**C.3.** The real double transform is compared by `Set.EqOn` on the
+original domain. It restores the entire pair for a differentiable strictly
+convex function on ℝ, but a missing endpoint of an open ray may reappear.
+The smooth double well fails even pointwise. For triple conjugation use
+`EReal`: `profile` extends by positive infinity, and `fullDual` permits
+the first transform to have no finite slopes. `p592_l17_bridge` proves
+agreement with the finite pair on nonempty starting domains. The
+order-reversing argument applies even to infinite values.
+
+For Problems 3(c,d) work at interior points. Darboux on small closed
+intervals gives an inverse slope branch continuous at the contact.
+Differentiate the height identity along this branch for nonzero
+curvature. The unprimed dual value does not invert the derivative.
+Secants also give the first dual derivative at flat contacts, but the
+quartic shows why one cannot always differentiate again. For the third
+derivative the chain rule contributes the extra reciprocal factor.
+In Problem 3(e) the lower envelope is the negative quartic conjugate at
+the opposite argument. The contact parameterization covers all x, and
+the proof of tangency at zero does not differentiate a cube root at zero.
+
+**C.4.** The scalar differential is the continuous linear map of §5.1.
+In a real normed space an attained interior maximum for a continuous
+functional identifies that functional with the Fréchet derivative.
+For (C.9) use the real inner product with the slope vector first. The
+evaluation version takes the algebraic `Module.Dual ℝ X`, not just its
+continuous part. The finite domain is a subset of that dual. No choice of
+coordinates, finite-dimensionality, completeness or surjectivity of the
+map from vectors to functionals is needed.
+
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**

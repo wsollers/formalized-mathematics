@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-The source and proof-text pass covers PDF 22–589, through printed page 571,
-Appendix B §B.3. The pass includes examples,
+The source and proof-text pass covers PDF 22–592, through printed page 575,
+Appendix C §C.4. The pass includes examples,
 mathematical figures, proof constructions, exercises, hints, continuations
 and links from the two semester review lists.
 
@@ -66,7 +66,12 @@ and links from the two semester review lists.
 | §B.2 Contractions and iteration | 587–588 | 14 | 0 | 2 | 16 |
 | §B.3 Tangent and frozen-slope methods | 588–589 | 29 | 0 | 6 | 35 |
 | Appendix B | 587–589 | 46 | 0 | 8 | 54 |
-| Cumulative | 22–589 | 2,999 | 189 | 319 | 3,507 |
+| §C.1 Legendre transform and Young inequality | 590 | 3 | 3 | 0 | 6 |
+| §C.2 Convex contact and examples | 591 | 10 | 1 | 1 | 12 |
+| §C.3 Involution and problems | 591–592 | 17 | 0 | 4 | 21 |
+| §C.4 Differential and dual pairings | 592 | 7 | 0 | 0 | 7 |
+| Appendix C | 590–592 | 37 | 4 | 5 | 46 |
+| Cumulative | 22–592 | 3,036 | 193 | 324 | 3,553 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -260,8 +265,22 @@ Both radical recurrences need a plus sign (`p589_l04`, `p589_l16`).
 The final neighborhood argument (`p589_l51`) requires completeness.
 No further proof step is deferred for this appendix.
 
+**Appendix C.** Reviewed PDF 590:1–592:53, including (C.1)–(C.9),
+Problems 1(a–d), 2(a–c) and 3(a–e), the graph construction, both
+asymptote directions and the envelope at its flat parameter. There is
+no separate hint list. The power contact in `problem_c_2_2_a` supplies
+the construction requested earlier at `p282_l59`; the Chapter 5 ledger
+and its original issues are unchanged.
+
+Five original readings have linked obstructions and corrections.
+Strict increase gives uniqueness but not every finite slope (`p591_l23`).
+An open endpoint may enter the double dual (`p592_l11`). Problem 3(c)
+needs a derivative mark on the dual, and 3(d) needs the nonzero curvature
+condition from (c) and a cube rather than a square in the last denominator.
+No other proof step is deferred for Appendix C.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
 
-**Next source:** AppendixC, PDF 590, printed page 573.
+**Next source:** AppendixD, PDF 593, printed page 577.

@@ -216,3 +216,10 @@ import Zoerich.MathematicalAnalysis1.AppendixB.Rates
 import Zoerich.MathematicalAnalysis1.AppendixB.Roots
 import Zoerich.MathematicalAnalysis1.AppendixB.Cycles
 import Zoerich.MathematicalAnalysis1.AppendixB.FrozenSlope
+import Zoerich.MathematicalAnalysis1.AppendixC.Dual
+import Zoerich.MathematicalAnalysis1.AppendixC.Contact
+import Zoerich.MathematicalAnalysis1.AppendixC.Examples
+import Zoerich.MathematicalAnalysis1.AppendixC.Involution
+import Zoerich.MathematicalAnalysis1.AppendixC.Rates
+import Zoerich.MathematicalAnalysis1.AppendixC.Envelope
+import Zoerich.MathematicalAnalysis1.AppendixC.Pairing
