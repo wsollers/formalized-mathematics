@@ -19,9 +19,15 @@ source records, not distinct problems or independent errors.
 | 10 | PDF 268–283, §§10.1–10.5, including all 24 exercises, subparts and hints | 135 | 0 | 3 |
 | 11 | PDF 284–321, §§11.1–11.10, including all 35 exercises, subparts and hints | 211 | 1 | 6 |
 | A | PDF 322–347, §§A.1–A.7, all eight exercises including A.5.1(a–e) | 152 | 9 | 1 |
-| **Total** | **2756 source records** | **2622** | **81** | **53** |
+| B | PDF 348–355, §§B.1–B.2, Exercises B.1.1 and B.2.1–B.2.4 | 79 | 2 | 2 |
+| **Total** | **2839 source records** | **2701** | **83** | **55** |
 
-Next: Appendix B (`AppendixB`), PDF 348 (printed 331).
+Source traversal ends at PDF 355 (printed 338). There is no next unit.
+The [source map](SOURCE.md) treats PDF 1–17 and 356–366 as navigation,
+outside the table. The [issues ledger](coverage/issues.json) explains
+219 excluded spans within the reviewed units, including nine in B;
+these are not source records. `Tao.lean` imports `Tao.Analysis1`, whose
+import list reaches all 151 chapter and appendix modules.
 
 Chapter 1 distinguishes an exceptional integral slice and a local power
 limit from unrestricted readings. The mixed-partial example needs a scalar
@@ -166,6 +172,21 @@ One literal reading remains open (PDF 340): exhaustive examples can
 prove a universal statement on a finite type. A Boolean counterexample
 and an exact criterion for sufficient coverage are recorded separately.
 No separate unfinished proof step was identified in Appendix A.
+
+Appendix B covers printed pages 331–338. Its 83 records include the
+positive-integer uniqueness argument, long addition with the last carry,
+shifted multiplication rows, signed ratios, absolutely convergent
+decimals, both endpoint constructions and the decimal power-set proof.
+The two open readings concern the proof on PDF 354, not the existence
+theorem: the fractional sum must not count the units place again, and
+the whole part of a positive number may be zero. Both have explicit
+obstructions and corrections. There is no unfinished Appendix B exercise.
+
+Of the 55 open originals, **54 are readings with separate corrections**.
+The one unresolved proof remains `exercise_8_4_3_converse`: deriving
+selection from reverse injections alone. The later maximality arguments
+use selection or equivalent principles, not a derivation of a section
+from such an injection. Neither appendix supplies the missing implication.
 
 Review covered rendered pages, source spans, names, dependencies and
 proof text only. **Lean was not run and the proofs remain unverified.**

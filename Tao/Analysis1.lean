@@ -142,3 +142,10 @@ import Tao.Analysis1.AppendixA.Variables
 import Tao.Analysis1.AppendixA.Nested
 import Tao.Analysis1.AppendixA.Witnesses
 import Tao.Analysis1.AppendixA.Equality
+import Tao.Analysis1.AppendixB.Integers
+import Tao.Analysis1.AppendixB.Columns
+import Tao.Analysis1.AppendixB.Series
+import Tao.Analysis1.AppendixB.Grids
+import Tao.Analysis1.AppendixB.Ambiguity
+import Tao.Analysis1.AppendixB.One
+import Tao.Analysis1.AppendixB.Cantor

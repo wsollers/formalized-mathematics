@@ -416,4 +416,39 @@ source-labelled declaration; helpers and aliases do not add records.
   Arbitrary functions in the substitution rule act on the new carrier,
   not on unreduced integer representatives.
 
+## Appendix B: The decimal system
+
+- `Digit` is `Fin (Nat.succ 9)`. `PositiveWord` stores a top index `n`
+  and natural place values below ten. Place zero is units, place `n`
+  must be nonzero, and every higher place is zero. The positional sum
+  equals `Nat.ofDigits` on the units-first list. Chapter 2's division
+  and strong induction from one give existence and uniqueness. With
+  an extra zero symbol, evaluation is a bijection onto `ℕ`.
+- `Carry a b 0 = 0`. Each column consumes the incoming carry and sends
+  zero or one; prefix balance includes its outgoing carry. The last
+  nonzero place is the larger input top or one place higher. Long
+  multiplication adds shifted rows, allowing zero rows. Integer words
+  have one zero and signed positive words; a rational ratio requires
+  a nonzero denominator.
+- `RealDecimal` keeps the sign even when the magnitude is zero.
+  `Mantissa.whole` stores the natural part via the bijection above.
+  `frac k` has place label `−(k+1)`. `DescendingTerms` starts at the
+  highest place on the left. Reversing the finite whole part and using
+  Chapter 7's ordered prefix criterion gives the signed series value.
+  The fractional `tsum` is justified by geometric comparison and the
+  nonnegative-series bridge. `cut d n` includes exactly `n` fractional
+  digits; `rationalCut d 0` starts at one digit, not the whole part.
+- `Cell false` closes the lower endpoint and `Cell true` the upper.
+  The second convention requires positive magnitude. Every spelling
+  satisfies one fixed convention at all scales. An endpoint hit forces
+  the subsequent digits to be all zeros or all nines. Termination uses
+  the printed integer quotient `n / 10^(-m)` with both integers signed;
+  equivalently the magnitude is `a * 10^(-k)` for natural `a,k`.
+  Nonzero terminating reals have two different endpoint spellings;
+  zero has the two signs of the same all-zero digits.
+- Exercise B.2.4 puts membership of zero at units and that of `k+1`
+  at fractional offset `k`. With only zeros and ones, no upper endpoint
+  is possible. This recovers the subset by uniqueness for the lower
+  convention, independently of the earlier real uncountability result.
+
 **Lean was not run and the proofs remain unverified.**

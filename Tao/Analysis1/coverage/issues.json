@@ -52,7 +52,9 @@
     {"id":"p316_l27","pdf":[316,316],"lines":[27,29],"issue":"For singletons there is no relative slope under Definition 10.1.1. The claim holds on nontrivial intervals, and vacuously on the empty interval.","counterexample":"p316_l27_counterexample","correction":"p316_l27_corrected"},
     {"id":"exercise_11_9_1","pdf":[317,317],"lines":[5,9],"issue":"Both rational endpoints admit one-sided derivatives. Restrict the exclusion to interior rational points.","counterexample":"exercise_11_9_1_counterexample","correction":"exercise_11_9_1_corrected"},
     {"id":"exercise_11_9_3","pdf":[317,317],"lines":[14,20],"issue":"Altering the endpoint value can create a jump without changing any integral; the equivalence holds in the interior.","counterexample":"exercise_11_9_3_counterexample","correction":"exercise_11_9_3_corrected"},
-    {"id":"p340_l06","pdf":[340,340],"lines":[6,9],"issue":"A literal ban on examples misses exhaustive case analysis. Without further hypotheses a proper subset of tests cannot certify all predicates.","counterexample":"p340_l06_counterexample","correction":"p340_l06_corrected"}
+    {"id":"p340_l06","pdf":[340,340],"lines":[6,9],"issue":"A literal ban on examples misses exhaustive case analysis. Without further hypotheses a proper subset of tests cannot certify all predicates.","counterexample":"p340_l06_counterexample","correction":"p340_l06_corrected"},
+    {"id":"p354_l12","pdf":[354,354],"lines":[12,35],"issue":"The new digits are indexed from one. Reading the displayed start at zero as the units digit duplicates that contribution. Start at one or set a separate auxiliary zeroth term to zero throughout the finite and infinite formulas.","counterexample":"p354_l12_counterexample","correction":"p354_l12_corrected"},
+    {"id":"p354_l36","pdf":[354,354],"lines":[36,37],"issue":"For a positive real below one the zeroth grid index is zero. Use the separate zero alternative, not the positive-word theorem there.","counterexample":"p354_l36_counterexample","correction":"p354_l36_corrected"}
   ],
   "exclusions": [
     {"pdf":[18,18],"lines":[1,25],"reason":"Subject descriptions and the course overview give no theorem about Fourier synthesis or other fields of analysis. The concrete function-space structure is recorded at p018_l12."},
@@ -264,6 +266,15 @@
     {"pdf":[343,343],"lines":[29,30],"reason":"Transition from homogeneous swaps to the integer counterexample."},
     {"pdf":[344,344],"lines":[30,33],"reason":"Orientation to the order of proof and witnesses."},
     {"pdf":[346,346],"lines":[13,18],"reason":"Review of relations and predicates from A.1; no new comparison is proposed for the arithmetic term."},
-    {"pdf":[346,346],"lines":[28,31],"reason":"Introduction to the four equality laws, with the fourth continued on PDF 347."}
+    {"pdf":[346,346],"lines":[28,31],"reason":"Introduction to the four equality laws, with the fourth continued on PDF 347."},
+    {"pdf":[348,348],"lines":[3,15],"reason":"Review of the number constructions in Chapters 2, 4 and 5; the first successors are already in definition_2_1_3."},
+    {"pdf":[348,349],"lines":[16,12],"reason":"History, practice and motivation. Arbitrary positional bases, including 60, 2, 16 and 256, are covered by p031_l40."},
+    {"pdf":[349,349],"lines":[16,18],"reason":"Roadmap and permission to use previous results."},
+    {"pdf":[351,351],"lines":[49,57],"reason":"The induction input in theorem_B_1_4 is the shorter prefix through place one; uniqueness of the full word follows, not by applying induction at the current value."},
+    {"pdf":[352,352],"lines":[14,15],"reason":"Change of notation justified by remark_B_1_3."},
+    {"pdf":[352,352],"lines":[33,38],"reason":"Methodological comparison; associativity and multiplication are treated separately. No subtraction or division procedure is assigned."},
+    {"pdf":[352,352],"lines":[39,41],"reason":"Section heading and decimal-point notation, implemented by the split in definition_B_2_1."},
+    {"pdf":[354,354],"lines":[38,39],"reason":"Preview of nonuniqueness proved in proposition_B_2_3."},
+    {"pdf":[355,355],"lines":[11,14],"reason":"Forward references to the classification of one and of all reals; see exercise_B_2_2 and exercise_B_2_3."}
   ]
 }
