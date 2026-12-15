@@ -68,7 +68,8 @@ theorem exercise_9_1_15_counterexample :
     exact g
   · rintro ⟨s,r,h,_⟩
     apply not_tendsto_atTop_of_tendsto_nhds (h 0)
-    simpa [total,c] using (tendsto_natCast_atTop_atTop (R := ℝ))
+    change Tendsto (fun n : ℕ => ∑ _i ∈ range n, (1/2:ℝ)^0) atTop atTop
+    simpa using (tendsto_natCast_atTop_atTop (R := ℝ))
 
 -- 268:67-75 NonnegativeDoubleSum
 theorem exercise_9_1_15_corrected (a : ℕ → ℕ → ℝ) (p : ∀ i j, 0 ≤ a i j)
@@ -76,7 +77,8 @@ theorem exercise_9_1_15_corrected (a : ℕ → ℕ → ℝ) (p : ∀ i j, 0 ≤ 
     p268_l62 a s ↔ Lim (total (Function.uncurry a ∘ e)) s := by
   let f := Function.uncurry a
   have h : 0 ≤ f := fun _ => p _ _
-  rw [positiveSum (fun n => h (e n)),e.hasSum_iff]
+  change _ ↔ Lim (total (f ∘ e)) s
+  rw [positiveSum (f := f ∘ e) (fun n => h (e n)),e.hasSum_iff]
   constructor
   · rintro ⟨r,t,u⟩
     have g (i) := (positiveSum (p i)).mp (t i)
@@ -95,18 +97,20 @@ def band (i j : ℕ) : ℝ := (if i = j+1 then 1 else 0) - (if j = i+1 then 1 el
 theorem bandRows (i : ℕ) : HasSum (band i) (if i = 0 then -1 else 0) := by
   cases i with
   | zero =>
-    simpa [band,Function.funext_iff] using (hasSum_ite_eq (1:ℕ) (-1:ℝ))
+    rw [show band 0 = fun j => if j = 1 then -1 else 0 by funext j; unfold band; split_ifs <;> simp_all <;> omega]
+    simpa using (hasSum_ite_eq (1:ℕ) (-1:ℝ))
   | succ i =>
-    simpa [band,eq_comm] using
+    change HasSum (fun j => (if i+1 = j+1 then 1 else 0) - (if j = (i+1)+1 then 1 else 0)) _
+    simpa [Pi.sub_def,eq_comm] using
       (hasSum_ite_eq i (1:ℝ)).sub (hasSum_ite_eq (i+2) (1:ℝ))
 -- 269:3-13 OppositeDiagonalSums
 theorem exercise_9_1_16 : p268_l62 band (-1) ∧ p268_l62 (flip band) 1 ∧ (-1:ℝ) ≠ 1 := by
   refine ⟨⟨_,fun i => (bandRows i).tendsto_sum_nat,?_⟩,
     ⟨fun i => -(if i = 0 then -1 else 0),fun i => ?_,?_⟩,by norm_num⟩
-  · simpa [eq_comm] using (hasSum_ite_eq 0 (-1:ℝ)).tendsto_sum_nat
+  · exact (hasSum_ite_eq 0 (-1:ℝ)).tendsto_sum_nat
   · have e : flip band i = fun j => -band i j := by ext; simp [flip,band]
     rw [e]; exact (bandRows i).neg.tendsto_sum_nat
-  · simpa [eq_comm] using (hasSum_ite_eq 0 (-1:ℝ)).neg.tendsto_sum_nat
+  · simpa only [neg_neg] using (hasSum_ite_eq 0 (-1:ℝ)).neg.tendsto_sum_nat
 
 abbrev Subseries := @p268_l59
 abbrev SubseriesBound := @hint_9_1_14

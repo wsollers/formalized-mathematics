@@ -40,15 +40,14 @@ theorem proposition_10_5_1 (h : HasSlope X f x L) (k : HasSlope X g x M)
   exact div_div_div_cancel_right₀ (sub_ne_zero.mpr m.1.2) _ _
 abbrev LHopitalAtMember := @proposition_10_5_1
 abbrev exercise_10_5_1 := @proposition_10_5_1
-abbrev FirstQuotientRuleProof := exercise_10_5_1
+abbrev FirstQuotientRuleProof := @exercise_10_5_1
 
 theorem p281_l48 :
     let g := fun t : ℝ => t^2-t
     g 0 = 0 ∧ HasSlope univ g 0 (-1) ∧ (1:ℝ) ∈ univ \ {0} ∧ g 1 = 0 := by
   intro g
-  exact ⟨by norm_num [g],by simpa [g] using
-    theorem_10_1_13_f (example_10_1_3 0) (wholeD.mpr (hasDerivAt_id' 0)),
-    by norm_num,by norm_num [g]⟩
+  refine ⟨by norm_num [g], ?_, by norm_num, by norm_num [g]⟩
+  simpa [g] using theorem_10_1_13_f (example_10_1_3 0) (wholeD.mpr (hasDerivAt_id' 0))
 abbrev AnotherDenominatorZero := p281_l48
 
 -- 281:22-23. The first rule applied to the differences gives the alternate limit proof.

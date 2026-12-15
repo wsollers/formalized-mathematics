@@ -66,6 +66,7 @@ theorem corollary_6_2_7 (h : 0 < a) (p : ℝ) : UD (fun x => x^p) (fun x => p*x^
   · intro x i; exact (p211_l07 (h.trans_le i.1) p).symm
   · intro x i
     have X := h.trans_le i.1
+    dsimp only
     rw [← p211_l07 X,rpow_sub_one X.ne']; ring
 
 abbrev remark_6_2_8 := @example_6_1_7
@@ -96,6 +97,7 @@ theorem summary_6_2_11_3 (h : Away cos S) :
     (restrictD summary_6_2_11_2 (subset_univ S)) A h B (by simpa [Bdd,definition_4_1_13] using A))
   · intro x _; exact (tan_eq_sin_div_cos x).symm
   · intro x _
+    dsimp only
     rw [show cos x*cos x-sin x* -sin x = 1 by nlinarith [sin_sq_add_cos_sq x],div_pow,one_pow]
 
 theorem remark_6_2_12 (x : ℝ) : (sin x = 0 ↔ ∃ n : ℤ, n*π = x) ∧

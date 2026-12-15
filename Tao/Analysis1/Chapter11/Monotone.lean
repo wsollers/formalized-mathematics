@@ -98,7 +98,7 @@ theorem remark_11_6_2 (q : ℕ ≃ ℚ) :
       rw [k.eq_singleton_of_mem n.some_mem]; simp
     obtain ⟨r,u,v⟩ := exists_rat_btwn l
     exact (exercise_9_8_5_b q r ((c J j _ (e.2.1 ⟨u,v⟩)).continuousAt
-      (mem_of_superset (Ioo_mem_nhds u v) e.2.1))).elim
+      (Filter.mem_of_superset (Ioo_mem_nhds u v) e.2.1))).elim
   have t := lemma_11_8_4 p id
   rw [Finset.sum_eq_zero z,(edgeCC zero_le_one).value] at t
   norm_num at t
@@ -110,7 +110,7 @@ theorem corollary_11_6_3 (i : Box I) (h : MonotoneOn f I ∨ AntitoneOn f I) (B 
     proposition_11_6_1 (h.imp (fun k => k.mono s) (fun k => k.mono s))
 abbrev IntegrateBoundedMonotone := @corollary_11_6_3
 abbrev exercise_11_6_1 := @corollary_11_6_3
-abbrev MonotoneCoreProof := exercise_11_6_1
+abbrev MonotoneCoreProof := @exercise_11_6_1
 
 def exercise_11_6_2_definition (I : Set ℝ) (f : ℝ → ℝ) :=
   ∃ P, Part I P ∧ ∀ J ∈ P, MonotoneOn f J ∨ AntitoneOn f J
@@ -129,19 +129,19 @@ theorem RI.dropLeft (h : RI (Icc a b) f t) : RI (Ioc a b) f t := by
   by_cases k : a ≤ b
   · have p := h.restrict boxOC Ioc_subset_Icc_self
     have e := (remark_11_3_8 (subsingleton_singleton (a := a)) f).join p boxCC (positiveId _)
-      (show {a} ∪ Ioc a b = Icc a b by ext; simp; grind) (by rw [disjoint_left]; simp)
+      (show {a} ∪ Ioc a b = Icc a b by ext; simp; grind) (by rw [disjoint_left]; simp <;> grind)
     rw [h.unique e,zero_add]; exact p
   rw [Icc_eq_empty_of_lt (not_le.mp k)] at h
-  rw [Ioc_eq_empty (not_le.mp k).le]; exact h
+  rw [Ioc_eq_empty (fun l => k l.le)]; exact h
 
 theorem RI.dropRight (h : RI (Icc a b) f t) : RI (Ico a b) f t := by
   by_cases k : a ≤ b
   · have p := h.restrict boxCO Ico_subset_Icc_self
     have e := p.join (remark_11_3_8 (subsingleton_singleton (a := b)) f) boxCC (positiveId _)
-      (show Ico a b ∪ {b} = Icc a b by ext; simp; grind) (by rw [disjoint_left]; simp)
+      (show Ico a b ∪ {b} = Icc a b by ext; simp; grind) (by rw [disjoint_left]; simp <;> grind)
     rw [h.unique e,add_zero]; exact p
   rw [Icc_eq_empty_of_lt (not_le.mp k)] at h
-  rw [Ico_eq_empty (not_le.mp k).le]; exact h
+  rw [Ico_eq_empty (fun l => k l.le)]; exact h
 
 theorem RI.append {c : ℝ} (h : RI (Icc a b) f t) (k : RI (Icc b c) f u)
     (l : a ≤ b) (r : b ≤ c) : RI (Icc a c) f (t+u) :=

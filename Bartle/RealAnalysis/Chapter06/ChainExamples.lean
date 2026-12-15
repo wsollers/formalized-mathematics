@@ -60,19 +60,19 @@ theorem p175_l45 (x : ℝ) : (cos x = 0 ↔ ∃ k : ℤ, x = (2*k+1)*π/2) ∧
 theorem example_6_1_7_d (x : ℝ) : HasDerivAt sin (cos x) x ∧ HasDerivAt cos (-sin x) x ∧
     (cos x ≠ 0 → HasDerivAt tan ((1/cos x)^2) x ∧
       HasDerivAt (fun t => 1/cos t) (1/cos x*tan x) x) := by
-  refine ⟨Real.hasDerivAt_sin x,Real.hasDerivAt_cos x,fun h => ?_,?_⟩
+  refine ⟨Real.hasDerivAt_sin x,Real.hasDerivAt_cos x,fun h => ⟨?_,?_⟩⟩
   · simpa [div_pow] using Real.hasDerivAt_tan h
   convert (hasDerivAt_const x (1:ℝ)).div (Real.hasDerivAt_cos x) h using 1
-  rw [tan_eq_sin_div_cos]; field_simp; ring
+  all_goals first | rfl | (rw [tan_eq_sin_div_cos]; field_simp [h]; ring)
 
 theorem example_6_1_7_d_ii (h : sin x ≠ 0) :
     HasDerivAt (fun t => cos t / sin t) (-((1/sin x)^2)) x ∧
     HasDerivAt (fun t => 1/sin t) (-(1/sin x)*(cos x/sin x)) x := by
   constructor
   · convert (Real.hasDerivAt_cos x).div (Real.hasDerivAt_sin x) h using 1
-    field_simp; nlinarith [sin_sq_add_cos_sq x]
+    all_goals first | rfl | (field_simp [h]; nlinarith [sin_sq_add_cos_sq x])
   convert (hasDerivAt_const x (1:ℝ)).div (Real.hasDerivAt_sin x) h using 1
-  field_simp; ring
+  all_goals first | rfl | (field_simp [h]; ring)
 
 theorem flatBound (z : f 0 = 0) (b : ∀ x, |f x / x| ≤ |x|) : HasDerivAt f 0 0 := by
   rw [← hasDerivWithinAt_univ,p170_l39,z]
@@ -97,7 +97,7 @@ theorem example_6_1_7_e (x : ℝ) : HasDerivAt ripple
   have hx : x ≠ 0 := by assumption
   have h : HasDerivAt (fun t => 1/t) (-1/x^2) x := by simpa [neg_div,one_div] using hasDerivAt_inv hx
   convert (p170_l55 x).mul h.sin using 1
-  field_simp; ring
+  all_goals first | rfl | (field_simp [hx]; ring)
 
 theorem p176_l42 : Differentiable ℝ ripple ∧ NoLimit {0}ᶜ 0 (deriv ripple) ∧
     ¬ ContinuousAt (deriv ripple) 0 := by

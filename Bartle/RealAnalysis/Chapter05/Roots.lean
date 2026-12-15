@@ -20,11 +20,11 @@ theorem p165_l15 (hn : 0 < n) (h : 0 ≤ y) : ∃ k : ℕ, 0 < k ∧
 theorem p165_l21 (hn : 0 < n) : (fun x : ℝ => x^n) '' Ici 0 = Ici 0 := by
   ext y
   constructor
-  · rintro ⟨x,hx,rfl⟩; exact pow_nonneg hx _
+  · rintro ⟨x,hx,rfl⟩; exact mem_Ici.mpr (pow_nonneg (mem_Ici.mp hx) _)
   intro h
   obtain ⟨k,_,e,l,r⟩ := p165_l15 hn h
-  exact (p164_l61 hn).2.2.out (mem_image_of_mem _ (show (0:ℝ) ∈ Ici 0 from le_rfl))
-    (mem_image_of_mem _ (show (k:ℝ) ∈ Ici 0 from Nat.cast_nonneg _)) ⟨e.trans_le h,l.le.trans r⟩
+  exact (p164_l61 hn).2.2.out (mem_image_of_mem _ (show (0:ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl))
+    (mem_image_of_mem _ (show (k:ℝ) ∈ Ici 0 from mem_Ici.mpr (Nat.cast_nonneg k))) ⟨e.trans_le h,l.le.trans r⟩
 abbrev p165_l27 (n : ℕ) (x : ℝ) := x ^ ((n:ℝ)⁻¹)
 abbrev rootN := p165_l27
 theorem p165_l31 (hn : 0 < n) (hx : 0 ≤ x) :

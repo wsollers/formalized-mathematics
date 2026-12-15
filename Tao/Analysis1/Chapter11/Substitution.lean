@@ -66,7 +66,7 @@ theorem p320_l16 (l : a ≤ b) (m : MonotoneOn φ (Icc a b)) (v : ContinuousOn �
     rw [u,z,inc_empty,inc_empty]
   have k : B ⊆ Icc a b := inter_subset_left
   have r := hullInside q n k
-  have d := csInf_le_csSup q.lo q.hi n
+  have d := csInf_le_csSup n q.lo q.hi
   have L := r (left_mem_Icc.mpr d)
   have R := r (right_mem_Icc.mpr d)
   have w : J.Nonempty := e ▸ n.image φ
@@ -144,7 +144,7 @@ theorem lemma_11_10_5 (l : a ≤ b) (m : MonotoneOn φ (Icc a b)) (v : Continuou
   rw [← e]; exact ⟨k,Has.step (positiveCC m) k⟩
 abbrev StepChangeOfVariables := @lemma_11_10_5
 abbrev exercise_11_10_2 := @lemma_11_10_5
-abbrev CompletePreimageArgument := exercise_11_10_2
+abbrev CompletePreimageArgument := @exercise_11_10_2
 
 theorem proposition_11_10_6 (l : a ≤ b) (m : MonotoneOn φ (Icc a b))
     (v : ContinuousOn φ (Icc a b)) (g : RI (Icc (φ a) (φ b)) f t) :

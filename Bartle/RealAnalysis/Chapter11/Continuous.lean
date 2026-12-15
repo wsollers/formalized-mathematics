@@ -19,7 +19,7 @@ theorem lemma_11_3_1 (_ : c ∈ A) : ContinuousWithinAt f A c ↔
 
 theorem p336_l18 : ((∀ x ∈ V ∩ A, f x ∈ U) ↔ f '' (V ∩ A) ⊆ U) ∧
     (f '' (V ∩ A) ⊆ U ↔ V ∩ A ⊆ f ⁻¹' U) :=
-  ⟨by simp [image_subset_iff,subset_def],image_subset_iff⟩
+  ⟨by rw [Set.image_subset_iff]; rfl,image_subset_iff⟩
 
 theorem theorem_11_3_2 : ContinuousOn f A ↔
     ∀ G, IsOpen G → ∃ H, IsOpen H ∧ H ∩ A = f ⁻¹' G ∩ A := by
@@ -54,6 +54,7 @@ theorem p336_l50 :
     · rintro ⟨l,r⟩
       refine ⟨Real.sqrt (y-1),⟨by linarith [Real.sqrt_nonneg (y-1)],
         (Real.sqrt_lt' one_pos).mpr (by linarith)⟩,?_⟩
+      dsimp only
       rw [Real.sq_sqrt (by linarith)]; ring
   · have e := h.interior_eq
     rw [interior_Ico] at e

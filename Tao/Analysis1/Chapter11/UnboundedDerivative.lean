@@ -23,13 +23,13 @@ theorem p316_l33 (x : ℝ) : HasSlope univ rapid x (rapidD x) := by
     exact (a.trans_eq (mul_one _)).trans (by rw [sq]; exact mul_le_mul_of_nonneg_right k (abs_nonneg _))
   apply wholeD.mpr
   have A : HasDerivAt (fun t : ℝ => t^2) (2*x) x := by
-    simpa using (hasDerivAt_id' x).pow 2
+    simpa using hasDerivAt_pow 2 x
   have B : HasDerivAt (fun t : ℝ => t^3) (3*x^2) x := by
-    simpa using (hasDerivAt_id' x).pow 3
+    simpa using hasDerivAt_pow 3 x
   have C := (B.inv (pow_ne_zero 3 h)).sin
   unfold rapid rapidD
   simp only [one_div]
-  convert A.mul C using 1 <;> first | rfl | (field_simp; ring)
+  convert A.mul C using 1 <;> first | rfl | (simp only [Pi.inv_apply] <;> field_simp <;> ring)
 abbrev RapidOscillationDerivative := p316_l33
 
 theorem p316_l35 : ¬ Bound (Icc (-1) 1) rapidD := by
@@ -49,8 +49,11 @@ theorem p316_l35 : ¬ Bound (Icc (-1) 1) rapidD := by
     ⟨by linarith [inv_pos.mpr p],inv_le_one_of_one_le₀ (by linarith)⟩
   have s : sin ((n:ℝ)*(2*π)) = 0 := by simpa using Real.sin_nat_mul_two_pi_sub 0 n
   have r : rapidD z⁻¹ = -3*z^2 := by
-    simp only [rapidD,inv_pow,one_div,inv_inv,e,s,
-      Real.cos_nat_mul_two_pi,div_inv_eq_mul]; ring
+    have a : 1/(z⁻¹)^3 = (n:ℝ)*(2*π) := by simp [one_div, ← e]
+    unfold rapidD
+    rw [a,s,Real.cos_nat_mul_two_pi]
+    simp [div_eq_mul_inv]
+    <;> ring
   have d := (abs_le.mp (k _ m)).1
   rw [r] at d
   nlinarith [sq_nonneg (z-1)]

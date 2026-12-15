@@ -85,21 +85,21 @@ theorem theorem_10_1_13_h (h : HasSlope X f x L) (k : HasSlope X g x M)
 abbrev QuotientSlope := @theorem_10_1_13_h
 
 abbrev exercise_10_1_4_a := @theorem_10_1_13_a
-abbrev ConstantRuleProof := exercise_10_1_4_a
+abbrev ConstantRuleProof := @exercise_10_1_4_a
 abbrev exercise_10_1_4_b := @theorem_10_1_13_b
-abbrev IdentityRuleProof := exercise_10_1_4_b
+abbrev IdentityRuleProof := @exercise_10_1_4_b
 abbrev exercise_10_1_4_c := @theorem_10_1_13_c
-abbrev SumRuleProof := exercise_10_1_4_c
+abbrev SumRuleProof := @exercise_10_1_4_c
 abbrev exercise_10_1_4_d := @theorem_10_1_13_d
-abbrev ProductRuleProof := exercise_10_1_4_d
+abbrev ProductRuleProof := @exercise_10_1_4_d
 abbrev exercise_10_1_4_e := @theorem_10_1_13_e
-abbrev ScalingRuleProof := exercise_10_1_4_e
+abbrev ScalingRuleProof := @exercise_10_1_4_e
 abbrev exercise_10_1_4_f := @theorem_10_1_13_f
-abbrev DifferenceRuleProof := exercise_10_1_4_f
+abbrev DifferenceRuleProof := @exercise_10_1_4_f
 abbrev exercise_10_1_4_g := @theorem_10_1_13_g
-abbrev ReciprocalRuleProof := exercise_10_1_4_g
+abbrev ReciprocalRuleProof := @exercise_10_1_4_g
 abbrev exercise_10_1_4_h := @theorem_10_1_13_h
-abbrev QuotientRuleProof := exercise_10_1_4_h
+abbrev QuotientRuleProof := @exercise_10_1_4_h
 
 theorem p273_l10 {a : ℝ} (m : x ∈ (univ \ {a})) : Cluster (univ \ {a}) x := by
   rcases lt_or_gt_of_ne (show x ≠ a from m.2) with l|l
@@ -146,7 +146,7 @@ theorem theorem_10_1_15 (a : MapsTo f X Y) (b : f x = y)
   exact Eventually.of_forall fun z => by simp only [Function.comp_apply,r,mul_div_assoc]
 abbrev RelativeChainRule := @theorem_10_1_15
 abbrev exercise_10_1_7 := @theorem_10_1_15
-abbrev CompositionProof := exercise_10_1_7
+abbrev CompositionProof := @exercise_10_1_7
 
 theorem exercise_10_1_7_stream (a : MapsTo f X Y) (b : f x = y)
     (h : HasSlope X f x L) (k : HasSlope Y g y M)
@@ -224,7 +224,7 @@ theorem exercise_10_1_6_corrected (n : ℤ) (hn : n < 0) :
   intro x m
   have ne : x ≠ 0 := m.2
   cases n with
-  | ofNat i => omega
+  | ofNat i => exact (Int.not_lt.mpr (Int.ofNat_nonneg i) hn).elim
   | negSucc i =>
     rw [zpow_sub₀ ne,zpow_one]
     simp only [zpow_negSucc]

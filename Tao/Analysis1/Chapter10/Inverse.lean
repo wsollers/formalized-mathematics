@@ -30,8 +30,8 @@ theorem p279_l19 :
     InvOn g f (Ici 0) (Ici 0) ∧ f 0 = 0 ∧ g 0 = 0 ∧ HasSlope (Ici 0) f 0 0 ∧
     ¬DifferentiableHere (Ici 0) g 0 := by
   intro f g
-  have a : MapsTo f (Ici 0) (Ici 0) := fun _ m => pow_nonneg m _
-  have b : MapsTo g (Ici 0) (Ici 0) := fun _ m => Real.rpow_nonneg m _
+  have a : MapsTo f (Ici 0) (Ici 0) := fun t m => (show 0 ≤ t^3 from pow_nonneg m _)
+  have b : MapsTo g (Ici 0) (Ici 0) := fun t m => (show 0 ≤ t^(1/3:ℝ) from Real.rpow_nonneg m _)
   have i : InvOn g f (Ici 0) (Ici 0) := by
     constructor
     · intro t m
@@ -42,7 +42,7 @@ theorem p279_l19 :
     have c : Cluster (Ici 0) 0 := example_10_1_6_restrict.1.2.1
     simpa [f] using exercise_10_1_1 (exercise_10_1_5_hint 3 0) (subset_univ _) self_mem_Ici c
   have e : f 0 = 0 := by simp [f]
-  exact ⟨a,b,i,e,by simpa [e] using i.1 (show (0:ℝ) ∈ Ici 0 from le_rfl),
+  exact ⟨a,b,i,e,by simpa [e] using i.1 (show (0:ℝ) ∈ Ici 0 from le_refl (0:ℝ)),
     d,by simpa [e] using p279_l16 a b i d⟩
 abbrev CubeRootVerticalEndpoint := p279_l19
 
@@ -94,7 +94,8 @@ theorem exercise_10_4_1_a_hint (n : ℕ) (p : 1 ≤ n) (R : ℝ) (q : 0 < R) :
   apply c.congr
   intro t u
   have r := Real.pow_rpow_inv_natCast (m u).1 (Nat.ne_of_gt p)
-  rwa [i.2 u] at r
+  have eq : (g t)^n = t := i.2 u
+  rwa [eq] at r
 abbrev RootOnPowerImage := exercise_10_4_1_a_hint
 
 theorem exercise_10_4_1_a (n : ℕ) (p : 1 ≤ n) :
@@ -117,7 +118,7 @@ theorem exercise_10_4_1_b_hint (n : ℕ) (p : 1 ≤ n) (h : 0 < x) :
   have m : 0 < r x := Real.rpow_pos_of_pos h _
   have d := exercise_10_1_1 (exercise_10_1_5_hint n (r x)) (subset_univ (Ioi (0:ℝ)))
     (show r x ∈ Ioi (0:ℝ) from m) (positiveCluster m)
-  have a : MapsTo (fun t : ℝ => t^n) (Ioi 0) (Ioi 0) := fun _ v => pow_pos v _
+  have a : MapsTo (fun t : ℝ => t^n) (Ioi 0) (Ioi 0) := fun t v => (show 0 < t^n from pow_pos v _)
   have i : InvOn r (fun t => t^n) (Ioi 0) (Ioi 0) :=
     ⟨fun _ v => Real.pow_rpow_inv_natCast (le_of_lt v) ne,
       fun _ v => Real.rpow_inv_natCast_pow (le_of_lt v) ne⟩

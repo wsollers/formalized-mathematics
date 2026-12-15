@@ -197,7 +197,7 @@ theorem pieceBound (c : Set (Piece X)) (h : TotalSubset c) : BddAbove c := by
 
 -- 226:40-41 The well-ordering principle asks for a full piece on every type.
 def exercise_8_5_19_property : Prop := ∀ X : Type u, ∃ P : Piece X, P.dom = univ
-abbrev WellOrderingPrinciple := exercise_8_5_19_property
+abbrev WellOrderingPrinciple := exercise_8_5_19_property.{u}
 
 -- 226:40-41 Union of a chain of pieces gives an upper bound, so Zorn yields a full order.
 theorem exercise_8_5_19_forward (z : ZornPrinciple.{u}) : WellOrderingPrinciple.{u} := by
@@ -205,7 +205,7 @@ theorem exercise_8_5_19_forward (z : ZornPrinciple.{u}) : WellOrderingPrinciple.
   letI : Nonempty (Piece X) := ⟨emptyPiece X⟩
   obtain ⟨P,hp⟩ := z (Piece X) pieceBound
   exact ⟨P,(FullPiecesMaximal P).mp hp⟩
-abbrev ZornGivesWellOrder := exercise_8_5_19_forward
+abbrev ZornGivesWellOrder := exercise_8_5_19_forward.{u}
 
 -- 226:42-45 Order the union; each factor then has a unique least point.
 theorem exercise_8_5_19_hint (w : WellOrderingPrinciple.{u}) {I : Type u}
@@ -226,12 +226,12 @@ theorem exercise_8_5_19_converse (w : WellOrderingPrinciple.{u}) : Selection.{u}
   intro I T A h
   obtain ⟨_,_,m⟩ := UniqueFactorMinima w A h
   exact ⟨fun i => (m i).exists.choose.val,fun i => (m i).exists.choose_spec.1⟩
-abbrev WellOrderGivesChoice := exercise_8_5_19_converse
+abbrev WellOrderGivesChoice := exercise_8_5_19_converse.{u}
 
 -- 226:45-46 Well ordering, choice and Zorn are equivalent.
 theorem exercise_8_5_19_iff : (WellOrderingPrinciple.{u} ↔ Selection.{u}) ∧
     (Selection.{u} ↔ ZornPrinciple.{u}) :=
   ⟨⟨WellOrderGivesChoice,fun h => ZornGivesWellOrder (SelectionGivesZorn h)⟩,ZornIffSelection.symm⟩
-abbrev WellOrderingEquivalences := exercise_8_5_19_iff
+abbrev WellOrderingEquivalences := exercise_8_5_19_iff.{u}
 
 end Tao.Analysis1.Chapter08

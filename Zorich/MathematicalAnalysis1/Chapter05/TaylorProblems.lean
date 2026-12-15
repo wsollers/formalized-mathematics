@@ -31,7 +31,7 @@ theorem example_5_3_11 (h : |x| ≤ 1) :
 theorem example_5_3_16 (f : ℝ → ℝ) (k : ℕ) :
     iteratedDeriv (k+1) f 0/(k+1).factorial =
       (iteratedDeriv k (deriv f) 0/k.factorial)/(k+1) := by
-  rw [iteratedDeriv_succ',Nat.factorial_succ]; push_cast; ring
+  rw [iteratedDeriv_succ',Nat.factorial_succ]; push_cast; rw [div_div]; ring_nf
 
 -- 250:29-49 example ArctangentTruncation | Odd powers through degree 2n+1 with remainder two degrees higher.
 theorem example_5_3_17 (n : ℕ) :
@@ -39,8 +39,8 @@ theorem example_5_3_17 (n : ℕ) :
       =O[𝓝 0] (fun x => x^(2*n+3)) := by
   simpa [monomial,div_mul_eq_mul_div,Nat.mul_add,add_assoc] using
     tailBound (c := fun i => (-1:ℝ)^i/(2*i+1)) (d := fun i => 2*i+1) (F := arctan)
-      (by intro i j h; omega) (fun x h => by
-        simpa [monomial,div_mul_eq_mul_div] using Real.hasSum_arctan (x := x) (by simpa))
+      (by intro i j h; dsimp only; omega) (fun x h => by
+        simpa [show monomial = (fun c d x n => c n * x ^ d n) from rfl,div_mul_eq_mul_div] using Real.hasSum_arctan (x := x) (by simpa))
       (n+1)
 
 -- 250:50-98 open example example_5_3_18 | Derive the two equivalent odd coefficients ((2n−1)!!)²/(2n+1)! and (2n−1)!!/((2n)!!(2n+1)) with O(x^(2n+3)); the substitution in the derivative is −x².
@@ -115,8 +115,8 @@ theorem exercise_5_3_7_b (hab : a < b) (h : ∀ t ∈ Icc a b, DifferentiableAt 
   let F := fun t : ℝ => f t-m*t^2/2
   let G := fun t : ℝ => deriv f t-m*t
   have k (t) (ht : t ∈ Icc a b) : HasDerivAt F (G t) t := by
-    convert (h t ht).hasDerivAt.sub (((hasDerivAt_pow 2 t).const_mul m).div_const 2) using 1
-    unfold G; norm_num; ring
+    convert! (h t ht).hasDerivAt.sub (((hasDerivAt_pow 2 t).const_mul m).div_const 2) using 1
+    norm_num [G,Pi.sub_def] <;> ring
   have e : G a = G b := by unfold G m; field_simp [sub_ne_zero.mpr hab.ne']; ring
   have dar (x y : ℝ) (hx : a ≤ x) (hy : y ≤ b) (l : x ≤ y) :
       ∃ z ∈ Icc x y, G z = (G x+G y)/2 := by
@@ -147,7 +147,7 @@ theorem exercise_5_3_7_b (hab : a < b) (h : ∀ t ∈ Icc a b, DifferentiableAt 
   obtain ⟨x,hx,y,hy,l,g⟩ := pair
   have i : Icc x y ⊆ Ioo a b := fun t ht => ⟨hx.1.trans_le ht.1,ht.2.trans_lt hy.2⟩
   have p (t) (ht : t ∈ Icc x y) : HasDerivAt G (deriv (deriv f) t-m) t := by
-    simpa [G] using (d t (i ht)).hasDerivAt.sub ((hasDerivAt_id' t).const_mul m)
+    simpa [G,Pi.sub_def] using (d t (i ht)).hasDerivAt.sub ((hasDerivAt_id' t).const_mul m)
   obtain ⟨t,ht,r⟩ := exists_deriv_eq_zero l (fun t ht => (p t ht).continuousAt.continuousWithinAt) g
   have j := Ioo_subset_Icc_self ht
   have s := sub_eq_zero.mp ((p t j).deriv.symm.trans r)
@@ -197,9 +197,9 @@ theorem exercise_5_3_11_b_nodes {n : ℕ} (p : Fin n → ℝ) (h : Function.Inje
     ∃! P : Polynomial ℝ, P.degree < (Finset.univ : Finset (Fin n)).card ∧
       ∀ i, P.eval (p i) = f (p i) := by
   refine ⟨Lagrange.interpolate Finset.univ p (f ∘ p),
-    ⟨Lagrange.degree_interpolate_lt h.injOn,fun i =>
-      Lagrange.eval_interpolate_at_node h.injOn (Finset.mem_univ _)⟩,?_⟩
-  exact fun P hp => Lagrange.eq_interpolate_of_eval_eq h.injOn hp.1 fun i _ => hp.2 i
+    ⟨Lagrange.degree_interpolate_lt (f ∘ p) h.injOn,fun i =>
+      Lagrange.eval_interpolate_at_node (f ∘ p) h.injOn (Finset.mem_univ _)⟩,?_⟩
+  exact fun P hp => Lagrange.eq_interpolate_of_eval_eq (f ∘ p) h.injOn hp.1 fun i _ => hp.2 i
 
 -- 253:6-12 open exercise exercise_5_3_11_b | Lagrange remainder ∏(x−xᵢ) f⁽ⁿ⁾(ξ)/n! for n distinct nodes; p and n are mixed in the source.
 -- 253:13-15 open exercise exercise_5_3_11_c | Count zeros with positive multiplicities totaling n to obtain an order n−1 zero in the closed node hull.
@@ -259,7 +259,9 @@ theorem exercise_5_3_13_b_obstruction (d : ℝ) :
     ¬ (fun x : ℝ => |x|-x*d) =o[𝓝 0] (fun x => x) := by
   intro h
   apply not_differentiableAt_abs_zero
-  exact (hasDerivAt_iff_isLittleO.mpr (f := abs) (f' := d) (by simpa using h)).differentiableAt
+  suffices HasDerivAt abs d 0 from this.differentiableAt
+  apply hasDerivAt_iff_isLittleO.mpr
+  simpa [smul_eq_mul] using h
 
 -- 253:45-46 open claim p253_l45 | The historical footnote also asserts transcendence of e, still open as p124_l55.
 -- 254:4-21 definition FiniteDifference | Apply the last step to the function first; empty list denotes order zero.

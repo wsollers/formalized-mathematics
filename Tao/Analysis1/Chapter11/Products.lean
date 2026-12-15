@@ -39,7 +39,7 @@ theorem Has.min (h : Has α I f t) (k : Has α I g u) :
     StieltjesIntegrable α I (fun x => min (f x) (g x)) := by
   obtain ⟨_,v⟩ := h.neg.max k.neg
   refine ⟨_,v.neg.congr ?_⟩
-  intro x m; simp [Pi.neg_apply,neg_max]
+  intro x m; simp [Pi.neg_apply,max_neg_neg]
 
 theorem theorem_11_4_3 (h : RI I f t) (k : RI I g u) :
     RiemannIntegrable I (fun x => max (f x) (g x)) ∧ RiemannIntegrable I (fun x => min (f x) (g x)) :=
@@ -142,8 +142,8 @@ theorem exercise_11_4_2_hint {x y z : ℝ} (p : x < y) (h : ContinuousOn f (Icc 
   let A := max x (z-δ/2)
   let B := min y (z+δ/2)
   have u : A < B := by
-    simp only [A,B,max_lt_iff,lt_min_iff]; exact ⟨⟨p,by linarith [m.1]⟩,
-      ⟨by linarith [m.2],by linarith⟩⟩
+    simp only [A,B,max_lt_iff,lt_min_iff]; exact ⟨⟨p,by linarith [m.2]⟩,
+      ⟨by linarith [m.1],by linarith⟩⟩
   have s : Icc A B ⊆ Icc x y := Icc_subset_Icc (le_max_left _ _) (min_le_left _ _)
   have w := theorem_11_4_1_g (theorem_11_4_1_f (boxCC (a := A) (b := B))
     (f := fun _ => f z/2) (c := f z/2) (by simp)) boxCC s

@@ -100,7 +100,7 @@ theorem example_11_5_5 : ¬ ContinuousOn brokenPower (Icc 1 3) ∧
     nlinarith [(abs_le.mp e).1]
   refine ⟨{Ico 1 2,{2},Ioc 2 3},?_,?_⟩
   · apply Part.flat boxCC <;> simp [boxCO,boxPt,boxOC] <;> grind
-  simp only [Finset.forall_mem_insert,Finset.forall_mem_singleton]
+  simp only [Finset.forall_mem_insert,Finset.mem_singleton, forall_eq]
   exact ⟨(continuousOn_id.pow 2).congr (fun x m => by simp [brokenPower,m.2]),
     continuousOn_singleton _ _,(continuousOn_id.pow 3).congr
       (fun x m => by simp [brokenPower,m.1.not_gt,m.1.ne'])⟩
@@ -111,8 +111,9 @@ theorem exercise_11_5_1_hint (p : Part I P) (w : PositiveOn α I)
   have aux (Q : Finset (Set ℝ)) (s : Q ⊆ P) :
       StieltjesIntegrable α I (∑ J ∈ Q, J.indicator f) := by
     induction Q using Finset.induction_on with
-    | empty => simpa using (show StieltjesIntegrable α I (fun _ => 0) from
-        ⟨_,Has.zero w p.base (by simp)⟩)
+    | empty =>
+      rw [Finset.sum_empty]
+      exact ⟨_,Has.zero w p.base (by simp)⟩
     | @insert J Q n ih =>
       have j := s (Finset.mem_insert_self J Q)
       obtain ⟨_,a⟩ := h J j
@@ -134,6 +135,6 @@ theorem proposition_11_5_6 (h : PiecewiseContinuous I f) (b : Bound I f) :
     proposition_11_5_3 (p.cell J j) (v J j) (b.sub (p.sub J j)))
 abbrev IntegratePiecewiseContinuous := @proposition_11_5_6
 abbrev exercise_11_5_1 := @proposition_11_5_6
-abbrev IntegrateContinuousPiecesProof := exercise_11_5_1
+abbrev IntegrateContinuousPiecesProof := @exercise_11_5_1
 
 end Tao.Analysis1.Chapter11

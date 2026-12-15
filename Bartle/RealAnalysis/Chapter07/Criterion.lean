@@ -94,7 +94,7 @@ theorem sampleOff (p : Chain a b P) (hx : x ∉ Ioc a b) : sample f P x = 0 := b
 theorem sampleAt (p : Chain a b P) (hx : x ∈ Ioc a b) :
     ∃ I ∈ P, x ∈ Ioc I.l I.r ∧ sample f P x = f I.tag := by
   induction p with
-  | single _ _ => exact ⟨_,by simp,hx,by simp [sample,hx]⟩
+  | single _ _ => exact ⟨_,List.mem_cons_self,hx,by simp [sample,hx]⟩
   | @join a b c P Q p q L R =>
     rw [sampleAppend,Pi.add_apply]
     rcases le_or_gt x c with h|h
@@ -126,10 +126,10 @@ theorem sampleIntegral (f : ℝ → ℝ) (p : Chain a b P) :
     rw [E]
     exact ⟨(integrableOn_const (measure_Ioc_lt_top.ne)).integrable_indicator measurableSet_Ioc,
       by rw [integral_indicator_const _ measurableSet_Ioc,Real.volume_real_Ioc_of_le h.le,
-        smul_eq_mul,sOne,mul_comm]; rfl⟩
+        smul_eq_mul,sOne,mul_comm]⟩
   | join _ _ L R =>
     rw [sampleAppend,sAppend]
-    exact ⟨L.1.add R.1,by rw [integral_add L.1 R.1,L.2,R.2]⟩
+    exact ⟨L.1.add R.1,by simp only [Pi.add_apply]; rw [integral_add L.1 R.1,L.2,R.2]⟩
 
 abbrev Regular (f : ℝ → ℝ) (a b : ℝ) :=
   Bnd f a b ∧ ∀ᵐ x : ℝ, x ∈ Ioo a b → ContinuousAt f x
@@ -181,12 +181,14 @@ theorem badNull (l : a < b) (H : R f a b) (he : 0 < e) : volume (bad f a b e) = 
       ae_iff.mpr (by simpa using (P.map Panel.r).toFinset.finite_toSet.measure_zero volume)] with x hx w
     obtain ⟨I,i,h,E⟩ := cell x (Ioo_subset_Ioc_self w.1)
     have z : x ≠ I.r := by rintro rfl; exact hx (by simp; exact ⟨I,i,rfl⟩)
-    exact E.symm ▸ A I i ⟨x,⟨h.1,lt_of_le_of_ne h.2 z⟩,w⟩
+    change e ≤ G x
+    rw [E]
+    exact A I i ⟨x,⟨h.1,lt_of_le_of_ne h.2 z⟩,w⟩
   obtain ⟨rI,rE⟩ := sampleIntegral f r
   obtain ⟨sI,sE⟩ := sampleIntegral f s
   have B := mul_meas_ge_le_integral_of_nonneg nn (rI.sub sI) e
   have F : volume {x | e ≤ G x} ≠ ⊤ := by
-    apply measure_ne_top_of_subset (t := Ioc a b) _ measure_Ioc_lt_top.ne
+    apply measure_ne_top_of_subset (s := Ioc a b) _ measure_Ioc_lt_top.ne
     intro x hx
     by_contra z
     have w : G x = 0 := by simp [G,sampleOff r z,sampleOff s z]
@@ -213,16 +215,16 @@ theorem regular (l : a < b) (H : R f a b) : Regular f a b := by
 
 theorem regularAE (h : Regular f a b) : ∀ᵐ x ∂volume.restrict (Ioc a b), ContinuousAt f x := by
   rw [ae_restrict_iff' measurableSet_Ioc]
-  filter_upwards [h.2,ae_neq b] with x H n hx
+  filter_upwards [h.2,volume.ae_ne b] with x H n hx
   exact H ⟨hx.1,lt_of_le_of_ne hx.2 n⟩
 
 theorem regularII (l : a ≤ b) (h : Regular f a b) : IntervalIntegrable f volume a b := by
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le l]
   obtain ⟨M,_,B⟩ := h.1
   have u := (continuousOn_of_forall_continuousAt (f := f) (s := {x | ContinuousAt f x})
-    (fun _ hx => hx)).aestronglyMeasurable (μ := volume.restrict (Ioc a b))
+    (fun _ hx => hx)).aestronglyMeasurable (μ := volume.restrict (Ioc a b)) (measurableSet_of_continuousAt f)
   have A : AEStronglyMeasurable f (volume.restrict (Ioc a b)) := by
-    rwa [Measure.restrict_eq_self_of_ae_mem (regularAE h)] at u
+    rwa [Measure.restrict_eq_self_of_ae_mem (s := {x | ContinuousAt f x}) (regularAE h)] at u
   exact (integrable_const M).mono' A (ae_restrict_of_forall_mem measurableSet_Ioc
     fun x hx => by rw [Real.norm_eq_abs]; exact B x (Ioc_subset_Icc_self hx))
 

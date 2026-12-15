@@ -50,7 +50,7 @@ theorem theorem_10_2_7 (p : a < b) (c : ContinuousOn f (Icc a b))
   exact ⟨x,m,z ▸ d⟩
 abbrev RolleInterior := @theorem_10_2_7
 abbrev exercise_10_2_4 := @theorem_10_2_7
-abbrev RolleProof := exercise_10_2_4
+abbrev RolleProof := @exercise_10_2_4
 
 theorem remark_10_2_8 (p : a < b) (h : DomainDifferentiable (Icc a b) f) (e : f a = f b) :
     ∃ x ∈ Ioo a b, HasSlope (Ioo a b) f x 0 :=
@@ -86,7 +86,7 @@ theorem corollary_10_2_9 (p : a < b) (c : ContinuousOn f (Icc a b))
   exact ⟨x,m,e ▸ v⟩
 abbrev ChordSlopeAttained := @corollary_10_2_9
 abbrev exercise_10_2_5 := @corollary_10_2_9
-abbrev MeanValueFromRolle := exercise_10_2_5
+abbrev MeanValueFromRolle := @exercise_10_2_5
 
 theorem exercise_10_2_6_hint (c : ContinuousOn f (Icc a b))
     (h : DomainDifferentiable (Ioo a b) f) (u : x ∈ Icc a b) (v : y ∈ Icc a b) (p : x < y) :
@@ -119,6 +119,7 @@ theorem p277_l20 (p : 0 < M) :
     (∀ x ∈ X, ∀ y ∈ X, |f x-f y| ≤ M*|x-y|) ↔ LipschitzOnWith ⟨M,p.le⟩ f X := by
   rw [lipschitzOnWith_iff_dist_le_mul]
   simp only [Real.dist_eq]
+  rfl
 abbrev LipschitzDistanceBridge := @p277_l20
 
 theorem exercise_10_2_7_hint (h : DomainDifferentiable univ f) (p : 0 < M)
@@ -131,7 +132,8 @@ theorem exercise_10_2_7_hint (h : DomainDifferentiable univ f) (p : 0 < M)
   have c := (corollary_10_1_12 h).mono (subset_univ (Icc a b))
   have k : ∀ z ∈ Ioo a b, ∀ L, HasSlope (Ioo a b) f z L → |L| ≤ M :=
     fun z m _ d => r z _ (wholeD.mpr ((withinD d).hasDerivAt (isOpen_Ioo.mem_nhds m)))
-  simpa only [Real.dist_eq] using exercise_10_2_6 p c s k x ⟨min_le_left _ _,le_max_left _ _⟩
+  change |f x-f y| ≤ M * |x-y|
+  exact exercise_10_2_6 p c s k x ⟨min_le_left _ _,le_max_left _ _⟩
     y ⟨min_le_right _ _,le_max_right _ _⟩
 abbrev WholeLineDerivativeBound := @exercise_10_2_7_hint
 

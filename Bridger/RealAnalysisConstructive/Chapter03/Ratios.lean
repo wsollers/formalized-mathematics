@@ -17,7 +17,7 @@ theorem p135_l38 (h : ∀ i ≥ M, s i ≠ 0) (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [prod_range_succ,← mul_assoc,← ih,ratio,mul_div_cancel₀ _ (h _ (Nat.le_add_right _ _))]
+    rw [Nat.add_succ,prod_range_succ,← mul_assoc,← ih,ratio,mul_div_cancel₀ _ (h _ (Nat.le_add_right _ _))]
 
 theorem p135_l79_counterexample : (1:ℝ)/2 ≠ 1 * ∏ _i ∈ range 0, (1:ℝ)/2 := by norm_num
 theorem p136_l03 (p : 0 ≤ l) (u : 0 ≤ r)
@@ -27,6 +27,7 @@ theorem p136_l03 (p : 0 ≤ l) (u : 0 ≤ r)
   | zero => simp
   | succ n ih =>
     have v := h (M+n) (Nat.le_add_right _ _)
+    change s M*l^(n+1) ≤ s (M+n+1) ∧ s (M+n+1) ≤ s M*r^(n+1)
     rw [pow_succ,pow_succ]
     constructor <;> nlinarith [mul_le_mul_of_nonneg_left ih.1 p,
       mul_le_mul_of_nonneg_left ih.2 u]
@@ -117,7 +118,7 @@ theorem p137_l49 : Lim (ratio harm) 1 ∧ Lim (ratio (ps 2)) 1 ∧ ¬Conv harm �
     apply t.congr; intro i; unfold ratio harm; push_cast; field_simp; ring
   refine ⟨h,?_,p133_l119.2,remark_3_3_20.2⟩
   have t := h.pow 2; rw [one_pow] at t
-  apply t.congr; intro i; simp [ratio,ps,harm,Real.rpow_two,div_pow]
+  apply t.congr; intro i; simp [ratio,ps,harm,Real.rpow_two,div_pow,mul_pow,inv_pow]
 
 theorem proposition_3_3_25 (a : ∀ i ≥ M, 0 < s i) (b : ∀ i ≥ M, 0 < t i)
     (h : ∀ i ≥ M, ratio s i ≤ ratio t i) (u : Conv t) : Conv s := by
@@ -159,7 +160,12 @@ theorem proposition_3_3_30 (h : Lim (nth s) r) :
 
 theorem p138_l58 : Lim (nth harm) 1 ∧ Lim (nth (ps 2)) 1 ∧ ¬Conv harm ∧ Conv (ps 2) := by
   have w : Lim (fun i => ((i:ℝ)+1)^((i:ℝ)⁻¹)) 1 := by
-    simpa [one_div] using corollary_3_2_18 (Polynomial.X+1 : Polynomial ℝ) (by simp)
+    let P : Polynomial ℝ := Polynomial.X + Polynomial.C 1
+    have ev (n : ℕ) : P.eval (n:ℝ) = (n:ℝ)+1 := by
+      unfold P
+      rw [Polynomial.eval_add,Polynomial.eval_X,Polynomial.eval_C]
+    have hp : 0 < P.leadingCoeff := by unfold P; rw [Polynomial.leadingCoeff_X_add_C]; exact one_pos
+    simpa only [ev,one_div] using corollary_3_2_18 P hp
   have v := w.inv₀ one_ne_zero
   rw [inv_one] at v
   have t : Lim (nth harm) 1 := v.congr fun i => by
@@ -180,12 +186,12 @@ theorem p138_l57_counterexample :
     filter_upwards [eventually_gt_atTop 0] with i p
     rw [nth,abs_pow,Real.pow_rpow_inv_natCast (abs_nonneg _) p.ne']; norm_num
   · have f (n : ℕ) : pref (fun i => (-2:ℝ)^i) n = (1-(-2:ℝ)^n)/3 := by
-      simpa using proposition_3_3_8_corrected 1 (by norm_num : (-2:ℝ) ≠ 1) n
+      convert proposition_3_3_8_corrected 1 (by norm_num : (-2:ℝ) ≠ 1) n using 1 <;> norm_num
     apply (bothSides (s := pref (fun i => (-2:ℝ)^i)) _ _).2
     · intro n; refine ⟨2*n,by omega,?_⟩
-      rw [f,pow_mul]; linarith [one_le_pow₀ (by norm_num : (1:ℝ) ≤ (-2)^2) (n := n)]
+      rw [f,pow_mul]; have t := one_le_pow₀ (by norm_num : (1:ℝ) ≤ 4) (n := n); norm_num at *; linarith
     · intro n; refine ⟨2*n+1,by omega,?_⟩
-      rw [f,pow_succ,pow_mul]; linarith [one_le_pow₀ (by norm_num : (1:ℝ) ≤ (-2)^2) (n := n)]
+      rw [f,pow_succ,pow_mul]; have t := one_le_pow₀ (by norm_num : (1:ℝ) ≤ 4) (n := n); norm_num at *; linarith
 
 def logTerm (x : ℝ) (i : ℕ) := x^(i+1)/((i:ℝ)+1)
 theorem p136_l82_corrected (p : |x| < 1) : SumTo (logTerm x) (-log (1-x)) :=

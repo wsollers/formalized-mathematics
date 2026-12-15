@@ -87,7 +87,7 @@ theorem corollary_3_3_33 (h : falling s N) (k : Lim s 0) :
 abbrev summary_3_3_34_corrected := @corollary_3_3_33
 theorem summary_3_3_34_counterexample :
     falling (fun _ => 0) 0 ∧ SumTo (fun _ => 0) 0 ∧
-    ¬ |pref (fun _ => 0) 1-0| < |(0:ℝ)| := by simp [falling,SumTo,Lim,pref]
+    ¬ |pref (fun _ => 0) 1-0| < |(0:ℝ)| := by unfold SumTo Lim pref; simp [falling]
 
 lemma signedFacts (p : ∀ i, 0 ≤ a i) (d : Antitone a) (t : Lim a 0) :
     falling (signed a) 0 ∧ Lim (signed a) 0 := by
@@ -109,7 +109,7 @@ theorem exercise_3_3_8_a (p : ∀ i, 0 ≤ a i) (d : Antitone a) (n : ℕ) :
   have v := d (Nat.le_succ (2*n+1))
   have w := d (Nat.le_succ (2*n+2))
   rw [u (2*n+2),u (2*n+1),u (2*n)]
-  simp only [signed,pow_add,pow_mul,neg_one_sq,one_pow,pow_one,pow_succ]
+  simp only [signed,pow_add,pow_mul,neg_one_sq,one_pow,pow_one,pow_succ,pow_zero,one_mul,neg_mul_neg, mul_one]
   exact ⟨⟨by linarith [p (2*n+2)],by linarith⟩,by linarith,by linarith [p (2*n+3)]⟩
 
 lemma parityTrap (p : ∀ i, 0 ≤ a i) (d : Antitone a) {n m : ℕ} (q : n ≤ m) :
@@ -205,7 +205,7 @@ theorem p146_l30_corrected (d j m : ℕ) (u : 2*j ≤ m) :
 open Chapter01 in
 theorem p146_l30_counterexample :
     partialAlt (reciprocalTerm 1) 1 ∉ panel 1 1 ∧ partialAlt (reciprocalTerm 2) 1 ∉ panel 2 1 := by
-  rw [NonemptyInterval.mem_def,NonemptyInterval.mem_def]; decide
+  rw [NonemptyInterval.mem_def,NonemptyInterval.mem_def]; decide +kernel
 
 open Chapter01 in
 theorem p146_l14 {d : ℕ} (h : 0 < d) (A : Number) (e : A.boxes = Set.range (panel d)) :
@@ -227,13 +227,15 @@ theorem p146_l14 {d : ℕ} (h : 0 < d) (A : Number) (e : A.boxes = Set.range (pa
 theorem exercise_3_3_10_a : SumTo definition_3_3_35 (log 2) := by
   have h := p146_l14 (by decide : 0 < 1) Chapter01.logTwoR rfl
   rw [Chapter01.p059_l63] at h
-  simpa [SumTo,definition_3_3_35,pref,harm,signed,Chapter01.partialAlt,Chapter01.reciprocalTerm] using h
+  unfold SumTo pref
+  simpa [definition_3_3_35,harm,signed,Chapter01.partialAlt,Chapter01.reciprocalTerm] using h
 abbrev p141_l18 := exercise_3_3_10_a
 abbrev AlternatingHarmonicValue := @p141_l18
 theorem exercise_3_3_10_b : SumTo (fun i => (-1:ℝ)^i/(2*i+1)) (π/4) := by
   have h := p146_l14 (by decide : 0 < 2) Chapter01.quarterR rfl
   rw [Chapter01.p060_l21] at h
-  simpa [SumTo,pref,Chapter01.partialAlt,Chapter01.reciprocalTerm,div_eq_mul_inv] using h
+  unfold SumTo pref
+  simpa [Chapter01.partialAlt,Chapter01.reciprocalTerm,div_eq_mul_inv] using h
 
 theorem p138_l49 (p : x ≠ 0) :
     Lim (fun i => |ratio (logTerm (-2*x)) i|) |2*x| := by
@@ -243,7 +245,7 @@ theorem p138_l49 (p : x ≠ 0) :
   have k : ratio (logTerm (-2*x)) i = ratio harm i * (-2*x) := by
     unfold ratio logTerm harm; rw [pow_succ _ (i+1)]
     field_simp
-  rw [k,abs_mul,abs_of_pos (by unfold ratio harm; positivity : 0 < ratio harm i),
+  rw [k,abs_mul (ratio harm i),abs_of_pos (by unfold ratio harm; positivity : 0 < ratio harm i),
     neg_mul,abs_neg]
 theorem example_3_3_29 :
     (|x| < 1/2 → Absolute (logTerm (-2*x))) ∧

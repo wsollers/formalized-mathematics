@@ -134,10 +134,10 @@ abbrev EquivalentFrom := definition_9_9_5
 -- 262:28-34 Restrict both functions to precisely the tail selected by the integer cutoff.
 theorem definition_9_9_5_tail_iff (m : ℤ) (a b : RealFrom m) (e : ℝ) :
     PairTailClose m a b e ↔ ∃ N : Set.Ici m, PairClose N.val
-      (fun i => a ⟨i,N.property.trans i.property⟩) (fun i => b ⟨i,N.property.trans i.property⟩) e := by
+      (fun i => a ⟨i,(show m ≤ i.val from le_trans N.property i.property)⟩) (fun i => b ⟨i,(show m ≤ i.val from le_trans N.property i.property)⟩) e := by
   constructor
   · rintro ⟨p,N,k⟩
-    exact ⟨N,p,fun i => k ⟨i.val,N.property.trans i.property⟩ i.property⟩
+    exact ⟨N,p,fun i => k ⟨i.val,(show m ≤ i.val from le_trans N.property i.property)⟩ i.property⟩
   · rintro ⟨N,p,k⟩
     exact ⟨p,N,fun i h => k ⟨i,h⟩⟩
 abbrev PairTailRestriction := definition_9_9_5_tail_iff

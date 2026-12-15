@@ -135,9 +135,9 @@ theorem p312_l17_piecewise :
     Bound (Icc 0 1) wave ∧ PiecewiseContinuous (Icc 0 1) wave ∧
     ¬ StieltjesIntegrable jump (Icc 0 1) wave := by
   have p := Part.two boxCC (boxPt (a := 0)) (boxOC (a := 0) (b := 1))
-    (show {(0:ℝ)} ∪ Ioc 0 1 = Icc 0 1 by ext; simp; grind) (by rw [disjoint_left]; simp)
+    (show {(0:ℝ)} ∪ Ioc 0 1 = Icc 0 1 by ext; simp <;> grind) (by rw [disjoint_left]; simp)
   refine ⟨⟨1,fun _ _ => Real.abs_cos_le_one _⟩,⟨_,p,?_⟩,?_⟩
-  · simp only [Finset.forall_mem_insert,Finset.forall_mem_singleton]
+  · simp only [Finset.forall_mem_insert,Finset.mem_singleton, forall_eq]
     exact ⟨continuousOn_singleton _ _,p312_l16_continuous.2.2.2.1⟩
   rintro ⟨_,h⟩
   exact p312_l16_continuous.2.2.2.2 ⟨_,h.restrict boxOC Ioc_subset_Icc_self⟩

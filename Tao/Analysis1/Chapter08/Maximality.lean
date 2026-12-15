@@ -50,9 +50,11 @@ abbrev CompareNonemptySizes := @exercise_8_5_15
 theorem p226_l04 (X Y : Type*) :
     (SizeAtMost X Y ∨ SizeAtMost Y X) ∧ (SizeAtMost X Y → SizeAtMost Y X → Equinumerous X Y) := by
   refine ⟨?_,exercise_8_3_3⟩
-  rcases Embedding.total X Y with ⟨e⟩ | ⟨e⟩
-  · exact .inl ⟨e,e.injective⟩
-  · exact .inr ⟨e,e.injective⟩
+  rcases Embedding.total X Y with left | right
+  · obtain ⟨e⟩ := left
+    exact .inl ⟨e,e.injective⟩
+  · obtain ⟨e⟩ := right
+    exact .inr ⟨e,e.injective⟩
 abbrev CardinalComparison := p226_l04
 
 -- 226:6-13 Partial orders form a subtype of the pointwise order on relations.
@@ -177,14 +179,14 @@ abbrev ZornIffSelection := exercise_8_5_17_iff
 -- 226:26-29 Every poset admits an inclusion-maximal chain.
 def exercise_8_5_18_property : Prop := ∀ (T : Type u) [PartialOrder T],
   ∃ M : Set T, IsMaxChain (· ≤ ·) M
-abbrev HausdorffPrinciple := exercise_8_5_18_property
+abbrev HausdorffPrinciple := exercise_8_5_18_property.{u}
 
 -- 226:26-29 Use Zorn on the family of chains, including the empty chain.
 theorem exercise_8_5_18_forward (z : ZornPrinciple.{u}) : HausdorffPrinciple.{u} := by
   intro T po
   obtain ⟨M,_,p,k⟩ := maximalPairwise z (univ : Set T) fun x y => x ≤ y ∨ y ≤ x
   exact ⟨M,p,fun N n h => Subset.antisymm h (k N (subset_univ _) n h)⟩
-abbrev ZornGivesMaximalChains := exercise_8_5_18_forward
+abbrev ZornGivesMaximalChains := exercise_8_5_18_forward.{u}
 
 -- 226:29-31 An upper bound of a maximal chain cannot be strictly increased.
 theorem exercise_8_5_18_converse (hc : HausdorffPrinciple.{u}) : ZornPrinciple.{u} := by
@@ -194,18 +196,18 @@ theorem exercise_8_5_18_converse (hc : HausdorffPrinciple.{u}) : ZornPrinciple.{
   refine ⟨x,fun y le => hx ?_⟩
   have e := k (c.insert (a := y) fun _ h _ => Or.inr ((hx h).trans le)) (subset_insert y M)
   exact e.symm ▸ mem_insert y M
-abbrev MaximalChainsGiveZorn := exercise_8_5_18_converse
+abbrev MaximalChainsGiveZorn := exercise_8_5_18_converse.{u}
 
 -- 226:30-31 Hausdorff maximality is equivalent to selection.
 theorem exercise_8_5_18_iff : HausdorffPrinciple.{u} ↔ Selection.{u} :=
   (show HausdorffPrinciple ↔ ZornPrinciple from
     ⟨MaximalChainsGiveZorn,ZornGivesMaximalChains⟩).trans ZornIffSelection
-abbrev MaximalChainsIffSelection := exercise_8_5_18_iff
+abbrev MaximalChainsIffSelection := exercise_8_5_18_iff.{u}
 
 -- 226:47-227:6 A packing is disjoint and hits every member of the given family.
 def exercise_8_5_20_property : Prop := ∀ (T : Type u) (Ω : Set (Set T)), ∅ ∉ Ω →
   ∃ D ⊆ Ω, D.Pairwise Disjoint ∧ ∀ C ∈ Ω, ∃ A ∈ D, (C ∩ A).Nonempty
-abbrev PackingPrinciple := exercise_8_5_20_property
+abbrev PackingPrinciple := exercise_8_5_20_property.{u}
 
 -- 227:6-8 Maximize among pairwise disjoint subcollections.
 theorem exercise_8_5_20_hint {T : Type u} (z : ZornPrinciple.{u}) (Ω : Set (Set T)) :
@@ -231,7 +233,7 @@ theorem exercise_8_5_20_forward (z : ZornPrinciple.{u}) : PackingPrinciple.{u} :
   have empty : C = ∅ := eq_empty_iff_forall_notMem.mpr fun x hx =>
     disjoint_left.mp (dis C m) hx hx
   exact ne (empty ▸ hC)
-abbrev ZornGivesPacking := exercise_8_5_20_forward
+abbrev ZornGivesPacking := exercise_8_5_20_forward.{u}
 
 def edge {I T : Type*} (i : I) (x : T) : Set (I ⊕ T) := {.inl i,.inr x}
 
@@ -276,11 +278,11 @@ theorem exercise_8_5_20_converse (pack : PackingPrinciple.{u}) : Transversals.{u
     simpa [edge] using m
   · rintro rfl
     exact ⟨⟨i,hy,hE⟩,hy⟩
-abbrev PackingGivesTransversal := exercise_8_5_20_converse
+abbrev PackingGivesTransversal := exercise_8_5_20_converse.{u}
 
 -- 227:8-10 The disjoint hitting principle is equivalent to selection.
 theorem exercise_8_5_20_iff : PackingPrinciple.{u} ↔ Selection.{u} :=
   ⟨fun p => ChoiceFromTransversal (PackingGivesTransversal p),fun a => ZornGivesPacking (SelectionGivesZorn a)⟩
-abbrev PackingIffSelection := exercise_8_5_20_iff
+abbrev PackingIffSelection := exercise_8_5_20_iff.{u}
 
 end Tao.Analysis1.Chapter08

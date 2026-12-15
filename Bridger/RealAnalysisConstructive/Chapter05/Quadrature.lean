@@ -23,7 +23,8 @@ lemma increasingPanel (o : a ≤ b) (h : MonotoneOn f (Icc a b)) (s : 0 < n) :
   obtain ⟨P,t⟩ := p184_l39 o s
   obtain ⟨B,k⟩ := exercise_5_1_3_hint P h
   refine ⟨(_,_),⟨n,stripOf P B⟩,?_,fun _ X => p186_l04 P X B⟩
-  simp only [span,weighted,t,← sum_mul,← sum_sub_distrib,k]
+  change weighted _ (fun i => f (grid a b n (i+1))) n - weighted _ (fun i => f (grid a b n i)) n = _
+  simp only [weighted,t,← sum_mul,← sub_mul,← sum_sub_distrib,k]
 
 theorem p187_l72 (o : a ≤ b) (h : MonotoneOn f (Icc a b)) :
     Fine (IntegralFamily f a b) := by
@@ -73,8 +74,8 @@ theorem exercise_5_1_1_c : four (fun x => x^2) (-1) 1 (1/4) (5/4) := by
   refine ⟨fun i => if i = 0 ∨ i = 3 then 1/4 else 0,
     fun i => if i = 0 ∨ i = 3 then 1 else 1/4,?_,?_⟩
   · intro i j x t
-    interval_cases i <;> norm_num [grid,mem_Icc] at t ⊢ <;>
-      obtain ⟨l,r⟩ := t <;> constructor <;> nlinarith
+    interval_cases i <;> norm_num [grid,Set.mem_Icc] at t ⊢ <;>
+      obtain ⟨l,r⟩ := t <;> constructor <;> first | apply abs_le.mpr; constructor <;> linarith | nlinarith
   · norm_num [weighted,stepSize,grid,sum_range_succ]
 abbrev SymmetricFourPanels := @exercise_5_1_1_c
 
@@ -82,7 +83,7 @@ def midTags (p : ℕ → ℝ) (i : ℕ) := mid (p i) (p (i+1))
 def midSum (f : ℝ → ℝ) (a b : ℝ) := RiemannSum f (grid a b 4) (midTags (grid a b 4)) 4
 
 theorem p187_l57 (P : Partition a b n p) : Tags p (midTags p) n := by
-  intro i k; simp only [midTags,mid,mem_Icc]; constructor <;> linarith [P.2.2 i k]
+  intro i k; simp only [midTags,mid,Set.mem_Icc]; constructor <;> linarith [P.2.2 i k]
 abbrev ValidMidpoints := @p187_l57
 
 theorem exercise_5_1_2_a : midSum (fun x => 3*x) 0 2 = 6 ∧
@@ -107,9 +108,9 @@ lemma midBracket {l u : ℝ} (o : a ≤ b) (h : ContinuousOn f (Icc a b)) (F : f
   exact ⟨sub_le_sub t le_rfl,sub_le_sub k le_rfl⟩
 
 theorem p187_l84 :
-    area (fun x => 3*x) 0 2-midSum (fun x => 3*x) 0 2 ∈ Icc (-3/2) (3/2) ∧
-    area (fun x => x^2) 0 1-midSum (fun x => x^2) 0 1 ∈ Icc (-7/64) (9/64) ∧
-    area (fun x => x^2) (-1) 1-midSum (fun x => x^2) (-1) 1 ∈ Icc (-3/8) (5/8) := by
+    area (fun x => 3*x) 0 2-midSum (fun x => 3*x) 0 2 ∈ Set.Icc (-3/2) (3/2) ∧
+    area (fun x => x^2) 0 1-midSum (fun x => x^2) 0 1 ∈ Set.Icc (-7/64) (9/64) ∧
+    area (fun x => x^2) (-1) 1-midSum (fun x => x^2) (-1) 1 ∈ Set.Icc (-3/8) (5/8) := by
   have A := midBracket (by norm_num) (by fun_prop) exercise_5_1_1_a
   have B := midBracket (by norm_num) (by fun_prop) exercise_5_1_1_b
   have C := midBracket (by norm_num) (by fun_prop) exercise_5_1_1_c

@@ -20,7 +20,7 @@ theorem exercise_11_3_1_a (h : a < b) :
     simp only [mem_preimage,mem_Ioo,E,show a < x^2 by nlinarith [sq_nonneg x],true_and]
   · ext x
     have L : a < x^2 ↔ x < -√a ∨ √a < x := by
-      rw [← sq_abs x,← sqrt_lt l (abs_nonneg _),abs_eq_max_neg_self,lt_max_iff]
+      rw [← sq_abs x,← sqrt_lt l (abs_nonneg _),abs_eq_max_neg,lt_max_iff]
       constructor <;> rintro (h|h) <;> first | left; linarith | right; linarith
     simp only [mem_preimage,mem_Ioo,mem_union,L,E]
     have := sqrt_nonneg a

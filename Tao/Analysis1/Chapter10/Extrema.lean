@@ -35,12 +35,14 @@ private theorem localTest (P : ℝ → Prop) :
 
 theorem definition_10_2_1_max_iff : LocalMaximum X f x ↔
     ∃ d : ℝ, 0 < d ∧ Maximizes (X ∩ Ioo (x-d) (x+d)) f x := by
+  change (x ∈ X ∧ ∀ᶠ y in 𝓝[X] x, f y ≤ f x) ↔ _
   simpa only [Maximizes,definition_9_6_5_max,isMaxOn_iff] using
     (localTest (X := X) (x := x) (fun y => f y ≤ f x))
 abbrev MaximumWindow := @definition_10_2_1_max_iff
 
 theorem definition_10_2_1_min_iff : LocalMinimum X f x ↔
     ∃ d : ℝ, 0 < d ∧ Minimizes (X ∩ Ioo (x-d) (x+d)) f x := by
+  change (x ∈ X ∧ ∀ᶠ y in 𝓝[X] x, f x ≤ f y) ↔ _
   simpa only [Minimizes,definition_9_6_5_min,isMinOn_iff] using
     (localTest (X := X) (x := x) (fun y => f x ≤ f y))
 abbrev MinimumWindow := @definition_10_2_1_min_iff
@@ -79,6 +81,7 @@ theorem example_10_2_4 :
     norm_num at k <;> linarith
   · have k (y : ℝ) (m : y ∈ Z ∩ Ioo ((n:ℝ)-1) (n+1)) : y = n := by
       obtain ⟨⟨j,rfl⟩,l,u⟩ := m
+      dsimp only at l u
       have a : n-1 < j := by exact_mod_cast l
       have b : j < n+1 := by exact_mod_cast u
       rw [show j = n by omega]
@@ -102,7 +105,7 @@ theorem proposition_10_2_6 (_ab : a < b) (m : x ∈ Ioo a b)
     (fun k => (k.2.isLocalMin n).hasDerivAt_eq_zero d)
 abbrev InteriorStationarity := @proposition_10_2_6
 abbrev exercise_10_2_1 := @proposition_10_2_6
-abbrev StationarityProof := exercise_10_2_1
+abbrev StationarityProof := @exercise_10_2_1
 
 theorem closedCluster (p : a < b) (m : x ∈ Icc a b) : Cluster (Icc a b) x :=
   lemma_9_1_21_finite a b p _ Ioo_subset_Icc_self (Subset.rfl) x m

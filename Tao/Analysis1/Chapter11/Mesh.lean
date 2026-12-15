@@ -20,7 +20,10 @@ theorem Box.cases (i : Box I) : I.Subsingleton ∨ ∃ a b, a < b ∧ Edges I a 
   · exact .inl subsingleton_empty
   have e := exercise_11_1_1_hint i n
   rcases e.1.eq_or_lt with h|h
-  · left; apply Set.Subsingleton.mono e.2.2; rw [h,Icc_self]; exact subsingleton_singleton
+  · left
+    apply Set.Subsingleton.anti _ e.2.2
+    rw [h,Icc_self]
+    exact subsingleton_singleton
   exact .inr ⟨_,_,h,e⟩
 
 theorem p303_l08 (n : ℕ) (h : Edges I a b) (k : 0 < d) (v : b-a = (n+1:ℝ)*d) :
@@ -43,7 +46,7 @@ theorem p303_l08 (n : ℕ) (h : Edges I a b) (k : 0 < d) (v : b-a = (n+1:ℝ)*d)
     have u : L ∪ R = I := by ext; simp [L,R]; grind
     have m : L ∉ Q := by
       intro j
-      obtain ⟨x,xh⟩ := (Ioo_nonempty (show a < a+d by linarith)).mono l.2.1
+      obtain ⟨x,xh⟩ := (nonempty_Ioo.mpr (show a < a+d by linarith)).mono l.2.1
       exact disjoint_left.mp z xh (q.sub L j xh)
     refine ⟨insert L Q,by simpa using (Part.one l.box).union q h.box u z,
       by rw [Finset.card_insert_of_notMem m,c],?_⟩
@@ -99,7 +102,7 @@ abbrev OrdinaryMeshWeightedError := @exercise_11_8_4_hint
 
 theorem uniformBound (i : Box I) (h : CommonRadius I f) : Bound I f := by
   have c : Confined I := (definition_9_1_22_iff I).mpr
-    (isBounded_Icc.subset i.bounds)
+    ((Metric.isBounded_Icc _ _).subset i.bounds)
   obtain ⟨M,_,m⟩ := exercise_9_9_5 h (Subset.rfl : I ⊆ I) c
   exact ⟨M,fun x k => abs_le.mpr (m (mem_image_of_mem _ k))⟩
 

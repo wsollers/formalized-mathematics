@@ -18,7 +18,7 @@ theorem hint_8_1_18 (hn : 1 ≤ n) :
   have t (x : ℝ) : x*zoom damping n x ≤ (1/(n:ℝ))*zoom damping n (1/n) := by
     rw [v,mul_comm (n:ℝ) (exp 1),← div_div,le_div_iff₀ (by positivity)]
     unfold zoom damping
-    convert envelope (n*x) using 1 <;> ring
+    convert envelope (n*x) using 1 <;> first | rfl | ring
   exact ⟨fun _ _ => t _,(peak (show 1/(n:ℝ) ∈ Ici (0:ℝ) from
     show 0 ≤ 1/(n:ℝ) by positivity) fun x hx => by
       rw [abs_of_nonneg (mul_nonneg hx (exp_pos _).le)]; exact t x).trans v⟩
@@ -28,19 +28,19 @@ theorem exercise_8_1_18 : UniformLimit (fun n x => x*zoom damping n x) (fun _ =>
   apply majorize (exercise_3_1_4 (1/exp 1))
   filter_upwards [eventually_ge_atTop 1] with n p x hx
   rw [sub_zero,abs_of_nonneg (mul_nonneg hx (exp_pos _).le)]
-  have t := (hint_8_1_18 p).1 hx
+  have t := isMaxOn_iff.mp (hint_8_1_18 p).1 x hx
   simp only [zoom,damping,mul_one_div,div_self (show (n:ℝ) ≠ 0 by positivity),exp_neg] at t ⊢
-  convert t using 1 <;> ring
+  convert t using 1 <;> first | rfl | ring
 abbrev UniformDampedIdentity := @exercise_8_1_18
 
 lemma pulseBound (x : ℝ) (hx : 0 ≤ x) : pulse x ≤ 4/exp 2 := by
   have t := envelope (x/2)
-  have h := pow_le_pow_left₀ (mul_nonneg (half_nonneg hx) (exp_pos _).le) t 2
+  have h := pow_le_pow_left₀ (mul_nonneg (div_nonneg hx (by norm_num)) (exp_pos _).le) t 2
   rw [mul_pow,div_pow 1 (exp 1),← exp_nat_mul,← exp_nat_mul,
     show ((2:ℕ):ℝ)*(-(x/2)) = -x by push_cast; ring,
     show ((2:ℕ):ℝ)*1 = 2 by norm_num] at h
   unfold pulse
-  convert mul_le_mul_of_nonneg_left h (by norm_num : (0:ℝ) ≤ 4) using 1 <;> ring
+  convert mul_le_mul_of_nonneg_left h (by norm_num : (0:ℝ) ≤ 4) using 1 <;> first | rfl | ring
 
 theorem exercise_8_1_19 : UniformLimit (fun n x => x^2*zoom damping n x) (fun _ => 0) (Ici 0) := by
   apply majorize (exercise_3_1_4 (4/exp 2))
@@ -58,7 +58,7 @@ abbrev UniformDampedSquare := @exercise_8_1_19
 lemma pulseFalls : AntitoneOn pulse (Ici 2) := by
   have d (x : ℝ) : HasDerivAt pulse (x*(2-x)*exp (-x)) x := by
     convert (hasDerivAt_pow 2 x).mul (hasDerivAt_id' x).neg.exp using 1
-    norm_num; ring
+    all_goals first | rfl | (norm_num; ring)
   apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici _) (by unfold pulse; fun_prop)
     (fun x _ => (d x).hasDerivWithinAt)
   rw [interior_Ici]
@@ -104,7 +104,7 @@ abbrev UniformAdditionOfLimits := @exercise_8_1_21
 theorem exercise_8_1_22 : UniformLimit (fun n x => x+1/(n:ℝ)) id univ ∧
     ¬ UniformLimit (fun n x => (x+1/(n:ℝ))^2) (fun x => x^2) univ := by
   refine ⟨majorize example_3_1_6_a (Eventually.of_forall fun n x _ => by
-    simp [abs_of_nonneg (Nat.cast_nonneg n)]),moving one_pos (fun n => n) fun n p => ⟨mem_univ _,?_⟩⟩
+    simp [abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]),moving one_pos (fun n => n) fun n p => ⟨mem_univ _,?_⟩⟩
   apply le_trans _ (le_abs_self _)
   have h : (n:ℝ)*(1/n) = 1 := by field_simp
   nlinarith [sq_nonneg (1/(n:ℝ))]

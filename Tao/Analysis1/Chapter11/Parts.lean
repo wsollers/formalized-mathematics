@@ -26,17 +26,17 @@ theorem proposition_11_10_1 (l : a ≤ b) (p : Antiderivative (Icc a b) f F)
   rw [← e,add_sub_cancel_left]; exact r
 abbrev IntegrationByParts := @proposition_11_10_1
 abbrev exercise_11_10_1 := @proposition_11_10_1
-abbrev IntegrateProductRule := exercise_11_10_1
+abbrev IntegrateProductRule := @exercise_11_10_1
 
 theorem RI.dropBoth (h : RI (Icc a b) f t) : RI (Ioo a b) f t := by
   rcases lt_or_ge a b with d|d
   · have p := h.restrict boxOO Ioo_subset_Icc_self
     have k := p.join (remark_11_3_8 (subsingleton_singleton (a := b)) f) boxOC (positiveId _)
-      (show Ioo a b ∪ {b} = Ioc a b by ext; simp; grind) (by rw [disjoint_left]; simp)
+      (show Ioo a b ∪ {b} = Ioc a b by ext; simp; grind) (by rw [disjoint_left]; simp <;> grind)
     rw [(RI.dropLeft h).unique k,add_zero]; exact p
-  rw [Ioo_eq_empty d]
+  rw [Ioo_eq_empty d.not_gt]
   have k := RI.dropLeft h
-  rw [Ioc_eq_empty d] at k; exact k
+  rw [Ioc_eq_empty d.not_gt] at k; exact k
 
 theorem p318_l42 (d : Antiderivative (Icc a b) D α) (h : RI (Icc a b) D u)
     (j : Box J) (s : J ⊆ Icc a b) : RI J D (inc α J) := by
@@ -46,7 +46,7 @@ theorem p318_l42 (d : Antiderivative (Icc a b) D α) (h : RI (Icc a b) D u)
   rcases e.1.eq_or_lt with u|u
   · have t := e.2.2
     rw [u,Icc_self] at t
-    rw [e.value,u,sub_self]; exact remark_11_3_8 (subsingleton_singleton.mono t) _
+    rw [e.value,u,sub_self]; exact remark_11_3_8 (subsingleton_singleton.anti t) _
   have l := hullInside j n s
   have k := h.restrict boxCC l
   have r : RI (Icc (sInf J) (sSup J)) D (α (sSup J) - α (sInf J)) := by
@@ -80,7 +80,7 @@ theorem positiveCC (m : MonotoneOn α (Icc a b)) : PositiveOn α (Icc a b) := by
   rcases J.eq_empty_or_nonempty with rfl|n
   · simp
   have v := hullInside j n s
-  have e := csInf_le_csSup j.lo j.hi n
+  have e := csInf_le_csSup n j.lo j.hi
   exact sub_nonneg.mpr (m (v (left_mem_Icc.mpr e)) (v (right_mem_Icc.mpr e)) e)
 
 theorem theorem_11_10_2 (m : MonotoneOn α (Icc a b)) (d : Antiderivative (Icc a b) D α)

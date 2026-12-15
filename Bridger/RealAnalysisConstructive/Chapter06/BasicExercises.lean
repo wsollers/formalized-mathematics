@@ -18,8 +18,8 @@ theorem exercise_6_1_2_hint_corrected (p : 0 < a) (q : 0 < d) (r : 0 < e) :
     (lt_min (sqrt_pos.mpr q) (show 0 < 1/(12*e) by positivity)))
   obtain ⟨A,D,E⟩ := (show t < √a ∧ t < √d ∧ t < 1/(12*e) by simpa using u)
   rw [lt_div_iff₀ (by positivity)] at E
-  have H := (lt_sqrt h.le p.le).mp A
-  have K := (lt_sqrt h.le q.le).mp D
+  have H := (lt_sqrt h.le).mp A
+  have K := (lt_sqrt h.le).mp D
   refine ⟨t^2,⟨by positivity,H.le⟩,(t/2)^2,⟨by positivity,by nlinarith⟩,
     by nlinarith,abs_lt.mpr ⟨by nlinarith,by nlinarith⟩,?_⟩
   rw [p204_l45 (by positivity) (by positivity) (by nlinarith),sqrt_sq h.le,
@@ -65,17 +65,17 @@ theorem exercise_6_1_6_hint_corrected (v : UC c univ) (w : UC s univ)
     (l : Tendsto (fun t => s t/t) (𝓝[≠] 0) (𝓝 1)) :
     Tendsto (fun t => (c t-1)/t) (𝓝[≠] 0) (𝓝 0) := by
   have C : Tendsto c (𝓝[≠] 0) (𝓝 1) := by
-    simpa [z] using ((uniformContinuousOn_univ.mp (p156_l04.mp v)).continuous.continuousAt
-      (x := 0)).continuousWithinAt (s := {0}ᶜ)
+    simpa [z] using (((uniformContinuousOn_univ.mp (p156_l04.mp v)).continuous.continuousAt
+      (x := 0)).continuousWithinAt (s := {0}ᶜ)).tendsto
   have A : Tendsto s (𝓝[≠] 0) (𝓝 0) := by
     simpa [(exercise_6_1_6_ac h z).1] using
-      ((uniformContinuousOn_univ.mp (p156_l04.mp w)).continuous.continuousAt
-        (x := 0)).continuousWithinAt (s := {0}ᶜ)
+      (((uniformContinuousOn_univ.mp (p156_l04.mp w)).continuous.continuousAt
+        (x := 0)).continuousWithinAt (s := {0}ᶜ)).tendsto
   have B := C.add_const 1
   have m := ((l.mul A).neg.div B (by norm_num))
   norm_num at m
   apply m.congr'
-  filter_upwards [B.eventually_ne (by norm_num),self_mem_nhdsWithin] with t r n
+  filter_upwards [B.eventually_ne (by norm_num : (1:ℝ)+1 ≠ 0),self_mem_nhdsWithin] with t r n
   change t ≠ 0 at n
   change c t+1 ≠ 0 at r
   dsimp; field_simp; nlinarith [h t]
@@ -129,7 +129,7 @@ theorem exercise_6_1_8 (u : UD f g (Icc a b)) (h : (∀ x ∈ Icc a b, 0 ≤ f x
   obtain ⟨d,q,r⟩ := u e p
   refine ⟨d,q,fun x i y j n t => ?_⟩
   rw [show dq (fun x => |f x|) x y- -g x = -(dq f x y-g x) by
-    unfold dq definition_6_1_1; rw [abs_of_nonpos (h y j),abs_of_nonpos (h x i)]; ring,abs_neg]
+    unfold dq definition_6_1_1; dsimp only; rw [abs_of_nonpos (h y j),abs_of_nonpos (h x i)]; ring,abs_neg]
   exact r x i y j n t
 
 theorem exercise_6_1_9_hint (h : DenseIn S T) (u : UC f T) (v : UC g T)

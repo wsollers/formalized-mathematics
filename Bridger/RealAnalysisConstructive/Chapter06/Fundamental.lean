@@ -70,7 +70,7 @@ theorem corollary_6_3_3 (s : OrdConnected S) (u : UD f F S) (h : ∀ t ∈ S, F 
     (i : x ∈ S) (j : y ∈ S) : f x = f y := by
   by_cases n : y = x
   · rw [n]
-  have k := p215_l20 (A := 0) (B := 0) s u i j n (by simp [h])
+  have k := p215_l20 (A := 0) (B := 0) s u i j n (fun t it => by simp [h t it])
   have z : (f y-f x)/(y-x) = 0 := le_antisymm k.2 k.1
   exact (sub_eq_zero.mp ((div_eq_zero_iff.mp z).resolve_right (sub_ne_zero.mpr n))).symm
 

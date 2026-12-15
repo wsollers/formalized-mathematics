@@ -16,6 +16,8 @@ abbrev threshold (x : ℝ) : ℝ := if x < 1 then 0 else if x = 1 then 1/2 else 
 abbrev origin (x : ℝ) : ℝ := if x = 0 then 1 else 0
 abbrev angular (x : ℝ) := π/2*Real.sign x
 
+private theorem evaluation_eq (F : Family) (x : ℝ) : p239_l35 F x = fun n => F n x := rfl
+
 lemma dilate (h : 0 < a) : Tendsto (fun n : ℕ => (n:ℝ)*a) atTop atTop :=
   (tendsto_mul_const_atTop_of_pos h).mpr tendsto_natCast_atTop_atTop
 
@@ -44,19 +46,19 @@ abbrev FirstFractionSandwich := @hint_8_1_1
 theorem exercise_8_1_1 : Pointwise (fun n x => x/(x+n)) (fun _ => 0) (Ici 0) := by
   intro x hx
   exact smallError (exercise_3_1_4 x) ((eventually_ge_atTop 1).mono fun n hn => by
-    simp only [p239_l35,sub_zero,abs_of_nonneg (hint_8_1_1 hn hx).1]
+    simp only [evaluation_eq,sub_zero,abs_of_nonneg (hint_8_1_1 hn hx).1]
     exact (hint_8_1_1 hn hx).2)
 abbrev FirstFractionLimit := @exercise_8_1_1
 
 theorem exercise_8_1_2 : Pointwise (zoom bell) (fun _ => 0) univ := by
   intro x _
   by_cases h : x = 0
-  · simp [h,p239_l35,zoom,bell,Lim]
+  · simp [h,evaluation_eq,zoom,bell,Lim]
   apply smallError (exercise_3_1_4 (1/|x|))
   filter_upwards [eventually_ge_atTop 1] with n hn
   have p := abs_pos.mpr h
-  simp only [p239_l35,zoom,bell,sub_zero,abs_div,abs_of_pos (show 0 < 1+((n:ℝ)*x)^2 by positivity),
-    abs_mul,abs_of_nonneg (Nat.cast_nonneg _)]
+  simp only [evaluation_eq,zoom,bell,sub_zero,abs_div,abs_of_pos (show 0 < 1+((n:ℝ)*x)^2 by positivity),
+    abs_mul,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
   field_simp
   nlinarith [sq_abs x,congrArg (fun t : ℝ => (n:ℝ)^2*t) (sq_abs x)]
 abbrev BellPointwiseDecay := @exercise_8_1_2
@@ -81,8 +83,8 @@ lemma ratioTop : Tendsto ratio atTop (𝓝 1) := by
 
 theorem exercise_8_1_3 : Pointwise (zoom ratio) jump (Ici 0) := by
   intro x hx
-  rcases eq_or_lt_of_le hx with h|h
-  · subst x; simp [jump,p239_l35,zoom,ratio,Lim]
+  rcases eq_or_lt_of_le (mem_Ici.mp hx) with h|h
+  · subst x; simp [jump,evaluation_eq,zoom,ratio,Lim]
   rw [show jump x = 1 by simp [jump,h.ne']]
   exact ratioTop.comp (dilate h)
 abbrev RatioJumpLimit := @exercise_8_1_3
@@ -91,8 +93,8 @@ theorem exercise_8_1_4 : Pointwise (fun n x => ratio (x^n)) threshold (Ici 0) :=
   intro x hx
   rcases lt_trichotomy x 1 with h|h|h
   · have q := tendsto_pow_atTop_nhds_zero_of_lt_one hx h
-    simpa [threshold,h,p239_l35,ratio,Lim] using q.div (q.const_add 1) (by norm_num)
-  · subst x; norm_num [threshold,p239_l35,ratio,Lim]
+    simpa [threshold,h,evaluation_eq,ratio,Lim,Pi.div_def] using q.div (q.const_add 1) (by norm_num)
+  · subst x; norm_num [threshold,evaluation_eq,ratio,Lim]
   rw [show threshold x = 1 by simp [threshold,h.not_gt,h.ne']]
   exact ratioTop.comp (tendsto_pow_atTop_atTop_of_one_lt h)
 abbrev PowerFractionThreshold := @exercise_8_1_4
@@ -106,8 +108,8 @@ abbrev RippleTailBound := @hint_8_1_5
 
 theorem exercise_8_1_5 : Pointwise (zoom ripple) (fun _ => 0) (Ici 0) := by
   intro x hx
-  rcases eq_or_lt_of_le hx with h|h
-  · subst x; simp [p239_l35,zoom,ripple,Lim]
+  rcases eq_or_lt_of_le (mem_Ici.mp hx) with h|h
+  · subst x; simp [evaluation_eq,zoom,ripple,Lim]
   apply smallError (exercise_3_1_4 (1/x))
   filter_upwards [eventually_ge_atTop 1] with n p
   rw [sub_zero,show 1/x/(n:ℝ) = 1/(n*x) by ring]
@@ -120,7 +122,7 @@ theorem exercise_8_1_6 : Pointwise (zoom arctan) angular univ := by
   · rw [angular,Real.sign_of_neg h,mul_neg_one]
     exact (tendsto_arctan_atBot.mono_right nhdsWithin_le_nhds).comp
       ((tendsto_mul_const_atBot_of_neg h).mpr tendsto_natCast_atTop_atTop)
-  · subst x; simp [angular,p239_l35,zoom,Lim]
+  · subst x; simp [angular,evaluation_eq,zoom,Lim]
   rw [angular,Real.sign_of_pos h,mul_one]
   exact (tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds).comp (dilate h)
 abbrev ArctangentSignLimit := @exercise_8_1_6
@@ -131,15 +133,15 @@ abbrev ExponentialBaseRange := @hint_8_1_7
 
 theorem exercise_8_1_7 : Pointwise (zoom damping) origin (Ici 0) := by
   intro x hx
-  rcases eq_or_lt_of_le hx with h|h
-  · subst x; simp [origin,p239_l35,zoom,damping,Lim]
+  rcases eq_or_lt_of_le (mem_Ici.mp hx) with h|h
+  · subst x; simp [origin,evaluation_eq,zoom,damping,Lim]
   rw [origin,if_neg h.ne']
   exact tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp (dilate h))
 abbrev ExponentialOriginLimit := @exercise_8_1_7
 
 theorem exercise_8_1_8 : Pointwise (fun n x => x*zoom damping n x) (fun _ => 0) (Ici 0) := by
   intro x hx
-  by_cases e : x = 0 <;> simpa [origin,p239_l35,e] using (exercise_8_1_7 x hx).const_mul x
+  by_cases e : x = 0 <;> simpa [origin,evaluation_eq,e] using (exercise_8_1_7 x hx).const_mul x
 abbrev DampedIdentityLimit := @exercise_8_1_8
 
 theorem hint_8_1_9 (n : ℕ) (x : ℝ) :
@@ -157,8 +159,8 @@ abbrev DampedSquareLimit := @exercise_8_1_9_a
 abbrev pulse (x : ℝ) := x^2*exp (-x)
 theorem exercise_8_1_9_b : Pointwise (zoom pulse) (fun _ => 0) (Ici 0) := by
   intro x hx
-  rcases eq_or_lt_of_le hx with h|h
-  · subst x; simp [zoom,pulse,p239_l35,Lim]
+  rcases eq_or_lt_of_le (mem_Ici.mp hx) with h|h
+  · subst x; simp [zoom,pulse,evaluation_eq,Lim]
   exact (tendsto_pow_mul_exp_neg_atTop_nhds_zero 2).comp (dilate h)
 abbrev MovingPulseLimit := @exercise_8_1_9_b
 
@@ -191,7 +193,7 @@ theorem exercise_8_1_11 (h : 0 < a) :
     ¬ UniformLimit (fun n x => x/(x+n)) (fun _ => 0) (Ici 0) := by
   refine ⟨majorize (exercise_3_1_4 a) ((eventually_ge_atTop 1).mono fun n p x hx => by
     rw [sub_zero]; exact (hint_8_1_11 p hx).1),moving (show (0:ℝ) < 1/2 by norm_num)
-      (fun n => n) fun n p => ⟨Nat.cast_nonneg _,?_⟩⟩
+      (fun n => n) fun n p => ⟨mem_Ici.mpr (Nat.cast_nonneg n),?_⟩⟩
   norm_num [(hint_8_1_11 p (left_mem_Icc.mpr h.le)).2]
 abbrev FractionUniformOnSegments := @exercise_8_1_11
 

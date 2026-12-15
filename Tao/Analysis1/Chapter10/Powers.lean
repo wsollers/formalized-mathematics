@@ -67,7 +67,7 @@ theorem exercise_10_4_2_b_counterexample :
     ¬HasValue (Ioi 0) (fun t => (t^((1:ℚ):ℝ)-1)/(t-1)) 1 ((1:ℚ):ℝ) := by
   intro h
   obtain ⟨d,p,k⟩ := (p238_l35 h.1).mp h (1/2) (by norm_num)
-  have n := k 1 one_pos (by simpa using p)
+  have n := k 1 (show (0:ℝ) < 1 from one_pos) (by simpa using p)
   norm_num at n
 abbrev UnpuncturedRationalObstruction := exercise_10_4_2_b_counterexample
 
@@ -122,7 +122,7 @@ theorem exercise_10_4_3_b (α : ℝ) :
   have k : Tendsto (fun y => y/t) (𝓝[Ioi 0 \ {t}] t) (𝓝[Ioi 0 \ {1}] 1) := by
     apply tendsto_nhdsWithin_iff.mpr
     constructor
-    · simpa [div_self p.ne'] using
+    · simpa [Pi.div_def, div_self p.ne'] using
         ((show Tendsto (fun y => y) (𝓝[Ioi 0 \ {t}] t) (𝓝 t) from continuousWithinAt_id.tendsto).div
           (tendsto_const_nhds (x := t)) p.ne')
     · filter_upwards [eventually_mem_nhdsWithin] with y m

@@ -116,7 +116,7 @@ theorem hint_5_6_13 (p : ContinuousOn f (Icc 0 1)) (h : Twice f) :
   obtain ⟨a,ha,b,hb,l,u,v,U⟩ := h _ (mem_image_of_mem _ hw)
   obtain ⟨c,L,R⟩ := exists_between l
   have hc : c ∈ Icc (0:ℝ) 1 := ⟨ha.1.trans L.le,R.le.trans hb.2⟩
-  have C : f c < f w := (H c hc).lt_of_ne fun e => by rcases U c hc e with rfl|rfl <;> grind
+  have C : f c < f w := (H hc).lt_of_ne fun e => by rcases U c hc e with rfl|rfl <;> grind
   have midPair (y : ℝ) (s : f c < y) (t : y < f w) :
       ∃ i ∈ Ioo a c, ∃ j ∈ Ioo c b, f i = y ∧ f j = y := by
     obtain ⟨i,hi,e⟩ := intermediate_value_Ioo' L.le (p.mono (Icc_subset_Icc ha.1 hc.2)) ⟨s,by linarith⟩
@@ -124,7 +124,7 @@ theorem hint_5_6_13 (p : ContinuousOn f (Icc 0 1)) (h : Twice f) :
     exact ⟨i,hi,j,hj,e,d⟩
   have A : a = 0 := by
     by_contra n
-    have t : f 0 < f w := (H 0 (by norm_num)).lt_of_ne fun e => by
+    have t : f 0 < f w := (isMaxOn_iff.mp H 0 (by norm_num)).lt_of_ne fun e => by
       rcases U 0 (by norm_num) e with k|k <;> grind
     obtain ⟨y,k,m⟩ := exists_between (max_lt t C)
     obtain ⟨i,hi,j,hj,e,d⟩ := midPair y (max_lt_iff.mp k).2 m
@@ -134,7 +134,7 @@ theorem hint_5_6_13 (p : ContinuousOn f (Icc 0 1)) (h : Twice f) :
       ⟨hc.1.trans hj.1.le,hj.2.le.trans hb.2⟩ (hx.2.trans hi.1) (hi.2.trans hj.1) (q.trans e.symm) (e.trans d.symm)
   have B : b = 1 := by
     by_contra n
-    have t : f 1 < f w := (H 1 (by norm_num)).lt_of_ne fun e => by
+    have t : f 1 < f w := (isMaxOn_iff.mp H 1 (by norm_num)).lt_of_ne fun e => by
       rcases U 1 (by norm_num) e with k|k <;> grind
     obtain ⟨y,k,m⟩ := exists_between (max_lt t C)
     obtain ⟨i,hi,j,hj,e,d⟩ := midPair y (max_lt_iff.mp k).2 m
@@ -143,7 +143,7 @@ theorem hint_5_6_13 (p : ContinuousOn f (Icc 0 1)) (h : Twice f) :
     exact noTriple h ⟨ha.1.trans hi.1.le,hi.2.le.trans hc.2⟩ ⟨hc.1.trans hj.1.le,hj.2.le.trans hb.2⟩
       ⟨hb.1.trans hx.1.le,hx.2.le⟩ (hi.2.trans hj.1) (hj.2.trans hx.1) (e.trans d.symm) (d.trans q.symm)
   subst a b
-  exact ⟨fun x hx => (H x hx).trans_eq u.symm,fun x hx => (H x hx).trans_eq v.symm⟩
+  exact ⟨fun x hx => (H hx).trans_eq u.symm,fun x hx => (H hx).trans_eq v.symm⟩
 theorem exercise_5_6_13 (h : Twice f) : ¬ ContinuousOn f (Icc 0 1) := by
   intro p
   have n : Twice (-f) := by
@@ -151,7 +151,7 @@ theorem exercise_5_6_13 (h : Twice f) : ¬ ContinuousOn f (Icc 0 1) := by
     obtain ⟨a,ha,b,hb,l,e,d,t⟩ := h _ (mem_image_of_mem _ hx)
     exact ⟨a,ha,b,hb,l,congrArg Neg.neg e,congrArg Neg.neg d,fun z hz q => t z hz (neg_inj.mp q)⟩
   have E (x : ℝ) (hx : x ∈ Icc 0 1) : f x = f 0 :=
-    le_antisymm ((hint_5_6_13 p h).1 x hx) (neg_le_neg_iff.mp ((hint_5_6_13 p.neg n).1 x hx))
+    le_antisymm ((hint_5_6_13 p h).1 hx) (neg_le_neg_iff.mp ((hint_5_6_13 p.neg n).1 hx))
   exact noTriple h (by norm_num : (0:ℝ) ∈ Icc 0 1) (by norm_num : (1/2:ℝ) ∈ Icc 0 1)
     (by norm_num : (1:ℝ) ∈ Icc 0 1) (by norm_num) (by norm_num) (E _ (by norm_num)).symm
     ((E _ (by norm_num)).trans (E _ (by norm_num)).symm)

@@ -11,7 +11,7 @@ variable {m n k : ℕ}
 -- 435:20-24 definition SetDistance | Infimum of the pairwise distances; use on nonempty sets.
 def p435_l20 (E F : Set (Point m)) := sInf (Set.image2 dist E F)
 
-private lemma escapingClosed (i : Fin m) (u : ℕ → ℝ) (hu : ∀ n, (n : ℝ) ≤ u n) :
+private lemma escapingClosed (i : Fin m) (u : ℕ → ℝ) (hu : ∀ n : ℕ, (n : ℝ) ≤ u n) :
     IsClosed (range fun n => EuclideanSpace.single i (u n)) := by
   refine isClosed_range_of_not_tendsto fun x φ hφ hx => ?_
   have t : Tendsto (u ∘ φ) atTop atTop :=
@@ -28,8 +28,7 @@ theorem exercise_7_1_1 (m : ℕ) [NeZero m] : ∃ E F : Set (Point m),
   let x (n : ℕ) := EuclideanSpace.single i (n : ℝ)
   let y (n : ℕ) := EuclideanSpace.single i (u n)
   refine ⟨range x,range y,range_nonempty _,range_nonempty _,
-    escapingClosed i _ (fun _ => le_rfl),escapingClosed i u (fun n => le_add_of_nonneg_right
-      (by positivity)), ?_, ?_⟩
+    escapingClosed i (fun n : ℕ => (n:ℝ)) (fun _ => le_rfl),escapingClosed i u (fun n => le_add_of_nonneg_right (by positivity : 0 ≤ 1/(n+2:ℝ))), ?_, ?_⟩
   · rw [Set.disjoint_left]
     rintro _ ⟨j,rfl⟩ ⟨n,h⟩
     have e : u n = (j : ℝ) := by
@@ -57,7 +56,7 @@ theorem exercise_7_1_1 (m : ℕ) [NeZero m] : ∃ E F : Set (Point m),
   apply (csInf_le ⟨0,lo⟩ (mem n)).not_gt
   rw [dist_comm]
   have H : dist (y n) (x n) = 1 / (n + 2 : ℝ) := by
-    simp [x,y,u,PiLp.dist_single_same, Real.dist_eq, abs_of_pos (show 0 < 1 / (n + 2 : ℝ) by positivity)]
+    simp [x,y,u,PiLp.dist_single_same, Real.dist_eq, abs_of_pos (show 0 < 1 / (n + 2 : ℝ) by positivity)] <;> positivity
   rw [H]
   exact lt_of_le_of_lt (one_div_le_one_div_of_le (by positivity) (by linarith)) hn
 
@@ -90,9 +89,9 @@ private lemma chooseFlat {X : Type} [AddCommGroup X] [Module ℝ X] [FiniteDimen
 private lemma fourDistances (a b u v : Point k) (d : ℝ)
     (h : dist (a+u) (b+v) = d) (i : dist (a+u) (b+ -v) = d)
     (j : dist (a+ -u) (b+v) = d) (l : dist (a+ -u) (b+ -v) = d) :
-    ⟪u,v⟫_ℝ = 0 := by
+    ⟪u,v⟫ = 0 := by
   have H (x y : Point k) (e : dist (a+x) (b+y) = d) :
-      ‖a+x‖^2 - 2 * (⟪a,b⟫_ℝ + ⟪a,y⟫_ℝ + (⟪x,b⟫_ℝ + ⟪x,y⟫_ℝ)) + ‖b+y‖^2 = d^2 := by
+      ‖a+x‖^2 - 2 * (⟪a,b⟫ + ⟪a,y⟫ + (⟪x,b⟫ + ⟪x,y⟫)) + ‖b+y‖^2 = d^2 := by
     rw [← e,dist_eq_norm,norm_sub_sq_real,inner_add_left,inner_add_right,inner_add_right]
   have p := H _ _ h
   have q := H _ _ i
@@ -121,7 +120,7 @@ theorem exercise_7_1_4_b (m n k : ℕ) {r s : ℝ} (hr : 0 < r) (hs : 0 < s) :
         (Q v T S) (Q (-v) (W.neg_mem T) (by rwa [norm_neg]))
       simp only [u,v,real_inner_smul_left,real_inner_smul_right,real_inner_self_eq_norm_sq] at Z
       have hn := norm_pos_iff.mpr h
-      exact (ne_of_gt (by positivity : 0 < r * ‖z‖⁻¹ * (s * ‖z‖⁻¹ * ‖z‖^2))) Z
+      exact (ne_of_gt (by positivity : 0 < s * ‖z‖⁻¹ * (r * ‖z‖⁻¹ * ‖z‖^2))) Z
     have B := Submodule.finrank_add_finrank_le_of_disjoint dis
     rw [hV,hW,finrank_euclideanSpace_fin] at B
     omega
@@ -133,7 +132,7 @@ theorem exercise_7_1_4_b (m n k : ℕ) {r s : ℝ} (hr : 0 < r) (hs : 0 < s) :
   obtain ⟨W,hW⟩ := chooseFlat (show n+1 ≤ finrank ℝ Vᗮ by omega)
   refine ⟨V,W.map Vᗮ.subtype,0,0,Real.sqrt (r^2+s^2),hV,by simpa using hW,?_⟩
   rintro u hu R v ⟨w,_,rfl⟩ S
-  have o : ⟪u,Vᗮ.subtype w⟫_ℝ = 0 := Submodule.inner_right_of_mem_orthogonal hu w.property
+  have o : ⟪u,Vᗮ.subtype w⟫ = 0 := Submodule.inner_right_of_mem_orthogonal hu w.property
   rw [zero_add,zero_add,dist_eq_norm,← R,← S]
   have e := norm_sub_sq_real u (Vᗮ.subtype w)
   rw [o,mul_zero,sub_zero] at e

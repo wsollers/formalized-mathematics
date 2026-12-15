@@ -44,7 +44,7 @@ theorem example_5_4_24 : Function.Even (fun t : ℝ => sin (t^2)) ∧
     (∀ x : ℝ, |sin (x^2)| ≤ 1) ∧ Tendsto (fun x : ℝ => sin (x^2)/x^2) (𝓝[≠] 0) (𝓝 1) := by
   refine ⟨fun x => by simp, fun x => abs_sin_le_one _,example_5_4_19.comp ?_⟩
   refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using (tendsto_nhdsWithin_of_tendsto_nhds
-    (s := ({0} : Set ℝ)ᶜ) (tendsto_id.pow 2)),?_⟩
+    (s := ({0} : Set ℝ)ᶜ) ((tendsto_id (x := 𝓝 (0:ℝ))).pow 2)),?_⟩
   filter_upwards [self_mem_nhdsWithin] with x hx
   exact pow_ne_zero _ hx
 
@@ -62,7 +62,8 @@ theorem example_5_4_25 : let f := fun x : ℝ => x+arctan (x^3-1)
   intro f
   have u : Tendsto (fun x : ℝ => x^3) atTop atTop := tendsto_pow_atTop (by decide)
   have v : Tendsto (fun x : ℝ => x^3) atBot atBot := by
-    simpa [Function.comp_def] using tendsto_neg_atTop_atBot.comp (u.comp tendsto_neg_atBot_atTop)
+    have h := tendsto_neg_atTop_atBot.comp (u.comp tendsto_neg_atBot_atTop)
+    exact h.congr fun x => by simp [Function.comp_def]; ring
   have p : Tendsto (fun x : ℝ => x^3-1) atTop atTop := by
     simpa only [sub_eq_add_neg] using tendsto_atTop_add_const_right atTop (-1) u
   have q : Tendsto (fun x : ℝ => x^3-1) atBot atBot := by
@@ -90,7 +91,7 @@ theorem p274_l22 {L : Filter ℝ} {f : ℝ → ℝ} {m c : ℝ} (h : definition_
   have t := (k.mul j.1).add_const m
   rw [mul_zero,zero_add] at t
   apply t.congr'
-  filter_upwards [j.2] with x hx; field_simp; ring
+  filter_upwards [j.2] with x hx; field_simp <;> ring
 
 -- 274:37-275:27 claim PolynomialAsymptoteStep | After removing terms above degree n, divide by xⁿ. The same step works for n=0 and at either end of the line.
 theorem p274_l37 {L : Filter ℝ} (e : L = atTop ∨ L = atBot) (n : ℕ) (c : ℕ → ℝ)
@@ -108,7 +109,7 @@ theorem p274_l37 {L : Filter ℝ} (e : L = atTop ∨ L = atBot) (n : ℕ) (c : �
       rw [zero_pow (Nat.sub_pos_of_lt p).ne',mul_zero] at t
       apply t.congr'
       filter_upwards [j.2] with x hx
-      rw [inv_pow,div_eq_iff (pow_ne_zero _ hx),show x^n = x^(n-i)*x^i by
+      rw [inv_pow,eq_div_iff (pow_ne_zero _ hx),show x^n = x^(n-i)*x^i by
         rw [← pow_add,Nat.sub_add_cancel p.le]]
       field_simp
     simpa only [Finset.sum_const_zero] using tendsto_finsetSum (Finset.range n) k
@@ -117,7 +118,7 @@ theorem p274_l37 {L : Filter ℝ} (e : L = atTop ∨ L = atBot) (n : ℕ) (c : �
   apply t.congr'
   filter_upwards [j.2] with x hx
   rw [Finset.sum_range_succ,← Finset.sum_div,inv_pow]
-  field_simp; ring
+  field_simp <;> ring
 
 -- 275:25-28 open claim p275_l28 | The closing polynomial repeats c₁ instead of using the independently recovered intercept c₀.
 -- 275:25-28 counterexample RepeatedLinearCoefficient | The line x has slope one and zero intercept. Subtracting 1+x leaves constant error −1.
@@ -143,19 +144,19 @@ def cuspFactor (x : ℝ) := (x^2+x+2)/x^2*exp (-1/x)
 lemma cuspDerivative (x : ℝ) (hx : x ≠ 0) :
     HasDerivAt (fun x : ℝ => (x+2)*exp (-1/x)) (cuspFactor x) x := by
   have k := hasDerivAt_id' x
-  convert (k.add_const 2).mul (((hasDerivAt_const x (-1:ℝ)).div k hx).exp) using 1
-  unfold cuspFactor; field_simp; ring
+  convert! (k.add_const 2).mul (((hasDerivAt_const x (-1:ℝ)).div k hx).exp) using 1
+  unfold cuspFactor; simp only [Pi.div_apply]; field_simp <;> ring
 
 -- 276:22-277:41 example CuspSignChart | Fig. 5.23 and Table 5.2: the two derivative branches and strict sign.
 theorem example_5_4_27 (hx : x ≠ 0) (e : x ≠ -2) :
-    0 < cuspFactor x ∧ HasDerivAt (fun t : ℝ => |t+2|*exp (-1/t))
+    0 < cuspFactor x ∧ HasDerivAt (fun t : ℝ => |t+2| * exp (-1/t))
       (if x < -2 then -cuspFactor x else cuspFactor x) x := by
   have p : 0 < x^2+x+2 := by nlinarith [sq_nonneg (x+1/2)]
   refine ⟨by unfold cuspFactor; positivity,?_⟩
   split_ifs with k
   · apply (cuspDerivative x hx).neg.congr_of_eventuallyEq
     filter_upwards [gt_mem_nhds k] with t ht
-    simp [abs_of_neg (show t+2 < 0 by linarith)]
+    simp [abs_of_neg (show t+2 < 0 by linarith)] <;> ring
   apply (cuspDerivative x hx).congr_of_eventuallyEq
   filter_upwards [lt_mem_nhds (lt_of_le_of_ne (not_lt.mp k) e.symm)] with t ht
   rw [abs_of_pos (show 0 < t+2 by linarith)]
@@ -181,9 +182,9 @@ theorem table_5_3 (hx : x ≠ 0) :
     (0 < (2-3*x)/x^4*exp (-1/x) ↔ x < 2/3) := by
   have d := hasDerivAt_id' x
   constructor
-  · convert ((((d.pow 2).add d).add_const 2).div (d.pow 2) (pow_ne_zero 2 hx)).mul
+  · convert! ((((d.pow 2).add d).add_const 2).div (d.pow 2) (pow_ne_zero 2 hx)).mul
       (((hasDerivAt_const x (-1:ℝ)).div d hx).exp) using 1
-    norm_num; field_simp; ring
+    norm_num [Pi.div_apply,Pi.add_apply,Pi.pow_apply] <;> field_simp <;> ring
   rw [mul_pos_iff_of_pos_right (exp_pos _),div_pos_iff_of_pos_right (by positivity : 0 < x^4)]
   constructor <;> intro h <;> linarith
 
@@ -198,11 +199,11 @@ theorem example_5_4_28 (ht : 0 ≤ t) (ne : t ≠ 1) :
   have k : 1-t^2 ≠ 0 := by rcases ne.lt_or_gt with h|h <;> nlinarith
   have d := hasDerivAt_id' t
   have dx : HasDerivAt branchX ((1+t^2)/(1-t^2)^2) t := by
-    convert d.div ((d.pow 2).const_sub 1) k using 1; norm_num; ring
+    convert! d.div ((d.pow 2).const_sub 1) k using 1; norm_num <;> ring
   have dy : HasDerivAt branchY ((1-5*t^2+2*t^4)/(1-t^2)^2) t := by
-    convert (d.sub ((d.pow 3).const_mul 2)).div ((d.pow 2).const_sub 1) k using 1
-    norm_num; ring
-  refine ⟨dx,dy,by unfold branchX branchY; field_simp; ring,?_⟩
+    convert! (d.sub ((d.pow 3).const_mul 2)).div ((d.pow 2).const_sub 1) k using 1
+    norm_num <;> ring
+  refine ⟨dx,dy,by unfold branchX branchY; field_simp <;> ring,?_⟩
   rw [dy.deriv,dx.deriv]; field_simp
 
 -- 279:5-24 table RationalTurningPoints | Table 5.4: squared turning times are (5±√17)/4 and the sign is the product of the two factors.
@@ -216,9 +217,9 @@ theorem p280_l04 (x : ℝ) (hx : 0 ≤ x) :
     branchX (-x) = -branchX x ∧ branchY (-x) = -branchY x := by
   have d := hasDerivAt_id' x
   refine ⟨?_,by unfold branchX; ring,by unfold branchY; ring⟩
-  convert (((d.const_mul 5).const_sub 1).add ((d.pow 2).const_mul 2)).div (d.const_add 1)
+  convert! (((d.const_mul 5).const_sub 1).add ((d.pow 2).const_mul 2)).div (d.const_add 1)
     (by positivity) using 1
-  norm_num; ring
+  norm_num <;> ring
 
 -- 279:20-280:6 open claim p279_l20 | Bound the two extreme ordinates numerically, show x→0 and y→∞ at late times and justify the branch limits at the pole.
 

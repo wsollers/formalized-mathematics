@@ -23,7 +23,7 @@ theorem exercise_6_1_1_a (x : ℝ) : HasDerivAt (fun t => t^3) (3*x^2) x := by
   field_simp; ring
 
 theorem exercise_6_1_1_b (h : x ≠ 0) : HasDerivAt (fun t => 1/t) (-1/x^2) x := by
-  apply byQuotient (q := fun t => -1/(x*t)) (by fun_prop) (by rw [sq])
+  apply byQuotient (q := fun t => -1/(x*t)) (by fun_prop (disch := exact mul_ne_zero h h)) (by rw [sq])
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (eventually_ne_nhds h)]
     with t ht (p : t ≠ 0)
   have : t-x ≠ 0 := sub_ne_zero.mpr ht
@@ -45,7 +45,7 @@ theorem exercise_6_1_1_d (h : 0 < x) :
     (by rw [← sq,sq_sqrt h.le]; ring)
   filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (lt_mem_nhds h)] with t ht p
   calc
-    _ = -((√t-√x)/(t-x))/(√t*√x) := by rw [hint_6_1_1_c h p ht]; ring
+    _ = -((√t-√x)/(t-x))/(√t*√x) := by rw [hint_6_1_1_c h p ht]; simp [div_eq_mul_inv,mul_assoc,mul_left_comm,mul_comm]
     _ = _ := by have : t-x ≠ 0 := sub_ne_zero.mpr ht; field_simp; ring
 
 theorem exercise_6_1_2 : ¬ DifferentiableAt ℝ (oddRoot 3) 0 :=
@@ -68,24 +68,23 @@ theorem exercise_6_1_4 : HasDerivAt rationalSquare 0 0 :=
 
 theorem exercise_6_1_5_a (x : ℝ) :
     HasDerivAt (fun t => t/(1+t^2)) ((1-x^2)/(1+x^2)^2) x := by
-  convert (hasDerivAt_id' x).div ((p170_l55 x).const_add 1) (by positivity) using 1; ring
+  convert (hasDerivAt_id' x).div ((p170_l55 x).const_add 1) (by positivity) using 1 <;> first | rfl | ring
 
 theorem exercise_6_1_5_b (x : ℝ) :
     HasDerivAt (fun t => √(5-2*t+t^2)) ((x-1)/√(5-2*x+x^2)) x := by
   have h : 0 < 5-2*x+x^2 := by nlinarith [sq_nonneg (x-1)]
   convert ((((hasDerivAt_id' x).const_mul 2).const_sub 5).add (p170_l55 x)).sqrt h.ne' using 1
-  field_simp; ring
+  all_goals first | rfl | (simp only [Pi.add_apply, Pi.sub_apply]; field_simp; ring)
 
 theorem exercise_6_1_5_c (m k : ℕ) (x : ℝ) : HasDerivAt (fun t => sin (t^k)^m)
     ((m:ℝ)*k*x^(k-1)*cos (x^k)*sin (x^k)^(m-1)) x := by
-  convert ((hasDerivAt_pow k x).sin.pow m) using 1; ring
+  convert ((hasDerivAt_pow k x).sin.pow m) using 1 <;> first | rfl | ring
 
 theorem exercise_6_1_5_d (p : |x| < √(π/2)) :
     HasDerivAt (fun t => tan (t^2)) (2*x*(1/cos (x^2))^2) x := by
   have h : x^2 ∈ Ioo (-(π/2)) (π/2) :=
     ⟨by linarith [pi_pos,sq_nonneg x],by nlinarith [sq_sqrt (half_pos pi_pos).le,sq_abs x,abs_nonneg x]⟩
-  convert (Real.hasDerivAt_tan (cos_pos_of_mem_Ioo h).ne').comp x (p170_l55 x) using 1
-  ring
+  convert (Real.hasDerivAt_tan (cos_pos_of_mem_Ioo h).ne').comp (h := fun t : ℝ => t^2) x (p170_l55 x) using 1 <;> first | rfl | ring
 
 def cutPower (n : ℕ) (x : ℝ) := if x < 0 then 0 else x^n
 
@@ -97,13 +96,13 @@ theorem cutSlope {n : ℕ} (p : 1 < n) (x : ℝ) :
       ((gt_mem_nhds h).mono fun t ht => if_pos ht)
   · rw [show cutPower (n-1) 0 = 0 by simp [cutPower,zero_pow (show n-1 ≠ 0 by omega)],mul_zero]
     have l : HasDerivWithinAt (cutPower n) 0 (Iic 0) 0 := by
-      refine (hasDerivAt_const _ (0:ℝ)).hasDerivWithinAt.congr_of_mem ?_ le_rfl
+      refine (hasDerivAt_const _ (0:ℝ)).hasDerivWithinAt.congr_of_mem ?_ (mem_Iic.mpr le_rfl)
       intro t ht
       rcases (show t ≤ 0 from ht).eq_or_lt with rfl|ht
       · simp [cutPower,zero_pow (show n ≠ 0 by omega)]
       exact if_pos ht
     have r : HasDerivWithinAt (cutPower n) 0 (Ici 0) 0 :=
-      (flatMonomial p).hasDerivWithinAt.congr_of_mem (fun _ ht => if_neg (not_lt.mpr ht)) le_rfl
+      (flatMonomial p).hasDerivWithinAt.congr_of_mem (fun _ ht => if_neg (not_lt.mpr ht)) (mem_Ici.mpr le_rfl)
     simpa [Iic_union_Ici] using l.union r
   rw [show cutPower (n-1) x = x^(n-1) from if_neg h.not_gt]
   exact (hasDerivAt_pow n x).congr_of_eventuallyEq
@@ -118,7 +117,10 @@ theorem cutCriterion {n : ℕ} (p : 0 < n) : DifferentiableAt ℝ (cutPower n) 0
     split
     · next l => rw [abs_of_neg l]; ring
     next l => rw [abs_of_nonneg (le_of_not_gt l)]; ring
-  exact not_differentiableAt_abs_zero (E.symm ▸ (H.const_mul 2).sub differentiableAt_id)
+  apply not_differentiableAt_abs_zero
+  change DifferentiableAt ℝ (fun t : ℝ => |t|) 0
+  rw [E]
+  exact (H.const_mul 2).sub differentiableAt_id
 
 theorem exercise_6_1_6_i {n : ℕ} (p : 0 < n) :
     (DifferentiableAt ℝ (cutPower n) 0 ∧ ContinuousAt (deriv (cutPower n)) 0) ↔ 2 ≤ n := by

@@ -16,7 +16,7 @@ theorem exercise_6_2_2_product (n : ℕ) :
   | zero => simpa using D
   | succ n ih =>
     apply replaceD (mulD ih D)
-    · intro x _; rw [pow_succ _ (n+1)]
+    · intro x _; dsimp only; rw [pow_succ _ (n+1)]
     · intro x _; push_cast; ring
 
 theorem exercise_6_2_2_sum (P : ℝ[X]) :
@@ -45,10 +45,10 @@ theorem exercise_6_2_3 (u : UD f F (Icc a b)) (v : UD g G (Icc a b)) (w : UD h H
 
 theorem exercise_6_2_4_a (p : 0 < a) :
     UD (fun x => x^(1/3:ℝ)) (fun x => (1/3)*x^(-2/3:ℝ)) (Icc a b) := by
-  simpa [show (1/3:ℝ)-1 = -2/3 by norm_num] using corollary_6_2_7 (b := b) p (1/3)
+  simpa only [show (1/3:ℝ)-1 = -2/3 by norm_num] using corollary_6_2_7 (b := b) p (1/3)
 
 theorem exercise_6_2_4_b : UD (fun x => x*exp x) (fun x => (1+x)*exp x) (Icc a b) :=
-  compactD (fun x _ => by simpa [add_mul] using (hasDerivAt_id' x).mul (hasDerivAt_exp x)) (by fun_prop)
+  compactD (fun x _ => by simpa [add_mul,Pi.mul_def] using (hasDerivAt_id' x).mul (hasDerivAt_exp x)) (by fun_prop)
 
 theorem exercise_6_2_8_hint (n : ℕ) : Tendsto (fun x : ℝ => x^n*exp (-x)) atTop (𝓝 0) := by
   simpa using tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero n 1 one_pos
@@ -57,7 +57,9 @@ theorem exercise_6_2_8 (n : ℕ) (c : ℝ) : UD (fun x => x^n*exp (-x))
     (fun x => n*(x^(n-1)*exp (-x))-x^n*exp (-x)) (Ici c) := by
   apply smoothD ordConnected_Ici
   · intro x _
-    convert ((hasDerivAt_pow n x).mul (hasDerivAt_id' x).neg.exp) using 1 <;> ring
+    apply ((hasDerivAt_pow n x).mul (hasDerivAt_id' x).neg.exp).congr_deriv
+    simp only [Pi.neg_apply]
+    ring
   · apply exercise_4_2_4 (L := 0) (fun _ _ _ _ => contUC (by fun_prop))
     simpa using ((exercise_6_2_8_hint (n-1)).const_mul (n:ℝ)).sub (exercise_6_2_8_hint n)
 
@@ -72,7 +74,7 @@ theorem exercise_6_2_5_a (u : UD f F T) (v : UD g G S) (m : MapsTo g S T)
     (r : ∀ x ∈ S, f (g x) = x) {x : ℝ} (i : x ∈ S) (q : UniqueDiffWithinAt ℝ S x) :
     G x = 1/F (g x) := by
   have l := (withinD u (m i)).comp x (withinD v i) m
-  have e : F (g x)*G x = 1 := q.eq_deriv
+  have e : F (g x)*G x = 1 := UniqueDiffWithinAt.eq_deriv S q
     (l.congr (fun t j => (r t j).symm) (r x i).symm) (hasDerivWithinAt_id _ _)
   exact (eq_div_iff (left_ne_zero_of_mul_eq_one e)).mpr (by rwa [mul_comm])
 
@@ -91,9 +93,9 @@ theorem exercise_6_2_5_b_tan (v : UC h S) (r : ∀ x ∈ S, tan (h x) = x) (k : 
     have := awayNe k j
     rw [tan_eq_sin_div_cos]; field_simp; nlinarith [sin_sq_add_cos_sq t]
   apply replaceD (proposition_6_2_9 (summary_6_2_11_3 k) v (mapsTo_image _ _) r
-    ⟨1/2,by norm_num,fun t j => by rw [l t j,abs_of_pos (by positivity)]; nlinarith [sq_nonneg (tan t)]⟩)
+    ⟨1/2,by norm_num,fun t j => by dsimp only; rw [l t j,abs_of_pos (by positivity)]; nlinarith [sq_nonneg (tan t)]⟩)
     (fun _ _ => rfl)
-  intro x i; rw [l _ (mem_image_of_mem _ i),r x i]
+  intro x i; dsimp only; rw [l _ (mem_image_of_mem _ i),r x i]
 
 def p213_l13 (f : ℝ → ℝ) (a k : ℝ) := ∀ x ∈ Icc (-a) a, f (-x) = k*f x
 
@@ -115,13 +117,13 @@ theorem exercise_6_2_6_b (p : 0 < a) (u : UD f F (Icc (-a) a)) {k : ℝ} (v : p2
     intro e q
     obtain ⟨d,l,h⟩ := u e q
     refine ⟨d,l,fun x i y j n t => ?_⟩
-    have w := h _ (m i) _ (m j) (by simpa) (by simpa [abs_sub_comm])
+    have w := h _ (m i) _ (m j) (by simpa using n) (by simpa [neg_add_eq_sub,abs_sub_comm] using t)
     rw [show dq (fun x => f (-x)) x y- -F (-x) = -(dq f (-x) (-y)-F (-x)) by
       unfold dq definition_6_1_1; rw [neg_sub_neg,← neg_sub y x,div_neg_eq_neg_div]; ring,abs_neg]
     exact w
   intro x i
   have h := proposition_6_1_10 (crowdedSegment (by linarith : -a < a))
-    (replaceD r (show EqOn _ (fun x => k*f x) _ from fun _ j => v _ j) (EqOn.refl _ _))
+    (replaceD r (show EqOn _ (fun x => k*f x) _ from fun _ j => v _ j) (fun _ _ => rfl))
     (scaleD k u) i
   linarith
 
@@ -141,7 +143,7 @@ theorem exercise_6_2_7_hint (u : UD f F (Ioo a b)) (i : c ∈ Ioo a b) (p : 0 < 
 theorem exercise_6_2_7 (u : UD f F (Ioo a b)) (i : c ∈ Ioo a b) (p : 0 < f c) :
     Tendsto (fun n : ℕ => (f (c+1/(n:ℝ))/f c)^(1/(n:ℝ))) atTop (𝓝 1) := by
   have L := (exercise_6_2_7_hint u i p).exp
-  rw [exp_zero] at L
+  rw [← Real.exp_eq_exp_ℝ,exp_zero] at L
   have k := (continuousD u).continuousAt (isOpen_Ioo.mem_nhds i)
   have l : Tendsto (fun n : ℕ => c+1/(n:ℝ)) atTop (𝓝 c) := by
     simpa using (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).const_add c
@@ -158,13 +160,13 @@ theorem exercise_6_2_9_hint (P : ℝ[X]) (p : P ≠ 0) :
     exact ⟨n+1,R,by rw [e,pow_succ']; ring,h⟩
   · exact ⟨0,P,by simp,z⟩
 termination_by P.natDegree
-decreasing_by rw [natDegree_mul X_ne_zero q,natDegree_X]; omega
+decreasing_by rw [show P = X*Q by assumption,natDegree_mul X_ne_zero q,natDegree_X]; omega
 
 lemma eulerFactor (n : ℕ) (P : ℝ[X]) :
     X * derivative (X^n*P) = X^n*((n:ℝ[X])*P+X*derivative P) := by
   cases n with
   | zero => simp
-  | succ n => rw [derivative_mul,derivative_X_pow,Nat.add_sub_cancel]; ring
+  | succ n => rw [derivative_mul,derivative_X_pow,Nat.add_sub_cancel]; simp [map_add]; ring
 
 theorem exercise_6_2_9 (P Q : ℝ[X]) (T : Set ℝ) (t : T.Infinite)
     (q : ∀ x ∈ T, Q.eval x ≠ 0) (z : ∀ x ∈ T, x ≠ 0) :
@@ -179,7 +181,7 @@ theorem exercise_6_2_9 (P Q : ℝ[X]) (T : Set ℝ) (t : T.Infinite)
     simp only [mem_setOf_eq,eval_sub,eval_mul,eval_X,eval_pow]; linarith
   obtain ⟨x,i⟩ := t.nonempty
   have Q0 : Q ≠ 0 := fun h => q x i (by simp [h])
-  have P0 : P ≠ 0 := by rintro rfl; simp [Q0] at D
+  have P0 : P ≠ 0 := by rintro rfl; simp [Q0] at D; exact pow_ne_zero 2 Q0 D.symm
   obtain ⟨m,A,rfl,H⟩ := exercise_6_2_9_hint P P0
   obtain ⟨n,B,rfl,K⟩ := exercise_6_2_9_hint Q Q0
   rw [eulerFactor,eulerFactor] at D
@@ -194,8 +196,8 @@ theorem exercise_6_2_9 (P Q : ℝ[X]) (T : Set ℝ) (t : T.Infinite)
       rwa [← mul_assoc,← pow_add,Nat.add_sub_of_le h]
     have w := congrArg (eval (0:ℝ)) e
     rcases h.eq_or_lt with rfl|h
-    · simp [V,K] at w
-    · simp [zero_pow (Nat.sub_ne_zero_of_lt h),K] at w
+    · simp [V,K] at w; exact pow_ne_zero 2 K w.symm
+    · simp [zero_pow (Nat.sub_ne_zero_of_lt h),K] at w; exact pow_ne_zero 2 K w.symm
   · have e : R = X^(n-m)*B^2 := by
       apply mul_left_cancel₀ (pow_ne_zero m X_ne_zero)
       rwa [← mul_assoc,← pow_add,Nat.add_sub_of_le h.le]

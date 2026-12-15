@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Zorich.MathematicalAnalysis1.Chapter05.ComplexSeries
 import Zorich.MathematicalAnalysis1.Chapter05.TaylorProblems
 import Mathlib.Analysis.Complex.TaylorSeries
@@ -51,10 +52,12 @@ theorem example_5_5_12 (R α : ℝ) (hR : 0 ≤ R) :
   constructor
   · rintro ⟨w,⟨r,⟨hr,h⟩,θ,⟨ht,k⟩,rfl⟩,rfl⟩
     refine ⟨r^2,⟨sq_nonneg _,by nlinarith⟩,2*θ,⟨by linarith,by linarith⟩,?_⟩
+    dsimp only
     rw [p295_l38]; push_cast; ring_nf
   rintro ⟨r,⟨hr,h⟩,θ,⟨ht,k⟩,rfl⟩
   refine ⟨√r*exp (↑(θ/2)*I),⟨√r,⟨Real.sqrt_nonneg _,(Real.sqrt_le_iff).mpr ⟨hR,h⟩⟩,
     θ/2,⟨by linarith,by linarith⟩,rfl⟩,?_⟩
+  dsimp only
   rw [p295_l38,← ofReal_pow,Real.sq_sqrt hr]; push_cast; ring_nf
 
 -- 297:5-9 example UpperHalfDisk | Fig. 5.29: the two bounding rays map to the same ray; excluding both removes its positive part.
@@ -87,7 +90,7 @@ abbrev p298_l10 (f : ℂ → ℂ) (z : ℂ) := ContinuousAt f z
 theorem p298_l17 (f : ℂ → ℂ) (z w : ℂ) :
     (HasDerivAt f w z ↔ Tendsto (fun t => (f t-f z)/(t-z)) (𝓝[≠] z) (𝓝 w)) ∧
     (HasDerivAt f w z ↔ (fun t => f t-f z-w*(t-z)) =o[𝓝 z] (fun t => t-z)) := by
-  exact ⟨by simp [hasDerivAt_iff_tendsto_slope,slope_def_field],
+  exact ⟨by simp [hasDerivAt_iff_tendsto_slope,show slope f z = _ from funext (slope_def_field f z)],
     by simp [hasDerivAt_iff_isLittleO,smul_eq_mul,mul_comm]⟩
 
 -- 298:31-39 example ComplexDifferentiation | Addition, multiplication and chain rules use complex derivatives throughout.
@@ -125,7 +128,7 @@ theorem corollary_5_5_1_a (h : AnalyticAt ℂ f z) :
     ContDiffAt ℂ ⊤ f z ∧ ∀ᶠ w in 𝓝 z,
     HasSum (fun n : ℕ => (n.factorial : ℂ)⁻¹ • (w-z)^n • iteratedDeriv n f z) (f w) := by
   obtain ⟨r,hr,k⟩ := Metric.mem_nhds_iff.mp (Complex.analyticAt_iff_eventually_differentiableAt.mp h)
-  exact ⟨h.contDiffAt, (Metric.ball_mem_nhds z hr).mono fun w hw =>
+  exact ⟨h.contDiffAt, (show ∀ᶠ w in 𝓝 z, w ∈ Metric.ball z r from Metric.ball_mem_nhds z hr).mono fun w hw =>
     Complex.hasSum_taylorSeries_on_ball (fun x hx => (k hx).differentiableWithinAt) hw⟩
 
 -- 300:46-48 open corollary corollary_5_5_1_b | Convert local ordered convergence of the Taylor series into a HasFPowerSeriesOnBall witness on a smaller disk for the reverse implication.
@@ -224,7 +227,7 @@ theorem example_5_5_17_corrected (x : ℝ) (h : x ≠ -1) :
     numerator17 x/denominator17 x =
       1/(x+1)-1/(x+1)^2+2/(x+1)^3+(x-1)/(x^2+1)+(x+1)/(x^2+1)^2 := by
   have k : denominator17 x = (x+1)^3*(x^2+1)^2 := by unfold denominator17; ring
-  have l : x+1 ≠ 0 := by linarith
+  have l : x+1 ≠ 0 := by intro k; apply h; linarith
   refine ⟨k,?_⟩; rw [k]; unfold numerator17; field_simp; ring
 
 abbrev FourCoordinates := @p296_l08

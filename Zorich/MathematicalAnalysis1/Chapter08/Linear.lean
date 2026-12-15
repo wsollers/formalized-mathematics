@@ -7,7 +7,7 @@ import Mathlib.Analysis.Asymptotics.Lemmas
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
 open Chapter07 Set Filter Topology Asymptotics InnerProductGeometry
-open scoped RealInnerProductSpace
+open scoped Matrix RealInnerProductSpace
 variable {m n k : ℕ} {X : Type*} {l : Filter X}
 
 -- 447:7-31 Vector addition and scalar multiplication act by coordinates in the real module.
@@ -39,7 +39,7 @@ variable (u : Module.Basis (Fin m) ℝ (Point m)) (v : Module.Basis (Fin n) ℝ 
 
 -- 448:16-23 Image coordinates are entries of the corresponding column.
 theorem p448_l16 (i : Fin m) (j : Fin n) :
-    LinearMap.toMatrix u v A j i = v.repr (A (u i)) j := rfl
+    LinearMap.toMatrix u v A j i = v.repr (A (u i)) j := LinearMap.toMatrix_apply u v A j i
 
 -- 448:24-42 Expand an arbitrary image by input coordinates and then expand every column.
 theorem p448_l24 (x : Point m) : A x = ∑ i, u.repr x i •
@@ -86,7 +86,7 @@ theorem p449_l35 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (x y : E
 theorem p450_l06 (f : X → Point m) (x y : Point m) : ‖y - x‖ = dist x y ∧ ‖x‖ = dist 0 x ∧
     (Tendsto f l (𝓝 x) ↔ Tendsto (fun z => ‖f z - x‖) l (𝓝 0)) := by
   exact ⟨by rw [dist_comm,dist_eq_norm], by simp,
-    by simpa only [dist_eq_norm] using (tendsto_iff_dist_tendsto_zero (f := f) (a := x) (l := l))⟩
+    by simpa only [dist_eq_norm] using (tendsto_iff_dist_tendsto_zero (f := f) (a := x) (x := l))⟩
 
 -- 450:17-20 Triangle inequality for an arbitrary finite list.
 theorem p450_l17 (x : Fin k → Point m) : ‖∑ i, x i‖ ≤ ∑ i, ‖x i‖ := norm_sum_le _ _
@@ -97,8 +97,10 @@ abbrev p450_l21 (l : Filter X) (f : X → Point m) (g : X → Point n) := f =o[l
 -- 450:25-36 Each absolute coordinate is below the norm, itself bounded by the sum of absolute coordinates.
 theorem p450_l25 (x : Point m) : (∀ i, |x i| ≤ ‖x‖) ∧ ‖x‖ ≤ ∑ i, |x i| := by
   refine ⟨fun i => by simpa using (p430_l49 x 0 i).1, ?_⟩
-  simpa [p447_l39, norm_smul,p447_l32, Real.norm_eq_abs] using
-    (norm_sum_le Finset.univ (fun i => x i • p447_l32 i))
+  have b := norm_sum_le Finset.univ (fun i => x i • p447_l32 i)
+  rw [p447_l39] at b
+  simpa [norm_smul,p447_l32, Real.norm_eq_abs] using
+    b
 
 variable {f : X → Point m} {g : X → Point n}
 private theorem coordO (i : Fin m) : (fun z => f z i) =O[l] f :=
@@ -136,7 +138,7 @@ theorem p450_l58 (h : Point m) : ‖A h‖ ≤ ∑ i, ‖A (p447_l32 i)‖ * |h 
 -- 451:4-11 Linear growth at zero, continuity everywhere and uniform continuity.
 theorem p451_l04 : (⇑A =O[𝓝 0] id) ∧ Continuous A ∧ UniformContinuous A := by
   let L := A.toContinuousLinearMap
-  exact ⟨L.isBigO_id, L.continuous, L.uniformContinuous⟩
+  exact ⟨L.isBigO_id _, L.continuous, L.uniformContinuous⟩
 
 -- 451:13-21 Positivity, definiteness, symmetry, homogeneity and additivity of the real scalar product.
 theorem p451_l13 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x y z : E) (r : ℝ) :
@@ -148,6 +150,7 @@ theorem p451_l13 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x
 theorem p451_l22 (x y : Point m) : ⟪x,y⟫ = ∑ i, ∑ j, ⟪u i,u j⟫ * u.repr x i * u.repr y j := by
   conv_lhs => rw [← u.sum_repr x, ← u.sum_repr y]
   simp only [sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right]
+  rw [Finset.sum_comm]
   apply Finset.sum_congr rfl; intro i _; apply Finset.sum_congr rfl; intros; ring
 
 -- 451:28-28 Orthogonal means vanishing scalar product.

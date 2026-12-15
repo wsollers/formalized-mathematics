@@ -21,7 +21,7 @@ theorem tagComparison (p : Chain a b P) (q : Panel → ℝ)
   induction p with
   | single l _ =>
     simp only [retag,List.map_singleton,sOne,← sub_mul,abs_mul,abs_of_pos (sub_pos.mpr l)]
-    exact mul_le_mul_of_nonneg_right (H _ (by simp)) (sub_nonneg.mpr l.le)
+    exact mul_le_mul_of_nonneg_right (H _ List.mem_cons_self) (sub_nonneg.mpr l.le)
   | @join a b c P Q _ _ l r =>
     have A := abs_le.mp (l fun _ i => H _ (List.mem_append_left _ i))
     have B := abs_le.mp (r fun _ i => H _ (List.mem_append_right _ i))
@@ -82,9 +82,9 @@ theorem exercise_7_1_17_a (hm : 0 < m) (I : Panel) (h : 0 ≤ I.l) (l : I.l < I.
   obtain ⟨A,B⟩ := aveBounds m h l
   have z := (pow_nonneg h m).trans A
   refine ⟨h,?_,?_⟩
-  · simpa [Real.pow_rpow_inv_natCast h hm.ne'] using
+  · simpa [rootTag,Real.pow_rpow_inv_natCast h hm.ne'] using
       Real.rpow_le_rpow (pow_nonneg h m) A (inv_nonneg.mpr (Nat.cast_nonneg m))
-  simpa [Real.pow_rpow_inv_natCast (h.trans l.le) hm.ne'] using
+  simpa [rootTag,Real.pow_rpow_inv_natCast (h.trans l.le) hm.ne'] using
     Real.rpow_le_rpow z B (inv_nonneg.mpr (Nat.cast_nonneg m))
 
 theorem exercise_7_1_17_b (hm : 0 < m) (I : Panel) (h : 0 ≤ I.l) (l : I.l < I.r) :
@@ -124,7 +124,7 @@ theorem exercise_7_1_16_c (p : Chain a b P) (h : 0 ≤ a) :
     S (fun x => x^2) (retag quadTag P) = (b^3-a^3)/3 := by
   rw [quadEq]; norm_num [exercise_7_1_17_c (m := 2) (by decide) p h]
 theorem exercise_7_1_16_d (h : 0 ≤ a) (l : a < b) : HasR (fun x => x^2) a b ((b^3-a^3)/3) := by
-  simpa using exercise_7_1_17_d (m := 2) (by decide) h l
+  convert exercise_7_1_17_d (m := 2) (by decide) h l using 1 <;> norm_num
 
 abbrev IdentityIntegral := @example_7_1_3_c
 abbrev ExactMidpointIdentity := @p210_l15

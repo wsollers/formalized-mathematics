@@ -8,21 +8,21 @@ variable {x c d : ℝ} {L f : ℝ → ℝ}
 theorem exercise_6_1_11_a (h : ∀ t > 0, HasDerivAt L (1/t) t) (p : 0 < x) :
     HasDerivAt (fun t => L (2*t+3)) (2/(2*x+3)) x := by
   convert (h (2*x+3) (by positivity)).comp x (((hasDerivAt_id' x).const_mul 2).add_const 3)
-    using 1; ring
+    using 1 <;> first | rfl | ring
 
 theorem exercise_6_1_11_b (h : ∀ t > 0, HasDerivAt L (1/t) t) (p : 0 < x) :
     HasDerivAt (fun t => L (t^2)^3) (6*L (x^2)^2/x) x := by
   convert ((h (x^2) (by positivity)).comp x (p170_l55 x)).pow 3 using 1
-  norm_num; field_simp; ring
+  all_goals first | rfl | (norm_num; field_simp; ring)
 
 theorem exercise_6_1_11_c (h : ∀ t > 0, HasDerivAt L (1/t) t) (p : 0 < x)
     {a : ℝ} (u : 0 < a) : HasDerivAt (fun t => L (a*t)) (1/x) x := by
   convert (h (a*x) (by positivity)).comp x ((hasDerivAt_id' x).const_mul a) using 1
-  field_simp
+  all_goals first | rfl | field_simp
 
 theorem exercise_6_1_11_d (h : ∀ t > 0, HasDerivAt L (1/t) t) (p : 0 < x)
     (u : 0 < L x) : HasDerivAt (fun t => L (L t)) (1/(x*L x)) x := by
-  convert (h _ u).comp x (h _ p) using 1; ring
+  convert (h _ u).comp x (h _ p) using 1 <;> first | rfl | ring
 
 theorem exercise_6_1_12_counterexample : ¬ ∃ a : ℝ, a^2 = -1 := by
   rintro ⟨a,h⟩; nlinarith [sq_nonneg a]
@@ -41,7 +41,7 @@ theorem exercise_6_1_13_a (h : HasDerivAt f d c) :
     (hasDerivAt_iff_tendsto_slope_zero.mp h).comp t
 
 theorem exercise_6_1_13_b :
-    Tendsto (fun n : ℕ => n*(|(0:ℝ)+1/n|-|0:ℝ|)) atTop (𝓝 1) ∧
+    Tendsto (fun n : ℕ => n*(|(0:ℝ)+1/n|-|(0:ℝ)|)) atTop (𝓝 1) ∧
     ¬ DifferentiableAt ℝ (abs : ℝ → ℝ) 0 := by
   refine ⟨tendsto_nhds_of_eventually_eq ?_,p171_l22.2⟩
   filter_upwards [eventually_gt_atTop 0] with n hn
@@ -97,7 +97,7 @@ theorem exercise_6_1_17 {A : Set ℝ} (hc : c ∈ A) (h : HasDerivWithinAt f d A
     (add_le_add (E v b (abs_lt.mpr (by constructor <;> linarith)))
       (E u a (abs_lt.mpr (by constructor <;> linarith))))
   rw [abs_of_nonneg (sub_nonneg.mpr j),abs_of_nonpos (sub_nonpos.mpr i)] at H
-  convert H using 2 <;> ring
+  convert H using 2 <;> first | rfl | ring
 
 abbrev LogAffine := @exercise_6_1_11_a
 abbrev CubedLogSquare := @exercise_6_1_11_b

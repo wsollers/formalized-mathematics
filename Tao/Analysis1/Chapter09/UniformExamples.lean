@@ -48,6 +48,7 @@ theorem example_9_9_10_outputs :
   obtain ⟨N,l⟩ := (WeakLimitCriterion _ _).mp ((PairDifference _ _).mp k) (1/2) (by norm_num)
   have v := l N le_rfl
   simp only [Function.comp_apply,h,sub_zero,abs_neg,abs_of_pos (indexPos N),firstIndex] at v
+  rw [abs_of_nonneg (by positivity)] at v
   linarith [Nat.cast_nonneg (α := ℝ) N]
 abbrev ReciprocalPairEscapes := example_9_9_10_outputs
 

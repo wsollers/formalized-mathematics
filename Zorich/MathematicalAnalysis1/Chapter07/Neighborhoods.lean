@@ -109,7 +109,7 @@ theorem definition_7_1_5_boundary :
 -- 432:66-68 claim BothSides | Every open neighborhood of a boundary point meets both sides and conversely.
 theorem p432_l66 : x ∈ frontier E ↔ ∀ U, definition_7_1_4 x U →
     (U ∩ E).Nonempty ∧ (U ∩ Eᶜ).Nonempty := by
-  rw [frontier_eq_closure_inter_closure, mem_inter_iff, mem_closure_iff, mem_closure_iff]
+  rw [frontier_eq_closure_inter_closure, mem_inter_iff, _root_.mem_closure_iff, _root_.mem_closure_iff]
   exact ⟨fun ⟨h,k⟩ U u => ⟨h U u.1 u.2,k U u.1 u.2⟩,fun h =>
     ⟨fun U o t => (h U ⟨o,t⟩).1, fun U o t => (h U ⟨o,t⟩).2⟩⟩
 
@@ -139,7 +139,7 @@ theorem definition_7_1_6 : AccPt x (𝓟 E) ↔
     exact Set.Infinite.of_accPt (h.nhds_inter (u.1.mem_nhds u.2))
   intro h
   refine accPt_iff_nhds.mpr fun V hv => ?_
-  obtain ⟨U,s,o,u⟩ := mem_nhds_iff.mp hv
+  obtain ⟨U,s,o,u⟩ := _root_.mem_nhds_iff.mp hv
   by_contra hn
   apply h U ⟨o,u⟩
   exact (finite_singleton x).subset fun y hy => by

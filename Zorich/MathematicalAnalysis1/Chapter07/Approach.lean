@@ -12,7 +12,7 @@ abbrev p438_l41 (a : Point m) (U : Set (Point m)) := U \ {a}
 -- 438:42-42 notation RelativeNeighborhoods | Intersect the domain with each open neighborhood.
 theorem p438_l42 (E : Set (Point m)) (a : Point m) :
     (𝓝[E] a).HasBasis (definition_7_1_4 a) (fun U => E ∩ U) := by
-  simpa only [definition_7_1_4, and_comm, inter_comm] using nhdsWithin_basis_open a E
+  simpa only [show definition_7_1_4 a = (fun U => IsOpen U ∧ a ∈ U) from rfl, and_comm, inter_comm] using nhdsWithin_basis_open a E
 
 -- 438:43-43 notation DeletedRelativeNeighborhoods | Intersect with the deleted open neighborhood for the punctured relative filter.
 theorem p438_l43 (E : Set (Point m)) (a : Point m) :
@@ -27,7 +27,7 @@ theorem p438_l43 (E : Set (Point m)) (a : Point m) :
 -- 438:44-44 notation DeletedBase | The ambient approach filter uses deleted neighborhoods.
 theorem p438_l44 (a : Point m) :
     (𝓝[≠] a).HasBasis (definition_7_1_4 a) (p438_l41 a) := by
-  simpa using p438_l43 univ a
+  simpa [show p438_l41 a = (fun U => U ∩ {a}ᶜ) from rfl,Set.sdiff_eq] using p438_l43 univ a
 
 -- 438:45-46 notation InfinityBase | Complements of positive open balls at any fixed center generate approach to infinity.
 theorem p438_l45 (a : Point m) :
@@ -66,7 +66,7 @@ theorem p439_l04 (_ : AccPt a (𝓟 E)) : Tendsto f (𝓝[E \ {a}] a) (𝓝 A) �
 -- 439:22-40 formula DeletedEpsilonDelta | Source and target use their respective dimensions; the source excludes zero distance.
 theorem p439_l22 (_ : AccPt a (𝓟 E)) : Tendsto f (𝓝[E \ {a}] a) (𝓝 A) ↔
     ∀ ε > 0, ∃ δ > 0, ∀ x ∈ E, 0 < dist x a → dist x a < δ → dist (f x) A < ε := by
-  simp only [Metric.tendsto_nhdsWithin_nhds,mem_sdiff,mem_singleton_iff,dist_pos,and_imp]
+  simp only [Metric.tendsto_nhdsWithin_nhds,Set.mem_sdiff,mem_singleton_iff,dist_pos,and_imp]
 
 -- 439:41-56 formula LimitOutsideBalls | Each tolerance can exclude a different open ball, including its exterior boundary in the test.
 theorem p439_l41 : Tendsto f (cobounded (Point m)) (𝓝 A) ↔
@@ -82,7 +82,7 @@ theorem p439_l41 : Tendsto f (cobounded (Point m)) (𝓝 A) ↔
 theorem p439_l57 {X : Type*} (B : FilterBasis X) (g : X → Point n) :
     Tendsto g B.filter (cobounded (Point n)) ↔
     ∀ c : Point n, ∀ r > 0, ∃ U ∈ B, g '' U ⊆ (ball c r)ᶜ := by
-  simp only [image_subset_iff,subset_def,mem_preimage]
+  simp_rw [Set.image_subset_iff]
   exact ⟨fun h c => (B.hasBasis.tendsto_iff (p438_l45 c)).mp h,
     fun h => (B.hasBasis.tendsto_iff (p438_l45 0)).mpr (h 0)⟩
 
@@ -108,7 +108,8 @@ theorem example_7_2_1_infinity (hm : 1 < m) (i : Fin m) :
   constructor
   · rintro ⟨a,h⟩
     apply not_tendsto_nhds_of_tendsto_atTop (show Tendsto (id : ℝ → ℝ) atTop atTop from tendsto_id) a
-    simpa [Function.comp_def] using h.comp (axisEscape i)
+    change Tendsto (fun x : ℝ => x) atTop (𝓝 a)
+    simpa [Function.comp_def,id_def] using h.comp (axisEscape i)
   intro h
   have t := tendsto_norm_atTop_iff_cobounded.mpr (h.comp (axisEscape j))
   obtain ⟨x,hx⟩ := (t.eventually (eventually_gt_atTop 0)).exists

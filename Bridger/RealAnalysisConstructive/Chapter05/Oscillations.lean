@@ -21,8 +21,8 @@ theorem exercise_5_3_16_parts {M : ℝ} (o : 1 ≤ M) :
     (fun x _ => by simpa using (hasDerivAt_cos x).neg) (v.intervalIntegrable_of_Icc o)
     (continuous_sin.intervalIntegrable _ _)
   rw [areaEq o (ucCont (p200_l56 (by simp))),areaEq o
-    (ucCont (cosLocal zero_lt_one (zero_lt_one.trans_le o)))]
-  simpa only [sineRatio,cosSq,div_eq_mul_inv,neg_mul_neg,mul_comm] using t
+    (ucCont (cosLocal (mem_Ioi.mpr zero_lt_one) (mem_Ioi.mpr (zero_lt_one.trans_le o))))]
+  simpa only [sineRatio,cosSq,Pi.neg_apply,div_eq_mul_inv,neg_mul_neg,mul_comm] using t
 abbrev SineRatioByParts := @exercise_5_3_16_parts
 
 theorem exercise_5_3_16_a : AtRight sineRatio 1 := by
@@ -68,8 +68,9 @@ lemma pairedMass (x y : ℝ) (p : 0 ≤ x) (q : 0 ≤ y) (r : 0 < x+y)
   rw [waveMass,waveMass,sinc_of_ne_zero i.ne',sinc_of_ne_zero j.ne',abs_div,abs_div,
     abs_of_pos i,abs_of_pos j,← s]
   have h : 4/(x+y) ≤ 1/x+1/y := by field_simp; nlinarith [sq_nonneg (x-y)]
-  convert mul_le_mul_of_nonneg_right h (abs_nonneg (sin x)) using 1
-  ring
+  calc
+    _ ≤ (1/x+1/y)*|sin x| := mul_le_mul_of_nonneg_right h (abs_nonneg _)
+    _ = _ := by ring
 
 theorem exercise_5_3_16_arch (n : ℕ) : 1/(2*(n:ℝ)+1) < Arch n := by
   let a : ℝ := n*π
@@ -86,7 +87,7 @@ theorem exercise_5_3_16_arch (n : ℕ) : 1/(2*(n:ℝ)+1) < Arch n := by
       simpa only [← show a = n*π from rfl, sub_add_cancel] using
         archShift n (x-a) (by linarith [i.1]) (by linarith [i.2])
     rw [intervalIntegral.integral_congr h,intervalIntegral.integral_comp_sub_right,
-      intervalIntegral.integral_sin,sub_self,show b-a = π by linarith,cos_zero,cos_pi]
+      integral_sin,sub_self,show b-a = π by linarith,cos_zero,cos_pi]
     norm_num
   let g := fun x => waveMass (a+b-x)
   have v : Continuous g := waveCont.comp (by fun_prop : Continuous (fun x => a+b-x))
@@ -105,7 +106,8 @@ theorem exercise_5_3_16_arch (n : ℕ) : 1/(2*(n:ℝ)+1) < Arch n := by
         (by linarith) (t.trans z.symm)
       simpa only [lin,one_mul,g,show x+(a+b-x) = a+b by ring] using l)
   rw [areaScale o continuous_sin.abs.continuousOn,m,
-    proposition_5_2_10 o waveCont.continuousOn v.continuousOn,w,one_mul,one_mul] at h
+    proposition_5_2_10 o waveCont.continuousOn v.continuousOn,w] at h
+  simp only [one_mul] at h
   have k : 1/(2*(n:ℝ)+1) < 4/(a+b) := by
     rw [div_lt_div_iff₀ (by positivity) r]
     dsimp [a,b]

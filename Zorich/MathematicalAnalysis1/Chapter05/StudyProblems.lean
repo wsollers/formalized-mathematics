@@ -40,12 +40,13 @@ theorem exercise_5_4_1_a_positive (hw : ∀ i, 0 < w i) (h : ∑ i, w i = 1) (hx
     rw [Real.exp_sum]
     exact Finset.prod_congr rfl fun i _ => by rw [rpow_def_of_pos (hx i),mul_comm]
   rw [← r]
-  apply l.exp.congr'
+  apply l.rexp.congr'
   filter_upwards [self_mem_nhdsWithin,d.continuousAt.eventually
     (lt_mem_nhds (show 0 < S 0 by rw [s]; norm_num)) |>.filter_mono nhdsWithin_le_nhds] with t ht p
   rw [p280_l43,if_neg (show t ≠ 0 from ht),if_neg (by
     rintro ⟨_,i,e⟩; exact (hx i).ne' e),rpow_def_of_pos (show 0 < S t from p)]
-  simp only [S,one_div,div_eq_mul_inv]
+  change rexp (slope (fun y => log (S y)) 0 t) = rexp (log (S t) * (1/t))
+  simp [slope_def_field, s, div_eq_mul_inv]
 
 -- 280:46-56 open claim p280_l46 | A negative-order mean is not literally defined by real powers if an entry vanishes. Use the zero extension, with αᵢ for the weight in term i.
 -- 280:46-56 counterexample NegativeOrderPole | A single zero with unit weight would require a reciprocal of zero at order −1.
@@ -214,7 +215,7 @@ theorem exercise_5_4_1_d_corrected (hw : ∀ i, 0 < w i) (h : ∑ i, w i = 1)
     have e : M b = (S b ^ (a/b))^(1/a) := by
       unfold M
       rw [p280_l43,if_neg u.ne,if_neg (fun k => ex k.2),← rpow_mul (nn b),
-        show a/b*(1/a) = 1/b by field_simp]
+        show a/b*(1/a) = 1/b by field_simp [v.ne,u.ne]]
     have d : M a = S a ^ (1/a) := by
       unfold M; rw [p280_l43,if_neg v.ne,if_neg (fun k => ex k.2)]
     rw [e,d]
@@ -276,7 +277,7 @@ theorem exercise_5_4_4_c (x : ℝ) :
     HasDerivAt (fun t : ℝ => t*(t+3)^2) (3*(x+1)*(x+3)) x ∧
     (x*(x+3)^2 = 0 ↔ x = 0 ∨ x = -3) := by
   refine ⟨?_,by simp [mul_eq_zero,add_eq_zero_iff_eq_neg]⟩
-  convert (hasDerivAt_id' x).mul (((hasDerivAt_id' x).add_const 3).pow 2) using 1
+  convert! (hasDerivAt_id' x).mul (((hasDerivAt_id' x).add_const 3).pow 2) using 1
   norm_num; ring
 
 -- 281:29-36 open claim p281_l29 | Complete the periodic sign and curvature charts in 4(a,b), and classify both vertical tangencies, turning points and additive asymptote of the real cubic root in 4(c).
@@ -284,7 +285,7 @@ theorem exercise_5_4_4_c (x : ℝ) :
 theorem exercise_5_4_4_d (h : 0 ≤ x) :
     x/(x^2+1) ∈ Icc (0:ℝ) (1/2) ∧ (x/(x^2+1) = 1/2 ↔ x = 1) := by
   have e : 0 < x^2+1 := by positivity
-  rw [mem_Icc,div_le_iff₀ e,div_eq_iff e]
+  rw [mem_Icc,div_le_iff₀ e,div_eq_iff e.ne']
   exact ⟨⟨by positivity,by nlinarith [sq_nonneg (x-1)]⟩,by constructor <;> intro k <;> nlinarith⟩
 
 -- 281:37-40 claim PolarAsymptote | The angle tends to zero, but the Cartesian ordinate tends to one.
@@ -297,19 +298,19 @@ theorem p281_l38 :
     simpa using (v.pow 2).const_add 1
   have u : Tendsto (fun r : ℝ => r/(r^2+1)) atTop (𝓝 0) := by
     apply (show Tendsto (fun r : ℝ => (1/r)/(1+(1/r)^2)) atTop (𝓝 0) by
-      simpa using v.div w one_ne_zero).congr'
+      simpa [Pi.div_def] using v.div w one_ne_zero).congr'
     filter_upwards [eventually_gt_atTop (0:ℝ)] with r hr
-    field_simp; ring
+    field_simp <;> ring
   have j : Tendsto (fun r : ℝ => r*(r/(r^2+1))) atTop (𝓝 1) := by
     apply (show Tendsto (fun r : ℝ => 1/(1+(1/r)^2)) atTop (𝓝 1) by
-      simpa using (tendsto_const_nhds (x := (1:ℝ))).div w one_ne_zero).congr'
+      simpa [Pi.div_def] using (tendsto_const_nhds (x := (1:ℝ))).div w one_ne_zero).congr'
     filter_upwards [eventually_gt_atTop (0:ℝ)] with r hr
-    field_simp; ring
+    field_simp <;> ring
   have k : Tendsto (fun r : ℝ => r/(r^2+1)) atTop (𝓝[≠] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨u,?_⟩
     filter_upwards [eventually_gt_atTop (0:ℝ)] with r hr
     exact ne_of_gt (by positivity : 0 < r/(r^2+1))
-  refine ⟨tendsto_id.atTop_mul_pos (show 0 < cos 0 by simp) u.cos,?_⟩
+  refine ⟨tendsto_id.atTop_mul_pos (show 0 < cos 0 by simp) (continuous_cos.continuousAt.tendsto.comp u),?_⟩
   have e := j.mul (example_5_4_19.comp k)
   rw [one_mul] at e
   apply e.congr'
@@ -341,12 +342,12 @@ theorem exercise_5_4_5 (hf : ContinuousOn f (Ioo a b))
     · have h : 2*t ∈ Icc (0:ℝ) 1 := ⟨by linarith [ht.1],l⟩
       have m := hm (z (2*t)) (hz h) y hy
       rw [show (z (2*t)+y)/2 = z t by unfold z; ring] at m
-      have p := k h
+      have p : D (2*t) ≤ D t := k h
       unfold D at p ⊢; linarith
     have h : 2*t-1 ∈ Icc (0:ℝ) 1 := ⟨by linarith,by linarith [ht.2]⟩
     have m := hm (z (2*t-1)) (hz h) x hx
     rw [show (z (2*t-1)+x)/2 = z t by unfold z; ring] at m
-    have p := k h
+    have p : D (2*t-1) ≤ D t := k h
     unfold D at p ⊢; linarith
   have p := sub_nonpos.mp ((k (show r ∈ Icc (0:ℝ) 1 from ⟨hr,by linarith⟩)).trans e)
   simpa only [z,smul_eq_mul,show 1-r = s by linarith] using p
@@ -364,7 +365,7 @@ theorem exercise_5_4_6_a (hf : ConvexOn ℝ univ f) (h : BddAbove (range f)) :
     have k := hf.2 (mem_univ z) (mem_univ y) (inv_nonneg.mpr w.le)
       (sub_nonneg.mpr (inv_le_one_of_one_le₀ p.le)) (show t⁻¹+(1-t⁻¹) = 1 by ring)
     simp only [smul_eq_mul] at k
-    rw [show t⁻¹*z+(1-t⁻¹)*y = x by unfold z; field_simp; ring] at k
+    rw [show t⁻¹*z+(1-t⁻¹)*y = x by unfold z; field_simp <;> ring] at k
     have u : t*(f x-f y) = B-f y+1 := div_mul_cancel₀ _ (sub_ne_zero.mpr e.ne')
     field_simp at k
     linarith [hB (mem_range_self z)]
@@ -383,7 +384,7 @@ theorem exercise_5_4_6_b (hf : ConvexOn ℝ univ f)
       filter_upwards [eventually_gt_atTop y,eventually_gt_atTop (0:ℝ)] with z hz h
       have e : m ≤ (f z-f y)/(z-y) := hf.slope_mono_adjacent (mem_univ _) (mem_univ _) l hz
       rw [le_div_iff₀ (sub_pos.mpr hz)] at e
-      rw [← sub_div,le_div_iff₀ h]; linarith
+      rw [id_eq,← sub_div,le_div_iff₀ h]; linarith
     have q : 0 ≤ m := by
       have k := hl.sub (tendsto_id.const_div_atBot (f x-m*x))
       rw [sub_zero] at k
@@ -391,7 +392,7 @@ theorem exercise_5_4_6_b (hf : ConvexOn ℝ univ f)
       filter_upwards [eventually_lt_atBot x,eventually_lt_atBot (0:ℝ)] with z hz h
       have e : (f x-f z)/(x-z) ≤ m := hf.slope_mono_adjacent (mem_univ _) (mem_univ _) hz l
       rw [div_le_iff₀ (sub_pos.mpr hz)] at e
-      rw [← sub_div,div_le_iff_of_neg h]; linarith
+      rw [id_eq,← sub_div,div_le_iff_of_neg h]; linarith
     have k := (div_eq_iff (sub_ne_zero.mpr l.ne')).mp (le_antisymm p q)
     linarith
   intro x y
@@ -425,7 +426,7 @@ theorem exercise_5_4_7_c (h : ConvexOn ℝ (Ioo a b) f) :
   have u : StrictMono r := by
     intro i j hij
     exact_mod_cast (hr i).2.trans_le ((exercise_5_4_7_b h i.2.1 j.2.1 hij).trans (hr j).1.le)
-  exact Set.countable_coe_iff.mp (Countable.of_injective r u.injective)
+  exact Set.countable_coe_iff.mp (u.injective.countable)
 
 -- 282:30-38 definition LegendrePair | Record the finite domain separately from the real supremum.
 def exercise_5_4_8 (I : Set ℝ) (f : ℝ → ℝ) :=
@@ -460,7 +461,7 @@ theorem exercise_5_4_8_a {I : Set ℝ} (hI : I.Nonempty) (f : ℝ → ℝ) :
 theorem exercise_5_4_8_d_obstruction :
     (0:ℝ) ∈ (exercise_5_4_8 univ exp).1 ∧ ¬∃ x, deriv exp x = 0 := by
   refine ⟨⟨0,?_⟩,by simp [exp_ne_zero]⟩
-  rintro _ ⟨x,_,rfl⟩; simp [exp_pos.le]
+  rintro _ ⟨x,_,rfl⟩; simpa using (exp_pos x).le
 
 -- 282:55-58 correction AttainedDualSlope | A supporting tangent of slope t and intercept b yields conjugate −b.
 theorem exercise_5_4_8_d_corrected {I : Set ℝ} (hx : x ∈ I)

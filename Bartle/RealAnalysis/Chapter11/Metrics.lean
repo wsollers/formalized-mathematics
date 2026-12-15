@@ -79,7 +79,7 @@ theorem hint_11_4_3 (x y z : S) :
   · subst z; simp [discrete,h]
   by_cases b : z = y
   · subst z; simp [discrete,h]
-  norm_num [discrete,a,a.symm,b,h]
+  norm_num [discrete,a,Ne.symm a,b,h]
 
 theorem example_11_4_2_f : MetricLaws (discrete : S → S → ℝ) := by
   have p (x y : S) : 0 ≤ discrete x y := by unfold discrete; split <;> norm_num
@@ -102,7 +102,7 @@ def p341_l28 (d : S → S → ℝ) (x : S) (U : Set S) :=
 abbrev p341_l34 (S : Type*) := Chapter03.p065_l09 S
 
 lemma padSequence (u : p341_l34 S) : ∃ v : ℕ → S, ∀ n : ℕ+, v n = u n :=
-  ⟨fun n => if h : 0 < n then u ⟨n,h⟩ else u 1,fun n => by simp [n.pos]⟩
+  ⟨fun n => if h : 0 < n then u ⟨n,h⟩ else u 1,fun n => by cases n; simp_all⟩
 
 def definition_11_4_4 (d : S → S → ℝ) (u : ℕ → S) (x : S) :=
   ∀ ε > 0, ∃ K : ℕ, 1 ≤ K ∧ ∀ n ≥ K, u n ∈ definition_11_4_3 d x ε

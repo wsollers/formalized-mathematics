@@ -31,6 +31,7 @@ theorem exercise_10_3_2 :
       ¬DifferentiableHere (Ioo (-1) 1) f 0 := by
   refine ⟨fun t => t+|t|,(continuous_id.add continuous_id.abs).continuousOn,?_,?_⟩
   · intro s _ t _ p
+    dsimp only
     rcases le_total s 0 with l|l
     · rw [abs_of_nonpos l]
       linarith [neg_le_abs t]
@@ -103,11 +104,11 @@ theorem proposition_10_3_3_zero (p : a < b) (h : DomainDifferentiable (Icc a b) 
 abbrev ZeroSlopesConstant := @proposition_10_3_3_zero
 
 abbrev exercise_10_3_4_pos := @proposition_10_3_3_pos
-abbrev PositiveSlopeProof := exercise_10_3_4_pos
+abbrev PositiveSlopeProof := @exercise_10_3_4_pos
 abbrev exercise_10_3_4_neg := @proposition_10_3_3_neg
-abbrev NegativeSlopeProof := exercise_10_3_4_neg
+abbrev NegativeSlopeProof := @exercise_10_3_4_neg
 abbrev exercise_10_3_4_zero := @proposition_10_3_3_zero
-abbrev ZeroSlopeProof := exercise_10_3_4_zero
+abbrev ZeroSlopeProof := @exercise_10_3_4_zero
 
 theorem exercise_10_3_5_hint :
     let X := univ \ {(0:ℝ)}

@@ -67,9 +67,9 @@ theorem equation_f_14_prime (b : Branch F f a) (i : (vertical F (a,f a)).IsInver
     ⟨(partials_total h).continuousAt, h.self_of_nhds.2.2.2⟩)
   filter_upwards [e, (tendsto_id.prodMk_nhds b.cont.tendsto).eventually k] with x hx h
   have g : ContinuousAt (fun t => (t,f t)) x := continuousAt_id.prodMk hx.1.cont
-  have p := h.self_of_nhds
+  have p : Partials F (x,f x) := h.self_of_nhds
   exact ⟨equation_f_14 hx.1 (partials_total h) hx.2,
-    (((p613_l96 hx.2).comp (p.2.2.2.comp g)).clm_comp (p.2.2.1.comp g)).neg⟩
+    (((p613_l96 hx.2).comp p.2.2.2).clm_comp p.2.2.1).neg.comp (f := fun t => (t,f t)) g⟩
 abbrev ImplicitDifferentialAlongGraph := @equation_f_14_prime
 
 theorem p613_l70 (b : Branch F f a) (i : (vertical F (a,f a)).IsInvertible)

@@ -43,7 +43,8 @@ theorem shiftedCorner (a x : ℝ) : DifferentiableAt ℝ (fun t => |t-a|) x ↔ 
   constructor
   · intro h he
     subst x
-    have H := h.comp_of_eq 0 ((differentiableAt_id (𝕜 := ℝ)).add_const a) (by simp)
+    have hg : DifferentiableAt ℝ (fun t => |t-a|) ((fun z : ℝ => z+a) 0) := by simpa using h
+    have H := hg.comp (f := fun z : ℝ => z+a) 0 ((differentiableAt_id (𝕜 := ℝ) (x := (0:ℝ))).add_const a)
     exact not_differentiableAt_abs_zero (by simpa [Function.comp_def] using H)
   exact fun h => ((differentiableAt_id (𝕜 := ℝ)).sub_const a).abs (sub_ne_zero.mpr h)
 
@@ -59,10 +60,10 @@ theorem p171_l29 (s : Finset ℝ) : ∃ f : ℝ → ℝ, Continuous f ∧
     · subst x
       simp only [Finset.mem_insert_self,not_true_eq_false,iff_false]
       intro u
-      exact (shiftedCorner a a).mp (by simpa using u.sub ((E a).mpr ha)) rfl
+      exact (shiftedCorner a a).mp (by simpa [Pi.sub_def] using u.sub ((E a).mpr ha)) rfl
     have D := (shiftedCorner a x).mpr h
     simp only [Finset.mem_insert,h,false_or,← E]
-    exact ⟨fun H => by simpa using H.sub D, fun H => H.add D⟩
+    exact ⟨fun H => by simpa [Pi.sub_def] using H.sub D, fun H => H.add D⟩
 
 abbrev roughTerm (n : ℕ) (x : ℝ) := (1/2:ℝ)^n * cos (3^n*x)
 theorem p171_l35 : (∀ x, Summable (fun n => roughTerm n x)) ∧
@@ -118,6 +119,7 @@ theorem theorem_6_1_5 : HasDerivWithinAt f d A c ↔ ∃ φ : ℝ → ℝ,
       simp [φ,u,div_mul_cancel₀ _ (sub_ne_zero.mpr u)]
   rintro ⟨φ,h,rfl,F⟩
   exact (puncture.mp h).congr' ((inputs A c).mono fun x hx => by
+    dsimp only
     rw [F x hx.1,mul_div_cancel_right₀ _ (sub_ne_zero.mpr hx.2)])
 
 theorem p174_l11 (x : ℝ) : HasDerivAt (fun t => t^3) (3*x^2) x :=

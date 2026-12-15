@@ -33,9 +33,9 @@ abbrev SignedSquareIncrements := example_11_8_2
 theorem example_11_8_3 (I : Set ℝ) : inc id I = width I := rfl
 abbrev IdentityIncrement := example_11_8_3
 abbrev exercise_11_8_1 := @lemma_11_8_4
-abbrev IncrementInduction := exercise_11_8_1
+abbrev IncrementInduction := @exercise_11_8_1
 abbrev exercise_11_8_1_hint := @p287_l16
-abbrev PeelAnIncrement := exercise_11_8_1_hint
+abbrev PeelAnIncrement := @exercise_11_8_1_hint
 
 theorem example_11_8_6 :
     let f : ℝ → ℝ := fun x => if x < 2 then 4 else 2
@@ -45,12 +45,12 @@ theorem example_11_8_6 :
   have a : ∀ x ∈ Ico 1 2, f x = 4 := fun x m => if_pos m.2
   have b : ∀ x ∈ Icc 2 3, f x = 2 := fun x m => if_neg m.1.not_gt
   have p : Part (Icc 1 3) P :=
-    Part.two boxCC boxCO boxCC (by ext; simp; grind) (by rw [disjoint_left]; simp; grind)
+    Part.two boxCC boxCO boxCC (by ext; simp <;> grind) (by rw [disjoint_left]; simp <;> grind)
   have u : Flat P f := by
-    simp only [P,Flat,definition_11_2_3,Finset.forall_mem_insert,Finset.forall_mem_singleton]
+    simp only [P,Flat,definition_11_2_3,Finset.forall_mem_insert,Finset.mem_singleton, forall_eq]
     exact ⟨⟨_,a⟩,⟨_,b⟩⟩
   refine ⟨p,u,?_⟩
-  rw [← pc_eq p u,pc_pair p (by rw [disjoint_left]; simp; grind) ⟨P,p,u⟩,
+  rw [← pc_eq p u,pc_pair p (by rw [disjoint_left]; simp <;> grind) ⟨P,p,u⟩,
     pc_const boxCO a,pc_const boxCC b,(edgeCO (show (1:ℝ) ≤ 2 by norm_num)).value,
     (edgeCC (show (2:ℝ) ≤ 3 by norm_num)).value]
   norm_num
@@ -74,7 +74,7 @@ theorem p312_l18 : ¬ ContinuousAt jump 0 ∧ StieltjesIntegrable jump (Icc (-1)
   refine ⟨p312_l16_continuous.2.1,_,Has.step (p311_l33 (jumpMono.monotoneOn _) boxCC) ?_⟩
   have a : PC (Icc (-1) 0) jump := pcConst boxCC ⟨0,fun x m => if_neg m.2.not_gt⟩
   have b : PC (Ioc 0 1) jump := pcConst boxOC ⟨1,fun x m => if_pos m.1⟩
-  exact a.join b boxCC (by ext; simp; grind) (by rw [disjoint_left]; simp; grind)
+  exact a.join b boxCC (by ext; simp <;> grind) (by rw [disjoint_left]; simp <;> grind)
 abbrev CommonJumpCanIntegrate := p312_l18
 
 abbrev exercise_11_8_5_sign := Real.sign

@@ -29,7 +29,7 @@ theorem midterm_3_9_min {E : Type*} [MetricSpace E] {S : Set E} {ε : ℝ}
     (∃ F, midterm_3_9_grid S ε F ∧ F.card = netSize S ε) ∧
     ∀ F, midterm_3_9_grid S ε F → netSize S ε ≤ F.card := by
   obtain ⟨F,k⟩ := h
-  exact ⟨Nat.sInf_mem ⟨F.card,F,k,rfl⟩,fun G l => Nat.sInf_le ⟨G,l,rfl⟩⟩
+  exact ⟨Nat.sInf_mem (s := {n : ℕ | ∃ G, midterm_3_9_grid S ε G ∧ G.card = n}) ⟨F.card,F,k,rfl⟩,fun G l => Nat.sInf_le ⟨G,l,rfl⟩⟩
 abbrev LeastStrictGridSize := @midterm_3_9_min
 
 def packing {E : Type*} [MetricSpace E] (S : Set E) (ε : ℝ) (F : Finset E) :=
@@ -109,7 +109,9 @@ theorem midterm_3_9_region {n : ℕ} {S : Set (Point n)} {x y : Point n} {r R ε
     exact b
   obtain ⟨⟨F,k,e⟩,a⟩ := boundedPacking p h
   refine ⟨?_,(le_div_iff₀ (by positivity)).mp a⟩
-  have z : volume (⋃ t ∈ F, ball t ε) ≠ ⊤ := by finiteness
+  have z : volume (⋃ t ∈ F, ball t ε) ≠ ⊤ := by
+    apply ne_top_of_le_ne_top (b := ∑ t ∈ F, volume (ball t ε)) (ENNReal.sum_ne_top.mpr fun _ _ => measure_ball_ne_top)
+    exact measure_biUnion_finset_le _ _
   have b := (measureReal_mono (l.trans k.2) z).trans
     (measureReal_biUnion_finset_le F (fun t => ball t ε))
   simp_rw [ballVolume x hr,ballVolume _ p,Finset.sum_const,nsmul_eq_mul,e,← mul_assoc] at b
@@ -226,7 +228,7 @@ private lemma reciprocalBound {ε : ℝ} (p : 0 < ε) (q : ε < 1)
     linarith
   have b : (B.card:ℝ) ≤ 2/√ε := by
     let N := ⌈1/√ε⌉₊
-    have sub : B ⊆ (Finset.range N).image (fun n => (n:ℝ)⁻¹) := by
+    have sub : B ⊆ (Finset.range N).image (fun n : ℕ => (n:ℝ)⁻¹) := by
       intro x hx
       obtain ⟨i,rfl⟩ := k.1 (Finset.mem_filter.mp hx).1
       have t : √ε < (i:ℝ)⁻¹ := not_le.mp (Finset.mem_filter.mp hx).2
@@ -240,16 +242,16 @@ private lemma reciprocalBound {ε : ℝ} (p : 0 < ε) (q : ε < 1)
     apply (Nat.ceil_lt_add_one (by positivity : 0 ≤ 1/√ε)).le.trans
     field_simp; linarith
   have c : (A.card:ℝ)+(B.card:ℝ) = F.card := by
-    exact_mod_cast Finset.card_filter_add_card_filter_not (fun x => x ≤ √ε) F
+    exact_mod_cast Finset.card_filter_add_card_filter_not (s := F) (fun x => x ≤ √ε)
   rw [← c]
   have t : (A.card:ℝ) ≤ 4/√ε := (le_div_iff₀ r).mpr (le_of_mul_le_mul_right
     (by rw [mul_assoc,← sq,e]; exact a) r)
-  linarith
+  exact (add_le_add t b).trans_eq (by ring)
 
 -- 569:15-16 For the reciprocal sequence including zero, εN² stays between two positive constants.
 theorem midterm_3_9_half : Tendsto (entropyRatio reciprocals) (𝓝[>] 0) (𝓝 (1/2)) := by
   classical
-  suffices t : Tendsto (entropyRatio reciprocals) (𝓝[>] 0) (𝓝 (((1:ℕ):ℝ)/((2:ℕ):ℝ))) by simpa
+  suffices t : Tendsto (entropyRatio reciprocals) (𝓝[>] 0) (𝓝 (((1:ℕ):ℝ)/((2:ℕ):ℝ))) by simpa using t
   apply logSqueeze (by decide) (by norm_num : (0:ℝ) < 1/16) (by norm_num : (0:ℝ) < 36)
   filter_upwards [self_mem_nhdsWithin,eventually_nhdsWithin_of_eventually_nhds
     (gt_mem_nhds (by norm_num : (0:ℝ) < 1/16))] with ε hε h
@@ -266,9 +268,8 @@ theorem midterm_3_9_half : Tendsto (entropyRatio reciprocals) (𝓝[>] 0) (𝓝 
   have hi : (N:ℝ)*(2*√ε) ≤ 1 :=
     (le_div_iff₀ (by positivity)).mp (Nat.floor_le (by positivity))
   have c (i : Fin N) : ∃ x ∈ F, dist (((i.val:ℝ)+1)⁻¹) x < ε := by
-    apply mem_iUnion₂.mp
-    apply k.2
-    exact ⟨i.val+1,by push_cast; rfl⟩
+    obtain ⟨x,hx,hd⟩ := mem_iUnion₂.mp (k.2 (show ((i.val:ℝ)+1)⁻¹ ∈ reciprocals from ⟨i.val+1,by push_cast; rfl⟩))
+    exact ⟨x,hx,Metric.mem_ball.mp hd⟩
   choose f hf hd using c
   have sep (i j : Fin N) (lt : i < j) : f i ≠ f j := by
     intro eq
@@ -295,7 +296,7 @@ theorem midterm_3_9_half : Tendsto (entropyRatio reciprocals) (𝓝[>] 0) (𝓝 
   have v := lo.trans (Nat.cast_le.mpr b)
   rw [div_le_iff₀ (by positivity)] at v
   rw [le_div_iff₀ r] at u
-  rw [pow_one,← e,← mul_pow]
+  rw [pow_one,show (netSize reciprocals ε:ℝ)^2*ε = ((netSize reciprocals ε:ℝ)*√ε)^2 by rw [mul_pow,e]]
   constructor <;> nlinarith [show 0 ≤ (netSize reciprocals ε:ℝ)*√ε by positivity]
 abbrev HalfDimensionalSequence := @midterm_3_9_half
 

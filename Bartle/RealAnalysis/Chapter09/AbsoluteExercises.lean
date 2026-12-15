@@ -28,10 +28,10 @@ theorem exercise_9_1_6 : sumsTo logGap (-log 2) ∧ Absolute logGap := by
     rw [add_zero] at u
     apply u.congr'
     filter_upwards [eventually_ge_atTop 1] with n hn
-    rw [hint_9_1_6 _ hn,show (1:ℝ)+1/n = (n+1)/n by field_simp; ring,
+    rw [hint_9_1_6 _ hn,show (1:ℝ)+1/n = (n+1)/n by field_simp,
       log_div (by positivity) (by positivity)]
     ring
-  refine ⟨s,(exercise_3_7_2 _).mpr (scaleSeries (-1) ⟨_,s⟩)⟩
+  refine ⟨s,(exercise_3_7_2 ?_).mpr (scaleSeries (-1) ⟨_,s⟩)⟩
   filter_upwards [eventually_ge_atTop 2] with n hn
   have p : 1 ≤ (n:ℝ)^2 := one_le_pow₀ (by exact_mod_cast (show 1 ≤ n by omega))
   have q : logGap n ≤ 0 := by
@@ -99,10 +99,10 @@ theorem exercise_9_1_10 : ∃ x, definition_3_3_1_b x ∧ divergent x ∧ Lim (f
     unfold f; apply one_div_le_one_div_of_le (mul_pos (by exact_mod_cast hi : 0 < (i:ℝ)) q)
     gcongr
   · exact mt (exercise_3_7_2 ((eventually_ge_atTop 2).mono fun n e =>
-      show f n = 1/((n:ℝ)*log n) by simp [f,max_eq_left e])).mp exercise_3_7_14_a
+      show f n = 1/((n:ℝ)*log n) by simp [f,max_eq_left e,max_eq_left (show (2:ℝ) ≤ n by exact_mod_cast e)])).mp exercise_3_7_14_a
   · apply (tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).inv_tendsto_atTop.congr'
     filter_upwards [eventually_ge_atTop 2] with n e
-    simp [f,max_eq_left e,one_div,mul_inv_rev,show (n:ℝ) ≠ 0 by positivity,mul_comm,mul_left_comm]
+    simp [f,max_eq_left e,max_eq_left (show (2:ℝ) ≤ n by exact_mod_cast e),one_div,mul_inv_rev,show (n:ℝ) ≠ 0 by positivity,mul_comm,mul_left_comm]
 
 -- 385:49-49 SquareWeightBound
 theorem hint_9_1_11 {n : ℕ} (hn : 1 ≤ n) (e : |(n:ℝ)^2*x n| ≤ a) :
@@ -126,8 +126,9 @@ theorem exercise_9_1_12 (p : 0 < a) : ordered (fun n => (1+a^n)⁻¹) ↔ 1 < a 
     apply theorem_3_7_7_a _ (orderedOfSummable
       (summable_geometric_of_lt_one (inv_nonneg.mpr p.le) (inv_lt_one_of_one_lt₀ g)))
     filter_upwards with n
-    rw [inv_pow]; exact ⟨by positivity,one_div_le_one_div_of_le (by positivity) (by linarith) |>
-      (fun h => by simpa only [one_div] using h)⟩
+    change 0 ≤ (1+a^n)⁻¹ ∧ (1+a^n)⁻¹ ≤ (a⁻¹)^n
+    rw [inv_pow]
+    exact ⟨by positivity,inv_anti₀ (pow_pos p n) (by linarith)⟩
 
 def gap (n : ℕ) := √((n:ℝ)+1)-√(n:ℝ)
 -- 385:50-51 RootGapRationalization
@@ -138,10 +139,11 @@ theorem hint_9_1_13_a : (∀ n, gap n = 1/(√((n:ℝ)+1)+√(n:ℝ))) ∧
     nlinarith [sq_sqrt (show (0:ℝ) ≤ n+1 by positivity),sq_sqrt (Nat.cast_nonneg (α := ℝ) n)]
   refine ⟨e,?_⟩
   have t := example_3_7_9_c.1.inv₀ one_ne_zero
-  have u := (t.add_const 1).const_div 2 (by norm_num)
+  have u := (tendsto_const_nhds (x := (2:ℝ))).div (t.add_const 1) (by norm_num)
   norm_num at u
   apply u.congr'
   filter_upwards [eventually_ge_atTop 1] with n hn
+  dsimp only [Pi.div_apply]
   rw [e]; field_simp; nlinarith [sq_sqrt (Nat.cast_nonneg (α := ℝ) n)]
 -- 268:52-54 RootGapOverRoot
 theorem exercise_9_1_13_a : divergent (fun n => gap n/√(n:ℝ)) := by
@@ -149,7 +151,7 @@ theorem exercise_9_1_13_a : divergent (fun n => gap n/√(n:ℝ)) := by
   have u := (theorem_3_7_8_a (fun n hn => by rw [hint_9_1_13_a.1]; positivity)
     (fun n hn => by positivity) hint_9_1_13_a.2 one_ne_zero).mp h
   apply example_3_7_6_b.2
-  convert scaleSeries 2 u using 1; ext n; ring_nf; simp [div_eq_mul_inv,mul_inv_rev]; ring
+  convert scaleSeries 2 u using 1; ext n; ring_nf
 
 -- 385:52-52 RootGapMajorant
 theorem hint_9_1_13_b (n : ℕ) (hn : 1 ≤ n) : 0 ≤ gap n/n ∧ gap n/n ≤ pTerm (3/2) n := by

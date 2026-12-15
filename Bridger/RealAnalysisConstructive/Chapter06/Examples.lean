@@ -7,7 +7,7 @@ open Set Chapter04 Chapter05 Real
 variable {S : Set ℝ} {f g : ℝ → ℝ} {a b c x y e : ℝ}
 
 lemma secondOrder (p : 0 < c) (h : ∀ x ∈ S, ∀ y ∈ S, y ≠ x →
-    |dq f x y-g x|*c ≤ |y-x|) : UD f g S :=
+    |dq f x y-g x| * c ≤ |y-x|) : UD f g S :=
   fun _ t => ⟨_,mul_pos t p,fun x i y j n z =>
     le_of_mul_le_mul_right ((h x i y j n).trans z.le) p⟩
 
@@ -126,7 +126,7 @@ theorem p206_l42_counterexample :
   linarith [neg_le_abs ((log 2)/(1/8)-8)]
 
 theorem p206_l42_corrected (p : 0 < c) (i : c ≤ x) (j : c ≤ y) (n : y ≠ x) :
-    |dq log x y-1/x|*(c*c) ≤ |y-x| := by
+    |dq log x y-1/x| * (c*c) ≤ |y-x| := by
   have X := p.trans_le i
   have Y := p.trans_le j
   have h : |dq log x y-1/x| ≤ |1/y-1/x| := by
@@ -139,10 +139,10 @@ theorem p206_l42_corrected (p : 0 < c) (i : c ≤ x) (j : c ≤ y) (n : y ≠ x)
       rw [abs_of_nonpos (sub_nonpos.mpr r)]
       exact le_trans (by linarith : -(dq log x y-1/x) ≤ -(1/y-1/x)) (neg_le_abs _)
   calc
-    _ ≤ |1/y-1/x|*(y*x) := by gcongr
+    _ ≤ |1/y-1/x| * (y*x) := by gcongr
     _ = _ := by
       rw [← abs_of_pos (mul_pos Y X),← abs_mul,abs_sub_comm y]
-      congr 1; field_simp; ring
+      congr 1 <;> field_simp <;> ring
 
 theorem proposition_6_1_15 (p : 0 < c) : UD log (fun x => 1/x) (Ici c) :=
   secondOrder (mul_pos p p) (fun _ i _ j => p206_l42_corrected p i j)
@@ -176,7 +176,7 @@ theorem exercise_6_1_1_d (p : 0 < c) :
   have Y := abs_pos.mp (p.trans_le j)
   have N := sub_ne_zero.mpr n
   calc
-    _ ≤ |dq (fun t => 1/t) x y- -1/x^2|*(|y|*|x|^2) := by gcongr
+    _ ≤ |dq (fun t => 1/t) x y- -1/x^2| * (|y| * |x|^2) := by gcongr
     _ = _ := by
       rw [← abs_pow,← abs_mul,← abs_mul]
       congr 1; unfold dq definition_6_1_1; field_simp; ring

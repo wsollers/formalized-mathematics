@@ -3,6 +3,8 @@ import Bartle.RealAnalysis.Chapter05.Uniform
 import Mathlib.Analysis.Calculus.Darboux
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
+import Mathlib.Topology.Order.OrderClosedExtr
+
 namespace Bartle.RealAnalysis.Chapter06
 noncomputable section
 open Set Filter Topology Real Chapter04 Chapter05
@@ -35,11 +37,11 @@ theorem p180_l23 (u : c ∈ Icc (0:ℝ) 1) :
     (show IsLocalMaxOn id (Icc (0:ℝ) 1) 1 from eventually_mem_nhdsWithin.mono fun _ t => t.2)⟩,D⟩
   · rcases edge (.inl m) with h|rfl
     · exact h
-    obtain ⟨x,l,w⟩ := ((self_mem_nhdsWithin : ∀ᶠ x : ℝ in 𝓝[<] 1, x < 1).and
+    obtain ⟨x,l,w⟩ := (Filter.Eventually.and (self_mem_nhdsWithin : ∀ᶠ x : ℝ in 𝓝[<] 1, x < 1)
       (m.filter_mono (nhdsWithin_le_of_mem (Icc_mem_nhdsLT zero_lt_one)))).exists
     exact False.elim (l.not_ge w)
   rcases edge (.inr m) with rfl|h
-  · obtain ⟨x,l,w⟩ := ((self_mem_nhdsWithin : ∀ᶠ x : ℝ in 𝓝[>] 0, 0 < x).and
+  · obtain ⟨x,l,w⟩ := (Filter.Eventually.and (self_mem_nhdsWithin : ∀ᶠ x : ℝ in 𝓝[>] 0, 0 < x)
       (m.filter_mono (nhdsWithin_le_of_mem (Icc_mem_nhdsGT zero_lt_one)))).exists
     exact False.elim (l.not_ge w)
   exact h
@@ -77,8 +79,8 @@ theorem figure_6_2_2 (l : a < b) (C : ContinuousOn f (Icc a b)) (H : Slopes f D 
   obtain ⟨x,h,e⟩ := theorem_6_2_4 l C H
   dsimp
   rw [e,mul_div_cancel_right₀ _ (sub_ne_zero.mpr l.ne')]
-  exact ⟨by ring,by ring,x,h,rfl,by simpa using
-    ((H x h).sub_const (f a)).sub (((hasDerivAt_id' x).sub_const a).const_mul (D x))⟩
+  refine ⟨by ring,by ring,x,h,rfl,?_⟩
+  simpa [Pi.sub_def] using ((H x h).sub_const (f a)).sub (((hasDerivAt_id' x).sub_const a).const_mul (D x))
 
 theorem theorem_6_2_5 (C : ContinuousOn f (Icc a b)) (H : Slopes f (fun _ => 0) a b) :
     ∀ x ∈ Icc a b, f x = f a := by
@@ -122,7 +124,7 @@ theorem theorem_6_2_7_b (i : OrdConnected I) (h : DifferentiableOn ℝ f I) :
 theorem p183_l22 : StrictMono (fun t : ℝ => t^3) ∧ StrictAnti (fun t : ℝ => -(t^3)) ∧
     HasDerivAt (fun t : ℝ => t^3) 0 0 ∧ HasDerivAt (fun t : ℝ => -(t^3)) 0 0 := by
   have h : StrictMono (fun t : ℝ => t^3) := (show Odd 3 from ⟨1,rfl⟩).strictMono_pow
-  exact ⟨h,fun _ _ l => neg_lt_neg (h l),flatMonomial (by decide),by simpa using (p174_l11 0).neg⟩
+  exact ⟨h,fun _ _ l => neg_lt_neg (h l),flatMonomial (by decide),by simpa [Pi.neg_def] using (p174_l11 0).neg⟩
 
 def p183_l25 (f : ℝ → ℝ) (c : ℝ) := ∃ s ∈ 𝓝 c, MonotoneOn f s
 

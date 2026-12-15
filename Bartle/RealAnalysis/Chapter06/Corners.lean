@@ -15,17 +15,17 @@ theorem exercise_6_1_8_a (x : ℝ) :
       HasDerivAt (fun t => |t|+|t+1|) (if x < -1 then -2 else if x < 0 then 0 else 2) x := by
     split_ifs with u v
     · convert (hasDerivAt_abs_neg (by linarith : x < 0)).add
-        ((hasDerivAt_abs_neg (by linarith : x+1 < 0)).comp x h) using 1; norm_num
+        ((hasDerivAt_abs_neg (by linarith : x+1 < 0)).comp x h) using 1 <;> first | rfl | norm_num
     · convert (hasDerivAt_abs_neg v).add ((hasDerivAt_abs_pos
-        (by linarith : 0 < x+1)).comp x h) using 1; norm_num
+        (by grind : 0 < x+1)).comp x h) using 1 <;> first | rfl | norm_num
     convert (hasDerivAt_abs_pos (by grind : 0 < x)).add ((hasDerivAt_abs_pos
-      (by linarith : 0 < x+1)).comp x h) using 1; norm_num
+      (by grind : 0 < x+1)).comp x h) using 1 <;> first | rfl | norm_num
   refine ⟨⟨fun H => ⟨fun a => ?_,fun b => ?_⟩,fun ⟨a,b⟩ => (D a b).differentiableAt⟩,D⟩
   · subst x
     apply (shiftedCorner (-1) (-1)).mp _ rfl
-    simpa [sub_neg_eq_add] using H.sub (hasDerivAt_abs_neg (by norm_num : (-1:ℝ) < 0)).differentiableAt
+    simpa [Pi.sub_def,sub_neg_eq_add] using H.sub (hasDerivAt_abs_neg (by norm_num : (-1:ℝ) < 0)).differentiableAt
   subst x
-  exact not_differentiableAt_abs_zero (by simpa using H.sub (h.differentiableAt.abs (by norm_num)))
+  exact not_differentiableAt_abs_zero (by simpa [Pi.sub_def] using H.sub (h.differentiableAt.abs (by norm_num)))
 
 theorem exercise_6_1_8_b (x : ℝ) :
     (DifferentiableAt ℝ (fun t => 2*t+|t|) x ↔ x ≠ 0) ∧
@@ -33,15 +33,15 @@ theorem exercise_6_1_8_b (x : ℝ) :
   have h := (hasDerivAt_id' x).const_mul 2
   have D (a : x ≠ 0) : HasDerivAt (fun t => 2*t+|t|) (if x < 0 then 1 else 3) x := by
     rcases a.lt_or_gt with l|r
-    · simpa [l] using h.add (hasDerivAt_abs_neg l)
-    simpa [r.not_gt] using h.add (hasDerivAt_abs_pos r)
+    · rw [if_pos l]; convert h.add (hasDerivAt_abs_neg l) using 1 <;> first | rfl | norm_num
+    rw [if_neg r.not_gt]; convert h.add (hasDerivAt_abs_pos r) using 1 <;> first | rfl | norm_num
   refine ⟨⟨fun H a => ?_,fun a => (D a).differentiableAt⟩,D⟩
-  subst x; exact not_differentiableAt_abs_zero (by simpa using H.sub h.differentiableAt)
+  subst x; exact not_differentiableAt_abs_zero (by simpa [Pi.sub_def] using H.sub h.differentiableAt)
 
 theorem exercise_6_1_8_c (x : ℝ) : HasDerivAt (fun t => t*|t|) (2*|x|) x := by
   rcases lt_trichotomy x 0 with h|rfl|h
   · convert (hasDerivAt_id' x).mul (hasDerivAt_abs_neg h) using 1
-    rw [abs_of_neg h]; ring
+    all_goals first | rfl | (rw [abs_of_neg h]; ring)
   · simp only [abs_zero,mul_zero]
     apply flatBound (by simp)
     intro t
@@ -49,7 +49,7 @@ theorem exercise_6_1_8_c (x : ℝ) : HasDerivAt (fun t => t*|t|) (2*|x|) x := by
     · simp [ht]
     rw [mul_comm,mul_div_cancel_right₀ _ ht,abs_abs]
   convert (hasDerivAt_id' x).mul (hasDerivAt_abs_pos h) using 1
-  rw [abs_of_pos h]; ring
+  all_goals first | rfl | (rw [abs_of_pos h]; ring)
 
 theorem exercise_6_1_8_d (x : ℝ) :
     (DifferentiableAt ℝ (fun t => |sin t|) x ↔ x ∉ range (fun n : ℤ => (n:ℝ)*π)) ∧
@@ -91,7 +91,7 @@ theorem hint_6_1_10 (x : ℝ) :
   have D := ((p170_l55 x).inv (pow_ne_zero 2 h)).sin
   simp only [Pi.inv_apply,← one_div] at D
   convert (p170_l55 x).mul D using 1
-  field_simp; ring
+  all_goals first | rfl | (field_simp [h]; ring)
 
 theorem exercise_6_1_10 : Differentiable ℝ fast ∧ ¬ BddBelow (deriv fast '' Icc (-1) 1) := by
   refine ⟨fun x => (hint_6_1_10 x).differentiableAt,?_⟩
@@ -139,9 +139,8 @@ theorem exercise_6_1_12_corrected {r : ℚ} (hr : 0 < r) {P : ℝ → ℝ}
   have a : 0 < (r:ℝ)-1 := sub_pos.mpr (by exact_mod_cast h)
   apply ((E 0).mpr _).differentiableAt
   have T : Has univ 0 (fun x => |x|^((r:ℝ)-1)) 0 := by
-    simpa [zero_rpow a.ne'] using
-      (((continuous_rpow_const a.le).comp continuous_abs).continuousAt (x := 0)).continuousWithinAt
-        (s := univ \ {(0:ℝ)})
+    have lim := ((continuous_rpow_const a.le).comp continuous_abs).continuousAt (x := (0:ℝ))
+    simpa [Function.comp_def, zero_rpow a.ne'] using lim.tendsto.mono_left (show approach univ 0 ≤ 𝓝 0 from nhdsWithin_le_nhds)
   apply absSqueeze T
   filter_upwards [inputs univ 0] with x hx
   unfold q

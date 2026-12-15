@@ -11,7 +11,7 @@ theorem rightControl (h : RI (Icc a b) f t) (k : MonotoneOn f (Icc a b))
     ∃ y ∈ Ioc x b, ∀ z ∈ Ioc x y,
       lowCell f (Ioc x b) ≤ f z ∧ f z < lowCell f (Ioc x b) + ε := by
   have s : Ioc x b ⊆ Icc a b := fun _ m => ⟨u.trans m.1.le,m.2⟩
-  obtain ⟨_,⟨y,m,rfl⟩,l⟩ := exists_lt_of_csInf_lt ((Ioc_nonempty v).image f)
+  obtain ⟨_,⟨y,m,rfl⟩,l⟩ := exists_lt_of_csInf_lt ((nonempty_Ioc.mpr v).image f)
     (lt_add_of_pos_right _ e)
   refine ⟨y,m,fun z n => ?_⟩
   have w : z ∈ Ioc x b := ⟨n.1,n.2.trans m.2⟩
@@ -22,7 +22,7 @@ theorem leftControl (h : RI (Icc a b) f t) (k : MonotoneOn f (Icc a b))
     ∃ y ∈ Ico a x, ∀ z ∈ Ico y x,
       highCell f (Ico a x) - ε < f z ∧ f z ≤ highCell f (Ico a x) := by
   have s : Ico a x ⊆ Icc a b := fun _ m => ⟨m.1,m.2.le.trans v⟩
-  obtain ⟨_,⟨y,m,rfl⟩,l⟩ := exists_lt_of_lt_csSup ((Ico_nonempty u).image f)
+  obtain ⟨_,⟨y,m,rfl⟩,l⟩ := exists_lt_of_lt_csSup ((nonempty_Ico.mpr u).image f)
     (sub_lt_self _ e)
   refine ⟨y,m,fun z n => ?_⟩
   have w : z ∈ Ico a x := ⟨m.1.trans n.1,n.2⟩
@@ -70,11 +70,11 @@ theorem exercise_11_9_3_hint (k : MonotoneOn f (Icc a b)) (m : x ∈ Ioo a b)
   have r := corollary_9_3_13 B.2 (exercise_10_1_1 s (Icc_subset_Icc m.1.le le_rfl)
     B.1 (closedCluster m.2 B.1)).2
   have u : highCell f (Ico a x) ≤ f x := by
-    apply csSup_le ((Ico_nonempty m.1).image f)
+    apply csSup_le ((nonempty_Ico.mpr m.1).image f)
     rintro _ ⟨z,n,rfl⟩
     exact k ⟨n.1,n.2.le.trans m.2.le⟩ s.1 n.2.le
   have v : f x ≤ lowCell f (Ioc x b) := by
-    apply le_csInf ((Ioc_nonempty m.2).image f)
+    apply le_csInf ((nonempty_Ioc.mpr m.2).image f)
     rintro _ ⟨z,n,rfl⟩
     exact k s.1 ⟨m.1.le.trans n.1.le,n.2⟩ n.1.le
   exact ⟨le_antisymm u (v.trans_eq (r.trans l.symm)),

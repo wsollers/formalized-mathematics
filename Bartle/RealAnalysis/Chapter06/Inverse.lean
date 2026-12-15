@@ -9,7 +9,7 @@ variable {f g D : ℝ → ℝ} {A B : Set ℝ} {x y d e : ℝ} {n : ℕ}
 theorem p176_l55 (a : x ∈ A) (u : UniqueDiffWithinAt ℝ A x)
     (p : MapsTo f A B) (v : LeftInvOn g f A) (h : HasDerivWithinAt f d A x)
     (k : HasDerivWithinAt g e B (f x)) : e*d = 1 :=
-  u.eq_deriv id ((theorem_6_1_6 p h k).congr_of_mem (fun _ ht => (v ht).symm) a)
+  UniqueDiffWithinAt.eq_deriv A u ((theorem_6_1_6 p h k).congr_of_mem (fun _ ht => (v ht).symm) a)
     (hasDerivWithinAt_id _ _)
 
 theorem inverseSlope (p : MapsTo g B A) (r : LeftInvOn f g B)
@@ -74,8 +74,8 @@ theorem example_6_1_10_a : StrictMono quint ∧ ∃ g, Function.LeftInverse g qu
     obtain ⟨x,_,_,hx⟩ := theorem_5_3_7 ordConnected_univ
       (f := quint) (fun t _ => (h t).continuousAt.continuousWithinAt)
       (mem_univ (-a)) (mem_univ a) (k := y)
-      (by unfold quint; rw [show (-a)^5 = -(a^5) by ring]; unfold a at *; linarith [neg_le_abs y])
-      (by unfold quint; unfold a at *; linarith [le_abs_self y])
+      (by unfold quint; rw [show (-a)^5 = -(a^5) by ring]; unfold a at *; linarith [neg_le_abs y,abs_nonneg y])
+      (by unfold quint; unfold a at *; linarith [le_abs_self y,abs_nonneg y])
     exact ⟨x,hx⟩
   obtain ⟨m,g,l,r,d⟩ := inverseWhole h (fun t => by positivity) s
   have h₁ := d 1
@@ -91,8 +91,8 @@ theorem example_6_1_10_b (hn : 0 < n) (e : Even n) :
     (∀ y : ℝ, 0 < y → HasDerivAt (rootN n) ((n:ℝ)⁻¹*y^((n:ℝ)⁻¹-1)) y) ∧
     ¬ DifferentiableWithinAt ℝ (rootN n) (Ici 0) 0 := by
   refine ⟨fun _ h => Real.hasDerivAt_rpow_const (.inl h.ne'),?_⟩
-  have p := p177_l35 (show (0:ℝ) ∈ Ici 0 from le_rfl) (uniqueDiffWithinAt_Ici 0)
-    (show MapsTo (fun x : ℝ => x^n) (Ici 0) (Ici 0) from fun _ h => pow_nonneg h _)
+  have p := p177_l35 (show (0:ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl) (uniqueDiffWithinAt_Ici 0)
+    (show MapsTo (fun x : ℝ => x^n) (Ici 0) (Ici 0) from fun x h => mem_Ici.mpr (pow_nonneg (mem_Ici.mp h) _))
     (figure_5_6_5 hn).2.2.1 (flatMonomial (show 1 < n by obtain ⟨k,hk⟩ := e; omega)).hasDerivWithinAt
   simpa [zero_pow hn.ne'] using p
 
@@ -108,7 +108,7 @@ theorem example_6_1_10_c (hn : 1 < n) (o : Odd n) :
       (hasDerivAt_pow n _) (by positivity) (Eventually.of_forall fun x => (p166_l15 o x).2)
   have t := p177_l35 (mem_univ 0) uniqueDiffWithinAt_univ (mapsTo_univ (fun t : ℝ => t^n) univ)
     (g := oddRoot n) (fun {_} _ => (p166_l15 o _).1) (flatMonomial hn).hasDerivWithinAt
-  simpa [zero_pow o.pos.ne'] using t
+  simpa [zero_pow o.pos.ne',differentiableWithinAt_univ] using t
 
 theorem example_6_1_10_d {r : ℚ} (_ : 0 < r) :
     (∀ x : ℝ, 0 < x → HasDerivAt (fun t => t^(r:ℝ)) (r*x^((r:ℝ)-1)) x) ∧

@@ -95,6 +95,6 @@ theorem lemma_11_9_5 (i : Box I) (d : Antiderivative I f F) (e : Antiderivative 
   linarith [exercise_11_9_2_hint_mvt i d e n m t]
 abbrev PrimitiveAmbiguity := @lemma_11_9_5
 abbrev exercise_11_9_2 := @lemma_11_9_5
-abbrev ConstantOfIntegrationProof := exercise_11_9_2
+abbrev ConstantOfIntegrationProof := @exercise_11_9_2
 
 end Tao.Analysis1.Chapter11

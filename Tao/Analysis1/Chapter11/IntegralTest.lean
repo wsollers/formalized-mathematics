@@ -38,7 +38,7 @@ abbrev RightAndLeftUnitRectangles := @exercise_11_6_3_hint
 
 theorem proposition_11_6_4 (h : AntitoneOn f (Ici 0)) (p : ∀ x ∈ Ici (0:ℝ), 0 ≤ f x) :
     SeriesConverges (samples f) ↔ finiteArea f := by
-  have z (n : ℕ) : 0 ≤ samples f n := p n (Nat.cast_nonneg _)
+  have z (n : ℕ) : 0 ≤ samples f n := p n (Nat.cast_nonneg (α := ℝ) n)
   constructor
   · rintro ⟨L,t⟩
     refine ⟨L,fun x d => ?_⟩
@@ -58,7 +58,7 @@ theorem proposition_11_6_4 (h : AntitoneOn f (Ici 0)) (p : ∀ x ∈ Ici (0:ℝ)
   exact (m n (by positivity)).trans (le_max_left _ _)
 abbrev OrderedIntegralTest := @proposition_11_6_4
 abbrev exercise_11_6_3 := @proposition_11_6_4
-abbrev IntegralTestProof := exercise_11_6_3
+abbrev IntegralTestProof := @exercise_11_6_3
 
 def spikes (x : ℝ) : ℝ := if ∃ n : ℕ, x = n then 1 else 0
 @[simp] theorem spikeNat (n : ℕ) : spikes n = 1 := if_pos ⟨n,rfl⟩
@@ -77,11 +77,11 @@ theorem spikeIntegral (x : ℝ) (d : 0 ≤ x) : RI (Icc 0 x) spikes 0 := by
       rw [Nat.cast_succ]
       have c := Has.zero (positiveId _) boxOO (spikeGap n)
       have k := c.join (remark_11_3_8 (subsingleton_singleton (a := (n:ℝ)+1)) spikes)
-        (boxOC (a := n) (b := n+1)) (positiveId _) (by ext; simp; grind)
-        (by rw [disjoint_left]; simp)
+        (boxOC (a := n) (b := n+1)) (positiveId _) (by ext; simp <;> grind)
+        (by rw [disjoint_left]; simp <;> grind)
       have hn : 0 ≤ (n:ℝ) := Nat.cast_nonneg _
       simpa using ih.join k (boxCC (a := 0) (b := n+1)) (positiveId _)
-        (by ext; simp; grind) (by rw [disjoint_left]; simp; grind)
+        (by ext; simp <;> grind) (by rw [disjoint_left]; simp <;> grind)
   obtain ⟨n,k⟩ := exists_nat_gt x
   have s := Icc_subset_Icc (le_refl (0:ℝ)) k.le
   have b := (a n).restrict boxCC s
@@ -109,7 +109,8 @@ theorem exercise_11_6_4_forward :
     (∀ x ∈ Ici (0:ℝ), 0 ≤ offGrid x) ∧ ¬ AntitoneOn offGrid (Ici 0) ∧
     (∀ x > 0, RI (Icc 0 x) offGrid x) ∧ SeriesConverges (samples offGrid) ∧ ¬ finiteArea offGrid := by
   have a (x : ℝ) (d : 0 < x) : RI (Icc 0 x) offGrid x := by
-    simpa [offGrid,Pi.sub_def] using (RIcc d.le 1).sub (spikeIntegral x d.le)
+    unfold offGrid
+    simpa [Pi.sub_def] using (RIcc d.le 1).sub (spikeIntegral x d.le)
   refine ⟨fun x _ => by unfold offGrid spikes; split <;> norm_num,?_,a,?_,?_⟩
   · intro h
     have v := h (show ((0:ℕ):ℝ) ∈ Ici 0 by norm_num) (show (1/2:ℝ) ∈ Ici 0 by norm_num) (by norm_num)

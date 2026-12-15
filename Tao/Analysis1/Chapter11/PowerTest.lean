@@ -75,7 +75,7 @@ theorem harmonicAreas : ¬ finiteArea (powerTail 1) := by
 theorem corollary_11_6_5 (p : ℝ) :
     (1 < p → Absolute (fun n : ℕ => 1/((n:ℝ)+1)^p)) ∧
     (p ≤ 1 → ¬ SeriesConverges (fun n : ℕ => 1/((n:ℝ)+1)^p)) := by
-  have t (q : ℝ) (n : ℕ) : 0 ≤ samples (powerTail q) n := tailPos q _ (Nat.cast_nonneg _)
+  have t (q : ℝ) (n : ℕ) : 0 ≤ samples (powerTail q) n := tailPos q _ (Nat.cast_nonneg (α := ℝ) n)
   constructor
   · intro d
     exact (p187_l11 (t p)).mpr ((proposition_11_6_4 (powerAnti (by linarith : 0 < p))

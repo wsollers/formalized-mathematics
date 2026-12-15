@@ -110,7 +110,8 @@ theorem theorem_6_2_3_reciprocal (u : UD f F S) (z : ∀ x ∈ S, f x ≠ 0)
   have w := lemma_6_2_1_1 (leftErr (leftErr k c) b) (leftErr (rightErr (err u) b) b)
   apply proposition_6_1_3.2.mpr
   refine ⟨_,leftErr w (show Bdd (fun _ => -1) S from ⟨2,by norm_num⟩),fun x i y j _ => ?_⟩
-  rw [p210_l09_corrected x y (z x i) (z y j),p202_l42 f F x y]
+  conv_lhs => rw [p210_l09_corrected x y (z x i) (z y j),p202_l42 f F x y]
+  simp only [div_eq_mul_inv,inv_pow]
   ring
 
 theorem corollary_6_2_4 (u : UD f F S) (v : UD g G S)
@@ -120,8 +121,8 @@ theorem corollary_6_2_4 (u : UD f F S) (v : UD g G S)
   have W : Bdd (fun x => -G x/g x^2) S := by
     obtain ⟨M,k⟩ := d
     obtain ⟨N,h⟩ := R
-    refine ⟨|M|*|N|^2+1,fun x i => ?_⟩
-    rw [abs_div,abs_neg,abs_pow,show |G x|/|g x|^2 = |G x|*|1/g x|^2 by
+    refine ⟨|M| * |N|^2+1,fun x i => ?_⟩
+    rw [abs_div,abs_neg,abs_pow,show |G x|/|g x|^2 = |G x| * |1/g x|^2 by
       rw [abs_div,abs_one]; ring]
     exact lt_add_of_le_of_pos (mul_le_mul ((k x i).le.trans (le_abs_self _))
       (pow_le_pow_left₀ (abs_nonneg _) ((h x i).le.trans (le_abs_self _)) 2)
@@ -137,6 +138,7 @@ theorem p210_l72 (u : UD f F T) (v : UC g S) (m : MapsTo g S T) :
   obtain ⟨d,q,k⟩ := u e p
   obtain ⟨l,w,r⟩ := v _ (half_pos q)
   refine ⟨l,w,fun x i y j _ t => ?_⟩
+  dsimp only
   split
   · simpa using p.le
   · next n => exact k _ (m i) _ (m j) n ((r y j x i t).trans_lt (half_lt_self q))

@@ -38,11 +38,11 @@ theorem proposition_6_3_20 (o : a ≤ b) (p : b ≤ c) (u : UD f F (Icc a b)) (v
   refine ⟨_,H,t,?_,L,?_,R⟩
   · intro x i
     have A := corollary_6_3_5 ordConnected_Icc
-      (replaceD (restrictD t (Icc_subset_Icc_right p)) (EqOn.refl _ _) L) u i (right_mem_Icc.mpr o)
+      (replaceD (restrictD t (Icc_subset_Icc_right p)) (fun _ _ => rfl) L) u i (right_mem_Icc.mpr o)
     simp only [areaSelf] at A; linarith
   · intro x i
     have A := corollary_6_3_5 ordConnected_Icc
-      (replaceD (restrictD t (Icc_subset_Icc_left o)) (EqOn.refl _ _) R) v i (left_mem_Icc.mpr p)
+      (replaceD (restrictD t (Icc_subset_Icc_left o)) (fun _ _ => rfl) R) v i (left_mem_Icc.mpr p)
     simp only [areaSelf] at A; linarith
 
 abbrev exercise_6_3_4 := @proposition_6_3_20
@@ -58,8 +58,9 @@ theorem exercise_6_3_9_a_hint (h : 1 ≤ q) :
        ∀ x, phi q (1-x) = phi q x := by
   refine ⟨fun x i => ⟨?_,?_⟩,?_,fun x => by simp [phi,add_comm]⟩
   · unfold phi
-    convert (((hasDerivAt_id' x).const_sub 1).rpow_const (.inr h)).add
-      (hasDerivAt_rpow_const (.inr h)) using 1 <;> ring
+    apply ((((hasDerivAt_id' x).const_sub 1).rpow_const (.inr h)).add
+      (hasDerivAt_rpow_const (.inr h))).congr_deriv
+    ring
   · exact mul_nonpos_of_nonneg_of_nonpos (by linarith)
       (sub_nonpos.mpr (rpow_le_rpow i.1.le (by linarith [i.2]) (by linarith)))
   · have k : Continuous (phi q) := by
@@ -95,7 +96,7 @@ theorem corollary_6_3_22 (h : 1 < p) (l : p ≤ 2) :
   intro a b m _
   rcases le_or_gt a b with o|o
   · exact corollary_6_2_7 (m (left_mem_Icc.mpr o)) p
-  · simp [Icc_eq_empty_of_lt o,UD,definition_6_1_4,proposition_6_1_3_2,DR,definition_6_1_9]
+  · simp [Icc_eq_empty_of_lt o,UD,definition_6_1_4,proposition_6_1_3_2,DR,definition_6_1_9] <;> exact fun _ _ => ⟨1,one_pos⟩
 
 theorem exercise_6_3_5 (h : 1 ≤ p) (l : p ≤ 2) :
     UD (fun x => x^p) (fun x => p*x^(p-1)) (Ioi 0) := by
@@ -117,31 +118,32 @@ theorem p219_l16_corrected : UC abs (univ : Set ℝ) ∧
     UD abs (fun _ => 1) (Ici 0) ∧ UD abs (fun _ => -1) (Iic 0) :=
   ⟨exercise_4_1_4 one_pos (fun _ _ _ _ => by rw [one_mul]; exact abs_abs_sub_abs_le _ _),
     replaceD (restrictD (exercise_6_1_1_b 1) (subset_univ _))
-      (fun _ i => by rw [one_mul,abs_of_nonneg i]) (EqOn.refl _ _),
+      (fun _ i => by rw [one_mul,abs_of_nonneg i]) (fun _ _ => rfl),
     replaceD (restrictD (exercise_6_1_1_b (-1)) (subset_univ _))
-      (fun _ i => by rw [neg_one_mul,abs_of_nonpos i]) (EqOn.refl _ _)⟩
+      (fun _ i => by rw [neg_one_mul,abs_of_nonpos i]) (fun _ _ => rfl)⟩
 
 theorem p219_l16_counterexample : (0:ℝ) ∈ Ici 0 ∧ UD abs (fun _ => 1) (Ici 0) :=
-  ⟨le_rfl,p219_l16_corrected.2.1⟩
+  ⟨mem_Ici.mpr le_rfl,p219_l16_corrected.2.1⟩
 
 theorem p219_l21_counterexample : ¬ UD (fun x => if 0 ≤ x then x^2 else -x^2) abs (Icc 0 2) := by
   intro h
   have l := proposition_6_1_10 (crowdedSegment (by norm_num : (0:ℝ)<2))
-    (replaceD h (show EqOn _ (fun x => x^2) _ from fun x i => if_pos i.1) (EqOn.refl _ _))
+    (replaceD h (show EqOn _ (fun x => x^2) _ from fun x i => if_pos i.1) (fun _ _ => rfl))
     (restrictD example_6_1_5 (subset_univ _)) (show (1:ℝ) ∈ Icc 0 2 by constructor <;> norm_num)
   norm_num at l
 
-theorem p219_l21_corrected : UD (fun x => x*|x|/2) abs univ ∧ ¬ DifferentiableAt ℝ abs 0 := by
+theorem p219_l21_corrected : UD (fun x => x*|x|/2) abs univ ∧ ¬ DifferentiableAt ℝ abs (0:ℝ) := by
   refine ⟨?_,not_differentiableAt_abs_zero⟩
   intro e p
   refine ⟨e,p,?_⟩
   intro x _ y _ n t
   apply le_of_mul_le_mul_right _ (abs_pos.mpr (sub_ne_zero.mpr n))
   rw [← abs_mul,show (dq (fun z => z*|z|/2) x y-|x|)*(y-x) =
-    y*|y|/2-x*|x|/2-|x|*(y-x) by linarith [p202_l42 (fun z => z*|z|/2) abs x y]]
+    y*|y|/2-x*|x|/2-|x| * (y-x) by linarith [p202_l42 (fun z => z*|z|/2) abs x y]]
   apply le_trans _ (mul_le_mul_of_nonneg_right t.le (abs_nonneg _))
   rw [← sq, sq_abs]
-  rw [abs_le,abs_eq_max_neg x,abs_eq_max_neg y]
+  rw [abs_le]
+  simp only [abs_eq_max_neg]
   simp only [max_def]
   split_ifs <;> constructor <;> nlinarith [sq_nonneg (y-x),sq_nonneg (x+y)]
 
@@ -150,12 +152,12 @@ theorem exercise_6_3_7 (s : OrdConnected S) (u : UD f abs S) (i : a ∈ S) (j : 
   linarith [corollary_6_3_5 s u (restrictD p219_l21_corrected.1 (subset_univ _)) i j]
 
 theorem p219_l30 : UD (fun x => 3/4*x^(4/3:ℝ)) (fun x => x^(1/3:ℝ)) (Ioi 0) ∧
-    ¬ DifferentiableAt ℝ (fun x => x^(1/3:ℝ)) 0 := by
+    ¬ DifferentiableAt ℝ (fun x : ℝ => x^(1/3:ℝ)) 0 := by
   refine ⟨replaceD (scaleD (3/4) (corollary_6_3_22 (by norm_num : (1:ℝ)<4/3) (by norm_num)))
-    (EqOn.refl _ _) (fun x _ => ?_),not_differentiableAt_rpow_const_zero (by norm_num) (by norm_num)⟩
+    (fun _ _ => rfl) (fun x _ => ?_),not_differentiableAt_rpow_const_zero (by norm_num) (by norm_num)⟩
   rw [show (4/3:ℝ)-1 = 1/3 by norm_num]; ring
 
-theorem p219_l40 : UC abs (univ : Set ℝ) ∧ ¬ DifferentiableAt ℝ abs 0 ∧ UD (area abs 0) abs univ :=
+theorem p219_l40 : UC abs (univ : Set ℝ) ∧ ¬ DifferentiableAt ℝ abs (0:ℝ) ∧ UD (area abs 0) abs univ :=
   ⟨p219_l16_corrected.1,p219_l21_corrected.2,theorem_6_3_1 ordConnected_univ p219_l16_corrected.1 trivial⟩
 
 abbrev UniqueEndpointPair := @proposition_6_3_19_corrected

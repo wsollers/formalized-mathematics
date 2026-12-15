@@ -76,6 +76,7 @@ theorem remark_6_1_8 : UD f g S ↔ ∃ F : ℝ → ℝ → ℝ,
   · intro h
     refine ⟨fun x y => if y = x then g x else dq f x y,by simp,?_,?_⟩
     · intro x _ y _
+      dsimp only
       split
       · next n => simp [n]
       · linarith [p202_l42 f g x y]
@@ -183,7 +184,7 @@ theorem p205_l48_counterexample :
   intro e _
   refine ⟨1,one_pos,fun x i y j n t => ?_⟩
   simp only [mem_insert_iff,mem_singleton_iff] at i j
-  rcases i with rfl|rfl <;> rcases j with rfl|rfl <;> norm_num at n t
+  rcases i with rfl|rfl <;> rcases j with rfl|rfl <;> norm_num at *
 
 lemma withinD (u : UD f g S) (i : x ∈ S) : HasDerivWithinAt f (g x) S x := by
   rw [hasDerivWithinAt_iff_tendsto_slope,Metric.tendsto_nhdsWithin_nhds]
@@ -219,7 +220,7 @@ theorem exercise_6_1_10 (s : OrdConnected S) (u : UD f g S) (h : Radius g S e d)
     intro z k
     have r := h.2 z (s.uIcc_subset i j k) x i (by
       rcases mem_uIcc.mp k with k|k <;> exact abs_lt.mpr
-        ⟨by linarith [(abs_lt.mp t).1,k.1,k.2],by linarith [(abs_lt.mp t).2,k.1,k.2]⟩)
+        ⟨by linarith [(abs_lt.mp t).1,(abs_lt.mp t).2,k.1,k.2],by linarith [(abs_lt.mp t).1,(abs_lt.mp t).2,k.1,k.2]⟩)
     exact ⟨by linarith [(abs_le.mp r).1],by linarith [(abs_le.mp r).2]⟩)
   exact abs_le.mpr ⟨by linarith [l.1],by linarith [l.2]⟩
 

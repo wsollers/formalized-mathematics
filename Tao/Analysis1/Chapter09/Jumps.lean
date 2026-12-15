@@ -39,8 +39,11 @@ theorem exercise_9_8_5_exists (x : ℝ) :
     Summable (atom q x) ∧ Staircase q x = ∑' i, atom q x i := by
   have k := RationalMassSummable q
   refine ⟨definition_8_2_4_iff.mpr ((definition_8_2_4_iff.mp k.2.2).subtype _),?_,?_⟩
-  · simpa only [indicator,mem_setOf_eq,atom] using
-      k.2.1.indicator {i | (q i : ℝ) < x}
+  · have e : atom q x = {i | (q i : ℝ) < x}.indicator mass := by
+      funext i
+      by_cases h : (q i : ℝ) < x <;> simp [atom, h, Set.indicator]
+    rw [e]
+    exact k.2.1.indicator _
   · rw [Staircase,exercise_9_8_5_f,tsum_subtype,← q.tsum_eq]
     simp [indicator,k.1,atom]
 abbrev StaircaseSeries := exercise_9_8_5_exists
