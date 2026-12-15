@@ -152,6 +152,64 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
   polynomial does not diverge. The polynomial expansion indexes terms
   by ascending exponent before dividing by the leading power.
 
+## Chapter 5
+
+- The center belongs to the domain in Definition 5.1.1. The radius test
+  uses `ContinuousWithinAt f A c`; the punctured Chapter 4 test agrees
+  at value `f c`, even at isolated points. In Definition 5.1.5 the test
+  points range over `B ⊆ A` but the germ still sees all of `A`. Positive
+  sequence labels now permit visits to the center. For dense branches,
+  compare their limits along rational and irrational paths. The popcorn
+  construction uses the reduced positive denominator and excludes a
+  finite set of small denominators locally, leaving a strict error margin.
+- Arithmetic is pointwise. A quotient uses the subset on which its
+  denominator is nonzero; totalized division outside it has no role.
+  Composition keeps the image containment hypothesis. Absolute extrema
+  include the maximizing or minimizing point's membership. Interval
+  images use `OrdConnected`, including singletons; the open and closed
+  interval exercises also treat rays. The equator example assumes a
+  continuous temperature along a parametrization with equal endpoint
+  values.
+- Bisection starts with zero cuts; the book's midpoint label `n` uses
+  `n−1` completed cuts. A hit becomes a stationary pair. The exponential
+  table uses error bounds on the displayed residuals. For Exercises 5.3.7
+  and 5.3.8 the residuals are strictly increasing on the numerical search
+  segments; a sign bracket certifies each cut. The cosine search uses
+  `[0,1]` inside `[0,π/2]`. The logarithmic search gives
+  `[1.4765625,1.484375]`, not the bracket in the hint.
+- `UniformContinuousOn` uses a single radius for all pairs. Bad paths use
+  a fixed positive separation at every positive label. `Lip` uses a
+  positive real bound; `p150_l51` bridges to `LipschitzOnWith`. Closure
+  extension uses Cauchy images, not a choice of values at poles. A step
+  function has a finite interval cover by constant pieces; `p153_l05`
+  expresses this by a finite range and a finite union of intervals per
+  fiber. Equal meshes sample at right endpoints, including the leftmost
+  point in the first cell. Chords agree at shared endpoints. Bernstein
+  polynomials use labels `0,…,n` for positive degree parameter `n`;
+  the unit-interval sampling bridge gives uniform approximation and
+  affine rescaling handles nondegenerate segments. Alternating signs at
+  integers rule out a universal degree cap.
+- A tagged partition is an ordered list of positive-length closed panels
+  with tags in their panels, built by single panels and concatenation.
+  `p157_l27` forgets tags to recover coverage and nonoverlap of interiors;
+  `p157_l35` identifies interior cuts. Gauges need be positive only on
+  the given interval. Fineness is containment in **closed** tag windows,
+  not a bound on the mesh alone. Existence uses `a < b` as in the strict
+  cut convention. In the supremum proof a selected prefix already ending
+  at the supremum needs no extra panel. Exercise 5.5.8 starts with the
+  initial interval at index zero. The four gauge proofs use finite tag
+  bounds and propagation across panels, not the earlier conclusions.
+- Increasing and decreasing here are weak (`MonotoneOn`, `AntitoneOn`);
+  their strict forms carry `Strict`. One-sided traces are relative to
+  the given interval. For the jump, an absent side contributes the point
+  value. The one-sided result referenced near the jump definition is
+  5.6.1. Finite sums bound jumps by total rise, including zero rise.
+  Functional inverses live on the image; the comparison of horizontal
+  intersections in 5.6.8 does not require unique preimages. Principal
+  roots use nonnegative inputs; odd roots extend by reflection. Rational
+  powers use positive denominators, with strictly positive bases for
+  negative powers, including in Figure 5.6.8.
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
@@ -185,6 +243,15 @@ record. Repeated conclusions are counted once.
 | 4.2 | 377 | 1(a–d) → 39; 2(a–d) → 40; 3 → 41; 4 → 43; 8 → 45; 11(a–d) → 46 |
 | 4.3 | 377 | 2 → 50; 3 → 51; 5(a) → 53–56; 5(c) → 58; 5(e) → 59; 5(g,h) → 60 |
 | 4.3 | 378 | 8 → 3; 9 → 5–6; 12 → 8–9; 13 → 11–12 |
+| 5.1 | 378 | 4(a,b) → 15; 4(c,d) → 16; 7 → 18–19; 8 → 21; 10 → 22; 13 → 24–26 |
+| 5.2 | 378 | 1(a,c) → 30; 2 → 31; 4 → 33; 7 → 35; 12 → 37–39; 13 → 43–44; 15 → 46–47 |
+| 5.3 | 378 | 1 → 51–52; 3 → 54–55; 4 → 57–59; 5 → 61; 7 → 63; 8 → 65 |
+| 5.3 | 379 | 9(a,b) → 14; 10 → 15; 11 → 17–18; 14 → 20; 15 → 22–24; 16 → 26–28; 17 → 30; 19 → 31 |
+| 5.4 | 379 | 1 → 42; 3(a) → 47; 3(b) → 49; 6 → 51–52; 8 → 54–55; 11 → 57–58; 14 → 60–62 |
+| 5.4 | 157 | 15 → 4–8 (in the exercise) |
+| 5.5 | 379 | 1(a,b) → 70–71; 2(a,b) → 73; 3 → 75; 4(b) → 77; 6 → 78–79; 7 → 81–84; 9 → 90–91 |
+| 5.6 | 380 | 1 → 16; 4 → 17; 6 → 19–20; 7 → 22–23; 8 → 25–26; 11 → 28; 14 → 30–32; 15 → 34 |
+| 5.6 | 167–168 | 8 → 167:39; 13 → 168:13–14 (in the exercises) |
 
 The repeated set in the last sentence of the hint to 1.1.2 adds only a
 reflexive equality; `theorem_1_1_4_b` proves both intended inclusions.

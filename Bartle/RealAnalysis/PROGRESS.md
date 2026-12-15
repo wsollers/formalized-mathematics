@@ -11,10 +11,11 @@ and `open` counts original statements not established as written. The
 | 2 | PDF 34–63 (printed 22–51), §§2.1–2.5; hints PDF 372–374 | 367 | 15 | 4 |
 | 3 | PDF 64–107 (printed 52–95), §§3.1–3.7; hints PDF 374–377 | 435 | 12 | 16 |
 | 4 | PDF 108–130 (printed 96–118), §§4.1–4.3; hints PDF 377–378 | 249 | 3 | 3 |
-| **Total** | **1,347 source records** | **1,272** | **45** | **30** |
+| 5 | PDF 131–168 (printed 119–156), §§5.1–5.6; hints PDF 378–380 | 361 | 13 | 11 |
+| **Total** | **1,732 source records** | **1,633** | **58** | **41** |
 
-**Paused after Chapter 4.** If requested, the next location is Chapter 5,
-PDF 131 (printed 119).
+**Paused after Chapter 5.** Only if requested, resume at Chapter 6,
+PDF 169 (printed 157).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -79,5 +80,28 @@ have separate counterexamples and corrections:
 - Theorem 4.2.4(b): read on its own, the denominator hypotheses do not
   give a limit for the numerator. The quotient law carries forward the
   numerator hypothesis from part (a).
+
+Chapter 5 adds 385 records. The six sections contain 15, 15, 19, 17,
+10 and 15 exercises (91 total), including their subparts. The pass covers
+the introduction, figures, selected hints, bisection calculations, mesh
+and polynomial approximations, both fine-partition arguments and four
+alternate proofs with gauges. Each of the eleven additional
+[open readings](coverage/issues.json) has an obstruction and a separately
+labelled correction:
+
+- §5.2: the restricted quotient still needs numerator continuity. Finite
+  root sets require a nonzero polynomial.
+- §5.3: the empty compact set has no extrema. The seventh midpoint is
+  first by the worst-case bound, not by actual error. Hint 5.3.8 gives
+  a bracket on which the entire residual is negative.
+- §5.4: `1/n` starts at the excluded endpoint of `(0,1)`. The first
+  binomial formula omits the factorial on `n−k`.
+- §5.5: a prefix ending at its start is not a panel under strict cuts.
+- §5.6: the large-jump count needs positive total rise. Exercise 5.6.8
+  permits plateaus, so its inverses need not be functions. The hint's
+  unbound input must be the chosen second preimage.
+
+These are issues with the printed readings, not unfinished proof scripts.
+No separate proof gap was identified in the textual review.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**
