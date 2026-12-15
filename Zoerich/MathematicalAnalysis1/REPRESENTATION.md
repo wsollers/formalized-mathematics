@@ -715,5 +715,50 @@ cosine denominator is `(2k)!`. In §A.5.1 the three complex series are
 absolutely summable, so Problem 6 can pair the even and odd subseries
 and then specialize to π.
 
+## Appendix B
+
+`Zoerich.MathematicalAnalysis1.AppendixB` covers PDF 587–589, printed
+569–571. The sections have no numbered formulas or exercises. Page and
+line IDs distinguish the successive claims and the two parts of the
+analytical check on PDF 588.
+
+**B.1–2.** `ResidualStep` allows a variable weight; only its value at
+the candidate must be nonzero for the converse fixed-point implication.
+A set carries the induced metric as a subtype. Quantifying the constant
+in the examination's `ContractingWith` test gives the existential
+definition, including zero. Use `Function.iterate` with the given start
+at index zero. The distance between indices `n < m` is bounded using
+`Finset.Ico n m`. The finite majorant is strictly below the tail only
+for positive factor and nonzero initial displacement. Halving from one
+shows that even then the bound at the limit can be attained. The
+closed-interval proof uses Cauchy convergence inside the subtype before
+identifying the limit, not an assumption that a fixed point exists.
+
+**B.3.** The bisection rate is an upper bound, not a lower bound on
+the error after an exact midpoint hit. The tangent is the graph from
+§5.1 Definition 4. Division by the slope represents its intercept only
+when the slope is nonzero. On the increasing side of a convex simple
+zero, supporting slopes trap the Newton orbit and give a geometric
+majorant. A separate mean value estimate uses derivative variation on
+the segment to the zero and a lower bound on the slope modulus. For
+`e′ ≤ C e²`, the decimal threshold `C e < 10⁻ᵏ` implies `C e′ < 10⁻²ᵏ`.
+This is scaled absolute accuracy, not a promise about printed digits.
+
+For `xᵐ−a`, the corrected step adds `a/x^(m−1)` inside the parentheses.
+The algebraic identity allows every positive natural degree with
+nonzero denominator, including degree one at zero. The convergence
+argument uses a positive radicand and positive initial guess. For √2
+use the positive orbit from Chapter 1 and its exact squared-error
+recurrence. The comparison on `[0,2]` is between guaranteed errors.
+The cubic two-cycle stays inside `[−1,1]` with strictly positive slopes
+throughout, so its failure is not caused by division by zero.
+
+`FrozenStep` keeps the initial nonzero derivative in the denominator.
+Continuity of the derivative at the center gives a uniform bound on a
+small closed interval. Invariance must be checked independently. The
+example `x+x²` at one shows why invariance of an open interval alone
+does not suffice. On a closed invariant interval, project the restricted
+orbit back to the real line to recover convergence of the actual update.
+
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**

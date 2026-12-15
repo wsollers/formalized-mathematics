@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-The source and proof-text pass covers PDF 22–586, through printed page 567,
-Appendix A §A.5.2. The pass includes examples,
+The source and proof-text pass covers PDF 22–589, through printed page 571,
+Appendix B §B.3. The pass includes examples,
 mathematical figures, proof constructions, exercises, hints, continuations
 and links from the two semester review lists.
 
@@ -62,7 +62,11 @@ and links from the two semester review lists.
 | §A.4 Derivatives and Table A.1 | 582–584 | 25 | 0 | 4 | 29 |
 | §A.5 Taylor and series, including A.5.1–2 | 584–586 | 11 | 0 | 1 | 12 |
 | Appendix A | 578–586 | 59 | 0 | 7 | 66 |
-| Cumulative | 22–586 | 2,953 | 189 | 311 | 3,453 |
+| §B.1 Roots and fixed points | 587 | 3 | 0 | 0 | 3 |
+| §B.2 Contractions and iteration | 587–588 | 14 | 0 | 2 | 16 |
+| §B.3 Tangent and frozen-slope methods | 588–589 | 29 | 0 | 6 | 35 |
+| Appendix B | 587–589 | 46 | 0 | 8 | 54 |
+| Cumulative | 22–589 | 2,999 | 189 | 319 | 3,507 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -242,8 +246,22 @@ row and the scope of the factorial in (A.12). No additional proof step
 is deferred for this unit. The local two-sided Taylor argument does not
 resolve the earlier relative endpoint problem in §5.3.
 
+**Appendix B.** Reviewed PDF 587:1–589:53, including the unnumbered
+tangent calculation, both radical formulas, the error estimates and
+the examples requested in the discussion of nonconvergence. The review
+of bisection links to §4.2; its midpoint error estimate is separate.
+There is no numbered exercise or hint list.
+
+Eight original readings have linked obstructions and corrections. The
+finite and limiting strict bounds (`p588_l10`, `p588_l20`) can be attained.
+Convexity alone does not justify an arbitrary start (`p588_l37`), literal
+decimal doubling (`p588_l40`) or a general quadratic estimate (`p588_l41`).
+Both radical recurrences need a plus sign (`p589_l04`, `p589_l16`).
+The final neighborhood argument (`p589_l51`) requires completeness.
+No further proof step is deferred for this appendix.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
 
-**Next source:** AppendixB, PDF 587, printed page 569.
+**Next source:** AppendixC, PDF 590, printed page 573.

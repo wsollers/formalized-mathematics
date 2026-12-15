@@ -209,3 +209,10 @@ import Zoerich.MathematicalAnalysis1.AppendixA.Increments
 import Zoerich.MathematicalAnalysis1.AppendixA.Table
 import Zoerich.MathematicalAnalysis1.AppendixA.Expansion
 import Zoerich.MathematicalAnalysis1.AppendixA.Euler
+import Zoerich.MathematicalAnalysis1.AppendixB.Residual
+import Zoerich.MathematicalAnalysis1.AppendixB.Iteration
+import Zoerich.MathematicalAnalysis1.AppendixB.Tangents
+import Zoerich.MathematicalAnalysis1.AppendixB.Rates
+import Zoerich.MathematicalAnalysis1.AppendixB.Roots
+import Zoerich.MathematicalAnalysis1.AppendixB.Cycles
+import Zoerich.MathematicalAnalysis1.AppendixB.FrozenSlope
