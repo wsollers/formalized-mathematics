@@ -17,7 +17,7 @@ theorem onOrdered (l : a ≤ b) (h : E.Countable) (C : ContinuousOn F (Icc a b))
 theorem ftcPair (h : E.Countable) (C : ContinuousOn F (Icc a b))
     (D : ∀ x ∈ Icc a b, x ∉ E → HasDerivWithinAt F (f x) (Icc a b) x)
     (i : x ∈ Icc a b) (j : y ∈ Icc a b) : GO f x y ∧ GI f x y = F y-F x := by
-  have m := min_le_max x y
+  have m : min x y ≤ max x y := min_le_max
   have z := Icc_subset_Icc (le_min i.1 j.1) (max_le i.2 j.2)
   have A := onOrdered m h (C.mono z) (f := f) fun t ht n => (D t (z ht) n).mono z
   refine ⟨⟨_,A⟩,?_⟩
@@ -78,7 +78,7 @@ theorem theorem_10_1_16 (l : a < b) {D : Jet} {n : ℕ} (h : p196_l03 D (n+1) (I
   | zero =>
     have A := theorem_10_1_9 (f := D 1) (F := D 0) l countable_empty
       (fun x i => (h 0 (by decide) x i).continuousWithinAt) (fun x i _ => h 0 (by decide) x i)
-    exact ⟨by simpa using (show G (D 1) a b from ⟨_,A⟩),by simp [p196_l21,A.val l.le]; ring⟩
+    exact ⟨by simpa using (show G (D 1) a b from ⟨_,A⟩),by simp [p196_l21,A.val l.le]⟩
   | succ n ih =>
     obtain ⟨C,k⟩ := ih (fun i hi => h i (by omega))
     let g x := -((n:ℝ)+1)*(b-x)^n
@@ -87,7 +87,7 @@ theorem theorem_10_1_16 (l : a < b) {D : Jet} {n : ℕ} (h : p196_l03 D (n+1) (I
     have H := (theorem_10_1_15 l (h (n+1) (by omega)) (H := fun x => (b-x)^(n+1)) (g := g)
       (fun x _ => (p229_l24_corrected n b x).hasDerivWithinAt)).2 ⟨_,V⟩
     refine ⟨⟨_,H⟩,?_⟩
-    rw [H.val l.le,V.val l.le,k,p196_l21,p196_l21,Finset.sum_range_succ,Nat.factorial_succ,
+    rw [H.val l.le,V.val l.le,k,p196_l21,p196_l21,Finset.sum_range_succ (n := n+1),Nat.factorial_succ,
       sub_self,zero_pow (Nat.succ_ne_zero n)]
     push_cast; field_simp; ring
 
@@ -138,13 +138,14 @@ theorem monoProduct (l : a < b) (h : G f a b) (m : MonotoneOn g (Icc a b)) : G (
       intro I y; obtain ⟨o,t,s⟩ := panelIn q I y
       have x := left_mem_Icc.mpr o.le; have y' := right_mem_Icc.mpr o.le
       have Z := D _ (s t)
-      have Y := p294_l15 t.1 t.2 (bM (s x) (s t) t.1) (bM (s t) (s y') t.2)
+      have Y := p294_l15 (f := fun t => f t-w t) (F := GI (fun t => f t-w t) a) t.1 t.2 (bM (s x) (s t) t.1) (bM (s t) (s y') t.2)
         (Z _ (s x) (inWindow.mp (u I y x))) (Z _ (s y') (inWindow.mp (u I y y')))
       simpa [eq (s x),eq (s y')] using Y)
     have E := sAdd (fun t => (f t-w t)*g t) (fun t => w t*g t) Q
     simp only [sub_mul,sub_add_cancel] at E
-    have Y := mul_le_mul_of_nonneg_left (show g b-g a ≤ 2*M by linarith
-      [abs_le.mp (H a (left_mem_Icc.mpr l.le)),abs_le.mp (H b (right_mem_Icc.mpr l.le))]) hr.le
+    simp only [sub_mul] at L
+    have Y := mul_le_mul_of_nonneg_left (show g b-g a ≤ 2*M by
+      linarith [(abs_le.mp (H a (left_mem_Icc.mpr l.le))).1,(abs_le.mp (H b (right_mem_Icc.mpr l.le))).2]) hr.le
     have X : r*(20*M) = e := div_mul_cancel₀ _ (by positivity)
     exact abs_lt.mpr (by constructor <;> linarith [abs_le.mp L,abs_lt.mp (K Q q v),mul_lt_mul_of_pos_left z p])
   exact ⟨_,j,fun P Q p q i k => abs_lt.mpr (by constructor <;> linarith [abs_lt.mp (A P p i),abs_lt.mp (A Q q k)])⟩

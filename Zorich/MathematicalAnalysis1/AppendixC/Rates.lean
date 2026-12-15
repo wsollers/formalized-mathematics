@@ -92,7 +92,7 @@ theorem problem_c_3_3_c_corrected (hf : StrictConvexOn ℝ I f)
   have dx : HasDerivAt f p (u p) := by rw [show u p = x from e]; exact (df x i).hasDerivAt
   have rate := ((hasDerivAt_id' p).mul du).sub (dx.comp p du)
   have eq : G =ᶠ[𝓝 p] (fun t => t*u t-f (u t)) := germ.mono fun _ h => h.2
-  convert rate.congr_of_eventuallyEq eq using 1
+  convert! rate.congr_of_eventuallyEq eq using 1
   change x = 1*u p + p*(deriv (deriv f) x)⁻¹ - p*(deriv (deriv f) x)⁻¹
   rw [show u p = x from e]
   ring
@@ -175,7 +175,7 @@ theorem problem_c_3_3_d_corrected (hf : StrictConvexOn ℝ I f)
   have d := ((h.comp p (chartRate hf df hx k)).inv nz).congr_of_eventuallyEq eq
   have value : HasDerivAt (deriv (deriv G))
       (-deriv (deriv (deriv f)) x / deriv (deriv f) x ^ 3) p := by
-    convert d using 1
+    convert! d using 1
     simp only [comp_apply,u,p,e]
     field_simp
     <;> ring

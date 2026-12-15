@@ -81,7 +81,7 @@ theorem local_7_2_c {Y : Set (Point n)} {u : Point n → Point k} {y : Point n}
     (ha : a ∈ E) (s : MapsTo f E Y) (e : f a = y) (c : ContinuousWithinAt f E a)
     (d : ContinuousWithinAt u Y y) : y ∈ Y ∧ ContinuousWithinAt (u ∘ f) E a := by
   subst y
-  exact ⟨s ha,d.comp a c s⟩
+  exact ⟨s ha,d.comp c s⟩
 
 -- 442:28-30 property LocalSign | Both strict signs persist on a relative open neighborhood.
 theorem local_7_2_d (_ : a ∈ E) (c : ContinuousWithinAt g E a) :
@@ -125,7 +125,7 @@ theorem p443_l10 : Continuous (fun z : Point 2 => Real.sin (z 0) + Real.exp (z 0
 -- 443:21-23 claim LocalProjectionLift | A local hypothesis on a restricted real domain suffices for the lifted function.
 theorem p443_l21 {u : ℝ → ℝ} {S : Set ℝ} {z : Point 2} (c : ContinuousWithinAt u S (z 0)) :
     ContinuousWithinAt (fun v : Point 2 => u (v 0)) {v | v 0 ∈ S} z :=
-  c.comp z (example_7_2_6 0).1.continuousWithinAt (fun _ h => h)
+  c.comp (f := fun v : Point 2 => v 0) (example_7_2_6 0).1.continuousWithinAt (fun _ h => h)
 
 -- 443:24-27 example SeparateContinuity | The mixed quotient is continuous in either argument separately and jointly exactly off the origin.
 theorem example_7_2_8 : (∀ z, ContinuousAt (plane mixed) z ↔ z ≠ 0) ∧

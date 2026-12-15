@@ -37,11 +37,12 @@ def stair (n : ℕ) (x : ℝ) := ∑ i ∈ Finset.range n, elementary (Icc 0 (1/
 
 theorem hint_10_1_9_corrected (n : ℕ) : HasG (stair n) 0 1 (∑ i ∈ Finset.range n, (1/(i+1:ℝ))) := by
   induction n with
-  | zero => simpa [stair] using constG 0 0 1
+  | zero => unfold stair; simpa using constG 0 0 1
   | succ n ih =>
     have T := theorem_10_1_3 zero_lt_one (lemma_7_2_4 (a := 0) (b := 1) (c := 0) (d := 1/(n+1:ℝ))
       le_rfl (by positivity) (by rw [div_le_iff₀ (by positivity)]; linarith [Nat.cast_nonneg (α := ℝ) n])
       Ioo_subset_Icc_self Subset.rfl)
+    unfold stair
     simpa [stair,Finset.sum_range_succ] using ih.add T
 
 theorem exercise_10_1_9 : ¬ G (fun x => 1/x) 0 1 := by
@@ -55,7 +56,8 @@ theorem exercise_10_1_9 : ¬ G (fun x => 1/x) 0 1 := by
       · rw [elementary,indicator_of_mem k]; push_cast
         have T := (le_div_iff₀ (by positivity)).mp k.2
         exact ⟨(add_le_add ih.2 (le_refl (1:ℝ))).trans ((le_div_iff₀ p).mpr (by nlinarith)),by linarith [ih.2]⟩
-      simp [elementary,k]; constructor <;> linarith [ih.1,ih.2]
+      rw [elementary,indicator_of_notMem k,add_zero]
+      exact ⟨ih.1,ih.2.trans (by exact_mod_cast Nat.le_succ n)⟩
   obtain ⟨n,hn⟩ := (tendsto_sum_range_one_div_nat_succ_atTop.eventually (eventually_gt_atTop
     (GI (fun x => 1/x) 0 1))).exists
   have Z : HasG (fun x => if x = 0 then stair n x else 0) 0 1 0 := countableG
@@ -101,21 +103,24 @@ theorem exercise_10_1_12 : (∀ x : ℝ, x ≠ 0 → HasDerivAt (fun t => log |t
 
 theorem exercise_10_1_18 : G (fun x => 1/√x) 0 1 ∧ ¬ G (fun x => (1/√x)^2) 0 1 := by
   refine ⟨⟨_,example_10_1_10_a one_pos⟩,fun h => exercise_10_1_9 (h.congr fun x hx => ?_)⟩
+  dsimp only
   rw [div_pow,sq_sqrt hx.1,one_pow]
 
 theorem hint_10_1_15 (p : 0 < x) : HasDerivAt (fun t => t*√t*cos (1/t))
     (3/2*√x*cos (1/x)+(1/√x)*sin (1/x)) x := by
   have q := sqrt_pos.mpr p
-  convert ((hasDerivAt_id' x).mul (hasDerivAt_sqrt p.ne')).mul (((hasDerivAt_id' x).const_div 1 p.ne').cos) using 1
-  field_simp; rw [sq_sqrt p.le]; ring
+  convert! ((hasDerivAt_id' x).mul (hasDerivAt_sqrt p.ne')).mul ((hasDerivAt_inv p.ne').cos) using 1
+  · funext t; simp [one_div]
+  simp only [Pi.mul_apply,one_div]; field_simp; ring_nf; simp [sq_sqrt p.le] <;> ring
 
 theorem oscCont {g : ℝ → ℝ} (h : Continuous g) (z : g 0 = 0) (k : ℝ) :
     Continuous (fun t => g t*cos (k/t)) := by
+  apply continuous_iff_continuousAt.mpr
   intro t; by_cases n : t = 0
   · subst t; rw [ContinuousAt]; simp only [z,zero_mul]
     apply squeeze_zero_norm' _ (by simpa [z] using (h.continuousAt (x := 0)).norm.tendsto : Tendsto (fun y => ‖g y‖) (𝓝 0) (𝓝 0))
     filter_upwards with y; rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (by simpa using abs_cos_le_one (k/y))
-  exact h.continuousAt.mul (continuousAt_const.div continuousAt_id n).cos
+  exact h.continuousAt.mul (continuous_cos.continuousAt.comp (continuousAt_const.div continuousAt_id n))
 
 theorem exercise_10_1_15 : G (fun x => (1/√x)*sin (1/x)) 0 1 := by
   have T := interiorFTC zero_lt_one (oscCont (g := fun x => x*√x) (by fun_prop) (by simp) 1).continuousOn
@@ -124,14 +129,16 @@ theorem exercise_10_1_15 : G (fun x => (1/√x)*sin (1/x)) 0 1 := by
     (oscCont (g := fun x => 3/2*√x) (by fun_prop) (by simp) 1).continuousOn))⟩
 
 theorem hint_10_1_16 (p : 0 < x) : HasDerivAt (fun t => t*cos (1/t)) (cos (1/x)+(1/x)*sin (1/x)) x := by
-  convert (hasDerivAt_id' x).mul (((hasDerivAt_id' x).const_div 1 p.ne').cos) using 1; field_simp; ring
+  convert! (hasDerivAt_id' x).mul ((hasDerivAt_inv p.ne').cos) using 1
+  · funext t; simp [one_div]
+  simp only [one_div]; field_simp <;> ring
 
 theorem exercise_10_1_16 : G (fun x => (1/x)*sin (1/x)) 0 1 := by
   have T := interiorFTC zero_lt_one (oscCont continuous_id' rfl 1).continuousOn
     (f := fun x => cos (1/x)+(1/x)*sin (1/x)) (fun _ i => hint_10_1_16 i.1)
   have r : R (fun x => cos (1/x)) 0 1 := (exercise_7_2_11 zero_lt_one
     ⟨1,one_pos,fun _ _ => abs_cos_le_one _⟩ (fun c i => theorem_7_2_6 i.2
-      (continuousOn_const.div continuousOn_id (fun x j => (i.1.trans_le j.1).ne')).cos)).1
+      (continuous_cos.comp_continuousOn (continuousOn_const.div continuousOn_id (fun x (j : x ∈ Icc c 1) => (i.1.trans_le j.1).ne'))))).1
   exact ⟨_,T.cancelLeft (ofR zero_lt_one r)⟩
 
 theorem exercise_10_1_23 (l : a < b) (C : ContinuousOn f (Icc a b)) (p : G g a b)

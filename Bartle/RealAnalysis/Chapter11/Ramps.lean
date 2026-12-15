@@ -63,9 +63,10 @@ theorem figure_11_4_1 {n : ℕ} (h : 3 ≤ n) :
 
 theorem p343_l10 : Pointwise (fun n => extendCurve (ramp n)) jump seg := by
   intro x hx
+  change Tendsto (fun n => extendCurve (ramp n) x) atTop (𝓝 (jump x))
   apply tendsto_const_nhds.congr'
   by_cases i : x ≤ mid
-  · exact Eventually.of_forall fun n => by simp [jump,i,rampLeft hx i n]
+  · exact Eventually.of_forall fun n => by dsimp only; rw [rampLeft hx i n]; exact if_pos i
   filter_upwards [eventually_ge_atTop 3,footLimit.eventually (gt_mem_nhds (lt_of_not_ge i))]
     with n hn kn
   simp only [jump,if_neg i,rampRight hn hx (le_of_lt kn)]
@@ -78,7 +79,7 @@ theorem p343_l11 : ¬ ContinuousOn jump seg := by
   have t := (h mid (by norm_num [mid,seg])).tendsto.comp
     (tendsto_nhdsWithin_iff.mpr ⟨footLimit,(eventually_ge_atTop 3).mono fun _ i => footMem i⟩)
   have z : Lim (jump ∘ foot) 0 := tendsto_const_nhds.congr' <|
-    (eventually_ge_atTop 3).mono fun n i => by simp [jump,not_le.mpr (footBounds i).1]
+    (eventually_ge_atTop 3).mono fun n i => by change 0 = jump (foot n); exact (if_neg (not_le.mpr (footBounds i).1)).symm
   simpa [jump] using tendsto_nhds_unique t z
 
 lemma restrictZero {f : ℝ → ℝ} {a b : ℝ} (l : a ≤ b) (h : ∀ x ∈ Icc a b, f x = 0) :

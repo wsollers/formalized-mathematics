@@ -9,7 +9,7 @@ variable {a b c t : ℝ} {P Q : Panels} {δ : ℝ → ℝ}
 theorem exercise_10_1_1_d {r : ℕ → ℝ} (h : ∀ n, r n ∈ Icc (0:ℝ) 1) (d : Gauge δ 0 1)
     (i : ∀ n : ℕ, 1 ≤ n → δ (r n) = 1/2^(n+2)) : sInf (δ '' Icc 0 1) = 0 := by
   have lo : 0 ∈ lowerBounds (δ '' Icc 0 1) := by rintro _ ⟨x,hx,rfl⟩; exact (d x hx).le
-  apply le_antisymm _ (le_csInf ⟨_,_,h 1,rfl⟩ lo)
+  apply le_antisymm _ (le_csInf (show (δ '' Icc 0 1).Nonempty from ⟨_,_,h 1,rfl⟩) lo)
   have T := tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)
   apply ge_of_tendsto (T.comp (tendsto_add_atTop_nat 2))
   filter_upwards [eventually_ge_atTop 1] with n hn
@@ -46,34 +46,35 @@ theorem hint_10_1_3_a (l : a < c) (r : c < b) (d : Fine δ [⟨a,c,c⟩,⟨c,b,c
     Fine δ [⟨a,b,c⟩] ∧ ∀ f, S f [⟨a,b,c⟩] = S f [⟨a,c,c⟩,⟨c,b,c⟩] := by
   refine ⟨oneFine.mpr ?_,fun f => by simp [S]; ring⟩
   change Icc a b ⊆ window δ c; rw [← Icc_union_Icc_eq_Icc l.le r.le]
-  exact union_subset (d _ (by simp)) (d _ (by simp))
+  exact union_subset (d ⟨a,c,c⟩ (by simp)) (d ⟨c,b,c⟩ (by simp))
 
 theorem exercise_10_1_3_a_corrected (p : Chain a b P) (d : Fine δ P) : ∃ Q, Chain a b Q ∧ Fine δ Q ∧
     (Q.map Panel.tag).Nodup ∧ ∀ f, S f Q = S f P := by
-  obtain ⟨t,c,U,l,h,q,rfl⟩ := uncons p
-  rcases q with q|⟨rfl,rfl⟩
-  case inr => exact ⟨_,p,d,by simp,fun _ => rfl⟩
-  obtain ⟨i,j⟩ := fineAppend.mp (show Fine δ ([⟨a,c,t⟩] ++ U) from d)
-  obtain ⟨V,v,k,w,E⟩ := exercise_10_1_3_a_corrected q j
-  obtain ⟨u,x,T,r,s,z,rfl⟩ := uncons v
-  have J : Fine δ [⟨c,x,u⟩] ∧ Fine δ T := fineAppend.mp k
-  by_cases e : t = u
-  · have o : t = c := le_antisymm h.2 (e.symm ▸ s.1)
-    subst u; subst t
-    obtain ⟨m,M⟩ := hint_10_1_3_a l r (fineAppend.mpr ⟨i,J.1⟩)
-    have n := Path.join (Or.inl (.single (l.trans r) ⟨l.le,r.le⟩) : Path a x [⟨a,x,c⟩]) z
-    refine ⟨_,n.resolve_right (fun g => by simp at g),fineAppend.mpr ⟨m,J.2⟩,w,fun f => ?_⟩
-    have A := E f; simp [S] at A ⊢; linarith
-  refine ⟨_,.join (.single l h) v,fineAppend.mpr ⟨i,k⟩,List.nodup_cons.mpr ⟨?_,w⟩,fun f => ?_⟩
-  · rintro H; obtain ⟨I,m,rfl⟩ := List.mem_map.mp H
-    rcases List.mem_cons.mp m with rfl|m
-    · exact e rfl
-    rcases z with z|⟨_,rfl⟩
-    · linarith [(tagIn z m).1,h.2]
-    simp at m
-  rw [sAppend,E]; rfl
-termination_by P.length
-decreasing_by simp
+  generalize hn : P.length = n
+  induction n using Nat.strong_induction_on generalizing a b P with
+  | h n ih =>
+    obtain ⟨t,c,U,l,h,q,rfl⟩ := uncons p
+    rcases q with q|⟨rfl,rfl⟩
+    case inr => exact ⟨_,p,d,by simp,fun _ => rfl⟩
+    obtain ⟨i,j⟩ := fineAppend.mp (show Fine δ ([⟨a,c,t⟩] ++ U) from d)
+    obtain ⟨V,v,k,w,E⟩ := ih U.length (by simp at hn; omega) q j rfl
+    obtain ⟨u,x,T,r,s,z,rfl⟩ := uncons v
+    have J : Fine δ [⟨c,x,u⟩] ∧ Fine δ T := fineAppend.mp k
+    by_cases e : t = u
+    · have o : t = c := le_antisymm h.2 (e.symm ▸ s.1)
+      subst u; subst t
+      obtain ⟨m,M⟩ := hint_10_1_3_a l r (fineAppend.mpr ⟨i,J.1⟩)
+      have n := Path.join (Or.inl (.single (l.trans r) ⟨l.le,r.le⟩) : Path a x [⟨a,x,c⟩]) z
+      refine ⟨_,n.resolve_right (fun g => by simp at g),fineAppend.mpr ⟨m,J.2⟩,w,fun f => ?_⟩
+      have A := E f; simp [S] at A ⊢; linarith
+    refine ⟨_,.join (.single l h) v,fineAppend.mpr ⟨i,k⟩,List.nodup_cons.mpr ⟨?_,w⟩,fun f => ?_⟩
+    · rintro H; obtain ⟨I,m,rfl⟩ := List.mem_map.mp H
+      rcases List.mem_cons.mp m with rfl|m
+      · exact e rfl
+      rcases z with z|⟨_,rfl⟩
+      · linarith [(tagIn z m).1,h.2]
+      simp at m
+    rw [sAppend,E,← sAppend]; rfl
 
 def dot (x t : ℝ) : ℝ := if t = x then 1 else 0
 
@@ -86,12 +87,12 @@ theorem exercise_10_1_3_a_counterexample : ∃ P, Chain 0 2 P ∧ Fine (fun _ =>
     ¬ ∃ Q, Chain 0 2 Q ∧ (∀ I ∈ Q, hits Q I.tag = 1) ∧ ∀ f, S f Q = S f P := by
   let P : Panels := [⟨0,1,1⟩,⟨1,2,2⟩]
   refine ⟨P,.join (.single (by norm_num) (by norm_num)) (.single (by norm_num) (by norm_num)),
-    by simp [P,Fine,definition_5_5_2_fine,Panel.span,window,p157_l58]; intro x hx; grind,?_⟩
+    by simp [P,Fine,definition_5_5_2_fine,Panel.span,window,p157_l58]; constructor <;> apply Icc_subset_Icc <;> norm_num,?_⟩
   rintro ⟨Q,q,k,H⟩; obtain ⟨t,c,T,l,i,p,rfl⟩ := uncons q
   have E := H (dot t); have U := dotNonneg p t
   change S (dot t) ([⟨0,c,t⟩] ++ T) = _ at E
   rw [sAppend,sOne] at E; simp [dot,P,S] at E U
-  have A : t = 1 ∨ t = 2 := by by_contra! n; simp [n.1,n.2] at E; linarith
+  have A : t = 1 ∨ t = 2 := by by_contra! n; simp [Ne.symm n.1,Ne.symm n.2,n.1,n.2] at E; linarith
   have B : c ≤ 1 := by rcases A with rfl|rfl <;> norm_num at E <;> linarith
   have C : t = 1 := by rcases A with h|h; exact h; linarith [i.2]
   have D : c = 1 := by linarith [i.2]
@@ -144,8 +145,9 @@ theorem exercise_10_1_4 (p : Chain 0 2 P) (i : Fine (guard 1 0.01) P) :
     | @single a b t l h =>
       rw [sOne]; by_cases e : t = 1
       · subst t; have D := (figure_5_5_1 l.le).1.mp (oneFine.mp m)
-        norm_num [guard] at D; simp [dot,F]; split_ifs <;> grind
-      simp [dot,e,F]; exact min_le_min le_rfl (max_le_max le_rfl l.le)
+        norm_num [guard] at D
+        simp only [dot,if_pos rfl,one_mul,F,min_def,max_def]; split_ifs <;> linarith [D.1,D.2]
+      simpa only [dot,if_neg e,zero_mul,sub_nonneg] using (min_le_min (le_refl (1.01:ℝ)) (max_le_max (le_refl (0.99:ℝ)) l.le))
     | join _ _ h k => rw [sAppend]; linarith [h (fineAppend.mp m).1,k (fineAppend.mp m).2]
   exact (W p i).trans (by norm_num [F])
 
@@ -156,7 +158,7 @@ theorem hint_10_1_5_a_counterexample :
     let P : Panels := [⟨0,1,1⟩,⟨1,2,1⟩,⟨2,3,3⟩,⟨3,4,3⟩]
     Gauge δ 0 4 ∧ Chain 0 4 P ∧ Fine δ P ∧ ¬ ∃ I ∈ P, I.tag = 2 := by
   refine ⟨?_,hint_10_1_2_b.1,?_,by norm_num⟩
-  · intro t _; split_ifs with h; exact one_pos
+  · intro t _; dsimp only; split_ifs with h; exact one_pos
     push Not at h; exact half_pos (lt_min (abs_pos.mpr (sub_ne_zero.mpr h.1))
       (lt_min (abs_pos.mpr (sub_ne_zero.mpr h.2.1)) (abs_pos.mpr (sub_ne_zero.mpr h.2.2))))
   intro I i; simp at i; rcases i with rfl|rfl|rfl|rfl <;> apply Icc_subset_Icc <;> norm_num
@@ -170,7 +172,7 @@ theorem exercise_10_1_5_a : Gauge triple 0 4 ∧ ∀ P, Chain 0 4 P → Fine tri
   intro P p i c h
   obtain ⟨I,j,_,k⟩ := lemma_5_5_3 p i (show c ∈ Icc (0:ℝ) 4 by simp at h; grind)
   refine ⟨I,j,?_⟩; simp at h; unfold triple at k; split_ifs at k with u
-  · rcases u with e|e|e <;> rcases h with rfl|rfl|rfl <;> norm_num [e] at k ⊢
+  · rcases u with e|e|e <;> rcases h with rfl|rfl|rfl <;> simp_all <;> norm_num at *
   rw [abs_sub_comm] at k; rcases h with rfl|rfl|rfl <;> grind [abs_nonneg,abs_eq_zero]
 
 theorem exercise_10_1_5_b (d : Gauge δ 0 4) : Gauge (fun x => min (triple x) (δ x)) 0 4 ∧
@@ -180,7 +182,7 @@ theorem exercise_10_1_5_b (d : Gauge δ 0 4) : Gauge (fun x => min (triple x) (�
   exact ⟨u,fun P p i => ⟨(v _ p i).2,exercise_10_1_5_a.2 P p (v _ p i).1⟩⟩
 
 theorem exercise_10_1_8 : ∃ δ, Gauge δ 0 1 ∧ Fine δ [⟨0,1,0⟩] ∧ ¬ Fine δ [⟨0,1,1⟩] := by
-  refine ⟨(fun x => if x = 0 then 1 else 1/4),by intro x _; split <;> norm_num,?_,?_⟩
+  refine ⟨(fun x => if x = 0 then 1 else 1/4),by intro x _; dsimp only; split <;> norm_num,?_,?_⟩
   · exact oneFine.mpr (Icc_subset_Icc (by norm_num) (by norm_num))
   intro i; have k := inWindow.mp (oneFine.mp i (show (0:ℝ) ∈ Icc 0 1 by norm_num)); norm_num at k
 

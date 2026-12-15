@@ -41,8 +41,9 @@ theorem hint_11_4_2 (f g h : UnitCurve) (x : seg) :
     |f x-g x| ≤ |f x-h x|+|h x-g x| ∧
     |f x-h x|+|h x-g x| ≤ supDist f h + supDist h g := by
   rw [p340_l47,p340_l47]
-  exact ⟨abs_sub_le ..,add_le_add (ContinuousMap.dist_apply_le_dist x)
-    (ContinuousMap.dist_apply_le_dist x)⟩
+  refine ⟨abs_sub_le ..,?_⟩
+  change dist (f x) (h x) + dist (h x) (g x) ≤ _
+  exact add_le_add (ContinuousMap.dist_apply_le_dist x) (ContinuousMap.dist_apply_le_dist x)
 
 theorem example_11_4_2_d : MetricLaws supDist := by
   have e : supDist = dist := funext fun f => funext (p340_l47 f)
@@ -115,6 +116,7 @@ theorem example_11_4_8_b : CompleteIn supDist := by
     intro e p
     obtain ⟨H,l,k⟩ := (p342_l45 h).1 e p
     refine ⟨H,l,fun n i m j x hx => ?_⟩
+    dsimp only
     rw [extendOn _ hx,extendOn _ hx]
     exact (k n i m j ⟨x,hx⟩).le
   obtain ⟨g,t⟩ := p244_l21.mpr c

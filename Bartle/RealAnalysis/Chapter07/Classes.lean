@@ -18,7 +18,7 @@ theorem lemma_7_2_4 (ac : a ≤ c) (cd : c ≤ d) (db : d ≤ b)
   rintro x ⟨_,h⟩
   by_contra n
   have w : x ∈ I ↔ x ∈ Icc c d := ⟨fun i => r i,fun i => l (by
-    simp at n; exact ⟨lt_of_le_of_ne i.1 n.1.symm,lt_of_le_of_ne i.2 n.2⟩)⟩
+    simp at n; exact ⟨lt_of_le_of_ne i.1 (Ne.symm n.1),lt_of_le_of_ne i.2 n.2⟩)⟩
   simp [elementary,indicator,box,w] at h
 
 theorem hint_7_2_5 {D : Set ℝ} {T : Set (Set ℝ)} (t : T.Finite)
@@ -51,16 +51,20 @@ theorem exercise_7_2_5 (h : Steps f (Icc a b)) :
       (∀ y ∈ V, ∀ I ∈ A y, I.Nonempty ∧ OrdConnected I ∧ I ⊆ Icc a b) ∧
       EqOn (fun x => ∑ y ∈ V, y * ∑ I ∈ A y, elementary I x) f (Icc a b) := by
   obtain ⟨_,v,H⟩ := p153_l05.mp h
-  choose! A B D using fun y hy => by
+  have pieces (y : ℝ) (hy : y ∈ f '' Icc a b) : ∃ A : Finset (Set ℝ),
+      (∀ I ∈ A, I.Nonempty ∧ OrdConnected I ∧ I ⊆ {x | x ∈ Icc a b ∧ f x = y}) ∧
+      ∀ x ∈ {x | x ∈ Icc a b ∧ f x = y}, ∃! I, I ∈ A ∧ x ∈ I := by
     obtain ⟨T,t,_,o,w⟩ := H y hy
     exact hint_7_2_5 t o w
+  choose! A B D using pieces
   refine ⟨v.toFinset,A,fun y hy I i => ?_,fun x hx => ?_⟩
   · obtain ⟨n,o,s⟩ := B y (v.mem_toFinset.mp hy) I i
     exact ⟨n,o,fun _ k => (s k).1⟩
+  dsimp only
   have hy := mem_image_of_mem f hx
   rw [Finset.sum_eq_single_of_mem (f x) (v.mem_toFinset.mpr hy)]
   · obtain ⟨I,⟨i,k⟩,z⟩ := D _ hy x ⟨hx,rfl⟩
-    rw [Finset.sum_eq_single_of_mem I i,indicator_of_mem k,mul_one]
+    rw [Finset.sum_eq_single_of_mem I i,elementary,indicator_of_mem k,mul_one]
     exact fun J j n => indicator_of_notMem (fun s => n (z J ⟨j,s⟩)) _
   intro y i n
   rw [Finset.sum_eq_zero (fun I k => indicator_of_notMem (fun j =>
@@ -70,7 +74,7 @@ theorem intervalStep {I : Set ℝ} (n : I.Nonempty) (o : OrdConnected I) (s : I 
     HasR (elementary I) a b (sSup I-sInf I) := by
   have L := bddBelow_Icc.mono s
   have U := bddAbove_Icc.mono s
-  apply lemma_7_2_4 (le_csInf n fun _ i => (s i).1) (csInf_le_csSup L U n)
+  apply lemma_7_2_4 (le_csInf n fun _ i => (s i).1) (csInf_le_csSup n L U)
     (csSup_le n fun _ i => (s i).2) _ (subset_Icc_csInf_csSup L U)
   rintro x ⟨l,r⟩
   obtain ⟨u,i,h⟩ := exists_lt_of_csInf_lt n l
@@ -97,7 +101,7 @@ theorem theorem_7_2_6 (l : a < b) (h : ContinuousOn f (Icc a b)) : R f a b := by
   obtain ⟨L,H⟩ := theorem_7_2_5 A
   refine ⟨_,_,_,_,H.sub (example_7_1_3_a t a b),theorem_7_1_4_b H (example_7_1_3_a t a b),?_,?_⟩
   · intro x hx; constructor <;> linarith [abs_lt.mp (D x hx)]
-  have E : t*(b-a) = ε/3 := by unfold t; field_simp
+  have E : t*(b-a) = ε/3 := by unfold t; field_simp [sub_ne_zero.mpr l.ne']
   linarith
 
 theorem p218_l33 (m : MonotoneOn f (Icc a b)) {Y : Set (Set ℝ)}
@@ -126,7 +130,7 @@ theorem theorem_7_2_7 (l : a < b) (m : p161_l32 f (Icc a b)) : R f a b := by
   rw [ae_iff]
   apply measure_mono_null _ N
   rintro x h
-  simp only [mem_setOf_eq,not_imp] at h
+  simp only [mem_setOf_eq,_root_.not_imp] at h
   exact ⟨Ioo_subset_Icc_self h.1,fun C => h.2 (C.continuousAt (Icc_mem_nhds h.1.1 h.1.2))⟩
 
 theorem corollary_7_2_9 (h : R f a b) (ac : a ≤ c) (cd : c < d) (db : d ≤ b) : R f c d := by
@@ -142,7 +146,7 @@ theorem glue (ac : a < c) (cb : c < b) (h : R f a c) (k : R f c b) : R f a b := 
     rcases le_total x c with l|l
     · exact le_max_of_le_left (B _ ⟨hx.1,l⟩)
     exact le_max_of_le_right (D _ ⟨l,hx.2⟩)
-  filter_upwards [A,C,ae_neq c] with x u v n hx
+  filter_upwards [A,C,volume.ae_ne c] with x u v n hx
   exact n.lt_or_gt.elim (fun r => u ⟨hx.1,r⟩) fun r => v ⟨r,hx.2⟩
 
 theorem theorem_7_2_8 (ac : a < c) (cb : c < b) :
@@ -171,7 +175,7 @@ theorem p219_l24 (f : ℝ → ℝ) (ac : a < c) (cb : c < b) (t : x ∈ Icc a b)
 theorem exercise_7_2_14 (p : Chain a b P) (h : ∀ I ∈ P, R f I.l I.r) :
     HasR f a b (P.map (fun I => J f I.l I.r)).sum := by
   induction p with
-  | single l _ => simp; exact value l (h _ (by simp))
+  | single l _ => simp; exact value l (h _ (.head _))
   | join p q L R =>
     rw [List.map_append,List.sum_append]
     exact joined (chainLt p) (chainLt q) (L fun _ i => h _ (List.mem_append_left _ i))
@@ -213,7 +217,7 @@ theorem theorem_7_2_12 (h : Oriented f a c) (k : Oriented f c b) :
     have t : x ∈ Icc (min a c) (max a c) ∨ x ∈ Icc (min c b) (max c b) := by
       simp only [mem_Icc] at *; grind
     exact t.elim (fun r => le_max_of_le_left (B _ r)) (fun r => le_max_of_le_right (D _ r))
-  filter_upwards [A,C,ae_neq c] with x u v n hx
+  filter_upwards [A,C,volume.ae_ne c] with x u v n hx
   apply Or.elim (show x ∈ Ioo (min a c) (max a c) ∨ x ∈ Ioo (min c b) (max c b) from
     by simp only [mem_Ioo] at *; grind) u v
 

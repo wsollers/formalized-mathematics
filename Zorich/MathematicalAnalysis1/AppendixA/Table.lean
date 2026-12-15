@@ -70,7 +70,7 @@ theorem problem_a_4_4_power_corrected (m n : ℕ) :
     iteratedDeriv n (fun x : ℝ => x^(m : ℝ)) 0 =
       if n = m then (m.factorial : ℝ) else 0 := by
   simp only [rpow_natCast]
-  exact (Chapter05.example_5_2_25_monomial m n 0).2
+  split_ifs with h <;> simpa [h] using (Chapter05.example_5_2_25_monomial m n 0).2
 abbrev IntegralPowerContinuation := @problem_a_4_4_power_corrected
 
 private lemma rightPowerFormula (α : ℝ) (n : ℕ) (h : (n:ℝ) < α) :
@@ -94,13 +94,13 @@ theorem problem_a_4_4_power_right (α : ℝ) (n : ℕ) (h : (n:ℝ) < α) :
       ∀ j < n, HasDerivWithinAt
         (iteratedDerivWithin j (fun x : ℝ => x^α) (Ici 0)) 0 (Ici 0) 0 := by
   refine ⟨?_, fun j hj => ?_⟩
-  · rw [rightPowerFormula α n h 0 le_rfl, zero_rpow (sub_pos.mpr h).ne', mul_zero]
+  · rw [rightPowerFormula α n h 0 (by simp), zero_rpow (sub_pos.mpr h).ne', mul_zero]
   · have h' : (j:ℝ)+1 ≤ n := by exact_mod_cast (show j+1 ≤ n from hj)
     have h₁ : 1 < α-(j:ℝ) := by linarith
     have hd := ((hasDerivAt_rpow_const (x := 0) (p := α-j) (Or.inr h₁.le)).const_mul
       (falling α j)).hasDerivWithinAt (s := Ici 0)
     rw [zero_rpow (sub_pos.mpr h₁).ne', mul_zero, mul_zero] at hd
-    exact hd.congr_of_mem (rightPowerFormula α j (by linarith)) le_rfl
+    exact hd.congr_of_mem (rightPowerFormula α j (by linarith)) (by simp)
 abbrev VanishingRightPowerJet := @problem_a_4_4_power_right
 
 theorem problem_a_4_4_power_cutoff (α : ℝ) (n : ℕ) (h : (n:ℝ) < α) (h' : α < (n:ℝ)+1) :

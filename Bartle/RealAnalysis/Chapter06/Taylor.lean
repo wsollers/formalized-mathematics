@@ -25,11 +25,12 @@ theorem differentiateTerm (n : ℕ) (c a x : ℝ) :
     HasDerivAt (fun t => c / (n+1).factorial * (t-a)^(n+1))
       (c / n.factorial * (x-a)^n) x := by
   convert (((hasDerivAt_id' x).sub_const a).pow (n+1)).const_mul (c/(n+1).factorial) using 1
-  simp [Nat.factorial_succ]; field_simp
+  all_goals first | rfl | (simp [Nat.factorial_succ]; field_simp)
 
 theorem evalDerivative (D : Jet) (n : ℕ) (a x : ℝ) :
     HasDerivAt (p196_l21 D (n+1) a) (p196_l21 (shift D 1) n a x) x := by
   have h := HasDerivAt.fun_sum (u := range (n+1)) (fun i _ => differentiateTerm i (D (i+1) a) a x)
+  change HasDerivAt (fun t => ∑ i ∈ range (n+1+1), D i a / i.factorial * (t-a)^i) _ x
   simpa [p196_l21,sum_range_succ' (n := n+1),shift,add_comm 1] using h.add_const (D 0 a)
 
 theorem p196_l26 (D : Jet) (h : k ≤ n) (a : ℝ) :
@@ -37,12 +38,12 @@ theorem p196_l26 (D : Jet) (h : k ≤ n) (a : ℝ) :
   suffices E : iteratedDeriv k (p196_l21 D n a) = p196_l21 (shift D k) (n-k) a by
     rw [E,evalCenter]; simp [shift]
   induction k with
-  | zero => simp [shift]
+  | zero => rw [show shift D 0 = D by funext j; simp [shift]]; simp
   | succ k ih =>
     rw [iteratedDeriv_succ,ih (by omega),show n-k = (n-(k+1))+1 by omega]
     funext x
     rw [(evalDerivative _ _ _ x).deriv]
-    simp [shift,Nat.add_assoc]
+    simp [p196_l21,shift,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
 
 abbrev SmoothSegment (D : Jet) (n : ℕ) (a b : ℝ) :=
   (∀ k ≤ n, ContinuousOn (D k) (Icc a b)) ∧
@@ -68,8 +69,7 @@ theorem p196_l51 (H : ∀ k ≤ n, HasDerivAt (D k) (D (k+1) a) a) (x : ℝ) :
       sum_range_succ _ _
     simp_rw [E]
     convert h.add u using 1
-    simp only [Nat.factorial_succ,Nat.cast_mul,Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel]
-    field_simp; ring
+    all_goals first | rfl | (simp only [Pi.pow_apply,Nat.factorial_succ,Nat.cast_mul,Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel]; field_simp; ring)
 
 theorem betweenNe (h : a ∈ uIoo x y) : a ≠ x ∧ a ≠ y := by
   rcases le_total x y with l|l
@@ -83,7 +83,7 @@ theorem lagrange (h : x ≠ y) (H : SmoothSegment D n (min x y) (max x y)) :
   let U := fun t => D (n+1) t/n.factorial*(y-t)^n
   let V := fun t : ℝ => -((n:ℝ)+1)*(y-t)^n
   have S : Slopes Q V (min x y) (max x y) := fun t _ => by
-    simpa [Q,V,neg_mul,mul_neg] using ((hasDerivAt_id' t).const_sub y).pow (n+1)
+    convert ((hasDerivAt_id' t).const_sub y).pow (n+1) using 1 <;> first | rfl | (simp [Q,V]; ring)
   have Z : ∀ t ∈ uIoo x y, V t ≠ 0 := fun t ht =>
     mul_ne_zero (neg_ne_zero.mpr (by positivity)) (pow_ne_zero n (sub_ne_zero.mpr (betweenNe ht).2.symm))
   have L : min x y < max x y := by
@@ -104,9 +104,7 @@ theorem lagrange (h : x ≠ y) (H : SmoothSegment D n (min x y) (max x y)) :
   unfold p196_l30
   rw [Nat.factorial_succ,Nat.cast_mul,Nat.cast_add,Nat.cast_one]
   field_simp at C ⊢
-  nlinarith [mul_right_cancel₀ (pow_ne_zero n z)
-    (show ((D 0 y-p196_l21 D n x y)*((n:ℝ)+1)*n.factorial)*(y-c)^n =
-      (D (n+1) c*(y-x)^(n+1))*(y-c)^n by linarith)]
+  linarith
 
 theorem theorem_6_4_1_corrected (H : SmoothSegment D n a b) (u : x ∈ Icc a b) (v : y ∈ Icc a b)
     (h : x ≠ y) : ∃ c ∈ uIoo x y, D 0 y = p196_l21 D n x y +
@@ -122,7 +120,7 @@ theorem p196_l35 (D : Jet) (n : ℕ) (x : ℝ) :
     p196_l30 D n x x = 0 ∧ uIoo x x = ∅ := by simp [p196_l30,evalCenter]
 
 theorem theorem_6_4_1_counterexample :
-    SmoothSegment (fun _ _ => 0) 1 0 1 ∧ (0:ℝ) ∈ Icc 0 1 ∧
+    SmoothSegment (fun _ _ => 0) 1 0 1 ∧ (0:ℝ) ∈ Set.Icc 0 1 ∧
       ¬ ∃ c : ℝ, c ∈ uIoo (0:ℝ) 0 := by
   refine ⟨⟨fun _ _ => continuousOn_const,fun _ _ t _ => hasDerivAt_const t 0⟩,?_⟩
   simp

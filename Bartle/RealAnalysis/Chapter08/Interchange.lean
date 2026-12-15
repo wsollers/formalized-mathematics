@@ -53,16 +53,15 @@ theorem p248_l10_counterexample :
   refine ⟨fun n x => if n = 1 then Real.log x else 0,
     fun n x => if n = 1 then x⁻¹ else 0,?_,?_,?_,?_⟩
   · intro n _ x hx
-    split_ifs
-    · exact (Real.hasDerivAt_log hx.1.ne').hasDerivWithinAt
-    exact (hasDerivAt_const x 0).hasDerivWithinAt
+    by_cases e : n = 1
+    · simpa only [if_pos e] using (Real.hasDerivAt_log hx.1.ne').hasDerivWithinAt (s := Ioc 0 1)
+    simpa only [if_neg e] using (hasDerivAt_const x (0:ℝ)).hasDerivWithinAt (s := Ioc 0 1)
   · simp [Lim]
   · exact p241_l60.mpr fun ε p => ⟨2,by decide,fun n hn _ _ => by
       simp [show n ≠ 1 by omega,p]⟩
   rintro ⟨M,p,h⟩
   have t := h (1/(M+1)) ⟨by positivity,(div_le_iff₀ (by positivity)).mpr (by linarith)⟩
   norm_num [abs_of_pos (show 0 < M+1 by positivity)] at t
-  linarith
 abbrev UnboundedEarlyDerivativeDifference := @p248_l10_counterexample
 
 theorem p248_l10_corrected (o : OrdConnected I) (s : I ⊆ Icc a b) (u : c ∈ I)
@@ -114,7 +113,7 @@ theorem theorem_8_2_3 (o : OrdConnected I) (bnd : Bornology.IsBounded I)
     rw [Real.dist_eq] at z
     apply ((leSup v.1 hx).trans v.2).trans
     simp only [Pi.sub_apply]
-    have q : (U-L+1)*(ε/(2*(U-L+1))) = ε/2 := by field_simp
+    have q : (U-L+1)*(ε/(2*(U-L+1))) = ε/2 := by field_simp [show U-L+1 ≠ 0 by linarith]
     linarith [show 0 < ε/(2*(U-L+1)) by positivity]
   obtain ⟨f,hf⟩ := p244_l21.mpr pf
   refine ⟨f,hf,theorem_8_2_2 (fun n p x hx => (d n p x hx).continuousWithinAt) hf,?_⟩
@@ -180,12 +179,12 @@ theorem theorem_8_2_4 (l : a < b) (r : ∀ n ≥ 1, R (F n) a b)
     refine ⟨_,_,_,_,v.sub z,theorem_7_1_4_b v z,fun x hx => ?_,?_⟩
     · have w := abs_lt.mp (u k le_rfl x hx)
       constructor <;> linarith
-    have e : δ*(b-a) = ε/4 := by unfold δ; field_simp
+    have e : δ*(b-a) = ε/4 := by unfold δ; field_simp [sub_ne_zero.mpr l.ne']
     linarith
   refine ⟨q,definition_3_1_3.mpr fun ε p => ?_⟩
   obtain ⟨k,t,u⟩ := p241_l60.mp h (ε/(2*(b-a))) (by positivity)
   refine ⟨k,t,fun n hn => (p249_l16 l (r n (t.trans hn)) q (fun x hx => (u n hn x hx).le)).trans_lt ?_⟩
-  field_simp; linarith
+  field_simp [sub_ne_zero.mpr l.ne']; linarith
 abbrev UniformRiemannInterchange := @theorem_8_2_4
 
 theorem p249_l19 (l : a < b) (r : ∀ n ≥ 1, R (F n) a b)

@@ -25,7 +25,7 @@ theorem lemma_9_3_3 (x y : SeqR) (n k : ℕ) :
   induction k with
   | zero => simp only [Nat.add_zero,sum_range_zero,(p101_l26 _).2]; ring
   | succ k ih =>
-    rw [sum_range_succ,Nat.add_succ,(p101_l26 (fun i => x i*y i)).2 (n+k+1),
+    rw [sum_range_succ,← Nat.add_assoc,(p101_l26 (fun i => x i*y i)).2 (n+k+1),
       (p101_l26 y).2 (n+k+1)]
     linarith
 
@@ -74,7 +74,7 @@ theorem p277_l03 (m : definition_3_3_1_b x) (t : Lim x 0) {B : ℝ}
     ((eventually_ge_atTop (i+1)).mono fun j h =>
       m (by change 1 ≤ _; omega) (by change 1 ≤ _; omega) h)
   have A (i j : ℕ) : |x (i+1)*ps y j| ≤ x (i+1)*B := by
-    rw [abs_mul,abs_of_nonneg (p i)]; gcongr; exact b _
+    rw [abs_mul,abs_of_nonneg (p i)]; exact mul_le_mul_of_nonneg_left (b _) (p i)
   rw [lemma_9_3_3]
   refine (abs_add_le _ _).trans ((add_le_add
     ((abs_sub _ _).trans (add_le_add (A _ _) (A _ _))) (abs_sum_le_sum_abs _ _)).trans ?_)
@@ -100,7 +100,7 @@ theorem theorem_9_3_5 (m : definition_3_3_1 x) (t : Lim x s) (h : ordered y) :
   · have u := theorem_9_3_4 (x := fun i => s-x i)
       (fun _ hi _ hj l => sub_le_sub_left (m hi hj l) _) (by simpa using t.const_sub s) b
     convert exercise_3_7_4 (scaleSeries s h) (scaleSeries (-1) u) using 1
-    ext; simp; ring
+    all_goals first | rfl | (ext; simp; ring)
   · have u := theorem_9_3_4 (x := fun i => x i-s)
       (fun _ hi _ hj l => by linarith [m hi hj l]) (by simpa using t.sub_const s) b
     convert exercise_3_7_4 (scaleSeries s h) u using 1; ext; simp; ring
@@ -115,7 +115,7 @@ theorem exercise_9_3_13 (a : definition_3_3_1_b x) (b : definition_3_3_1_a y)
     (fun _ hi _ hj e => neg_le_neg (b hi hj e)) u.neg
   apply absolute_iff.mpr
   convert (absolute_iff.mp (decreasingVariation a t)).sub (absolute_iff.mp v) using 1
-  ext; simp; ring
+  all_goals first | rfl | (ext; simp; ring)
 
 def signs (i : ℕ) := (-1:ℝ)^(i+1)
 theorem signBound : definition_3_2_1 (ps signs) := by
@@ -179,7 +179,7 @@ theorem p386_l63_counterexample :
       rw [(paritySteps z n).2,(paritySteps z n).1,ih]
       simp [z,show f (2*n+2)=f (2*n+1) by unfold f; omega]
   obtain ⟨s,h⟩ := theorem_9_3_2 p m t
-  have a := h.comp (show StrictMono (fun i : ℕ => 2*i) by intro _ _ l; omega).tendsto_atTop
+  have a := h.comp (show StrictMono (fun i : ℕ => 2*i) by intro i j l; change 2*i < 2*j; omega).tendsto_atTop
   have eq : s = 0 := tendsto_nhds_unique a (tendsto_const_nhds.congr' (.of_forall fun n => (g n).symm))
   exact ⟨z,p,m,t,eq ▸ h,g,by rw [(p101_l26 _).1]; norm_num [alt,z,f]⟩
 -- 386:63-64 WeakAlternatingOrder

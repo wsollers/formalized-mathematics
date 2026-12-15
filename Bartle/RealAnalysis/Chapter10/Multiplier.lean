@@ -60,7 +60,7 @@ theorem stripeSteps (z : ℕ → ℝ) {c : ℝ} (p : 0 < c) : Steps (stripes z) 
   have d : x ∈ D := m ▸ (show x ∈ ⋃₀ J from ⟨I,i,k⟩)
   rw [stripeSum z N (by
     intro h; obtain ⟨n,h⟩ := mem_iUnion.mp h; obtain ⟨q,w⟩ := mem_iUnion.mp h
-    exact (H n q).not_ge (d.1.trans w.2)),U x k]
+    exact (H n q).not_ge (d.1.trans w.2))]; exact U x k
 
 theorem p388_l31 {c : ℝ} (p : 0 < c) : Steps mask (Icc c 1) ∧ Steps (fun x => |mask x|) (Icc c 1) := by
   have H := stripeSteps alternating p
@@ -76,7 +76,7 @@ theorem stripesR (z : ℕ → ℝ) (h : ∀ n, |z n| ≤ 1) : R (stripes z) 0 1 
     | zero =>
       obtain ⟨_,_,l,r⟩ := bounds 0
       have H := theorem_7_1_4_a (lemma_7_2_4 p l.le r Ioo_subset_Icc_self Subset.rfl) (z 0)
-      simpa [T,lobe,left,right,div_eq_mul_inv] using H
+      convert! H using 1 <;> norm_num [T,lobe,left,right,div_eq_mul_inv] <;> ring
     | succ N ih =>
       obtain ⟨_,_,l,r⟩ := bounds (N+1)
       have H := theorem_7_1_4_b (ih (p.trans (l.trans (bounds N).2.1).le))
@@ -109,7 +109,7 @@ theorem lobeSigns (i : x ∈ lobe n) : 0 < alternating n * speed x ∧
   have B : θ ≤ π/2 := by
     have H := (div_le_iff₀ (by positivity : 0 < 2*(n:ℝ)+3)).mp i.1
     unfold θ; push_cast; rw [sub_le_iff_le_add,div_le_iff₀ p]; nlinarith [mul_le_mul_of_nonneg_left H pi_pos.le]
-  have W := cos_nonneg_of_neg_pi_div_two_le_of_le_pi_div_two (by linarith [pi_pos]) B
+  have W := cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [pi_pos]) B
   have V := sin_nonneg_of_nonneg_of_le_pi A (by linarith [pi_pos])
   have E : π/x = θ+((n+1:ℕ):ℝ)*π := by unfold θ; ring
   have L : 0 < cos θ + (π/x)*sin θ := by
@@ -118,11 +118,11 @@ theorem lobeSigns (i : x ∈ lobe n) : 0 < alternating n * speed x ∧
       exact add_pos_of_nonneg_of_pos W (mul_pos (div_pos pi_pos p) u)
     exact add_pos_of_pos_of_nonneg w (mul_nonneg (div_pos pi_pos p).le V)
   have N : 0 < (alternating n)^2 := sq_pos_of_ne_zero (by simp [alternating])
-  rw [speed,if_neg p.ne',show cos (π/x) = alternating n*cos θ by rw [E,cos_add_nat_mul_pi]; rfl,
-    show sin (π/x) = alternating n*sin θ by rw [E,sin_add_nat_mul_pi]; rfl]
+  rw [speed,if_neg p.ne',show cos (π/x) = alternating n*cos θ by rw [E,cos_add_nat_mul_pi],
+    show sin (π/x) = alternating n*sin θ by rw [E,sin_add_nat_mul_pi]]
   constructor
-  · convert mul_pos N L using 1; ring
-  convert mul_nonneg N.le (mul_nonneg W V) using 1; ring
+  · convert! mul_pos N L using 1; ring
+  convert! mul_nonneg N.le (mul_nonneg W V) using 1; ring
 
 theorem hint_10_1_20 (i : x ∈ lobe n) : sign (speed x) = alternating n ∧ alternating n = mask x ∧
     0 < alternating n * speed x := by
@@ -144,7 +144,7 @@ theorem exercise_10_1_20 : R mask 0 1 ∧ R (fun x => |mask x|) 0 1 ∧
   apply harmonicBarrier h (fun x _ => p x) bounds
   intro n; obtain ⟨u,v,r,s⟩ := bounds n
   have H := (interiorFTC r waveC.continuousOn (f := speed) fun t i => waveD ((u.trans v).trans i.1).ne').scale (alternating n)
-  rw [((H.congr (g := fun x => mask x*speed x) (fun x i => by rw [mask,stripeAt alternating (show x ∈ lobe n from i)])).val r.le),
+  rw [((H.congr (g := fun x => mask x*speed x) (fun x i => by dsimp only; rw [mask,stripeAt alternating (show x ∈ lobe n from i)])).val r.le),
     (hint_10_1_19_b n).1,(hint_10_1_19_b n).2,sub_zero,alternating,← mul_assoc,← sq,← pow_mul,mul_comm _ 2,pow_mul]
   simp
 
@@ -163,7 +163,7 @@ theorem hint_10_1_19_a_counterexample : ¬ HasDerivWithinAt wave 0 (Icc 0 1) 0 :
   obtain ⟨n,k⟩ := (((hasDerivWithinAt_iff_tendsto_slope.mp H).comp T).eventually
     (Metric.ball_mem_nhds 0 one_pos)).exists
   obtain ⟨p,q,r,_⟩ := bounds n; have w := (p.trans q).trans r
-  rw [Metric.mem_ball,Function.comp_apply,Real.dist_eq,slope_def_field,(hint_10_1_19_b n).2,
+  rw [Function.comp_apply,Real.dist_eq,slope_def_field,(hint_10_1_19_b n).2,
     show wave 0 = 0 by simp [wave],sub_zero,sub_zero,sub_zero,mul_div_cancel_right₀ _ w.ne'] at k
   simp at k
 
@@ -172,6 +172,12 @@ theorem hint_10_1_21_counterexample : left 0 ∈ lobe 0 ∧
   refine ⟨left_mem_Icc.mpr (bounds 0).2.2.1.le,?_⟩
   rw [(cuspAt 0).1,show π/left 0 = π/2+1*π by unfold left; norm_num; ring]
   simp [sin_add,cos_add]; linarith [pi_pos]
+
+theorem sign_mul_pos_left {x : ℝ} (p : 0 < x) (y : ℝ) : Real.sign (x*y) = Real.sign y := by
+  rcases lt_trichotomy y 0 with h|h|h
+  · rw [sign_of_neg h,sign_of_neg (mul_neg_of_pos_of_neg p h)]
+  · simp [h]
+  rw [sign_of_pos h,sign_of_pos (mul_pos p h)]
 
 theorem hint_10_1_21_corrected (i : x ∈ lobe n) (h : x ≠ left n) :
     cusp x = |cos (π/x)|+(π/x)*sin (π/x)*sign (cos (π/x)) ∧
@@ -185,7 +191,7 @@ theorem hint_10_1_21_corrected (i : x ∈ lobe n) (h : x ≠ left n) :
     · exact h (congrArg left e.symm)
     exact (orderedLobes e).not_ge (j.1.trans i.2)
   have u := (lobeSigns i).2
-  unfold cusp wave speed; rw [if_neg p.ne',Real.sign_mul,sign_of_pos p,one_mul]
+  unfold cusp wave speed; rw [if_neg p.ne',sign_mul_pos_left p]
   rcases lt_or_gt_of_ne z with k|k
   · have t : sin (π/x) ≤ 0 := le_of_not_gt fun q => (mul_neg_of_neg_of_pos k q).not_ge u
     rw [abs_of_neg k,sign_of_neg k,abs_of_nonpos t]; constructor <;> ring

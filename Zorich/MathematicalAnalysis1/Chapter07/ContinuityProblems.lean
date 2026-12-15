@@ -23,7 +23,7 @@ theorem exercise_7_2_1_d (h : Continuous g) (t : Tendsto g (cobounded (Point m))
     (c : ℝ) : IsCompact {x | g x ≤ c} ∧ IsCompact {x | g x = c} := by
   have b : IsBounded {x | g x ≤ c} := by
     rw [isBounded_def]
-    exact mem_of_superset (t.eventually (eventually_gt_atTop c)) fun x hx => not_le.mpr hx
+    exact mem_of_superset (t.eventually (eventually_gt_atTop c)) fun x hx => (show ¬g x ≤ c from not_le.mpr (show c < g x from hx))
   exact ⟨proposition_7_1_5.mpr ⟨exercise_7_2_1_b h c,b⟩,
     proposition_7_1_5.mpr ⟨exercise_7_2_1_c h c,b.subset fun _ hx => le_of_eq hx⟩⟩
 
@@ -36,7 +36,7 @@ theorem exercise_7_2_1_e (g : Point m → ℝ) (ε : ℝ≥0∞) :
   simp only [oscillation,iInf_lt_iff] at t
   obtain ⟨S,s,h⟩ := t
   obtain ⟨U,k,o,u⟩ := _root_.mem_nhds_iff.mp (mem_map.mp s)
-  refine mem_of_superset (o.mem_nhds u) fun y hy => not_le.mpr ?_
+  refine mem_of_superset (o.mem_nhds u) fun y hy => (show ¬ε ≤ oscillation g y from not_le.mpr ?_)
   exact (biInf_le Metric.ediam (show S ∈ (𝓝 y).map g from
     mem_map.mpr (mem_of_superset (o.mem_nhds hy) k))).trans_lt h
 
@@ -88,7 +88,9 @@ theorem exercise_7_2_3_c (j : ℕ) :
         c.continuousOn,by simp [u,nx],by simp [u,e],?_⟩
     intro t ht
     constructor
-    · rw [← EuclideanSpace.real_norm_sq_eq,norm_smul_inv_norm (𝕜 := ℝ) (nz t ht),one_pow]
+    · rw [← EuclideanSpace.real_norm_sq_eq]
+      dsimp only
+      rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (by positivity),inv_mul_cancel₀ (norm_ne_zero_iff.mpr (nz t ht)),one_pow]
     change 0 ≤ ‖u t‖⁻¹ * u t i
     rw [coord]
     exact mul_nonneg (by positivity) (add_nonneg ht.1 (mul_nonneg (sub_nonneg.mpr ht.2) hx.2))

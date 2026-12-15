@@ -21,7 +21,7 @@ theorem midterm_2_12_values (hn : 0 < n) (hx : ∀ i, 0 ≤ x i) :
     midterm_2_12 x 1 = (∑ i, x i)/n ∧ midterm_2_12 x 2 = √((∑ i, x i^2)/n) ∧
     ((∀ i, 0 < x i) → midterm_2_12 x (-1) = ((∑ i, (x i)⁻¹)/n)⁻¹) := by
   refine ⟨?_,?_,fun h => (p281_l04 hn h).1⟩ <;>
-    norm_num [midterm_2_12,p280_l43,moment,sqrt_eq_rpow,rpow_two]
+    norm_num [midterm_2_12,p280_l43,moment,sqrt_eq_rpow,rpow_two,← Finset.mul_sum,div_eq_mul_inv,mul_comm] <;> rw [Finset.sum_mul]
 
 abbrev StandardEqualWeightOrders := @midterm_2_12_values
 
@@ -36,11 +36,11 @@ private lemma holderMoment (hn : 0 < n) (hx : ∀ i, 0 ≤ x i) {a b : ℝ}
   have e (i) : (x i^a)^(b/a) = x i^b := by rw [← rpow_mul (hx i),mul_div_cancel₀ _ ha]
   constructor
   · have t := Real.rpow_sum_le_const_mul_sum_rpow_of_nonneg Finset.univ
-      (fun i => x i^a) r.le (fun i _ => h i)
+      (f := fun i => x i^a) r.le (fun i _ => h i)
     simp only [e,Finset.card_univ,Fintype.card_fin,rpow_sub_one (by positivity : (n:ℝ) ≠ 0)] at t
     unfold S w
     rw [moment,moment,Real.div_rpow (Finset.sum_nonneg fun i _ => h i) (Nat.cast_nonneg _)]
-    rw [div_le_iff₀ (by positivity)]; convert t using 1; ring
+    rw [div_le_iff₀ (by positivity)]; convert! t using 1 <;> ring
   intro eq i j
   have t := (strictConvexOn_rpow r).map_sum_eq_iff_of_pos
     (fun i (_ : i ∈ (Finset.univ : Finset (Fin n))) => show 0 < w i by unfold w; positivity)

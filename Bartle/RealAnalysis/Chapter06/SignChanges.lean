@@ -15,12 +15,12 @@ theorem basinSlope (x : ℝ) : HasDerivAt basin
   have e : basin = fun t => 2*t^4 + t^2*ripple t := by funext t; unfold basin ripple; ring
   rw [e]
   convert d using 1
-  unfold ripple; split_ifs <;> first | subst x; norm_num | norm_num; ring
+  all_goals first | rfl | (unfold ripple; split_ifs <;> first | subst x; norm_num | norm_num; ring)
 
 theorem tiltSlope (x : ℝ) (p : x ≠ 0) :
     HasDerivAt tilt (1+4*x*sin (1/x)-2*cos (1/x)) x := by
   convert (hasDerivAt_id' x).add ((example_6_1_7_e x).const_mul 2) using 1
-  rw [if_neg p]; ring
+  all_goals first | rfl | (rw [if_neg p]; ring)
 
 theorem phaseZero (n : ℕ) (p : 0 < n) :
     0 < turn 0 n ∧ sin (1/turn 0 n) = 0 ∧ cos (1/turn 0 n) = 1 := by
@@ -65,7 +65,7 @@ theorem exercise_6_2_9 : Differentiable ℝ basin ∧ IsMinOn basin univ 0 ∧
       (∃ x ∈ s, 0 < σ*x ∧ deriv basin x < 0) ∧ (∃ x ∈ s, 0 < σ*x ∧ 0 < deriv basin x) := by
   refine ⟨fun x => (basinSlope x).differentiableAt,fun x _ => ?_,fun s hs σ h => ?_⟩
   · by_cases e : x = 0
-    · rw [e]
+    · subst x; exact (show basin 0 ≤ basin 0 from le_rfl)
     simpa [basin] using (hint_6_2_9_a.1 x e).le
   have t := hint_4_2_4.1.1
   obtain ⟨n,hn,a,b,c,d⟩ := ((eventually_ge_atTop 2).and ((t.eventually hs).and
@@ -75,8 +75,8 @@ theorem exercise_6_2_9 : Differentiable ℝ basin ∧ IsMinOn basin univ 0 ∧
   obtain ⟨U,V,W,Z⟩ := hint_6_2_9 n hn
   have u := (phaseZero n (by omega)).1
   rcases h with rfl|rfl
-  · exact ⟨⟨_,c,by simpa,W⟩,⟨_,d,by simp; unfold turn; positivity,Z⟩⟩
-  exact ⟨⟨_,a,by simpa,U⟩,⟨_,b,by simpa using (phasePeak n).1,V⟩⟩
+  · exact ⟨⟨_,c,by simpa using u,W⟩,⟨_,d,by simp; positivity,Z⟩⟩
+  exact ⟨⟨_,a,by simpa using u,U⟩,⟨_,b,by simpa using (phasePeak n).1,V⟩⟩
 
 theorem hint_6_2_10 (n : ℕ) (h : 0 < n) : deriv tilt (turn 0 n) < 0 ∧
     0 < deriv tilt (peakPhase n) := by
@@ -88,7 +88,7 @@ theorem hint_6_2_10 (n : ℕ) (h : 0 < n) : deriv tilt (turn 0 n) < 0 ∧
 theorem exercise_6_2_10 : HasDerivAt tilt 1 0 ∧ ∀ s ∈ 𝓝 (0:ℝ),
     (∃ x ∈ s, deriv tilt x < 0) ∧ (∃ x ∈ s, 0 < deriv tilt x) ∧
     ¬ MonotoneOn tilt s ∧ ¬ AntitoneOn tilt s := by
-  refine ⟨by simpa [tilt] using (hasDerivAt_id' (0:ℝ)).add ((example_6_1_7_e 0).const_mul 2),
+  refine ⟨by simpa [tilt,Pi.add_def] using (hasDerivAt_id' (0:ℝ)).add ((example_6_1_7_e 0).const_mul 2),
     fun s hs => ?_⟩
   obtain ⟨n,p,a,b⟩ := ((eventually_gt_atTop 0).and
     ((hint_4_2_4.1.1.eventually (interior_mem_nhds.mpr hs)).and
@@ -108,7 +108,7 @@ theorem exercise_6_2_11 : UniformContinuousOn sqrt (Icc 0 1) ∧ DifferentiableO
   have q : t < 1 := by unfold t; rw [div_lt_one (by positivity)]; linarith [abs_nonneg b]
   have H := h (mem_image_of_mem (deriv sqrt) (show t^2 ∈ Ioo (0:ℝ) 1 from ⟨by positivity,by nlinarith⟩))
   rw [(exercise_6_1_1_c (by positivity : 0 < t^2)).deriv,sqrt_sq p.le,
-    show 1/(2*t) = |b|+1 by unfold t; field_simp; ring] at H
+    show 1/(2*t) = |b|+1 by unfold t; field_simp] at H
   linarith [le_abs_self b]
 
 def stepAt (x : ℝ) : ℝ := if x < 0 then 0 else 1

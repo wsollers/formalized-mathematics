@@ -19,7 +19,7 @@ theorem appendix_ii_2 {s : SeqR} (h : Conditional s) :
     change Conv (fun i => |s i|)
     convert convCombine k h.1 2 (-1) using 1
     ext i
-    unfold credit; cases le_total (s i) 0 with
+    cases le_total (s i) 0 with
     | inl l => rw [abs_of_nonpos l,max_eq_right l]; ring
     | inr l => rw [abs_of_nonneg l,max_eq_left l]; ring
   have t : Tendsto (pref (debt s)) atTop atTop := by
@@ -29,7 +29,7 @@ theorem appendix_ii_2 {s : SeqR} (h : Conditional s) :
     change Conv (fun i => |s i|)
     convert convCombine k h.1 2 1 using 1
     ext i
-    unfold debt; cases le_total (s i) 0 with
+    cases le_total (s i) 0 with
     | inl l => rw [abs_of_nonpos l,max_eq_left (neg_nonneg.mpr l)]; ring
     | inr l => rw [abs_of_nonneg l,max_eq_right (neg_nonpos.mpr l)]; ring
   refine ⟨p,t,?_⟩
@@ -38,7 +38,8 @@ theorem appendix_ii_2 {s : SeqR} (h : Conditional s) :
     rcases le_total (s i) 0 with u|u
     · rw [min_eq_left u,max_eq_left (neg_nonneg.mpr u),neg_neg]
     · rw [min_eq_right u,max_eq_right (neg_nonpos.mpr u),neg_zero]
-  simpa [Function.comp_def,pref,e] using tendsto_neg_atTop_atBot.comp t
+  apply (tendsto_neg_atTop_atBot.comp t).congr
+  intro n; simp [Function.comp_def,pref,e]
 
 lemma freshPositive {a : SeqR} (p : ∀ i, 0 ≤ a i) (u : Tendsto (pref a) atTop atTop)
     (D : Finset ℕ) : ∃ i ∉ D, 0 < a i := by

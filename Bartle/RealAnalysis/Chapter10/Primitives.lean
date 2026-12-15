@@ -22,7 +22,7 @@ theorem p294_l19 {P} (p : Chain a b P) (F : ℝ → ℝ) :
     (P.map fun I => F I.r-F I.l).sum = F b-F a := by
   induction p with
   | single _ _ => simp
-  | join _ _ l r => simp [l,r]; ring
+  | join _ _ l r => simp [l,r]
 
 theorem payPanels {P} (p : Chain a b P)
     (h : ∀ I ∈ P, |f I.tag*(I.r-I.l)-(F I.r-F I.l)| ≤ B I.r-B I.l) :
@@ -71,7 +71,7 @@ theorem smallJumps (h : E.Countable) (he : 0 < e) : ∃ A : ℝ → ℝ, Monoton
   have M : Monotone A := fun _ _ l => (s _).tsum_le_tsum (m l) (s _)
   refine ⟨A,M,?_,fun t ht => ⟨w t,p _,fun x hx => ?_⟩⟩
   · have L : 0 ≤ A a := tsum_nonneg fun i => mul_nonneg (p _).le (jumpBounds i a).1
-    have U : A b ≤ c*2 := hasSum_le (fun i => mul_le_mul_of_nonneg_left (jumpBounds i b).2 (p _).le)
+    have U : A b ≤ c*2 := hasSum_le (f := q b) (g := fun i : E => w i * 2) (fun i => mul_le_mul_of_nonneg_left (jumpBounds i b).2 (p _).le)
       (s b).hasSum (H.mul_right 2)
     linarith
   have grow {u v} (l : u ≤ v) (k : jump t u + 1 ≤ jump t v) : w t ≤ A v-A u := by
@@ -91,7 +91,7 @@ theorem theorem_10_1_9 (l : a < b) (h : E.Countable) (C : ContinuousOn F (Icc a 
   have p : 0 < r := by unfold r; positivity
   let B x := A x + r*x
   have M : Monotone B := m.add (monotone_id.const_mul p.le)
-  refine ⟨B,⟨M.monotoneOn,fun t ht => ?_⟩,?_⟩
+  refine ⟨B,⟨M.monotoneOn _,fun t ht => ?_⟩,?_⟩
   · have step (x) : |A x-A t| + r*|x-t| = |B x-B t| := by
       rcases le_total x t with h|h
       · simp only [abs_of_nonpos (sub_nonpos.mpr (m h)),abs_of_nonpos (sub_nonpos.mpr h),
@@ -134,8 +134,8 @@ theorem exercise_10_1_11 : HasG dirichlet 0 1 0 := example_10_1_4_a.1
 theorem exercise_10_1_14_a (C : ContinuousOn F (Icc a b)) (he : 0 < e) (t) (ht : t ∈ Icc a b) (k : ℕ) :
     ∃ d > 0, ∀ x ∈ Icc a b, |x-t| ≤ d → |F x-F t| < e/2^(k+2) := by
   obtain ⟨d,p,D⟩ := Metric.continuousWithinAt_iff.mp (C t ht) (e/2^(k+2)) (by positivity)
-  exact ⟨d/2,half_pos p,fun x hx i => by simpa [Real.dist_eq] using D hx
-    (by rw [Real.dist_eq]; exact i.trans_lt (half_lt_self p))⟩
+  refine ⟨d/2,half_pos p,fun x hx i => ?_⟩
+  exact D hx (show dist x t < d from i.trans_lt (half_lt_self p))
 
 theorem exercise_10_1_14_b (k : ℕ) (z : f t = 0) (p : |F u-F t| < e/2^(k+2))
     (q : |F v-F t| < e/2^(k+2)) : |F v-F u-f t*(v-u)| < e/2^(k+1) := by
@@ -147,7 +147,7 @@ theorem exercise_10_1_14_c (l : a < b) (h : E.Countable) (C : ContinuousOn F (Ic
     (he : 0 < e) (label : ℝ → ℕ) : ∃ δ, Gauge δ a b ∧ ∀ P, Chain a b P → Fine δ P →
       |S f P-(F b-F a)| < e*(b-a+1) ∧ ∀ I ∈ P, I.tag ∈ E →
         |F I.r-F I.l-f I.tag*(I.r-I.l)| < e/2^(label I.tag+1) := by
-  obtain ⟨γ,g,K⟩ := (strictG l).mp (theorem_10_1_9 l h C D) _ (mul_pos he (by linarith))
+  obtain ⟨γ,g,K⟩ := (strictG l).mp (theorem_10_1_9 l h C D) (e*(b-a+1)) (mul_pos he (by linarith))
   choose! r R H using fun t i => exercise_10_1_14_a C he t i (label t)
   obtain ⟨d,J⟩ := example_5_5_4_b g (show Gauge r a b from R)
   refine ⟨_,d,fun P p i => ⟨K P p (J P p i).1,fun I j u => ?_⟩⟩

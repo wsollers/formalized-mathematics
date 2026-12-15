@@ -25,10 +25,12 @@ theorem p223_l03 {P : Panels} (p : Chain a b P) (C : ContinuousOn F (Icc a b)) (
 theorem coreFTC (l : a < b) (C : ContinuousOn F (Icc a b)) (h : Slopes F f a b)
     (r : R f a b) : J f a b = F b-F a := by
   by_contra n
-  obtain ⟨d,hd,D⟩ := value l r _ (abs_pos.mpr (sub_ne_zero.mpr n.symm))
+  obtain ⟨d,hd,D⟩ := value l r _ (abs_pos.mpr (sub_ne_zero.mpr (Ne.symm n)))
   obtain ⟨P,p,m⟩ := small l hd
   obtain ⟨Q,q,t,E⟩ := p223_l03 p C h
-  exact (lt_irrefl _ (by simpa [E] using D Q q (t.trans_lt m)))
+  have v := D Q q (t.trans_lt m)
+  rw [E] at v
+  exact lt_irrefl _ v
 
 theorem hint_7_3_1 (l : a < b) (n : E.Finite) (C : ContinuousOn F (Icc a b))
     (D : ∀ x ∈ Ioo a b, x ∉ E → HasDerivAt F (f x) x) (r : R f a b) :
@@ -67,10 +69,10 @@ theorem exercise_7_3_2 (l : a < b) (n : ℕ) :
   intro x _
   apply HasDerivAt.hasDerivWithinAt
   convert (hasDerivAt_pow (n+1) x).div_const (n+1:ℝ) using 1
-  simp; field_simp
+  all_goals first | rfl | (push_cast; field_simp <;> ring)
 
 theorem example_7_3_2_a (l : a < b) : HasR id a b ((b^2-a^2)/2) := by
-  simpa [id] using exercise_7_3_2 l 1
+  convert exercise_7_3_2 l 1 using 1 <;> norm_num [id] <;> rfl
 theorem example_7_3_2_b (l : a < b) :
     HasR (fun x => 1/(x^2+1)) a b (Real.arctan b-Real.arctan a) := by
   apply noExceptions (F := Real.arctan) l
@@ -93,7 +95,7 @@ theorem signIntegral (l : a < b) : HasR Real.sign a b (|b|-|a|) := by
     exact (continuousAt_const.congr (show (fun _ => (1:ℝ)) =ᶠ[𝓝 x] Real.sign from
       (lt_mem_nhds h).mono fun _ t => (Real.sign_of_pos t).symm)).continuousWithinAt
   refine ⟨1,one_pos,fun x _ => ?_⟩
-  rcases lt_trichotomy x 0 with h|rfl|h <;> simp [Real.sign_of_neg,Real.sign_of_pos,*]
+  rcases lt_trichotomy x 0 with h|rfl|h <;> simp [Real.sign_of_neg,Real.sign_of_pos, *]
 
 theorem example_7_3_2_c : HasR Real.sign (-10) 10 0 := by
   simpa using signIntegral (show (-10:ℝ) < 10 by norm_num)
@@ -102,7 +104,7 @@ theorem example_7_3_2_d (l : 0 < b) (h : ∀ x ∈ Ioc 0 b, f x = 1/Real.sqrt x)
     ContinuousOn (fun x => 2*Real.sqrt x) (Icc 0 b) ∧
     (∀ x ∈ Ioc 0 b, HasDerivAt (fun y => 2*Real.sqrt y) (f x) x) ∧ ¬ R f 0 b := by
   refine ⟨by fun_prop,fun x hx => ?_,fun r => ?_⟩
-  · rw [h x hx]; convert (Real.hasDerivAt_sqrt hx.1.ne').const_mul 2 using 1; ring
+  · rw [h x hx]; convert (Real.hasDerivAt_sqrt hx.1.ne').const_mul 2 using 1 <;> first | rfl | ring
   obtain ⟨M,p,B⟩ := theorem_7_1_5 l r
   obtain ⟨t,t0,t1⟩ := exists_between (lt_min (Real.sqrt_pos.mpr l)
     (show (0:ℝ) < 1/M by positivity))

@@ -20,11 +20,11 @@ theorem bounds (n : ℕ) : 0 < right (n+1) ∧ right (n+1) < left n ∧ left n <
 
 theorem orderedLobes {m n : ℕ} (h : m < n) : right n < left m := by
   apply lt_of_le_of_lt _ (bounds m).2.1; unfold right
-  apply one_div_le_one_div_of_le (by positivity); gcongr
+  apply one_div_le_one_div_of_le (by positivity); gcongr <;> omega
 
 theorem waveD (h : x ≠ 0) : HasDerivAt wave (speed x) x := by
-  rw [speed,if_neg h]; convert (hasDerivAt_id' x).mul (((hasDerivAt_id' x).const_div π h).cos) using 1
-  field_simp; ring
+  rw [speed,if_neg h]; convert! (hasDerivAt_id' x).mul (((hasDerivAt_const x π).div (hasDerivAt_id' x) h).cos) using 1
+  simp only [Pi.div_apply]; field_simp; ring
 
 theorem waveC : Continuous wave := oscCont continuous_id' rfl π
 
@@ -32,15 +32,15 @@ theorem exercise_10_1_19_a : (∀ c ∈ Ioo (0:ℝ) 1, ContinuousOn speed (Icc c
     ContinuousOn (fun x => |speed x|) (Icc c 1)) ∧ HasG speed 0 1 (-1) := by
   constructor
   · intro c i; have C : ContinuousOn speed (Icc c 1) := by
-      have D := continuousOn_const.div continuousOn_id (s := Icc c 1) (c := π) (fun _ j => (i.1.trans_le j.1).ne')
-      exact (D.cos.add (D.mul D.sin)).congr fun _ j => if_neg (i.1.trans_le j.1).ne'
+      have D : ContinuousOn (fun x => π/x) (Icc c 1) := continuousOn_const.div continuousOn_id (fun _ j => (i.1.trans_le j.1).ne')
+      exact ((continuous_cos.comp_continuousOn D).add (D.mul (continuous_sin.comp_continuousOn D))).congr fun _ j => if_neg (i.1.trans_le j.1).ne'
     exact ⟨C,C.abs⟩
   simpa [wave] using interiorFTC (F := wave) (f := speed) zero_lt_one waveC.continuousOn (fun _ i => waveD i.1.ne')
 
 theorem hint_10_1_19_b (n : ℕ) : wave (left n) = 0 ∧ wave (right n) = (-1:ℝ)^(n+1)*right n := by
   have E : π/left n = π/2+((n+1:ℕ):ℝ)*π := by unfold left; push_cast; field_simp; ring
   have H : π/right n = ((n+1:ℕ):ℝ)*π := by unfold right; push_cast; field_simp
-  simp [wave,E,H,cos_add_nat_mul_pi,cos_nat_mul_pi,mul_comm]
+  unfold wave; rw [E,H,cos_add_nat_mul_pi,cos_nat_mul_pi,cos_pi_div_two]; simp [mul_comm]
 
 theorem exercise_10_1_19_b (n : ℕ) : (∀ m, n < m → Disjoint (lobe n) (lobe m)) ∧
     G (fun t => |speed t|) (left n) (right n) ∧ right n ≤ GI (fun t => |speed t|) (left n) (right n) := by
@@ -82,7 +82,7 @@ theorem zeroNode (p : 0 < x) (i : x ≤ 1) (z : cos (π/x) = 0) : x ∈ range le
     have : (1:ℤ) ≤ 2*k := by exact_mod_cast this
     exact_mod_cast (show 1 ≤ k by omega)
   have w : 1 ≤ k := by exact_mod_cast B
-  refine ⟨(k-1).toNat,?_⟩; unfold left; rw [Int.toNat_sub_of_le w] <;> push_cast
+  refine ⟨(k-1).toNat,?_⟩; unfold left; rw [show ((k-1).toNat : ℝ) = (k:ℝ)-1 by exact_mod_cast Int.toNat_of_nonneg (by omega : 0 ≤ k-1)]
   have Y := (div_eq_iff p.ne').mp K
   apply (div_eq_iff (by positivity)).mpr; apply mul_left_cancel₀ pi_ne_zero; nlinarith
 
@@ -92,7 +92,7 @@ def soft (x : ℝ) := |wave x|+x*cusp x
 theorem cuspD (i : x ∈ Icc (0:ℝ) 1) (k : x ∉ nodes) : HasDerivAt (fun t => |wave t|) (cusp x) x := by
   have p : 0 < x := lt_of_le_of_ne i.1 fun h => k (.inl h.symm)
   have z : wave x ≠ 0 := mul_ne_zero p.ne' fun h => k (.inr (zeroNode p i.2 h))
-  exact (hasDerivAt_abs z).comp x (waveD p.ne')
+  have H := (hasDerivAt_abs z).comp x (waveD p.ne'); rcases z.lt_or_gt with h|h <;> simpa [cusp,Real.sign_of_neg,Real.sign_of_pos,h,Function.comp_def] using H
 
 theorem cuspAt (n : ℕ) : cusp (left n) = 0 ∧ soft (left n) = 0 := by
   simp [cusp,soft,(hint_10_1_19_b n).1]
@@ -101,7 +101,7 @@ theorem nodeCount : nodes.Countable := (countable_range left).insert _
 
 theorem exercise_10_1_21 : (∀ a ∈ Icc (0:ℝ) 1, ∀ b ∈ Icc (0:ℝ) 1,
     GO cusp a b ∧ GI cusp a b = |wave b|-|wave a|) ∧ ¬ Bnd cusp 0 1 ∧ ¬ G (fun t => |cusp t|) 0 1 := by
-  have T := ftcPair nodeCount waveC.abs.continuousOn (fun t i n => (cuspD i n).hasDerivWithinAt)
+  have T {x y : ℝ} := ftcPair (x := x) (y := y) nodeCount waveC.abs.continuousOn (fun t i n => (cuspD i n).hasDerivWithinAt)
   have U : ¬ G (fun t => |cusp t|) 0 1 := by
     intro h; apply exercise_10_1_19_c
     have A : HasG (fun t => |speed t|-|cusp t|) 0 1 0 := by
@@ -129,7 +129,7 @@ theorem softD (i : x ∈ Icc (0:ℝ) 1) (n : x ∉ range left) :
     intro e he; filter_upwards [mem_nhdsWithin_of_mem_nhds (gt_mem_nhds he),self_mem_nhdsWithin] with y h j
     simp [soft,wave,smul_eq_mul,abs_mul,abs_of_nonneg j.1]
     nlinarith [mul_le_mul_of_nonneg_left (abs_cos_le_one (π/y)) (sq_nonneg y),j.1]
-  simpa [soft] using ((hasDerivAt_id' x).mul (cuspD i (by simp [nodes,p.ne',n]))).hasDerivWithinAt (s := Icc 0 1)
+  simpa [soft,Pi.mul_def] using ((hasDerivAt_id' x).mul (cuspD i (by simp [nodes,p.ne',n]))).hasDerivWithinAt (s := Icc 0 1)
 
 theorem exercise_10_1_22 : R soft 0 1 ∧ R (fun x => |soft x|) 0 1 ∧
     ∀ a ∈ Icc (0:ℝ) 1, ∀ b ∈ Icc (0:ℝ) 1, GI soft a b = b*|wave b|-a*|wave a| := by
@@ -144,11 +144,12 @@ theorem exercise_10_1_22 : R soft 0 1 ∧ R (fun x => |soft x|) 0 1 ∧
       rw [cusp,speed,if_neg p.ne',← mul_left_comm,abs_mul]
       apply (mul_le_of_le_one_left (abs_nonneg _) Z).trans
       rw [mul_add,← mul_assoc,mul_div_cancel₀ _ p.ne']
-      exact (abs_add_le ..).trans (add_le_add W (by rw [abs_mul,abs_of_pos pi_pos];
+      exact (abs_add_le ..).trans (add_le_add W (by
+        rw [abs_mul,abs_of_pos pi_pos]
         exact mul_le_of_le_one_right pi_pos.le (abs_sin_le_one _)))
     exact (abs_add_le ..).trans (by rw [abs_abs]; linarith)
   have H : R soft 0 1 := by
-    apply (exercise_7_2_11 zero_lt_one B).1
+    apply (exercise_7_2_11 zero_lt_one B ?_).1
     intro c i; refine ⟨_,regularHasR i.2 ⟨⟨_,B.choose_spec.1,fun _ j => B.choose_spec.2 _
       (Icc_subset_Icc_left i.1.le j)⟩,?_⟩⟩
     filter_upwards [show ∀ᵐ t : ℝ, t ∉ nodes from ae_iff.mpr (by simpa using nodeCount.measure_zero volume)] with t n j

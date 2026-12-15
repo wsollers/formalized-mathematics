@@ -31,7 +31,7 @@ theorem hint_7_2_19_a (h : ∀ x ∈ Icc 0 a, f (-x) = f x) {T} (t : Shrinking 0
     rw [sAppend,(A n).2.2,two_mul]
     congr 1
     unfold S; congr 1; apply List.map_congr_left
-    intro I i; rw [zero_sub,h _ (tagIn (t.1 n) i)]
+    intro I i; simp only [zero_sub,h _ (tagIn (t.1 n) i)]
   refine ⟨⟨fun n => .join (by simpa using (A n).1) (t.1 n),?_⟩,E,?_⟩
   · simp only [mappend,fun n => (A n).2.1,max_self]; exact t.2
   simp only [E]; exact (exercise_7_1_9 (value l r) t).const_mul 2
@@ -60,13 +60,14 @@ theorem exercise_7_2_21_counterexample :
   obtain ⟨M,p,B⟩ := theorem_7_1_5 (by norm_num) r
   let t := 1/(M+1)
   have a : 0 < t := by unfold t; positivity
-  have b : t < 1 := one_div_lt_one (by linarith)
+  have b : t < 1 := (div_lt_one (by positivity)).mpr (by linarith)
   have z := sqrt_nonneg (4-t)
   have E := sq_sqrt (show 0 ≤ 4-t by linarith)
   have H := B (sqrt (4-t)) ⟨by linarith,by nlinarith⟩
   dsimp only [f] at H
   rw [E,if_neg (by linarith),sub_sub_cancel,abs_of_pos (by positivity)] at H
   simp [t] at H
+  linarith
 
 theorem exercise_7_2_21_corrected (l : 0 < a) (h : ContinuousOn f (Icc 0 (a^2))) :
     R (fun x => f (x^2)) (-a) a ∧ J (fun x => f (x^2)) (-a) a = 2*J (fun x => f (x^2)) 0 a := by

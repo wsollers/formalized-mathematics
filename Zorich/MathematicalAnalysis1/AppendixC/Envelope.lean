@@ -12,7 +12,7 @@ open scoped ContDiff
 def envelope (x : ℝ) := -(YoungDual univ (fun t => t^4)).2 (-x)
 
 private theorem fourthRate (p : ℝ) : HasDerivAt (fun t : ℝ => t^4) (4*p^3) p := by
-  convert hasDerivAt_pow 4 p using 1 <;> norm_num
+  convert! hasDerivAt_pow 4 p using 1 <;> norm_num
 
 -- In (d) it matters that the nonzero-curvature proviso of (c) is retained.
 theorem p592_l20_obstruction :
@@ -59,7 +59,8 @@ theorem problem_c_3_3_e_contact (p : ℝ) :
   · have d : HasDerivAt (YoungDual univ F).2 p (-x) := by
       rw [eq,← (fourthRate p).deriv]
       exact p592_l19 cv (fun y _ => (fourthRate y).differentiableAt) (by simp)
-    simpa [envelope,F,Function.comp_def] using (d.comp x (hasDerivAt_id' x).neg).neg
+    change HasDerivAt (fun t => envelope t) p x
+    simpa [envelope,F,Function.comp_def,Pi.neg_def] using (d.comp x (hasDerivAt_id' x).neg).neg
   · intro y
     rw [Chapter05.TangentGraph, Chapter05.definition_5_1_4, h]
     unfold x
@@ -71,7 +72,7 @@ theorem problem_c_3_3_e_contact (p : ℝ) :
     rw [eq]
     unfold x
     linarith
-  · convert ((hasDerivAt_id' p).mul_const x).add (fourthRate p) using 1
+  · convert! ((hasDerivAt_id' p).mul_const x).add (fourthRate p) using 1
     unfold x
     ring
 abbrev QuarticLineTangency := @problem_c_3_3_e_contact

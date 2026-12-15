@@ -73,7 +73,7 @@ theorem exercise_6_2_2_a :
     IsLocalMax g (-1) ∧ IsLocalMin g 1 ∧ ∀ x ≠ 0, IsLocalExtr g x → x = -1 ∨ x = 1 := by
   intro g
   have H (x : ℝ) (h : x ≠ 0) : HasDerivAt g ((x^2-1)/x^2) x := by
-    convert (hasDerivAt_id' x).add (exercise_6_1_1_b h) using 1; field_simp; ring
+    convert (hasDerivAt_id' x).add (exercise_6_1_1_b h) using 1 <;> first | rfl | (field_simp <;> ring)
   have L : StrictMonoOn g (Iic (-1)) := by
     apply strictMonoOn_of_deriv_pos (convex_Iic _) (fun x hx =>
       (H x (by grind [mem_Iic])).continuousAt.continuousWithinAt)
@@ -104,7 +104,7 @@ theorem exercise_6_2_2_a :
 theorem exercise_6_2_2_b : RiseFallRise (fun x => -(x/(x^2+1))) (-1) 1 := by
   have H (x : ℝ) : HasDerivAt (fun t => -(t/(t^2+1))) ((x^2-1)/(1+x^2)^2) x := by
     rw [show x^2-1 = -(1-x^2) by ring,neg_div]
-    simpa only [add_comm (1:ℝ) (_^2)] using (exercise_6_1_5_a x).neg
+    simpa only [add_comm (1:ℝ) (_^2),Pi.neg_def] using (exercise_6_1_5_a x).neg
   apply doubleTest (fun x => (H x).differentiableAt) (by norm_num)
   · intro x h; rw [(H x).deriv]; exact div_pos (by nlinarith) (by positivity)
   · rintro x ⟨l,r⟩; rw [(H x).deriv]; exact div_neg_of_neg_of_pos (by nlinarith) (by positivity)
@@ -118,20 +118,20 @@ theorem exercise_6_2_2_c :
   have H (x : ℝ) (p : 0 < x) :
       HasDerivAt g ((√(x+2)-2*√x)/(2*√x*√(x+2))) x := by
     convert (exercise_6_1_1_c p).sub ((((hasDerivAt_id' x).add_const 2).sqrt
-      (by positivity)).const_mul 2) using 1
-    field_simp; ring
+      (by positivity)).const_mul 2) using 1 <;> first | rfl | (field_simp <;> ring)
   have L : StrictMonoOn g (Ioc 0 (2/3)) := by
-    apply strictMonoOn_of_deriv_pos (convex_Ioc _) (by unfold g; fun_prop)
+    apply strictMonoOn_of_deriv_pos (convex_Ioc _ _) (by unfold g; fun_prop)
     rw [interior_Ioc]; rintro x ⟨p,q⟩; rw [(H x p).deriv]
     exact div_pos (by nlinarith [sq_sqrt p.le,sq_sqrt (show 0 ≤ x+2 by positivity),
-      sqrt_nonneg x,sqrt_nonneg (x+2)]) (by positivity)
+      Real.sqrt_nonneg x,Real.sqrt_nonneg (x+2)]) (by positivity)
   have R : StrictAntiOn g (Ici (2/3)) := by
     apply strictAntiOn_of_deriv_neg (convex_Ici _) (by unfold g; fun_prop)
     rw [interior_Ici]; intro x hx; change 2/3 < x at hx
     have p : 0 < x := by linarith
     rw [(H x p).deriv]
-    exact div_neg_of_neg_of_pos (by nlinarith [sq_sqrt p.le,sq_sqrt (show 0 ≤ x+2 by positivity),
-      sqrt_nonneg x,sqrt_nonneg (x+2)]) (by positivity)
+    apply div_neg_of_neg_of_pos _ (by positivity)
+    have e : (√(x+2))^2 < (2*√x)^2 := by nlinarith [sq_sqrt p.le,sq_sqrt (show 0 ≤ x+2 by positivity)]
+    exact sub_neg.mpr (lt_of_not_ge fun h => e.not_ge (pow_le_pow_left₀ (by positivity) h 2))
   refine ⟨L,R,isLocalMax_of_mono_anti' (Ioc_mem_nhdsLE (by norm_num)) self_mem_nhdsWithin
     L.monotoneOn R.antitoneOn,fun x p m => ?_⟩
   have e := (div_eq_zero_iff.mp (m.hasDerivAt_eq_zero (H x p))).resolve_right (by positivity)
@@ -143,9 +143,8 @@ theorem exercise_6_2_2_d :
     IsLocalMin g 1 ∧ ∀ x ≠ 0, IsLocalExtr g x → x = 1 := by
   intro g
   have H (x : ℝ) (p : x ≠ 0) : HasDerivAt g (2*(x^3-1)/x^3) x := by
-    convert ((hasDerivAt_id' x).const_mul 2).add ((exercise_6_1_1_b (pow_ne_zero 2 p)).comp x
-      (p170_l55 x)) using 1
-    field_simp; ring
+    convert ((hasDerivAt_id' x).const_mul 2).add ((exercise_6_1_1_b (pow_ne_zero 2 p)).comp (h := fun t : ℝ => t^2) x
+      (p170_l55 x)) using 1 <;> first | rfl | (field_simp <;> ring)
   have s := (show Odd 3 from ⟨1,rfl⟩).strictMono_pow (R := ℝ)
   have L : StrictMonoOn g (Iio 0) := by
     apply strictMonoOn_of_deriv_pos (convex_Iio _) (fun x hx =>
@@ -174,7 +173,7 @@ theorem exercise_6_2_4 {n : ℕ} (p : 0 < n) (a : Fin n → ℝ) (x : ℝ) :
   have H : HasDerivAt (fun t => ∑ i, (a i-t)^2) (2*(n*x-∑ i, a i)) x := by
     have t := HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
       (((hasDerivAt_id' x).const_sub (a i)).pow 2))
-    convert t using 1
+    convert t using 1 <;> try rfl
     simp [← Finset.sum_mul,← Finset.mul_sum,Finset.sum_sub_distrib]; ring
   rw [eq_div_iff q]
   refine ⟨fun m => by linarith [m.hasDerivAt_eq_zero H],fun e => Eventually.of_forall fun y => ?_⟩

@@ -19,7 +19,7 @@ def definition_7_3_10_b (I : Set ℝ) (p : ℝ → Prop) := Null {x ∈ I | ¬p 
 abbrev budget (e : ℝ) (n : ℕ) := e/2/2^n
 theorem geometricBudget (he : 0 < e) :
     ∑' n, ENNReal.ofReal (budget e n) = ENNReal.ofReal e := by
-  rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ => by unfold budget; positivity)
+  rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ => by positivity)
     (summable_geometric_two' e),tsum_geometric_two']
 
 theorem p227_l06 (q : ℕ → ℝ) (he : 0 < e) :
@@ -111,7 +111,10 @@ theorem p227_l18 : ¬ cantorSet.Countable ∧ Null cantorSet := by
   · intro h
     letI := h.to_subtype
     letI := Countable.of_equiv _ cantorSetEquivNatToBool
-    exact not_countable (ℕ → Bool)
+    obtain ⟨seq, onto⟩ := exists_surjective_nat (ℕ → Bool)
+    obtain ⟨k, eq⟩ := onto (fun i => !(seq i i))
+    have diag := congrFun eq k
+    cases h : seq k k <;> simp [h] at diag
   apply coverNull.mpr
   have m : volume cantorSet ≠ ∞ := isCompact_cantorSet.measure_lt_top.ne
   have k := measure_union_le ((· / 3) '' cantorSet) ((fun x => (2+x)/3) '' cantorSet) (μ := volume)
@@ -141,8 +144,8 @@ theorem theorem_7_3_12 (l : a < b) (B : Bnd f a b) : R f a b ↔
   rw [A]
   constructor
   · intro h
-    filter_upwards [(regular l h).2,ae_neq a,ae_neq b] with x hx u v
-    exact fun ⟨i,n⟩ => n (hx ⟨lt_of_le_of_ne i.1 u.symm,lt_of_le_of_ne i.2 v⟩).continuousWithinAt
+    filter_upwards [(regular l h).2,volume.ae_ne a,volume.ae_ne b] with x hx u v
+    exact fun ⟨i,n⟩ => n (hx ⟨lt_of_le_of_ne i.1 (Ne.symm u),lt_of_le_of_ne i.2 v⟩).continuousWithinAt
   intro H; refine ⟨_,regularHasR l ⟨B,?_⟩⟩
   filter_upwards [H] with x hx
   intro i

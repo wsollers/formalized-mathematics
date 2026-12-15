@@ -111,7 +111,7 @@ theorem exercise_8_4_8_exponentials (x : ℝ) :
   have a : oscillator 1 exp := oscOf (v := exp) hasDerivAt_exp
     (fun t => by simpa using hasDerivAt_exp t)
   have b : oscillator 1 (fun t => exp (-t)) :=
-    oscOf (v := fun t => -exp (-t)) d (fun t => by simpa using (d t).neg)
+    oscOf (v := fun t => -exp (-t)) d (fun t => by simpa [Pi.neg_def] using (d t).neg)
   obtain ⟨_,_,rfl,rfl,u⟩ := exercise_8_4_8 a
   obtain ⟨_,_,rfl,rfl,v⟩ := exercise_8_4_8 b
   have U : exp x = cosh x+sinh x := by simpa [(hasDerivAt_exp 0).deriv] using u x
@@ -124,7 +124,7 @@ theorem hint_8_4_9 : oscillator 1 (fun t => cosh (-t)) ∧ cosh (-0) = 1 ∧
   have d (t : ℝ) : HasDerivAt (fun y => cosh (-y)) (-sinh (-t)) t := by
     simpa using (hasDerivAt_id' t).neg.cosh
   exact ⟨oscOf (v := fun t => -sinh (-t)) d (fun t => by
-    simpa using (hasDerivAt_id' t).neg.sinh.neg),by simp,by simp [(d 0).deriv]⟩
+    simpa [Pi.neg_def] using (hasDerivAt_id' t).neg.sinh.neg),by simp,by simp [(d 0).deriv]⟩
 abbrev ReflectedHyperbolicCosine := @hint_8_4_9
 
 theorem exercise_8_4_9 (x y : ℝ) : cosh (-x) = cosh x ∧ sinh (-x) = -sinh x ∧

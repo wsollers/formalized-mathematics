@@ -95,11 +95,12 @@ lemma areaNonneg (o : a ≤ b) (u : ContinuousOn f (Icc a b)) (h : ∀ t ∈ Icc
 
 lemma areaAdd (o : a ≤ b) (u : ContinuousOn f (Icc a b)) (v : ContinuousOn g (Icc a b)) :
     area (fun x => f x+g x) a b = area f a b+area g a b := by
-  simpa [lin] using proposition_5_2_10 o u v 1 1
+  rw [← show lin 1 1 f g = fun x => f x+g x by funext; simp [lin]]
+  simpa only [one_mul] using proposition_5_2_10 o u v 1 1
 
 theorem exercise_6_4_7_a (o : a ≤ b) (u : ContinuousOn f (Icc a b)) (v : ContinuousOn g (Icc a b)) :
-    |area (fun x => f x*g x) a b| ≤ area (fun x => |f x|*|g x|) a b := by
-  simpa only [abs_mul] using areaAbs o (u.mul v)
+    |area (fun x => f x*g x) a b| ≤ area (fun x => |f x| * |g x|) a b := by
+  simpa only [abs_mul] using areaAbs (f := fun x => f x*g x) o (u.mul v)
 
 theorem exercise_6_4_7_b (o : a < b) (u : ContinuousOn f (Icc a b)) (h : 0 < p) (k : mass f p a b = 0) :
     EqOn f (fun _ => 0) (Icc a b) := by
@@ -128,7 +129,7 @@ theorem exercise_6_4_7_d (h : 0 < p) (l : p < 1) (i : 0 ≤ a) (j : 0 ≤ b) :
   have t := mul_le_mul_of_nonneg_right (corollary_6_4_9 h l (div_nonneg i k.le)) k.le
   rw [div_rpow i k.le] at t
   rw [rpow_sub k, rpow_one]
-  convert t using 1 <;> field_simp <;> ring
+  convert t using 1 <;> first | rfl | (field_simp <;> ring)
 
 theorem exercise_6_4_7_e (o : a ≤ b) (u : ContinuousOn f (Icc a b)) (v : ContinuousOn g (Icc a b))
     (i : ∀ x ∈ Icc a b, 0 ≤ f x) (j : ∀ x ∈ Icc a b, 0 ≤ g x)
@@ -136,9 +137,9 @@ theorem exercise_6_4_7_e (o : a ≤ b) (u : ContinuousOn f (Icc a b)) (v : Conti
     area (fun t => f t^p*g t^(1-p)) a b ≤ 1 := by
   have C := (u.rpow_const (fun _ _ => .inr h.le)).mul
     (v.rpow_const (fun _ _ => .inr (sub_nonneg.mpr k.le)))
-  have D := (continuousOn_const (c := p)).mul u
-  have E := (continuousOn_const (c := 1-p)).mul v
-  have W := areaMono o C (D.add E) (fun t m => exercise_6_4_7_d h k (i t m) (j t m))
+  have D : ContinuousOn (fun x => p*f x) (Icc a b) := continuousOn_const.mul u
+  have E : ContinuousOn (fun x => (1-p)*g x) (Icc a b) := continuousOn_const.mul v
+  have W := areaMono (f := fun t => f t^p*g t^(1-p)) (g := fun t => p*f t+(1-p)*g t) o C (D.add E) (fun t m => exercise_6_4_7_d h k (i t m) (j t m))
   rw [areaAdd o D E,areaScale o u,areaScale o v,l,r] at W
   linarith
 
@@ -149,7 +150,7 @@ theorem exercise_6_4_7 (o : a ≤ b) (U : UC f (Icc a b)) (V : UC g (Icc a b))
   have v := ucCont V
   apply (exercise_6_4_7_a o u v).trans
   unfold lp mass
-  rw [areaEq o (u.abs.mul v.abs),areaEq o (massCont u (by linarith)),
+  rw [areaEq (f := fun x => |f x| * |g x|) o (u.abs.mul v.abs),areaEq o (massCont u (by linarith)),
     areaEq o (massCont v (by linarith)),intervalIntegral.integral_of_le o,
     intervalIntegral.integral_of_le o,intervalIntegral.integral_of_le o]
   have H : p.HolderConjugate q := holderConjugate_iff.mpr ⟨h,by simpa [one_div] using w⟩
@@ -173,14 +174,14 @@ theorem p226_l58_corrected (o : a ≤ b) (u : UC f (Icc a b)) (v : UC g (Icc a b
 theorem exercise_6_4_8_a (o : a ≤ b) (u : ContinuousOn f (Icc a b)) (v : ContinuousOn g (Icc a b)) :
     lp (fun x => f x+g x) 1 a b ≤ lp f 1 a b+lp g 1 a b := by
   simpa [lp,mass,areaAdd o u.abs v.abs] using
-    areaMono o (u.add v).abs (u.abs.add v.abs) (fun _ _ => abs_add_le _ _)
+    areaMono (g := fun x => |f x|+|g x|) o (u.add v).abs (u.abs.add v.abs) (fun _ _ => abs_add_le _ _)
 
 theorem exercise_6_4_8_b (h : 1 < p) (x y : ℝ) :
-    |x+y|^p ≤ |x|*|x+y|^(p-1)+|y|*|x+y|^(p-1) ∧
+    |x+y|^p ≤ |x| * |x+y|^(p-1)+|y| * |x+y|^(p-1) ∧
     (|x+y|^(p-1))^(p/(p-1)) = |x+y|^p := by
   have H := sub_pos.mpr h
   constructor
-  · rw [← add_mul,show |x+y|^p = |x+y|*|x+y|^(p-1) by
+  · rw [← add_mul,show |x+y|^p = |x+y| * |x+y|^(p-1) by
       have A := rpow_add_of_nonneg (abs_nonneg (x+y)) zero_le_one H.le
       rwa [rpow_one,show (1:ℝ)+(p-1) = p by ring] at A]
     exact mul_le_mul_of_nonneg_right (abs_add_le _ _) (by positivity)
@@ -204,7 +205,7 @@ theorem exercise_6_4_8 (o : a ≤ b) (u : UC f (Icc a b)) (v : UC g (Icc a b)) (
   have C := (ucCont u).add (ucCont v)
   have D : ContinuousOn W (Icc a b) := C.abs.rpow_const (fun _ _ => .inr K.le)
   have M {f} (r : UC f (Icc a b)) :
-      area (fun x => |f x|*W x) a b ≤ lp f p a b*lp W (p/(p-1)) a b := by
+      area (fun x => |f x| * W x) a b ≤ lp f p a b*lp W (p/(p-1)) a b := by
     have l := exercise_6_4_7 o (contUC (ucCont r).abs) (contUC D) H
       (show 1 < p/(p-1) by rw [lt_div_iff₀ K]; linarith) (by field_simp; ring)
     simpa only [lp,mass,abs_abs] using (le_abs_self _).trans l
@@ -217,11 +218,11 @@ theorem exercise_6_4_8 (o : a ≤ b) (u : UC f (Icc a b)) (v : UC g (Icc a b)) (
     rw [abs_of_nonneg (show 0 ≤ W t by unfold W; positivity)]
     exact (exercise_6_4_8_b H _ _).2
   rw [add_mul]
-  have A := (ucCont u).abs.mul D
-  have B := (ucCont v).abs.mul D
-  exact (areaMono o (massCont C P.le) (A.add B)
+  have A : ContinuousOn (fun x => |f x| * W x) (Icc a b) := (ucCont u).abs.mul D
+  have B : ContinuousOn (fun x => |g x| * W x) (Icc a b) := (ucCont v).abs.mul D
+  exact (areaMono (g := fun x => |f x| * W x + |g x| * W x) o (massCont C P.le) (A.add B)
     (fun t _ => (exercise_6_4_8_b H _ _).1)).trans (by
-      rw [areaAdd o A B]; simpa only [lp,Z] using add_le_add (M u) (M v))
+      rw [areaAdd o A B]; simpa only [lp,Z,show f+g = (fun x => f x+g x) from rfl] using add_le_add (M u) (M v))
 
 abbrev ConcaveTangent := @exercise_6_4_5_a
 abbrev ConcaveEndSlopes := @exercise_6_4_5_b_hint

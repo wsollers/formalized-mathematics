@@ -16,7 +16,7 @@ theorem p189_l03 (k : ℝ) :
 
 theorem p189_l16 (x y : ℝ) (h : 0 < x) (q : y ≠ 0) :
     x-y = (1/y-1/x)/(1/(x*y)) ∧ x*y = x/(1/y) ∧ x^y = exp (y*log x) := by
-  refine ⟨by field_simp; ring,by simp,?_⟩
+  refine ⟨by field_simp,by simp,?_⟩
   rw [rpow_def_of_pos h,mul_comm]
 
 theorem quotientPoint (u : f a = 0) (v : g a = 0) (h : HasDerivAt f d a)
@@ -24,7 +24,7 @@ theorem quotientPoint (u : f a = 0) (v : g a = 0) (h : HasDerivAt f d a)
     Tendsto (fun x => f x/g x) (𝓝[≠] a) (𝓝 (d/e)) := by
   apply ((hasDerivAt_iff_tendsto_slope.mp h).div (hasDerivAt_iff_tendsto_slope.mp k) p).congr'
   filter_upwards [self_mem_nhdsWithin] with x hx
-  rw [slope_def_field,slope_def_field,u,v,sub_zero,sub_zero,div_div_div_cancel_right₀ (sub_ne_zero.mpr hx)]
+  rw [Pi.div_apply,slope_def_field,slope_def_field,u,v,sub_zero,sub_zero,div_div_div_cancel_right₀ (sub_ne_zero.mpr hx)]
 
 theorem theorem_6_3_1 (l : a < b) (u : f a = 0) (v : g a = 0)
     (_ : ∀ x ∈ Ioo a b, g x ≠ 0) (h : HasDerivWithinAt f d (Icc a b) a)
@@ -35,6 +35,7 @@ theorem theorem_6_3_1 (l : a < b) (u : f a = 0) (v : g a = 0)
     exact mem_of_superset (Ioo_mem_nhdsGT l) (fun x hx => ⟨Ioo_subset_Icc_self hx,hx.1.ne'⟩)
   refine (((p170_l39.mp h).div (p170_l39.mp k) p).mono_left T).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with x hx
+  dsimp only [Pi.div_apply]
   rw [u,v,sub_zero,sub_zero,div_div_div_cancel_right₀ (sub_ne_zero.mpr (ne_of_gt hx))]
 
 theorem p189_l56 :
@@ -183,7 +184,7 @@ theorem offsetInfinity [F.NeBot] (s : Side F) (h : Regular F f D g E)
     (show (0:ℝ) < 1/2 by norm_num)),(vanishingConstant v (f z)).eventually
     (lt_mem_nhds (show (-1:ℝ) < 0 by norm_num))] with x hx p u r
   have q := sub_ne_zero.mpr hx.1
-  have B : (f x-f z)/(g x-g z)*(1-g z/g x) = f x/g x-f z/g x := by field_simp; ring
+  have B : (f x-f z)/(g x-g z)*(1-g z/g x) = f x/g x-f z/g x := by field_simp
   have C := mul_lt_mul_of_pos_right hx.2 (show 0 < 1-g z/g x by linarith)
   rw [B] at C
   nlinarith [le_abs_self M,abs_nonneg M]

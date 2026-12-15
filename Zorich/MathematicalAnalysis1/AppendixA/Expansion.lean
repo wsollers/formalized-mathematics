@@ -34,7 +34,7 @@ private lemma pointPeano (n : ℕ)
     have first (y) : taylorWithinEval f (0+1) univ a y = f a + (y-a) • deriv f a := by
       rw [taylorWithinEval_succ]
       simp
-    simpa only [first, sub_add_eq_sub_sub, pow_one] using h.hasDerivAt.isLittleO
+    simpa only [first, sub_add_eq_sub_sub, Nat.zero_add,pow_one] using h.hasDerivAt.isLittleO
   | succ n ih =>
     have e := ih (f := deriv f)
       (fun j hj => by simpa only [iteratedDeriv_succ'] using atCenter (j+1) (Nat.succ_le_succ hj))
@@ -63,7 +63,7 @@ theorem p585_l04
     (fun h => f (a+h) - ∑ j ∈ Finset.range (n+2),
       iteratedDeriv j f a / j.factorial * h^j) =o[𝓝 0] fun h => h^(n+1) := by
   have tr : Tendsto (fun h : ℝ => a+h) (𝓝 0) (𝓝 a) := by
-    simpa using (continuous_const.add continuous_id : Continuous (fun h : ℝ => a+h)).tendsto 0
+    simpa [Pi.add_def] using (continuous_const.add continuous_id : Continuous (fun h : ℝ => a+h)).tendsto 0
   have e (h : ℝ) : taylorWithinEval f (n+1) univ a (a+h) =
       ∑ j ∈ Finset.range (n+2), iteratedDeriv j f a / j.factorial * h^j := by
     rw [taylor_within_apply]

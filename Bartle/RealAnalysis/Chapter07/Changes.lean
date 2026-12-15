@@ -17,7 +17,7 @@ theorem sqrtChange (f F : ℝ → ℝ) (A : ContinuousOn f (Icc 1 2))
     (K : ∀ x ∈ Icc (1:ℝ) 4, f (√x)*(1/(2*√x)) = g x) : HasR g 1 4 (F 2-F 1) := by
   have p (x) (i : x ∈ Icc (1:ℝ) 4) : 0 < x := by linarith [i.1]
   apply change (φ := sqrt) (v := fun x => 1/(2*√x)) (by norm_num) (by norm_num) _
-    sqrt_one (by norm_num) (fun x i => (hasDerivAt_sqrt (p x i).ne').hasDerivWithinAt)
+    sqrt_one (by nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 4),sqrt_nonneg (4:ℝ)]) (fun x i => (hasDerivAt_sqrt (p x i).ne').hasDerivWithinAt)
     (continuousOn_const.div (by fun_prop) fun x i => by have := p x i; positivity)
     A (fun x i => (T x i).hasDerivWithinAt) K
   intro x i; constructor <;> nlinarith [sq_sqrt (p x i).le,sqrt_nonneg x,i.1,i.2]
@@ -25,8 +25,8 @@ theorem sqrtChange (f F : ℝ → ℝ) (A : ContinuousOn f (Icc 1 2))
 theorem example_7_3_9_a :
     HasR (fun x => sin (√x)/√x) 1 4 (2*(cos 1-cos 2)) := by
   convert sqrtChange (fun x => 2*sin x) (fun x => -2*cos x) (by fun_prop)
-    (fun x _ => by convert (Real.hasDerivAt_cos x).const_mul (-2) using 1; ring)
-    (g := fun x => sin (√x)/√x) (by intro x _; ring) using 1; ring
+    (fun x _ => by convert (Real.hasDerivAt_cos x).const_mul (-2) using 1 <;> first | rfl | ring)
+    (g := fun x => sin (√x)/√x) (by intro x _; ring) using 1 <;> first | rfl | ring
 
 theorem example_7_3_9_b :
     HasR (fun x => sin (√x)/√x) 0 4 (2*(1-cos 2)) := by
@@ -36,30 +36,29 @@ theorem example_7_3_9_b :
     rcases i.1.eq_or_lt with e|e
     · simp [← e]
     rw [abs_div,div_le_iff₀ (abs_pos.mpr (sqrt_pos.mpr e).ne'),one_mul]
-    exact abs_sin_le_abs _
+    exact abs_sin_le_abs
   have R' := (exercise_7_2_11 L B (fun c i => theorem_7_2_6 i.2
     ((by fun_prop : ContinuousOn (fun x => sin (√x)) (Icc c 4)).div (by fun_prop)
       fun _ j => (sqrt_pos.mpr (i.1.trans_le j.1)).ne'))).1
   convert theorem_7_3_1 L (finite_singleton 0)
     (F := fun x => -2*cos (√x)) (by fun_prop) _ R' using 1
-  · norm_num; ring
+  · norm_num [show √(4:ℝ) = 2 by nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 4),sqrt_nonneg (4:ℝ)]]; ring
   intro x _ n
-  convert ((Real.hasDerivAt_sqrt (show x ≠ 0 from n)).cos.const_mul (-2)).hasDerivWithinAt using 1
-  ring
+  convert ((Real.hasDerivAt_sqrt (show x ≠ 0 from n)).cos.const_mul (-2)).hasDerivWithinAt using 1 <;> first | rfl | ring
 
 abbrev rootP (x : ℝ) := x*√x
 theorem rootD {x : ℝ} (h : 0 < x) : HasDerivAt rootP (3/2*√x) x := by
-  convert (hasDerivAt_id' x).mul (hasDerivAt_sqrt h.ne') using 1
+  convert (hasDerivAt_id' x).mul (hasDerivAt_sqrt h.ne') using 1 <;> try rfl
   have p := sqrt_pos.mpr h
   field_simp; nlinarith [sq_sqrt h.le]
 
 theorem exercise_7_3_16_a : HasR (fun t => t*√(1+t^2)) 0 1 ((rootP 2-1)/3) := by
   convert change (g := fun t => t*√(1+t^2)) zero_lt_one (by norm_num : (1:ℝ) < 2)
     (φ := fun x => 1+x^2) (v := fun x => 2*x)
-    (fun x i => ⟨by nlinarith,by nlinarith [i.1,i.2]⟩) (by norm_num) (by norm_num)
+    (fun x i => ⟨by dsimp; nlinarith [sq_nonneg x],by dsimp; nlinarith [i.1,i.2]⟩) (by norm_num) (by norm_num)
     (fun x _ => ((p170_l55 x).const_add 1).hasDerivWithinAt) (by fun_prop)
     (f := fun x => √x/2) (F := fun x => rootP x/3) (by fun_prop)
-    (fun x i => by convert ((rootD (by linarith [i.1] : 0 < x)).div_const 3).hasDerivWithinAt using 1; ring)
+    (fun x i => by convert ((rootD (by linarith [i.1] : 0 < x)).div_const 3).hasDerivWithinAt using 1 <;> first | rfl | ring)
     (fun _ _ => by ring) using 1
   simp [rootP]; ring
 
@@ -72,20 +71,20 @@ theorem exercise_7_3_16_b : HasR (fun t => t^2/√(1+t^3)) 0 2 (4/3) := by
       simpa using ((hasDerivAt_pow 3 x).const_add 1).hasDerivWithinAt (s := Icc 0 2)) (by fun_prop)
     (f := fun x => 1/(3*√x)) (F := fun x => (2/3)*√x)
     (continuousOn_const.div (by fun_prop) fun x i => by have := A x i; positivity)
-    (fun x i => by convert ((hasDerivAt_sqrt (A x i).ne').const_mul (2/3)).hasDerivWithinAt using 1; ring)
-    (fun _ _ => by ring) using 1; norm_num
+    (fun x i => by convert ((hasDerivAt_sqrt (A x i).ne').const_mul (2/3)).hasDerivWithinAt using 1 <;> first | rfl | ring)
+    (fun _ _ => by ring) using 1; norm_num; nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 9),sqrt_nonneg (9:ℝ)]
 
 theorem exercise_7_3_16_c : HasR (fun t => √(1+√t)/√t) 1 4 (4/3*(rootP 3-rootP 2)) := by
   convert sqrtChange (fun x => 2*√(1+x)) (fun x => (4/3)*rootP (1+x)) (by fun_prop)
     (fun x i => by
       convert ((rootD (by linarith [i.1] : 0 < 1+x)).comp x
-        ((hasDerivAt_id' x).const_add 1)).const_mul (4/3) using 1; ring)
+        ((hasDerivAt_id' x).const_add 1)).const_mul (4/3) using 1 <;> first | rfl | ring)
     (g := fun t => √(1+√t)/√t) (fun _ _ => by ring) using 1
   norm_num; ring
 theorem exercise_7_3_16_d : HasR (fun t => cos (√t)/√t) 1 4 (2*(sin 2-sin 1)) := by
   convert sqrtChange (fun x => 2*cos x) (fun x => 2*sin x) (by fun_prop)
     (fun x _ => (Real.hasDerivAt_sin x).const_mul 2)
-    (g := fun t => cos (√t)/√t) (fun _ _ => by ring) using 1; ring
+    (g := fun t => cos (√t)/√t) (fun _ _ => by ring) using 1 <;> first | rfl | ring
 
 theorem secondRoot (l : a < b) (u : c < d) (k : ℝ) (A : 0 < c)
     (p : a+k = c^2) (q : b+k = d^2) (C : ContinuousOn f (Icc c d))
@@ -121,14 +120,14 @@ theorem exercise_7_3_18_a : HasR (fun x => 1/(2+√x)) 1 9 (4*(1-log (5/3))) := 
       intro x i
       have p : 2+x ≠ 0 := by linarith [i.1]
       convert ((hasDerivAt_id' x).const_mul 2).sub
-        ((((hasDerivAt_id' x).const_add 2).log p).const_mul 4) using 1
+        ((((hasDerivAt_id' x).const_add 2).log p).const_mul 4) using 1 <;> try rfl
       field_simp; ring)
   simp only [add_zero] at H
   convert H using 1
   rw [Real.log_div (by norm_num) (by norm_num)]; norm_num; ring
 
 theorem exercise_7_3_18_b : HasR (fun x => 1/(x*√(x+1))) 1 3 (log (3+2*√2)-log 3) := by
-  have P : (1:ℝ) < √2 := by norm_num
+  have P : (1:ℝ) < √2 := by nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 2),sqrt_nonneg (2:ℝ)]
   have Q := sq_sqrt (by norm_num : (0:ℝ) ≤ 2)
   have W (x) (i : x ∈ Icc (√2) 2) : 1 < x := P.trans_le i.1
   have H := secondRoot (by norm_num : (1:ℝ) < 3) (by nlinarith : √2 < 2) 1
@@ -138,13 +137,13 @@ theorem exercise_7_3_18_b : HasR (fun x => 1/(x*√(x+1))) 1 3 (log (3+2*√2)-l
     (fun x => log (x-1)-log (x+1)) (by
       intro x i; have T := W x i
       convert (((hasDerivAt_id' x).sub_const 1).log (by linarith)).sub
-        (((hasDerivAt_id' x).add_const 1).log (by linarith)) using 1
+        (((hasDerivAt_id' x).add_const 1).log (by linarith)) using 1 <;> try rfl
       field_simp [show x^2-1 ≠ 0 by nlinarith,show x ≠ 0 by linarith,
         show x-1 ≠ 0 by linarith,show x+1 ≠ 0 by linarith]; ring)
   have E : (2-1)/(2+1)/((√2-1)/(√2+1)) = (3+2*√2)/3 := by
     field_simp [show √2-1 ≠ 0 by linarith]; nlinarith
   have R := H.congr (g := fun x => 1/(x*√(x+1))) (by
-    intro x i; rw [sq_sqrt (by linarith [i.1]),add_sub_cancel_right])
+    intro x i; dsimp only; rw [sq_sqrt (by linarith [i.1]),add_sub_cancel_right])
   convert R using 1
   rw [← log_div (by positivity) (by norm_num),← E,log_div (by norm_num)
     (div_ne_zero (by linarith) (by positivity)),
@@ -158,7 +157,7 @@ theorem exercise_7_3_18_c : HasR (fun x => √x/(1+√x)) 1 4 (2*(1/2+log (3/2))
       intro x i
       have p : 1+x ≠ 0 := by linarith [i.1]
       convert ((p170_l55 x).sub ((hasDerivAt_id' x).const_mul 2)).add
-        ((((hasDerivAt_id' x).const_add 1).log p).const_mul 2) using 1
+        ((((hasDerivAt_id' x).const_add 1).log p).const_mul 2) using 1 <;> try rfl
       field_simp; ring)
   simp only [add_zero] at H; convert H using 1
   rw [log_div (by norm_num) (by norm_num)]; norm_num; ring
@@ -170,13 +169,17 @@ theorem hint_7_3_18_c_counterexample :
 theorem exercise_7_3_18_d : HasR (fun x => 1/(√x*(x+4))) 1 4 (arctan 1-arctan (1/2)) := by
   have H := secondRoot (by norm_num : (1:ℝ) < 4) (by norm_num : (1:ℝ) < 2) 0
     one_pos (by norm_num) (by norm_num) (f := fun x => 1/(x*(x^2+4)))
-    (continuousOn_const.div (by fun_prop) fun x i => by have p : 0 < x := by linarith [i.1]; positivity)
+    (continuousOn_const.div (by fun_prop) fun x i => by
+      have p : 0 < x := by linarith [i.1]
+      positivity)
     (fun x => arctan (x/2)) (by
       intro x i; have p : 0 < x := by linarith [i.1]
-      convert (Real.hasDerivAt_arctan (x/2)).comp x ((hasDerivAt_id' x).div_const 2) using 1
+      convert (Real.hasDerivAt_arctan (x/2)).comp x ((hasDerivAt_id' x).div_const 2) using 1 <;> try rfl
       field_simp; ring)
   norm_num at H
-  exact H.congr (by intro x i; rw [sq_sqrt (by linarith [i.1])])
+  rw [arctan_one]
+  apply H.congr
+  intro x i; simp [sq_sqrt (by linarith [i.1] : 0 ≤ x),mul_comm]
 
 theorem hint_7_3_19_a :
     Tendsto (fun c => J (fun x => √x/(1+√x)) c 4) (𝓝[>] 0)

@@ -47,14 +47,15 @@ theorem exercise_6_5_7_c (u : LocalUC h (Ici 0)) (v : ExponentialBound h k K) (o
   have J {f} (r : LocalUC f (Ici 0)) (M : ℝ) (p : 0 ≤ M) :
       Joint (laplaceKernel f) (Icc a b) (Icc 0 M) := by
     apply jointCompact
-    exact ContinuousOn.mul (by fun_prop) ((ucCont (r le_rfl p)).comp continuous_snd.continuousOn
+    exact ContinuousOn.mul (by fun_prop) ((ucCont (r (mem_Ici.mpr le_rfl) p)).comp continuous_snd.continuousOn
       (fun _ z => z.2))
   have T : PartialD (laplaceKernel h) g (Icc a b) (Ici 0) := by
     intro t _
     apply compactD _ (by unfold g laplaceKernel; fun_prop)
     intro y _
-    convert ((((hasDerivAt_id' y).neg.mul_const t).exp).mul_const (h t)) using 1
-    unfold g laplaceKernel; ring
+    apply ((((hasDerivAt_id' y).neg.mul_const t).exp).mul_const (h t)).congr_deriv
+    dsimp [g,laplaceKernel]
+    ring
   have R (x) (i : x ∈ Icc a b) (t) (j : t ≥ 0) : |g x t| ≤ B t := by
     unfold g B laplaceKernel
     rw [abs_mul,abs_of_pos (exp_pos _),abs_mul,abs_neg,abs_of_nonneg j,← mul_assoc,mul_comm _ t]
@@ -84,8 +85,8 @@ theorem exercise_6_5_7_d_growth (k : ℝ) : Growth (fun _ => 1) ∧ Growth id �
     rw [abs_of_pos (rpow_pos_of_pos (by linarith [(max_lt_iff.mp i).2]) _),one_div,inv_mul_eq_div]
     exact (L t (max_lt_iff.mp i).1.le).le
   · intro t i; rw [abs_of_pos (exp_pos _)]; exact (A t i).1
-  · intro t i; exact (abs_sin_le_one _).trans (one_le_exp (by have : 0 < t := by linarith; positivity))
-  · intro t i; exact (abs_cos_le_one _).trans (one_le_exp (by have : 0 < t := by linarith; positivity))
+  · intro t i; exact (abs_sin_le_one _).trans (one_le_exp (mul_nonneg (by positivity) (zero_lt_one.trans i).le))
+  · intro t i; exact (abs_cos_le_one _).trans (one_le_exp (mul_nonneg (by positivity) (zero_lt_one.trans i).le))
   · intro t i; rw [sinh_eq,abs_le]
     constructor <;> linarith [(A t i).1,(A t i).2,exp_pos (k*t),exp_pos (-(k*t))]
   · intro t i; rw [cosh_eq,abs_of_pos (by positivity)]; linarith [(A t i).1,(A t i).2]
@@ -94,14 +95,15 @@ theorem exercise_6_5_7_d_power_corrected (q : -1 < a) (p : 0 < x) :
     LaplaceValue (fun t => t^a) x (Gamma (a+1)/x^(a+1)) := by
   let f := laplaceKernel (fun t => t^a) x
   have U : LocalUC f (Ioi 0) := fun _ i _ _ => contUC
-    (ContinuousOn.mul (by fun_prop) (continuousOn_id.rpow_const fun _ j =>
-      .inl (show 0 < _ from lt_of_lt_of_le i j.1).ne'))
+    (ContinuousOn.mul (by fun_prop) (continuousOn_id.rpow_const fun t j =>
+      .inl (show 0 < t from (mem_Ioi.mp i).trans_le j.1).ne'))
   have I : IntegrableOn f (Ioi 0) := by
-    simpa [f,laplaceKernel,mul_comm,neg_mul] using
+    change IntegrableOn (fun t : ℝ => exp (-x*t)*t^a) (Ioi 0)
+    simpa [mul_comm,neg_mul] using
       integrableOn_rpow_mul_exp_neg_mul_rpow q (le_refl (1:ℝ)) p
-  have J := I.mono_set (Ioi_subset_Ioi.mpr zero_le_one)
+  have J := I.mono_set (Ioi_subset_Ioi zero_le_one)
   have R := upperOfIntegrable (localRestrict U
-    (show Ici 1 ⊆ Ioi (0:ℝ) from fun _ i => zero_lt_one.trans_le i)) J
+    (show Ici 1 ⊆ Ioi (0:ℝ) from fun _ i => mem_Ioi.mpr (zero_lt_one.trans_le i))) J
   refine ⟨U,1,one_pos,_,_,startsOfIntegrable one_pos U I,R,?_⟩
   rw [intervalIntegral.integral_interval_add_Ioi I J]
   have H := integral_rpow_mul_exp_neg_mul_Ioi (show 0 < a+1 by linarith) p
@@ -113,7 +115,7 @@ theorem exercise_6_5_7_d_power_counterexample (L : ℝ) :
   have H : (fun t : ℝ => t^(-2:ℝ)) = invSq := by
     ext t
     rw [show (-2:ℝ) = ((-2:ℤ):ℝ) by norm_num,rpow_intCast]
-    simp [invSq,one_div]
+    simp [invSq,one_div] <;> rfl
   rw [H]
   exact ⟨one_pos,exercise_5_3_13_a_counterexample.2 _ _⟩
 
@@ -121,6 +123,7 @@ theorem exercise_6_5_7_d_one (p : 0 < x) : LaplaceValue (fun _ => 1) x (1/x) := 
   simpa [Gamma_one] using exercise_6_5_7_d_power_corrected (a := 0) (by norm_num) p
 
 theorem exercise_6_5_7_d_linear (p : 0 < x) : LaplaceValue id x (1/x^2) := by
+  change LaplaceValue (fun t => t) x (1/x^2)
   simpa [show (1:ℝ)+1 = 2 by norm_num,Gamma_two,rpow_two,id_def] using
     exercise_6_5_7_d_power_corrected (a := 1) (by norm_num) p
 
@@ -129,7 +132,7 @@ lemma expTail (o : a < x) : Upper (fun t => exp ((a-x)*t)) 0 (1/(x-a)) := by
     (show ContinuousOn (fun t => exp ((a-x)*t)) (Ici 0) by fun_prop))
     (integrableOn_exp_mul_Ioi (sub_neg.mpr o) 0)
   rw [integral_exp_mul_Ioi (sub_neg.mpr o)] at T
-  convert T using 1; simp; field_simp; ring
+  simpa only [mul_zero,exp_zero,show -1 / (a-x) = 1/(x-a) by rw [← neg_sub x a,neg_div_neg_eq]] using T
 
 theorem exercise_6_5_7_d_exp (o : a < x) : LaplaceValue (fun t => exp (a*t)) x (1/(x-a)) := by
   apply rayFromClosed (fun _ _ _ _ => contUC (by unfold laplaceKernel; fun_prop))
@@ -213,12 +216,12 @@ theorem exercise_6_5_7_d_hyp (o : |k| < x) :
   constructor
   · apply rayFromClosed (fun _ _ _ _ => contUC (by unfold laplaceKernel; fun_prop))
     convert A (-1/2) using 1
-    · ext; unfold laplaceKernel lin; rw [sinh_eq,sub_mul,sub_mul,exp_sub,exp_sub,neg_mul,exp_neg,neg_mul,exp_neg,exp_neg]; field_simp; ring
-    · rw [L]; field_simp; ring
+    · ext; unfold laplaceKernel lin; dsimp only; rw [sinh_eq,sub_mul,sub_mul,exp_sub,exp_sub,neg_mul,exp_neg,neg_mul,exp_neg]; field_simp <;> ring
+    · rw [L]; field_simp <;> ring
   · apply rayFromClosed (fun _ _ _ _ => contUC (by unfold laplaceKernel; fun_prop))
     convert A (1/2) using 1
-    · ext; unfold laplaceKernel lin; rw [cosh_eq,sub_mul,sub_mul,exp_sub,exp_sub,neg_mul,exp_neg,neg_mul,exp_neg,exp_neg]; field_simp; ring
-    · rw [L]; field_simp; ring
+    · ext; unfold laplaceKernel lin; dsimp only; rw [cosh_eq,sub_mul,sub_mul,exp_sub,exp_sub,neg_mul,exp_neg,neg_mul,exp_neg]; field_simp <;> ring
+    · rw [L]; field_simp <;> ring
 
 abbrev LaplaceOriginObstruction := @exercise_6_5_7_a_counterexample
 abbrev LaplaceAbsoluteConvergence := @exercise_6_5_7_a_corrected

@@ -39,7 +39,7 @@ theorem exercise_6_5_12_hint (u : AntitoneOn f (Ici a)) (v : LocalUC g (Ici a))
       have D := ucCont (v (l R) (l k))
       have C : H (P (r+1))-H (P r) = ∫ t in P r..P (r+1), g t := by
         unfold H
-        rw [← localCut ordConnected_Ici v le_rfl (l k) (l R),add_sub_cancel_left,areaEq z D]
+        rw [← localCut ordConnected_Ici v (mem_Ici.mpr le_rfl) (l k) (l R),add_sub_cancel_left,areaEq z D]
       let J := fun t => f t*g t-f (P r)*g t
       have K : |∫ t in P r..P (r+1), J t| ≤ M*d*(f (P r)-f (P (r+1))) := by
         rw [← Real.norm_eq_abs]
@@ -132,7 +132,7 @@ theorem proposition_6_5_19 (D : ∀ b ≥ a, UD f F (Icc a b)) (u : AntitoneOn f
   obtain ⟨L,t⟩ := exercise_6_5_12 u n w v k
   refine ⟨L,t.congr' ?_⟩
   filter_upwards [eventually_ge_atTop a] with y i
-  exact (areaEq i ((continuousD (D _ i)).mul (ucCont (v le_rfl i)))).symm
+  exact (areaEq i ((continuousD (D _ i)).mul (ucCont (v (mem_Ici.mpr le_rfl) i)))).symm
 
 theorem exercise_6_5_11 (D : ∀ b ≥ a, UD f F (Icc a b)) (u : AntitoneOn f (Ici a))
     (n : ∀ t ≥ a, 0 ≤ f t) (w : Tendsto f atTop (𝓝 0)) (v : LocalUC g (Ici a))
@@ -143,23 +143,23 @@ theorem exercise_6_5_11 (D : ∀ b ≥ a, UD f F (Icc a b)) (u : AntitoneOn f (I
       exact mem_of_superset (Ico_mem_nhdsGE (show x < x+1 by linarith))
         (fun y j => ⟨i.trans j.1,j.2.le⟩))
     have H : AccPt x (𝓟 (Ici x)) := by
-      rw [accPt_principal_iff_nhdsWithin,show Ici x \ {x} = Ioi x by ext; simp; grind]
+      rw [accPt_principal_iff_nhdsWithin,show Ici x \ {x} = Ioi x by ext; simp <;> grind]
       infer_instance
     exact N.nonpos_of_antitoneOn H (u.mono (Ici_subset_Ici.mpr i))
   have U : LocalUC F (Ici a) := fun _ i _ j =>
     restrictUC (proposition_6_1_11 (D _ j)) (Icc_subset_Icc_left i)
   have H : LocalUC (area g a) (Ici a) := fun _ i _ j => restrictUC
-    (contUC (continuousD (theorem_6_3_1 ordConnected_Icc (v le_rfl j) (left_mem_Icc.mpr j))))
+    (contUC (continuousD (theorem_6_3_1 ordConnected_Icc (v (mem_Ici.mpr le_rfl) j) (left_mem_Icc.mpr j))))
     (Icc_subset_Icc_left i)
   have C : AtRight (fun t => -M*F t) a := by
     refine ⟨-M*(0-f a),((w.sub_const (f a)).const_mul (-M)).congr' ?_⟩
     filter_upwards [eventually_ge_atTop a] with b i
-    rw [areaScale i (ucCont (U le_rfl i)),corollary_6_3_6 ordConnected_Icc (D b i)
+    rw [areaScale i (ucCont (U (mem_Ici.mpr le_rfl) i)),corollary_6_3_6 ordConnected_Icc (D b i)
       (left_mem_Icc.mpr i) (right_mem_Icc.mpr i)]
   obtain ⟨L,t⟩ := dominated ordConnected_Ici
     (f := fun t => F t*area g a t) (fun _ i _ j => contUC ((ucCont (U i j)).mul (ucCont (H i j))))
-    (fun _ i _ j => contUC (continuousOn_const.mul (ucCont (U i j)))) le_rfl (Ici_mem_atTop a)
-    (fun x i => by rw [abs_mul,abs_of_nonpos (W _ i)]; nlinarith [W _ i,k _ i]) C
+    (fun _ i _ j => contUC (continuousOn_const.mul (ucCont (U i j)))) (mem_Ici.mpr le_rfl) (Ici_mem_atTop a)
+    (fun x i => by rw [abs_mul,abs_of_nonpos (W _ i)]; simp only [Pi.mul_apply]; nlinarith [mul_nonpos_of_nonpos_of_nonneg (W _ i) (sub_nonneg.mpr (k _ i).le)]) C
   have B : Tendsto (fun b => f b*area g a b) atTop (𝓝 0) := by
     apply tendsto_zero_iff_norm_tendsto_zero.mpr
     refine squeeze_zero' (Eventually.of_forall (fun _ => norm_nonneg _)) ?_ (by simpa using w.mul_const M)
@@ -167,7 +167,7 @@ theorem exercise_6_5_11 (D : ∀ b ≥ a, UD f F (Icc a b)) (u : AntitoneOn f (I
     rw [Real.norm_eq_abs,abs_mul,abs_of_nonneg (n _ i)]
     exact mul_le_mul_of_nonneg_left (k _ i).le (n _ i)
   exact ⟨_,(B.sub t).congr' ((eventually_ge_atTop a).mono fun b i =>
-    (exercise_6_5_11_hint i (D b i) (v le_rfl i)).symm)⟩
+    (exercise_6_5_11_hint i (D b i) (v (mem_Ici.mpr le_rfl) i)).symm)⟩
 
 abbrev p234_l29 := @exercise_5_3_16_a
 abbrev exercise_6_5_1_parts := @exercise_5_3_16_parts
@@ -177,8 +177,12 @@ theorem exercise_6_5_2 :
     UD (fun x => 1*x) (fun _ => 1) univ ∧ UD (fun _ => 1) (fun _ => 0) univ ∧
     Upper (fun t => 1*t*0) 0 0 ∧ Tendsto (area (fun _ => 1*1) 0) atTop atTop ∧
     Tendsto (fun t : ℝ => 1*t*1) atTop atTop := by
-  refine ⟨exercise_6_1_1_b _,exercise_6_1_1_a _,?_,?_,?_⟩ <;>
-    simp [Upper,areaConst,tendsto_id]
+  refine ⟨exercise_6_1_1_b _,exercise_6_1_1_a _,?_,?_,?_⟩
+  · change Tendsto (fun t : ℝ => area _ 0 t) atTop _
+    simp [areaConst]
+  · change Tendsto (fun t : ℝ => area _ 0 t) atTop atTop
+    simpa [areaConst] using (show Tendsto (fun t : ℝ => t) atTop atTop from tendsto_id)
+  · simpa only [one_mul,mul_one] using (show Tendsto (fun t : ℝ => t) atTop atTop from tendsto_id)
 
 theorem exercise_6_5_2_hint : Tendsto (fun t => -cos t/t) atTop (𝓝 0) := by
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
@@ -195,11 +199,12 @@ theorem exercise_6_5_3 (n : ℕ) (o : a ≤ x) (u : UD f F (Icc a x)) :
   have D : UD (fun t => (x-t)^(n+1)) (fun t => -((n:ℝ)+1)*(x-t)^n) (Icc a x) := by
     apply compactD _ (by fun_prop)
     intro t _
-    simpa using (((hasDerivAt_id' t).const_sub x).pow (n+1))
+    apply (((hasDerivAt_id' t).const_sub x).pow (n+1)).congr_deriv
+    push_cast; ring
   unfold p234_l73
   rw [proposition_6_5_3 o D u,show (fun t => -((n:ℝ)+1)*(x-t)^n*f t) =
     (fun t => -((n:ℝ)+1)*((x-t)^n*f t)) by ext; ring,
-    areaScale o ((show ContinuousOn (fun t => (x-t)^n) (Icc a x) by fun_prop).mul (continuousD u)),
+    areaScale (f := fun t => (x-t)^n*f t) o ((show ContinuousOn (fun t => (x-t)^n) (Icc a x) by fun_prop).mul (continuousD u)),
     sub_self,zero_pow (Nat.succ_ne_zero _),Nat.factorial_succ]
   push_cast
   have := Nat.factorial_pos n
@@ -211,7 +216,7 @@ theorem p234_l78 (n : ℕ) (o : a ≤ x) (D : ℕ → ℝ → ℝ)
       p234_l73 n (D (n+1)) a x := by
   induction n with
   | zero =>
-    simp only [Finset.sum_range_one,pow_zero,one_mul,Nat.factorial_zero,Nat.cast_one,
+    simp only [Nat.zero_add,Finset.sum_range_one,pow_zero,one_mul,Nat.factorial_zero,Nat.cast_one,
       div_one,p234_l73,corollary_6_3_6 ordConnected_Icc (u 0 le_rfl) (left_mem_Icc.mpr o)
         (right_mem_Icc.mpr o)]
     ring

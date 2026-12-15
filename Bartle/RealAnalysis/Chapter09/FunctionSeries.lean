@@ -25,7 +25,8 @@ theorem pref_step (n) : pref F (n+1) = fun x => pref F n x + F (n+1) x :=
 theorem theorem_9_4_2 (h : ∀ n ≥ 1, ContinuousOn (F n) D) (u : USum F f D) :
     ContinuousOn f D := by
   apply theorem_8_2_2 _ u
-  intro n _
+  intro n hn
+  clear hn
   induction n with
   | zero => rw [pref_zero]; exact continuousOn_const
   | succ n ih => rw [pref_step]; exact ih.add (h _ (by omega))
@@ -36,7 +37,7 @@ theorem theorem_9_4_3 (l : a < b) (h : ∀ n ≥ 1, R (F n) a b) (u : USum F f (
   have w (n) : HasR (pref F n) a b (ps (fun i => J (F i) a b) n) := by
     induction n with
     | zero => rw [pref_zero]; simpa [ps,definition_3_7_1] using example_7_1_3_a 0 a b
-    | succ n ih => rw [pref_step,(p101_l26 _).2]; exact ih.add (value l (h _ (by omega)))
+    | succ n ih => rw [pref_step,(p101_l26 _).2]; exact theorem_7_1_4_b ih (value l (h _ (by omega)))
   obtain ⟨r,t⟩ := theorem_8_2_4 l (fun i _ => ⟨_,w i⟩) u
   exact ⟨r,t.congr' (.of_forall fun i => (w i).val l)⟩
 
@@ -52,7 +53,7 @@ theorem theorem_9_4_4 (h : ∀ n ≥ 1, Relative (F n) (G n) (Icc a b)) (i : c �
     | succ n ih =>
       rw [pref_step,pref_step]
       exact fun x hx => (ih x hx).add (h _ (by omega) x hx)
-  obtain ⟨f,v,_,d⟩ := theorem_8_2_3 ordConnected_Icc isBounded_Icc i p.choose_spec (fun n _ => r n) u
+  obtain ⟨f,v,_,d⟩ := theorem_8_2_3 ordConnected_Icc (Metric.isBounded_Icc a b) i p.choose_spec (fun n _ => r n) u
   exact ⟨_,v,d⟩
 
 -- 280:10-14 UniformSeriesCauchy

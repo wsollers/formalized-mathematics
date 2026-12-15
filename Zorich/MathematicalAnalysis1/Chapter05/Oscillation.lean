@@ -26,8 +26,8 @@ lemma waveDerivatives (ω a b t : ℝ) :
     HasDerivAt (waveRate ω a b) (-ω^2*p320_l43 ω a b t) t := by
   have d := (hasDerivAt_id' t).const_mul ω
   constructor
-  · convert (d.cos.const_mul a).add (d.sin.const_mul b) using 1; unfold waveRate; ring
-  convert (d.sin.const_mul (-a*ω)).add (d.cos.const_mul (b*ω)) using 1; unfold p320_l43; ring
+  · convert! (d.cos.const_mul a).add (d.sin.const_mul b) using 1; unfold waveRate; ring
+  convert! (d.sin.const_mul (-a*ω)).add (d.cos.const_mul (b*ω)) using 1; unfold p320_l43; ring
 
 -- 320:70-105 claim HarmonicInitialValues | (5.160) Explicit initial-value solution for m,k positive.
 theorem p320_l70 (hm : 0 < m) (hk : 0 < k) (a b : ℝ) :
@@ -40,7 +40,7 @@ theorem p320_l70 (hm : 0 < m) (hk : 0 < k) (a b : ℝ) :
   refine ⟨?_,by simp [p320_l43],by simp [waveRate,hw.ne']⟩
   intro t
   have h := waveDerivatives w a (b/w) t
-  refine ⟨h.1,?_⟩; convert h.2 using 1; rw [e]; ring
+  refine ⟨h.1,?_⟩; convert! h.2 using 1; rw [e]; ring
 
 -- 321:4-28 open claim p321_l04 | (5.161) Principal arcsine loses the initial cosine sign for negative velocity, and zero amplitude needs no phase.
 -- 321:4-28 counterexample NegativeInitialVelocity | Unit frequency, a=0,b=−1: arcsine selects the opposite velocity.
@@ -71,7 +71,7 @@ theorem p321_l43 (p q a b : ℝ) (h : p ≠ q) :
   refine ⟨((b-q*a)/(p-q),a-(b-q*a)/(p-q)),⟨by simp,by dsimp; field_simp; ring⟩,?_⟩
   rintro ⟨u,v⟩ ⟨e,l⟩
   dsimp at *
-  have m : u = (b-q*a)/(p-q) := (eq_div_iff k).mpr (by nlinarith)
+  have m : u = (b-q*a)/(p-q) := (eq_div_iff k).mpr (by nlinarith [congrArg (q * ·) e])
   ext <;> simp [← m] <;> linarith
 
 -- 321:69-74 open claim p321_l69 | Negative stiffness gives instability, but not every nonzero initial state escapes: the decaying mode is stable forward in time.
@@ -81,7 +81,7 @@ theorem p321_l69_obstruction : p319_l28 1 (-1) 0 (fun t => exp (-t)) (fun t => -
   refine ⟨?_,exp_ne_zero _,tendsto_exp_atBot.comp tendsto_neg_atTop_atBot⟩
   intro t
   have d := (hasDerivAt_id' t).neg.exp
-  exact ⟨by simpa using d,by simpa using d.neg⟩
+  exact ⟨by simpa using d,by simpa [Pi.neg_def] using d.neg⟩
 
 -- 321:69-74 correction GrowingMode | There are also solutions with arbitrarily small positive initial data diverging forward.
 theorem p321_l69_corrected (h : 0 < a) :
@@ -106,8 +106,8 @@ theorem p322_l34 (d ω a b : ℝ) (hw : 0 < ω) :
   have h := waveDerivatives ω a c t
   have e := ((hasDerivAt_id' t).const_mul (-d)).exp
   constructor
-  · convert e.mul h.1 using 1; unfold V; ring
-  convert e.mul (h.2.sub (h.1.const_mul d)) using 1; unfold V X; ring
+  · convert! e.mul h.1 using 1; unfold V; ring
+  convert! e.mul (h.2.sub (h.1.const_mul d)) using 1; unfold V X; simp only [Pi.sub_apply]; ring
 
 -- 322:77-323:8 claim DampedEnvelope | The envelope tends to zero for positive decay. Its angular frequency depends only on the two normalized ratios.
 theorem p322_l77 (hm : 0 < m) (ha : 0 < α) (h : α^2 < 4*m*k) :
@@ -125,7 +125,7 @@ theorem exercise_5_6_5_d (hm : 0 < m) (h : p319_l28 m k α x v) (t : ℝ) :
     HasDerivAt (energy m k x v) (-α*(v t)^2) t ∧
     (0 < α → deriv (energy m k x v) t ≤ 0) := by
   have d : HasDerivAt (energy m k x v) (-α*(v t)^2) t := by
-    convert ((((h t).2.pow 2).const_mul m).add (((h t).1.pow 2).const_mul k)).div_const 2 using 1
+    convert! ((((h t).2.pow 2).const_mul m).add (((h t).1.pow 2).const_mul k)).div_const 2 using 1
     norm_num; field_simp; ring
   exact ⟨d,fun p => by rw [d.deriv]; exact mul_nonpos_of_nonpos_of_nonneg (by linarith) (sq_nonneg _)⟩
 
@@ -136,7 +136,7 @@ theorem exercise_5_6_5_a_obstruction :
     energy 1 1 (p320_l43 2 1 0) (waveRate 2 1 0) 0 ≠
       energy 1 1 (p320_l43 2 1 0) (waveRate 2 1 0) (π/4) := by
   constructor
-  · simpa using (p320_l70 (by norm_num : (0:ℝ)<1) (by norm_num : (0:ℝ)<4) 1 0).1
+  · simpa [show √(4:ℝ) = 2 by rw [Real.sqrt_eq_iff_mul_self_eq] <;> norm_num] using (p320_l70 (by norm_num : (0:ℝ)<1) (by norm_num : (0:ℝ)<4) 1 0).1
   norm_num [energy,p320_l43,waveRate,show 2*(π/4) = π/2 by ring]
 
 -- 325:23-34 correction SpringEnergy | Correct potential kx²/2 gives conservation.
@@ -165,7 +165,9 @@ theorem exercise_5_6_5_c (hm : 0 < m) (hk : 0 < k) (a b : ℝ) :
   have k' : p319_l28 m k 0 (x-X) (v-V) := by
     intro t
     refine ⟨(h t).1.sub (e.1 t).1,?_⟩
-    convert (h t).2.sub (e.1 t).2 using 1; simp; ring
+    convert! (h t).2.sub (e.1 t).2 using 1; simp; ring
+  change x 0 = a at i
+  change v 0 = b at j
   have d := exercise_5_6_5_b hm hk k' (by simp [i,e.2.1]) (by simp [j,e.2.2])
   exact Prod.ext (funext fun t => sub_eq_zero.mp (d t).1) (funext fun t => sub_eq_zero.mp (d t).2)
 

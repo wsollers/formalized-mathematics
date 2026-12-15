@@ -15,8 +15,7 @@ abbrev ExpSection := @p252_l21
 
 lemma monD (n : ℕ) (x : ℝ) : HasDerivAt (mon (n+1)) (mon n x) x := by
   convert (hasDerivAt_pow (n+1) x).div_const ((n+1).factorial:ℝ) using 1
-  simp only [mon,Nat.add_sub_cancel,Nat.factorial_succ,Nat.cast_mul]
-  field_simp
+  all_goals first | rfl | (simp only [mon,Nat.add_sub_cancel,Nat.factorial_succ,Nat.cast_mul]; field_simp)
 
 lemma monC (k : ℕ) : Continuous (mon k) := by unfold mon; fun_prop
 lemma expC (k : ℕ) : Continuous (ExpSection k) := by
@@ -68,8 +67,13 @@ lemma geometricTail {u : ℕ → ℝ} {v : ℕ → ℝ} (n k : ℕ) (p : 0 ≤ r
     (Finset.sum_le_sum fun i _ => (h _ (by omega)).trans (t i))
 
 lemma monBound (l : |x| ≤ A) (i : ℕ) : |mon i x| ≤ mon i A := by
-  rw [mon,abs_div,abs_pow,abs_of_nonneg (Nat.cast_nonneg _)]
+  rw [mon,abs_div,abs_pow,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) i.factorial)]
   exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) l _) (by positivity)
+
+theorem geomPartial_lt {r : ℝ} (p : 0 < r) (q : r < 1) (k : ℕ) :
+    ∑ i ∈ range k, r^i < (1-r)⁻¹ := by
+  rw [← one_div,lt_div_iff₀ (sub_pos.mpr q),geom_sum_mul_neg]
+  linarith [pow_pos p k]
 
 theorem p252_l40 (p : 0 < A) (q : |x| ≤ A) (l : 2*A < n) (h : n < m) :
     |ExpSection m x-ExpSection n x| ≤ mon (n+1) A * ∑ i ∈ range (m-n), (A/n)^i ∧
@@ -78,7 +82,7 @@ theorem p252_l40 (p : 0 < A) (q : |x| ≤ A) (l : 2*A < n) (h : n < m) :
   have N : (0:ℝ) < n := by linarith
   have t : A/n < (1:ℝ)/2 := (div_lt_iff₀ N).mpr (by linarith)
   have u : 0 < A/n := by positivity
-  refine ⟨?_,mul_lt_mul_of_pos_left (geom_sum_lt u.ne' (by linarith) _) (by unfold mon; positivity),?_⟩
+  refine ⟨?_,mul_lt_mul_of_pos_left (geomPartial_lt u (by linarith) _) (by unfold mon; positivity),?_⟩
   · unfold ExpSection p252_l21
     rw [show m+1 = n+1+(m-n) by omega]
     apply geometricTail (v := fun i => mon i A) _ _ u.le (fun i _ => monBound q i)
@@ -193,9 +197,10 @@ theorem p254_l38 (p : 1 ≤ n) (m : ℤ) (x : ℝ) :
     exp (n*x) = exp x^n ∧ exp (1/n)^n = EulerBase ∧ exp (-(n:ℝ)) = 1/EulerBase^n ∧
     exp ((m:ℝ)/n) = exp (1/n)^m := by
   refine ⟨exp_nat_mul x n,?_,?_,?_⟩
-  · rw [← exp_nat_mul,mul_one_div,div_self (by positivity)]; rfl
+  · rw [← exp_nat_mul,mul_one_div,div_self (by positivity)]
   · simp [EulerBase,p253_l56,exp_neg,one_div]
-  rw [← exp_int_mul,mul_one_div]
+  cases m <;> simp [div_eq_mul_inv,← exp_nat_mul,exp_neg]
+  rw [← exp_neg]; congr 1; ring
 abbrev ExponentialIntegerRoots := @p254_l38
 
 theorem theorem_8_3_7 : StrictMono exp ∧ Set.range exp = Ioi 0 ∧

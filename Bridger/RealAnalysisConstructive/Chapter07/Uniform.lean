@@ -28,7 +28,9 @@ def pole (x : ℝ) := 1/(1-x)
 
 theorem example_7_1_5 : PW geo pole (Ioo (-1) 1) := by
   intro x i
-  simpa [pole,one_div] using ordered.mpr (ofSum (hasSum_geometric_of_abs_lt_one (abs_lt.mpr i)))
+  change Lim (definition_3_3_1 (fun n => x^n)) (1/(1-x))
+  rw [one_div]
+  exact ordered.mpr (ofSum (hasSum_geometric_of_abs_lt_one (abs_lt.mpr i)))
 
 def Rate (u : FS) (f : ℝ → ℝ) (S : Set ℝ) (N : ℝ → ℕ) :=
   ∀ e > 0, ∀ n ≥ N e, ∀ x ∈ S, |u n x-f x| ≤ e
@@ -169,10 +171,10 @@ theorem remark_7_1_15 (h : PW u f (Icc a b)) (k : ∀ n, AntitoneOn (u n) (Icc a
     (c : UC f (Icc a b)) : AntitoneOn f (Icc a b) ∧ U u f (Icc a b) := by
   have t : PW (fun n x => -u n x) (fun x => -f x) (Icc a b) := fun x i => (h x i).neg
   have l := proposition_7_1_14_2 t (fun n _ i _ j r => neg_le_neg (k n i j r))
-    (p156_l04.mpr (p156_l04.mp c).neg)
+    (by simpa using proposition_4_1_11_2 c (-1))
   exact ⟨fun x i y j r => le_of_tendsto_of_tendsto (h y j) (h x i)
     (Eventually.of_forall fun n => k n i j r),by
-      simpa [U,definition_7_1_6,neg_sub_neg,abs_sub_comm] using l⟩
+      simpa [U,definition_7_1_6,neg_sub_neg,neg_add_eq_sub,abs_sub_comm] using l⟩
 
 theorem proposition_7_1_16 (h : DenseIn S T) (l : U u f S)
     (k : ∀ n, UC (v n) T) (c : UC g T) (r : ∀ n, EqOn (v n) (u n) S) (s : EqOn g f S) :

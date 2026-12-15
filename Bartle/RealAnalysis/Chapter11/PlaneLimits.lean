@@ -13,8 +13,9 @@ theorem p341_l53 (p q : Plane) : chess p q ≤ euclid p q ∧ euclid p q ≤ tax
   · rw [Real.le_sqrt (abs_nonneg _) (by positivity),sq_abs]
     exact le_add_of_nonneg_left (sq_nonneg _)
   · rw [Real.sqrt_le_iff]
-    exact ⟨by positivity,by nlinarith [sq_abs (p.1-q.1),sq_abs (p.2-q.2),
-      mul_nonneg (abs_nonneg (p.1-q.1)) (abs_nonneg (p.2-q.2))]⟩
+    refine ⟨by positivity, ?_⟩
+    nlinarith [sq_abs (p.1-q.1), sq_abs (p.2-q.2),
+      mul_nonneg (abs_nonneg (p.1-q.1)) (abs_nonneg (p.2-q.2))]
 
 lemma planeTest {d : Plane → Plane → ℝ} (h : MetricLaws d)
     (b : ∀ p q, chess p q ≤ d p q ∧ d p q ≤ taxi p q) (P : ℕ → Plane) (p : Plane) :
@@ -63,12 +64,12 @@ theorem exercise_11_4_8_a : {p : Plane | taxi (0,0) p ≤ 1} =
     {p | p.1+p.2 ∈ Icc (-1:ℝ) 1 ∧ p.1-p.2 ∈ Icc (-1:ℝ) 1} := by
   ext p
   simp only [mem_setOf_eq,taxi,zero_sub,abs_neg,mem_Icc]
-  rw [abs_eq_max_neg_self,abs_eq_max_neg_self]
+  rw [abs_eq_max_neg,abs_eq_max_neg]
   simp only [max_def]; split_ifs <;> grind
 
 theorem exercise_11_4_8_b : {p : Plane | chess (0,0) p ≤ 1} =
     Icc (-1:ℝ) 1 ×ˢ Icc (-1:ℝ) 1 := by
-  ext p; simp [chess,max_le_iff,abs_le]
+  ext p; simp [chess,max_le_iff,abs_le, Prod.le_def] <;> tauto
 
 -- Starting at a member, stop at the first grid point which is an upper bound.
 lemma grid {A : Set ℝ} (ne : A.Nonempty) (bd : BddAbove A) {r : ℝ} (hr : 0 < r) :

@@ -15,7 +15,7 @@ theorem p235_l14 (p : 0 < x) (q : 0 < a) (o : a ≤ b) :
   have D : UD (fun t => -exp (-t)) (fun t => exp (-t)) (Icc a b) := by
     apply compactD _ (by fun_prop)
     intro t _
-    simpa using ((hasDerivAt_id' t).neg.exp.neg)
+    simpa [Pi.neg_def] using ((hasDerivAt_id' t).neg.exp.neg)
   have L := proposition_6_5_3 o (corollary_6_2_7 q x) D
   have U := ucCont (gammaLocal x q (q.trans_le o))
   rw [show kernel (x+1) = (fun t => t^x*exp (-t)) by ext; simp [kernel,mul_comm],L,
@@ -25,21 +25,23 @@ theorem p235_l14 (p : 0 < x) (q : 0 < a) (o : a ≤ b) :
 lemma gammaCutoffs (p : 0 < x) :
     Tendsto (fun t => area (kernel x) t⁻¹ t) atTop (𝓝 (Gamma x)) := by
   have I : IntegrableOn (kernel x) (Ioi 0) := GammaIntegral_convergent p
-  have J := I.mono_set (Ioi_subset_Ioi.mpr zero_le_one)
+  have J := I.mono_set (Ioi_subset_Ioi zero_le_one)
   have A := startsOfIntegrable one_pos (gammaLocal x) I
   have B := upperOfIntegrable (localRestrict (gammaLocal x)
-    (show Ici 1 ⊆ Ioi (0:ℝ) from fun _ i => one_pos.trans_le i)) J
+    (show Ici 1 ⊆ Ioi (0:ℝ) from fun _ i => mem_Ioi.mpr (one_pos.trans_le i))) J
   have L : Tendsto (fun t : ℝ => t⁻¹) atTop (𝓝[>] 0) :=
     tendsto_nhdsWithin_iff.mpr ⟨tendsto_inv_atTop_zero,
       (eventually_gt_atTop 0).mono fun _ q => inv_pos.mpr q⟩
-  rw [Gamma_eq_integral p,← intervalIntegral.integral_interval_add_Ioi I J]
+  rw [Gamma_eq_integral p]
+  change Tendsto _ _ (𝓝 (∫ t in Ioi 0, kernel x t))
+  rw [← intervalIntegral.integral_interval_add_Ioi I J]
   apply ((A.comp L).add B).congr'
   filter_upwards [eventually_gt_atTop 0] with t q
-  exact localCut ordConnected_Ioi (gammaLocal x) (inv_pos.mpr q) q one_pos
+  exact localCut ordConnected_Ioi (gammaLocal x) (mem_Ioi.mpr (inv_pos.mpr q)) (mem_Ioi.mpr q) (mem_Ioi.mpr one_pos)
 
 theorem exercise_6_5_6_c (p : 0 < x) : Gamma (x+1) = x*Gamma x := by
   have L : Tendsto (fun t : ℝ => t^x*exp (-t)) (𝓝 0) (𝓝 0) := by
-    simpa [zero_rpow p.ne'] using
+    simpa [Pi.mul_def,zero_rpow p.ne'] using
       (((continuous_rpow_const p.le).mul continuous_id.neg.rexp).tendsto 0)
   have R : Tendsto (fun t : ℝ => t^x*exp (-t)) atTop (𝓝 0) := by
     simpa using tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero x 1 one_pos
@@ -55,7 +57,7 @@ theorem exercise_6_5_6_b_zero : Tendsto Gamma (𝓝[>] 0) atTop := by
   have B : Tendsto (fun x : ℝ => Gamma (x+1)) (𝓝[>] 0) (𝓝 1) := by
     have T : Tendsto (fun x : ℝ => x+1) (𝓝[>] 0) (𝓝 1) := by
       simpa using (tendsto_id.mono_left (nhdsWithin_le_nhds (a := (0:ℝ)) (s := Ioi 0))).add_const 1
-    simpa using A.tendsto.comp T
+    simpa [Function.comp_def] using A.tendsto.comp T
   apply (B.pos_mul_atTop one_pos tendsto_inv_nhdsGT_zero).congr'
   filter_upwards [self_mem_nhdsWithin] with x i
   rw [exercise_6_5_6_c i]; have : 0 < x := i; field_simp
@@ -66,7 +68,7 @@ theorem exercise_6_5_6_b_top : Tendsto Gamma atTop atTop := by
   filter_upwards [eventually_ge_atTop (max 3 (b+1))] with x i
   have q := (le_max_left _ _).trans i
   have p : 0 < x-1 := by linarith
-  have h := Gamma_strictMonoOn_Ici.monotoneOn (show (2:ℝ) ∈ Ici 2 from le_rfl)
+  have h := Gamma_strictMonoOn_Ici.monotoneOn (show (2:ℝ) ∈ Ici 2 from mem_Ici.mpr le_rfl)
     (show x-1 ∈ Ici 2 by change 2 ≤ x-1; linarith) (by linarith)
   rw [Gamma_two] at h
   have k := exercise_6_5_6_c p
@@ -97,15 +99,15 @@ theorem exercise_6_5_6_f_diverges (h : x ≤ 0) : ¬ ∃ L, OpenRay (kernel x) 0
   filter_upwards [Ioo_mem_nhdsGT q,tendsto_log_nhdsGT_zero.eventually
     (eventually_le_atBot (log c-M/exp (-c)))] with y i j
   have D := proposition_6_1_15 i.1
-  have U := (ucCont (proposition_6_1_11 D)).mono (Icc_subset_Ici_self (b := c))
-  have A := areaMono i.2.le ((continuousOn_const (c := exp (-c))).mul U) (ucCont (u i.1 q))
+  have U : ContinuousOn (fun x : ℝ => 1/x) (Icc y c) := ((p156_l04.mp (proposition_6_1_11 D)).continuousOn).mono (fun _ j => j.1)
+  have A := areaMono (f := fun t => exp (-c)*(1/t)) i.2.le ((continuousOn_const (c := exp (-c))).mul U) (ucCont (u i.1 q))
     (fun t k => by
       have w := i.1.trans_le k.1
       rw [kernel,one_div,← rpow_neg_one]
       exact mul_le_mul (exp_le_exp.mpr (neg_le_neg k.2))
         (rpow_le_rpow_of_exponent_ge w (k.2.trans (min_le_right _ _)) (by linarith))
         (by positivity) (exp_pos _).le)
-  rw [areaScale i.2.le U,corollary_6_3_6 ordConnected_Ici D le_rfl i.2.le] at A
+  rw [areaScale i.2.le U,corollary_6_3_6 ordConnected_Ici D (mem_Ici.mpr le_rfl) (mem_Ici.mpr i.2.le)] at A
   apply le_trans _ A
   rw [mul_comm,← div_le_iff₀ (exp_pos _)]
   linarith
@@ -146,7 +148,7 @@ theorem exercise_6_5_6_i (p : 0 < a) : UC Gamma (Icc a b) := by
       ((ae_restrict_mem measurableSet_Ioi).mono fun t h => by
         have : 0 < t := h; unfold kernel; fun_prop (disch := positivity))
     exact contUC (H.congr fun _ i => Gamma_eq_integral (p.trans_le i.1))
-  · rw [Icc_eq_empty_of_lt o]; exact contUC continuousOn_empty
+  · rw [Icc_eq_empty_of_lt o]; exact fun e p => ⟨1,one_pos,fun _ i => i.elim⟩
 
 def gammaPartial (x t : ℝ) := kernel x t*log t
 
@@ -162,6 +164,7 @@ theorem p235_l39 (p : 0 < a) (i : x ∈ Icc (a/2) (b+1)) (h : 0 < t) :
     have H := rpow_le_rpow_of_exponent_ge h l (show a/4-1 ≤ x-1+ -(a/4) by linarith [i.1])
     rw [rpow_add h] at H
     field_simp
+    rw [show (a-4)/4 = a/4-1 by ring]
     nlinarith [mul_le_mul_of_nonneg_left H (exp_pos (-t)).le]
   · rw [abs_of_nonneg (log_nonneg l)]
     apply le_add_of_nonneg_of_le (by positivity)
@@ -193,10 +196,10 @@ theorem exercise_6_5_6_j (p : 0 < a) :
       ((ae_restrict_mem measurableSet_Ioi).mono fun t h y _ => by
         have T : 0 < t := h
         simp only [kernel,gammaPartial,rpow_def_of_pos T]
-        convert (((((hasDerivAt_id' y).sub_const 1).const_mul (log t)).exp).const_mul (exp (-t))) using 1
+        apply (((((hasDerivAt_id' y).sub_const 1).const_mul (log t)).exp).const_mul (exp (-t))).congr_deriv
         ring)
-    exact A.2.congr_of_eventuallyEq ((Ioi_mem_nhds (p.trans_le i.1) : ∀ᶠ y in 𝓝 x, 0 < y).mono
-      fun _ h => Gamma_eq_integral h)
+    have pos : ∀ᶠ y in 𝓝 x, 0 < y := Ioi_mem_nhds (p.trans_le i.1)
+    exact A.2.congr_of_eventuallyEq (pos.mono fun _ h => Gamma_eq_integral h)
   · exact continuousOn_of_dominated (fun x _ => M x)
       (fun x i => (ae_restrict_mem measurableSet_Ioi).mono fun t h => p235_l39 p (S x i) h)
       B ((ae_restrict_mem measurableSet_Ioi).mono fun t h => by

@@ -24,7 +24,7 @@ theorem p146_l47_counterexample :
 theorem p146_l47_corrected (a b : SeqR) (n : ℕ) :
     pref (fun i => a i*b i) (n+2)-a 0*b 0 =
       (pref (diffs a b) (n+1)-diffs a b 0)+a (n+1)*pref b (n+2)-a 1*b 0 := by
-  rw [exercise_3_3_12_a,diffs a b 0,step b 0,pref_zero]; ring
+  rw [exercise_3_3_12_a,diffs,step b 0,pref_zero]; ring
 
 theorem exercise_3_3_12_b (d : Antitone a) (t : Lim a 0) (h : boundedPrefixes b B) :
     (∀ n, pref (fun i => |diffs a b i|) n ≤ B*(a 0-a n)) ∧ Absolute (diffs a b) := by
@@ -48,6 +48,7 @@ theorem exercise_3_3_12_c (p : ∀ i, 0 ≤ a i) (t : Lim a 0) (h : boundedPrefi
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds u (fun i => norm_nonneg _) ?_
   intro i
+  dsimp only
   rw [Real.norm_eq_abs,abs_mul,abs_of_nonneg (p i)]
   exact mul_le_mul_of_nonneg_left (h i) (p i)
 
@@ -68,7 +69,8 @@ theorem exercise_3_3_14 (p : ∀ i, 0 ≤ a i) (d : Antitone a) (t : Lim a 0) :
     rcases Nat.even_or_odd (i+1) with ⟨k,h⟩|⟨k,h⟩
     · rw [h,← two_mul,(p130_l36.1 k).1]; norm_num
     · rw [h,(p130_l36.1 k).2]; norm_num
-  simpa only [signed,mul_comm] using theorem_3_3_38 p d t h
+  unfold signed
+  simpa only [mul_comm] using theorem_3_3_38 p d t h
 
 lemma convCombine (h : Conv a) (k : Conv b) (c d : ℝ) :
     Conv (fun i => c*a i+d*b i) := by

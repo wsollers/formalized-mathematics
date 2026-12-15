@@ -13,8 +13,10 @@ theorem exercise_5_6_1_a :
 theorem exercise_5_6_1_b (m r Q α ω : ℝ) (hm : 0 < m) (hr : 0 < r) (hq : 0 < Q)
     (e : ω^2/2 = α*Q) :
     m*(ω*log (1+r/m))^2/(2*r*Q) = α*log (1+r/m)^2/(r/m) := by
-  rw [mul_pow]; field_simp
-  linear_combination 2*m*log (1+r/m)^2*e
+  rw [mul_pow]
+  generalize log (1+r/m) = l
+  field_simp
+  linear_combination 2*l^2*e
 
 -- 323:24-25 exercise CitySpeed | At 60 km/h the speed ratio is 1/180; exact dimensionless efficiency.
 theorem exercise_5_6_1_c :
@@ -28,8 +30,11 @@ theorem exercise_5_6_1_e (h : 0 < t) (p : IsLocalMax (fun x : ℝ => x^2/(exp x-
   have k := p.hasDerivAt_eq_zero ((hasDerivAt_pow 2 t).div ((hasDerivAt_exp t).sub_const 1)
     (sub_ne_zero.mpr (one_lt_exp_iff.mpr h).ne'))
   rw [exp_neg]
-  field_simp at k ⊢
-  nlinarith
+  have k := (div_eq_zero_iff.mp k).resolve_right (pow_ne_zero _ (sub_ne_zero.mpr (one_lt_exp_iff.mpr h).ne'))
+  norm_num at k
+  field_simp
+  apply (mul_right_cancel₀ h.ne')
+  linear_combination k
 
 -- 323:30-31 exercise RatioStationarity | Necessary equation for the optimal fuel-to-body mass ratio.
 theorem exercise_5_6_1_f (h : 0 < r) (p : IsLocalMax (fun x : ℝ => log (1+x)^2/x) r) :
@@ -38,13 +43,17 @@ theorem exercise_5_6_1_f (h : 0 < r) (p : IsLocalMax (fun x : ℝ => log (1+x)^2
   have e := p.hasDerivAt_eq_zero (((((hasDerivAt_id' r).const_add 1).log
     (by positivity)).pow 2).div (hasDerivAt_id' r) h.ne')
   norm_num at e
-  field_simp at e; linarith
+  field_simp at e
+  rcases e with e|e
+  · rw [mul_zero] at e
+    linarith [(mul_eq_zero.mp e).resolve_left u.ne']
+  exact (h.ne' e).elim
 
 -- 323:28-31 open claim p323_l28 | Establish a unique positive root, global optimality and numerical enclosure for both 1(e) and 1(f).
 -- 323:33-35 exercise ThermalPressureCorrection | Differential at the reference temperature, valid through the stated seasonal interval.
 theorem exercise_5_6_2_a (H : ℝ) :
     HasDerivAt (fun d => exp (-H*273/(7800*(273+d)))) (exp (-H/7800)*H/(7800*273)) 0 := by
-  convert ((hasDerivAt_const 0 (-H*273)).div (((hasDerivAt_id' (0:ℝ)).const_add 273).const_mul 7800)
+  convert! ((hasDerivAt_const 0 (-H*273)).div (((hasDerivAt_id' (0:ℝ)).const_add 273).const_mul 7800)
     (by norm_num)).exp using 1
   norm_num; ring_nf
 
@@ -53,7 +62,7 @@ theorem exercise_5_6_2_b (H : ℝ) (d : ℝ) (hd : d ∈ ({-40,0,40} : Set ℝ))
     exp (-H*273/(7800*(273+d)))-exp (-H/7800)*(1+H*d/(7800*273)) =
     exp (-H/7800)*(exp (H*d/(7800*(273+d)))-1-H*d/(7800*273)) := by
   have p : 0 < 273+d := by simp at hd; rcases hd with rfl|rfl|rfl <;> norm_num
-  rw [show -H*273/(7800*(273+d)) = -H/7800+H*d/(7800*(273+d)) by field_simp; ring,exp_add]
+  rw [show -H*273/(7800*(273+d)) = -H/7800+H*d/(7800*(273+d)) by field_simp <;> ring,exp_add]
   ring
 
 -- 323:39-44 exercise LinearLapseRate | Pressure factor with positive absolute temperature and nonzero lapse rate; A is gM/R.
@@ -63,8 +72,8 @@ theorem exercise_5_6_2_c (T A h : ℝ) (ht : 0 < T) (ha : 0 < a) (p : 0 < T-a*h)
   intro f
   refine ⟨by simp [f,ht.ne'],?_⟩
   have d := (((hasDerivAt_id' h).const_mul a).const_sub T).div_const T
-  convert ((d.log (by positivity)).const_mul (A/a)).exp using 1
-  unfold f; field_simp; ring
+  convert! ((d.log (by positivity)).const_mul (A/a)).exp using 1
+  unfold f; field_simp <;> ring
 
 -- 323:45-46 exercise MineDepths | Pressure ratios at 1000,3000,9000 m depth, with T=288 K and 0.0065 K/m.
 theorem exercise_5_6_2_d (d : ℝ) (hd : d ∈ ({1000,3000,9000} : Set ℝ)) :
@@ -94,8 +103,7 @@ theorem exercise_5_6_3_b (s : ℝ) (hs : s ∈ ({10^5,10^6,5*10^9} : Set ℝ)) :
     1 < (10:ℝ)⁻¹ ^ 12*exp (s/1600*log 2) := by
   have u : (40:ℝ) < s/1600 := by simp at hs; rcases hs with rfl|rfl|rfl <;> norm_num
   have e := exp_lt_exp.mpr (mul_lt_mul_of_pos_right u (log_pos (by norm_num : (1:ℝ)<2)))
-  rw [show exp (40*log 2) = (2:ℝ)^40 by simpa [exp_log (by norm_num : (0:ℝ)<2)] using
-    exp_nat_mul (log 2) 40] at e
+  rw [show exp (40*log 2) = (2:ℝ)^40 by simpa [exp_log (by norm_num : (0:ℝ)<2)] using exp_nat_mul (log 2) 40] at e
   linarith
 
 -- 324:20-39 exercise CombinedLifetime | Independent exponential survival factors give additive rates.
@@ -110,9 +118,11 @@ theorem exercise_5_6_3_d : (201-201*exp (-7/7))/(7*3*67) = (1-(exp 1)⁻¹)/7 :=
 theorem exercise_5_6_3_e :
     (1/9.4-log 2/14.3)⁻¹ ∈ Ioo (17:ℝ) 18 := by
   have l := abs_le.mp log_two_near_10
-  have p : 0 < 1/9.4-log 2/14.3 := by linarith
+  obtain ⟨lo,hi⟩ := l
+  norm_num at lo hi
+  have p : 0 < 1/9.4-log 2/14.3 := by norm_num; linarith
   rw [mem_Ioo,lt_inv_comm₀ (by norm_num) p,inv_lt_comm₀ p (by norm_num)]
-  constructor <;> linarith
+  constructor <;> norm_num <;> linarith
 
 -- 325:9-16 open exercise exercise_5_6_4_a | Agreement at thicknesses 1 and 2 alone cannot fix the law at other thicknesses. A continuous multiplicative law for all successive layers suffices.
 -- 325:9-16 counterexample LayerMismatch | Normalized positive nonexponential attenuation meeting the single two-layer test.
@@ -130,7 +140,7 @@ theorem exercise_5_6_4_a_corrected (f : ℝ → ℝ) (h : ∀ x y, f (x+y) = f x
     (e : f 0 = 1) (d : HasDerivAt f (-k) 0) (ht : 0 ≤ t) : f t = exp (-k*t) := by
   have q (x : ℝ) : HasDerivAt f (-k*f x) x := by
     have u := (show HasDerivAt f (-k) (x-x) by simpa using d).const_mul (f x)
-    have u := u.comp x ((hasDerivAt_id' x).sub_const x)
+    have u := u.comp (h := fun t => t-x) x ((hasDerivAt_id' x).sub_const x)
     simpa [Function.comp_def,← h,mul_comm] using u
   simpa [e] using p316_l32 ht (fun x _ => q x)
 

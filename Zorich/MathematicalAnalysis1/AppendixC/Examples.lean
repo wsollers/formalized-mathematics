@@ -20,13 +20,13 @@ theorem problem_c_2_2_a (h : α.HolderConjugate β) (t : ℝ) :
   · have hu : u = 0 := by simp [u, max_eq_right ht, zero_rpow h.symm.sub_one_ne_zero]
     have hz : F 0 = 0 := by simp [F,zero_rpow h.ne_zero]
     have k := Chapter05.exercise_5_4_8_d_corrected (p := t) (f := F)
-      (show (0:ℝ) ∈ Ici (0:ℝ) from le_rfl) (by
+      (show (0:ℝ) ∈ Ici (0:ℝ) by simp) (by
         intro y hy
         rw [hz, zero_add, sub_zero]
         exact (mul_nonpos_of_nonpos_of_nonneg ht hy).trans
           (div_nonneg (rpow_nonneg hy α) h.nonneg))
     rw [hu]
-    exact ⟨k.1,le_rfl,k.2,by simp [hz,max_eq_right ht,zero_rpow h.symm.ne_zero]⟩
+    exact ⟨k.1,by simp,k.2,by simp [hz,max_eq_right ht,zero_rpow h.symm.ne_zero]⟩
   · have hu : u = t^(β-1) := by simp [u,max_eq_left ht]
     have um : u ∈ Ici (0:ℝ) := by rw [hu]; exact rpow_nonneg ht (β-1)
     have cv : ConvexOn ℝ (Ici 0) F := by

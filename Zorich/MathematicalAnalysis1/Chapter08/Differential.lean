@@ -8,6 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 namespace Zorich.MathematicalAnalysis1.Chapter08
 noncomputable section
 open Chapter07 Set Filter Topology Asymptotics
+open scoped Matrix
 variable {m n : ℕ} {s : Set (Point m)} {x : Point m} {f : Point m → Point n}
   {L : Point m →L[ℝ] Point n} {g : Point m → ℝ} {D : Point m →L[ℝ] ℝ}
 
@@ -33,7 +34,7 @@ abbrev p453_l24 (f : Point m → Point n) (x : Point m) (L : p453_l15 x →L[ℝ
 
 -- 453:39-46 One relative derivative is equivalent to the corresponding derivatives of every row.
 theorem p453_l39 : HasFDerivWithinAt f L s x ↔ ∀ j,
-    HasFDerivWithinAt (fun y => f y j) ((PiLp.proj 2 _ j).comp L) s x := hasFDerivWithinAt_piLp
+    HasFDerivWithinAt (fun y => f y j) ((PiLp.proj 2 _ j).comp L) s x := hasFDerivWithinAt_piLp 2
 
 -- 454:4-10 At a domain accumulation point total differentiability is equivalent to differentiability of all output components.
 theorem proposition_8_2_1 (hx : x ∈ s) (ha : AccPt x (𝓟 s)) : definition_8_2_1 s f x ↔
@@ -69,7 +70,7 @@ abbrev definition_8_2_2 (g : Point m → ℝ) (x : Point m) (i : Fin m) := lineD
 theorem example_8_2_1 (u v : ℝ) : HasDerivAt (fun t => t^3 + v^2 * Real.sin t) (3*u^2 + v^2 * Real.cos u) u ∧
     HasDerivAt (fun t => u^3 + t^2 * Real.sin u) (2*v * Real.sin u) v := by
   constructor
-  · simpa using ((hasDerivAt_id' u).pow 3).add ((Real.hasDerivAt_sin u).const_mul (v^2))
+  · simpa [Pi.add_def,Pi.pow_def] using ((hasDerivAt_id' u).pow 3).add ((Real.hasDerivAt_sin u).const_mul (v^2))
   · simpa using (((hasDerivAt_id' v).pow 2).mul_const (Real.sin u)).const_add (u^3)
 
 -- 455:18-28 Three scalar slices of the arctangent and exponential sum.
@@ -77,8 +78,8 @@ theorem example_8_2_2 (x y z : ℝ) : HasDerivAt (fun t => Real.arctan (t*y^2) +
     HasDerivAt (fun t => Real.arctan (x*t^2) + Real.exp z) (2*x*y/(1+x^2*y^4)) y ∧
     HasDerivAt (fun t => Real.arctan (x*y^2) + Real.exp t) (Real.exp z) z := by
   refine ⟨?_,?_,(Real.hasDerivAt_exp z).const_add _⟩
-  · convert (((hasDerivAt_id' x).mul_const (y^2)).arctan.add_const (Real.exp z)) using 1 <;> ring
-  · convert ((((hasDerivAt_id' y).pow 2).const_mul x).arctan.add_const (Real.exp z)) using 1 <;> ring
+  · convert! (((hasDerivAt_id' x).mul_const (y^2)).arctan.add_const (Real.exp z)) using 1 <;> simp [Pi.pow_apply] <;> ring
+  · convert! ((((hasDerivAt_id' y).pow 2).const_mul x).arctan.add_const (Real.exp z)) using 1 <;> simp [Pi.pow_apply] <;> ring
 
 -- 455:30-41 At an interior point all partials exist and uniquely determine the total derivative by contraction.
 theorem proposition_8_2_2 (hx : s ∈ 𝓝 x) (hg : HasFDerivWithinAt g D s x) :
@@ -142,7 +143,7 @@ theorem example_8_2_5 : HasDerivAt (offAxes 0) 0 0 ∧ HasDerivAt (fun t => offA
       simp [offAxes,show t ≠ 0 from ht])
     have := tendsto_nhds_unique u v
     norm_num [plane,offAxes] at this
-  exact ⟨by simpa [offAxes] using hasDerivAt_const (0 : ℝ) (0 : ℝ),
+  exact ⟨by change HasDerivAt (fun t => offAxes 0 t) 0 0; simpa [offAxes] using hasDerivAt_const (0 : ℝ) (0 : ℝ),
     by simpa [offAxes] using hasDerivAt_const (0 : ℝ) (0 : ℝ),bad,fun h => bad h.continuousAt⟩
 
 -- 458:36-37 At every other point of either axis the transverse partial fails.
@@ -155,7 +156,8 @@ theorem p458_l36 (a : ℝ) (ha : a ≠ 0) : ¬ DifferentiableAt ℝ (offAxes a) 
       simp [offAxes,ha,show x ≠ 0 from hx])
     have := tendsto_nhds_unique t (h.continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
     norm_num [offAxes] at this
-  exact ⟨bad,by simpa [offAxes,mul_comm] using bad⟩
+  change ¬ DifferentiableAt ℝ (fun t => offAxes a t) 0 at bad
+  exact ⟨bad,by simpa [offAxes,mul_comm,ha] using bad⟩
 
 -- 458:37-50 The mixed quotient has both partials everywhere but no continuity or differential at the origin.
 theorem p458_l37 : (∀ a, Differentiable ℝ (mixed a) ∧ Differentiable ℝ (fun t => mixed t a)) ∧
@@ -164,7 +166,7 @@ theorem p458_l37 : (∀ a, Differentiable ℝ (mixed a) ∧ Differentiable ℝ (
     example_7_2_2.2.2 ⟨_,h.tendsto.mono_left nhdsWithin_le_nhds⟩
   refine ⟨fun a => ?_,bad,fun h => bad h.continuousAt⟩
   by_cases ha : a = 0
-  · subst a; simp [mixed,differentiable_const]
+  · subst a; change Differentiable ℝ (fun t => mixed 0 t) ∧ _; simp [mixed,differentiable_const]
   · constructor <;> intro t <;> unfold mixed <;> apply DifferentiableAt.div <;> first | fun_prop | positivity
 
 abbrev RelativeDifferentiability := @definition_8_2_1

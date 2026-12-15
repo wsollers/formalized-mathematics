@@ -50,9 +50,10 @@ theorem fromBochner (l : a < b) (h : Integrable f (localVol a b)) : HasG f a b (
   rw [sScale,integral_const_mul] at j; rw [Real.dist_eq,abs_lt]; constructor <;> linarith
 
 theorem G.ae (l : a < b) (h : G f a b) : f =ᵐ[localVol a b] deriv (GI f a) := by
-  rw [localVol,ae_restrict_iff' measurableSet_Icc]
-  filter_upwards [theorem_10_1_11_b l h,ae_neq a,ae_neq b] with t i j k ht
-  exact ((i ht).hasDerivAt (Icc_mem_nhds (lt_of_le_of_ne ht.1 j.symm) (lt_of_le_of_ne ht.2 k))).deriv.symm
+  change ∀ᵐ x ∂volume.restrict (Icc a b), f x = deriv (GI f a) x
+  rw [ae_restrict_iff' measurableSet_Icc]
+  filter_upwards [theorem_10_1_11_b l h,Measure.ae_ne volume a,Measure.ae_ne volume b] with t i j k ht
+  exact ((i ht).hasDerivAt (Icc_mem_nhds (lt_of_le_of_ne ht.1 (Ne.symm j)) (lt_of_le_of_ne ht.2 k))).deriv.symm
 
 theorem G.meas (l : a < b) (h : G f a b) : AEStronglyMeasurable f (localVol a b) :=
   (measurable_deriv _).aestronglyMeasurable.congr (h.ae l).symm
@@ -112,9 +113,9 @@ theorem theorem_10_2_8 (l : a < b) (h : G f a b) (k : G g a b) (m : G w a b)
       abs_le.mpr (by constructor <;> linarith [z t i])).1.2
   constructor
   · apply (((h.add k).add A).scale (1/2)).congr; intro x _
-    rcases le_total (f x) (g x) with i|i <;> simp [max_def,abs_of_nonpos,abs_of_nonneg,sub_nonpos,sub_nonneg,i] <;> split_ifs <;> linarith
+    rcases le_total (f x) (g x) with i|i <;> simp [max_def,abs_of_nonpos,abs_of_nonneg,sub_nonpos,sub_nonneg,i] <;> (try split_ifs) <;> linarith
   apply (((h.add k).sub A).scale (1/2)).congr; intro x _
-  rcases le_total (f x) (g x) with i|i <;> simp [min_def,abs_of_nonpos,abs_of_nonneg,sub_nonpos,sub_nonneg,i] <;> split_ifs <;> linarith
+  rcases le_total (f x) (g x) with i|i <;> simp [min_def,abs_of_nonpos,abs_of_nonneg,sub_nonpos,sub_nonneg,i] <;> (try split_ifs) <;> linarith
 
 theorem exercise_10_2_12 (l : a < b) (h : G f a b) (k : G g a b) (m : G w a b)
     (z : ∀ t ∈ Icc a b, w t ≤ f t ∧ w t ≤ g t) : G (fun t => min (f t) (g t)) a b :=

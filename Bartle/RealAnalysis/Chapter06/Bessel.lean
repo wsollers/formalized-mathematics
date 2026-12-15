@@ -29,7 +29,7 @@ theorem besselSlope (n : ℤ) (x : ℝ) : HasDerivAt (J n) (JD n x) x := by
     exact mul_le_one₀ (abs_sin_le_one _) (abs_nonneg _) (abs_sin_le_one _)
   refine Eventually.of_forall fun t _ y _ => ?_
   convert (((hasDerivAt_id' y).mul_const (sin t)).const_sub ((n:ℝ)*t)).cos using 1
-  unfold kernelD phaseJ; ring
+  all_goals first | rfl | (unfold kernelD phaseJ; ring)
 
 theorem besselIdentities (n : ℤ) (x : ℝ) (p : 0 < x) :
     J (n-1) x = n/x*J n x+JD n x ∧ J (n+1) x = n/x*J n x-JD n x := by
@@ -41,21 +41,21 @@ theorem besselIdentities (n : ℤ) (x : ℝ) (p : 0 < x) :
         (n*kernelJ n x t-x*kernelC n x t) t := by
       convert (((hasDerivAt_id' t).const_mul (n:ℝ)).sub ((Real.hasDerivAt_sin t).const_mul x)).sin
         using 1
-      unfold kernelC kernelJ phaseJ; ring
+      all_goals first | rfl | (unfold kernelC kernelJ phaseJ; simp only [Pi.sub_apply]; ring)
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => d t)
-      (((continuous_const.mul A).sub (continuous_const.mul B)).intervalIntegrable _ _)]
+      (((continuous_const.fun_mul A).sub (continuous_const.fun_mul B)).intervalIntegrable _ _)]
     simp [phaseJ,sin_int_mul_pi]
-  rw [intervalIntegral.integral_sub ((continuous_const.mul A).intervalIntegrable _ _)
-    ((continuous_const.mul B).intervalIntegrable _ _),intervalIntegral.integral_const_mul,
+  rw [intervalIntegral.integral_sub ((continuous_const.fun_mul A).intervalIntegrable _ _)
+    ((continuous_const.fun_mul B).intervalIntegrable _ _),intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const_mul] at W
   have L : kernelJ (n-1) x = fun t => kernelC n x t+kernelD n x t := by
     funext t
     have q : phaseJ (n-1) x t = phaseJ n x t-t := by unfold phaseJ; push_cast; ring
-    rw [kernelJ,q,cos_sub]; rfl
+    rw [kernelJ,q,cos_sub]
   have R : kernelJ (n+1) x = fun t => kernelC n x t-kernelD n x t := by
     funext t
     have q : phaseJ (n+1) x t = phaseJ n x t+t := by unfold phaseJ; push_cast; ring
-    rw [kernelJ,q,cos_add]; rfl
+    rw [kernelJ,q,cos_add]
   have T := pi_pos
   unfold J JD
   rw [L,R,intervalIntegral.integral_add (B.intervalIntegrable _ _) (C.intervalIntegrable _ _),
@@ -67,9 +67,9 @@ theorem p184_l22_corrected (n : ℤ) (x : ℝ) (p : 0 < x) :
     HasDerivAt (fun t => t^(-n)*J n t) (-(x^(-n))*J (n+1) x) x := by
   obtain ⟨l,r⟩ := besselIdentities n x p
   constructor
-  · convert (hasDerivAt_zpow n x (.inl p.ne')).mul (besselSlope n x) using 1
-    rw [l,zpow_sub₀ p.ne',zpow_one]; field_simp; ring
-  convert (hasDerivAt_zpow (-n) x (.inl p.ne')).mul (besselSlope n x) using 1
+  · convert (hasDerivAt_zpow n x (.inl p.ne')).mul (besselSlope n x) using 1 <;> try rfl
+    rw [l,zpow_sub₀ p.ne',zpow_one]; field_simp <;> ring
+  convert (hasDerivAt_zpow (-n) x (.inl p.ne')).mul (besselSlope n x) using 1 <;> try rfl
   rw [r,zpow_sub₀ p.ne',zpow_one,Int.cast_neg]; field_simp; ring
 
 theorem p184_l22_failure : ¬ HasDerivAt (fun t => t^(0:ℤ)*J 1 t) (-(1^(-1:ℤ))*J 2 1) 1 := by
@@ -93,7 +93,7 @@ theorem p184_l24 (n : ℕ) {a b : ℝ} (p : 0 < a) (l : a < b) :
     (J (n+1) a = 0 → J (n+1) b = 0 → ∃ c ∈ Ioo a b, J n c = 0) := by
   simpa using p184_l19 (fun k => J k) n (-(n:ℤ)) p l
     (fun t h => by simpa using (p184_l22_corrected n t h).2)
-    (fun t h => by simpa [zpow_natCast] using (p184_l22_corrected ((n+1:ℕ):ℤ) t h).1)
+    (fun t h => by simpa only [show ((n+1:ℕ):ℤ)-1 = n by omega,zpow_natCast] using (p184_l22_corrected ((n+1:ℕ):ℤ) t h).1)
 
 abbrev BesselWeightDerivatives := @p184_l22_corrected
 abbrev BesselFirstOrderFailure := @p184_l22_failure

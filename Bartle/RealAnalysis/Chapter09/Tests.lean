@@ -94,8 +94,8 @@ theorem p272_l74 (u : NZ x) (hn : 1 ≤ n) (h : ∀ k ≥ n+1, ratio x k ≤ 1-a
   | succ m ih =>
     have t := (ratio_le u (by omega : 1 ≤ n+m+1)).mp (h _ (by omega))
     have e := mul_le_mul_of_nonneg_left t (show (0:ℝ) ≤ ↑(n+m+1) by positivity)
-    rw [← mul_assoc,show (↑(n+m+1):ℝ)*(1-a/↑(n+m+1)) = ↑(n+m+1)-a by field_simp; ring] at e
-    rw [(p101_l26 _).2]
+    rw [← mul_assoc,show (↑(n+m+1):ℝ)*(1-a/↑(n+m+1)) = ↑(n+m+1)-a by field_simp] at e
+    rw [← Nat.add_assoc, (p101_l26 _).2 (n+m)]
     unfold weight at *
     push_cast at *
     linarith
@@ -131,7 +131,7 @@ theorem theorem_9_2_8_b (u : NZ x) (p : a ≤ 1) (h : ∀ᶠ n in atTop, 1-a/n �
       have e := g (i+1) (by omega)
       rw [ratio,abs_div,le_div_iff₀ (abs_pos.mpr (u _ (by omega)))] at e
       have z := mul_le_mul_of_nonneg_left e (show (0:ℝ) ≤ ↑(i+1) by positivity)
-      rw [← mul_assoc,show (↑(i+1):ℝ)*(1-a/↑(i+1)) = ↑(i+1)-a by field_simp; ring] at z
+      rw [← mul_assoc,show (↑(i+1):ℝ)*(1-a/↑(i+1)) = ↑(i+1)-a by field_simp] at z
       apply ih.trans; unfold weight; push_cast at *
       nlinarith [abs_nonneg (x (i+1))]
   intro t
@@ -160,7 +160,8 @@ theorem corollary_9_2_9 (u : NZ x) (t : Lim (raabe x) a) :
 
 theorem tailLimit (h : sumsTo x s) (n : ℕ) :
     Lim (fun k => ps x (n+k)-ps x n) (s-ps x n) :=
-  (h.comp (tendsto_atTop_add_const_left atTop n tendsto_id)).sub_const _
+  (h.comp (show Tendsto (fun k : ℕ => n+k) atTop atTop from
+    tendsto_atTop_mono (fun k => Nat.le_add_left k n) tendsto_id)).sub_const _
 
 theorem tailAbs (x : SeqR) (n k : ℕ) :
     |ps x (n+k)-ps x n| ≤ ps (fun i => |x i|) (n+k)-ps (fun i => |x i|) n := by
@@ -189,12 +190,14 @@ theorem exercise_9_2_9 (p : 0 < r) (q : r < 1) (t : sumsTo x s) (l : 1 ≤ n)
 -- 274:58-58 RatioRemainder
 theorem exercise_9_2_10 (u : NZ x) (p : 0 < r) (q : r < 1) (t : sumsTo x s) (l : 1 ≤ n)
     (h : ∀ i ≥ n, ratio x i ≤ r) : |s-ps x n| ≤ r*|x n|/(1-r) := by
-  have e (i) : |x (n+i+1)| ≤ r*|x n|*r^i := by
+  have e (i) : |x (n+i+1)| ≤ r*|x n| * r^i := by
     induction i with
     | zero => simpa using (ratio_le u l).mp (h _ le_rfl)
     | succ i ih =>
       refine ((ratio_le u (by omega)).mp (h _ (by omega))).trans ?_
-      rw [pow_succ]; nlinarith
+      calc
+        _ ≤ r * (r * |x n| * r^i) := mul_le_mul_of_nonneg_left ih p.le
+        _ = _ := by ring
   exact le_of_tendsto (tailLimit t n).abs (.of_forall fun k =>
     (hint_9_2_9 (mul_pos p (abs_pos.mpr (u n l))) p q e k).le)
 

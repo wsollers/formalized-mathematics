@@ -48,7 +48,7 @@ lemma boundedTerms {z : ℕ → ℂ} {x : ℂ} (h : orderedZ z x) :
     ∃ M : ℝ, ∀ k, ‖z k‖ ≤ M := by
   unfold orderedZ at h
   have t := (h.comp (tendsto_add_atTop_nat 1)).sub h
-  simp only [Function.comp_def,sum_range_succ,add_sub_cancel_right,sub_self] at t
+  simp only [Function.comp_def,sum_range_succ,add_sub_cancel_left,sub_self] at t
   obtain ⟨M,w⟩ := t.norm.isBoundedUnder_le.bddAbove_range
   exact ⟨M,fun k => w (Set.mem_range_self k)⟩
 
@@ -153,6 +153,7 @@ theorem exercise_8_1_4_counterexample :
     have b := d.trans (add_le_add (w _ (Nat.le_succ N) _ r).le (w N le_rfl _ r).le)
     rw [dist_eq_norm,sum_range_succ,add_sub_cancel_left,one_mul,norm_pow,norm_real,Real.norm_eq_abs,
       abs_of_pos p] at b
+    change x^N ≤ 1/2
     linarith
   norm_num at k
 

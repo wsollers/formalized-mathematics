@@ -44,7 +44,7 @@ theorem hint_7_2_3 (n : ℕ) (hn : 1 < n) :
       Q.map Panel.r = P.map Panel.r ∧ 1 ≤ S tall P ∧ S tall Q = 0 := by
   let d : ℝ := 1/n
   have h : 0 < d := by unfold d; positivity
-  have k : d < 1 := by unfold d; exact one_div_lt_one (by exact_mod_cast hn)
+  have k : d < 1 := by unfold d; exact (div_lt_one (by positivity)).mpr (by exact_mod_cast hn)
   obtain ⟨T,t,m,w⟩ := uniformCells (a := d) (d := d) h (show 0 < n-1 by omega)
   rw [show d+↑(n-1:ℕ)*d = 1 by rw [Nat.cast_sub (by omega)]; unfold d; field_simp; ring] at t
   have p := definition_5_5_1.join (definition_5_5_1.single h (right_mem_Icc.mpr h.le)) t
@@ -93,7 +93,7 @@ theorem exercise_7_2_7 (p : Chain a b P) (f : ℝ → ℝ) :
     ∃ g, Steps g (Icc a b) ∧ HasR g a b (S f P) := by
   let k := S f P/(b-a)
   exact ⟨fun _ => k,⟨ordConnected_Icc,{Icc a b},by simp,by simp,by
-    simp; exact ⟨ordConnected_Icc,k,fun _ _ => rfl⟩⟩,by
+    simp; exact ⟨ordConnected_Icc,k,fun _ _ _ => rfl⟩⟩,by
       simpa [k,div_mul_cancel₀ _ (sub_pos.mpr (chainLt p)).ne'] using example_7_1_3_a k a b⟩
 
 theorem patchAbove (l : a < b) (h : ContinuousOn f (Icc a b)) (hc : c ∈ Icc a b)
@@ -170,7 +170,7 @@ theorem exercise_7_2_11 (l : a < b) (h : Bnd f a b) (k : ∀ c ∈ Ioo a b, R f 
 theorem hint_7_2_12 : (∀ x : ℝ, |Real.sin (1/x)| ≤ 1) ∧
     ∀ c ∈ Ioo (0:ℝ) 1, ContinuousOn (fun x => Real.sin (1/x)) (Icc c 1) :=
   ⟨fun _ => Real.abs_sin_le_one _,fun c hc =>
-    (continuousOn_const.div continuousOn_id fun _ hx => (hc.1.trans_le hx.1).ne').sin⟩
+    Real.continuous_sin.comp_continuousOn (continuousOn_const.div continuousOn_id fun x (hx : x ∈ Icc c 1) => (hc.1.trans_le hx.1).ne')⟩
 theorem exercise_7_2_12 : R (fun x => Real.sin (1/x)) 0 1 ∧ Real.sin (1/(0:ℝ)) = 0 :=
   ⟨(exercise_7_2_11 zero_lt_one ⟨1,zero_lt_one,fun _ _ => hint_7_2_12.1 _⟩
     (fun c hc => theorem_7_2_6 hc.2 (hint_7_2_12.2 c hc))).1,by simp⟩
@@ -180,6 +180,7 @@ theorem exercise_7_2_13 : (∀ c ∈ Ioo (0:ℝ) 1, R (fun x => 1/x) c 1) ∧ ¬
   obtain ⟨M,p,B⟩ := theorem_7_1_5 zero_lt_one h
   have t := B (1/(M+1)) ⟨by positivity,one_div_le_one_div_of_le zero_lt_one (by linarith) |>.trans (by simp)⟩
   simp [abs_of_pos (show 0 < M+1 by positivity)] at t
+  linarith
 
 theorem exercise_7_2_15 (l : a < b) (h : Bnd f a b) {E : Set ℝ} (n : E.Finite)
     (C : ∀ x ∈ Icc a b, x ∉ E → ContinuousWithinAt f (Icc a b) x) : R f a b := by

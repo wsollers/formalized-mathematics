@@ -10,7 +10,9 @@ def definition_3_3_42 (s t : SeqR) := ∃ σ : Equiv.Perm ℕ, t = s ∘ σ
 def swapFour (i : ℕ) := if i%4 = 1 then i+1 else if i%4 = 2 then i-1 else i
 theorem p151_l59 (n : ℕ) :
     n = 4*(n/4)+n%4 ∧ n%4 < 4 ∧
-      ∀ k r : ℕ, r < 4 → n = 4*k+r → k = n/4 ∧ r = n%4 := by omega
+      ∀ k r : ℕ, r < 4 → n = 4*k+r → k = n/4 ∧ r = n%4 := by
+  refine ⟨by omega, by omega, fun k r hr h => ?_⟩
+  omega
 theorem example_3_3_43 (s : SeqR) :
     definition_3_3_42 s (s ∘ swapFour) ∧
     ∀ i, (swapFour (4*i),swapFour (4*i+1),swapFour (4*i+2),swapFour (4*i+3)) =
@@ -192,7 +194,7 @@ theorem appendix_ii_1_corrected :
       rw [cauchyProduct,mul_sum]
       apply sum_congr rfl
       intro i h
-      have q := Nat.add_sub_of_le (show i ≤ n from mem_range.mp h)
+      have q := Nat.add_sub_of_le (show i ≤ n from Nat.le_of_lt_succ (mem_range.mp h))
       have a : (-1:ℝ)^i*(-1)^(n-i) = (-1)^n := by rw [← pow_add,q]
       rw [alternatingRoot,signed,signed,← a]; ring
     rw [v,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul]
@@ -205,7 +207,7 @@ theorem appendix_ii_1_corrected :
     have b : harm n = halfPower n*halfPower n := by
       rw [← sq,halfPower,Real.sq_sqrt (posHarm n).le]
     rw [b]
-    exact mul_le_mul (sqrt_le_sqrt (harmAnti (show i ≤ n from mem_range.mp h)))
+    exact mul_le_mul (sqrt_le_sqrt (harmAnti (show i ≤ n from Nat.le_of_lt_succ (mem_range.mp h))))
       (sqrt_le_sqrt (harmAnti (Nat.sub_le n i))) (sqrt_nonneg _) (sqrt_nonneg _)
   have h := ge_of_tendsto u.abs (Eventually.of_forall e)
   norm_num at h
@@ -218,9 +220,12 @@ theorem p154_l08 : Conditional positiveIndexRoot ∧
       Real.sqrt_inv,pow_succ,div_eq_mul_inv]
   obtain ⟨⟨⟨z,k⟩,l⟩,t⟩ := appendix_ii_1_corrected
   refine ⟨⟨⟨-z,?_⟩,?_⟩,?_⟩
-  · simpa [SumTo,Lim,pref,e] using k.neg
+  · apply k.neg.congr
+    intro n; simp [pref,e]
   · simpa [Absolute,definition_3_3_26,e] using l
-  · simpa [cauchyProduct,e] using t
+  · have eq : cauchyProduct positiveIndexRoot positiveIndexRoot = cauchyProduct alternatingRoot alternatingRoot := by
+      funext n; simp [cauchyProduct,e]
+    rwa [eq]
 
 abbrev Rearrangement := @definition_3_3_42
 abbrev FourTermBlocks := @example_3_3_43

@@ -47,7 +47,7 @@ theorem closeEnd (u v : ℕ → ℝ) (l : a < b) (p : ∀ n, u n < v n) (h : ∀
   apply byControl l; intro e he
   obtain ⟨B,m,k,T⟩ := patch (D := Icc a b) u v p h H (show 0 < e/4 by positivity)
   obtain ⟨A,r,w,V⟩ := smallJumps (a := a) (b := b) (countable_singleton c) (show 0 < e/4 by positivity)
-  refine ⟨fun x => A x+B x,⟨(r.add m).monotoneOn,fun t i => ?_⟩,by linarith [k a,k b]⟩
+  refine ⟨fun x => A x+B x,⟨(r.add m).monotoneOn _,fun t i => ?_⟩,by linarith [k a,k b]⟩
   have E (x) : |A x+B x-(A t+B t)| = |A x-A t|+|B x-B t| := by
     rcases le_total x t with z|z
     · rw [abs_of_nonpos (sub_nonpos.mpr (add_le_add (r z) (m z))),abs_of_nonpos (sub_nonpos.mpr (r z)),
@@ -58,7 +58,7 @@ theorem closeEnd (u v : ℕ → ℝ) (l : a < b) (p : ∀ n, u n < v n) (h : ∀
   · subst t; obtain ⟨d,d0,D⟩ := V c rfl
     have U : Tendsto (fun x => |F x-F c-(x-c)*f c|) (𝓝[Icc a b] c) (𝓝 0) := by
       simpa using ((C.tendsto.sub_const (F c)).sub
-        (((continuousWithinAt_id (s := Icc a b) (x := c)).sub_const c).mul_const (f c)).tendsto).abs
+        (((continuousWithinAt_id (s := Icc a b) (x := c)).sub_const c).mul_const (f c))).abs
     filter_upwards [U.eventually (gt_mem_nhds d0)] with x hx; rw [E]
     by_cases n : x = c
     · simp [n]
@@ -86,8 +86,7 @@ theorem theorem_10_2_1 (l : a < b) : HasG f a b L ↔ (∀ x ∈ Ioo a b, G f a 
   have A := closeEnd (F := F) (fun _ => a) v l (fun n => (p n).1) (fun n => h _ (p n))
     (fun n x i => by simp [F,(i.2.trans_lt (p n).2).ne,l.ne]) (by
       intro t i z; obtain ⟨n,N⟩ := (V.eventually (lt_mem_nhds (lt_of_le_of_ne i.2 z))).exists
-      exact ⟨n,⟨i.1,N.le⟩,by filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
-        (gt_mem_nhds N)] with x j k using ⟨j.1,k.le⟩⟩) C
+      exact ⟨n,⟨i.1,N.le⟩,by filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds N)] with x j k using ⟨j.1,k.le⟩⟩) C
   simpa [F,l.ne] using A
 
 theorem leftHake (l : a < b) : HasG f a b L ↔ (∀ x ∈ Ioo a b, G f x b) ∧
@@ -99,7 +98,8 @@ theorem leftHake (l : a < b) : HasG f a b L ↔ (∀ x ∈ Ioo a b, G f x b) ∧
     have w : 𝓝[>] a ≤ 𝓝[Icc a b] a := le_inf nhdsWithin_le_nhds (le_principal_iff.mpr (by
       filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds l)] with x i j using ⟨le_of_lt i,j.le⟩))
     have R := (T.mono_left w).const_sub (GI f a b); rw [giSelf,sub_zero,H.val l.le] at R
-    exact R.congr' (by filter_upwards [show Icc a b ∈ 𝓝[>] a from w self_mem_nhdsWithin] with x i;
+    exact R.congr' (by
+      filter_upwards [show Icc a b ∈ 𝓝[>] a from w self_mem_nhdsWithin] with x i
       linarith [h.cut i.1 i.2,H.val l.le])
   rintro ⟨h,T⟩; obtain ⟨u,_,p,V⟩ := exists_seq_strictAnti_tendsto' l
   let F x := if x = a then -L else -GI f x b
@@ -113,9 +113,8 @@ theorem leftHake (l : a < b) : HasG f a b L ↔ (∀ x ∈ Ioo a b, G f x b) ∧
     simpa [F,r.ne'] using D (show x ∈ Metric.ball a d ∩ Ioi a from ⟨j,r⟩)
   have A := closeEnd u (fun _ => b) l (fun n => (p n).2) (fun n => h _ (p n)) (F := F)
     (fun n x i => by simp [F,((p n).1.trans_le i.1).ne',(p n).1.ne']; linarith [(h _ (p n)).cut i.1 i.2]) (by
-      intro t i z; obtain ⟨n,N⟩ := (V.eventually (gt_mem_nhds (lt_of_le_of_ne i.1 z.symm))).exists
-      exact ⟨n,⟨N.le,i.2⟩,by filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
-        (lt_mem_nhds N)] with x j k using ⟨k.le,j.2⟩⟩) C
+      intro t i z; obtain ⟨n,N⟩ := (V.eventually (gt_mem_nhds (lt_of_le_of_ne i.1 (Ne.symm z)))).exists
+      exact ⟨n,⟨N.le,i.2⟩,by filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (lt_mem_nhds N)] with x j k using ⟨k.le,j.2⟩⟩) C
   simpa [F,l.ne'] using A
 
 def improper (f : ℝ → ℝ) (a c b L : ℝ) := ∃ A B, L = A+B ∧
@@ -158,12 +157,12 @@ theorem exercise_10_2_1 (l : a < b) : HasG f a b L ↔ ∀ c : ℕ → ℝ, Stri
   rw [Metric.tendsto_nhds] at z; push Not at z; obtain ⟨e,p,k⟩ := z
   let S := {x ∈ Ioo a b | e ≤ dist (GI f a x) L}
   have Z : b ∈ closure S := by
-    rw [mem_closure_iff_frequently]; apply Frequently.mono (Frequently.filter_mono nhdsWithin_le_nhds
-      ((k.and_eventually self_mem_nhdsWithin).and_eventually (mem_nhdsWithin_of_mem_nhds (lt_mem_nhds l))))
+    rw [mem_closure_iff_frequently]; apply Frequently.mono (Frequently.filter_mono
+      ((k.and_eventually self_mem_nhdsWithin).and_eventually (mem_nhdsWithin_of_mem_nhds (lt_mem_nhds l))) nhdsWithin_le_nhds)
     exact fun _ h => ⟨⟨h.2,h.1.2⟩,h.1.1⟩
   have B : IsLUB S b := isLUB_of_mem_closure (fun _ i => i.1.2.le) Z
   obtain ⟨u,m,_,T,q⟩ := B.exists_seq_strictMono_tendsto_of_notMem (fun i => lt_irrefl _ i.1.2)
-    (nonempty_of_mem_closure Z)
+    (by by_contra! h; rw [h,closure_empty] at Z; exact Z)
   obtain ⟨n,w⟩ := (Metric.tendsto_nhds.mp (H u m (fun n => (q n).1) T).2 e p).exists
   exact (q n).2.not_gt w
 

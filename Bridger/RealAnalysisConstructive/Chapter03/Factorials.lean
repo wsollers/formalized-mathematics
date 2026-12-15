@@ -14,7 +14,7 @@ lemma expSeries (x : ℝ) : SumTo (fun i => x^i/(i.factorial:ℝ)) (exp x) := by
   exact ofSum (NormedSpace.expSeries_div_hasSum_exp x)
 
 lemma factStep (n : ℕ) : reciprocalFact (n+1) = harm n*reciprocalFact n := by
-  unfold reciprocalFact harm; rw [Nat.factorial_succ]; push_cast; ring
+  unfold reciprocalFact harm; rw [Nat.factorial_succ]; push_cast; simp [one_div,mul_inv_rev,mul_comm]
 
 theorem example_3_3_37 : reciprocalFact 0 = 1 ∧
     (∀ n, reciprocalFact (n+1) = reciprocalFact n/((n:ℝ)+1)) ∧
@@ -25,7 +25,7 @@ theorem example_3_3_37 : reciprocalFact 0 = 1 ∧
     rw [ratio,factStep,mul_div_cancel_right₀ _ (show reciprocalFact i ≠ 0 by
       unfold reciprocalFact; positivity)]
   exact ⟨by simp [reciprocalFact],fun n => by rw [factStep,harm]; ring,h,
-    h.symm ▸ p133_l119.1,by simpa [reciprocalFact] using expSeries 1⟩
+    h.symm ▸ p133_l119.1,by unfold reciprocalFact; simpa using expSeries 1⟩
 
 theorem p141_l57 (n : ℕ) (p : 0 < n) :
     pref reciprocalFact (n+2) ≤ exp 1 ∧
@@ -66,7 +66,8 @@ theorem p142_l11_corrected : signed reciprocalFact 0 = 1 ∧
     SumTo (signed reciprocalFact) (1/exp 1) ∧ pref (signed reciprocalFact) 5 = 9/24 ∧
     |9/24-1/exp 1| ≤ 1/120 := by
   have h : SumTo (signed reciprocalFact) (1/exp 1) := by
-    simpa [signed,reciprocalFact,div_eq_mul_inv,exp_neg] using expSeries (-1)
+    unfold signed reciprocalFact
+    simpa [div_eq_mul_inv,exp_neg] using expSeries (-1)
   have q : pref (signed reciprocalFact) 5 = 9/24 := by
     norm_num [pref,sum_range_succ,signed,reciprocalFact,Nat.factorial]
   have v : ∀ n, 0 ≤ reciprocalFact n := fun n => by unfold reciprocalFact; positivity
@@ -80,7 +81,7 @@ theorem p142_l11_corrected : signed reciprocalFact 0 = 1 ∧
   rw [tendsto_nhds_unique k h,q] at r
   refine ⟨by simp [signed,reciprocalFact],fun n => ?_,h,q,?_⟩
   · rw [signed,signed,pow_succ,factStep,harm]; ring
-  · norm_num [signed,reciprocalFact,Nat.factorial] at r; exact r
+  · norm_num [signed,reciprocalFact,Nat.factorial] at r ⊢; exact r
 
 theorem p142_l41 :
     0.3667 < 1/exp 1 ∧ 1/exp 1 < 0.3833 ∧ |1/exp 1-0.3679| < 0.00005 := by
@@ -94,7 +95,7 @@ theorem p144_l44 (a : ℝ) (i : ℕ) :
   unfold scaledFact
   rw [Nat.factorial_succ (i+1),pow_succ a (i+1),pow_succ _ (i+1)]
   push_cast
-  rw [show 1+1/((i:ℝ)+1) = (i+1+1)/(i+1) by field_simp; ring,div_pow]
+  rw [show 1+1/((i:ℝ)+1) = (i+1+1)/(i+1) by field_simp <;> ring,div_pow]
   field_simp
 
 theorem exercise_3_3_3_d (a : ℝ) :
@@ -115,7 +116,8 @@ theorem exercise_3_3_3_d (a : ℝ) :
     apply ((tendsto_const_nhds (x := |a|)).div h (exp_pos _).ne').congr
     intro n
     rw [ratio,p144_l44,mul_div_cancel_left₀ _ (pos _),abs_div,abs_of_pos
-      (by positivity : (0:ℝ) < (1+1/((n:ℝ)+1))^(n+1)),Nat.cast_succ]
+      (by positivity : (0:ℝ) < (1+1/((n:ℝ)+1))^(n+1))]
+    simp
   · intro q
     have m : Monotone (fun i => |scaledFact a i|) := by
       apply monotone_nat_of_le_succ
@@ -141,7 +143,7 @@ def bessel (x : ℝ) (n : ℕ) : ℝ := x^(2*n)/(4^n*(n.factorial:ℝ)^2)
 lemma besselStep (x : ℝ) (i : ℕ) :
     bessel x (i+1) = (x^2/(4*((i:ℝ)+1)^2))*bessel x i := by
   unfold bessel; rw [Nat.mul_succ,pow_add,pow_succ 4,Nat.factorial_succ]
-  push_cast; field_simp; ring
+  push_cast; field_simp <;> ring
 lemma besselPos (x : ℝ) (i : ℕ) : 0 ≤ bessel x i := by
   unfold bessel; rw [pow_mul]; positivity
 theorem exercise_3_3_7_a (x : ℝ) : Absolute (bessel x) := by
@@ -183,7 +185,7 @@ theorem exercise_3_3_9 (x : ℝ) :
     · rw [le_div_iff₀ (by positivity)]; nlinarith
     · unfold cosTerm
       rw [Nat.mul_succ,pow_add,pow_succ (-1:ℝ),Nat.factorial_succ,Nat.factorial_succ]
-      push_cast; field_simp; ring
+      push_cast; field_simp <;> ring
   obtain ⟨S,v,w⟩ := corollary_3_3_33 f k
   rw [tendsto_nhds_unique v t] at w
   exact ⟨absolute_iff.mpr (Real.hasSum_cos x).summable,k,N,f,fun n h => by

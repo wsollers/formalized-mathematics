@@ -7,7 +7,7 @@ open Set Real Filter Topology Chapter04 Chapter05
 variable {f : ℝ → ℝ} {a b c d e p w : ℝ}
 
 theorem exercise_6_3_6_counterexample : (2:ℝ) < 5/2 ∧ ¬ ∃ z : ℝ, z^2 = (-1:ℝ)^5 := by
-  exact ⟨by norm_num,by norm_num; exact p173_l40_counterexample⟩
+  exact ⟨by norm_num,by simpa only [show (-1:ℝ)^5 = -1 by norm_num] using p173_l40_counterexample⟩
 
 def waveSlope (p x : ℝ) := p*wave (p-1) x-x^(p-2)*cos (1/x)
 
@@ -27,10 +27,10 @@ theorem exercise_6_3_6_corrected (h : 2 < p) (a : ℝ) : UD (wave p) (waveSlope 
       change x ≠ 0 at i
       simp [wave,rpow_sub_one i]; ring
     · unfold waveSlope wave
-      convert (hasDerivAt_rpow_const (p := p) (.inl n)).mul
-        (((hasDerivAt_const x (1:ℝ)).div (hasDerivAt_id' x) n).sin) using 1
-      rw [show p-2 = p-1-1 by ring,rpow_sub_one n,rpow_sub_one n]
-      field_simp; ring
+      apply ((hasDerivAt_rpow_const (p := p) (.inl n)).mul
+        (((hasDerivAt_const x (1:ℝ)).div (hasDerivAt_id' x) n).sin)).congr_deriv
+      simp only [Pi.div_apply,one_div,show p-2 = p-1-1 by ring,rpow_sub_one n]
+      field_simp <;> ring
   · have U : Continuous (fun x : ℝ => x^(p-2)*cos (1/x)) := by
       apply continuous_iff_continuousAt.mpr
       intro x
@@ -38,7 +38,7 @@ theorem exercise_6_3_6_corrected (h : 2 < p) (a : ℝ) : UD (wave p) (waveSlope 
       · subst x
         rw [ContinuousAt,zero_rpow k.ne',zero_mul]
         apply tendsto_zero_iff_norm_tendsto_zero.mpr
-        refine squeeze_zero (fun _ => norm_nonneg _) (fun t => ?_) ?_
+        refine squeeze_zero (g := fun t : ℝ => ‖t^(p-2)‖) (fun _ => norm_nonneg _) (fun t => ?_) ?_
         · exact (norm_mul_le _ _).trans (mul_le_of_le_one_right (norm_nonneg _)
             (show ‖cos (1/t)‖ ≤ 1 from abs_cos_le_one _))
         · simpa [zero_rpow k.ne'] using ((continuous_rpow_const k.le).norm.tendsto 0)
@@ -51,8 +51,8 @@ theorem exercise_6_3_8_hint (o : a ≤ b) (k : 0 < w) (c : ℝ) :
   have D : UD (fun t => -c/w*cos (w*t)) (fun t => c*sin (w*t)) (Icc a b) := by
     apply compactD _ (by fun_prop)
     intro t _
-    convert (((hasDerivAt_id' t).const_mul w).cos.const_mul (-c/w)) using 1
-    field_simp; ring
+    apply (((hasDerivAt_id' t).const_mul w).cos.const_mul (-c/w)).congr_deriv
+    field_simp <;> ring
   rw [corollary_6_3_6 ordConnected_Icc D (left_mem_Icc.mpr o) (right_mem_Icc.mpr o)]; ring
 
 theorem exercise_6_3_8_mesh (o : a ≤ b) (u : UC f (Icc a b)) (r : Radius f (Icc a b) e d)
@@ -70,9 +70,9 @@ theorem exercise_6_3_8_mesh (o : a ≤ b) (u : UC f (Icc a b)) (r : Radius f (Ic
   have O := m.2.2 i I
   let v (x : ℝ) := f (P i)*sin (w*x)
   have V : ContinuousOn v (Icc (P i) (P (i+1))) := by unfold v; fun_prop
-  have A := areaBound O ((C.mono (cell m I)).sub V) (B := e) (by
+  have A := areaBound (f := fun x => g x-v x) O ((C.mono (cell m I)).sub V) (B := e) (by
     intro x j
-    unfold g v
+    dsimp only [g,v]
     rw [← sub_mul,abs_mul]
     exact (mul_le_of_le_one_right (abs_nonneg _) (abs_sin_le_one _)).trans
       (r.2 _ (cell m I j) _ (node m I.le) (by
@@ -101,7 +101,9 @@ theorem exercise_6_3_8 (o : a ≤ b) (u : UC f (Icc a b)) :
   rw [Real.dist_eq,sub_zero]
   apply (exercise_6_3_8_mesh o u r m t k).trans_lt
   have L : B/w < e/2 := (div_lt_iff₀ k).mpr (by linarith [(div_lt_iff₀ (half_pos p)).mp l])
-  have H : e/(2*(b-a+1))*(b-a) < e/2 := by field_simp; nlinarith
+  have H : e/(2*(b-a+1))*(b-a) < e/2 := by
+    rw [div_mul_eq_mul_div,div_lt_iff₀ K]
+    nlinarith
   exact (add_lt_add H L).trans_eq (add_halves e)
 
 abbrev NegativeHalfPower := @exercise_6_3_6_counterexample

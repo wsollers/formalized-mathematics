@@ -11,12 +11,12 @@ theorem exercise_8_3_5_a (hx : ∀ i, x i ≠ 0) : (fun h : Point m =>
     ((∏ i, (x+h) i) - ∏ i, x i)/(∏ i, x i) - ∑ i, h i/x i) =o[𝓝 0] (fun h => h) := by
   have d := HasFDerivAt.finsetProd (u := Finset.univ) (fun i _ => PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 x i)
   have r := (hasFDerivAt_iff_isLittleO_nhds_zero.mp d).const_mul_left (∏ i, x i)⁻¹
-  refine r.congr_left (Eventually.of_forall fun h => ?_)
+  refine r.congr_left (fun h => ?_)
   rw [mul_sub,← div_eq_inv_mul,ContinuousLinearMap.sum_apply,Finset.mul_sum]
   congr 1
   apply Finset.sum_congr rfl; intro i _
   have e := Finset.prod_erase_mul _ (fun i => x i) (Finset.mem_univ i)
-  have ne := Finset.prod_ne_zero_iff.mpr (s := Finset.univ.erase i) (fun j _ => hx j)
+  have ne := (Finset.prod_ne_zero_iff (s := Finset.univ.erase i)).mpr (fun j _ => hx j)
   simp only [ContinuousLinearMap.smul_apply,smul_eq_mul,PiLp.proj_apply,← e]
   field_simp [hx i]
 
@@ -37,6 +37,7 @@ theorem exercise_8_3_5_b_corrected (f : Fin n → Point m → ℝ) (g : Fin k �
     eventually_all.mpr (fun i => (hg i).continuousAt.eventually_ne (j i))] with y hy zy
   simp only [Real.log_div (Finset.prod_ne_zero_iff.mpr (fun i _ => hy i))
     (Finset.prod_ne_zero_iff.mpr (fun i _ => zy i)),Real.log_prod (fun i _ => hy i),Real.log_prod (fun i _ => zy i)]
+  rfl
 
 -- 471:13-20 Homogeneity with an explicit weight (λⁿ or abs(λ)ⁿ) only when both endpoints are admissible.
 def p471_l13 (G : Set (Point m)) (f : Point m → ℝ) (w : ℝ → ℝ) :=
@@ -72,7 +73,7 @@ theorem exercise_8_3_6_a {G : Set (Point m)} {f : Point m → ℝ} {w : ℝ → 
       change f (b • u)/w b = f (t • u)/w t
       rw [div_eq_div_iff (nz _ bp) (nz _ v),e,ew]; ring
     have k' := io.is_const_of_deriv_eq_zero ic.isPreconnected (fun t ht => (d t ht).differentiableAt.differentiableWithinAt)
-      (fun t ht => (d t ht).deriv) (show r ∈ I from ⟨k,hr⟩) (show 1 ∈ I from ⟨by simpa using hu,one_pos⟩)
+      (fun t ht => (d t ht).deriv) (show r ∈ I from ⟨k,hr⟩) (show 1 ∈ I from ⟨by simpa using hu,by simp⟩)
     simpa [q,one,div_eq_iff (nz _ hr),mul_comm] using k'
   intro u hu r k
   by_cases hr : 0 < r
@@ -80,8 +81,8 @@ theorem exercise_8_3_6_a {G : Set (Point m)} {f : Point m → ℝ} {w : ℝ → 
   have zero : (0 : Point m) ∈ G := by
     have a : 0<1-r := by linarith
     have e := c hu k (show 0 ≤ -r/(1-r) by exact div_nonneg (by linarith) a.le)
-      (show 0 ≤ 1/(1-r) by positivity) (by field_simp;ring)
-    rw [smul_smul,← add_smul,show -r/(1-r)+1/(1-r)*r=0 by field_simp;ring,zero_smul] at e
+      (show 0 ≤ 1/(1-r) by positivity) (by field_simp <;> ring)
+    rw [smul_smul,← add_smul,show -r/(1-r)+1/(1-r)*r=0 by field_simp <;> ring,zero_smul] at e
     exact e
   obtain ⟨U,hn,j,hU⟩ := h 0 zero
   have near (v : Point m) : ∀ᶠ b : ℝ in 𝓝[>] 0, b • v ∈ U := by
@@ -115,7 +116,7 @@ theorem exercise_8_3_6_b : p471_l21 slitRegion slitValue (fun t => t^3) := by
     have h0 : 0 < y 0 := by linarith
     change (if 2 < t*y 0 ∧ 0 < t*y 1 then (t*y 1)^4/(t*y 0) else (t*y 1)^3) = t^3 * slitValue y
     by_cases b : 0 < y 1
-    · rw [if_pos ⟨ht,mul_pos hp b⟩,slitValue,if_pos ⟨hy,b⟩];field_simp;ring
+    · rw [if_pos ⟨ht,mul_pos hp b⟩,slitValue,if_pos ⟨hy,b⟩];field_simp <;> ring
     have e := mul_nonpos_of_nonneg_of_nonpos hp.le (le_of_not_gt b)
     simp [slitValue,b,not_lt.mpr e,mul_pow]
   exact aux {y | y 1 < 0} ((c 1).continuousAt.preimage_mem_nhds (gt_mem_nhds h)) (fun _ hy => .inr hy)
@@ -136,7 +137,7 @@ theorem exercise_8_3_6_c_i (x : Point (m+1)) (t : ℝ) :
 theorem exercise_8_3_6_c_ii (a b c d t : ℝ) (h : a*b*c+b*c*d ≠ 0) (ht : t ≠ 0) :
     ((t*a)*(t*b)+(t*c)*(t*d))/((t*a)*(t*b)*(t*c)+(t*b)*(t*c)*(t*d)) =
       t⁻¹*((a*b+c*d)/(a*b*c+b*c*d)) := by
-  rw [show t*a*(t*b)*(t*c)+t*b*(t*c)*(t*d) = t^3*(a*b*c+b*c*d) by ring]; field_simp; ring
+  rw [show t*a*(t*b)*(t*c)+t*b*(t*c)*(t*d) = t^3*(a*b*c+b*c*d) by ring]; field_simp <;> ring
 
 -- 471:46-50 Absolute product raised to real ℓ has absolute scaling degree mℓ on its natural domain.
 theorem exercise_8_3_6_c_iii (x : Point m) (t l : ℝ) : |∏ i, t*x i| ^ l = |t| ^ ((m:ℝ)*l) * |∏ i, x i| ^ l := by
@@ -166,13 +167,13 @@ theorem exercise_8_3_6_e_obstruction : let f := fun t : ℝ => t*|t|
   · intro t
     refine ⟨?_,by ring⟩
     rcases lt_trichotomy t 0 with h|rfl|h
-    · rw [abs_of_neg h]; convert ((hasDerivAt_id' t).mul (hasDerivAt_id' t).neg).congr_of_eventuallyEq
+    · rw [abs_of_neg h]; convert! ((hasDerivAt_id' t).mul (hasDerivAt_id' t).neg).congr_of_eventuallyEq
         (show (fun z : ℝ => z*|z|) =ᶠ[𝓝 t] fun z => z*(-z) by
-          filter_upwards [gt_mem_nhds h] with z hz; rw [abs_of_neg hz]) using 1; ring
+          filter_upwards [gt_mem_nhds h] with z hz; rw [abs_of_neg hz]) using 1; simp only [Pi.neg_apply]; ring
     · rw [hasDerivAt_iff_tendsto_slope_zero]; simpa using (continuous_abs.tendsto (0:ℝ)).mono_left
         (show 𝓝[≠] (0:ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds) |>.congr' (by
           filter_upwards [self_mem_nhdsWithin] with t ht; simp [show t ≠ 0 from ht])
-    · rw [abs_of_pos h]; convert ((hasDerivAt_id' t).mul (hasDerivAt_id' t)).congr_of_eventuallyEq
+    · rw [abs_of_pos h]; convert! ((hasDerivAt_id' t).mul (hasDerivAt_id' t)).congr_of_eventuallyEq
         (show (fun z : ℝ => z*|z|) =ᶠ[𝓝 t] fun z => z*z by
           filter_upwards [lt_mem_nhds h] with z hz; rw [abs_of_pos hz]) using 1; ring
   · intro t h; rw [abs_neg,abs_of_pos h]; nlinarith
@@ -187,7 +188,7 @@ theorem hint_8_3_6_e (f : Point m → ℝ) (d : ℝ) (x : Point m) (I : Set ℝ)
     have e := h r hr
     rw [map_smul,smul_eq_mul] at e
     have u := (hf r hr).hasFDerivAt.comp_hasDerivAt r ((hasDerivAt_id' r).smul_const x)
-    convert ((hasDerivAt_id' r).rpow_const (p := -d) (Or.inl pos.ne')).mul u using 1
+    convert! ((hasDerivAt_id' r).rpow_const (p := -d) (Or.inl pos.ne')).mul u using 1
     simp [Real.rpow_sub_one pos.ne']; field_simp; linear_combination -(r^(-d))*e
   exact ho.is_const_of_deriv_eq_zero hc (fun r hr => (z r hr).differentiableAt.differentiableWithinAt)
     (fun r hr => (z r hr).deriv) hs ht
@@ -204,8 +205,8 @@ theorem exercise_8_3_6_e_corrected {G : Set (Point m)} (o : IsOpen G) (c : Conve
     change (s*a+t*b) • x ∈ G
     rw [add_smul,← smul_smul,← smul_smul];exact c ha hb hs ht st
   have eq := hint_8_3_6_e f d x I io ic.isPreconnected (fun _ t => t.2)
-    (fun _ t => h _ t.1) (fun _ t => e _ t.1) (show r ∈ I from ⟨k,hr⟩) (show 1 ∈ I from ⟨by simpa using hx,one_pos⟩)
-  simpa [Real.rpow_neg hr.le,inv_mul_eq_iff₀ (Real.rpow_pos_of_pos hr d).ne'] using eq
+    (fun _ t => h _ t.1) (fun _ t => e _ t.1) (show r ∈ I from ⟨k,hr⟩) (show 1 ∈ I from ⟨by simpa using hx,by simp⟩)
+  simpa [Real.rpow_neg hr.le,inv_mul_eq_iff_eq_mul₀ (Real.rpow_pos_of_pos hr d).ne'] using eq
 
 -- 472:4-23 Length, mass and time exponents give dimensions of velocity, acceleration and force by division by time and multiplication by mass.
 theorem exercise_8_3_7_units (L M T : ℝ) (h : 0 < T) : L/T = L*T⁻¹ ∧ (L/T)/T = L/T^2 ∧ M*((L/T)/T) = M*L/T^2 := by
@@ -237,15 +238,15 @@ theorem exercise_8_3_7_a_corrected (f φ : ℝ → ℝ) (x : ℝ) (hx : f x ≠ 
     have eq : (fun t => φ (t*r)) =ᶠ[𝓝 1] (fun t => φ t * φ r) := by
       filter_upwards [lt_mem_nhds (show (0:ℝ)<1 by norm_num)] with t ht
       apply mul_right_cancel₀ hx
-      rw [← h _ (mul_pos ht hr),mul_assoc,← h _ hr,← h _ ht,mul_assoc]
+      rw [← h _ (mul_pos ht hr),mul_assoc,h _ ht,h _ hr,mul_assoc]
     have e := ((hd _).hasDerivAt.comp 1 ((hasDerivAt_id' (1:ℝ)).mul_const r)).unique
       (((hd 1).hasDerivAt.mul_const (φ r)).congr_of_eventuallyEq eq)
     simp only [one_mul] at e
-    convert (hd r).hasDerivAt.div ((hasDerivAt_id' r).rpow_const (p := d) (Or.inl hr.ne'))
+    convert! (hd r).hasDerivAt.div ((hasDerivAt_id' r).rpow_const (p := d) (Or.inl hr.ne'))
       (Real.rpow_pos_of_pos hr _).ne' using 1
-    simp [Real.rpow_sub_one hr.ne',d]; field_simp; linear_combination -(r^d)*e
+    simp [Real.rpow_sub_one hr.ne',d]; field_simp; linear_combination -e
   have q := isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
-    (fun r hr => (z r hr).differentiableAt.differentiableWithinAt) (fun r hr => (z r hr).deriv) ha one_pos
+    (fun r hr => (z r hr).differentiableAt.differentiableWithinAt) (fun r hr => (z r hr).deriv) ha (show (1:ℝ) ∈ Ioi 0 by simp)
   simpa [one,div_eq_iff (Real.rpow_pos_of_pos ha d).ne',d] using q
 
 -- 473:12-19 Split a scaling into its three commuting axial factors, testing each on a nonzero response.
@@ -263,7 +264,7 @@ theorem exercise_8_3_7_b_corrected (f φ : ℝ → ℝ → ℝ → ℝ) (x y z :
     (fun t ht r => by simpa using h 1 1 t one_pos one_pos ht x y r) c hc
   apply mul_right_cancel₀ k
   rw [← h a b c ha hb hc,← u,← v,← w]
-  have r := h a 1 1 ha one_pos one_pos x (b*y) (c*z)
+  have r := h a 1 1 ha (show (1:ℝ) ∈ Ioi 0 by simp) one_pos x (b*y) (c*z)
   have s := h 1 b 1 one_pos hb one_pos x y (c*z)
   have t := h 1 1 c one_pos one_pos hc x y z
   simp only [one_mul] at r s t

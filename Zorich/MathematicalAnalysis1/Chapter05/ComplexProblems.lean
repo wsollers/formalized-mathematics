@@ -64,24 +64,24 @@ theorem exercise_5_5_2_e (r t : ℝ) (h : |r| < 1) :
 -- 307:6-6 exercise CosinePrefix | Real part of the closed geometric expression.
 theorem exercise_5_5_2_f (r t : ℝ) (n : ℕ) :
     ∑ k ∈ Finset.range (n+1), r^k*Real.cos (k*t) = (geometricPrefix (phasor r t) n).re := by
-  simpa [re_sum,mul_re,exp_re] using congrArg re (exercise_5_5_2_d r t n)
+  simpa [re_sum,mul_re,exp_re,← ofReal_pow] using congrArg re (exercise_5_5_2_d r t n)
 
 -- 307:7-7 exercise CosineSeriesSum | Real part of the limiting expression.
 theorem exercise_5_5_2_g (r t : ℝ) (h : |r| < 1) :
     HasSum (fun k : ℕ => r^k*Real.cos (k*t)) ((1-phasor r t)⁻¹).re := by
-  simpa [mul_re,exp_re] using Complex.hasSum_re (exercise_5_5_2_e r t h)
+  simpa [mul_re,exp_re,← ofReal_pow] using Complex.hasSum_re (exercise_5_5_2_e r t h)
 
 -- 307:8-8 exercise SinePrefix | The displayed extra leading one is not the k=0 sine.
 theorem exercise_5_5_2_h (r t : ℝ) (n : ℕ) :
     1+∑ k ∈ Finset.range (n+1), r^k*Real.sin (k*t) = 1+(geometricPrefix (phasor r t) n).im := by
   congr 1
-  simpa [im_sum,mul_im,exp_im] using congrArg im (exercise_5_5_2_d r t n)
+  simpa [im_sum,mul_im,exp_im,← ofReal_pow] using congrArg im (exercise_5_5_2_d r t n)
 
 -- 307:9-9 exercise SineInfinite | Preserve leading one in the limit.
 theorem exercise_5_5_2_i (r t : ℝ) (h : |r| < 1) :
     Tendsto (fun n => 1+∑ k ∈ Finset.range n, r^k*Real.sin (k*t)) atTop
       (𝓝 (1+((1-phasor r t)⁻¹).im)) := by
-  simpa [mul_im,exp_im] using (Complex.hasSum_im (exercise_5_5_2_e r t h)).tendsto_sum_nat.const_add 1
+  simpa [mul_im,exp_im,← ofReal_pow] using (Complex.hasSum_im (exercise_5_5_2_e r t h)).tendsto_sum_nat.const_add 1
 
 -- 307:10-12 exercise EulerLimit | Limit, modulus, and principal argument of the complex Euler sequence.
 theorem exercise_5_5_3 (z : ℂ) :
@@ -148,8 +148,8 @@ theorem exercise_5_5_5_b (z : ℂ) :
 -- 307:30-37 exercise ScaledRationalSeries | Scaled poles at λz=±i; radius 1/|λ| or infinite for λ=0. Real denominators stay positive.
 theorem exercise_5_5_5_c (a : ℝ) (z : ℂ) :
     (1+(a:ℂ)^2*z^2 = 0 ↔ a*z = I ∨ a*z = -I) ∧
-    (|a|*‖z‖ < 1 → HasSum (fun n : ℕ => (-(a:ℂ)^2*z^2)^n) (1/(1+(a:ℂ)^2*z^2))) ∧
-    (1 ≤ |a|*‖z‖ → ¬ p288_l39 (fun n => (-(a:ℂ)^2*z^2)^n)) ∧
+    (|a| * ‖z‖ < 1 → HasSum (fun n : ℕ => (-(a:ℂ)^2*z^2)^n) (1/(1+(a:ℂ)^2*z^2))) ∧
+    (1 ≤ |a| * ‖z‖ → ¬ p288_l39 (fun n => (-(a:ℂ)^2*z^2)^n)) ∧
     (∀ x : ℝ, 0 < 1+a^2*x^2) := by
   have k := exercise_5_5_5_b (a*z)
   rw [mul_pow,norm_mul,norm_real,Real.norm_eq_abs,← neg_mul] at k
@@ -161,8 +161,8 @@ def flatComplex (z : ℂ) := if z = 0 then 0 else exp (-1/z^2)
 theorem exercise_5_5_6_a : ¬ ContinuousAt flatComplex 0 := by
   intro h
   have t : Tendsto (fun x : ℝ => (x:ℂ)*I) (𝓝[≠] 0) (𝓝 0) := by
-    simpa using ((continuous_ofReal.mul continuous_const).continuousWithinAt
-      (s := ({0} : Set ℝ)ᶜ) (x := 0) (c := I)).tendsto
+    simpa [Pi.mul_def] using ((continuous_ofReal.mul (continuous_const (y := I))).continuousWithinAt
+      (s := ({0} : Set ℝ)ᶜ) (x := 0)).tendsto
   have u := (h.tendsto.comp t).norm
   simp only [flatComplex,if_true,norm_zero,Function.comp_def] at u
   have l : (1:ℝ) ≤ 0 := ge_of_tendsto u (by
@@ -179,7 +179,7 @@ theorem exercise_5_5_6_b : Continuous (fun x : ℝ => flatComplex x) := by
     by_cases h : x = 0
     · simp [h,flatComplex,expNegInvGlue]
     simp [flatComplex,h,expNegInvGlue,not_le.mpr (sq_pos_of_ne_zero h),ofReal_exp,div_eq_mul_inv]
-  rw [e]; exact continuous_ofReal.comp (expNegInvGlue.continuous.comp (continuous_id.pow 2))
+  rw [e]; exact continuous_ofReal.comp ((expNegInvGlue.contDiff (n := 1)).continuous.comp (continuous_id.pow 2))
 
 -- 307:47-47 exercise NoComplexTaylor | The first complex derivative already fails.
 theorem exercise_5_5_6_c : ¬ DifferentiableAt ℂ flatComplex 0 :=
@@ -196,8 +196,9 @@ theorem exercise_5_5_6_e (z w : ℂ) :
     p288_l39 (p289_l47 (fun n => (n.factorial:ℂ)) w z) ↔ z = w := by
   apply p290_l48
   apply ofScalars_radius_eq_zero_of_tendsto
-  have h : (fun n : ℕ => ‖((n+1).factorial:ℂ)‖/‖(n.factorial:ℂ)‖) = fun n => (n:ℝ)+1 := by
+  have h : (fun n : ℕ => ‖((n+1).factorial:ℂ)‖/‖(n.factorial:ℂ)‖) = fun n : ℕ => (n:ℝ)+1 := by
     ext n; simp [Nat.factorial_succ,Nat.factorial_ne_zero]
+    rw [← Nat.cast_one (R := ℂ), ← Nat.cast_add, Complex.norm_natCast]; norm_num
   rw [h]; exact tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
 
 -- 307:54-60 definition RecenteredCoefficients | Binomial coefficient of the nth power after translation.
@@ -215,18 +216,18 @@ abbrev exercise_5_5_7_c := @HasFPowerSeriesOnBall.changeOrigin
 theorem exercise_5_5_8_a (z : ℂ) (h : 1 < ‖z‖) :
     ‖z+z⁻¹-2‖+‖z+z⁻¹+2‖ = 2*(‖z‖+‖z‖⁻¹) := by
   have k : z ≠ 0 := norm_pos_iff.mp (by linarith)
-  rw [show z+z⁻¹-2 = (z-1)^2/z by field_simp; ring,
-      show z+z⁻¹+2 = (z+1)^2/z by field_simp; ring,norm_div,norm_div,norm_pow,norm_pow]
+  rw [show z+z⁻¹-2 = (z-1)^2/z by field_simp <;> ring,
+      show z+z⁻¹+2 = (z+1)^2/z by field_simp <;> ring,norm_div,norm_div,norm_pow,norm_pow]
   have u : ‖z-1‖^2+‖z+1‖^2 = 2*(‖z‖^2+1) := by
     simp only [← normSq_eq_norm_sq,normSq_apply,sub_re,sub_im,add_re,add_im,one_re,one_im]; ring
-  rw [← add_div,u]; field_simp; ring
+  rw [← add_div,u]; field_simp <;> ring
 
 -- 308:15-16 exercise SquaredJoukowski | The new foci are zero and four and opposite inputs are identified.
 theorem exercise_5_5_8_b (z : ℂ) :
     (z+z⁻¹)^2 = z^2+(z^2)⁻¹+2 ∨ z = 0 := by
   by_cases h : z = 0
   · exact Or.inr h
-  left; field_simp; ring
+  left; field_simp <;> ring
 
 -- 308:17-18 exercise SquaredCenteredEllipse | Squaring a focal ellipse with foci ±a carries the focal sum to the foci 0,a².
 theorem exercise_5_5_8_c (z a : ℂ) :

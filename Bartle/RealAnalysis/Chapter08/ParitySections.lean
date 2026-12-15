@@ -75,7 +75,7 @@ theorem p259_l41 (hs : |s| = 1) (p : 0 < A) (q : |x| ≤ A) (l : 2*A < n) (h : n
   have t : A/(2*n:ℝ) < 1/4 := (div_lt_iff₀ (by positivity)).mpr (by linarith)
   have u : 0 < A/(2*n:ℝ) := by positivity
   have r : (A/(2*n:ℝ))^2 < 1/16 := by nlinarith
-  refine ⟨r,?_,mul_lt_mul_of_pos_left ((geom_sum_lt (pow_pos u 2).ne' (by linarith) _).trans ?_)
+  refine ⟨r,?_,mul_lt_mul_of_pos_left ((geomPartial_lt (pow_pos u 2) (by linarith) _).trans ?_)
     (by unfold mon; positivity)⟩
   · have B (i : ℕ) (_ : n ≤ i) : |s^i*mon (2*i) x| ≤ mon (2*i) A := by
       rw [abs_mul,abs_pow,hs,one_pow,one_mul]; exact monBound q _
@@ -87,7 +87,7 @@ theorem p259_l41 (hs : |s| = 1) (p : 0 < A) (q : |x| ≤ A) (l : 2*A < n) (h : n
       push_cast
       exact mul_le_mul (div_le_div_of_nonneg_left p.le (by positivity) (by linarith))
         (div_le_div_of_nonneg_left p.le (by positivity) (by linarith)) (by positivity) u.le
-    simpa only [show n + (m-n) = m by omega] using
+    simpa only [EvenSection,p259_l30,show n + (m-n) = m by omega] using
       geometricTail (u := fun i => s^i*mon (2*i) x) (v := fun i => mon (2*i) A)
         n (m-n) (sq_nonneg (A/(2*n:ℝ))) B step
   rw [inv_eq_one_div,div_lt_iff₀ (by linarith)]; linarith

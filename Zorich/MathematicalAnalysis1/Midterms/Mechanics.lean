@@ -12,7 +12,7 @@ theorem midterm_2_8 (x y : ℝ) :
     Tendsto (fun n : ℕ => (1+z/n)^n) atTop (𝓝 ((exp x:ℂ)*e)) ∧
     Complex.exp (y*Complex.I) = e ∧ Complex.exp z = (exp x:ℂ)*e := by
   intro z e
-  have a : Complex.exp (y*Complex.I) = e := by simp [e,Complex.exp_mul_I,mul_comm]
+  have a : Complex.exp (y*Complex.I) = e := by rw [Complex.exp_mul_I]; simp [e,mul_comm]
   have b : Complex.exp z = (exp x:ℂ)*e := by unfold z; rw [Complex.exp_add,a,← Complex.ofReal_exp]
   exact ⟨b ▸ (Chapter05.exercise_5_5_3 z).1,a,b⟩
 abbrev ComplexEulerPolarLimit := @midterm_2_8
@@ -28,7 +28,7 @@ theorem midterm_2_10 (a b x y X Y : ℝ) (h : x^2/a^2+y^2/b^2 = 1) :
     (2*(X*x/a^2+Y*y/b^2-1) = 0 ↔ X*x/a^2+Y*y/b^2 = 1) := by
   have d := hasDerivAt_id' (0:ℝ)
   refine ⟨?_,by constructor <;> intro <;> linarith⟩
-  convert (((((d.mul_const (X-x)).const_add x).pow 2).div_const (a^2)).add
+  convert! (((((d.mul_const (X-x)).const_add x).pow 2).div_const (a^2)).add
     ((((d.mul_const (Y-y)).const_add y).pow 2).div_const (b^2))) using 1
   linear_combination 2*h
 abbrev EllipseTangentLine := @midterm_2_10
@@ -51,7 +51,7 @@ theorem midterm_2_10_rays (a b x y : ℝ) (ha : b < a) (hb : 0 < b)
     nlinarith [sq_abs (c*x),mul_pos (sq_pos_of_pos hb) (sq_pos_of_pos p),
       congrArg (fun z => z*a^2) r]
   have i : 0 < u := by
-    unfold u; rw [← neg_lt_iff_pos_add,lt_div_iff₀ p]; linarith [(abs_lt.mp w).1]
+    unfold u; rw [← neg_lt_iff_pos_add,← neg_div,div_lt_iff₀ p]; linarith [(abs_lt.mp w).1]
   have j : 0 < v := sub_pos.mpr ((div_lt_iff₀ p).mpr (by linarith [(abs_lt.mp w).2]))
   have e : y^2*a^2 = b^2*(a^2-x^2) := by field_simp at h; linarith
   refine ⟨i,j,?_,?_,2*a*b^2/(u*v),by positivity,?_,?_⟩
@@ -72,8 +72,9 @@ theorem midterm_2_11_obstruction (g : ℝ) (hg : 0 < g) :
   intro H r
   have h : 0 < H := by unfold H; positivity
   have k : H^2 = 1/5 := sq_sqrt (by norm_num)
-  refine ⟨fun t => ⟨by simp [r,k]; norm_num,hasDerivAt_const _ _,?_⟩,fun ⟨_,e⟩ => h.ne' e⟩
-  simpa [r] using hasDerivAt_const t (0 : ℝ × ℝ)
+  refine ⟨fun t => ⟨by simp [r,k] <;> norm_num,hasDerivAt_const _ _,?_⟩,fun ⟨_,e⟩ => h.ne' e⟩
+  simp [r]
+  exact hasDerivAt_const t (0 : ℝ × ℝ)
 abbrev SummitRestSolution := @midterm_2_11_obstruction
 
 -- 567:29-32 No energy-conserving release from exact rest can start sliding, even on a short interval.
@@ -96,13 +97,13 @@ theorem midterm_2_11_rest (x y : ℝ → ℝ) (g T : ℝ) (hg : 0 < g) (ht : 0 �
     have z : -(1+g)*x t^2+2*x t*u ≤ 0 := by
       nlinarith [sq_nonneg v,sq_nonneg (u-x t),mul_le_mul_of_nonneg_left h hg.le]
     refine ⟨_,((((hasDerivAt_id' t).const_mul (-(1+g))).exp).mul (dx.pow 2)),?_⟩
-    convert mul_nonpos_of_nonneg_of_nonpos (exp_pos (-(1+g)*t)).le z using 1
+    convert! mul_nonpos_of_nonneg_of_nonpos (exp_pos (-(1+g)*t)).le z using 1
     norm_num; ring
   have m : AntitoneOn F (Icc 0 T) := by
     apply antitoneOn_of_deriv_nonpos (convex_Icc _ _) ((by fun_prop :
       Continuous fun t : ℝ => exp (-(1+g)*t)).continuousOn.mul (c.pow 2))
     · rw [interior_Icc]; exact fun t l => (d t l).choose_spec.1.differentiableAt.differentiableWithinAt
-    rw [interior_Icc]; intro t l; rw [(d t l).choose_spec.1.deriv]; exact (d t l).choose_spec.2
+    rw [interior_Icc]; intro t l; change deriv F t ≤ 0; rw [(d t l).choose_spec.1.deriv]; exact (d t l).choose_spec.2
   have b := m (left_mem_Icc.mpr ht) (right_mem_Icc.mpr ht) ht
   simp [F,start] at b
   have z : x T = 0 := by

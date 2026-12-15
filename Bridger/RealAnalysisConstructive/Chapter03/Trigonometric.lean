@@ -17,7 +17,7 @@ theorem p143_l03 (x : ℝ) (n : ℕ) :
     2*sin (x/2)*pref (wave sin x) n = cos (x/2)-cos (((n:ℝ)+1/2)*x) ∧
     2*sin (x/2)*pref (wave cos x) n = sin (((n:ℝ)+1/2)*x)-sin (x/2) := by
   induction n with
-  | zero => simp [show (1:ℝ)/2*x = x/2 by ring]
+  | zero => simp [div_eq_mul_inv,mul_comm]
   | succ n ih =>
     let u := ((n:ℝ)+1+1/2)*x
     let v := ((n:ℝ)+1/2)*x
@@ -25,7 +25,7 @@ theorem p143_l03 (x : ℝ) (n : ℕ) :
     have b := Real.sin_sub_sin u v
     rw [show (u+v)/2 = ((n:ℝ)+1)*x by unfold u v; ring,
         show (u-v)/2 = x/2 by unfold u v; ring] at a b
-    rw [step,step (wave cos x),Nat.cast_succ,wave sin x n,wave cos x n]
+    rw [step,step (wave cos x),Nat.cast_succ,wave,wave]
     unfold u v at a b
     constructor <;> linarith [ih.1,ih.2]
 
@@ -34,7 +34,9 @@ theorem p143_l25 (p : sin (x/2) ≠ 0) (n : ℕ) :
   have k := (p143_l03 x n).1
   rw [Real.cos_sub_cos,show (x/2+((n:ℝ)+1/2)*x)/2 = (n+1)*x/2 by ring,
     show (x/2-((n:ℝ)+1/2)*x)/2 = -(n*x/2) by ring,sin_neg] at k
-  field_simp; linarith
+  field_simp
+  rw [mul_comm x ((n:ℝ)+1),mul_comm x (n:ℝ)]
+  linarith
 
 theorem p143_l36 (p : sin (x/2) ≠ 0) :
     boundedPrefixes (wave sin x) |1/sin (x/2)| ∧
@@ -64,8 +66,8 @@ theorem exercise_3_3_15 (p : sin (x/2) ≠ 0) : Conv (fourier cos x) :=
 theorem example_3_3_39 (x : ℝ) : Conv (fourier sin x) ∧ (sin (x/2) ≠ 0 → Conv (fourier cos x)) := by
   refine ⟨?_,exercise_3_3_15⟩
   by_cases p : sin (x/2) = 0
-  · have q : sin x = 0 := by simpa [p] using sin_two_mul (x/2)
-    exact ⟨0,by simp [SumTo,Lim,pref,fourier,p143_l43 q]⟩
+  · have q : sin x = 0 := by rw [← show 2*(x/2) = x by ring, sin_two_mul,p]; ring
+    exact ⟨0,by unfold SumTo Lim pref fourier; simp [p143_l43 q]⟩
   exact theorem_3_3_38 (fun i => (posHarm i).le) harmAnti p133_l119.1 (p143_l36 p).1
 
 theorem p143_l44_counterexample : sin (π/2) ≠ 0 ∧ Absolute (fourier sin π) :=
@@ -95,7 +97,7 @@ lemma squareEscape {f : ℝ → ℝ} (h : ∀ u, |f u| ≤ 1) (t : ¬Conv (squar
   apply theorem_3_3_17_2 _ t
   filter_upwards with i
   have u : |wave f x i| ≤ 1 := h _
-  rw [squareWave,fourier,abs_mul,abs_mul,abs_of_nonneg (sq_nonneg _)]
+  rw [squareWave,fourier,abs_mul,abs_mul,abs_of_nonneg (a := (wave f x i)^2) (sq_nonneg _)]
   exact mul_le_mul_of_nonneg_left (by nlinarith [sq_abs (wave f x i),abs_nonneg (wave f x i)])
     (abs_nonneg _)
 
@@ -131,7 +133,8 @@ theorem p147_l57 : Antitone harmonicWeight ∧ Lim harmonicWeight 0 := by
     rw [div_le_div_iff₀ (by positivity) (by positivity)]; linarith
   · have v : Lim (fun n => pref harm n/(n:ℝ)) 0 := by
       simpa [pref,div_eq_mul_inv,mul_comm] using p133_l119.1.cesaro
-    simpa [harmonicWeight] using (tendsto_add_atTop_iff_nat 1).mpr v
+    unfold harmonicWeight Lim
+    simpa using (tendsto_add_atTop_iff_nat 1).mpr v
 
 theorem exercise_3_3_18 : Conv (fun n => fourier sin 1 n*pref harm (n+1)) := by
   have p : sin (1/2) ≠ 0 := by linarith [sin_gt_sub_cube (by norm_num : (0:ℝ) < 1/2)]

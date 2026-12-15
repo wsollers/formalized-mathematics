@@ -45,8 +45,8 @@ theorem G.control (h : G f a b) (l : a < b) (he : 0 < ε) :
       have q : Fine δ P := oneFine.mpr s
       have Z : ∀ᶠ Q in fineFilter x y, |S f Q-S f P| ≤ B y-B x := by
         refine ⟨δ,fun _ ht => d _ ⟨j.1.trans ht.1,ht.2.trans k.2⟩,fun Q u v => ?_⟩
-        exact abs_le.mpr (by constructor <;> linarith [step j k (w := S f Q-S f P) ⟨_,_,u,p,v,q,rfl⟩,
-          step j k (w := S f P-S f Q) ⟨_,_,p,u,q,v,rfl⟩])
+        change |S f Q-S f P| ≤ B y-B x
+        exact abs_le.mpr (by constructor <;> linarith [step j k (w := S f Q-S f P) ⟨_,_,u,p,v,q,rfl⟩, step j k (w := S f P-S f Q) ⟨_,_,p,u,q,v,rfl⟩])
       letI := fineNe w.le
       simpa [P,mul_comm] using le_of_tendsto (((asLimit.mp (h.increment j.1 w.le k.2)).sub_const (S f P)).abs) Z
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (Icc_mem_nhds
@@ -65,12 +65,11 @@ theorem theorem_10_1_11_a (l : a < b) (h : G f a b) : ContinuousOn (GI f a) (Icc
   intro t i; apply Metric.tendsto_nhds.mpr; intro e he
   obtain ⟨B,⟨m,H⟩,w⟩ := h.control l (half_pos he)
   have T : Tendsto (fun x => |(x-t)*f t|) (𝓝[Icc a b] t) (𝓝 0) := by
-    simpa using (((continuousWithinAt_id (s := Icc a b) (x := t)).sub_const t).mul_const (f t)).abs.tendsto
+    simpa using (((continuousWithinAt_id (s := Icc a b) (x := t)).sub_const t).mul_const (f t)).abs
   filter_upwards [self_mem_nhdsWithin,H t i,T.eventually (gt_mem_nhds (half_pos he))] with x j k z
   have r (y) (hy : y ∈ Icc a b) := And.intro (m (left_mem_Icc.mpr l.le) hy hy.1)
     (m hy (right_mem_Icc.mpr l.le) hy.2)
-  rw [Real.dist_eq]; exact abs_lt.mpr (by constructor <;>
-    linarith [abs_le.mp k,abs_lt.mp z,abs_le.mpr (show -(B b-B a) ≤ B x-B t ∧ B x-B t ≤ B b-B a by
+  rw [Real.dist_eq]; exact abs_lt.mpr (by constructor <;> linarith [abs_le.mp k,abs_lt.mp z,abs_le.mpr (show -(B b-B a) ≤ B x-B t ∧ B x-B t ≤ B b-B a by
       constructor <;> linarith [r x j,r t i])])
 
 theorem theorem_10_1_11_c (h : G f a b) (i : t ∈ Icc a b) (C : ContinuousWithinAt f (Icc a b) t) :
@@ -84,11 +83,9 @@ theorem theorem_10_1_11_c (h : G f a b) (i : t ∈ Icc a b) (C : ContinuousWithi
     have A := h.increment m n o
     have V (y) (hy : y ∈ Icc u v) := abs_lt.mp (show |f y-f t| < e by
       simpa [Real.dist_eq] using H (Icc_subset_Icc m o hy) (Metric.mem_ball.mp (s hy)))
-    exact abs_le.mpr (by constructor <;> linarith [theorem_10_1_5_c n (constG (f t-e) u v) A
-      (fun y hy => by linarith [V y hy]),theorem_10_1_5_c n A (constG (f t+e) u v)
-      (fun y hy => by linarith [V y hy])])
+    exact abs_le.mpr (by constructor <;> linarith [theorem_10_1_5_c n (constG (f t-e) u v) A (fun y hy => by linarith [V y hy]),theorem_10_1_5_c n A (constG (f t+e) u v) (fun y hy => by linarith [V y hy])])
   simp only [smul_eq_mul,Real.norm_eq_abs]
-  have z := Metric.mem_ball_self p
+  have z : t ∈ Metric.ball t r := Metric.mem_ball_self p
   rcases le_total t x with w|w
   · rw [abs_of_nonneg (sub_nonneg.mpr w)]
     exact seg i.1 w j.2 ((convex_ball t r).ordConnected.out z k)
@@ -102,7 +99,7 @@ theorem sumControls {B : ℕ → ℝ → ℝ} (l : a ≤ b) (m : ∀ n, Monotone
   have S (x) (i : x ∈ Icc a b) : Summable fun n => B n x-B n a := s.of_nonneg_of_le
     (fun n => sub_nonneg.mpr (m n (left_mem_Icc.mpr l) i i.1))
     (fun n => sub_le_sub (m n i (right_mem_Icc.mpr l) i.2) le_rfl)
-  let A x := ∑' n, B n x-B n a
+  let A x := ∑' n, (B n x-B n a)
   exact ⟨A,fun x i y j w => (S x i).tsum_le_tsum (fun n => sub_le_sub (m n i j w) le_rfl) (S y j),
     fun x i y j => by simpa [A] using (S y j).hasSum.sub (S x i).hasSum⟩
 
@@ -128,13 +125,14 @@ theorem theorem_10_1_11_b (l : a < b) (h : G f a b) :
       rw [Finset.sum_sub_distrib] at z; unfold T; linarith
     have D : HasDerivWithinAt T (∑ k ∈ Finset.range n, d k) (Icc a b) t :=
       HasDerivWithinAt.fun_sum (fun k _ => (j k ht).hasDerivWithinAt)
-    exact sub_nonneg.mp (by rw [← ((i ht).hasDerivWithinAt.sub D).derivWithin (uniqueDiffOn_Icc l t ht)];
-      exact r.derivWithin_nonneg)
+    apply sub_nonneg.mp
+    rw [← ((i ht).hasDerivWithinAt.sub D).derivWithin (uniqueDiffOn_Icc l t ht)]
+    exact r.derivWithin_nonneg
   apply HasDerivWithinAt.of_isLittleO; apply Asymptotics.IsLittleO.of_bound; intro e he
   obtain ⟨n,hn⟩ := (lim.tendsto_atTop_zero.eventually (gt_mem_nhds (half_pos he))).exists
   filter_upwards [(H n).2 t ht,(j n ht).hasDerivWithinAt.isLittleO.bound (half_pos he)] with x hx k
   simp only [smul_eq_mul,Real.norm_eq_abs] at k ⊢
-  have U : |(x-t)*d n| ≤ |x-t|*(e/2) := by rw [abs_mul,abs_of_nonneg (pos n)]; gcongr
+  have U : |(x-t)*d n| ≤ |x-t| * (e/2) := by rw [abs_mul,abs_of_nonneg (pos n)]; gcongr
   have V := abs_sub_le (B n x-B n t) ((x-t)*d n) 0
   simp only [sub_zero] at V; unfold d at *; linarith
 

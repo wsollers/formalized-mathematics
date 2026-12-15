@@ -49,7 +49,7 @@ theorem p592_l11_obstruction :
   have cv : StrictConvexOn ℝ univ F :=
     (by decide : Even (2:ℕ)).strictConvexOn_pow (by decide)
   refine ⟨by unfold F; fun_prop,cv.subset (subset_univ _) (convex_Ioi _),
-    ⟨0,0,?_⟩,⟨0,?_⟩,lt_irrefl _⟩
+    ⟨0,0,?_⟩,⟨0,?_⟩,by simp [S]⟩
   · rintro _ ⟨x,_,rfl⟩
     simpa [F] using sq_nonneg x
   · rintro _ ⟨p,hp,rfl⟩
@@ -112,11 +112,11 @@ theorem p592_l17_bridge (hI : I.Nonempty) (f : ℝ → ℝ) :
     constructor
     · intro h
       rintro _ ⟨x,hx,rfl⟩
-      simpa [profile,hx,← EReal.coe_sub] using h x
+      simpa only [profile,if_pos hx,← EReal.coe_sub,EReal.coe_le_coe_iff] using h x
     · intro h x
       by_cases hx : x ∈ I
       · have k : p*x-f x ≤ c := h (mem_image_of_mem _ hx)
-        simpa [profile,hx,← EReal.coe_sub] using k
+        simpa only [profile,if_pos hx,← EReal.coe_sub,EReal.coe_le_coe_iff] using k
       · simp [profile,hx]
   by_cases hp : p ∈ (YoungDual I f).1
   · rw [show profile (YoungDual I f).1 (YoungDual I f).2 p =

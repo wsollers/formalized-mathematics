@@ -19,7 +19,7 @@ def mix (n : ℕ) (x : ℝ) := (x^2+((n:ℝ)+1))/((n:ℝ)+1)^2
 theorem exercise_7_1_12 :
     US (fun n x => mix n x*(-1)^n) (Icc 0 1) ∧
     ∀ x ∈ Icc (0:ℝ) 1, ¬Absolute (fun n => mix n x*(-1)^n) := by
-  have E (n x) : mix n x = x^2*(harm n)^2+harm n := by unfold mix harm; field_simp; ring
+  have E (n x) : mix n x = x^2*(harm n)^2+harm n := by unfold mix harm; field_simp <;> ring
   have p (n) : 0 < harm n := by unfold harm; positivity
   constructor
   · apply alternatingU
@@ -92,7 +92,7 @@ theorem p248_l85 (i : x ∈ Ioc (-1:ℝ) 1) : Conv (fun n => logWeight n x*(-1)^
   rcases le_total 0 x with p|p
   · obtain ⟨f,t⟩ := exercise_7_1_14
     exact ⟨_,point t x ⟨p,i.2⟩⟩
-  have q := abs_lt.mpr ⟨i.1,by linarith : x < 1⟩
+  have q := abs_lt.mpr ⟨i.1,(by linarith : x < 1)⟩
   apply theorem_3_3_17_1 _ (show Conv (fun n => |x|^n) from
     ⟨_,ofSum (hasSum_geometric_of_lt_one (abs_nonneg _) q)⟩)
   refine Eventually.of_forall fun n => ?_
@@ -143,18 +143,21 @@ theorem exercise_7_1_15_b : PW p249_l03 pole (Ico (-1) 1) := by
       intro n; rcases Nat.even_or_odd n with ⟨k,rfl⟩|⟨k,rfl⟩
       · rw [← two_mul,(p249_l22_corrected k).2,harm]; push_cast; field_simp; linarith
       rw [(p249_l22_corrected k).1,harm]; simp; positivity
-    simpa [pole] using h.add_const (1/2)
+    have t := h.add_const (1/2:ℝ)
+    norm_num only [sub_add_cancel,zero_add] at t
+    rw [show pole (-1) = 1/2 by norm_num [pole]]
+    exact t
   simpa [p249_l03,div_eq_mul_inv,mul_comm] using
     (tendsto_add_atTop_iff_nat 1).mpr (example_7_1_5 x ⟨p,i.2⟩).cesaro
 
 theorem exercise_7_1_15_c : ¬U p249_l03 pole (Ico (-1) 1) := by
-  apply noPole _ (fun x i => ⟨by linarith [i.1],i.2⟩)
+  apply noPole _ (show Ioo (0:ℝ) 1 ⊆ Ico (-1) 1 from fun x i => ⟨by linarith [i.1],i.2⟩)
   refine fun n => ⟨n+1,fun x i => ?_⟩
   rw [p249_l03,div_le_iff₀ (by positivity)]
   calc
     _ ≤ ∑ _j ∈ Finset.range (n+1), (n+1:ℝ) := Finset.sum_le_sum fun j l =>
       (geoBound _ i).trans (by gcongr; exact Nat.le_of_lt_succ (Finset.mem_range.mp l))
-    _ = _ := by simp
+    _ = _ := by simp <;> ring
 
 abbrev MixedAlternation := @exercise_7_1_12
 abbrev InnerFactorialLimit := @exercise_7_1_13_inner

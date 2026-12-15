@@ -8,10 +8,10 @@ variable {a b c x : ℝ} {f : ℝ → ℝ}
 theorem noTurn (h : StrictMonoOn f (Icc a b)) (u : x ∈ Ioo a b) : ¬ IsLocalExtr f x := by
   have p : ∀ᶠ y in 𝓝 x, y ∈ Ioo a b := Ioo_mem_nhds u.1 u.2
   rintro (m|m)
-  · obtain ⟨y,hy,v,e⟩ := ((self_mem_nhdsWithin : ∀ᶠ y in 𝓝[<] x, y < x).and
+  · obtain ⟨y,hy,v,e⟩ := (Filter.Eventually.and (self_mem_nhdsWithin : ∀ᶠ y in 𝓝[<] x, y < x)
       ((p.and m).filter_mono nhdsWithin_le_nhds)).exists
     exact (h (Ioo_subset_Icc_self v) (Ioo_subset_Icc_self u) hy).not_ge e
-  obtain ⟨y,hy,v,e⟩ := ((self_mem_nhdsWithin : ∀ᶠ y in 𝓝[>] x, x < y).and
+  obtain ⟨y,hy,v,e⟩ := (Filter.Eventually.and (self_mem_nhdsWithin : ∀ᶠ y in 𝓝[>] x, x < y)
     ((p.and m).filter_mono nhdsWithin_le_nhds)).exists
   exact (h (Ioo_subset_Icc_self u) (Ioo_subset_Icc_self v) hy).not_ge e
 
@@ -104,7 +104,7 @@ theorem exercise_6_2_3_c :
   have H (x : ℝ) (p : -2 < x) (q : x < 3) : deriv g x = 3*x^2-12 := by
     apply HasDerivAt.deriv
     have t : HasDerivAt (fun y => y^3-12*y) (3*x^2-12) x := by
-      simpa using (p174_l11 x).sub ((hasDerivAt_id' x).const_mul 12)
+      simpa [Pi.sub_def] using (p174_l11 x).sub ((hasDerivAt_id' x).const_mul 12)
     apply t.congr_of_eventuallyEq
     filter_upwards [Ioo_mem_nhds p q] with y hy
     unfold g; rw [abs_of_neg (by nlinarith [hy.1,hy.2] : y^2-12 < 0)]; ring
@@ -127,7 +127,7 @@ theorem exercise_6_2_3_d :
   have e : g = F ∘ u := by
     funext x; change x*u x = u x^4+8*u x; nlinarith [congrArg (· * u x) (P x)]
   have H (x : ℝ) : deriv F x = 4*x^3+8 := by
-    simpa [F] using ((hasDerivAt_pow 4 x).add ((hasDerivAt_id' x).const_mul 8)).deriv
+    simpa [F,Pi.add_def] using ((hasDerivAt_pow 4 x).add ((hasDerivAt_id' x).const_mul 8)).deriv
   have L : StrictAntiOn F (Iic (u 6)) := by
     apply strictAntiOn_of_deriv_neg (convex_Iic _) (by unfold F; fun_prop)
     rw [interior_Iic]; intro x h; rw [H]; linarith [P 6,o.strictMono_pow (show x < u 6 from h)]

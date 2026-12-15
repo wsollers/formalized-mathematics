@@ -32,7 +32,7 @@ theorem example_7_1_17 :
   · have t := proposition_7_1_16 d h c (constantUC 0 _) (fun _ _ _ => rfl) (fun _ _ => rfl)
     simpa [endSpike] using tendsto_nhds_unique (point t 1 (by simp)) (l 1 (by simp))
   obtain ⟨s,r,w⟩ := proposition_4_2_8_12 d 1 (by simp)
-  have z := ((p156_l04.mp k).continuousOn (show (1:ℝ) ∈ Icc 0 1 by simp)).tendsto.comp
+  have z := ((p156_l04.mp k).continuousOn 1 (show (1:ℝ) ∈ Icc 0 1 by simp)).tendsto.comp
     (tendsto_nhdsWithin_iff.mpr ⟨w,Eventually.of_forall fun n => d.1 (r n)⟩)
   have t := tendsto_nhds_unique z (tendsto_const_nhds (x := (0:ℝ)) |>.congr
     fun n => (show 0 = endSpike (s n) by simp [endSpike,(r n).2.ne]))
@@ -53,9 +53,9 @@ def layer (n : ℕ) (x : ℝ) := clipSin (n*x)
 lemma paste {f g : ℝ → ℝ} (p : f a = g a) (l : HasDerivAt f b a) (r : HasDerivAt g b a) :
     HasDerivAt (fun x => if x < a then f x else g x) b a := by
   rw [← hasDerivWithinAt_univ,← Iic_union_Ici (a := a)]
-  exact (l.hasDerivWithinAt.congr (fun y i => by rcases i.lt_or_eq with t|rfl <;> simp [*,p])
+  exact (l.hasDerivWithinAt.congr (fun y i => by rcases (mem_Iic.mp i).lt_or_eq with t|rfl <;> simp [*,p])
     (by simp [p])).union (r.hasDerivWithinAt.congr
-      (fun y i => by simp [not_lt.mpr i]) (by simp))
+      (fun y i => by simp [not_lt.mpr (mem_Ici.mp i)]) (by simp))
 
 theorem example_7_1_18_smooth (n : ℕ) : Differentiable ℝ (layer n) := by
   let g := fun x : ℝ => sin (x*(π/2))
@@ -72,12 +72,18 @@ theorem example_7_1_18_smooth (n : ℕ) : Differentiable ℝ (layer n) := by
       ((lt_mem_nhds i).mono fun _ h => if_neg (not_lt.mpr h.le))
   have C : Differentiable ℝ clipSin := by
     have e : clipSin = fun x => if x < -1 then -1 else f x := by
-      ext x; unfold clipSin f g; split <;> simp; rcases lt_trichotomy x 1 with i|rfl|i <;> simp [*]
+      ext x; unfold clipSin f g
+      by_cases h : x < -1
+      · simp [h]
+      rcases lt_trichotomy x 1 with i|rfl|i
+      · simp [h,i,i.le]
+      · simp
+      · simp [h,not_lt.mpr i.le,not_le.mpr i]
     rw [e]; intro x
     rcases lt_trichotomy x (-1) with i|rfl|i
     · exact (differentiableAt_const (-1:ℝ)).congr_of_eventuallyEq
         ((gt_mem_nhds i).mono fun _ h => if_pos h)
-    · apply DifferentiableAt.of_hasDerivAt
+    · apply HasDerivAt.differentiableAt (f' := 0)
       exact paste (f := fun _ => -1) (g := f) (by norm_num [f,g,sin_neg])
         (hasDerivAt_const _ _) ((show HasDerivAt g 0 (-1) by simpa [g] using G (-1)).congr_of_eventuallyEq
           ((gt_mem_nhds (by norm_num : (-1:ℝ)<1)).mono fun _ h => if_pos h))
@@ -90,12 +96,12 @@ theorem example_7_1_18_counterexample : (0:ℝ) < 1 ∧ ∀ n, layer n 0 ≠ -1 
 def signCut (x : ℝ) : ℝ := if x < 0 then -1 else if 0 < x then 1 else 0
 
 theorem example_7_1_18_corrected :
-    (∀ n x, (1:ℝ) < n*|x| → layer n x = signCut x) ∧ PW layer signCut univ ∧
+    (∀ (n : ℕ) (x : ℝ), (1:ℝ) < n*|x| → layer n x = signCut x) ∧ PW layer signCut univ ∧
     ¬ContinuousAt signCut 0 := by
   have t (n : ℕ) (x : ℝ) (p : 1 < n*|x|) : layer n x = signCut x := by
     rcases lt_trichotomy x 0 with i|rfl|i
     · rw [abs_of_neg i] at p; simp [signCut,layer,clipSin,i,show n*x < -1 by linarith]
-    · simp at p
+    · norm_num at p
     rw [abs_of_pos i] at p
     simp [signCut,layer,clipSin,not_lt.mpr i.le,i,show ¬n*x < -1 by linarith,not_le.mpr p]
   refine ⟨t,fun x _ => tendsto_const_nhds.congr' ?_,fun h => ?_⟩
@@ -115,12 +121,12 @@ def tooth (n : ℕ) (x : ℝ) := x^2/(x^2+(n*x-1)^2)
 lemma escaping {c x : ℝ} (p : 0 < x) :
     Tendsto (fun n : ℕ => c+((n:ℝ)*x-1)^2) atTop atTop :=
   tendsto_atTop_add_const_left _ c (tendsto_pow_atTop (by decide : 2 ≠ 0) |>.comp
-    (((tendsto_natCast_atTop_atTop.atTop_mul_const p).atTop_add_const_right (-1))))
+    (tendsto_atTop_add_const_right _ (-1) (tendsto_natCast_atTop_atTop.atTop_mul_const p)))
 
 theorem exercise_7_1_3_hint : PW bell (fun x => if x = 0 then 1/2 else 0) (Icc 0 1) := by
   intro x i
   rcases i.1.eq_or_lt with z|p
-  · subst x; norm_num [bell,Lim]; exact tendsto_const_nhds
+  · subst x; norm_num [bell,Lim]
   simp only [if_neg p.ne']; exact tendsto_const_nhds.div_atTop (escaping p)
 
 theorem exercise_7_1_3 :
@@ -149,7 +155,9 @@ theorem exercise_7_1_5_a : PW tooth (fun _ => 0) (Icc 0 1) ∧
   have a := t (N+1) (by omega) (harm N) ⟨by unfold harm; positivity,
     (div_le_one (by positivity)).mpr (by simp)⟩
   have p : 0 < (N:ℝ)+1 := by positivity
-  norm_num [tooth,harm,mul_one_div,div_self p.ne',div_self (by positivity : (1/((N:ℝ)+1))^2 ≠ 0)] at a
+  norm_num [tooth,harm,mul_one_div,mul_inv_cancel₀ p.ne',div_self p.ne',div_self (by positivity : (1/((N:ℝ)+1))^2 ≠ 0)] at a
+  rw [inv_mul_cancel₀ (pow_ne_zero _ p.ne')] at a
+  norm_num at a
 
 def peak (n k : ℕ) := (n:ℝ)/(n+k:ℝ)
 def hump (n k : ℕ) (x : ℝ) := x^n*(1-x)^k
@@ -160,7 +168,8 @@ theorem exercise_7_1_5_hint (n k : ℕ) (p : 0 < n) (q : 0 < k) :
     (div_le_one (by positivity)).mpr (by simp)⟩
   have d (x : ℝ) : HasDerivAt (hump n k)
       (x^(n-1)*(1-x)^(k-1)*(n-(n+k:ℝ)*x)) x := by
-    convert (((hasDerivAt_id' x).pow n).mul (((hasDerivAt_id' x).const_sub 1).pow k)) using 1
+    apply (((hasDerivAt_id' x).pow n).mul (((hasDerivAt_id' x).const_sub 1).pow k)).congr_deriv
+    simp only [Pi.pow_apply]
     rw [show x^n = x^(n-1)*x by rw [← pow_succ,Nat.sub_add_cancel p],
       show (1-x)^k = (1-x)^(k-1)*(1-x) by rw [← pow_succ,Nat.sub_add_cancel q]]; ring
   refine ⟨i,fun x j => ?_⟩
@@ -172,16 +181,16 @@ theorem exercise_7_1_5_hint (n k : ℕ) (p : 0 < n) (q : 0 < k) :
     have A := j.1.trans r.1.le; have B := sub_nonneg.mpr (r.2.le.trans i.2)
     have D := sub_nonneg.mpr (show (n+k:ℝ)*y ≤ n by
       rw [mul_comm]; exact (le_div_iff₀ (by positivity)).mp r.2.le)
-    exact sub_nonneg.mp ((div_nonneg_iff_of_pos_right (sub_pos.mpr (r.1.trans r.2))).mp
-      (by rw [← t]; positivity))
+    apply sub_nonneg.mp
+    simpa only [zero_mul] using (le_div_iff₀ (sub_pos.mpr (r.1.trans r.2))).mp (show 0 ≤ _ by rw [← t]; positivity)
   rcases l.eq_or_lt with z|z
   · rw [z]
   obtain ⟨y,r,t⟩ := exists_hasDerivAt_eq_slope (hump n k) _ z C.continuousOn (fun y _ => d y)
   have A := i.1.trans r.1.le; have B := sub_nonneg.mpr (r.2.le.trans j.2)
   have D := sub_nonpos.mpr (show (n:ℝ) ≤ (n+k:ℝ)*y by
     rw [mul_comm]; exact (div_le_iff₀ (by positivity)).mp r.1.le)
-  exact sub_nonpos.mp ((div_nonpos_iff_of_pos_right (sub_pos.mpr z)).mp
-    (by rw [← t]; exact mul_nonpos_of_nonneg_of_nonpos (by positivity) D))
+  apply sub_nonpos.mp
+  simpa only [zero_mul] using (div_le_iff₀ (sub_pos.mpr z)).mp (show _ ≤ 0 by rw [← t]; exact mul_nonpos_of_nonneg_of_nonpos (by positivity) D)
 
 lemma humpBound (n k : ℕ) (p : 0 < n) (q : 0 < k) (i : x ∈ Icc (0:ℝ) 1) :
     |hump n k x| ≤ ((k:ℝ)/n)^k := by
@@ -229,7 +238,7 @@ theorem exercise_7_1_5_c :
 theorem exercise_7_1_5_d :
     U (fun n x => (n:ℝ)^3*hump n 4 x) (fun _ => 0) (Icc 0 1) := by
   apply envelope (show Lim (fun n => 256*(1/(n:ℝ))) 0 by
-    simpa using tendsto_one_div_atTop_nhds_zero_nat.const_mul 256)
+    simpa using (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 256)
   filter_upwards [eventually_gt_atTop 0] with n p x i
   rw [sub_zero,abs_mul,abs_of_nonneg (by positivity : 0 ≤ (n:ℝ)^3)]
   apply (mul_le_mul_of_nonneg_left (humpBound n 4 p (by decide) i) (by positivity : 0 ≤ (n:ℝ)^3)).trans
@@ -253,15 +262,15 @@ theorem exercise_7_1_5_f :
   have t : PW v g (Icc 0 1) := by
     intro x i
     rcases i.2.eq_or_lt with z|p
-    · subst x; norm_num [v,g,Lim]; exact tendsto_const_nhds
-    simpa [g,p.ne] using tendsto_const_nhds.div
-      ((example_7_1_3.1 x ⟨i.1,p⟩).const_add 1) (by norm_num : (1:ℝ)+0 ≠ 0) (a := (1:ℝ))
+    · subst x; norm_num [v,g,Lim]
+    change Tendsto (fun n => 1/(1+x^n)) atTop (𝓝 (g x))
+    simp only [g,if_neg p.ne,one_div]
+    simpa using ((example_7_1_3.1 x ⟨i.1,p⟩).const_add 1).inv₀ (by norm_num : (1:ℝ)+0 ≠ 0)
   refine ⟨t,fun h => example_7_1_17.2.2.2 ?_⟩
   have q := theorem_7_1_13 h fun n => compactUC
     (continuousOn_const.div (by fun_prop) fun x i => by have := i.1; positivity)
-  apply replaceUC (p156_l04.mpr (uniformContinuousOn_const.sub
-    ((p156_l04.mp q).const_mul (2:ℝ))) : UC (fun x => 2-2*g x) (Icc 0 1))
-  intro x _; unfold endSpike g; split <;> norm_num
+  apply replaceUC (exercise_4_1_2_difference (constantUC 2 _) (proposition_4_1_11_2 q 2))
+  intro x _; by_cases h : x = 1 <;> norm_num [endSpike,g,h]
 
 def ripple (n : ℕ) (x : ℝ) := cos x ^ n * (1-cos x ^ n)
 
@@ -269,6 +278,7 @@ theorem exercise_7_1_6_hint (n : ℕ) (p : 0 < n) :
     ∃ x ∈ Icc (0:ℝ) (π/2), ripple n x = 1/4 ∧ ∀ y, ripple n y ≤ 1/4 := by
   obtain ⟨x,i,t⟩ := intermediate_value_Icc' (a := 0) (b := π/2) (f := fun x => cos x^n)
     (by positivity) (by fun_prop) (show (1:ℝ)/2 ∈ Icc _ _ by norm_num [p.ne'])
+  dsimp only at t
   exact ⟨x,i,by unfold ripple; rw [t]; norm_num,fun y => by
     unfold ripple; nlinarith [sq_nonneg (cos y^n-1/2)]⟩
 
@@ -279,7 +289,7 @@ theorem exercise_7_1_6 : PW ripple (fun _ => 0) (Icc 0 (π/2)) ∧
     rcases i.1.eq_or_lt with z|p
     · subst x; simp [ripple,Lim]
     have l := tendsto_pow_atTop_nhds_zero_of_lt_one
-      (cos_nonneg_of_mem_Icc ⟨by linarith,i.2⟩)
+      (cos_nonneg_of_mem_Icc ⟨by linarith [pi_pos],i.2⟩)
       ((cos_lt_cos_of_nonneg_of_le_pi_div_two le_rfl i.2 p).trans_eq cos_zero)
     simpa [ripple] using l.mul (l.const_sub 1)
   intro h

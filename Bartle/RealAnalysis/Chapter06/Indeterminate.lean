@@ -28,9 +28,9 @@ theorem example_6_3_4_a : RightZero (fun x => sin x/√x) 0 ∧
     apply t.congr'
     filter_upwards [self_mem_nhdsWithin] with x (p : 0 < x)
     field_simp; rw [sq_sqrt p.le]
-  have e := p177_l35 (show (0:ℝ) ∈ Ici 0 from le_rfl) (uniqueDiffWithinAt_Ici 0)
-    (show MapsTo (fun x : ℝ => x^2) (Ici 0) (Ici 0) from fun _ _ => sq_nonneg _)
-    (g := sqrt) (fun {_} h => sqrt_sq h) (flatMonomial (by decide : 1 < 2)).hasDerivWithinAt
+  have e := p177_l35 (show (0:ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl) (uniqueDiffWithinAt_Ici 0)
+    (show MapsTo (fun x : ℝ => x^2) (Ici 0) (Ici 0) from fun _ _ => mem_Ici.mpr (sq_nonneg _))
+    (g := sqrt) (fun {_} h => sqrt_sq (mem_Ici.mp h)) (flatMonomial (by decide : 1 < 2)).hasDerivWithinAt
   simpa using e
 
 theorem quadraticLimit {f D : ℝ → ℝ} (h : ∀ x, HasDerivAt f (D x) x) (z : f 0 = 0)
@@ -40,8 +40,8 @@ theorem quadraticLimit {f D : ℝ → ℝ} (h : ∀ x, HasDerivAt f (D x) x) (z 
   rw [mul_one] at u
   exact p190_l50 (D := D) (E := fun t => 2*t)
     (eventually_mem_nhdsWithin.mono fun x hx => ⟨h x,p170_l55 x,mul_ne_zero two_ne_zero hx⟩)
-    (by simpa [z] using (h 0).continuousAt.continuousWithinAt (s := ({0}:Set ℝ)ᶜ))
-    (by simpa using (p170_l55 0).continuousAt.continuousWithinAt (s := ({0}:Set ℝ)ᶜ)) u
+    (by simpa [z] using (h 0).continuousAt.tendsto.mono_left (show 𝓝[≠] (0:ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds))
+    (by simpa using (p170_l55 0).continuousAt.tendsto.mono_left (show 𝓝[≠] (0:ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds)) u
 
 theorem example_6_3_4_b : AtZero (fun x => (1-cos x)/x^2) (1/2) :=
   quadraticLimit (D := sin) (fun x => by simpa using (Real.hasDerivAt_cos x).const_sub 1)
@@ -86,7 +86,7 @@ theorem p193_l10_counterexample :
   have U : Tendsto g (𝓝[>] 0) atTop := tendsto_inv_nhdsGT_zero
   refine ⟨fun x h => ⟨?_,hasDerivAt_inv h.ne',K x h⟩,U,?_,fun c p =>
     ⟨3*c/4,⟨by positivity,by linarith⟩,?_⟩⟩
-  · simpa [D,g,E] using (hasDerivAt_inv h.ne').pow 2
+  · simpa [D,g,E,Pi.pow_def] using (hasDerivAt_inv h.ne').pow 2
   · apply (U.const_mul_atTop (by norm_num : (0:ℝ) < 2)).congr'
     filter_upwards [self_mem_nhdsWithin] with x hx
     exact (mul_div_cancel_right₀ _ (K x hx)).symm
@@ -116,28 +116,27 @@ theorem example_6_3_6_c : RightZero (fun x => log (sin x)/log x) 1 := by
   have C : RightZero cos 1 := by
     simpa using (continuous_cos.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi 0))
   have U := C.div (sineRatio.mono_left rightDeleted) one_ne_zero
-  simpa [div_div_eq_mul_div,div_inv_eq_mul,div_mul_eq_mul_div] using U
+  simpa [Pi.div_def,div_div_eq_mul_div,div_inv_eq_mul,div_mul_eq_mul_div] using U
 
 theorem reciprocalDifference {f D : ℝ → ℝ} (p : ∀ᶠ x in 𝓝[>] (0:ℝ), f x ≠ 0)
     (h : ∀ x, HasDerivAt f (D x) x) (z : f 0 = 0) (u : D 0 = 1) (v : HasDerivAt D 0 0) :
     RightZero (fun x => 1/x-1/f x) 0 := by
   have r : AtZero (fun x => (f x-x)/x^2) 0 := by
-    have w := quotientPoint (sub_eq_zero.mpr u) (show 2*(0:ℝ) = 0 by ring)
+    have w := quotientPoint (f := fun x => D x-1) (g := fun x : ℝ => 2*x) (sub_eq_zero.mpr u) (show 2*(0:ℝ) = 0 by ring)
       (v.sub_const 1) ((hasDerivAt_id' (0:ℝ)).const_mul 2) (by norm_num)
     simp only [zero_div] at w
     exact p190_l50 (D := fun x => D x-1) (E := fun x => 2*x)
       (eventually_mem_nhdsWithin.mono fun x hx => ⟨(h x).sub (hasDerivAt_id' x),p170_l55 x,
         mul_ne_zero two_ne_zero hx⟩)
-      (by simpa [z] using ((h 0).sub (hasDerivAt_id' 0)).continuousAt.continuousWithinAt
-        (s := ({0}:Set ℝ)ᶜ))
-      (by simpa using (p170_l55 0).continuousAt.continuousWithinAt (s := ({0}:Set ℝ)ᶜ)) w
+      (by simpa [z,Pi.sub_def] using ((h 0).sub (hasDerivAt_id' 0)).continuousAt.tendsto.mono_left (show 𝓝[≠] (0:ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds))
+      (by simpa using (p170_l55 0).continuousAt.tendsto.mono_left (show 𝓝[≠] (0:ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds)) w
   have H := quotientPoint z (show id (0:ℝ) = 0 from rfl) (h 0) (hasDerivAt_id 0) one_ne_zero
   rw [u,div_one] at H
   have T := (r.div H one_ne_zero).mono_left rightDeleted
   rw [zero_div] at T
   apply T.congr'
   filter_upwards [p,self_mem_nhdsWithin] with x hx (k : 0 < x)
-  simp only [id]; field_simp; ring
+  simp only [Pi.div_apply,id]; field_simp
 
 theorem example_6_3_7_a : RightZero (fun x => 1/x-1/sin x) 0 :=
   reciprocalDifference (rightSin.mono fun _ p => p.ne') Real.hasDerivAt_sin sin_zero cos_zero
@@ -149,16 +148,15 @@ theorem example_6_3_7_b : RightZero (fun x => x*log x) 0 := by
 theorem positivePower {F : Filter ℝ} {u v : ℝ → ℝ} {a : ℝ}
     (h : ∀ᶠ x in F, 0 < u x) (t : Tendsto (fun x => v x*log (u x)) F (𝓝 a)) :
     Tendsto (fun x => u x ^ v x) F (𝓝 (exp a)) :=
-  t.exp.congr' (h.mono fun x hx => by rw [rpow_def_of_pos hx,mul_comm])
+  ((continuous_exp.tendsto a).comp t).congr' (h.mono fun x hx => by simp [Function.comp_def,rpow_def_of_pos hx,mul_comm])
 
-theorem example_6_3_7_c : RightZero (fun x => x^x) 1 := by
-  simpa using positivePower (u := id) (v := id) self_mem_nhdsWithin example_6_3_7_b
+theorem example_6_3_7_c : RightZero (fun x : ℝ => x^x) 1 := by
+  simpa [RightZero] using positivePower (F := 𝓝[>] (0:ℝ)) (u := id) (v := id) self_mem_nhdsWithin example_6_3_7_b
 
 theorem largeBase {k : ℝ} (p : 0 < k) : RightZero (fun x => (1+k/x)^x) 1 := by
   have C : ContinuousAt (fun x => x * log (x+k)) 0 := by fun_prop (disch := positivity)
-  have t : RightZero (fun x => x * log (x+k)) 0 := by simpa using C.continuousWithinAt (s := Ioi 0)
-  rw [← exp_zero]
-  apply positivePower
+  have t : RightZero (fun x => x * log (x+k)) 0 := by simpa [RightZero] using C.tendsto.mono_left (show 𝓝[>] (0:ℝ) ≤ 𝓝 0 from nhdsWithin_le_nhds)
+  apply (show exp 0 = 1 from exp_zero) ▸ positivePower
   · filter_upwards [self_mem_nhdsWithin] with x (h : 0 < x); positivity
   have U := t.sub example_6_3_7_b
   rw [sub_zero] at U

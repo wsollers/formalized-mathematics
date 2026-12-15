@@ -29,7 +29,7 @@ theorem p309_l30 {e : ℝ → ℝ} {u v : ℝ} (hm : HasDerivAt M u t) (hv : Has
   apply tendsto_nhds_unique l
   apply q.congr'
   filter_upwards [k] with x hx
-  simp only [slope_def_field,← mul_div_assoc,hx]
+  simpa only [Pi.mul_apply,slope_def_field,mul_div_assoc] using congrArg (fun z => z/(x-t)) hx.symm
 
 -- 309:44-310:7 claim IntegratedMassLaw | (5.137–139) Positive differentiable mass on [0,t]; no division by its derivative.
 theorem p309_l44 (ht : 0 ≤ t)
@@ -38,7 +38,7 @@ theorem p309_l44 (ht : 0 ≤ t)
   have e := constantOnSegment (fun x => V x+ω*log (M x)) (a := 0) (b := t) (by
     intro x hx
     obtain ⟨p,u,v,l,r,k⟩ := h x hx
-    convert r.add ((l.log p.ne').const_mul ω) using 1
+    convert! r.add ((l.log p.ne').const_mul ω) using 1
     field_simp; linarith) ht
   rw [log_div (h 0 ⟨le_rfl,ht⟩).1.ne' (h t ⟨ht,le_rfl⟩).1.ne']; linarith
 
@@ -50,7 +50,7 @@ theorem p310_l08 (hm : 0 < m) (hr : 0 ≤ r) (hw : 0 < ω) :
   rw [mul_div_cancel_left₀ _ hw.ne',exp_log (by positivity)]
   constructor
   · rw [add_div,div_self hm.ne']
-  field_simp; ring
+  field_simp <;> ring
 
 -- 310:28-311:7 claim HydrostaticBalance | (5.140) Unit-column finite balance with constant g (note 28) and an intermediate height tending to the base height.
 theorem p310_l28 {ρ ξ : ℝ → ℝ} (hc : ContinuousAt ρ a) (k : Tendsto ξ (𝓝[≠] a) (𝓝 a))
@@ -72,7 +72,7 @@ theorem p316_l32 (ht : 0 ≤ t) (h : ∀ x ∈ Icc 0 t, HasDerivAt f (α*f x) x)
     f t = f 0*exp (α*t) := by
   have e := constantOnSegment (fun x => f x*exp (-(α*x))) (a := 0) (b := t) (by
     intro x hx
-    convert (h x hx).mul (((hasDerivAt_id' x).const_mul α).neg.exp) using 1; ring) ht
+    convert! (h x hx).mul (((hasDerivAt_id' x).const_mul α).neg.exp) using 1; ring) ht
   simpa [exp_neg,← div_eq_mul_inv,div_eq_iff (exp_ne_zero _)] using e
 
 -- 311:34-312:8 claim IsothermalPressure | (5.144) Constant temperature parameter on a nonnegative height interval.
@@ -114,10 +114,10 @@ theorem p314_l19 (ht : 0 ≤ t) (h : ∀ x ∈ Icc 0 t, HasDerivAt f (α*f x+b) 
   split_ifs with e
   · subst α
     have k := constantOnSegment (fun x => f x-b*x) (a := 0) (b := t) (by
-      intro x hx; simpa using (h x hx).sub ((hasDerivAt_id' x).const_mul b)) ht
+      intro x hx; simpa [Pi.sub_def] using (h x hx).sub ((hasDerivAt_id' x).const_mul b)) ht
     linarith
   have k := p316_l32 (α := α) (f := fun x => f x+b/α) ht (by
-    intro x hx; convert (h x hx).add_const (b/α) using 1; field_simp; ring)
+    intro x hx; convert! (h x hx).add_const (b/α) using 1; field_simp <;> ring)
   linarith
 
 -- 314:55-62 claim StableAffineLimit | The negative-rate solution tends to the unique stationary value.
@@ -137,9 +137,9 @@ theorem p315_l19 (hm : 0 < m) (ha : 0 < α) (ht : 0 ≤ t)
     (h : ∀ x ∈ Icc 0 t, HasDerivAt V ((m*g-α*V x)/m) x) :
     V t = m/α*g+(V 0-m/α*g)*exp (-α/m*t) := by
   have k := p314_l19 (f := V) (α := -α/m) (b := g) ht (by
-    intro x hx; convert h x hx using 1; field_simp; ring)
+    intro x hx; convert! h x hx using 1; field_simp <;> ring)
   rw [if_neg (div_ne_zero (neg_ne_zero.mpr ha.ne') hm.ne')] at k
-  rw [k]; field_simp; ring
+  rw [k]; field_simp <;> ring
 
 -- 316:4-8 claim TerminalDragSpeed | The transient decays at large positive time.
 theorem p316_l04 (hm : 0 < m) (ha : 0 < α) (v g : ℝ) :
@@ -156,12 +156,12 @@ theorem p316_l06 (hm : 0 < m) (v g t : ℝ) :
     simpa [E] using ((((hasDerivAt_id' (0:ℝ)).neg.div_const m).mul_const t).exp)
   have k := (d.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ))).const_mul v
   have l := k.sub ((hasDerivAt_iff_tendsto_slope.mp d).const_mul (m*g))
-  rw [show E 0 = 1 by simp [E],show v*1-m*g*(-1/m*t) = v+g*t by field_simp; ring] at l
+  rw [show E 0 = 1 by simp [E],show v*1-m*g*(-1/m*t) = v+g*t by field_simp <;> ring] at l
   apply l.congr'
   filter_upwards [self_mem_nhdsWithin] with α hα
   have p : α ≠ 0 := hα
   simp only [slope_def_field,E,neg_zero,zero_div,zero_mul,exp_zero,sub_zero]
-  field_simp; ring
+  field_simp <;> ring
 -- 316:9-22 example DescentEstimate | Linear model with unit time scale gives a value between 11.9 and 12.1 at three time units.
 theorem p316_l09 : 10+40*exp (-3) ∈ Ioo (11.9:ℝ) 12.1 := by
   rw [exp_neg,show exp 3 = exp 1^3 by simpa using exp_nat_mul 1 3]
@@ -179,12 +179,12 @@ theorem p316_l23 : quadraticDescent 0 = 50 ∧
   · intro t ht
     have r : 0 < 3*exp (2*t)-2 := by linarith [one_le_exp_iff.mpr (by linarith : 0 ≤ 2*t)]
     have d := ((hasDerivAt_id' t).const_mul 2).exp.const_mul 3
-    convert ((d.add_const 2).const_mul 10).div (d.sub_const 2) r.ne' using 1
-    unfold quadraticDescent; field_simp; ring
+    convert! ((d.add_const 2).const_mul 10).div (d.sub_const 2) r.ne' using 1
+    unfold quadraticDescent; field_simp <;> ring
   have a : (2.7:ℝ)^6 < exp (2*3) := by
     rw [show (2:ℝ)*3 = ((6:ℕ):ℝ)*1 by norm_num,exp_nat_mul]
     exact pow_lt_pow_left₀ (by linarith [exp_one_gt_d9]) (by norm_num) (by decide)
-  have b : 0 < 3*exp (2*3)-2 := by linarith
+  have b : 0 < 3*exp (2*3)-2 := by norm_num at a ⊢; linarith
   have c : quadraticDescent 3 ∈ Ioo 10 (10.1:ℝ) := by
     unfold quadraticDescent
     exact ⟨(lt_div_iff₀ b).mpr (by linarith),(div_lt_iff₀ b).mpr (by linarith)⟩
@@ -192,13 +192,13 @@ theorem p316_l23 : quadraticDescent 0 = 50 ∧
 -- 317:8-34 claim NormalizeRate | Rescale nonzero coefficients to one.
 theorem p317_l08 (ha : α ≠ 0) (h : HasDerivAt f (α*f (t/α)) (t/α)) :
     HasDerivAt (fun x => f (x/α)) (f (t/α)) t := by
-  convert h.comp t ((hasDerivAt_id' t).div_const α) using 1; field_simp
+  convert! h.comp t ((hasDerivAt_id' t).div_const α) using 1; field_simp
 
 -- 317:35-318:41 claim EulerApproximation | (5.153–154) Exponential is the unit initial-value solution and the Euler limit.
 theorem p317_l35 (h : ∀ t, HasDerivAt f (f t) t) (e : f 0 = 1) (x : ℝ) :
     f x = exp x ∧ Tendsto (fun n : ℕ => (1+x/n)^n) atTop (𝓝 (f x)) := by
   have k := invariant (fun t => f t*exp (-t)) (by
-    intro t; convert (h t).mul (hasDerivAt_id' t).neg.exp using 1; ring) x 0
+    intro t; convert! (h t).mul (hasDerivAt_id' t).neg.exp using 1; ring) x 0
   have q : f x = exp x := by simpa [e,exp_neg,← div_eq_mul_inv,div_eq_iff (exp_ne_zero _)] using k
   exact ⟨q,q.symm ▸ tendsto_one_add_div_pow_exp x⟩
 
@@ -217,7 +217,7 @@ theorem p318_l53 (h : ∀ t, HasDerivAt f (f t) t) (e : f 0 = 1) (x : ℝ) :
 theorem p319_l16 {F : ℂ → ℂ} (h : ∀ z, HasDerivAt F (F z) z) (e : F 0 = 1) :
     F = Complex.exp := by
   have v (z : ℂ) : HasDerivAt (fun w => F w*Complex.exp (-w)) 0 z := by
-    convert (h z).mul (hasDerivAt_id' z).neg.cexp using 1; ring
+    convert! (h z).mul (hasDerivAt_id' z).neg.cexp using 1; ring
   ext1 z
   have k := is_const_of_deriv_eq_zero (fun w => (v w).differentiableAt)
     (fun w => (v w).deriv) z 0

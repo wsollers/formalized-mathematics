@@ -13,7 +13,7 @@ theorem theorem_7_3_14 (l : a < b) (r : R f a b) (m : MapsTo f (Icc a b) (Icc c 
   apply (theorem_7_3_12 l ⟨|K|+1,by positivity,fun x i =>
     (show |g (f x)| ≤ K by simpa using h _ (m i)).trans (by linarith [le_abs_self K])⟩).mpr
   apply p226_l72 ((theorem_7_3_12 l (theorem_7_1_5 l r)).mp r)
-  exact fun x hx => ⟨hx.1,fun H => hx.2 ((C _ (m hx.1)).comp x H m)⟩
+  exact fun x hx => ⟨hx.1,fun H => hx.2 ((C _ (m hx.1)).comp H m)⟩
 
 theorem theorem_7_3_15 (l : a < b) (r : R f a b) :
     R (fun x => |f x|) a b ∧ |J f a b| ≤ J (fun x => |f x|) a b ∧
@@ -26,7 +26,8 @@ theorem theorem_7_3_15 (l : a < b) (r : R f a b) :
     fun N A => theorem_7_1_4_c l H (example_7_1_3_a N a b) A⟩
   have T := theorem_7_1_4_c l (theorem_7_1_4_a (value l r) (-1)) H
     (fun x _ => by simpa using neg_le_abs (f x))
-  simp only [neg_one_mul,Function.comp_apply] at T; linarith
+  change (-1) * J f a b ≤ J (fun x => |f x|) a b at T
+  linarith
 
 theorem p228_l31 (x y : ℝ) : x*y = ((x+y)^2-x^2-y^2)/2 := by ring
 theorem theorem_7_3_16 (l : a < b) (r : R f a b) (s : R g a b) : R (fun x => f x*g x) a b := by
@@ -55,14 +56,14 @@ theorem p229_l03 (l : a < b) (C : ContinuousOn f (Icc a b)) (D : ContinuousOn g 
 
 theorem p229_l24_counterexample :
     J (fun _ => (1:ℝ)-0) 0 1 ≠ J (fun t => 1-t) 0 1 := by
+  change J (fun _ => (1:ℝ)-0) 0 1 ≠ J (fun t => 1-id t) 0 1
   rw [HasR.val zero_lt_one (example_7_1_3_a (1-0) 0 1),
     HasR.val zero_lt_one ((example_7_1_3_a 1 0 1).sub (example_7_3_2_a zero_lt_one))]
   norm_num
 
 theorem p229_l24_corrected (n : ℕ) (b x : ℝ) :
     HasDerivAt (fun t => (b-t)^(n+1)) (-((n:ℝ)+1)*(b-x)^n) x := by
-  convert ((hasDerivAt_id' x).const_sub b).pow (n+1) using 1
-  simp; ring
+  convert ((hasDerivAt_id' x).const_sub b).pow (n+1) using 1 <;> first | rfl | (simp; ring)
 
 theorem theorem_7_3_18 (l : a < b) {D : Jet} {n : ℕ} (h : p196_l03 D (n+1) (Icc a b))
     (r : R (D (n+1)) a b) :
@@ -71,7 +72,7 @@ theorem theorem_7_3_18 (l : a < b) {D : Jet} {n : ℕ} (h : p196_l03 D (n+1) (Ic
   | zero =>
     have E := exercise_7_3_1 l finite_empty (fun x i => (h 0 (by decide) x i).continuousWithinAt)
       (fun x i _ => h 0 (by decide) x i) r
-    simp [p196_l21,E]; ring
+    simp [p196_l21,E]
   | succ n ih =>
     have A := h (n+1) (by omega)
     have C := theorem_7_2_6 l (fun x i => (A x i).continuousWithinAt)
@@ -85,7 +86,7 @@ theorem theorem_7_3_18 (l : a < b) {D : Jet} {n : ℕ} (h : p196_l03 D (n+1) (Ic
     have V := HasR.val l ((theorem_7_1_4_a (value l (theorem_7_3_16 l C P)) (-((n:ℝ)+1))).congr
       (g := fun x => D (n+1) x*g x) (by intro x _; unfold g; ring))
     rw [V,sub_self,zero_pow (Nat.succ_ne_zero n),mul_zero] at H
-    rw [k,p196_l21,p196_l21,Finset.sum_range_succ,Nat.factorial_succ]
+    rw [k,p196_l21,p196_l21,Finset.sum_range_succ (n := n+1),Nat.factorial_succ]
     push_cast
     have p : (n.factorial:ℝ) ≠ 0 := by positivity
     field_simp; linarith only [H]
@@ -125,7 +126,7 @@ theorem exercise_7_3_21_c (l : a < b) (r : R f a b) (s : R g a b) (h : energy f 
       ((tendsto_inv_atTop_zero (𝕜 := ℝ)).mul_const (energy g a b)))
     ((eventually_gt_atTop (0:ℝ)).mono fun t p => by
       simpa [one_div,h] using exercise_7_3_21_b l r s p)
-  simpa [abs_nonpos_iff] using H
+  exact abs_nonpos_iff.mp (by linarith)
 
 theorem hint_7_3_21_d (l : a < b) (r : R f a b) (s : R g a b) :
     |J (fun x => f x*g x) a b|^2 ≤ energy f a b*energy g a b := by

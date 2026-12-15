@@ -16,7 +16,7 @@ theorem exercise_7_3_11_a (hx : x ∈ Icc (0:ℝ) 1) :
     HasDerivWithinAt (fun y => J (fun t => (1+t^3)⁻¹) 0 (y^2))
       (2*x*(1+x^6)⁻¹) (Icc 0 1) x := by
   have C : ContinuousOn (fun t : ℝ => (1+t^3)⁻¹) (Icc 0 1) :=
-    (continuousOn_const.add (continuousOn_id.pow 3)).inv₀ fun y h => by have := h.1; positivity
+    (continuousOn_const.add (continuousOn_id.pow 3)).inv₀ fun y h => by change 1+y^3 ≠ 0; have := h.1; positivity
   convert exercise_7_3_10 zero_lt_one C (φ := fun y => y^2)
     (fun y h => ⟨sq_nonneg y,by nlinarith [h.1,h.2]⟩) hx (p170_l55 x).hasDerivWithinAt using 1
   rw [← pow_mul]; ring
@@ -44,14 +44,14 @@ theorem exercise_7_3_13 (C : Continuous f) (_p : 0 < c) (x : ℝ) :
   filter_upwards with t
   have A := intervalIntegral.integral_add_adjacent_intervals
     (C.intervalIntegrable 0 (t-c) (μ := volume)) (C.intervalIntegrable (t-c) (t+c))
-  unfold J; linarith
+  simp only [J,Pi.sub_apply]; linarith
 
 theorem exercise_7_3_14 (C : ContinuousOn f (Icc 0 1))
     (H : ∀ x ∈ Icc (0:ℝ) 1, J f 0 x = J f x 1) : ∀ x ∈ Icc (0:ℝ) 1, f x = 0 := by
   intro x i
   have K (y : ℝ) (j : y ∈ Icc (0:ℝ) 1) : J f 0 y = J f 0 1/2 := by
     linarith [H y j,exercise_7_3_9_b zero_lt_one (theorem_7_2_6 zero_lt_one C) j]
-  exact (theorem_7_3_6 zero_lt_one C x i).unique (uniqueDiffOn_Icc zero_lt_one _ i)
+  exact UniqueDiffWithinAt.eq_deriv _ (uniqueDiffOn_Icc zero_lt_one _ i) (theorem_7_3_6 zero_lt_one C x i)
     ((hasDerivWithinAt_const _ _ (J f 0 1/2)).congr_of_mem K i)
 
 theorem exercise_7_3_15 (l : a < b) (p : c < d) (C : ContinuousOn f (Icc c d))
@@ -63,7 +63,7 @@ theorem exercise_7_3_15 (l : a < b) (p : c < d) (C : ContinuousOn f (Icc c d))
     intro t i
     exact ((exercise_7_3_10 p C m i (D t i)).sub_const (J f c (φ a))).congr_of_mem
       (fun y j => exercise_7_3_6 p (theorem_7_2_6 p C) (m (left_mem_Icc.mpr l.le)) (m j)) i
-  exact ⟨A,by simpa [J] using noExceptions l ((C.comp (fun x i =>
+  exact ⟨A,by simpa [J,Pi.mul_def,Function.comp_def] using noExceptions l ((C.comp (fun x i =>
     (D x i).continuousWithinAt) m).mul H) A⟩
 
 theorem theorem_7_3_8 (l : a < b) (o : OrdConnected I) (C : ContinuousOn f I)
@@ -78,11 +78,11 @@ theorem theorem_7_3_8 (l : a < b) (o : OrdConnected I) (C : ContinuousOn f I)
   · exact ⟨(exercise_7_3_15 l p A M D H).2,
       orientedSub p (theorem_7_2_6 p A) (M (left_mem_Icc.mpr l.le)) (M (right_mem_Icc.mpr l.le))⟩
   have T (x) (z : x ∈ Icc a b) : φ x = φ u := le_antisymm ((k z).trans_eq p.symm) (h z)
-  have Z (x) (z : x ∈ Icc a b) : v x = 0 := (D x z).unique (uniqueDiffOn_Icc l x z)
+  have Z (x) (z : x ∈ Icc a b) : v x = 0 := UniqueDiffWithinAt.eq_deriv _ (uniqueDiffOn_Icc l x z) (D x z)
     ((hasDerivWithinAt_const _ _ (φ u)).congr_of_mem T z)
   rw [T a (left_mem_Icc.mpr l.le),T b (right_mem_Icc.mpr l.le),(definition_7_2_11 _ _ b).2]
-  exact ⟨(by simpa using (example_7_1_3_a 0 a b).congr
-    (g := fun x => f (φ x)*v x) (by intro x z; simp [Z x z])),.inl rfl⟩
+  exact ⟨(by
+    simpa using (example_7_1_3_a 0 a b).congr (g := fun x => f (φ x)*v x) (by intro x z; simp [Z x z])),.inl rfl⟩
 
 theorem exercise_7_3_17 (l : a < b) (C : ContinuousOn f (φ '' Icc a b))
     (D : Relative φ v (Icc a b)) (H : ContinuousOn v (Icc a b))
@@ -117,7 +117,7 @@ theorem exercise_7_3_17 (l : a < b) (C : ContinuousOn f (φ '' Icc a b))
     simpa [Function.comp_def,V.2 i] using A
   apply (theorem_7_3_8 l W (C.mul (continuousOn_const.div K (fun _ i => N _ (m i))))
     (mapsTo_image _ _) D H).1.congr
-  intro x i; simp only [Function.comp_apply,V.1 i]; field_simp [N x i]
+  intro x i; simp only [Function.comp_apply,Pi.mul_apply,Pi.div_apply,V.1 i]; field_simp [N x i]
 
 theorem exercise_7_3_19_a : ¬ DifferentiableWithinAt ℝ sqrt (Icc 0 4) 0 := by
   have H := p177_l35 (show (0:ℝ) ∈ Icc 0 2 by norm_num)
@@ -142,7 +142,7 @@ theorem exercise_7_3_19_c : ¬ DifferentiableWithinAt ℝ (abs : ℝ → ℝ) (I
     (fun x _ => by simp)]
   congr 1
   exact HasR.val zero_lt_one ((value zero_lt_one (theorem_7_2_6 zero_lt_one (by fun_prop :
-    ContinuousOn (fun x => √(1+2*x)) (Icc 0 1)))).congr (by intro x i; rw [abs_of_nonneg i.1]))
+    ContinuousOn (fun x => √(1+2*x)) (Icc 0 1)))).congr (by intro x i; dsimp only; rw [abs_of_nonneg i.1]))
 theorem exercise_7_3_19_d : ¬ DifferentiableWithinAt ℝ arcsin (Icc 0 1) 1 := by
   have U : (0:ℝ) < π/2 := by positivity
   have H := p177_l35 (right_mem_Icc.mpr U.le) (uniqueDiffOn_Icc U _ (right_mem_Icc.mpr U.le))

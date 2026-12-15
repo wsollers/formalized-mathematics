@@ -26,7 +26,7 @@ lemma oscOf {v : ℝ → ℝ} (d : ∀ x, HasDerivAt f (v x) x)
 lemma circlePair : oscillator (-1) cos ∧ oscillator (-1) sin := by
   refine ⟨oscOf (v := fun y => -sin y) hasDerivAt_cos (fun t => ?_),
     oscOf (v := cos) hasDerivAt_sin (fun t => ?_)⟩
-  · simpa using (hasDerivAt_sin t).neg
+  · simpa [Pi.neg_def] using (hasDerivAt_sin t).neg
   simpa using hasDerivAt_cos t
 
 theorem theorem_8_4_1 : ∃ C S : ℝ → ℝ, oscillator (-1) C ∧ oscillator (-1) S ∧
@@ -139,11 +139,10 @@ theorem p261_l53 (a b : ℝ) :
     oscillator (-1) g ∧ g 0 = a ∧ deriv g 0 = b ∧
       ∀ x, HasDerivAt g (-a*sin x+b*cos x) x := by
   have d (x) : HasDerivAt (fun t => a*cos t+b*sin t) (-a*sin x+b*cos x) x := by
-    simpa using ((hasDerivAt_cos x).const_mul a).add ((hasDerivAt_sin x).const_mul b)
+    simpa [Pi.add_def] using ((hasDerivAt_cos x).const_mul a).add ((hasDerivAt_sin x).const_mul b)
   refine ⟨oscOf (v := fun x => -a*sin x+b*cos x) d (fun x => ?_),by simp,
     by simpa using (d 0).deriv,d⟩
-  convert ((hasDerivAt_sin x).const_mul (-a)).add ((hasDerivAt_cos x).const_mul b) using 1
-  ring
+  convert ((hasDerivAt_sin x).const_mul (-a)).add ((hasDerivAt_cos x).const_mul b) using 1 <;> first | rfl | ring
 abbrev CircularLinearCombination := @p261_l53
 
 theorem theorem_8_4_6 (h : oscillator (-1) f) :
@@ -171,7 +170,7 @@ theorem p262_l15 (y : ℝ) :
   have d (x : ℝ) : HasDerivAt (fun t => cos (t+y)) (-sin (x+y)) x := by
     simpa using ((hasDerivAt_id' x).add_const y).cos
   refine ⟨oscOf (v := fun t => -sin (t+y)) d (fun t => ?_),fun x => ?_⟩
-  · simpa using ((hasDerivAt_id' t).add_const y).sin.neg
+  · simpa [Pi.neg_def] using ((hasDerivAt_id' t).add_const y).sin.neg
   convert d x using 1; rw [sin_add]; ring
 abbrev TranslatedCosineCoefficients := @p262_l15
 

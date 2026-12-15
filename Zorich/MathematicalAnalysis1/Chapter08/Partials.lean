@@ -10,7 +10,8 @@ variable {m : ℕ} {f : Point m → ℝ} {x h : Point m} {G : Set (Point m)}
 
 def chord (x h : Point m) (t : ℝ) := x + t • h
 lemma chord_deriv (x h : Point m) (t : ℝ) : HasDerivAt (chord x h) h t := by
-  simpa [chord] using (((hasDerivAt_id' t).smul_const h).const_add x)
+  change HasDerivAt (fun t => x + t • h) h t
+  simpa using (((hasDerivAt_id' t).smul_const h).const_add x)
 
 -- 474:23-38 Assume continuity on the closed segment in G and differentiability only at its interior parameter values. The mean parameter lies strictly between zero and one.
 theorem theorem_8_4_1 (hG : MapsTo (chord x h) (Icc 0 1) G) (hc : ContinuousOn f (chord x h '' Icc 0 1))
@@ -32,8 +33,8 @@ theorem p475_l04 (hG : MapsTo (chord x h) (Icc 0 1) G) (hc : ContinuousOn f (cho
 
 -- 475:57-476:21 Zero differential gives equal values on an open path-connected domain, including balls.
 theorem corollary_8_4_1 (ho : IsOpen G) (hc : ∀ a ∈ G, ∀ b ∈ G, JoinedIn G a b)
-    (hf : ∀ x ∈ G, HasFDerivAt f 0 x) {y : Point m} (hx : x ∈ G) (hy : y ∈ G) : f x = f y :=
-  ho.is_const_of_fderiv_eq_zero (IsPathConnected.isPreconnected ⟨x,hx,hc x hx⟩)
+    (hf : ∀ x ∈ G, HasFDerivAt f (0 : Point m →L[ℝ] ℝ) x) {y : Point m} (hx : x ∈ G) (hy : y ∈ G) : f x = f y :=
+  ho.is_const_of_fderiv_eq_zero ((show IsPathConnected G from ⟨x,hx,hc x hx⟩).isConnected.isPreconnected)
     (fun z hz => (hf z hz).differentiableAt.differentiableWithinAt) (fun z hz => (hf z hz).fderiv) hx hy
 
 abbrev partialAt (f : Point m → ℝ) (i : Fin m) (z : Point m) := definition_8_2_2 f z i
@@ -84,8 +85,8 @@ theorem p476_l32 (r ε : ℝ) (hr : 0 < r) (hε : 0 < ε)
     rw [← abs_mul] at a
     rw [Finset.sum_insert hi,Finset.sum_insert hi,Finset.card_insert_of_notMem hi,Nat.cast_add,Nat.cast_one]
     rw [add_comm (h i • _),← add_assoc]
-    change |f (p+v)-f x-_ | ≤ _
-    change |f p-f x-_ | ≤ _ at ih
+    change |f (p+v)-f x- _| ≤ _
+    change |f p-f x- _| ≤ _ at ih
     rw [abs_le] at a ih ⊢; constructor <;> nlinarith [a.1,a.2,ih.1,ih.2]
 
 -- 476:25-477:37 Only continuity at the center is needed if all partials exist throughout a neighborhood.
@@ -142,7 +143,7 @@ theorem p478_l48 (i j : Fin m) (a b : ℝ)
     (d := fun t => b * p477_l45 f j i (x+s • v+t • w)) (fun t ht => shiftAxis
       ((h s (Ioo_subset_Icc_self hs) t ht).2.smul b))
   refine ⟨s,hs,t,ht,?_⟩
-  simp only [one_smul,zero_smul,add_zero] at e u
+  simp only [Pi.sub_apply,one_smul,zero_smul,add_zero] at e u
   rw [add_right_comm x w v,add_right_comm x w (s • v)] at e
   unfold v w at e u
   linear_combination e + a*u
@@ -156,8 +157,8 @@ theorem theorem_8_4_3 (i j : Fin m) (hd : ∀ᶠ y in 𝓝 x, ∀ a b, (a=i ∧ 
   by_contra ne
   let ε := dist (p477_l45 f j i x) (p477_l45 f i j x)/3
   have he : 0 < ε := div_pos (dist_pos.mpr ne) (by norm_num)
-  obtain ⟨r,hr,H⟩ := Metric.mem_nhds_iff.mp (hd.and ((hu.preimage_mem_nhds (ball_mem_nhds _ he)).and
-    (hv.preimage_mem_nhds (ball_mem_nhds _ he))))
+  obtain ⟨r,hr,H⟩ := Metric.mem_nhds_iff.mp (hd.and ((show ∀ᶠ y in 𝓝 x, p477_l45 f j i y ∈ ball (p477_l45 f j i x) ε from hu.preimage_mem_nhds (ball_mem_nhds _ he)).and
+    (show ∀ᶠ y in 𝓝 x, p477_l45 f i j y ∈ ball (p477_l45 f i j x) ε from hv.preimage_mem_nhds (ball_mem_nhds _ he))))
   let d := r/3
   have pos : 0 < d := by unfold d; positivity
   have near (a b : Fin m) (s : ℝ) (hs : s ∈ Icc (0:ℝ) 1) (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :=
@@ -178,7 +179,7 @@ theorem theorem_8_4_3 (i j : Fin m) (hd : ∀ᶠ y in 𝓝 x, ∀ a b, (a=i ∧ 
   rw [q] at a
   have l := dist_triangle_left (p477_l45 f j i x) (p477_l45 f i j x)
     (p477_l45 f i j (x+u • (d • p447_l32 j)+v • (d • p447_l32 i)))
-  unfold ε at a b;linarith
+  unfold ε at a b; linarith only [a,b,l,dist_pos.mpr ne]
 
 -- 479:63-65 Cᵏ includes order zero and every continuous partial through k with existence of each next derivative up to that order.
 def p479_l63 (G : Set (Point m)) (k : ℕ) (f : Point m → ℝ) :=
@@ -207,7 +208,7 @@ lemma smoothWords {n : ℕ} (ho : IsOpen G) (hf : ∀ x∈G, ContDiffAt ℝ n f 
 theorem proposition_8_4_1 {k : ℕ} (ho : IsOpen G) (hf : p479_l63 G k f) {u v : List (Fin m)} (p : u.Perm v)
     (h : u.length ≤ k) : EqOn (p478_l04 f u) (p478_l04 f v) G := by
   induction p with
-  | nil => exact EqOn.refl _ _
+  | nil => exact fun _ _ => rfl
   | cons i p ih =>
     intro z hz
     have e := (ih (by simp at h; omega)).eventuallyEq_of_mem (ho.mem_nhds hz)

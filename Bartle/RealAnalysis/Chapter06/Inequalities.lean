@@ -58,7 +58,7 @@ theorem example_6_2_10_a (x : ℝ) : HasDerivAt exp (exp x) x ∧
   have t := Real.add_one_lt_exp h
   exact ⟨by linarith,iff_of_false (by linarith) h⟩
 
-theorem hint_6_2_6 (h : a < b) : ∃ c ∈ Ioo a b, |sin a-sin b| = |cos c|*|b-a| := by
+theorem hint_6_2_6 (h : a < b) : ∃ c ∈ Ioo a b, |sin a-sin b| = |cos c| * |b-a| := by
   obtain ⟨c,t,e⟩ := theorem_6_2_4 h continuous_sin.continuousOn (D := cos)
     (fun x _ => Real.hasDerivAt_sin x)
   exact ⟨c,t,by rw [abs_sub_comm,e,abs_mul]⟩
@@ -95,7 +95,7 @@ theorem p186_l03 (p : 0 < α) (q : α < 1) (u : 0 < a) (v : 0 < b) :
   obtain ⟨l,e⟩ := example_6_2_10_d p q (div_pos u v).le
   have E : a^α*b^(1-α) = (a/b)^α*b := by
     rw [div_rpow u.le v.le,rpow_sub v,rpow_one]; ring
-  rw [E,show α*a+(1-α)*b = (α*(a/b)+(1-α))*b by field_simp; ring,
+  rw [E,show α*a+(1-α)*b = (α*(a/b)+(1-α))*b by field_simp,
     mul_le_mul_iff_left₀ v,mul_left_inj' v.ne',e,div_eq_one_iff_eq v.ne']
   exact ⟨l,Iff.rfl⟩
 
@@ -113,16 +113,18 @@ theorem hint_6_2_5 {n : ℕ} (p : 2 ≤ n) :
   have u : 0 < x := by linarith
   have H := (Real.hasDerivAt_rpow_const (p := r) (.inl u.ne')).sub
     ((Real.hasDerivAt_rpow_const (p := r) (.inl w.ne')).comp x ((hasDerivAt_id' x).sub_const 1))
+  change deriv ((fun x : ℝ => x^r) - (fun x : ℝ => x^r) ∘ (fun x : ℝ => x-1)) x < 0
   rw [H.deriv,mul_one,sub_neg]
   exact mul_lt_mul_of_pos_left (rpow_lt_rpow_of_neg w (by linarith) (sub_neg.mpr t)) q
 
 theorem exercise_6_2_5 (u : b < a) (v : 0 < b) {n : ℕ} (p : 2 ≤ n) :
     rootN n a - rootN n b < rootN n (a-b) := by
   have h := (one_lt_div v).mpr u
-  have E := hint_6_2_5 p (show (1:ℝ) ∈ Ici 1 from le_rfl) h.le h
+  have E := hint_6_2_5 p (show (1:ℝ) ∈ Ici 1 from mem_Ici.mpr le_rfl) (mem_Ici.mpr h.le) h
   have hn : 0 < (n:ℝ) := by exact_mod_cast (show 0 < n by omega)
   unfold rootN p165_l27 at *
-  rw [show a/b-1 = (a-b)/b by field_simp; ring,div_rpow (v.trans u).le v.le,
+  dsimp only at E
+  rw [show a/b-1 = (a-b)/b by field_simp,div_rpow (v.trans u).le v.le,
     div_rpow (sub_nonneg.mpr u.le) v.le,one_rpow,sub_self,zero_rpow (by positivity),sub_zero,
     ← sub_div,div_lt_iff₀ (by positivity)] at E
   linarith

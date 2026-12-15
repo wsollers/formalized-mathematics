@@ -20,6 +20,7 @@ theorem p230_l53 : (∀ x : ℝ, UC (fun t => x*t) univ ∧ UC (fun t => t*x) un
     obtain ⟨r,q,l⟩ := h 1 one_pos
     have A := l 0 trivial (r/2) trivial (2/r) trivial (2/r) trivial
       (by rw [sub_zero,abs_of_pos (half_pos q)]; linarith) (by simpa)
+    dsimp only at A
     rw [zero_mul,sub_zero,show r/2*(2/r) = 1 by field_simp,abs_one] at A
     exact lt_irrefl _ A
 
@@ -63,14 +64,14 @@ theorem theorem_6_5_12 (o : a ≤ b) (s : OrdConnected E)
     UD (p230_l25 f a b) (p230_l25 g a b) E := by
   intro e p
   obtain ⟨d,q,h⟩ := p231_l51 s v w (budget p o).1
-  apply ofRem q
+  refine ⟨d,ofRem q ?_⟩
   intro x i y j t
   have A := ucCont (u x i)
   have C := ucCont (u y j)
   have D := ucCont (slice w i)
   unfold p230_l25
-  rw [← areaSub o C A,mul_comm (area _ _ _),← areaScale o D,← areaSub o (C.sub A) (continuousOn_const.mul D)]
-  have R := areaBound o ((C.sub A).sub ((continuousOn_const (c := y-x)).mul D))
+  rw [← areaSub o C A,mul_comm (area _ _ _),← areaScale o D,← areaSub (f := fun z => f y z-f x z) (g := fun z => (y-x)*g x z) o (C.sub A) (continuousOn_const.mul D)]
+  have R := areaBound (f := fun z => f y z-f x z-(y-x)*g x z) o ((C.sub A).sub ((continuousOn_const (c := y-x)).mul D))
     (B := e/(b-a+1)*|y-x|) (fun z l => by simpa only [mul_comm (y-x)] using remBound (h z l) i j t)
   exact R.trans (by rw [mul_right_comm]; exact mul_le_mul_of_nonneg_right (budget p o).2 (abs_nonneg _))
 
@@ -84,10 +85,11 @@ theorem corollary_6_5_13 (o : a ≤ b) (p : c ≤ d) (u : Joint f (Icc a b) (Icc
     apply proposition_6_5_10 t.1
     intro e q
     obtain ⟨r,l,w⟩ := u e q
-    have m := Icc_subset_Icc_right t.2 (a := c)
+    have m : Icc c y ⊆ Icc c d := fun _ j => ⟨j.1,j.2.trans t.2⟩
     exact ⟨r,l,fun x k z h v n s b => w x k z h v (m n) s (m b)⟩
   have D := theorem_6_5_12 o ordConnected_Icc A
     (fun x k => theorem_6_3_1 ordConnected_Icc (slice u k) i) (swapJoint u)
+  change area (p230_l25 (fun y x => f x y) a b) c d = _
   simpa [p230_l25,H,areaSelf,areaConst] using corollary_6_3_6 ordConnected_Icc D i j
 
 abbrev exercise_6_5_4 := @corollary_6_5_13
@@ -127,7 +129,7 @@ theorem p232_l70 : Joint (fun _ t => t) (Icc 0 1) (Ici 0) ∧
   constructor
   · exact fun e p => ⟨e,p,fun _ _ _ _ _ _ _ _ _ h => h⟩
   · rintro ⟨M,h⟩
-    have H := h 0 ⟨le_rfl,zero_le_one⟩ (|M|+1) (by change 0 ≤ _; positivity)
+    have H := h 0 ⟨le_rfl,zero_le_one⟩ (|M|+1) (mem_Ici.mpr (by positivity))
     linarith [le_abs_self M,le_abs_self (|M|+1)]
 
 variable {l : Filter ℝ} [l.NeBot]
@@ -148,7 +150,7 @@ lemma majorant (s : OrdConnected T) (i : a ∈ T) (m : T ∈ l)
 theorem theorem_6_5_16 (u : Joint f E (Ici a)) (v : LocalUC B (Ici a))
     (k : ∀ x ∈ E, ∀ t ≥ a, |f x t| ≤ B t) (h : AtRight B a) :
     ∃ F, (∀ x ∈ E, Upper (f x) a (F x)) ∧ definition_6_5_14 f F E a ∧ UC F E := by
-  obtain ⟨F,t,r⟩ := majorant ordConnected_Ici le_rfl (Ici_mem_atTop a)
+  obtain ⟨F,t,r⟩ := majorant ordConnected_Ici (mem_Ici.mpr le_rfl) (Ici_mem_atTop a)
     (fun x j _ n _ y => restrictUC (slice u j) (ordConnected_Ici.out n y)) v k h
   refine ⟨F,t,p232_l12.mpr r,theorem_6_5_15 ?_ (p232_l12.mpr r)⟩
   intro M o e p
@@ -160,20 +162,20 @@ abbrev exercise_6_5_5 := @theorem_6_5_16
 theorem theorem_6_5_17 (r : ℝ → ℝ → ℝ → ℝ) (u : ∀ x ∈ E, ∀ y ∈ E, UC (r x y) (Ici a))
     (v : LocalUC B (Ici a)) (k : ∀ x ∈ E, ∀ y ∈ E, ∀ t ≥ a, |r x y t| ≤ B t) (h : AtRight B a)
     (w : ∀ M ≥ a, ∀ e > 0, ∃ d > 0, ∀ x ∈ E, ∀ y ∈ E, |y-x| < d → ∀ t ∈ Icc a M, |r x y t| ≤ e) :
-    ∃ R, (∀ x ∈ E, ∀ y ∈ E, Upper (r x y) a (R x y)) ∧
+    ∃ R : ℝ → ℝ → ℝ, (∀ x ∈ E, ∀ y ∈ E, Upper (r x y) a (R x y)) ∧
       ∀ e > 0, ∃ d > 0, ∀ x ∈ E, ∀ y ∈ E, |y-x| < d → |R x y| ≤ e := by
   have U (x) (i : x ∈ E) (y) (j : y ∈ E) : LocalUC (r x y) (Ici a) :=
     fun _ n _ m => restrictUC (u x i y j) (ordConnected_Ici.out n m)
-  choose! R L using fun x i y j => dominated ordConnected_Ici (U x i y j) v le_rfl (Ici_mem_atTop a) (k x i y j) h
+  choose! R L using fun x i y j => dominated ordConnected_Ici (U x i y j) v (mem_Ici.mpr le_rfl) (Ici_mem_atTop a) (k x i y j) h
   refine ⟨R,L,fun e p => ?_⟩
   obtain ⟨S,z,m⟩ := smallIff.mpr h _ (half_pos p)
   obtain ⟨M,o,t⟩ := ((eventually_ge_atTop a).and (show ∀ᶠ x in atTop, x ∈ S from z)).exists
   obtain ⟨d,q,A⟩ := w M o _ (budget (half_pos p) o).1
   refine ⟨d,q,fun x i y j n => ?_⟩
-  have D := (areaBound o (ucCont (U x i y j le_rfl o)) (A x i y j n)).trans (budget (half_pos p) o).2
+  have D := (areaBound o (ucCont (U x i y j (mem_Ici.mpr le_rfl) o)) (A x i y j n)).trans (budget (half_pos p) o).2
   apply le_of_tendsto (L x i y j).abs
   filter_upwards [Ici_mem_atTop a,z] with N b l
-  have K := (p197_l19 ordConnected_Ici (U x i y j) v le_rfl b o (k x i y j)).trans (m N l M t).le
+  have K := (p197_l19 ordConnected_Ici (U x i y j) v (mem_Ici.mpr le_rfl) b o (k x i y j)).trans (m N l M t).le
   have T := abs_sub_le (area (r x y) a N) (area (r x y) a M) 0
   simp only [sub_zero] at T; linarith
 
@@ -204,15 +206,17 @@ theorem proposition_6_5_18_counterexample :
     Joint (fun _ _ => 0) (Icc 0 1) (Ici 0) ∧ AtRight (fun _ => 0) 0 ∧ ¬ AtRight (fun _ => 1) 0 := by
   refine ⟨fun _ e p => ⟨1,one_pos,by intros; simpa⟩,fun _ _ =>
     restrictD (exercise_6_1_1_a _) (subset_univ _),fun e p => ⟨1,one_pos,by intros; simpa⟩,
-    ⟨0,by simpa [Upper,areaConst] using (tendsto_const_nhds (x := (0:ℝ)) (f := atTop))⟩,?_⟩
+    ⟨0,by change Tendsto (fun t : ℝ => area (fun _ => 0) 0 t) _ _; simpa only [areaConst,zero_mul] using (tendsto_const_nhds (x := (0:ℝ)) (f := (atTop : Filter ℝ)))⟩,?_⟩
   rintro ⟨L,t⟩
-  exact not_tendsto_atTop_of_tendsto_nhds t (by simpa [areaConst] using (tendsto_id (α := ℝ) (f := atTop)))
+  apply not_tendsto_atTop_of_tendsto_nhds t
+  change Tendsto (fun t : ℝ => area (fun _ => 1) 0 t) atTop atTop
+  simpa only [areaConst,sub_zero,one_mul,id_eq,Function.id_def] using (tendsto_id : Tendsto (fun t : ℝ => t) atTop atTop)
 
 theorem proposition_6_5_18_corrected (s : OrdConnected E) (u : ∀ M ≥ a, Joint f E (Icc a M))
     (v : PartialD f g E (Ici a)) (w : ∀ M ≥ a, Joint g E (Icc a M))
     (b : LocalUC B (Ici a)) (k : ∀ x ∈ E, ∀ t ≥ a, |g x t| ≤ B t) (h : AtRight B a)
     (z : ∀ x ∈ E, Upper (f x) a (F x)) : ∃ G, (∀ x ∈ E, Upper (g x) a (G x)) ∧ UD F G E := by
-  obtain ⟨G,L,H⟩ := majorant ordConnected_Ici le_rfl (Ici_mem_atTop a)
+  obtain ⟨G,L,H⟩ := majorant ordConnected_Ici (mem_Ici.mpr le_rfl) (Ici_mem_atTop a)
     (fun x i _ j M m => restrictUC (slice (w M m) i) (Icc_subset_Icc_left j)) b k h
   exact ⟨G,L,commonDerivative (f := p230_l25 f a) s ((eventually_ge_atTop a).mono fun M o =>
     theorem_6_5_12 o s (fun _ i => slice (u M o) i) (fun _ i => v _ i.1) (w M o)) z H⟩
@@ -228,7 +232,7 @@ theorem exercise_6_5_8_vanishing (o : a < b) (r : ℝ → ℝ → ℝ → ℝ)
     (v : LocalUC B (Ico a b)) (k : ∀ x ∈ E, ∀ y ∈ E, ∀ t ∈ Ico a b, |r x y t| ≤ B t)
     (h : Converges (𝓝[<] b) (area B a))
     (w : ∀ e > 0, ∃ d > 0, ∀ x ∈ E, ∀ y ∈ E, |y-x| < d → ∀ t ∈ Ico a b, |r x y t| ≤ e) :
-    ∃ R, (∀ x ∈ E, ∀ y ∈ E, Tendsto (area (r x y) a) (𝓝[<] b) (𝓝 (R x y))) ∧
+    ∃ R : ℝ → ℝ → ℝ, (∀ x ∈ E, ∀ y ∈ E, Tendsto (area (r x y) a) (𝓝[<] b) (𝓝 (R x y))) ∧
       ∀ e > 0, ∃ d > 0, ∀ x ∈ E, ∀ y ∈ E, |y-x| < d → |R x y| ≤ e := by
   choose! R L using fun x i y j => dominated ordConnected_Ico (u x i y j) v
     ⟨le_rfl,o⟩ (Ico_mem_nhdsLT o) (k x i y j) h

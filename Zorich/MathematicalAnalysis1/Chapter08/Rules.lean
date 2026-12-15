@@ -30,15 +30,15 @@ theorem theorem_8_3_2_a (hu : HasFDerivWithinAt u A s x) (hv : HasFDerivWithinAt
 theorem theorem_8_3_2_b (hu : HasFDerivWithinAt u A s x) (hv : HasFDerivWithinAt v B s x) (h : v x ≠ 0) :
     HasFDerivWithinAt (u/v) ((1/(v x)^2) • (v x • A - u x • B)) s x := by
   rw [div_eq_mul_inv]
-  convert hu.mul ((hasDerivAt_inv h).comp_hasFDerivWithinAt x hv) using 1
-  ext z; simp [Function.comp_def]; field_simp; ring
+  convert! hu.mul ((hasDerivAt_inv h).comp_hasFDerivWithinAt x hv) using 1
+  ext z; simp [Function.comp_def]; field_simp <;> ring
 
 -- 460:40-58 Each Jacobian entry combines with the same weights.
 theorem p460_l40 (hf : HasFDerivAt f L x) (hg : HasFDerivAt g M x) (a b : ℝ) (j : Fin n) (i : Fin m) :
     definition_8_2_3 (a • f + b • g) x j i = a * definition_8_2_3 f x j i + b * definition_8_2_3 g x j i := by
   have row {q : Point m → Point n} {D : Point m →L[ℝ] Point n} (h : HasFDerivAt q D x) :
       definition_8_2_3 q x j i = D (p447_l32 i) j :=
-    (((PiLp.hasFDerivAt_apply 2 (q x) j).comp x h).hasLineDerivAt _).lineDeriv
+    (((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 (q x) j).comp x h).hasLineDerivAt (p447_l32 i)).lineDeriv
   rw [row ((hf.const_smul a).add (hg.const_smul b)),row hf,row hg]; rfl
 
 -- 460:59-104 Product and quotient rules evaluated on a coordinate direction.
@@ -50,7 +50,7 @@ theorem p460_l59 (hu : HasFDerivAt u A x) (hv : HasFDerivAt v B x) (i : Fin m) :
   rw [(hu.hasLineDerivAt _).lineDeriv,(hv.hasLineDerivAt _).lineDeriv]
   refine ⟨by simpa [add_comm] using ((hu.mul hv).hasLineDerivAt (p447_l32 i)).lineDeriv, fun h => ?_⟩
   exact (((theorem_8_3_2_b (s := univ) hu.hasFDerivWithinAt hv.hasFDerivWithinAt h).hasFDerivAt
-    univ_mem).hasLineDerivAt _).lineDeriv
+    univ_mem).hasLineDerivAt (p447_l32 i)).lineDeriv
 
 -- 461:9-11 Differentiate one factor at a time, including zero factors.
 theorem p461_l09 (q : Fin k → Point m → ℝ) (D : Fin k → Point m →L[ℝ] ℝ)
@@ -75,7 +75,7 @@ theorem p462_l29 {q : Point n → Point k} {D : Point n →L[ℝ] Point k} (hf :
     (hq : HasFDerivAt q D (f x)) : definition_8_2_3 (q ∘ f) x = definition_8_2_3 q (f x) * definition_8_2_3 f x := by
   have row {a b : ℕ} {y : Point a} {u : Point a → Point b} {T : Point a →L[ℝ] Point b}
       (h : HasFDerivAt u T y) (j i) : definition_8_2_3 u y j i = T (p447_l32 i) j :=
-    (((PiLp.hasFDerivAt_apply 2 (u y) j).comp y h).hasLineDerivAt _).lineDeriv
+    (((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 (u y) j).comp y h).hasLineDerivAt (p447_l32 i)).lineDeriv
   ext j i
   rw [row (hq.comp x hf),Matrix.mul_apply]
   simpa [row hf,Matrix.mulVec,dotProduct] using congrFun
@@ -86,9 +86,9 @@ theorem p463_l09 {q : Point n → ℝ} {D : Point n →L[ℝ] ℝ} (hf : HasFDer
     (hq : HasFDerivAt q D (f x)) (i : Fin m) : definition_8_2_2 (q ∘ f) x i =
       ∑ j, definition_8_2_2 q (f x) j * definition_8_2_3 f x j i := by
   have e (j) : definition_8_2_3 f x j i = L (p447_l32 i) j :=
-    (((PiLp.hasFDerivAt_apply 2 (f x) j).comp x hf).hasLineDerivAt _).lineDeriv
+    (((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 (f x) j).comp x hf).hasLineDerivAt (p447_l32 i)).lineDeriv
   simp_rw [e]
-  exact ((hq.comp x hf).hasLineDerivAt _).lineDeriv.trans
+  exact ((hq.comp x hf).hasLineDerivAt (p447_l32 i)).lineDeriv.trans
     ((proposition_8_2_2 (s := univ) univ_mem hq.hasFDerivWithinAt).2 _)
 
 -- 463:46-464:20 Stationary pressure sampled on a differentiable trajectory has rate dP(v), the sum of partials times velocity components.
@@ -118,7 +118,7 @@ theorem definition_8_3_2 (hu : HasFDerivAt u A x) (v : Point m) : A v = ⟪gradi
 -- 465:39-50 The Cartesian gradient has the partial derivatives as coordinates.
 theorem p465_l39 (hu : HasFDerivAt u A x) (i : Fin m) : gradient u x i = definition_8_2_2 u x i := by
   rw [definition_8_2_2,(hu.hasLineDerivAt _).lineDeriv,definition_8_3_2 hu,real_inner_comm]
-  exact (EuclideanSpace.basisFun_inner _ _).symm
+  exact (EuclideanSpace.basisFun_inner _ _ _ _).symm
 
 -- 465:51-58 Unit direction derivative equals gradient length times the angle cosine.
 theorem p465_l51 (hu : HasFDerivAt u A x) {e : Point m} (he : ‖e‖ = 1) :
@@ -140,11 +140,11 @@ theorem p465_l59 (hu : HasFDerivAt u A x) (hg : gradient u x ≠ 0) {e : Point m
       apply sub_eq_zero.mp
       apply norm_eq_zero.mp
       have q := norm_sub_sq_real w (‖y‖⁻¹ • y)
-      rw [hw,norm_smul_inv_norm hg,real_inner_smul_right,real_inner_comm,hw',inv_mul_cancel₀ h.ne'] at q
+      rw [hw,show ‖‖y‖⁻¹ • y‖ = 1 by rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (by positivity),inv_mul_cancel₀ h.ne'],real_inner_smul_right,real_inner_comm,hw',inv_mul_cancel₀ h.ne'] at q
       nlinarith
     · rintro rfl; rw [real_inner_smul_right,p452_l04]; field_simp
   refine ⟨by rw [definition_8_3_2 hu]; simpa [he] using abs_real_inner_le_norm (gradient u x) e,
-    eq e he,?_,by rw [definition_8_3_2 hu]; rfl⟩
+    eq e he,?_,by rw [definition_8_3_2 hu]⟩
   simpa [neg_eq_iff_eq_neg] using eq (-e) (by simp [he])
 
 -- 466:9-19 Contraction with the cosines of the angles to all coordinate axes.
@@ -152,7 +152,7 @@ theorem p466_l09 (hu : HasFDerivAt u A x) {e : Point m} (he : ‖e‖ = 1) :
     A e = ∑ i, definition_8_2_2 u x i * Real.cos (angle (p447_l32 i) e) := by
   rw [(proposition_8_2_2 (s := univ) univ_mem hu.hasFDerivWithinAt).2]
   apply Finset.sum_congr rfl; intro i _; congr 1
-  have h : ⟪p447_l32 i,e⟫ = e i := EuclideanSpace.basisFun_inner _ _
+  have h : ⟪p447_l32 i,e⟫ = e i := EuclideanSpace.basisFun_inner _ _ _ _
   rw [← h,(p452_l11 _ _).2,he]; simp [p447_l32]
 
 -- 466:28-35 Pointwise ideal pressure-force law, solved for acceleration at positive density.

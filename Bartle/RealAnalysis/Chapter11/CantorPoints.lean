@@ -154,7 +154,11 @@ theorem p330_l20 : MapsTo binaryMap cantorSet (Icc 0 1) ∧
   refine ⟨fun x _ => ⟨ofDigits_nonneg _,ofDigits_le_one _⟩,fun y hy => ?_⟩
   obtain ⟨d,rfl,_⟩ := p060_l57 y hy
   let a : ℕ → Fin 3 := fun i => ⟨2*(d i).val,by have := (d i).isLt; omega⟩
-  have h (i : ℕ) : a i ≠ 1 := by dsimp [a]; omega
+  have h (i : ℕ) : a i ≠ 1 := by
+    intro e
+    have v := congrArg Fin.val e
+    change 2*(d i).val = 1 at v
+    omega
   have e : halfDigit ∘ a = d := by funext i; apply Fin.ext; simp [a,halfDigit]
   exact ⟨_,ofDigits_zero_two_sequence_mem_cantorSet h,by rw [(p330_l15 a h).1,e]⟩
 
@@ -212,7 +216,7 @@ theorem hint_11_1_24 (hx : x ∈ cantorSet) :
   choose k hk using nearby hx
   have p := fun n => (hk n).2.2.2
   exact ⟨fun n => ((k n:ℝ)+1/2)/3^n,⟨approachByCells fun n => (p n).2,
-    fun n _ => ⟨(p n).1,fun e => (p n).1 (e.symm ▸ hx)⟩⟩,
+    fun n _ => ⟨(p n).1,fun e => (p n).1 (by dsimp only at e; rw [e]; exact hx)⟩⟩,
     fun n => ⟨_,(hk n).1,(hk n).2.1,rfl⟩⟩
 
 theorem exercise_11_1_23 (hx : x ∈ cantorSet) : Accum cantorSet x :=

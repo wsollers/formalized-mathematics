@@ -53,7 +53,7 @@ theorem exercise_5_4_9_d (u v a b s : ℝ) (hs : 0 < s) (h : 0 < u^2+v^2) :
   unfold p283_l34
   rw [div_pos_iff_of_pos_right k,div_lt_iff₀ k,zero_mul,sub_pos,sub_neg,
     show (s*u)^2+(s*v)^2 = s^2*(u^2+v^2) by ring,sqrt_mul (sq_nonneg _),sqrt_sq hs.le]
-  refine ⟨Iff.rfl,Iff.rfl,?_⟩; field_simp; ring
+  refine ⟨Iff.rfl,Iff.rfl,?_⟩; field_simp <;> ring
 
 -- 284:4-9 exercise GraphCurvature | Graph parameter gives velocity (1,y′), acceleration (0,y″), and the second derivative controls orientation.
 theorem exercise_5_4_9_e (v b : ℝ) :

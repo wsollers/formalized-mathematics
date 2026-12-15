@@ -50,7 +50,7 @@ theorem p219_l33_uniform : UC rough univ := by
     have L := lowError n y (x-y)
     rw [show y+(x-y) = x by ring] at L
     exact L.trans_lt ((lt_div_iff₀' (by positivity)).mp t))
-  exact p156_l04.mpr ((uniformContinuous_const (a := (3:ℝ))).add U).uniformContinuousOn
+  exact p156_l04.mpr ((uniformContinuous_const (b := (3:ℝ))).add U).uniformContinuousOn
 
 lemma choosePhase (u : ℝ) :
     ∃ r : ℕ, 1 ≤ r ∧ r ≤ 2 ∧ (1:ℝ)/2 ≤ |cos (u+π*(r/2:ℝ))-cos u| := by
@@ -86,7 +86,7 @@ theorem p219_l33_secant (x : ℝ) (n : ℕ) : ∃ h : ℝ, 0 < h ∧ h ≤ (1/12
     simp only [C,Finset.sum_range_succ,Finset.sum_sub_distrib]; ring
   have U : (1/2:ℝ)^n/2 ≤ |tone n (x+h)-tone n x| := by
     rw [tone,tone,← mul_sub,abs_mul,abs_of_pos (by positivity : 0 < (1/2:ℝ)^n),
-      mul_add,show π*128^n*h = π*(r/2:ℝ) by unfold h; field_simp; ring]
+      mul_add,show π*128^n*h = π*(r/2:ℝ) by unfold h; field_simp <;> ring]
     linarith [mul_le_mul_of_nonneg_left A (by positivity : 0 ≤ (1/2:ℝ)^n)]
   have K : (64:ℝ)^n*h ≤ (1/2:ℝ)^n := by
     apply (mul_le_mul_of_nonneg_left B (by positivity : 0 ≤ (64:ℝ)^n)).trans
@@ -97,7 +97,7 @@ theorem p219_l33_secant (x : ℝ) (n : ℕ) : ∃ h : ℝ, 0 < h ∧ h ≤ (1/12
   rw [abs_of_pos H] at L
   have D := abs_sub (rough (x+h)-rough x) (∑ j ∈ Finset.range n, (tone j (x+h)-tone j x))
   rw [T,add_sub_cancel_left] at D
-  rw [T]; linarith
+  rw [T]; nlinarith only [K,L,D,U,show 0 ≤ (64:ℝ)^n*h by positivity]
 
 theorem p219_l33 : UC rough univ ∧ UD (area rough 0) rough univ ∧
     ∀ x, ¬ DifferentiableAt ℝ rough x := by
@@ -117,10 +117,10 @@ theorem p219_l35 (x L : ℝ) : ¬ Tendsto (fun h => rough (x+h)/h) (𝓝[≠] 0)
   have B : Tendsto (fun h => rough (x+h)) (𝓝[≠] 0) (𝓝 0) := by
     rw [mul_zero] at A
     exact A.congr' (eventually_mem_nhdsWithin.mono fun _ k => div_mul_cancel₀ _ k)
-  have C : ContinuousAt rough x := (ucCont p219_l33_uniform).continuousAt univ_mem
+  have C : ContinuousAt rough x := (uniformContinuousOn_univ.mp (p156_l04.mp p219_l33_uniform)).continuous.continuousAt
   have D := tendsto_nhds_unique B (show Tendsto (fun h => rough (x+h)) (𝓝[≠] 0) (𝓝 (rough x)) by
-    simpa using (C.tendsto.comp (show Tendsto (fun h => x+h) (𝓝[≠] 0) (𝓝 x) by
-      simpa using (tendsto_id.mono_left (nhdsWithin_le_nhds (s := ({0} : Set ℝ)ᶜ))).const_add x)))
+    simpa only [Function.comp_def] using (C.tendsto.comp (show Tendsto (fun h => x+h) (𝓝[≠] 0) (𝓝 x) by
+      simpa using ((tendsto_id (x := (𝓝 (0 : ℝ)))).mono_left nhdsWithin_le_nhds).const_add x)))
   have R := norm_tsum_le_tsum_norm (toneSummable x).norm
   have W := (toneSummable x).norm.tsum_le_tsum (fun n => toneMajorant n x) geomHalf
   rw [tsum_geometric_of_lt_one (by norm_num) (by norm_num)] at W

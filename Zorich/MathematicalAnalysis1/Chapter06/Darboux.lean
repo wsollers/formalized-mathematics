@@ -28,7 +28,7 @@ theorem proposition_6_1_1 (h : Proper f a b) : Bounded f a b := by
   obtain ⟨i,hi,hx'⟩ := locate q.p (x := x) ⟨ha,hx.2⟩
   let r : Tagged a b := ⟨q.p,Function.update q.t i x,by
     intro j hj; by_cases e : j = i
-    · subst j; simpa using (Set.Ioc_subset_Icc_self hx' : x ∈ cell q.p i)
+    · subst j; simpa [cell] using (Set.Ioc_subset_Icc_self hx' : x ∈ cell q.p i)
     · simpa [e] using q.mem j hj⟩
   have u := H r q hq hq
   unfold definition_6_1_3 at u
@@ -151,7 +151,7 @@ theorem p360_l55 : ∃ f : ℝ → ℝ, IsLUB (f '' Set.Icc 0 1) 1 ∧ 1 ∉ f '
   refine ⟨fun x => if x = 1 then 0 else x,?_⟩
   have h : (fun x : ℝ => if x = 1 then 0 else x) '' Set.Icc 0 1 = Set.Ico 0 1 := by
     ext x; constructor
-    · rintro ⟨y,⟨u,v⟩,rfl⟩; split <;> simp_all [lt_of_le_of_ne]
+    · rintro ⟨y,⟨u,v⟩,rfl⟩; dsimp only; split <;> simp_all [lt_of_le_of_ne]
     · intro hx; exact ⟨x,⟨hx.1,hx.2.le⟩,if_neg hx.2.ne⟩
   rw [h]; exact ⟨isLUB_Ico zero_lt_one,by simp⟩
 

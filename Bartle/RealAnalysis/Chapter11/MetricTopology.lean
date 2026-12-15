@@ -13,11 +13,11 @@ theorem hint_11_4_7 (x : S) : DistanceBall discrete x 1 = {x} := by
   ext y
   by_cases h : x = y
   · subst y; simp [DistanceBall,definition_11_4_3,discrete]
-  · simp [DistanceBall,definition_11_4_3,discrete,h,h.symm]
+  · simp [DistanceBall,definition_11_4_3,discrete,h,Ne.symm h]
 
 theorem exercise_11_4_7 (G : Set S) : ballOpen discrete G ∧ ballOpen discrete Gᶜ := by
   have o (A : Set S) : ballOpen discrete A := fun x h =>
-    ⟨1,one_pos,by rw [hint_11_4_7]; exact singleton_subset_iff.mpr h⟩
+    ⟨1,one_pos,by change DistanceBall discrete x 1 ⊆ A; rw [hint_11_4_7]; exact singleton_subset_iff.mpr h⟩
   exact ⟨o G,o Gᶜ⟩
 
 theorem definition_11_4_9_counterexample :

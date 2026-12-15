@@ -19,8 +19,9 @@ theorem midterm_2_1 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   rcases h.eq_or_lt with rfl|l
   · rfl
   have j (x) (hx : x ∈ Ioo s t) : HasDerivAt (fun y => ⟪v y,v y⟫) 0 x := by
-    simpa [real_inner_comm (v x) (a x),p x hx] using (d x hx).inner ℝ (d x hx)
-  obtain ⟨x,hx,e⟩ := exists_hasDerivAt_eq_slope _ _ l (c.inner ℝ c) j
+    have q : ⟪v x,a x⟫ = 0 := (real_inner_comm _ _).trans (p x hx)
+    simpa [q,p x hx] using (d x hx).inner ℝ (d x hx)
+  obtain ⟨x,hx,e⟩ := exists_hasDerivAt_eq_slope _ _ l (c.inner c) j
   simp only [real_inner_self_eq_norm_sq] at e
   have := (div_eq_zero_iff.mp e.symm).resolve_right (sub_ne_zero.mpr l.ne')
   nlinarith [norm_nonneg (v s),norm_nonneg (v t)]
@@ -56,7 +57,7 @@ theorem midterm_2_3 :
       (by simpa using (tendsto_const_nhds (x := (0:ℝ))).max r)
       (b.mono fun _ h => h.1) (b.mono fun _ h => h.2)
   exact (hasDerivAt_iff_tendsto_slope.mp example_5_1_7.1).congr'
-    (self_mem_nhdsWithin.mono fun x hx => (k x hx).2.symm)
+    ((show ∀ᶠ x in 𝓝[≠] (0:ℝ), x ≠ 0 from self_mem_nhdsWithin).mono fun x hx => (k x hx).2.symm)
 abbrev MeanPointSelectionFallacy := @midterm_2_3
 
 private lemma pointTaylor (f : ℝ → ℝ) (n : ℕ) (a D : ℝ)
@@ -65,7 +66,7 @@ private lemma pointTaylor (f : ℝ → ℝ) (n : ℕ) (a D : ℝ)
     Tendsto (fun t => (f t-taylorWithinEval f n univ a t)/(t-a)^(n+1))
       (𝓝[≠] a) (𝓝 (D/((n+1).factorial:ℝ))) := by
   induction n generalizing f with
-  | zero => simpa [slope_def_field] using hasDerivAt_iff_tendsto_slope.mp d
+  | zero => simpa [show slope f a = (fun t => (f t-f a)/(t-a)) from funext (slope_def_field f a)] using hasDerivAt_iff_tendsto_slope.mp d
   | succ n ih =>
     have j : ∀ᶠ t in 𝓝 a, DifferentiableAt ℝ f t := by simpa using h 0 (by omega)
     have k (i) (hi : i < n) : ∀ᶠ t in 𝓝 a, DifferentiableAt ℝ (iteratedDeriv i (deriv f)) t := by
@@ -79,13 +80,13 @@ private lemma pointTaylor (f : ℝ → ℝ) (n : ℕ) (a D : ℝ)
       (g' := fun x => ((n:ℝ)+2)*(x-a)^(n+1))
       ((j.filter_mono nhdsWithin_le_nhds).mono fun x hx => hx.hasDerivAt.sub (p x))
       (.of_forall fun x => by
-        convert ((hasDerivAt_id' x).sub_const a).pow (n+2) using 1
+        convert! ((hasDerivAt_id' x).sub_const a).pow (n+2) using 1
         push_cast; ring)
-      (self_mem_nhdsWithin.mono fun x hx =>
+      ((show ∀ᶠ x in 𝓝[≠] a, x ≠ a from self_mem_nhdsWithin).mono fun x hx =>
         mul_ne_zero (by positivity) (pow_ne_zero _ (sub_ne_zero.mpr hx))) ?_ ?_ ?_
-    · simpa using ((j.self_of_nhds.continuousAt.sub (p a).continuousAt).tendsto.mono_left
+    · simpa [Pi.sub_def] using ((j.self_of_nhds.continuousAt.sub (p a).continuousAt).tendsto.mono_left
         (nhdsWithin_le_nhds (s := {a}ᶜ)))
-    · simpa using (((tendsto_id (α := ℝ) (f := 𝓝 a)).sub_const a).pow (n+2)).mono_left
+    · simpa using (((tendsto_id (α := ℝ) (x := 𝓝 a)).sub_const a).pow (n+2)).mono_left
         (nhdsWithin_le_nhds (s := {a}ᶜ))
     · rw [Nat.factorial_succ,Nat.cast_mul,Nat.cast_succ,Nat.cast_succ]
       convert l using 1
@@ -112,7 +113,7 @@ theorem midterm_2_4 (f θ : ℝ → ℝ) (n : ℕ) (a D : ℝ)
       exact mul_le_of_le_one_left (abs_nonneg _) ht.1.2.le
     filter_upwards [s,self_mem_nhdsWithin] with t ht ha
     exact fun e => mul_ne_zero ht.1.1.ne' (sub_ne_zero.mpr (show t ≠ a from ha))
-      (add_right_eq_self.mp (show ξ t = a from e))
+      (by change a + θ t*(t-a) = a at e; linarith)
   have l := ((pointTaylor f n a D h d).mul_const (n.factorial:ℝ)).div
     ((hasDerivAt_iff_tendsto_slope.mp d).comp u) ne
   rw [Nat.factorial_succ,Nat.cast_mul,Nat.cast_succ,show D/(((n:ℝ)+1)*n.factorial)*n.factorial/D =
@@ -122,7 +123,7 @@ theorem midterm_2_4 (f θ : ℝ → ℝ) (n : ℕ) (a D : ℝ)
     (eventually_ne_nhds ne)] with x hx ha hn
   have z : x-a ≠ 0 := sub_ne_zero.mpr ha
   have k := hx.1.1.ne'
-  simp only [Function.comp_apply,slope_def_field,ξ,add_sub_cancel_left] at hn ⊢
+  simp only [Pi.div_apply,Function.comp_apply,slope_def_field,ξ,add_sub_cancel_left] at hn ⊢
   have w := (div_ne_zero_iff.mp hn).1
   rw [hx.2,pow_succ]
   field_simp

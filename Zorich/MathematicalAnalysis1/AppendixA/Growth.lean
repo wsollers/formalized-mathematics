@@ -46,7 +46,7 @@ theorem example_a_3_1 (k x₀ : ℝ) :
       ∀ (x : ℝ → ℝ) (t : ℝ), 0 ≤ t → x 0 = x₀ →
         (∀ u ∈ Icc 0 t, HasDerivAt x (k*x u) u) → x t = X t := by
   refine ⟨by simp, fun t => ?_, fun x t ht h hx => ?_⟩
-  · convert (((hasDerivAt_id' t).const_mul k).exp.const_mul x₀) using 1
+  · convert! (((hasDerivAt_id' t).const_mul k).exp.const_mul x₀) using 1
     ring
   · rw [Chapter05.p316_l32 ht hx, h]
 abbrev BiomassInitialValueLaw := @example_a_3_1
@@ -118,7 +118,7 @@ lemma decreasingMagnitude {w d : ℝ → ℝ} (ht : 0 ≤ t)
     (hs : ∀ u ∈ Icc 0 t, w u*d u ≤ 0) : |w t| ≤ |w 0| := by
   have hd (u) (hu : u ∈ Icc 0 t) :
       HasDerivAt (fun z => w z ^ 2) (2 * (w u * d u)) u := by
-    convert (h u hu).pow 2 using 1
+    convert! (h u hu).pow 2 using 1
     norm_num <;> ring
   have ha : AntitoneOn (fun z => w z ^ 2) (Icc 0 t) :=
     antitoneOn_of_deriv_nonpos (convex_Icc 0 t)
@@ -151,14 +151,14 @@ theorem p581_l39 (hk : 0 < k) (hM : 0 < M) (h₀ : x₀ ∈ Icc 0 M) :
         (mul_nonneg hm (exp_pos _).le)) hM.le
     · have d := ((((hasDerivAt_id' u).const_mul k).neg.exp).const_mul (M-x₀)).const_add x₀
       have ne := (den u).ne'
-      convert (hasDerivAt_const u (M*x₀)).div d ne using 1
+      convert! (hasDerivAt_const u (M*x₀)).div d ne using 1
       dsimp [X]
       field_simp [ne, hM.ne'] <;> ring
   refine ⟨init, sol, fun x t ht hi h => ?_⟩
   let w := fun u => (x u-X u)*exp (-(k*u))
   let d := fun u => -(k/M)*(x u+X u)*w u
   have hw (u) (hu : u ∈ Icc 0 t) : HasDerivAt w (d u) u := by
-    convert ((h u hu).2.sub (sol u).2).mul (((hasDerivAt_id' u).const_mul k).neg.exp) using 1
+    convert! ((h u hu).2.sub (sol u).2).mul (((hasDerivAt_id' u).const_mul k).neg.exp) using 1
     dsimp [w, d]; ring
   have bound : |w t| ≤ |w 0| := decreasingMagnitude ht hw (by
     intro u hu
@@ -178,7 +178,7 @@ theorem problem_a_3_2 {c : ℝ} (hc : 0 < c) (C T₀ : ℝ) :
         (∀ u ∈ Icc 0 t, HasDerivAt y (-c*(y u-C)) u) → y t = T t) ∧
       Tendsto T atTop (𝓝 C) := by
   refine ⟨by simp, fun u => ?_, fun y t ht h hy => ?_, ?_⟩
-  · convert ((((hasDerivAt_id' u).const_mul (-c)).exp.const_mul (T₀-C)).const_add C) using 1
+  · convert! ((((hasDerivAt_id' u).const_mul (-c)).exp.const_mul (T₀-C)).const_add C) using 1
     ring
   · have e := Chapter05.p316_l32 (f := fun u => y u-C) (α := -c) ht
       (fun u hu => (hy u hu).sub_const C)

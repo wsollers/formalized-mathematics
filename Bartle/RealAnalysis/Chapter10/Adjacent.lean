@@ -19,7 +19,7 @@ theorem p292_l46 (f : ℝ → ℝ) (p : Chain a b P) (i : Fine (p160_l63 c δ γ
       S f P = S f U + S f V := by
   have left {u v T} (q : Chain u v T) (m : v ≤ c) (j : Fine (p160_l63 c δ γ) T) : Fine δ T := by
     apply example_5_5_4_a q j; intro t ht
-    rcases (ht.2.trans m).eq_or_lt with rfl|h <;> simp [p160_l63,*]
+    rcases (ht.2.trans m).eq_or_lt with rfl|h <;> simp [p160_l63, *]
   have right {u v T} (q : Chain u v T) (m : c ≤ u) (j : Fine (p160_l63 c δ γ) T) : Fine γ T := by
     apply example_5_5_4_a q j; intro t ht
     rcases (m.trans ht.1).eq_or_lt with rfl|h
@@ -27,7 +27,7 @@ theorem p292_l46 (f : ℝ → ℝ) (p : Chain a b P) (i : Fine (p160_l63 c δ γ
     simp [p160_l63,h.ne',h.not_gt]
   induction p with
   | @single a b t h ht =>
-    have e : t = c := p292_l42 i (by simp) (show c ∈ Icc a b from ⟨l.le,r.le⟩)
+    have e : t = c := p292_l42 (I := ⟨a,b,t⟩) i (by simp) (show c ∈ Icc a b from ⟨l.le,r.le⟩)
     subst t
     refine ⟨[⟨a,c,c⟩],[⟨c,b,c⟩],.single l ⟨l.le,le_rfl⟩,.single r ⟨le_rfl,r.le⟩,
       oneFine.mpr ?_,oneFine.mpr ?_,by simp; ring⟩
@@ -47,9 +47,9 @@ theorem p292_l46 (f : ℝ → ℝ) (p : Chain a b P) (i : Fine (p160_l63 c δ γ
 theorem HasG.join (l : a ≤ c) (r : c ≤ b) (h : HasG f a c L) (k : HasG f c b K) :
     HasG f a b (L+K) := by
   rcases l.eq_or_lt with rfl|l
-  · rwa [theorem_10_1_2 le_rfl h (selfG ..),zero_add]
+  · rwa [theorem_10_1_2 le_rfl h (selfG f _),zero_add]
   rcases r.eq_or_lt with rfl|r
-  · rwa [theorem_10_1_2 le_rfl k (selfG ..),add_zero]
+  · rwa [theorem_10_1_2 le_rfl k (selfG f _),add_zero]
   apply (strictG (l.trans r)).mpr; intro e he
   obtain ⟨δ,d,D⟩ := (strictG l).mp h _ (half_pos he)
   obtain ⟨γ,g,H⟩ := (strictG r).mp k _ (half_pos he)
@@ -77,7 +77,7 @@ theorem theorem_10_1_8 (l : a < c) (r : c < b) :
 
 theorem G.subinterval (h : G f a b) (l : a ≤ c) (m : c ≤ d) (r : d ≤ b) : G f c d := by
   rcases m.eq_or_lt with rfl|m
-  · exact ⟨_,selfG ..⟩
+  · exact ⟨_,selfG f _⟩
   have s : G f c b := by
     rcases l.eq_or_lt with rfl|l
     · exact h
@@ -96,7 +96,7 @@ theorem G.val (h : G f a b) (l : a ≤ b) : HasG f a b (GI f a b) := by
 theorem HasG.val (h : HasG f a b L) (l : a ≤ b) : GI f a b = L :=
   theorem_10_1_2 l (G.val ⟨_,h⟩ l) h
 
-@[simp] theorem giSelf (f : ℝ → ℝ) (a : ℝ) : GI f a a = 0 := (selfG ..).val le_rfl
+@[simp] theorem giSelf (f : ℝ → ℝ) (a : ℝ) : GI f a a = 0 := (selfG f _).val le_rfl
 
 theorem giRev (f : ℝ → ℝ) (a b : ℝ) : GI f b a = -GI f a b := by
   rcases lt_trichotomy a b with h|rfl|h
@@ -113,7 +113,7 @@ theorem p293_l27 (p : Chain a b P) (h : G f a b) :
   | single l t => simpa using h
   | join p q hp hq =>
     obtain ⟨u,v⟩ := (theorem_10_1_8 (chainLt p) (chainLt q)).1.mp h
-    simpa [h.cut (chainLt p).le (chainLt q).le,(hp u).2,(hq v).2,List.forall_mem_append] using
+    simpa [h.cut (chainLt p).le (chainLt q).le,(hp u).2,(hq v).2,List.forall_mem_append,or_imp,forall_and] using
       And.intro (hp u).1 (hq v).1
 
 theorem p293_l28 (h : GO f a c) (k : GO f c b) : GO f a b ∧ GI f a b = GI f a c+GI f c b := by

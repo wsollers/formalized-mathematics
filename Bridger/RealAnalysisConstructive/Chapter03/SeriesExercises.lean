@@ -37,7 +37,7 @@ theorem exercise_3_3_2_c :
 theorem exercise_3_3_2_d :
     Tendsto (pref (fun i => cos (harm i))) atTop atTop ∧
     Tendsto (pref (fun i => sin (harm i))) atTop atTop := by
-  have k : Lim (fun i => cos (harm i)) 1 := by simpa using p133_l119.1.cos
+  have k : Lim (fun i => cos (harm i)) 1 := by simpa [Function.comp_def] using (Real.continuous_cos.tendsto 0).comp p133_l119.1
   constructor
   · apply escapeOfPositive (k.eventually_const_le zero_lt_one)
     exact corollary_3_3_14 fun h => one_ne_zero (tendsto_nhds_unique k h)
@@ -66,6 +66,7 @@ theorem exercise_3_3_4 : Lim rootStep 0 ∧ Tendsto (pref rootStep) atTop atTop 
       tendsto_atTop_mono (fun _ => le_add_of_nonneg_left (by positivity)) u
     apply v.inv_tendsto_atTop.congr
     intro i
+    change (√((i:ℝ)+1+1)+√((i:ℝ)+1))⁻¹ = _
     rw [← one_div,div_eq_iff (by positivity)]
     exact (p144_l78 i).symm
   · have e (i : ℕ) : pref rootStep i = √((i:ℝ)+1)-1 := by
@@ -85,7 +86,7 @@ theorem p144_l93 :
     Conditional alternatingRoot ∧ ∀ i, alternatingRoot i*alternatingRoot i = harm i := by
   have p : ∀ i, 0 ≤ halfPower i := fun _ => Real.sqrt_nonneg _
   have d : Antitone halfPower := fun _ _ l => Real.sqrt_le_sqrt (harmAnti l)
-  have v : Lim halfPower 0 := by simpa [halfPower] using p133_l119.1.sqrt
+  have v : Lim halfPower 0 := by unfold halfPower; simpa using p133_l119.1.sqrt
   refine ⟨⟨exercise_3_3_14 p d v,?_⟩,fun i => ?_⟩
   · intro h
     apply p133_l119.2
@@ -128,9 +129,9 @@ theorem exercise_3_3_13 : Conv (fun i => (((i:ℝ)+1)/(i+1+1))^((i+1)*(i+2))) :=
   have h := one_add_mul_le_pow (show (-2:ℝ) ≤ 1/((i:ℝ)+1) by
     linarith [posHarm i,show 1/((i:ℝ)+1) = harm i by rfl]) (i+1)
   have u : (2:ℝ) ≤ (1+1/((i:ℝ)+1))^(i+1) := by
-    push_cast at h; rw [mul_one_div,div_self (by positivity)] at h; norm_num at h; exact h
+    push_cast at h; rw [mul_one_div,div_self (by positivity)] at h; norm_num at h; simpa [one_div] using h
   rw [abs_of_nonneg (by positivity),show ((i:ℝ)+1)/(i+1+1) = (1+1/((i:ℝ)+1))⁻¹ by
-    field_simp; ring,inv_pow,pow_mul,← one_div]
+    field_simp <;> ring,inv_pow,pow_mul,← one_div]
   exact one_div_le_one_div_of_le (by positivity) ((pow_le_pow_left₀ (by norm_num) u (i+1)).trans
     (pow_le_pow_right₀ (by linarith) (by omega)))
 

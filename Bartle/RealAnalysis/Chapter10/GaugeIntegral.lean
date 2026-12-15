@@ -16,7 +16,8 @@ theorem Path.join (p : Path a c P) (q : Path c b Q) : Path a b (P ++ Q) := by
   rcases p with p|⟨rfl,rfl⟩
   · rcases q with q|⟨rfl,rfl⟩
     · exact .inl (.join p q)
-    simpa using (Or.inl p : Path a c P)
+    rw [List.append_nil]
+    exact .inl p
   exact q
 
 theorem pathExists (l : a ≤ b) (h : Gauge δ a b) : ∃ P, Path a b P ∧ Fine δ P := by
@@ -92,7 +93,9 @@ theorem exercise_10_1_6 (l : a < b) : HasG f a b L ↔ ∀ ε : ℝ, 0 < ε → 
   constructor <;> intro h e he <;> obtain ⟨δ,d,H⟩ := h e he
   · exact ⟨δ,d,fun P p i => H P p (fineWidth p fun I j => (i I j).2)⟩
   refine ⟨fun t => δ t/2,fun t ht => half_pos (d t ht),fun P p i => H P p ?_⟩
-  intro I j; simpa using exercise_10_1_1_a p i I j
+  intro I j
+  obtain ⟨l,r⟩ := exercise_10_1_1_a p i I j
+  exact ⟨l,by linarith⟩
 
 theorem theorem_10_1_3 (l : a < b) (r : HasR f a b L) : HasG f a b L := by
   apply (strictG l).mpr

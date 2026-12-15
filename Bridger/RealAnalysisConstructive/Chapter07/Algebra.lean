@@ -38,10 +38,11 @@ theorem exercise_7_1_4 (u : FS) (f : ℝ → ℝ) (S : Set ℝ) :
 def spikes (n : ℕ) (x : ℝ) := if x = n then harm n else 0
 
 theorem exercise_7_1_4_pair_counterexample : CauchyU spikes univ ∧
-    ¬∃ (s : SeqR) z, Lim s z ∧ ∀ᶠ n in atTop, ∀ m ≥ n, ∀ x ∈ (univ : Set ℝ),
+    ¬∃ (s : SeqR) (z : ℝ), Lim s z ∧ ∀ᶠ n in atTop, ∀ m ≥ n, ∀ x ∈ (univ : Set ℝ),
       |spikes n x-spikes m x| ≤ |s n-s m| := by
   have h : U spikes (fun _ => 0) univ := envelope p133_l119.1 (Eventually.of_forall
-    fun n x _ => by simp [spikes]; split <;> simp [abs_of_nonneg (show 0 ≤ harm n by unfold harm; positivity),harm] <;> positivity)
+    fun n x _ => by
+      by_cases r : x = (n:ℝ) <;> simp [spikes,r,abs_of_pos (posHarm n),(posHarm n).le])
   refine ⟨proposition_7_1_9 h,?_⟩
   rintro ⟨s,z,l,w⟩
   obtain ⟨N,t⟩ := eventually_atTop.mp ((w.and (l.eventually
@@ -70,8 +71,9 @@ theorem exercise_7_1_4_pair_counterexample : CauchyU spikes univ ∧
     unfold y at D
     rw [← sub_mul,add_sub_add_right_eq_sub,sub_sub_sub_cancel_right,abs_mul,abs_of_pos (by positivity : 0 < (2:ℝ)*N)] at D
     have E' : N+i.val ≠ N+j.val := by omega
+    have Ereal : (↑(N+i.val) : ℝ) ≠ ↑(N+j.val) := by exact_mod_cast E'
     have H := (t (N+i.val) (by omega)).1.1 (N+j.val) (by omega) (N+i.val : ℕ) trivial
-    simp only [spikes,if_pos rfl,if_neg (Nat.cast_ne.mpr E'),sub_zero,
+    simp only [spikes,if_pos rfl,if_true,if_neg Ereal,sub_zero,
       abs_of_pos (show 0 < harm (N+i.val) by unfold harm; positivity)] at H
     have C : 1/(2*N:ℝ) ≤ harm (N+i.val) := by
       unfold harm; push_cast; apply one_div_le_one_div_of_le (by positivity)
@@ -87,8 +89,9 @@ theorem exercise_7_1_4_pair_corrected : CauchyU u S ↔ ∃ w : SeqR, Lim w 0 �
     obtain ⟨f,k⟩ := proposition_7_1_10 h
     obtain ⟨w,_,l,t⟩ := (exercise_7_1_4 _ _ _).mp k
     obtain ⟨N,r⟩ := eventually_atTop.mp t
-    exact ⟨w,l,N,fun n j m d x i => by linarith [abs_sub_le (u n x) (f x) (u m x),
-      r n j x i,r m d x i,abs_sub_comm (f x) (u m x)]⟩
+    exact ⟨w,l,N,fun n j m d x i => by
+      linarith [abs_sub_le (u n x) (f x) (u m x),
+        r n j x i,r m d x i,abs_sub_comm (f x) (u m x)]⟩
   rintro ⟨w,l,N,t⟩ e p
   obtain ⟨K,r⟩ := eventually_atTop.mp (l.eventually (gt_mem_nhds (half_pos p)))
   exact ⟨max K N,fun n j m d x i => by
@@ -126,7 +129,7 @@ theorem exercise_7_1_16 (P : ℕ → Polynomial ℝ) (h : U (fun n => (P n).eval
     simp at A B; linarith
   simp only [Polynomial.eval_add,Polynomial.eval_C]
   exact tendsto_nhds_unique (((point h 0 trivial).sub_const (Q.eval 0)).const_add
-    (Q.eval x) |>.congr' k.symm) (point h x trivial)
+    (Q.eval x) |>.congr' (k.mono fun _ h => h.symm)) (point h x trivial)
 
 lemma combineU {w : FS} {F : ℝ → ℝ} (h : U u f S) (k : U v g S)
     (A : ℝ) (p : 0 < A) (t : ∀ n x, x ∈ S →
@@ -160,6 +163,7 @@ theorem exercise_7_1_18_example :
     fun e p => ⟨0,fun _ _ _ _ => by simpa using p.le⟩,fun h => ?_⟩
   obtain ⟨N,t⟩ := h 1 one_pos
   have k := t N le_rfl (2*(N+1:ℝ)) trivial
+  dsimp only at k
   rw [show harm N*(2*(N+1:ℝ)) = 2 by unfold harm; field_simp] at k
   norm_num at k
 
@@ -186,7 +190,7 @@ theorem exercise_7_1_20 (h : U u f S) (k : U v g S) (p : 0 < a)
     have A := (r n x i).2
     have B : a ≤ |g x| := ge_of_tendsto (point k x i).abs (Eventually.of_forall fun n => (r n x i).2)
     have D := abs_pos.mp (p.trans_le A); have E := abs_pos.mp (p.trans_le B)
-    rw [show (v n x)⁻¹-(g x)⁻¹ = (g x-v n x)/(v n x*g x) by field_simp; ring,
+    rw [show (v n x)⁻¹-(g x)⁻¹ = (g x-v n x)/(v n x*g x) by field_simp <;> ring,
       abs_div,abs_mul,abs_sub_comm,div_le_iff₀ (mul_pos (p.trans_le A) (p.trans_le B))]
     exact (w n j x i).trans (by gcongr)
   exact exercise_7_1_19 h l (M := max M a⁻¹) fun n x i =>

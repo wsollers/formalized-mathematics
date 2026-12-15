@@ -11,8 +11,8 @@ theorem proposition_7_2_1_hint (s : OrdConnected S) (c : UC f S) (d : UC g S)
     |area f x y-area g x y| ≤ e*|y-x| := by
   have r {x y} (i : x ∈ S) (j : y ∈ S) (o : x ≤ y) :
       |area f x y-area g x y| ≤ e*(y-x) := by
-    have A := (ucCont c).mono (s.out i j)
-    have B := (ucCont d).mono (s.out i j)
+    have A := (p156_l04.mp c).continuousOn.mono (s.out i j)
+    have B := (p156_l04.mp d).continuousOn.mono (s.out i j)
     rw [← areaSub o A B]
     exact areaBound o (A.sub B) fun z l => h z (s.out i j l)
   rcases le_total x y with o|o
@@ -54,14 +54,14 @@ theorem proposition_7_2_3 (c : ∀ n, LocalUC (u n) (Ici a))
     (h : ∀ b ≥ a, U u f (Icc a b)) (w : p251_l68 u a) :
     ∃ s L, (∀ n, Upper (u n) a (s n)) ∧ Upper f a L ∧ Lim s L := by
   have t (x : ℝ) (i : a ≤ x) : Lim (fun n => area (u n) a x) (area f a x) :=
-    proposition_7_2_1_1 (fun n => c n le_rfl i) (h x i) (left_mem_Icc.mpr i) (right_mem_Icc.mpr i)
+    proposition_7_2_1_1 (fun n => c n (mem_Ici.mpr le_rfl) (mem_Ici.mpr i)) (h x i) (left_mem_Icc.mpr i) (right_mem_Icc.mpr i)
   have R (e : ℝ) (p : 0 < e) : ∃ C ≥ a, ∀ x > C, ∀ y > C,
       (∀ n, |area (u n) a x-area (u n) a y| ≤ e) ∧ |area f a x-area f a y| ≤ e := by
     obtain ⟨C,q,r⟩ := w _ p
     refine ⟨C,q,fun x i y j => ?_⟩
     have A := q.trans i.le; have B := q.trans j.le
     have d (n) : |area (u n) a x-area (u n) a y| ≤ e := by
-      rw [← localCut ordConnected_Ici (c n) le_rfl A B,add_sub_cancel_left]; exact r y j x i n
+      rw [← localCut ordConnected_Ici (c n) (mem_Ici.mpr le_rfl) (mem_Ici.mpr A) (mem_Ici.mpr B),add_sub_cancel_left]; exact r y j x i n
     exact ⟨d,le_of_tendsto ((t x A).sub (t y B)).abs (Eventually.of_forall d)⟩
   have H (n) : AtRight (u n) a := by
     apply smallIff.mp; intro e p
@@ -93,8 +93,8 @@ theorem corollary_7_2_4_hint (c : ∀ n, LocalUC (u n) (Ici a)) (d : LocalUC g (
   obtain ⟨C,t⟩ := eventually_atTop.mp (show ∀ᶠ x in atTop, x ∈ V from h)
   refine ⟨max C a,le_max_right _ _,fun x i y j n => ?_⟩
   have A := (max_lt_iff.mp i).2.le; have B := (max_lt_iff.mp j).2.le
-  have w := p197_l19 ordConnected_Ici (c n) d le_rfl B A (k n)
-  rw [← localCut ordConnected_Ici (c n) le_rfl B A,add_sub_cancel_left] at w
+  have w := p197_l19 ordConnected_Ici (c n) d (mem_Ici.mpr le_rfl) (mem_Ici.mpr B) (mem_Ici.mpr A) (k n)
+  rw [← localCut ordConnected_Ici (c n) (mem_Ici.mpr le_rfl) (mem_Ici.mpr B) (mem_Ici.mpr A),add_sub_cancel_left] at w
   exact w.trans (r y (t y (max_lt_iff.mp j).1.le) x (t x (max_lt_iff.mp i).1.le)).le
 
 theorem corollary_7_2_4 (c : ∀ n, LocalUC (u n) (Ici a))

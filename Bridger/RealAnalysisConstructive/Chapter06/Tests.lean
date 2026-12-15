@@ -44,7 +44,7 @@ theorem p221_l06 (s : remark_6_4_1 S) (u : UD f F S) (h : ∀ t ∈ S, F t ≤ c
       unfold E at *
       linarith [(abs_le.mp H).2,mul_le_mul_of_nonneg_right (h _ (w a (by omega))) O,ih (by omega)]
   have A := L n le_rfl
-  rw [m.2.1,add_mul,show E*(y-x) = (f y-f x-c*(y-x))/2 by unfold E; field_simp; ring] at A
+  rw [m.2.1,add_mul,show E*(y-x) = (f y-f x-c*(y-x))/2 by unfold E; field_simp <;> ring] at A
   linarith
 
 theorem p221_l06_lower (s : remark_6_4_1 S) (u : UD f F S) (h : ∀ t ∈ S, c ≤ F t)
@@ -120,8 +120,8 @@ theorem corollary_6_4_7_pos (s : OrdConnected S) (u : UD f F S) (v : UD F G S)
 
 theorem corollary_6_4_8_1_corrected (o : IsOpen S) (u : UD f F S) (v : UD F G S)
     (i : p ∈ S) (z : F p = 0) (h : 0 < G p) : definition_6_4_3_3 (· > ·) f p := by
-  obtain ⟨d,q,k⟩ := Metric.mem_nhds_iff.mp
-    (inter_mem (o.mem_nhds i) (((ucCont (proposition_6_1_11 v)).continuousAt (o.mem_nhds i)).tendsto
+  obtain ⟨d,q,k⟩ := (Metric.mem_nhds_iff (s := S ∩ {x | G p/2 < G x})).mp
+    (inter_mem (o.mem_nhds i) ((((p156_l04.mp (proposition_6_1_11 v)).continuousOn).continuousAt (o.mem_nhds i)).tendsto
       (lt_mem_nhds (half_lt_self h))))
   have r : Ioo (p-d) (p+d) ⊆ S ∩ {x | G p/2 < G x} := fun x j =>
     k (by rw [Metric.mem_ball,Real.dist_eq]; exact abs_lt.mpr ⟨by linarith [j.1],by linarith [j.2]⟩)

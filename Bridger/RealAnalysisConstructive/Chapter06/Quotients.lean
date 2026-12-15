@@ -90,7 +90,8 @@ theorem p225_l04 (b : ℝ) (k : b ≠ 0)
     (l : Tendsto (fun x => F (c+b/x)/G (c+b/x)) atTop (𝓝 L)) :
     Tendsto (fun x => f (c+b/x)/g (c+b/x)) atTop (𝓝 L) := by
   have D (x : ℝ) (p : 0 < x) : HasDerivAt (fun x => c+b/x) (-(b/x^2)) x := by
-    convert (((hasDerivAt_const x b).div (hasDerivAt_id' x) p.ne').const_add c) using 1; ring
+    apply (((hasDerivAt_const x b).div (hasDerivAt_id' x) p.ne').const_add c).congr_deriv
+    ring
   apply proposition_6_4_12 (F := fun x => F (c+b/x)* -(b/x^2)) (G := fun x => G (c+b/x)* -(b/x^2))
     _ _ _ j
   · exact l.congr' ((eventually_gt_atTop 0).mono fun x p => (mul_div_mul_right _ _
@@ -110,25 +111,24 @@ lemma fillD (r : ℝ) (l : Tendsto (fun x => (f x-r*g x)/(g x*(x-c))) (𝓝[≠]
   have m : x ≠ c := n
   simp only [slope_def_field,filled,if_neg m,if_true]
   have := sub_ne_zero.mpr m
-  field_simp; ring
+  field_simp <;> ring
 
 lemma twiceZero (u : ∀ᶠ x in 𝓝 c, HasDerivAt f (F x) x)
     (v : ∀ᶠ x in 𝓝 c, HasDerivAt g (G x) x)
     (i : HasDerivAt F a c) (j : HasDerivAt G b c) (n : b ≠ 0)
     (z : f c = 0) (w : g c = 0) (r : F c = 0) (s : G c = 0) :
     Tendsto (fun x => f x/g x) (𝓝[≠] c) (𝓝 (a/b)) ∧ ∀ᶠ x in 𝓝[≠] c, g x ≠ 0 := by
-  have m := j.eventually_ne n
-  rw [s] at m
+  have m := j.eventually_ne (c := 0) n
   have t := (hasDerivAt_iff_tendsto_slope.mp i).div (hasDerivAt_iff_tendsto_slope.mp j) n
   have L : Tendsto (fun x => F x/G x) (𝓝[≠] c) (𝓝 (a/b)) := by
     apply t.congr'
     filter_upwards [self_mem_nhdsWithin] with x h
+    change slope F c x / slope G c x = _
     simp only [slope_def_field,r,s,sub_zero]
-    exact div_div_div_cancel_right₀ (sub_ne_zero.mpr (show x ≠ c from h))
+    exact div_div_div_cancel_right₀ (sub_ne_zero.mpr (show x ≠ c from h)) _ _
   have W := HasDerivAt.lhopital_zero_nhdsNE (u.filter_mono nhdsWithin_le_nhds)
-    (v.filter_mono nhdsWithin_le_nhds) m (by simpa [z] using u.self_of_nhds.continuousAt.continuousWithinAt
-      (s := {c}ᶜ)) (by simpa [w] using v.self_of_nhds.continuousAt.continuousWithinAt
-      (s := {c}ᶜ)) L
+    (v.filter_mono nhdsWithin_le_nhds) m (by simpa [z] using (u.self_of_nhds.continuousAt.continuousWithinAt (s := {c}ᶜ)).tendsto)
+    (by simpa [w] using (v.self_of_nhds.continuousAt.continuousWithinAt (s := {c}ᶜ)).tendsto) L
   refine ⟨W,?_⟩
   obtain ⟨d,p,D⟩ := Metric.eventually_nhds_iff.mp
     (v.and (eventually_nhdsWithin_iff.mp m))
@@ -138,14 +138,14 @@ lemma twiceZero (u : ∀ᶠ x in 𝓝 c, HasDerivAt f (F x) x)
   rcases lt_or_gt_of_ne (show x ≠ c from h) with o|o
   · rw [uIcc_comm,uIcc_of_le o.le] at M
     obtain ⟨y,t,Y⟩ := exists_hasDerivAt_eq_zero o
-      (fun _ l => (D _ (M l)).1.continuousAt.continuousWithinAt)
-      (e.trans w.symm) (fun _ l => (D _ (M (Ioo_subset_Icc_self l))).1)
-    exact (D _ (M (Ioo_subset_Icc_self t))).2 t.2.ne Y
+      (fun _ l => (D (M l)).1.continuousAt.continuousWithinAt)
+      (e.trans w.symm) (fun _ l => (D (M (Ioo_subset_Icc_self l))).1)
+    exact (D (M (Ioo_subset_Icc_self t))).2 t.2.ne Y
   · rw [uIcc_of_le o.le] at M
     obtain ⟨y,t,Y⟩ := exists_hasDerivAt_eq_zero o
-      (fun _ l => (D _ (M l)).1.continuousAt.continuousWithinAt)
-      (w.trans e.symm) (fun _ l => (D _ (M (Ioo_subset_Icc_self l))).1)
-    exact (D _ (M (Ioo_subset_Icc_self t))).2 t.1.ne' Y
+      (fun _ l => (D (M l)).1.continuousAt.continuousWithinAt)
+      (w.trans e.symm) (fun _ l => (D (M (Ioo_subset_Icc_self l))).1)
+    exact (D (M (Ioo_subset_Icc_self t))).2 t.1.ne' Y
 
 theorem exercise_6_4_9_counterexample :
     UD id (fun _ => 1) univ ∧ UD (fun _ => 1) (fun _ => 0) univ ∧
@@ -159,9 +159,9 @@ theorem exercise_6_4_9_counterexample :
     intro h
     have t : Tendsto (fun x => f x/f x) (𝓝[≠] 0) (𝓝 1) :=
       tendsto_const_nhds.congr' (eventually_mem_nhdsWithin.mono fun x i => (div_self (v x i)).symm)
-    exact one_ne_zero (by simpa [z] using tendsto_nhds_unique t
-      (h.continuousAt.tendsto.mono_left nhdsWithin_le_nhds))
-  exact ⟨by simpa using exercise_6_1_1_b 1,exercise_6_1_1_a _,exercise_6_1_1_a _,rfl,one_pos,
+    exact (one_ne_zero : (1:ℝ) ≠ 0) (by
+      simpa [z] using tendsto_nhds_unique t (h.continuousAt.tendsto.mono_left nhdsWithin_le_nhds))
+  exact ⟨by change UD (fun x => x) _ _; simpa using exercise_6_1_1_b 1,exercise_6_1_1_a _,exercise_6_1_1_a _,rfl,one_pos,
     A id rfl (fun _ h => h),example_6_1_5,exercise_6_1_1_b 2,exercise_6_1_1_a 2,
     by norm_num,by norm_num,by norm_num,A (fun x => x^2) (by norm_num) (fun _ h => pow_ne_zero _ h)⟩
 
@@ -174,11 +174,10 @@ theorem exercise_6_4_9_corrected (u : ∀ᶠ x in 𝓝 c, HasDerivAt f (F x) x)
   have B := v.mono fun x t => t.mul ((hasDerivAt_id' x).sub_const c)
   have H := twiceZero A B (i.sub (j.const_mul r))
     ((j.mul ((hasDerivAt_id' c).sub_const c)).add (v.self_of_nhds.mul_const 1))
-    (by simp; linarith) (by simp [z,w]) (by simp) (by unfold r; field_simp) (by simp [w])
-  have k := v.self_of_nhds.eventually_ne n.ne'
-  rw [w] at k
+    (by simp; linarith) (by simp [z,w]) (by simp) (by unfold r; field_simp <;> ring) (by simp [w])
+  have k := v.self_of_nhds.eventually_ne (c := 0) n.ne'
   apply fillD _ _ k
-  convert H.1 using 2; unfold r; field_simp; ring
+  simpa only [Pi.sub_apply,Pi.mul_apply,show (a-r*b)/(b*(c-c)+G c*1+G c*1) = (a*G c-F c*b)/(2*(G c)^2) by unfold r; field_simp [n.ne']; ring] using H.1
 
 theorem exercise_6_4_9_double (u : ∀ᶠ x in 𝓝 c, HasDerivAt f (F x) x)
     (v : ∀ᶠ x in 𝓝 c, HasDerivAt g (G x) x) (i : ∀ᶠ x in 𝓝 c, HasDerivAt F (H x) x)
@@ -195,32 +194,33 @@ theorem exercise_6_4_9_double (u : ∀ᶠ x in 𝓝 c, HasDerivAt f (F x) x)
   have T := twiceZero I D (A.sub (B.const_mul r))
     (((B.mul ((hasDerivAt_id' c).sub_const c)).add (j.self_of_nhds.mul_const 1)).add
       (j.self_of_nhds.mul_const 1)) (by simp; linarith) (by simp [l,k]) (by simp [w,k])
-      (by unfold r; field_simp) (by simp [k])
+      (by unfold r; field_simp <;> ring) (by simp [k])
   apply fillD _ _ R.2
   refine HasDerivAt.lhopital_zero_nhdsNE (U.filter_mono nhdsWithin_le_nhds)
     (V.filter_mono nhdsWithin_le_nhds) T.2 ?_ ?_ ?_
-  · simpa [z,w] using U.self_of_nhds.continuousAt.continuousWithinAt (s := {c}ᶜ)
-  · simpa using V.self_of_nhds.continuousAt.continuousWithinAt (s := {c}ᶜ)
-  · convert T.1 using 2; unfold r; field_simp; ring
+  · simpa [show f - (fun y => r*g y) = (fun y => f y-r*g y) from rfl,z,w,r] using (U.self_of_nhds.continuousAt.continuousWithinAt (s := {c}ᶜ)).tendsto
+  · simpa [show g * (fun y => y-c) = (fun y => g y*(y-c)) from rfl] using (V.self_of_nhds.continuousAt.continuousWithinAt (s := {c}ᶜ)).tendsto
+  · simpa only [Pi.sub_apply,Pi.mul_apply,Pi.add_apply,show (a-r*b)/(b*(c-c)+J c*1+J c*1+J c*1) = (a*J c-H c*b)/(3*(J c)^2) by unfold r; rw [sub_self,mul_zero]; field_simp [n.ne'] <;> ring] using T.1
 
 theorem exercise_6_4_10_small (h : 0 < a) (k : a < 1) :
     Tendsto (fun x : ℝ => ((a^x-1)/(x*(a-1)))^(1/x)) atTop (𝓝 1) := by
   have t := ((tendsto_const_nhds (x := (1:ℝ))).sub
     (tendsto_rpow_atTop_of_base_lt_one a (by linarith) k)).div_const (1-a)
-  have A := (t.rpow (tendsto_const_nhds.div_atTop tendsto_id)
+  have A := (t.rpow (show Tendsto (fun x : ℝ => 1/x) atTop (𝓝 0) from tendsto_const_nhds.div_atTop tendsto_id)
     (.inl (show (1-0)/(1-a:ℝ) ≠ 0 by have := sub_pos.mpr k; positivity))).div tendsto_rpow_div one_ne_zero
   simp only [rpow_zero,div_one] at A
   apply A.congr'
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x i
+  change (((1-a^x)/(1-a))^(1/x)) / x^(1/x) = _
   rw [← div_rpow (div_nonneg (sub_nonneg.mpr (rpow_le_one h.le k.le i.le)) (by linarith)) i.le]
-  congr 1; field_simp; ring
+  congr 1; field_simp [sub_ne_zero.mpr k.ne,sub_ne_zero.mpr k.ne',i.ne'] <;> ring
 
 theorem exercise_6_4_10_large (k : 1 < a) :
     Tendsto (fun x : ℝ => ((a^x-1)/(x*(a-1)))^(1/x)) atTop (𝓝 a) := by
   have p : 0 < a := by linarith
   have t := ((tendsto_const_nhds (x := (1:ℝ))).sub
     (tendsto_rpow_atTop_of_base_gt_one a k).inv_tendsto_atTop).div_const (a-1)
-  have A := (t.rpow (tendsto_const_nhds.div_atTop tendsto_id)
+  have A := (t.rpow (show Tendsto (fun x : ℝ => 1/x) atTop (𝓝 0) from tendsto_const_nhds.div_atTop tendsto_id)
     (.inl (show (1-0)/(a-1:ℝ) ≠ 0 by have := sub_pos.mpr k; positivity))).div tendsto_rpow_div one_ne_zero
   simp only [rpow_zero,div_one] at A
   apply (show Tendsto (fun x : ℝ => a*(((1-(a^x)⁻¹)/(a-1))^(1/x)/x^(1/x))) atTop (𝓝 a)
@@ -232,7 +232,7 @@ theorem exercise_6_4_10_large (k : 1 < a) :
   calc
     _ = (a^x)^(1/x)*(((1-(a^x)⁻¹)/(a-1))/x)^(1/x) := by
       rw [← rpow_mul p.le,mul_one_div_cancel i.ne',rpow_one]
-    _ = _ := by rw [← mul_rpow q.le (div_nonneg n i.le)]; congr 1; field_simp; ring
+    _ = _ := by rw [← mul_rpow q.le (div_nonneg n i.le)]; congr 1; field_simp <;> ring
 
 theorem exercise_6_4_11_hint (u : UD f F (Ioi 0)) (v : ∀ᶠ x in atTop, HasDerivAt g (G x) x)
     (j : Tendsto g atTop atTop) (k : ∀ᶠ x in atTop, G x ≠ 0)
@@ -245,7 +245,7 @@ theorem exercise_6_4_11_a (u : UD f F (Ioi 0)) (p : 0 < a)
     (l : Tendsto (fun x => a*f x+F x) atTop (𝓝 L)) : Tendsto f atTop (𝓝 (L/a)) := by
   refine exercise_6_4_11_hint u (Eventually.of_forall fun x => ((hasDerivAt_id' x).const_mul a).exp)
     (tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop p)) (Eventually.of_forall fun _ => by positivity) ?_
-  exact (l.div_const a).congr' (Eventually.of_forall fun x => by simp only [mul_one]; field_simp; ring)
+  exact (l.div_const a).congr' (Eventually.of_forall fun x => by simp only [mul_one]; field_simp <;> ring)
 
 theorem exercise_6_4_11_b (u : UD f F (Ioi 0)) (p : 0 < a)
     (l : Tendsto (fun x => a*f x+2*√x*F x) atTop (𝓝 L)) : Tendsto f atTop (𝓝 (L/a)) := by
@@ -260,7 +260,7 @@ theorem exercise_6_4_11_b (u : UD f F (Ioi 0)) (p : 0 < a)
   · apply (l.div_const a).congr'
     filter_upwards [eventually_gt_atTop 0] with x i
     have := sqrt_pos.2 i
-    field_simp; ring
+    field_simp <;> ring
 
 theorem exercise_6_4_12 (q : ℝ) :
     Tendsto (fun x : ℝ => x*(1-(x-1)^q/x^q)) atTop (𝓝 q) := by

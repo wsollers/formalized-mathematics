@@ -22,9 +22,9 @@ lemma logSlope (p : 0 < x) : HasDerivAt ilog (1/x) x :=
 
 theorem exercise_6_5_10_b_hint (p : 0 < a) (q : 0 < x) :
     HasDerivAt (fun t => ilog (a*t)-ilog a-ilog t) 0 x := by
-  convert (((logSlope (mul_pos p q)).comp x ((hasDerivAt_id' x).const_mul a)).sub_const (ilog a)).sub
-    (logSlope q) using 1
-  field_simp; ring
+  apply ((((logSlope (mul_pos p q)).comp x ((hasDerivAt_id' x).const_mul a)).sub_const (ilog a)).sub
+    (logSlope q)).congr_deriv
+  field_simp <;> ring
 
 theorem exercise_6_5_10_b (p : 0 < a) (q : 0 < x) : ilog (a*x) = ilog a+ilog x := by
   have D := compactD (a := min 1 x) (b := max 1 x)
@@ -140,7 +140,7 @@ lemma expNat (a : ℝ) (n : ℕ) : iexp (n*a) = (iexp a)^n := by
   induction n with
   | zero =>
     rw [Nat.cast_zero,zero_mul,pow_zero]
-    exact exercise_6_5_10_e (iexpPos _) one_pos ((logExp _).trans (exercise_6_5_10_a one_pos 1).1.symm)
+    exact exercise_6_5_10_e (iexpPos _) (mem_Ioi.mpr one_pos) ((logExp _).trans (exercise_6_5_10_a one_pos 1).1.symm)
   | succ n ih => rw [Nat.cast_succ,add_mul,one_mul,exercise_6_5_10_i,ih,pow_succ]
 
 theorem exercise_6_5_10_j (n : ℕ) : iexp n = iexp 1^n := by simpa using expNat 1 n

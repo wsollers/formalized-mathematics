@@ -42,7 +42,9 @@ def mixed (x y : ℝ) := x*y/(x^2+y^2)
 
 lemma mixedSections (x : ℝ) : Continuous (mixed x) ∧ Continuous (fun y => mixed y x) := by
   by_cases e : x = 0
-  · simp [mixed,e,continuous_const]
+  · subst x
+    change Continuous (fun y => mixed 0 y) ∧ _
+    simp [mixed,continuous_const]
   have d (y : ℝ) : x^2 + y^2 ≠ 0 := by positivity
   constructor
   · exact (continuous_const.mul continuous_id).div
@@ -71,7 +73,8 @@ theorem example_7_2_2_iterated : iterated mixed 0 ∧ iterated (flip mixed) 0 :=
     ⟨fun _ => 0,Eventually.of_forall fun x => ?_,tendsto_const_nhds⟩⟩
   · simpa [mixed] using ((mixedSections x).1.tendsto 0).mono_left
       (show puncture ≤ 𝓝 0 from nhdsWithin_le_nhds)
-  · simpa [mixed,flip] using ((mixedSections x).2.tendsto 0).mono_left
+  · change Tendsto (fun y => mixed y x) puncture (𝓝 0)
+    simpa [mixed,flip] using ((mixedSections x).2.tendsto 0).mono_left
       (show puncture ≤ 𝓝 0 from nhdsWithin_le_nhds)
 
 def contrast (x y : ℝ) := (x^2-y^2)/(x^2+y^2)
@@ -123,6 +126,7 @@ theorem example_7_2_4_y : iterated ripple 0 := by
   filter_upwards [show ∀ᶠ x in puncture, x ≠ 0 from self_mem_nhdsWithin] with x hx
   have h : Tendsto (fun y => x + y * Chapter03.wave x) puncture (𝓝 (x + 0 * Chapter03.wave x)) :=
     tendsto_const_nhds.add (punctureId.mul tendsto_const_nhds)
+  change Tendsto (fun y => ripple x y) puncture (𝓝 x)
   simpa [ripple,hx] using h
 
 -- 440:78-85 example RippleSecondOrder | For every nonzero y the x-limit would imply convergence of sin(1/x), so the other iteration fails.

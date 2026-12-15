@@ -55,10 +55,10 @@ theorem midterm_1_8_triple :
     NormedSpace.exp (!![0,1,0;0,0,1;0,0,0] : Matrix (Fin 3) (Fin 3) ℝ) =
       !![1,1,1/2;0,1,1;0,0,1] := by
   rw [stopExp _ 3 (by ext i j; fin_cases i <;> fin_cases j <;>
-    norm_num [pow_succ, Matrix.mul_apply,Fin.sum_univ_three])]
+    norm_num [pow_succ, Matrix.mul_apply,Fin.sum_univ_three,show (2 : Fin 3) = (1 : Fin 2).succ by decide] <;> first | left; rfl | right; rfl | rfl)]
   ext i j; fin_cases i <;> fin_cases j <;>
     norm_num [Finset.sum_range_succ,Nat.factorial,Matrix.one_apply,pow_two,
-      Matrix.mul_apply,Fin.sum_univ_three]
+      Matrix.mul_apply,Fin.sum_univ_three,show (2 : Fin 3) = (1 : Fin 2).succ by decide]
 abbrev ThreeStageExponential := @midterm_1_8_triple
 
 -- 565:44-56 The entries on the diagonal become e, e² and e³.
@@ -68,8 +68,8 @@ theorem midterm_1_8_diagonal :
   rw [Matrix.exp_diagonal]
   congr 1
   funext i
-  rw [NormedSpace.exp_eq_tsum ℝ,tsum_apply]
-  fin_cases i <;> simp [Real.exp_eq_exp_ℝ,NormedSpace.exp_eq_tsum ℝ,smul_eq_mul]
+  rw [Pi.coe_exp]
+  fin_cases i <;> exact congrFun Real.exp_eq_exp_ℝ.symm _
 abbrev DiagonalExponential := @midterm_1_8_diagonal
 
 private def prefixExp (x : ℝ) (n : ℕ) := ∑ i ∈ Finset.range n, x^i/i.factorial
@@ -99,7 +99,9 @@ theorem midterm_1_9 :
           have u : (17:ℝ) ≤ n := by exact_mod_cast hn
           nlinarith [mul_le_mul_of_nonneg_right u (by positivity : 0 ≤ (5:ℝ)^n)]
         rw [prefixStep,add_sub_right_comm]
-        linarith [abs_add_le (prefixExp x n-prefixExp x 17) (x^n/n.factorial)]
+        apply (add_le_add (abs_add_le _ _) c).trans
+        apply (add_le_add_left (add_le_add_right a _) _).trans
+        simpa only [two_mul, add_assoc] using ih
     have t := ((p165_l29 x).tendsto_sum_nat.sub_const (prefixExp x 17)).abs
     refine lt_of_le_of_lt (le_of_tendsto t ?_) (show 2*b 17 < 1/100 by norm_num [b,Nat.factorial])
     filter_upwards [eventually_ge_atTop 17] with n hn
@@ -120,9 +122,9 @@ theorem midterm_1_10 :
   have c := (p165_l102 (m := 5) (by norm_num) (p165_l69 2)).tendsto_div_nhds_zero
   let p := fun t : ℝ => t+t^3/3+2*t^5/15
   have q : Tendsto p (𝓝 0) (𝓝 0) := by
-    simpa [p] using (show Continuous p by unfold p; fun_prop).continuousAt (x := 0)
+    simpa [p] using (show Continuous p by unfold p; fun_prop).tendsto (0:ℝ)
   have r : Tendsto (fun t : ℝ => t^2*(19/360-t^2/180)) (𝓝 0) (𝓝 0) := by
-    simpa using (show Continuous (fun t : ℝ => t^2*(19/360-t^2/180)) by fun_prop).continuousAt (x := 0)
+    simpa using (show Continuous (fun t : ℝ => t^2*(19/360-t^2/180)) by fun_prop).tendsto (0:ℝ)
   have a := ((s.sub (q.mul c)).add r).div (continuous_cos.tendsto 0) (by simp)
   norm_num at a
   apply (isLittleO_iff_tendsto' (.of_forall fun t h => by

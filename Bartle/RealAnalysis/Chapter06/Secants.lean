@@ -91,7 +91,7 @@ theorem exercise_6_2_18 (hc : c ∈ Icc a b) (h : HasDerivWithinAt f d (Icc a b)
   rw [abs_of_neg (sub_neg.mpr t)] at v
   have B := H x ⟨l,i.trans hc.2⟩ y ⟨hc.1.trans j,r⟩ (by linarith) i j (by linarith)
   rw [show (f x-f y)/(x-y)-d = (f y-f x-(y-x)*d)/(y-x) by
-    rw [← neg_sub (f y),← neg_sub y,neg_div_neg_eq]; field_simp; ring,
+    rw [← neg_sub (f y),← neg_sub y,neg_div_neg_eq]; field_simp,
     abs_div,abs_of_pos (sub_pos.mpr t),div_lt_iff₀ (sub_pos.mpr t)]
   nlinarith
 
@@ -107,7 +107,7 @@ theorem exercise_6_2_19 {I : Set ℝ} (h : exercise_6_2_19_definition f D I) : C
   refine ⟨δ,q,fun y hy l => ?_⟩
   by_cases e : x = y
   · simpa [e]
-  have u := H y hy x hx (p110_l44.mpr e.symm) l
+  have u := H y hy x hx (p110_l44.mpr (Ne.symm e)) l
   have v := H x hx y hy (p110_l44.mpr e) (by rwa [abs_sub_comm])
   rw [← neg_sub (f y),← neg_sub y,neg_div_neg_eq] at v
   rw [abs_lt]; constructor <;> linarith [abs_lt.mp u,abs_lt.mp v]

@@ -173,7 +173,9 @@ theorem midterm_4_7_d {f : Point 2 → ℝ} {x : Point 2} {A : Point 2 →L[ℝ]
     (∀ v : ℝ × ℝ, signedArea s v = A (WithLp.toLp 2 ![v.1,v.2])) ↔
       s = (gradient f x 1,-gradient f x 0) := by
   rw [← midterm_4_7_b_corrected]
-  simp [definition_8_3_2 d,PiLp.inner_apply,Fin.sum_univ_two,mul_comm]
+  set_option backward.isDefEq.respectTransparency false in
+    simp only [definition_8_3_2 d,PiLp.inner_apply,Fin.sum_univ_two]
+    simp [mul_comm]
 abbrev CartesianSkewRotation := @midterm_4_7_d
 
 end

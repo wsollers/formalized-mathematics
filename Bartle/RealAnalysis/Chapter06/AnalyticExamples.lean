@@ -64,15 +64,15 @@ theorem exercise_6_4_2 :
     (∀ x : ℝ, HasDerivAt (fun t => |t^3|) (3*x*|x|) x ∧
       HasDerivAt (fun t => 3*t*|t|) (6*|x|) x) ∧
     (∀ x : ℝ, x ≠ 0 → HasDerivAt (fun t => 6*|t|) (if 0 < x then 6 else -6) x) ∧
-    ¬ DifferentiableAt ℝ (fun t => 6*|t|) 0 := by
+    ¬ DifferentiableAt ℝ (fun t : ℝ => 6*|t|) 0 := by
   refine ⟨fun x => ⟨?_,?_⟩,fun x h => ?_,fun h => p171_l22.2 ?_⟩
   · have e : (fun t : ℝ => |t^3|) = fun t => t*(t*|t|) := by
       funext t; rw [abs_pow,pow_succ,sq_abs]; ring
     rw [e]
-    convert (hasDerivAt_id' x).mul (exercise_6_1_8_c x) using 1; ring
+    convert (hasDerivAt_id' x).mul (exercise_6_1_8_c x) using 1 <;> first | rfl | ring
   · simp_rw [mul_assoc]
-    convert (exercise_6_1_8_c x).const_mul 3 using 1; ring
-  · rcases h.lt_or_gt with p|p
+    convert (exercise_6_1_8_c x).const_mul 3 using 1 <;> first | rfl | ring
+  · rcases lt_or_gt_of_ne h with p|p
     · rw [if_neg p.not_gt]
       apply (by simpa using (hasDerivAt_id' x).neg.const_mul 6 :
         HasDerivAt (fun t => 6*(-t)) (-6) x).congr_of_eventuallyEq
@@ -81,12 +81,12 @@ theorem exercise_6_4_2 :
     apply (by simpa using (hasDerivAt_id' x).const_mul 6 :
       HasDerivAt (fun t => 6*t) 6 x).congr_of_eventuallyEq
     filter_upwards [lt_mem_nhds p] with t ht; rw [abs_of_pos ht]
-  convert h.const_mul (1/6:ℝ) using 1; funext; ring
+  convert h.const_mul (1/6:ℝ) using 1 <;> first | rfl | (funext t; ring)
 
 theorem vanishRemainder {D : Jet} (H : AllOrders D) {M : ℝ} (p : 0 ≤ M)
     (B : ∀ n t, t ∈ uIoo a x → |D (n+1) t| ≤ M) :
     Tendsto (fun n => p196_l30 D n a x) atTop (𝓝 0) := by
-  have T := ((tendsto_pow_div_factorial_atTop |x-a|).comp (tendsto_add_atTop_nat 1)).const_mul M
+  have T := ((FloorSemiring.tendsto_pow_div_factorial_atTop |x-a|).comp (tendsto_add_atTop_nat 1)).const_mul M
   rw [mul_zero] at T
   exact squeeze_zero_norm (fun n => by rw [Real.norm_eq_abs]; exact errorBound H n p (B n)) T
 
@@ -102,11 +102,11 @@ theorem exercise_6_4_12 (p : |x| ≤ 1) :
   refine ⟨?_,by norm_num⟩
   by_cases h : x = 0
   · norm_num [h]
-  obtain ⟨c,m,e⟩ := expandAt sinOrders 6 h.symm
+  obtain ⟨c,m,e⟩ := expandAt sinOrders 6 (Ne.symm h)
   have z := (betweenNe m).1
   obtain ⟨l,r⟩ := abs_le.mp p
   have A : -1 < c ∧ c < 1 := by
-    rcases h.lt_or_gt with u|u
+    rcases lt_or_gt_of_ne h with u|u
     · rw [uIoo_of_gt u] at m; constructor <;> linarith [m.1,m.2]
     rw [uIoo_of_lt u] at m; constructor <;> linarith [m.1,m.2]
   have w : |cos c| < 1 := by

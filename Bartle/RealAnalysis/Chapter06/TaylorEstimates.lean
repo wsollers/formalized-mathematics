@@ -16,7 +16,7 @@ abbrev binomialJet (p : ℝ) : Jet
 theorem fractionalExpansion (p : ℝ) (h : -1 < x) (z : x ≠ 0) :
     ∃ c ∈ uIoo 0 x, (1+x)^p = 1+p*x+p*(p-1)/2*x^2 +
       p*(p-1)*(p-2)/6*(1+c)^(p-3)*x^3 := by
-  have H : ∀ k ≤ 2, ∀ t ∈ Ioi (-1:ℝ),
+  have H : ∀ k ≤ 2, ∀ t ∈ Set.Ioi (-1:ℝ),
       HasDerivAt (binomialJet p k) (binomialJet p (k+1) t) t := by
     intro k hk t ht
     have q : 0 < 1+t := by linarith [show -1 < t from ht]
@@ -26,7 +26,7 @@ theorem fractionalExpansion (p : ℝ) (h : -1 < x) (z : x ≠ 0) :
     · exact E p
     · simpa [binomialJet,show p-1-1 = p-2 by ring,mul_assoc] using (E (p-1)).const_mul p
     simpa [binomialJet,show p-2-1 = p-3 by ring,mul_assoc] using (E (p-2)).const_mul (p*(p-1))
-  obtain ⟨c,m,e⟩ := localTaylor ordConnected_Ioi (show (0:ℝ) ∈ Ioi (-1) by norm_num) h H z.symm
+  obtain ⟨c,m,e⟩ := localTaylor ordConnected_Ioi (show (0:ℝ) ∈ Set.Ioi (-1) by norm_num) h H z.symm
   norm_num [p196_l30,p196_l21,sum_range_succ,binomialJet,Nat.factorial] at e
   exact ⟨c,m,by linarith⟩
 
@@ -74,7 +74,7 @@ theorem hint_6_4_4 (h : 0 < x) :
 theorem exercise_6_4_4 (h : 0 < x) : 1+x/2-x^2/8 ≤ √(1+x) ∧ √(1+x) ≤ 1+x/2 :=
   ⟨(sub_pos.mp (hint_6_4_4 h).1).le,(sub_neg.mp (hint_6_4_4 h).2.2).le⟩
 
-theorem hint_6_4_5 : √1.2 ∈ Ioo 1.095 1.1 ∧ √2 ∈ Ioo 1.375 1.5 := by
+theorem hint_6_4_5 : √(1.2:ℝ) ∈ Set.Ioo 1.095 1.1 ∧ √(2:ℝ) ∈ Set.Ioo 1.375 1.5 := by
   obtain ⟨u,_,v⟩ := hint_6_4_4 (by norm_num : (0:ℝ) < 0.2)
   obtain ⟨w,_,z⟩ := hint_6_4_4 (by norm_num : (0:ℝ) < 1)
   norm_num at u v w z ⊢; exact ⟨⟨by linarith,by linarith⟩,by linarith,by linarith⟩
@@ -92,7 +92,7 @@ theorem exercise_6_4_6 :
   obtain ⟨u,v,_⟩ := hint_6_4_4 (by norm_num : (0:ℝ) < 0.2)
   obtain ⟨w,z,_⟩ := hint_6_4_4 (by norm_num : (0:ℝ) < 1)
   norm_num at u v w z ⊢
-  simp only [abs_lt]; repeat' constructor <;> linarith
+  simp only [abs_lt]; split_ands <;> linarith
 
 abbrev logJet : Jet
   | 0 => fun t => log (1+t)
@@ -105,8 +105,8 @@ theorem logChain (k : ℕ) (t : ℝ) (h : -1 < t) :
   | zero => simpa [logJet] using ((hasDerivAt_id' t).const_add 1).log p.ne'
   | succ k =>
     convert (hasDerivAt_const t ((-1:ℝ)^k*k.factorial)).div
-      (((hasDerivAt_id' t).const_add 1).pow (k+1)) (by positivity) using 1
-    simp [logJet,Nat.factorial_succ,pow_succ]; field_simp; ring
+      (((hasDerivAt_id' t).const_add 1).pow (k+1)) (show (1+t)^(k+1) ≠ 0 from pow_ne_zero _ p.ne') using 1
+    all_goals first | rfl | (simp [logJet,Pi.pow_apply,Nat.factorial_succ,pow_succ]; field_simp [p.ne'] <;> ring)
 
 theorem p198_l46 (n : ℕ) (x : ℝ) : p196_l21 logJet n 0 x =
     ∑ k ∈ range n, (-1:ℝ)^k*x^(k+1)/((k:ℝ)+1) := by
@@ -116,10 +116,10 @@ theorem p198_l46 (n : ℕ) (x : ℝ) : p196_l21 logJet n 0 x =
   intro k _
   field_simp
 
-theorem p198_l53_corrected (n : ℕ) (h : 0 < x) : ∃ c ∈ Ioo 0 x,
+theorem p198_l53_corrected (n : ℕ) (h : 0 < x) : ∃ c ∈ Set.Ioo 0 x,
     log (1+x)-p196_l21 logJet n 0 x = (-1:ℝ)^n*x^(n+1)/((n:ℝ)+1)/(1+c)^(n+1) := by
   obtain ⟨c,m,e⟩ := localTaylor (D := logJet) (n := n) ordConnected_Ioi
-    (show (0:ℝ) ∈ Ioi (-1) by norm_num) (show x ∈ Ioi (-1) from by change -1 < x; linarith)
+    (show (0:ℝ) ∈ Set.Ioi (-1) by norm_num) (show x ∈ Set.Ioi (-1) from by change -1 < x; linarith)
     (fun k _ t ht => logChain k t ht) h.ne
   rw [uIoo_of_lt h] at m
   refine ⟨c,m,?_⟩
@@ -128,7 +128,7 @@ theorem p198_l53_corrected (n : ℕ) (h : 0 < x) : ∃ c ∈ Ioo 0 x,
   simp [logJet,Nat.factorial_succ]; field_simp
 
 theorem p198_l53_counterexample :
-    ¬ ∃ c ∈ Ioo (0:ℝ) (1/4), log (1+1/4)-p196_l21 logJet 1 0 (1/4) = -c^2/2*(1/4)^2 := by
+    ¬ ∃ c ∈ Set.Ioo (0:ℝ) (1/4), log (1+1/4)-p196_l21 logJet 1 0 (1/4) = -c^2/2*(1/4)^2 := by
   obtain ⟨d,⟨u,v⟩,e⟩ := p198_l53_corrected 1 (by norm_num : (0:ℝ) < 1/4)
   rintro ⟨c,⟨p,q⟩,w⟩
   rw [w] at e
@@ -165,7 +165,7 @@ theorem hint_6_4_11 :
   have A := example_6_4_3_b 2 (by norm_num : (0:ℝ) < 0.5)
   have B := example_6_4_3_b 3 (by norm_num : (0:ℝ) < 0.5)
   norm_num [p198_l46,sum_range_succ] at A B
-  simp only [abs_lt]; norm_num; repeat' constructor <;> linarith
+  simp only [abs_lt]; norm_num; split_ands <;> linarith [A.1,A.2,B.1,B.2]
 
 abbrev CubeRootTaylor := @example_6_4_2_a
 abbrev CubeRootBound := @exercise_6_4_7

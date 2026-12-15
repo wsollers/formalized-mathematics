@@ -94,7 +94,7 @@ theorem exercise_7_1_11_counterexample :
   have E (j) : (∑ _k ∈ Finset.range (g j+1), a (g j)*sin (g j*x)) =
       (1+1/(g j:ℝ))*((-1)^j*sin x) := by
     have p : 0 < g j := by unfold g; positivity
-    simp [A,(H j).2]; field_simp; ring
+    simp [A,(H j).2]; field_simp <;> ring
   have P : 0 < sin x := sin_pos_of_pos_of_lt_pi (by unfold x; positivity) (by unfold x; linarith [pi_pos])
   have u := tendsto_atTop_mono (fun i : ℕ => show i ≤ 2*i by omega) tendsto_id
   have v := tendsto_atTop_mono (fun i : ℕ => show i ≤ 2*i+1 by omega) tendsto_id
@@ -102,7 +102,7 @@ theorem exercise_7_1_11_counterexample :
     apply ge_of_tendsto (l.comp u)
     apply Eventually.of_forall; intro j
     change sin x ≤ ∑ _k ∈ Finset.range (g (2*j)+1), a (g (2*j))*sin (g (2*j)*x)
-    rw [E,pow_mul]; norm_num; nlinarith [show 0 ≤ 1/(g (2*j):ℝ) by positivity]
+    rw [E,pow_mul]; norm_num; nlinarith [mul_nonneg (show 0 ≤ (g (2*j):ℝ)⁻¹ by positivity) P.le]
   have K : z ≤ 0 := by
     apply le_of_tendsto (l.comp v)
     apply Eventually.of_forall; intro j
@@ -193,7 +193,7 @@ lemma noPole (h : ∀ n, ∃ B, ∀ x ∈ Ioo (0:ℝ) 1, u n x ≤ B)
   linarith [l x i,le_abs_self B,abs_le.mp a]
 
 lemma geoBound (n : ℕ) (i : x ∈ Ioo (0:ℝ) 1) : geo n x ≤ n+1 := by
-  simpa using Finset.sum_le_sum (s := Finset.range (n+1))
+  simpa [geo] using Finset.sum_le_sum (s := Finset.range (n+1))
     (fun j _ => pow_le_one₀ i.1.le i.2.le (n := j))
 
 theorem p241_l23 : ¬U geo pole (Ioo (-1) 1) :=

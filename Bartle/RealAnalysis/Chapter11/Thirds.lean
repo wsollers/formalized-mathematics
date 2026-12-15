@@ -164,15 +164,18 @@ theorem p329_l25 :
       p329_l27,p329_l27,pow_succ (2/3:ℝ) n,div_pow,pow_succ (3:ℝ) n]
     ring
   · have h := (hasSum_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 2/3) (by norm_num)).mul_left (1/3)
-    convert h using 1
-    · funext n; rw [div_pow,pow_succ]; ring
-    · norm_num
+    have E (n : ℕ) : (2:ℝ)^n/3^(n+1) = 1/3 * (2/3)^n := by
+      rw [div_pow,pow_succ]; ring
+    simp_rw [E]
+    rw [show (1:ℝ)/3 * (1-2/3)⁻¹ = 1 by norm_num] at h
+    exact h
 
 theorem p329_l50 : Tendsto (fun n => volume.real (preCantorSet n)) atTop (𝓝 0) ∧
     volume cantorSet = 0 ∧ volume.real (Icc (0:ℝ) 1 \ cantorSet) = 1 := by
   have z := Chapter07.coverNull.mp Chapter07.p227_l18.2
-  refine ⟨by simp only [p329_l27]; exact tendsto_pow_atTop_nhds_zero_of_lt_one
-    (by norm_num) (by norm_num),z,?_⟩
+  refine ⟨?_,z,?_⟩
+  · simp only [p329_l27]
+    exact tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
   rw [measureReal_sdiff cantorSet_subset_unitInterval isClosed_cantorSet.measurableSet
     isCompact_Icc.measure_lt_top.ne,volume_real_Icc_of_le zero_le_one,measureReal_def,z]
   simp

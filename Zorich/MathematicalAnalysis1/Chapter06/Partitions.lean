@@ -53,7 +53,7 @@ def p353_l19 (a b : ℝ) := comap (fun q : Tagged a b => p353_l13 q.p) (𝓝 0)
 abbrev FineFilter := p353_l19
 lemma fine_basis : (p353_l19 a b).HasBasis (fun r : ℝ => 0 < r)
     (fun r => {q : Tagged a b | p353_l13 q.p < r}) := by
-  simpa [Metric.ball,Real.dist_eq,abs_of_pos (mesh_pos _),Set.preimage_setOf_eq] using
+  simpa [p353_l19,Metric.ball,Real.dist_eq,abs_of_pos (mesh_pos _),Set.preimage_setOf_eq] using
     (Metric.nhds_basis_ball (x := (0:ℝ))).comap (fun q : Tagged a b => p353_l13 q.p)
 
 -- 353:24-27 claim ArbitrarilyFine | Choose n strictly larger than (b−a)/d and tag equal cells on the left.
@@ -66,11 +66,13 @@ theorem p353_l24 (h : a < b) (hd : 0 < d) : ∃ q : Tagged a b, p353_l13 q.p < d
   let p : Division a b :=
     ⟨n, by exact_mod_cast hn', fun i => a+i*w, by simp,
      by dsimp [w]; field_simp; ring, by intros; push_cast; linarith⟩
-  refine ⟨leftTags p, Finset.sup'_lt_iff.mpr ?_⟩
+  refine ⟨leftTags p, ?_⟩
+  unfold p353_l13
+  rw [Finset.sup'_lt_iff]
   intro i _; dsimp [dx,leftTags,p]; push_cast; linarith
 
 lemma fine_ne (h : a < b) : (p353_l19 a b).NeBot :=
-  fine_basis.neBot_iff.mpr fun _ hd => p353_l24 h hd
+  fine_basis.neBot_iff.mpr fun {_} hd => p353_l24 h hd
 
 -- 353:28-30 claim FineIntersection | Intersect two mesh constraints by taking their minimum.
 theorem p353_l28 : {q : Tagged a b | p353_l13 q.p < d} ∩ {q | p353_l13 q.p < e} =
