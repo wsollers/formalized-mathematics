@@ -63,7 +63,7 @@ def p430_l37 {X : Type*} (d : X → X → ℝ) (_ : ∀ x y, 0 ≤ d x y)
 
 -- 430:40-41 claim TupleMetric | The metric obtained this way is the standard one.
 theorem p430_l40 : p430_l37 (dist : p429_l27 m → _ → ℝ) p430_l31 p430_l32
-    p430_l33 p430_l34 = inferInstance := MetricSpace.ext rfl
+    p430_l33 p430_l34 = (inferInstance : MetricSpace (p429_l27 m)) := MetricSpace.ext rfl
 
 -- 430:49-59 formula EuclideanCoordinateBounds | (7.2) Each coordinate distance is bounded by the full distance, itself bounded by √m times an attained maximum.
 theorem p430_l49 (x y : p429_l27 m) (i : Fin m) :

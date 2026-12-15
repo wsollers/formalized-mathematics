@@ -10,10 +10,11 @@ theorem queueLimit {p : ℕ → Prop} (hp : {n | p n}.Infinite)
     {f : SeqR} (hf : ∀ n, 0 ≤ f n) (hz : ∀ n, ¬ p n → f n = 0) (d : divergent f) :
     Tendsto (total (f ∘ Nat.nth p)) atTop atTop := by
   apply (not_summable_iff_tendsto_nat_atTop_of_nonneg (fun n => hf _)).mp
+  change ¬ Summable (f ∘ Nat.nth p)
   rw [(Nat.nth_injective hp).summable_iff (by rw [Nat.range_nth_of_infinite hp]; exact hz)]
   exact mt orderedOfSummable d
 
-theorem countTop {p : ℕ → Prop} (h : {i | p i}.Infinite) :
+theorem countTop {p : ℕ → Prop} [DecidablePred p] (h : {i | p i}.Infinite) :
     Tendsto (Nat.count p) atTop atTop :=
   (Nat.count_monotone _).tendsto_atTop_atTop fun n =>
     ⟨_,(Nat.count_nth_of_infinite h n).ge⟩
@@ -27,11 +28,13 @@ theorem queues (h : Conditional x) :
     Lim (credits x) 0 ∧ Lim (debits x) 0 ∧ (∀ n, 0 ≤ credits x n) ∧ (∀ n, 0 ≤ debits x n) := by
   have u : {i | pos x i}.Infinite := (p267_l38 h).1
   have v : {i | ¬ pos x i}.Infinite := (p267_l38 h).2.mono fun _ e => not_lt.mpr e.le
-  have a (n) : 0 ≤ credits x n := (Nat.nth_mem_of_infinite u n : 0 < _).le
+  have a (n) : 0 ≤ credits x n := (show 0 < terms x (Nat.nth (pos x) n) from Nat.nth_mem_of_infinite u n).le
   have b (n) : 0 ≤ debits x n := neg_nonneg.mpr (not_lt.mp (Nat.nth_mem_of_infinite v n))
   have t : Lim (terms x) 0 := (tendsto_add_atTop_iff_nat 1).mpr (theorem_3_7_3 h.1)
   have g {f : SeqR} (d : divergent f) (p : ∀ n, 0 ≤ f n) : divergent (terms f) := by
-    rw [divergent,p101_l38,orderedNonneg (fun n _ => p _),terms,summable_nat_add_iff]
+    rw [divergent,p101_l38,orderedNonneg (x := terms f) (fun n _ => p _)]
+    change ¬ Summable (fun n => f (n+1))
+    rw [summable_nat_add_iff]
     exact mt orderedOfSummable d
   refine ⟨?_,?_,t.comp (Nat.nth_strictMono u).tendsto_atTop,?_,a,b⟩
   · have e : credits x = terms (plus x) ∘ Nat.nth (pos x) :=
@@ -45,7 +48,8 @@ theorem queues (h : Conditional x) :
     exact queueLimit v (fun n => le_max_right _ _)
       (fun n l => max_eq_right (neg_nonpos.mpr (not_not.mp l).le))
       (g (exercise_9_1_2 h).2 fun _ => le_max_right _ _)
-  · simpa [debits,Function.comp_def] using (t.comp (Nat.nth_strictMono v).tendsto_atTop).neg
+  · change Tendsto (fun n => -terms x (Nat.nth (fun i => ¬pos x i) n)) atTop (𝓝 0)
+    simpa [Function.comp_def] using (t.comp (Nat.nth_strictMono v).tendsto_atTop).neg
 
 -- 267:39-40 StrictSignSelections
 theorem p267_l39 (h : Conditional x) :
@@ -55,7 +59,9 @@ theorem p267_l39 (h : Conditional x) :
   let p := fun i => terms x i < 0
   have u : {i | p i}.Infinite := (p267_l38 h).2
   have d : divergent (terms (minus x)) := by
-    rw [divergent,p101_l38,orderedNonneg (fun _ _ => le_max_right _ _),terms,summable_nat_add_iff]
+    rw [divergent,p101_l38,orderedNonneg (x := terms (minus x)) (fun _ _ => le_max_right _ _)]
+    change ¬ Summable (fun n => minus x (n+1))
+    rw [summable_nat_add_iff]
     exact mt orderedOfSummable (exercise_9_1_2 h).2
   have t := queueLimit u (fun i => le_max_right _ _) (fun i l =>
     max_eq_right (neg_nonpos.mpr (not_lt.mp l))) d
@@ -89,7 +95,7 @@ theorem realize (h : Conditional x) (goal : SeqR) :
       have eq : w (n+1) = step (credits x) (debits x) goal (w n) := rfl
       simp only [Function.comp_apply,eq,pad,Nat.add_sub_cancel,e,shuffle,weave,← (c n).1,
         ← (c n).2,step,p]
-      split_ifs <;> simp_all [balance,total,sum_range_succ,credits,debits] <;> ring
+      split_ifs <;> simp_all [weave,p,balance,total,sum_range_succ,credits,debits] <;> ring <;> congr! <;> apply Subsingleton.elim
   · simp_rw [fun i => (c i).1]; exact ta.comp (countTop i)
   · simp_rw [fun i => (c i).2]; exact tb.comp (countTop j)
 

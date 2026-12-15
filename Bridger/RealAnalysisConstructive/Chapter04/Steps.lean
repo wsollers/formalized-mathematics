@@ -154,7 +154,9 @@ theorem p177_l14_counterexample :
       HasDerivAt ripple (2*x*Real.sin (1/x)-Real.cos (1/x)) x := by
     have t := (hasDerivAt_pow 2 x).mul
       (((hasDerivAt_const x (1:ℝ)).fun_div (hasDerivAt_id' x) h).sin)
-    convert t using 1 <;> norm_num [ripple] <;> field_simp <;> ring
+    apply t.congr_deriv
+    norm_num
+    field_simp [h] <;> ring
   have r : Differentiable ℝ ripple := by
     intro x
     by_cases h : x = 0

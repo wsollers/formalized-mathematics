@@ -228,7 +228,7 @@ theorem p194_l23 {a : Stream} (h : OnlyConditional a) :
   obtain ⟨n,hn,down⟩ := recurring h 0 1 zero_le_one false (N+1)
   have sub : range (k+1) ⊆ used h 0 1 n := by
     rw [history]
-    exact (H N le_rfl).trans (image_mono (range_mono hn))
+    exact (H N le_rfl).trans (image_subset_image (range_mono hn))
   have v : Prefix (part a false) (k+1) ≤ ledger h 0 1 false n :=
     sum_le_sum_of_subset_of_nonneg sub (fun i _ _ => pos a false i)
   have big : ledger h 0 1 false n ≤ balance h 0 1 n := by

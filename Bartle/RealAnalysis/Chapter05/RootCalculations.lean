@@ -60,7 +60,7 @@ theorem exercise_5_3_7 : ∃ c ∈ Icc (0:ℝ) (π/2), c = cos c ∧ c ∈ Ioo (
     |c-0.7392578125| < 0.001 := by
   let f x := x-cos x
   obtain ⟨c,hc,e⟩ := theorem_5_3_5 (f := f) (by norm_num : (0.739:ℝ) ≤ 0.7391)
-    (by unfold f; fun_prop) (Or.inl ⟨sub_neg.mpr hint_5_3_7.1,sub_pos.mpr hint_5_3_7.2⟩)
+    (by unfold f; fun_prop) (Or.inl ⟨sub_neg.mpr (by rw [show (0.739:ℝ) = 0.7390 by norm_num]; exact hint_5_3_7.1),sub_pos.mpr hint_5_3_7.2⟩)
   have m : StrictMonoOn f (Icc 0 1) := by
     intro x hx y hy l
     exact sub_lt_sub l (strictAntiOn_cos ⟨hx.1,by linarith [hx.2,pi_gt_three]⟩
@@ -167,7 +167,7 @@ theorem exercise_5_3_9_a :
   have e : (bisect fiveRoots)^[2] (0,7) = (0,1.75) := by norm_num [Function.iterate_succ_apply',bisect,mid,fiveRoots]
   refine ⟨fun x => by simp [fiveRoots,sub_eq_zero,or_assoc],e,fun n => ?_⟩
   rw [Function.iterate_add_apply,e]
-  exact onlyRoot (by norm_num) (by norm_num) (by simp [fiveRoots,sub_eq_zero]; grind)
+  exact onlyRoot (by norm_num) (by norm_num) (by intro x hx; norm_num at hx; simp [fiveRoots,sub_eq_zero]; grind)
     (by unfold fiveRoots; fun_prop) (by norm_num [fiveRoots]) (by norm_num [fiveRoots]) n
 theorem exercise_5_3_9_b :
     let g x := fiveRoots (x-1)
@@ -179,8 +179,8 @@ theorem exercise_5_3_9_b :
   have e : (bisect g)^[2] (0,7) = (5.25,7) := by norm_num [Function.iterate_succ_apply',bisect,mid,g,fiveRoots]
   refine ⟨fun x => by simp [g,fiveRoots]; grind,e,fun n => ?_⟩
   rw [Function.iterate_add_apply,e]
-  exact onlyRoot (by norm_num) (by norm_num) (by simp [g,fiveRoots]; grind)
-    (by unfold g fiveRoots; fun_prop) (by norm_num [g,fiveRoots]) (by norm_num [g,fiveRoots]) n
+  exact onlyRoot (by norm_num) (by norm_num) (by intro x hx; norm_num at hx; simp [g,fiveRoots]; grind)
+    (by dsimp only [g,fiveRoots]; fun_prop) (by norm_num [g,fiveRoots]) (by norm_num [g,fiveRoots]) n
 
 abbrev CosineBracket := @hint_5_3_7
 abbrev CosineBisection := @exercise_5_3_7

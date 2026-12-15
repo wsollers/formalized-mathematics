@@ -10,9 +10,9 @@ theorem exercise_5_1_7_a_hint (o : a ≤ b) (u : UC f (Icc a b)) (v : UC g (Icc 
     (z : area g a b = 0) (m M : ℝ) :
     area (fun x => f x*g x) a b =
       1/2*area (fun x => (2*f x-M-m)*g x) a b := by
-  have t := (ucCont u).mul (ucCont v)
+  have t : ContinuousOn (fun x => f x*g x) (Icc a b) := (ucCont u).mul (ucCont v)
   rw [show (fun x => (2*f x-M-m)*g x) = fun x => 2*(f x*g x)-(M+m)*g x by funext; ring,
-    areaSub o (continuousOn_const.mul t) (continuousOn_const.mul (ucCont v)),
+    areaSub o (f := fun x => 2*(f x*g x)) (g := fun x => (M+m)*g x) (continuousOn_const.mul t) (continuousOn_const.mul (ucCont v)),
     areaScale o t,areaScale o (ucCont v),z]; ring
 abbrev CenteredMercerIdentity := @exercise_5_1_7_a_hint
 
@@ -52,7 +52,7 @@ lemma mercerOne (o : a < b) (u : UC f (Icc a b)) (v : UC g (Icc a b))
   have w := exercise_5_1_7_a o.le u t i z
   rw [show (fun x => f x*(g x-MeanValue g a b)) =
       fun x => f x*g x-MeanValue g a b*f x by funext; ring,
-    areaSub o.le ((ucCont u).mul (ucCont v)) (continuousOn_const.mul (ucCont u)),
+    areaSub o.le (f := fun x => f x*g x) (g := fun x => MeanValue g a b*f x) ((ucCont u).mul (ucCont v)) (continuousOn_const.mul (ucCont u)),
     areaScale o.le (ucCont u),mul_assoc] at w
   rw [show MeanValue (fun x => f x*g x) a b-MeanValue f a b*MeanValue g a b =
       (area (fun x => f x*g x) a b-MeanValue g a b*area f a b)/(b-a) by

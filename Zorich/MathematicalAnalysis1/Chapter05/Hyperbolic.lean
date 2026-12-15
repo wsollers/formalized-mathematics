@@ -57,10 +57,11 @@ theorem p222_l57 (x : ℝ) :
     rw [← log_sqrt (div_nonneg (by linarith : 0 ≤ 1+y) (by linarith : 0 ≤ 1-y))]
     exact tanh_artanh k
   refine ⟨h x,fun k => ?_⟩
-  have hn : x ≠ 0 := by intro e; simp [e] at k
+  have hn : x ≠ 0 := by intro e; norm_num [e] at k
   have k' : |x⁻¹| < 1 := by rw [abs_inv]; exact inv_lt_one_of_one_lt₀ k
   have e : (1+x⁻¹)/(1-x⁻¹) = (x+1)/(x-1) := by
-    rw [← div_div_div_cancel_right₀ hn (x+1) (x-1),add_div,sub_div,div_self hn,one_div]
+    rw [← div_div_div_cancel_right₀ hn (x+1) (x-1)]
+    congr 1 <;> field_simp <;> ring
   have v := h _ k'
   rw [e,tanh_eq_sinh_div_cosh] at v
   simpa [p222_l48,p222_l56,inv_div] using congrArg Inv.inv v
@@ -70,10 +71,10 @@ theorem p222_l66 (x : ℝ) : HasDerivAt tanh (1/cosh x^2) x ∧
     (x ≠ 0 → HasDerivAt p222_l48 (-(1/sinh x^2)) x) := by
   constructor
   · simp_rw [show tanh = fun x => sinh x/cosh x by ext; rw [tanh_eq_sinh_div_cosh]]
-    convert (hasDerivAt_sinh x).div (hasDerivAt_cosh x) (cosh_pos x).ne' using 1
+    convert! (hasDerivAt_sinh x).div (hasDerivAt_cosh x) (cosh_pos x).ne' using 1
     rw [← sq,← sq,cosh_sq_sub_sinh_sq]
   intro h
-  convert (hasDerivAt_cosh x).div (hasDerivAt_sinh x) (by simpa using h : sinh x ≠ 0) using 1
+  convert! (hasDerivAt_cosh x).div (hasDerivAt_sinh x) (by simpa using h : sinh x ≠ 0) using 1
   rw [← sq,← sq,← neg_sub,cosh_sq_sub_sinh_sq,neg_div]
 
 -- 222:85-100 claim AreaTangentRate | Differentiate the half logarithm directly on the open unit interval.
@@ -82,17 +83,19 @@ theorem p222_l85 (h : |x| < 1) :
   obtain ⟨a,b⟩ := abs_lt.mp h
   have l : 0 < 1+x := by linarith
   have r : 0 < 1-x := by linarith
-  convert ((((hasDerivAt_id' x).const_add 1).div ((hasDerivAt_id' x).const_sub 1)
+  convert! ((((hasDerivAt_id' x).const_add 1).div ((hasDerivAt_id' x).const_sub 1)
     r.ne').log (div_pos l r).ne').div_const 2 using 1
-  rw [show 1-x^2 = (1+x)*(1-x) by ring]; field_simp; ring
+  simp only [Pi.div_apply]
+  rw [show 1-x^2 = (1+x)*(1-x) by ring]; field_simp <;> ring
 
 -- 223:4-20 claim AreaCotangentRate | The derivative is negative, not positive, on the exterior rays.
 theorem p223_l04 (h : 1 < |x|) : HasDerivAt p222_l56 (-(1/(x^2-1))) x := by
   have l : x+1 ≠ 0 := by rcases lt_abs.mp h with p|p <;> linarith
   have r : x-1 ≠ 0 := by rcases lt_abs.mp h with p|p <;> linarith
-  convert ((((hasDerivAt_id' x).add_const 1).div ((hasDerivAt_id' x).sub_const 1)
+  convert! ((((hasDerivAt_id' x).add_const 1).div ((hasDerivAt_id' x).sub_const 1)
     r).log (div_ne_zero l r)).div_const 2 using 1
-  rw [show x^2-1 = (x+1)*(x-1) by ring]; field_simp; ring
+  simp only [Pi.div_apply]
+  rw [show x^2-1 = (x+1)*(x-1) by ring]; field_simp <;> ring
 
 -- 223:21-224:13 table ElementaryDerivativeTable | Table 5.1, rows 1 and 2 (natural exponent); remaining rules indexed to their preceding proofs.
 theorem table_5_1 (n : ℕ) (x c : ℝ) :

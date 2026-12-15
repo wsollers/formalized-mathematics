@@ -34,7 +34,7 @@ lemma gammaLocal (x : ℝ) : LocalUC (kernel x) (Ioi 0) :=
 theorem p200_l41 (x : ℝ) : AtRight (kernel x) 1 := by
   have c : Continuous (fun t : ℝ => exp (-(1/2)*t)) := by fun_prop
   have k := localOfCont (ordConnected_Ici (a := (1:ℝ))) c.continuousOn
-  refine dominatedEventually (localRestrict (gammaLocal x) (fun _ j => zero_lt_one.trans_le j)) k ?_
+  refine dominatedEventually (localRestrict (gammaLocal x) (fun _ j => mem_Ioi.mpr (zero_lt_one.trans_le j))) k ?_
     ⟨_,upperOfIntegrable k (integrableOn_exp_mul_Ioi (by norm_num) 1)⟩
   filter_upwards [exercise_5_3_12_hint x,eventually_gt_atTop 0] with t r p
   rw [kernel,abs_of_pos (mul_pos (exp_pos _) (rpow_pos_of_pos p _)),
@@ -44,9 +44,9 @@ abbrev GammaTailComparison := @p200_l41
 
 theorem exercise_5_3_12 (p : 0 < x) : GammaValue x (Gamma x) := by
   have t : IntegrableOn (kernel x) (Ioi 0) := GammaIntegral_convergent p
-  have r := t.mono_set (Ioi_subset_Ioi.mpr zero_le_one)
+  have r := t.mono_set (Ioi_subset_Ioi zero_le_one)
   have w := upperOfIntegrable (localRestrict (gammaLocal x)
-    (show Ici 1 ⊆ Ioi (0:ℝ) from fun _ i => zero_lt_one.trans_le i)) r
+    (show Ici 1 ⊆ Ioi (0:ℝ) from fun _ i => mem_Ioi.mpr (zero_lt_one.trans_le i))) r
   obtain ⟨Y,m⟩ := p200_l41 x
   refine ⟨p,gammaLocal x,1,one_pos,_,Y,startsOfIntegrable one_pos (gammaLocal x) t,m,?_⟩
   rw [tendsto_nhds_unique m w,Gamma_eq_integral p]
@@ -81,7 +81,7 @@ theorem exercise_5_3_13_a_corrected (u : LocalUC h (Ici 0))
 abbrev LaplaceAbsoluteTail := @exercise_5_3_13_a_corrected
 
 lemma rayFromClosed (u : LocalUC f (Ici 0)) (t : Upper f 0 L) : OpenRay f 0 L := by
-  have k := u le_rfl zero_le_one
+  have k := u (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one)
   have j := p193_l32 ordConnected_Icc k (left_mem_Icc.mpr zero_le_one) (Subset.refl _)
   have r : Starts f 0 1 (area f 0 1) := by
     have w := ((p156_l04.mp j).continuousOn 0 (left_mem_Icc.mpr zero_le_one)).tendsto
@@ -93,7 +93,7 @@ lemma rayFromClosed (u : LocalUC f (Ici 0)) (t : Upper f 0 L) : OpenRay f 0 L :=
     filter_upwards [v] with x i
     linarith [p186_l103 i k]
   refine ⟨localRestrict u Ioi_subset_Ici_self,1,one_pos,_,_,r,
-    shiftUpper ordConnected_Ici u (Ici_mem_atTop 0) zero_le_one le_rfl t,?_⟩
+    shiftUpper ordConnected_Ici u (Ici_mem_atTop 0) (mem_Ici.mpr zero_le_one) (mem_Ici.mpr le_rfl) t,?_⟩
   rw [areaFlip f 0 1]; ring
 
 theorem exercise_5_3_13_b (u : LocalUC h (Ici 0))
@@ -110,9 +110,11 @@ theorem exercise_5_3_13_c (p : 0 < k) :
   refine ⟨⟨p,one_pos,fun t i => by rw [abs_one]; exact one_le_exp (by nlinarith)⟩,
     ⟨p,one_pos,fun _ _ => le_of_eq (abs_of_pos (exp_pos _))⟩,?_,?_⟩
   · intro x
-    simp only [LaplaceValue,definition_5_3_26,laplaceKernel,mul_zero]
+    change OpenRay (laplaceKernel (fun _ => 0) x) 0 0
+    rw [show laplaceKernel (fun _ => 0) x = fun _ => 0 by funext t; simp [laplaceKernel]]
     exact rayFromClosed (fun _ _ _ _ => constantUC _ _) (by
-      simp only [Upper,areaConst,zero_mul]; exact tendsto_const_nhds)
+      change Tendsto (fun b : ℝ => area (fun _ => 0) 0 b) atTop (𝓝 0)
+      simpa only [areaConst,zero_mul] using (tendsto_const_nhds (f := (atTop : Filter ℝ)) (x := (0:ℝ))))
   · rintro x i ⟨_,u,b,o,_,_,_,t,_⟩
     apply not_tendsto_atTop_of_tendsto_nhds t
     apply tendsto_atTop_mono' _ _ (show Tendsto (fun t : ℝ => t-b) atTop atTop by
@@ -132,16 +134,16 @@ lemma poleDiverges (p : 0 < b) (k : 0 < c) (u : LocalUC f (Ioi 0))
   intro A
   filter_upwards [Ioo_mem_nhdsGT p,tendsto_inv_nhdsGT_zero.eventually
     (eventually_ge_atTop (A/c+1/b))] with t i j
-  have z := areaMono i.2.le (continuousOn_const.mul (ucCont (invSqLocal i.1 le_rfl i.2.le)))
+  have z := areaMono (f := fun x => c*invSq x) i.2.le (continuousOn_const.mul (ucCont (invSqLocal i.1 (mem_Ici.mpr le_rfl) i.2.le)))
     (ucCont (u i.1 p)) (fun x r => h x ⟨i.1.trans_le r.1,r.2⟩)
-  rw [areaScale i.2.le (ucCont (invSqLocal i.1 le_rfl i.2.le)),example_5_3_11 i.1 i.2] at z
+  rw [areaScale i.2.le (ucCont (invSqLocal i.1 (mem_Ici.mpr le_rfl) i.2.le)),example_5_3_11 i.1 i.2] at z
   apply le_trans _ z
   rw [mul_comm c,← div_le_iff₀ k,one_div t]
   linarith
 
 theorem p199_l55 : LocalUC invSq (Ici 1) ∧ (0:ℝ) ∈ Ici 0 ∧ (1:ℝ) ∈ Ici 0 ∧
     AtRight invSq 1 ∧ ¬ ∃ L, OpenRay invSq 0 L := by
-  refine ⟨invSqLocal one_pos,le_rfl,zero_le_one,exercise_5_3_5,?_⟩
+  refine ⟨invSqLocal one_pos,mem_Ici.mpr le_rfl,mem_Ici.mpr zero_le_one,exercise_5_3_5,?_⟩
   rintro ⟨_,u,b,p,_,_,t,_⟩
   exact not_tendsto_atTop_of_tendsto_nhds t
     (poleDiverges p one_pos u (fun _ _ => by rw [one_mul]))
@@ -154,7 +156,7 @@ theorem exercise_5_3_13_a_counterexample :
     exact (div_le_one_of_le₀ (by nlinarith : 1 ≤ t^2) (sq_nonneg t)).trans (one_le_exp (by linarith))
   · rintro x L ⟨u,b,o,X,Y,t,_⟩
     apply not_tendsto_atTop_of_tendsto_nhds t
-    refine poleDiverges o (exp_pos (-|x|*b)) u ?_
+    refine poleDiverges o (exp_pos (-|x| * b)) u ?_
     intro y j
     apply mul_le_mul_of_nonneg_right _ (by unfold invSq; positivity)
     apply exp_le_exp.mpr

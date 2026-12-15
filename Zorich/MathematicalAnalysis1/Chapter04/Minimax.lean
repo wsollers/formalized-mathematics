@@ -50,7 +50,7 @@ lemma separateExtremes (n : ℕ) {K : Set ℝ} {r : ℝ → ℝ} {z : ℝ}
     obtain ⟨y,j⟩ := (compactLevel c h _).exists_isLeast t
     have l : z < y := (i.2 j.1.1).lt_of_ne (by
       intro e; have := j.1.2; rw [← e] at this; exact u (by linarith))
-    have first : IsLeast (K ∩ Ici y) y := ⟨⟨j.1.1,le_rfl⟩,fun _ w => w.2⟩
+    have first : IsLeast (K ∩ Ici y) y := ⟨⟨j.1.1,Set.self_mem_Ici⟩,fun _ w => w.2⟩
     cases n with
     | zero =>
       exact .inl (prependRun i.1 rfl l (n := 0)
@@ -93,7 +93,7 @@ lemma improveUniformly (p : a ≤ b) (h : ContinuousOn f (Icc a b)) (k : 0 < d)
     (1+2*|f x*Q.eval x|+(Q.eval x)^2)
   have hc : ContinuousOn Q.eval (Icc a b) := Q.continuous.continuousOn
   have cw : ContinuousOn w (Icc a b) :=
-    ((continuousOn_const.sub (h.pow 2)).add (continuousOn_const.max (h.mul hc))).div
+    ((continuousOn_const.sub (h.pow 2)).add (continuousOn_const.sup (h.mul hc))).div
       ((continuousOn_const.add (continuousOn_const.mul (h.mul hc).abs)).add (hc.pow 2))
       (fun x _ => by positivity)
   obtain ⟨z,i,j⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr p) cw
@@ -182,8 +182,8 @@ theorem exercise_4_2_13_b_corrected (p : a < b) (h : ContinuousOn f (Icc a b)) {
     rcases u with rfl|rfl
     · have co : Continuous (fun s : ℝ => P.coeff n + s * Q.coeff n) :=
         continuous_const.add (continuous_id.mul continuous_const)
-      have e0 : P.coeff n + 0 * Q.coeff n ≠ 0 := by simpa using coeff_ne_zero_of_eq_degree
-        (show P.degree = n from i)
+      have e0 : P.coeff n + 0 * Q.coeff n ≠ 0 := by
+        simpa using coeff_ne_zero_of_eq_degree (show P.degree = n from i)
       have nz : ∀ᶠ s in 𝓝[>] (0:ℝ), P.coeff n + s * Q.coeff n ≠ 0 :=
         (co.continuousAt (x := 0)).continuousWithinAt.tendsto.eventually_ne e0
       filter_upwards [nz] with s hs
@@ -269,7 +269,7 @@ theorem exercise_4_2_13_d_one :
   have y (x : ℝ) : L.eval x = 1/3*x + 2/3 := by simp [L]
   have e : PolynomialError (-1) 2 abs L = 2/3 := by
     apply le_antisymm (errorLe (by norm_num) ?_)
-    · simpa [y] using pointError (boundedContinuous h) L (show (0:ℝ) ∈ Icc (-1) 2 by norm_num)
+    · simpa [y,abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2/3)] using pointError (boundedContinuous h) L (show (0:ℝ) ∈ Icc (-1) 2 by norm_num)
     intro x i
     rw [y,abs_le]
     rcases le_total x 0 with t|t

@@ -20,14 +20,14 @@ theorem example_5_2_15 (hx : HasDerivAt x u s) (det : a*d-b*c ≠ 0) (hn : c*u+d
     (e : ∀ᶠ z in 𝓝 (c*x s+d*s), c*x (t z)+d*t z = z) :
     HasDerivAt (fun z => a*x (t z)+b*t z) ((a*u+b)/(c*u+d)) (c*x s+d*s) := by
   have h (p q : ℝ) : HasDerivAt (fun z => p*x z+q*z) (p*u+q) s := by
-    simpa using (hx.const_mul p).add ((hasDerivAt_id' s).const_mul q)
+    simpa [Pi.add_def] using (hx.const_mul p).add ((hasDerivAt_id' s).const_mul q)
   exact p223_l25 (h c d) (h a b) hn k j e
 
 -- 224:90-225:53 claim GalileanAddition | Recovery by the inverse matrix and specialization to velocity addition.
 theorem p224_l90 (x t v : ℝ) (h : a*d-b*c ≠ 0) :
     (d*(a*x+b*t)-b*(c*x+d*t))/(a*d-b*c) = x ∧
     (a*(c*x+d*t)-c*(a*x+b*t))/(a*d-b*c) = t ∧ (1*x+v)/(0*x+1) = x+v := by
-  refine ⟨?_,?_,by simp⟩ <;> field_simp <;> ring
+  refine ⟨(div_eq_iff h).mpr ?_,(div_eq_iff h).mpr ?_,by simp⟩ <;> ring
 
 -- 226:4-29 claim LightCone | (5.37–38) Equating the full interval, stronger than just preserving null directions.
 theorem p226_l04 (a b c d k : ℝ) :
@@ -74,11 +74,11 @@ theorem p227_l26 (x t V v : ℝ) :
     Tendsto (fun k : ℝ => (V+v)/(1+v*V/k^2)) atTop (𝓝 (V+v)) := by
   have z := tendsto_const_nhds.div_atTop (a := v) (tendsto_pow_atTop (by decide : 2 ≠ 0))
   have r : Tendsto (fun k : ℝ => √(1-(v/k)^2)) atTop (𝓝 1) := by
-    simpa using (((tendsto_const_nhds.div_atTop (a := v) (tendsto_id (α := ℝ) (f := atTop))).pow 2).const_sub 1).sqrt
-  refine ⟨by simpa using (tendsto_const_nhds (x := x+v*t)).div r one_ne_zero,
-    by simpa using ((z.mul_const x).const_add t).div r one_ne_zero,?_⟩
+    simpa [Pi.div_def] using (((tendsto_const_nhds.div_atTop (a := v) (tendsto_id (α := ℝ) (x := atTop))).pow 2).const_sub 1).sqrt
+  refine ⟨by simpa [Pi.div_def] using (tendsto_const_nhds (x := x+v*t)).div r one_ne_zero,
+    by simpa [Pi.div_def] using ((z.mul_const x).const_add t).div r one_ne_zero,?_⟩
   have w := tendsto_const_nhds.div_atTop (a := v*V) (tendsto_pow_atTop (by decide : 2 ≠ 0))
-  simpa using (tendsto_const_nhds (x := V+v)).div (w.const_add 1) (by norm_num)
+  simpa [Pi.div_def] using (tendsto_const_nhds (x := V+v)).div (w.const_add 1) (by norm_num)
 
 abbrev ParametricRate := @p223_l25
 abbrev FrameVelocity := @example_5_2_15

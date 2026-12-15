@@ -18,7 +18,7 @@ abbrev SequentialCompletenessCriterion := @p608_l23
 theorem p608_l26 : CompleteSpace ℝ ∧ CompleteSpace (Icc (-1:ℝ) 1) ∧
     (∀ x y : ℝ, dist x y = |x-y|) ∧ {x : ℝ | |x| ≤ 1} = Icc (-1) 1 :=
   ⟨inferInstance, isClosed_Icc.completeSpace_coe, Real.dist_eq,
-    Set.ext fun _ => abs_le⟩
+    Set.ext fun x => (abs_le : |x| ≤ 1 ↔ -1 ≤ x ∧ x ≤ 1)⟩
 abbrev LineAndUnitIntervalComplete := @p608_l26
 
 theorem p608_l28 (a : ℝ) :

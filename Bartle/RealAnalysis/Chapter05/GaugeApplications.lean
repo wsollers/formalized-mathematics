@@ -51,13 +51,14 @@ theorem maxByGauge (l : a ≤ b) (p : ContinuousOn f (Icc a b)) : HasMax f (Icc 
   linarith [T _ (tagIn q j)]
 theorem p159_l45 (l : a ≤ b) (p : ContinuousOn f (Icc a b)) : HasMax f (Icc a b) ∧ HasMin f (Icc a b) := by
   obtain ⟨x,hx,H⟩ := maxByGauge l p.neg
-  exact ⟨maxByGauge l p,x,hx,fun y hy => neg_le_neg_iff.mp (H y hy)⟩
+  exact ⟨maxByGauge l p,x,hx,fun y hy => neg_le_neg_iff.mp (isMaxOn_iff.mp H y hy)⟩
 
 theorem propagate {R : ℝ → ℝ → Prop} (p : Chain a b P) (tr : Transitive R)
     (e : ∀ I ∈ P, R I.l I.r) : R a b := by
   induction p with
-  | single _ _ => exact e _ (by simp)
-  | join _ _ l r => exact tr (l (fun I i => e I (List.mem_append_left _ i)))
+  | single _ _ => exact e _ (List.mem_cons_self)
+  | join _ _ l r =>
+    exact tr (l (fun I i => e I (List.mem_append_left _ i)))
       (r (fun I i => e I (List.mem_append_right _ i)))
 theorem p159_l58 (l : a ≤ b) (p : ContinuousOn f (Icc a b))
     (s : f a < 0 ∧ 0 < f b ∨ 0 < f a ∧ f b < 0) : ∃ x ∈ Ioo a b, f x = 0 := by
@@ -69,7 +70,7 @@ theorem p159_l58 (l : a ≤ b) (p : ContinuousOn f (Icc a b))
   obtain ⟨δ,d,D⟩ := p158_l16 (e := fun t => |f t|) p (fun t ht => abs_pos.mpr (z t ht))
   obtain ⟨P,q,u⟩ := theorem_5_5_5 L d
   have e : f a < 0 ↔ f b < 0 := by
-    apply propagate (R := fun x y => f x < 0 ↔ f y < 0) q (fun i j => i.trans j)
+    apply propagate (R := fun x y => f x < 0 ↔ f y < 0) q (fun {_ _ _} i j => i.trans j)
     intro I hi
     have H (x : ℝ) (hx : x ∈ I.span) : f x < 0 ↔ f I.tag < 0 := by
       have w := inWindow.mp (u I hi hx)
@@ -117,7 +118,7 @@ theorem exercise_5_5_10 (h : ∀ t ∈ Icc a b, p161_l15 f a b t) : MonotoneOn f
   · exact le_rfl
   have S : Icc x y ⊆ Icc a b := Icc_subset_Icc hx.1 hy.2
   obtain ⟨P,q,u⟩ := theorem_5_5_5 l (δ := δ) (fun t ht => d t (S ht))
-  apply propagate (R := fun x y => f x ≤ f y) q (fun i j => i.trans j)
+  apply propagate (R := fun x y => f x ≤ f y) q (fun {_ _ _} i j => i.trans j)
   intro I hi
   obtain ⟨m,_,e⟩ := panelIn q I hi
   have F := D _ (S (tagIn q hi))

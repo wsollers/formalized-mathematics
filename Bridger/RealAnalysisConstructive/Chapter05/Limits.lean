@@ -72,11 +72,11 @@ theorem exercise_5_3_10_counterexample : ¬ ∃ L, OpenRay cosSq 0 L := by
 abbrev CosinePoleDiverges := @exercise_5_3_10_counterexample
 
 theorem exercise_5_3_10_corrected : AtRight cosSq 1 := by
-  refine dominatedEventually (localRestrict cosLocal (fun x i => zero_lt_one.trans_le i))
+  refine dominatedEventually (localRestrict cosLocal (fun x i => mem_Ioi.mpr (zero_lt_one.trans_le i)))
     (invSqLocal one_pos) ?_ exercise_5_3_5
   apply Eventually.of_forall
   intro x
-  rw [cosSq,abs_div,abs_of_nonneg (sq_nonneg _)]
+  rw [cosSq,abs_div,abs_of_nonneg (a := x^2) (sq_nonneg _)]
   exact div_le_div_of_nonneg_right (abs_cos_le_one _) (sq_nonneg _)
 abbrev CosineTailComparison := @exercise_5_3_10_corrected
 

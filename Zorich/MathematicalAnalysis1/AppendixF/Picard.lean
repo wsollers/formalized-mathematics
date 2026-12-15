@@ -103,6 +103,7 @@ theorem p610_l14 {u : Icc a b} {A L K : ℝ≥0}
   have hx : y₀ ∈ closedBall y₀ (↑(0:ℝ≥0) : ℝ) := mem_closedBall_self (by simp)
   have c : ContractingWith ⟨(K:ℝ) * max (b-u.val) (u.val-a), by positivity⟩ G := by
     refine ⟨small, LipschitzWith.of_dist_le_mul fun α β => ?_⟩
+    change dist (G α) (G β) ≤ (K:ℝ) * max (b-u.val) (u.val-a) * dist α β
     simpa [G] using FunSpace.dist_iterate_next_iterate_next_le h hx α β 1
   obtain ⟨y, fix, uniq, conv⟩ := ExaminationTopics.topic_2_1_24 c
   refine ⟨y, fix, uniq, fun z => (conv z).1, ?_⟩
@@ -148,7 +149,7 @@ theorem problem_f_3_corrected (t : ℝ) (y : E) (K : ℝ≥0)
         _ ≤ ‖f s z - f s y‖ + ‖f s y‖ := norm_le_norm_sub_add _ _
         _ ≤ (K:ℝ) * 1 + (‖f t y‖ + 1) :=
           add_le_add ((lip s z y).trans (mul_le_mul_of_nonneg_left hz' K.coe_nonneg)) p.le
-        _ = (L:ℝ) := by simp [L]
+        _ = (L:ℝ) := by change _ = (K:ℝ) + (‖f t y‖ + 1); ring
     · rw [width]; simpa using hL.le
   exact ⟨d, hd, L, h, p610_l14 h (by rw [width]; exact hK)⟩
 abbrev LocalPicardByTimeContinuity := @problem_f_3_corrected

@@ -103,7 +103,8 @@ theorem theorem_5_4_2_i :
 
 theorem p150_l14 : ContinuousOn recip (Ioi 0) ∧ ¬ UniformContinuousOn recip (Ioi 0) := by
   refine ⟨example_5_1_6_d,theorem_5_4_2_iii.mpr ⟨1,zero_lt_one,reciprocal,fun n => reciprocal (n+1),?_,?_⟩⟩
-  · simpa using example_3_1_6_a.sub (example_3_1_6_a.comp (tendsto_add_atTop_nat 1))
+  · change Tendsto (fun n : ℕ => 1/(n:ℝ)-1/(n+1:ℕ)) atTop (𝓝 0)
+    simpa [Function.comp_def] using example_3_1_6_a.sub (example_3_1_6_a.comp (tendsto_add_atTop_nat 1))
   · intro n hn
     exact ⟨(reciprocalPath.2 _ hn).1,(reciprocalPath.2 _ (by omega : 1 ≤ n+1)).1,
       by simp [recip,p114_l51.2]⟩
@@ -142,7 +143,7 @@ theorem example_5_4_6_a (hb : 0 < b) :
     exact mul_le_mul_of_nonneg_right (by linarith [hx.2,hy.2]) (abs_nonneg _)
   refine ⟨H,theorem_5_4_5 ⟨2*b,by positivity,H⟩,?_⟩
   rintro ⟨K,h,k⟩
-  have t := k (K+1) (by show 0 ≤ K+1; positivity) 0 le_rfl
+  have t := k (K+1) (by show 0 ≤ K+1; positivity) 0 (mem_Ici.mpr le_rfl)
   simp [square,abs_of_pos (show 0 < K+1 by positivity)] at t
   nlinarith
 

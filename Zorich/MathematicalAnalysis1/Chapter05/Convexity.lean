@@ -214,7 +214,8 @@ abbrev p270_l06 := @deriv.lhopital_zero_atBot
 -- 270:10-44 open claim p270_l10 | Divergent denominator case at either finite or infinite endpoint: justify the auxiliary point choice with both small ratios, including infinite derivative limits.
 -- 270:45-58 example SineRatioRevisited | Recompute the punctured ratio from the derivative, not as an independent basis for the sine derivative.
 theorem example_5_4_19 : Tendsto (fun x : ℝ => sin x/x) (𝓝[≠] 0) (𝓝 1) := by
-  simpa [slope_def_field] using (hasDerivAt_iff_tendsto_slope.mp (hasDerivAt_sin 0))
+  rw [show (fun x : ℝ => sin x/x) = slope sin 0 by ext x; simp [slope_def_field]]
+  simpa using (hasDerivAt_iff_tendsto_slope.mp (hasDerivAt_sin 0))
 
 -- 271:4-7 counterexample CotangentRatio | Derivative quotient tends to zero while the original tends to positive infinity on the right.
 theorem example_5_4_20 :
@@ -227,7 +228,7 @@ theorem example_5_4_20 :
       (continuous_sin.continuousWithinAt (x := 0) (s := Ioi 0)).tendsto,?_⟩
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds pi_pos)] with x l r
     exact sin_pos_of_pos_of_lt_pi l r
-  exact ⟨by simpa using (k.mono_right nhdsWithin_le_nhds).neg.div h one_ne_zero,
+  exact ⟨by simpa [Pi.div_def] using (k.mono_right nhdsWithin_le_nhds).neg.div h one_ne_zero,
     by simpa only [div_eq_mul_inv,Function.comp_def] using
       h.pos_mul_atTop zero_lt_one (tendsto_inv_nhdsGT_zero.comp k)⟩
 

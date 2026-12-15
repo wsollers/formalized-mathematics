@@ -143,8 +143,8 @@ abbrev AbsoluteCorner := example_10_1_6
 
 theorem example_10_1_6_restrict :
     HasSlope (Ici 0) (fun y => |y|) 0 1 ∧ HasSlope (Iic 0) (fun y => |y|) 0 (-1) := by
-  exact ⟨⟨le_rfl,by simpa [Ici_sdiff_left] using example_10_1_6_right⟩,
-    ⟨le_rfl,by simpa [Iic_sdiff_right] using example_10_1_6_left.1⟩⟩
+  exact ⟨⟨le_refl (0:ℝ),by simpa [Ici_sdiff_left] using example_10_1_6_right⟩,
+    ⟨le_refl (0:ℝ),by simpa [Iic_sdiff_right] using example_10_1_6_left.1⟩⟩
 abbrev AbsoluteEndpointSlopes := example_10_1_6_restrict
 
 -- 270:72-271:11 and 274:12-13.
@@ -175,7 +175,7 @@ theorem proposition_10_1_7 (m : x ∈ X) (c : Cluster X x) :
     exact ⟨d,q,fun y u v => ((exercise_10_1_2_hint f x y L e).2 u.2).mp (k y u.1 v.le)⟩
 abbrev NewtonApproximation := @proposition_10_1_7
 abbrev exercise_10_1_2 := @proposition_10_1_7
-abbrev NewtonProof := exercise_10_1_2
+abbrev NewtonProof := @exercise_10_1_2
 
 theorem p271_l19 :
     ContinuousAt (fun y : ℝ => |y|) 0 ∧ ¬DifferentiableHere univ (fun y => |y|) 0 :=
@@ -205,7 +205,7 @@ theorem exercise_10_1_3_newton (h : HasSlope X f x L) : ContinuousWithinAt f X x
   calc
     |f t-f x| ≤ |f t-(f x+L*(t-x))| + |f x+L*(t-x)-f x| :=
       abs_sub_le _ _ _
-    _ ≤ 1*|t-x|+|L|*|t-x| := by
+    _ ≤ 1*|t-x|+|L| * |t-x| := by
       rw [add_sub_cancel_left,abs_mul]
       exact add_le_add (k t m l.le) le_rfl
     _ ≤ e := by rw [← add_mul,mul_comm]; exact ((lt_div_iff₀ b).mp u).le
@@ -223,7 +223,7 @@ theorem proposition_10_1_10 (h : DifferentiableHere X f x) : ContinuousWithinAt 
   · exact r y ⟨m,z⟩ a
 abbrev SlopeGivesContinuity := @proposition_10_1_10
 abbrev exercise_10_1_3 := @proposition_10_1_10
-abbrev ContinuityFromLimitLaws := exercise_10_1_3
+abbrev ContinuityFromLimitLaws := @exercise_10_1_3
 
 def definition_10_1_11 (X : Set ℝ) (f : ℝ → ℝ) :=
   ∀ x ∈ X, Cluster X x → DifferentiableHere X f x

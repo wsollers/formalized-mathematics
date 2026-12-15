@@ -107,13 +107,13 @@ abbrev CutoffPanels := p195_l32
 theorem p195_l34 [l.NeBot] (k : TailSmall l F) : Fine (CutoffPanels F l) := by
   intro e q
   obtain ⟨T,t,h⟩ := k (e/3) (by positivity)
-  obtain ⟨x,i⟩ := nonempty_of_mem t
+  obtain ⟨x,i⟩ := Filter.nonempty_of_mem t
   exact ⟨_,⟨e/3,by positivity,T,t,h,x,i,rfl⟩,by simp only [span]; linarith⟩
 abbrev CutoffFineness := @p195_l34
 
 theorem p195_l35 [l.NeBot] : Coherent (CutoffPanels F l) := by
   rintro _ ⟨e,q,S,i,h,x,j,rfl⟩ _ ⟨d,r,T,k,u,y,w,rfl⟩
-  obtain ⟨z,s,t⟩ := nonempty_of_mem (inter_mem i k)
+  obtain ⟨z,s,t⟩ := Filter.nonempty_of_mem (inter_mem i k)
   change F x-e ≤ F y+d
   linarith [(abs_lt.mp (h x j z s)).2,(abs_lt.mp (u z t y w)).2]
 abbrev CutoffConsistency := @p195_l35

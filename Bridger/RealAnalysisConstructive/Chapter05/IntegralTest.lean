@@ -13,7 +13,7 @@ lemma upperOfIntegrable (h : LocalUC f (Ici a)) (k : IntegrableOn f (Ioi a)) :
     Upper f a (∫ x in Ioi a, f x) := by
   apply (intervalIntegral_tendsto_integral_Ioi a k tendsto_id).congr'
   filter_upwards [eventually_ge_atTop a] with b o
-  exact (areaEq o (ucCont (h le_rfl o))).symm
+  exact (areaEq o (ucCont (h (mem_Ici.mpr le_rfl) o))).symm
 
 lemma wholeOfIntegrable (h : LocalUC f univ) (k : Integrable f) : ∃ L, Whole f L := by
   have t : Lower f 0 (∫ x in Iic 0, f x) := by
@@ -33,11 +33,11 @@ lemma positiveBridge (h : LocalUC f (Ici a)) (p : ∀ x ∈ Ici a, 0 ≤ f x) :
   refine integrableOn_Ioi_of_intervalIntegral_norm_tendsto L a ?_ tendsto_id ?_
   · intro x
     rcases le_total a x with o|o
-    · exact ((ucCont (h le_rfl o)).intervalIntegrable_of_Icc o).1
+    · exact ((ucCont (h (mem_Ici.mpr le_rfl) o)).intervalIntegrable_of_Icc o).1
     · simp [Ioc_eq_empty_of_le o]
   · apply t.congr'
     filter_upwards [eventually_ge_atTop a] with b o
-    rw [areaEq o (ucCont (h le_rfl o))]
+    rw [areaEq o (ucCont (h (mem_Ici.mpr le_rfl) o))]
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le o]
     intro x i; exact (Real.norm_of_nonneg (p x i.1)).symm
@@ -60,9 +60,9 @@ abbrev IntegralBetweenTailSums := @p198_l51
 
 theorem p198_l42 (h : LocalUC f (Ici 0)) (t : AntitoneOn f (Ici 0))
     (p : ∀ x ∈ Ici 0, 0 ≤ f x) : Conv (fun k => f k) ↔ AtRight f 0 := by
-  rw [positiveSum (fun k => p k (Nat.cast_nonneg k)),positiveBridge h p]
-  exact ⟨fun z => t.integrableOn_Ioi_zero_of_summable z (fun x j => p x (le_of_lt j)),
-    fun z => t.summable_of_integrableOn_Ioi_zero z (fun x j => p x (le_of_lt j))⟩
+  rw [positiveSum (fun k => p k (mem_Ici.mpr (Nat.cast_nonneg k))),positiveBridge h p]
+  exact ⟨fun z => t.integrableOn_Ioi_zero_of_summable z (fun x j => p x (mem_Ici.mpr (le_of_lt j))),
+    fun z => t.summable_of_integrableOn_Ioi_zero z (fun x j => p x (mem_Ici.mpr (le_of_lt j)))⟩
 abbrev RayIntegralTest := @p198_l42
 
 theorem theorem_5_3_27 (h : ∀ a b, ContinuousOn f (Icc a b)) (t : Antitone f)
@@ -121,7 +121,7 @@ theorem exercise_5_3_5 : AtRight invSq 1 := by
     unfold F invSq
     exact one_div_le_one_div_of_le (by positivity) (by gcongr)
   have k := (p198_l42 h t (fun x _ => by unfold F invSq; positivity)).mp
-    (by simpa [F,invSq,ps,Real.rpow_two] using remark_3_3_20.2)
+    (by simpa [F,invSq,ps,Real.rpow_two] using (show Conv (fun k => ps 2 k) from remark_3_3_20.2))
   obtain ⟨L,r⟩ := k
   have w : Tendsto (fun x : ℝ => x-1) atTop atTop := by
     simpa [sub_eq_add_neg] using tendsto_atTop_add_const_right atTop (-1:ℝ) tendsto_id
@@ -129,7 +129,7 @@ theorem exercise_5_3_5 : AtRight invSq 1 := by
   filter_upwards [eventually_ge_atTop 1] with x i
   change area F 0 (x-1) = area invSq 1 x
   have p := sub_nonneg.mpr i
-  rw [areaEq p (ucCont (h le_rfl p)),areaEq i (ucCont (invSqLocal one_pos le_rfl i))]
+  rw [areaEq p (ucCont (h (mem_Ici.mpr le_rfl) p)),areaEq i (ucCont (invSqLocal one_pos (mem_Ici.mpr le_rfl) i))]
   simpa [F] using intervalIntegral.integral_comp_add_right invSq 1 (a := 0) (b := x-1)
 abbrev InverseSquareFromSeries := @exercise_5_3_5
 
@@ -144,9 +144,9 @@ theorem p194_l43 : Starts (fun t => 1/Real.sqrt t) 0 1 2 := by
   rw [areaEq i.2.le c]
   have e : EqOn (fun t : ℝ => 1/Real.sqrt t) (fun t => t^(-(1/2:ℝ))) (uIcc x 1) := by
     rw [uIcc_of_le i.2.le]
-    intro t j; rw [one_div,Real.sqrt_eq_rpow,Real.rpow_neg (i.1.le.trans j.1)]
+    intro t j; dsimp only; rw [one_div,Real.sqrt_eq_rpow,Real.rpow_neg (i.1.le.trans j.1)]
   rw [intervalIntegral.integral_congr e,
-    intervalIntegral.integral_rpow (.inl (by norm_num : (-1:ℝ) < -(1/2))),
+    integral_rpow (.inl (by norm_num : (-1:ℝ) < -(1/2))),
     show -(1/2:ℝ)+1 = 1/2 by norm_num,← Real.sqrt_eq_rpow,← Real.sqrt_eq_rpow]
   norm_num; ring
 abbrev ImproperSquareRoot := @p194_l43

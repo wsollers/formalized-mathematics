@@ -103,12 +103,14 @@ theorem p145_l46 (n : ℕ) :
   apply le_of_eq
   apply sum_congr rfl
   intro i l
-  simp only [one_div,prod_inv_distrib,← Nat.cast_prod,h i l]
+  simp only [one_div,prod_inv_distrib]
+  congr 1
+  simpa only [Nat.cast_prod] using congrArg (fun n : ℕ => (n:ℝ)) (h i l).symm
 
 theorem exercise_3_3_6_c_counterexample :
     reciprocals (primesBelow 1) ≤ 0 ∧ ¬exp (reciprocals (primesBelow 1)) < exp 0 ∧
       ¬(∏ i ∈ primesBelow 1, (1+1/(i:ℝ))) < ∏ i ∈ primesBelow 1, exp (1/(i:ℝ)) := by
-  simp [reciprocals,primesBelow]
+  norm_num [reciprocals,primesBelow,Finset.filter_singleton,Nat.not_prime_zero]
 
 theorem exercise_3_3_6_c_corrected {B : ℝ} {n : ℕ} (l : reciprocals (primesBelow n) < B)
     (p : (primesBelow n).Nonempty) :

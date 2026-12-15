@@ -18,8 +18,9 @@ theorem exercise_5_2_1_corrected (a : ℝ) (n : ℕ) (α : ℕ → ℝ) (k : ℕ
     iteratedDeriv k (fun x => ∑ i ∈ Finset.range (n+1), α i/i.factorial*(x-a)^i) a = α k := by
   let P := fun z : ℝ => ∑ i ∈ Finset.range (n+1), α i/i.factorial*z^i
   change iteratedDeriv k (fun x => P (x-a)) a = _
-  rw [iteratedDeriv_comp_sub_const,sub_self]
-  simp [P,example_5_2_25,h,Nat.factorial_ne_zero]
+  simp only [iteratedDeriv_comp_sub_const,sub_self]
+  simp [P,example_5_2_25,h]
+  field_simp
 
 def flat (x : ℝ) := expNegInvGlue (x^2)
 
@@ -33,6 +34,7 @@ theorem exercise_5_2_2_a (x : ℝ) :
   · by_cases hx : x = 0
     · simp [flat,hx]
     simp [flat,expNegInvGlue,hx,not_le.mpr (sq_pos_of_ne_zero hx),div_eq_mul_inv]
+  change HasDerivAt (fun x => expNegInvGlue (x^2)) _ x
   simpa [flat,Function.comp_def,mul_assoc,mul_comm,mul_left_comm] using d
 
 -- 231:82-88 exercise RippleDerivative | The derivative exists everywhere, with a distinct center value.
@@ -41,8 +43,8 @@ theorem exercise_5_2_2_b (x : ℝ) : HasDerivAt ripple
   split
   · subst x; exact example_5_1_7.1
   next h =>
-    convert ((hasDerivAt_id' x).pow 2).mul (hasDerivAt_inv h).sin using 1
-    norm_num; field_simp; ring
+    convert! ((hasDerivAt_id' x).pow 2).mul (hasDerivAt_inv h).sin using 1
+    norm_num <;> field_simp <;> ring
 
 -- 231:89-90 exercise SmoothFlat | Global smoothness of the squared-input function.
 theorem exercise_5_2_2_c_smooth : ContDiff ℝ ∞ flat := by unfold flat; fun_prop
@@ -59,7 +61,8 @@ theorem exercise_5_2_2_d : Differentiable ℝ ripple ∧ ¬ Continuous (deriv ri
   have q := p (show dist ((n:ℝ)*(2*π))⁻¹ 0 < δ by
     rw [Real.dist_eq,sub_zero,abs_of_pos (inv_pos.mpr l)]; exact (inv_lt_comm₀ l d).mpr k)
   have s : sin (n*(2*π)) = 0 := by simpa using sin_add_nat_mul_two_pi 0 n
-  norm_num [Real.dist_eq,(exercise_5_2_2_b _).deriv,l.ne',s,cos_nat_mul_two_pi] at q
+  have hn0 : n ≠ 0 := by rintro rfl; norm_num at l
+  norm_num [hn0,Real.dist_eq,(exercise_5_2_2_b _).deriv,l.ne',s,cos_nat_mul_two_pi] at q
 
 private theorem flatRightSmooth :
     ContDiff ℝ ∞ (fun x : ℝ => if x ≤ 0 then 0 else flat x) := by
@@ -78,14 +81,14 @@ private theorem flatRightSmooth :
     · simp [k,expNegInvGlue.zero_of_nonpos k]
     have l := lt_of_not_ge k
     have r : 0 < 1-x := by linarith
-    simp only [flat,expNegInvGlue,if_neg k,if_neg (sq_pos_of_ne_zero l.ne').not_le,
-      if_neg (div_pos (sq_pos_of_ne_zero l.ne') r).not_le,← exp_add]
+    simp only [flat,expNegInvGlue,if_neg k,if_neg (not_le.mpr (sq_pos_of_ne_zero l.ne')),
+      if_neg (not_le.mpr (div_pos (sq_pos_of_ne_zero l.ne') r)),← exp_add]
     congr 1; field_simp; ring
 
 -- 231:89-90 exercise FlatJet | Compare the smooth right truncation with zero on the open left ray and with flat on the open right ray. Pass both jet equalities to the join.
 theorem exercise_5_2_2_c (n : ℕ) : iteratedDeriv n flat 0 = 0 := by
   let g := fun x : ℝ => if x ≤ 0 then 0 else flat x
-  have h : Continuous (iteratedDeriv n g) := flatRightSmooth.continuous_iteratedDeriv n (by simp)
+  have h : Continuous (iteratedDeriv n g) := flatRightSmooth.continuous_iteratedDeriv n (by exact_mod_cast (le_top : (n : ℕ∞) ≤ ⊤))
   have p : EqOn g (fun _ => 0) (Iio 0) := fun x hx => if_pos (le_of_lt hx)
   have q : EqOn flat g (Ioi 0) := fun x hx => (if_neg (not_le.mpr hx)).symm
   have a : iteratedDeriv n g 0 = 0 := by
@@ -94,7 +97,7 @@ theorem exercise_5_2_2_c (n : ℕ) : iteratedDeriv n flat 0 = 0 := by
     filter_upwards [self_mem_nhdsWithin] with x hx
     rw [p.iteratedDeriv_of_isOpen isOpen_Iio n hx, iteratedDeriv_fun_const_zero]
   refine Eq.trans ?_ a
-  have c := exercise_5_2_2_c_smooth.continuous_iteratedDeriv n (by simp)
+  have c := exercise_5_2_2_c_smooth.continuous_iteratedDeriv n (by exact_mod_cast (le_top : (n : ℕ∞) ≤ ⊤))
   apply tendsto_nhds_unique (c.continuousWithinAt (x := 0) (s := Ioi 0)).tendsto
   apply (h.continuousWithinAt (x := 0) (s := Ioi 0)).tendsto.congr'
   filter_upwards [self_mem_nhdsWithin] with x hx using (q.iteratedDeriv_of_isOpen isOpen_Ioi n hx).symm
@@ -107,7 +110,7 @@ theorem exercise_5_2_2_e : ContDiff ℝ ∞ (fun x : ℝ => if -1 < x ∧ x < 1 
       fun x => (if 1+x ≤ 0 then 0 else flat (1+x)) * (if 1-x ≤ 0 then 0 else flat (1-x)) := by
     ext x
     rw [(exercise_5_2_2_a _).1,(exercise_5_2_2_a _).1]
-    split_ifs <;> first | linarith | simp [sub_eq_add_neg,exp_add]
+    split_ifs <;> first | linarith | simp_all [sub_eq_add_neg,exp_add,div_eq_mul_inv] <;> grind
   rw [eq]
   exact (side.comp (by fun_prop : ContDiff ℝ ∞ (fun x : ℝ => 1+x))).mul
     (side.comp (by fun_prop : ContDiff ℝ ∞ (fun x : ℝ => 1-x)))
@@ -135,8 +138,9 @@ theorem exercise_5_2_4_c (h : Differentiable ℝ f) :
     (∀ x, deriv f (-x) = -deriv f x) ↔ (∀ x, f (-x) = f x) := by
   refine ⟨fun e x => ?_,exercise_5_2_4_a h⟩
   have p (z : ℝ) : HasDerivAt (fun z => f (-z)-f z) 0 z := by
-    simpa [e,Function.comp_def] using
+    simpa [e,Function.comp_def,Pi.sub_def] using
       ((h (-z)).hasDerivAt.comp z (hasDerivAt_neg z)).sub (h z).hasDerivAt
+  apply sub_eq_zero.mp
   simpa using is_const_of_deriv_eq_zero (fun z => (p z).differentiableAt) (fun z => (p z).deriv) x 0
 
 -- 232:27-30 exercise ContinuousFactor | Factor the increment by a function continuous at the center, and recover the coefficient.
@@ -168,7 +172,7 @@ theorem exercise_5_2_6 :
     have e := h.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0))
     have k : Tendsto g (𝓝[>] 0) (𝓝 1) := by
       apply (show Tendsto (fun x : ℝ => x+1) (𝓝[>] 0) (𝓝 1) by
-        simpa using (tendsto_id.mono_left nhdsWithin_le_nhds).add_const (1:ℝ)).congr'
+        simpa using ((tendsto_id (x := 𝓝 (0:ℝ))).mono_left nhdsWithin_le_nhds).add_const (1:ℝ)).congr'
       filter_upwards [self_mem_nhdsWithin] with x (hx : 0 < x) using (if_neg hx.not_ge).symm
     simpa [g] using tendsto_nhds_unique e k
   refine ⟨⟨?_,?_⟩,?_,?_,ng,fun h => ng h.continuousAt⟩
@@ -189,7 +193,7 @@ theorem exercise_5_2_7_a (G m M r p q dr : ℝ) (hr : 0 < r) (h : r*dr = p-q) :
 -- 232:56-56 exercise EnergyComponents | The kinetic part is nonnegative and the attractive gravitational potential is negative.
 theorem exercise_5_2_7_b (G m M r v w : ℝ) (h : 0 < G) (k : 0 < m) (l : 0 < M)
     (p : 0 < r) : 0 ≤ (m*v^2+M*w^2)/2 ∧ -G*m*M/r < 0 := by
-  constructor <;> positivity
+  exact ⟨by positivity, div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (neg_neg_of_pos h) k) l) p⟩
 
 -- 232:57-57 open exercise exercise_5_2_7_c | For n bodies sum over unordered pairs without self-interactions and connect the sum of pairwise work to the derivative of total kinetic energy.
 

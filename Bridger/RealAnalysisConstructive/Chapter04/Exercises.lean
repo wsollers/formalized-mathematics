@@ -147,7 +147,7 @@ theorem p163_l39 : (∀ a b : ℝ, UC (fun x => x^2) (Icc a b)) ∧
     ¬ Bdd (fun x => x^2) (Ici 0) ∧ ¬ UC (fun x => x^2) (Ici 0) := by
   refine ⟨squareUC,?_,p157_l26 one_pos ?_⟩
   · rintro ⟨K,r⟩
-    have t := r (|K|+1) (by exact add_nonneg (abs_nonneg _) zero_le_one)
+    have t := r (|K|+1) (show 0 ≤ |K|+1 by positivity)
     nlinarith [le_abs_self K,abs_nonneg K,sq_nonneg |K|,le_abs_self ((|K|+1)^2)]
   · intro d p
     let x := 1/d

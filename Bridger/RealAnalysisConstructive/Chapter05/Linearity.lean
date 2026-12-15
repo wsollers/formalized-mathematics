@@ -63,7 +63,7 @@ theorem p192_l30 (o : a ≤ b) (u : UC f (Icc a b)) (v : UC g (Icc a b))
   have k : |area (lin r s f g) a b-(r*A f+s*A g)| ≤ e*(b-a) := by
     simpa only [A,p192_l20] using t (lin r s f g) (by simp)
   have bound (F : ℝ → ℝ) (m : F ∈ ({f,g,lin r s f g} : Set (ℝ → ℝ))) (z : ℝ) :
-      |z*(area F a b-A F)| ≤ |z|*(e*(b-a)) := by
+      |z*(area F a b-A F)| ≤ |z| * (e*(b-a)) := by
     rw [abs_mul]; exact mul_le_mul_of_nonneg_left (t F m) (abs_nonneg _)
   obtain ⟨l,h⟩ := abs_le.mp k
   obtain ⟨i,j⟩ := abs_le.mp (bound f (by simp) r)
@@ -72,7 +72,7 @@ theorem p192_l30 (o : a ≤ b) (u : UC f (Icc a b)) (v : UC g (Icc a b))
 abbrev LinearErrorBudget := @p192_l30
 
 theorem p192_l77_counterexample :
-    ¬ ∃ e > (0:ℝ), e < 1/((0-0)*(1+|(1:ℝ)|+|1|)) := by simp
+    ¬ ∃ e > (0:ℝ), e < 1/((0-0)*(1+|(1:ℝ)|+|1|)) := by simpa using fun (x : ℝ) (h : 0 < x) => h.le
 abbrev ZeroLengthBudgetFailure := @p192_l77_counterexample
 
 theorem p192_l77_corrected (o : a ≤ b) (r s : ℝ) (q : 0 < e) :

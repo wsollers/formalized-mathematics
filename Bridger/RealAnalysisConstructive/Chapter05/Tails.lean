@@ -23,8 +23,8 @@ lemma localCut (s : OrdConnected S) (h : LocalUC f S) (i : a ∈ S) (j : b ∈ S
 
 theorem p196_l18 (h : LocalUC f (Ici a)) (o : a ≤ b) (i : b ≤ x) (j : b ≤ y) :
     |area f a x-area f a y| = |area f b x-area f b y| := by
-  rw [← p186_l103 (show b ∈ Icc a x from ⟨o,i⟩) (h le_rfl (o.trans i)),
-      ← p186_l103 (show b ∈ Icc a y from ⟨o,j⟩) (h le_rfl (o.trans j)),add_sub_add_left_eq_sub]
+  rw [← p186_l103 (show b ∈ Icc a x from ⟨o,i⟩) (h (Set.mem_Ici.mpr le_rfl) (o.trans i)),
+      ← p186_l103 (show b ∈ Icc a y from ⟨o,j⟩) (h (mem_Ici.mpr le_rfl) (o.trans j)),add_sub_add_left_eq_sub]
 abbrev ShiftedTailDifference := @p196_l18
 
 lemma shiftUpper (s : OrdConnected S) (k : LocalUC f S) (T : S ∈ (atTop : Filter ℝ))
@@ -41,16 +41,16 @@ theorem lemma_5_3_12 (h : LocalUC f (Ici a)) (o : a ≤ b) :
     (AtRight f b ↔ AtRight f a) ∧ ∀ L, Upper f b L → Upper f a (area f a b+L) := by
   have r {x y L} (i : x ∈ Ici a) (j : y ∈ Ici a) (t : Upper f y L) :=
     shiftUpper ordConnected_Ici h (Ici_mem_atTop a) i j t
-  exact ⟨⟨fun ⟨_,t⟩ => ⟨_,r le_rfl o t⟩,fun ⟨_,t⟩ => ⟨_,r o le_rfl t⟩⟩,
-    fun _ t => r le_rfl o t⟩
+  exact ⟨⟨fun ⟨_,t⟩ => ⟨_,r (mem_Ici.mpr le_rfl) o t⟩,fun ⟨_,t⟩ => ⟨_,r o (mem_Ici.mpr le_rfl) t⟩⟩,
+    fun _ t => r (Set.mem_Ici.mpr le_rfl) o t⟩
 abbrev RightTailConvergence := @lemma_5_3_12
 
 theorem lemma_5_3_13 (h : LocalUC f (Iic b)) (o : a ≤ b) :
     (AtLeft f a ↔ AtLeft f b) ∧ ∀ L, Lower f a L → Lower f b (L+area f a b) := by
   have r {x y L} (i : x ∈ Iic b) (j : y ∈ Iic b) (t : Lower f x L) :=
     shiftLower ordConnected_Iic h (Iic_mem_atBot b) i j t
-  exact ⟨⟨fun ⟨_,t⟩ => ⟨_,r o le_rfl t⟩,fun ⟨_,t⟩ => ⟨_,r le_rfl o t⟩⟩,
-    fun _ t => r o le_rfl t⟩
+  exact ⟨⟨fun ⟨_,t⟩ => ⟨_,r o (mem_Iic.mpr le_rfl) t⟩,fun ⟨_,t⟩ => ⟨_,r (mem_Iic.mpr le_rfl) o t⟩⟩,
+    fun _ t => r o (Set.mem_Iic.mpr le_rfl) t⟩
 abbrev LeftTailConvergence := @lemma_5_3_13
 
 theorem proposition_5_3_14 (h : LocalUC f univ) (t : Lower f a L) (u : Upper f b M)
@@ -92,7 +92,7 @@ lemma linearLimit {l : Filter ℝ} {p q : ℝ → ℝ} (u : LocalUC f S) (v : Lo
 theorem proposition_5_3_17_upper (u : LocalUC f (Ici a)) (v : LocalUC g (Ici a))
     (t : Upper f a L) (w : Upper g a M) (r s : ℝ) : Upper (lin r s f g) a (r*L+s*M) :=
   linearLimit (p := fun _ => a) (q := id) u v
-    ((eventually_ge_atTop a).mono fun _ i => ⟨le_rfl,i,i⟩) t w r s
+    ((eventually_ge_atTop a).mono fun _ i => ⟨(Set.mem_Ici.mpr le_rfl),i,i⟩) t w r s
 abbrev UpperLinearity := @proposition_5_3_17_upper
 
 abbrev exercise_5_3_9 := @proposition_5_3_17_upper
@@ -101,7 +101,7 @@ abbrev RightLinearityExercise := @exercise_5_3_9
 theorem proposition_5_3_17_lower (u : LocalUC f (Iic b)) (v : LocalUC g (Iic b))
     (t : Lower f b L) (w : Lower g b M) (r s : ℝ) : Lower (lin r s f g) b (r*L+s*M) :=
   linearLimit (p := id) (q := fun _ => b) u v
-    ((eventually_le_atBot b).mono fun _ i => ⟨i,le_rfl,i⟩) t w r s
+    ((eventually_le_atBot b).mono fun _ i => ⟨i,(Set.mem_Iic.mpr le_rfl),i⟩) t w r s
 abbrev LowerLinearity := @proposition_5_3_17_lower
 
 theorem proposition_5_3_17_whole (t : Whole f L) (w : Whole g M) (r s : ℝ) :
@@ -147,7 +147,7 @@ abbrev CommonRayStarts := @exercise_5_3_7_corrected
 theorem exercise_5_3_7_counterexample :
     (0:ℝ) ∈ Ici 0 ∧ (1:ℝ) ∈ Ici 0 ∧ (0:ℝ) ∉ Ici 1 ∧
       ¬ Icc (0:ℝ) 1 ⊆ Ici 1 := by
-  refine ⟨le_rfl,zero_le_one,by norm_num,fun r => ?_⟩
+  refine ⟨mem_Ici.mpr le_rfl,mem_Ici.mpr zero_le_one,by norm_num,fun r => ?_⟩
   have t := r (left_mem_Icc.mpr zero_le_one)
   norm_num at t
 abbrev StartsOutsideRay := @exercise_5_3_7_counterexample

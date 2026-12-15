@@ -77,7 +77,7 @@ def rationals (a b : ℚ) : Set ℝ := (fun q : ℚ => (q:ℝ)) '' Icc a b
 theorem example_4_2_10_interval (a b : ℚ) : DenseIn (rationals a b) (Icc a b) := by
   constructor
   · rintro _ ⟨q,⟨i,j⟩,rfl⟩
-    exact ⟨by exact_mod_cast i,by exact_mod_cast j⟩
+    exact ⟨Rat.cast_le.mpr i,Rat.cast_le.mpr j⟩
   · rintro l r ⟨x,⟨i,j⟩,u,v⟩
     obtain ⟨q,p,t⟩ := exists_rat_btwn (i.trans j)
     have o : a ≤ b := by exact_mod_cast u.trans v

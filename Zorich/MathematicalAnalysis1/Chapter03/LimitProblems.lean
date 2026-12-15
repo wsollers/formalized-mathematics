@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Real.Pi.Bounds
 import Zorich.MathematicalAnalysis1.Chapter03.Expansions
 import Zorich.MathematicalAnalysis1.Chapter03.Tests
 import Mathlib.Topology.Instances.RealVectorSpace
@@ -127,7 +128,7 @@ theorem exercise_3_2_5_b_positive {p : ℝ} (k : 0 < p) :
     conv (fun n => sin (1/(rank n)^p)) ↔ 1 < p := by
   have t : Tendsto (fun n => 1/(rank n)^p) atTop puncture :=
     tendsto_nhdsWithin_iff.mpr
-      ⟨by simpa [one_div] using ((tendsto_rpow_atTop k).comp rankTop).inv_tendsto_atTop,
+      ⟨by simpa [one_div, Pi.inv_def, Function.comp_def] using ((tendsto_rpow_atTop k).comp rankTop).inv_tendsto_atTop,
         .of_forall fun n => (one_div_pos.mpr (rpow_pos_of_pos (rank_pos n) p)).ne'⟩
   have q (n) := one_div_pos.mpr (rpow_pos_of_pos (rank_pos n) p)
   have u (n) : 0 < sin (1/rank n^p) := by

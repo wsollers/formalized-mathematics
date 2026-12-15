@@ -71,7 +71,7 @@ theorem uniformCells (h : 0 < d) {n : ℕ} (hn : 0 < n) :
     have l : c < a+(↑(n+1 : ℕ):ℝ)*d := by unfold c; push_cast; linarith
     refine ⟨_,.join p (.single l (left_mem_Icc.mpr l.le)),?_,?_⟩
     · rw [mappend,m]; simp [mesh,c,add_mul,max_eq_left h.le]
-    simp [A,c,add_mul,or_imp,forall_and]
+    simpa [c,add_mul,or_imp,forall_and] using A
 
 abbrev dirichlet := splitRat (fun _ => 1) (fun _ => 0)
 abbrev unboundedTrace := splitRat (fun _ => 0) (fun x => 1/x)
@@ -100,7 +100,7 @@ theorem hint_7_1_12 (n : ℕ) :
       Q.map Panel.r = P.map Panel.r ∧ (∀ I ∈ P, ¬ Irrational I.tag) ∧
       (∀ I ∈ Q, Irrational I.tag) ∧ S dirichlet P = 1 ∧ S dirichlet Q = 0 := by
   obtain ⟨T,t,m,_⟩ := uniformCells (a := 0) (d := 1/(n+1:ℝ)) (by positivity) (Nat.succ_pos n)
-  rw [show (0:ℝ)+↑(n+1:ℕ)*(1/(n+1:ℝ)) = 1 by push_cast; field_simp] at t
+  rw [show (0:ℝ)+↑(n+1:ℕ)*(1/(n+1:ℝ)) = 1 by push_cast; field_simp; norm_num] at t
   obtain ⟨P,p,M,r,H⟩ := denseTags t _ rationalTags
   obtain ⟨Q,q,N,s,G⟩ := denseTags t _ irrationalTags
   exact ⟨P,Q,p,q,M.trans m,N.trans M.symm,s.trans r.symm,H,G,

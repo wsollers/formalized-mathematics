@@ -75,7 +75,7 @@ theorem exercise_5_3_3 (l : a ≤ b) (p : ContinuousOn f (Icc a b))
     (h : ∀ x ∈ Icc a b, ∃ y ∈ Icc a b, |f y| ≤ |f x|/2) : ∃ x ∈ Icc a b, f x = 0 := by
   obtain ⟨x,hx,m⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr l) p.abs
   obtain ⟨y,hy,e⟩ := h x hx
-  have s : |f x| ≤ |f y| := m y hy
+  have s : |f x| ≤ |f y| := m hy
   exact ⟨x,hx,abs_eq_zero.mp (by linarith [abs_nonneg (f x)])⟩
 theorem hint_5_3_3 (l : a ≤ b) (h : ∀ x ∈ Icc a b, ∃ y ∈ Icc a b, |f y| ≤ |f x|/2) :
     ∃ u : SeqR, u 1 = a ∧ ∀ n ≥ 1, u n ∈ Icc a b ∧ |f (u (n+1))| ≤ |f (u n)|/2 ∧
@@ -128,7 +128,7 @@ theorem exercise_5_3_6 (p : ContinuousOn f (Icc 0 1)) (e : f 0 = f 1) :
     refine (p.mono (Icc_subset_Icc le_rfl (by norm_num))).sub
       (p.comp (continuousOn_id.add continuousOn_const) ?_)
     intro x hx; change x+1/2 ∈ Icc (0:ℝ) 1; constructor <;> linarith [hx.1,hx.2]
-  have E : g 0 = -g (1/2) := by norm_num [g,e]; ring
+  have E : g 0 = -g (1/2) := by norm_num [g,e]
   have H : (0:ℝ) ∈ g '' Icc 0 (1/2) := by
     rcases le_total (g 0) 0 with l|l
     · exact intermediate_value_Icc (by norm_num) q ⟨l,by linarith⟩

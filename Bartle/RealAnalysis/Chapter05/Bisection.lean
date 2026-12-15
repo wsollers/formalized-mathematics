@@ -84,9 +84,20 @@ theorem example_5_3_6 : ContinuousOn expRoot (Icc 0 1) ∧ expRoot 0 < 0 ∧ 0 <
   obtain ⟨c,hc,e⟩ := theorem_5_3_5 (by norm_num) p.continuousOn (Or.inl ⟨E,F⟩)
   refine ⟨p.continuousOn,by norm_num [expRoot],by simp [expRoot]; linarith [exp_one_gt_d9],?_,
     c,?_,e,?_,?_,?_,by norm_num,by norm_num⟩
-  · norm_num [Function.iterate_succ_apply',bisect,mid,A,A.ne,B,B.ne,C.ne',C.not_gt,
-      D,D.ne,E,E.ne,F.ne',F.not_gt]
-  all_goals simp only [mem_Ioo,abs_lt] at hc ⊢; grind
+  · have s1 : bisect expRoot (0,1) = (0.5,1) := by
+      rw [bisect, show mid (0,1) = 0.5 by norm_num [mid], if_neg A.ne, if_pos A]
+    have s2 : bisect expRoot (0.5,1) = (0.75,1) := by
+      rw [bisect, show mid (0.5,1) = 0.75 by norm_num [mid], if_neg B.ne, if_pos B]
+    have s3 : bisect expRoot (0.75,1) = (0.75,0.875) := by
+      rw [bisect, show mid (0.75,1) = 0.875 by norm_num [mid], if_neg C.ne', if_neg C.not_gt]
+    have s4 : bisect expRoot (0.75,0.875) = (0.8125,0.875) := by
+      rw [bisect, show mid (0.75,0.875) = 0.8125 by norm_num [mid], if_neg D.ne, if_pos D]
+    have s5 : bisect expRoot (0.8125,0.875) = (0.84375,0.875) := by
+      rw [bisect, show mid (0.8125,0.875) = 0.84375 by norm_num [mid], if_neg E.ne, if_pos E]
+    have s6 : bisect expRoot (0.84375,0.875) = (0.84375,0.859375) := by
+      rw [bisect, show mid (0.84375,0.875) = 0.859375 by norm_num [mid], if_neg F.ne', if_neg F.not_gt]
+    simpa only [Function.iterate_succ_apply',Function.iterate_zero_apply,s1,s2,s3,s4,s5,s6]
+  all_goals simp only [mem_Ioo,abs_lt] at hc ⊢ <;> (try constructor) <;> linarith [hc.1,hc.2]
 
 theorem p145_l32_counterexample :
     ∃ c ∈ Ioo (0.84375:ℝ) 0.859375, expRoot c = 0 ∧ |0.859375-c| < 0.01 := by

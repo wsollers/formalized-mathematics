@@ -83,7 +83,10 @@ theorem exercise_3_2_6_c_corrected (p : ∀ n, 0 < a n) (h : conv a) :
     rw [sub_zero] at r
     apply r.congr
     intro n
-    simp [part,definition_3_1_18,tailRootDrop,Finset.sum_range_sub']
+    change _ = ∑ i ∈ Finset.range n, (√(tailMass a i)-√(tailMass a (i+1)))
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Finset.sum_range_succ, ← ih]; ring
   refine definition_3_2_19.mpr ⟨fun n => √(tailMass a n)+√(tailMass a (n+1)),
     by simpa using w.add (w.comp (tendsto_add_atTop_nat 1)),.of_forall fun n => ?_⟩
   rw [Pi.mul_apply,tailRootDrop,← sq_sub_sq,Real.sq_sqrt (u n),Real.sq_sqrt (u (n+1))]
@@ -116,7 +119,7 @@ theorem exercise_3_2_6_d (p : ∀ n, 0 < a n) (h : ¬conv a) :
     tendsto_atTop_mono (fun n => le_add_of_nonneg_left (sqrt_nonneg _)) r
   refine definition_3_2_19.mpr ⟨_,v.inv_tendsto_atTop,.of_forall fun n => ?_⟩
   have l : 0 < √(part a (n+1))+√(part a n) := by linarith [q n,sqrt_nonneg (part a n)]
-  rw [Pi.mul_apply,prefixRootRise,← div_eq_inv_mul,eq_div_iff l.ne',mul_comm,← sq_sub_sq,
+  rw [Pi.mul_apply,Pi.inv_apply,prefixRootRise,← div_eq_inv_mul,eq_div_iff l.ne',mul_comm,← sq_sub_sq,
     Real.sq_sqrt (u _),Real.sq_sqrt (u _),d]; ring
 
 -- 168:39-41 corollary NoUniversalSeries | Every proposed positive benchmark has a strictly separated competitor of the same class.

@@ -40,7 +40,11 @@ abbrev AlternatingHarmonicPairs := p194_l06_pairs
 theorem p194_l06_log : SumsTo altOne (log 2) := by
   obtain ⟨p,d,h⟩ := example_7_2_13_terms
   have c : SeriesConverges altOne := by
-    simpa [signed,unitFrac,altOne,div_eq_mul_inv] using
+    have eq : signed 0 unitFrac = altOne := by
+      funext i
+      simp [signed,unitFrac,altOne,div_eq_mul_inv]
+    rw [← eq]
+    exact
       (proposition_7_2_12 0 p (fun i => d (Nat.le_succ i))).mpr h
   obtain ⟨L,H⟩ := c
   have e : Tendsto (fun n : ℕ => 2*n) atTop atTop :=
@@ -67,7 +71,7 @@ theorem example_7_4_4 :
   refine ⟨⟨⟨_,t⟩,?_⟩,t⟩
   have eq : (fun i => |ThirdOnward i|) = fun i => unitFrac (2+i) := by
     funext i; simp [ThirdOnward,example_7_4_4_series,altOne,abs_div,abs_pow,unitFrac,
-      abs_of_nonneg (by positivity : 0 ≤ ((2+i:ℕ):ℝ)+1)]
+      abs_of_nonneg (by positivity : 0 ≤ ((2+i:ℕ):ℝ)+1)] <;> positivity
   unfold Absolute definition_7_2_8
   rw [eq]
   intro h
@@ -110,8 +114,8 @@ abbrev PositiveHarmonicPrefixes := p194_l09
 def example_7_4_4_perm : Equiv.Perm ℕ where
   toFun i := if i%3=0 then 2*(i/3) else 4*(i/3)+2*(i%3)-1
   invFun j := if j%2=0 then 3*(j/2) else 3*(j/4)+(j%4+1)/2
-  left_inv i := by split_ifs <;> omega
-  right_inv j := by split_ifs <;> omega
+  left_inv i := by dsimp only; split_ifs <;> first | contradiction | omega
+  right_inv j := by dsimp only; split_ifs <;> first | contradiction | omega
 abbrev TwoNegativesShuffle := example_7_4_4_perm
 
 def shuffled : Stream := ThirdOnward ∘ TwoNegativesShuffle

@@ -21,7 +21,9 @@ lemma compactUC (h : Continuous f) : LocalUC f := fun _ _ =>
 
 theorem exercise_4_1_12_a (h : LocalUC f) (w : ∀ x y, f (x+y) = f x+f y) :
     ∀ x, f x = f 1*x := by
-  let F : ℝ →+ ℝ := { toFun := f, map_add' := w,
+  let F : ℝ →+ ℝ := {
+    toFun := f
+    map_add' := w
     map_zero' := by have := w 0 0; rw [zero_add] at this; linarith }
   intro x
   have t : f (x • (1:ℝ)) = x • f 1 := map_real_smul F (continuousLocal h) x 1

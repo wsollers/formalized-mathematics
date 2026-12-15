@@ -8,8 +8,8 @@ variable {a b c d l u v w : ℝ} {f : ℝ → ℝ} {n m : ℕ} {p L U : ℕ → 
 
 -- The indices are the number of remaining cells, endpoints and accumulated bounds.
 inductive Strip (f : ℝ → ℝ) : ℕ → ℝ → ℝ → ℝ → ℝ → Prop
-  | nil (a) : Strip f 0 a a 0 0
-  | cons {n a b c l u L U} (ac : a ≤ c) (bound : BetweenBounds f a c L U)
+  | nil (a : ℝ) : Strip f 0 a a 0 0
+  | cons {n : ℕ} {a b c l u L U : ℝ} (ac : a ≤ c) (bound : BetweenBounds f a c L U)
       (tail : Strip f n c b l u) :
       Strip f (n+1) a b (L*(c-a)+l) (U*(c-a)+u)
 
@@ -171,7 +171,7 @@ theorem p186_l68 (T : Strip f n a c l u) (R : Strip f m c b v w) :
   induction T with
   | nil => simpa using R
   | cons h k t ih =>
-    simpa only [Nat.succ_add,add_assoc] using Strip.cons h k (ih R)
+    simpa only [Nat.succ_add,Nat.zero_add,add_assoc] using Strip.cons h k (ih R)
 abbrev AppendCells := @p186_l68
 
 theorem p186_l94 {I K : Panel} (i : I ∈ IntegralFamily f a c) (k : K ∈ IntegralFamily f c b) :

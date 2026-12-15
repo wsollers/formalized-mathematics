@@ -123,7 +123,14 @@ theorem p209_l31 (p : Chain 0 3 P) (m : mesh P < e) :
     S jump P = l+r ∧ 2*(1-e) ≤ l ∧ l ≤ 2*(1+e) ∧ 3*(2-e) ≤ r ∧ r ≤ 3*(2+e) := by
   have he := (mpos P).trans_lt m
   obtain ⟨u,v⟩ := boxBounds p m.le he.le (show (0:ℝ) ≤ 1 by norm_num)
-  unfold clip at u v
+  have Ebox : S (box (-e) 1) P = S (box 0 1) P := by
+    unfold S; congr 1; apply List.map_congr_left
+    intro I i
+    have hn := (tagIn p i).1
+    simp [box,hn,show -e ≤ I.tag by linarith]
+  have better := (boxBounds p m.le he.le (show -e ≤ (1:ℝ) by linarith)).1
+  rw [Ebox] at better
+  unfold clip at u v better
   have A : 1-e ≤ S (box 0 1) P ∧ S (box 0 1) P ≤ 1+e := by grind
   have E : S jump P = S (fun x => 2*box 0 1 x + 3*(1-box 0 1 x)) P := by
     unfold S; congr 1; apply List.map_congr_left
@@ -241,8 +248,12 @@ theorem p212_l42 : ¬ MonotoneOn popcorn (Icc 0 1) ∧ ¬ AntitoneOn popcorn (Ic
   have C := figure_5_1_2.1 (1/2)
   norm_num at A B C
   constructor
-  · intro h; linarith [h (a := 0) (b := 1/2) (by norm_num) (by norm_num) (by norm_num)]
-  intro h; linarith [h (a := 1/2) (b := 1) (by norm_num) (by norm_num) (by norm_num)]
+  · intro h
+    have k := h (a := 0) (b := 1/2) (by norm_num) (by norm_num) (by norm_num)
+    norm_num [popcorn,A.1,C.1] at k
+  intro h
+  have k := h (a := 1/2) (b := 1) (by norm_num) (by norm_num) (by norm_num)
+  norm_num [popcorn,B.1,C.1] at k
 
 abbrev TwoLevelIntegral := @example_7_1_3_b
 abbrev TwoLevelGraph := @figure_7_1_4

@@ -32,8 +32,12 @@ theorem exercise_5_2_3_b : ∃ f g : ℝ → ℝ, ¬ ContinuousAt f 0 ∧ ¬ Con
   exact ⟨_,_,H,H,by rw [E]; exact continuousAt_const⟩
 theorem exercise_5_2_4 (c : ℝ) : ContinuousAt (fun x => x-stepFloor x) c ↔ c ≠ stepFloor c := by
   rw [← exercise_5_1_4_a]
-  exact ⟨fun t => by simpa [Function.comp_def] using continuousAt_id.sub t,
-    fun t => continuousAt_id.sub t⟩
+  constructor
+  · intro t
+    have e : stepFloor = fun x : ℝ => x-(x-stepFloor x) := by funext x; ring
+    rw [e]
+    exact continuousAt_id.sub t
+  exact fun t => continuousAt_id.sub t
 
 abbrev hole (x : ℝ) : ℝ := if x = 1 then 0 else 2
 theorem exercise_5_2_5 : Has univ 0 (fun x => hole (x+1)) 2 ∧ hole (0+1) ≠ 2 ∧
@@ -43,7 +47,7 @@ theorem exercise_5_2_5 : Has univ 0 (fun x => hole (x+1)) 2 ∧ hole (0+1) ≠ 2
   have p : ContinuousAt (fun x : ℝ => x+1) 0 := by fun_prop
   have ne : hole (0+1) ≠ 2 := by norm_num [hole]
   refine ⟨t,ne,p,fun h => ne (theorem_4_1_5 (fullAccum 0) (full.mp ?_) t)⟩
-  exact (show ContinuousAt hole (0+1) by simpa using h).comp 0 p
+  exact (show ContinuousAt hole (0+1) by simpa using h).comp (f := fun x : ℝ => x+1) p
 theorem exercise_5_2_6 (p : Has univ c f b) (q : ContinuousAt g b) :
     Has univ c (g ∘ f) (g b) := q.tendsto.comp p
 theorem exercise_5_2_7 : ∃ f : ℝ → ℝ, (∀ c ∈ Icc (0:ℝ) 1, ¬ ContinuousWithinAt f (Icc 0 1) c) ∧
@@ -60,7 +64,7 @@ theorem exercise_5_2_7 : ∃ f : ℝ → ℝ, (∀ c ∈ Icc (0:ℝ) 1, ¬ Conti
       (pathMono hv inter_subset_left) (constImage ?_) (constImage ?_) (by norm_num) ⟨_,puncture.mp t⟩
     · exact fun n hn => if_neg (fun e : Irrational (u n) => e (hu.2 n hn).1.2)
     · exact fun n hn => if_pos (show Irrational (v n) from (hv.2 n hn).1.2)
-  · intro x _; unfold colors splitRat; split <;> norm_num
+  · intro x _; unfold colors splitRat; dsimp only; split <;> norm_num
 
 theorem exercise_5_2_8 (p : Continuous f) (q : Continuous g) (e : ∀ r : ℚ, f r = g r) :
     f = g := funext fun x => sub_eq_zero.mp (exercise_5_1_12 (p.sub q) (fun r => sub_eq_zero.mpr (e r)) x)
@@ -98,9 +102,10 @@ theorem hint_5_2_12 (h : p141_l50 f) (c : ℝ) : f 0 = 0 ∧ (∀ x, f (-x) = -f
     (∀ x, f (x-c) = f x-f c) ∧ (ContinuousAt f c ↔ ContinuousAt f 0) := by
   refine ⟨map_zero (asHom h),map_neg (asHom h),fun x => map_sub (asHom h) x c,?_⟩
   have shift (a b : ℝ) (p : ContinuousAt f a) : ContinuousAt f b := by
-    have t := (show ContinuousAt f (b+(a-b)) by simpa using p).comp b
+    have t := (show ContinuousAt f (b+(a-b)) by simpa using p).comp (f := fun x : ℝ => x+(a-b))
       (show ContinuousAt (fun x => x+(a-b)) b by fun_prop)
-    simpa [Function.comp_def,h] using t.sub (continuousAt_const (y := f (a-b)))
+    have addLaw (y z : ℝ) : f (y+z) = f y + f z := h y z
+    simpa [Pi.sub_def,Function.comp_def,addLaw] using t.sub (continuousAt_const (y := f (a-b)))
   exact ⟨shift _ _,shift _ _⟩
 theorem exercise_5_2_12 (h : p141_l50 f) (t : ContinuousAt f c) : Continuous f :=
   continuous_iff_continuousAt.mpr fun x =>
@@ -119,7 +124,7 @@ theorem exercise_5_2_14 (h : ∀ x y, g (x+y) = g x*g y) (t : ContinuousAt g 0) 
   intro x
   have e : g = fun y => g (y-x)*g x := funext fun y => by rw [← h,sub_add_cancel]
   rw [e]
-  exact ((show ContinuousAt g (x-x) by simpa using t).comp x
+  exact ((show ContinuousAt g (x-x) by simpa using t).comp (f := fun y : ℝ => y-x)
     (continuousAt_id.sub continuousAt_const)).mul continuousAt_const
 theorem exercise_5_2_14_zero (h : ∀ x y, g (x+y) = g x*g y) (z : g c = 0) (x : ℝ) :
     g x = 0 := by simpa [z] using h (x-c) c

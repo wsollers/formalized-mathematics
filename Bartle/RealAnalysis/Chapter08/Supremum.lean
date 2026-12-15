@@ -126,6 +126,7 @@ theorem example_8_1_9_a :
     majorize example_3_1_6_a (Eventually.of_forall fun n x hx => by rw [sub_zero]; exact t n x hx)⟩
   rintro ⟨M,_,m⟩
   have h := (le_abs_self _).trans (m ((M+1)*n) (mem_univ _))
+  dsimp only at h
   rw [mul_div_cancel_right₀ _ (by positivity)] at h; linarith
 abbrev RestrictedLineNorm := @example_8_1_9_a
 
@@ -141,21 +142,21 @@ theorem example_8_1_9_b :
     exact pow_le_one₀ hx.1 hx.2
   refine le_antisymm ((p242_l53 (bv h) zero_le_one).mpr h) ?_
   have l : Tendsto (fun x : ℝ => x^n) (𝓝[<] 1) (𝓝 1) := by
-    simpa using (tendsto_nhdsWithin_of_tendsto_nhds (s := Iio (1:ℝ)) (tendsto_id.pow n))
+    simpa using (tendsto_nhdsWithin_of_tendsto_nhds (s := Iio (1:ℝ)) ((tendsto_id : Tendsto id (𝓝 (1:ℝ)) (𝓝 1)).pow n))
   apply le_of_tendsto l
   filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds zero_lt_one)] with x hx hp
   have t := leSup (bv h) (show x ∈ Icc (0:ℝ) 1 from ⟨le_of_lt hp, le_of_lt hx⟩)
-  simp only [Pi.sub_apply,powers,tip,if_neg (ne_of_lt hx),sub_zero] at t
+  simp only [Pi.sub_apply,powers,tip,if_neg (mem_Iio.mp hx).ne,sub_zero] at t
   exact (le_abs_self _).trans t
 abbrev UnattainedPowerError := @example_8_1_9_b
 
 theorem example_8_1_9_c :
     (∀ n ≥ 1, ¬ B (parabola n-id) univ ∧ SupNorm (Icc 0 8) (parabola n-id) = 64/n) ∧
     UniformLimit parabola id (Icc 0 8) := by
-  have t (n : ℕ) (p : 1 ≤ n) (x : ℝ) : (parabola n-id) x = x^2/n := by
+  have t (n : ℕ) (p : 1 ≤ n) (x : ℝ) : (parabola n-(id : ℝ → ℝ)) x = x^2/n := by
     simp [(figure_8_1_3 n p x).1]
   have r (n : ℕ) (p : 1 ≤ n) (x : ℝ) (hx : x ∈ Icc (0:ℝ) 8) :
-      |(parabola n-id) x| ≤ 64/n := by
+      |(parabola n-(id : ℝ → ℝ)) x| ≤ 64/n := by
     rw [t n p,abs_of_nonneg (by positivity)]
     exact div_le_div_of_nonneg_right (by nlinarith [hx.1,hx.2]) (by positivity)
   refine ⟨fun n p => ⟨?_,?_⟩,majorize (exercise_3_1_4 64)
@@ -164,7 +165,7 @@ theorem example_8_1_9_c :
     have a := (le_abs_self _).trans (m (M*n+1) (mem_univ _))
     rw [t n p,div_le_iff₀ (by positivity)] at a
     nlinarith [show 0 ≤ M*n by positivity]
-  · have z : (parabola n-id) 8 = 64/n := by rw [t n p]; norm_num
+  · have z : (parabola n-(id : ℝ → ℝ)) 8 = 64/n := by rw [t n p]; norm_num
     exact (peak (f := parabola n-id) (right_mem_Icc.mpr (by norm_num : (0:ℝ) ≤ 8))
       (by rw [z]; exact r n p)).trans z
 abbrev RestrictedParabolaNorm := @example_8_1_9_c
@@ -179,8 +180,7 @@ abbrev cap : Family := fun n x => x^n*(1-x)
 theorem p243_l54 (n : ℕ) (p : 1 ≤ n) (x : ℝ) :
     HasDerivAt (cap n) (x^(n-1)*(n-((n:ℝ)+1)*x)) x := by
   convert ((hasDerivAt_pow n x).mul ((hasDerivAt_id' x).const_sub 1)) using 1
-  rw [show x^n = x^(n-1)*x by rw [← pow_succ,Nat.sub_add_cancel p]]
-  ring
+  all_goals first | rfl | (rw [show x^n = x^(n-1)*x by rw [← pow_succ,Nat.sub_add_cancel p]]; ring)
 abbrev PowerCapDerivative := @p243_l54
 
 theorem example_8_1_9_e :

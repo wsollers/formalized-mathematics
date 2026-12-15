@@ -11,13 +11,13 @@ theorem hint_5_4_1 (h : 0 < a) {x y : ℝ} (p : a ≤ |x|) (q : a ≤ |y|) :
     |1/x-1/y| ≤ 1/a^2*|x-y| := by
   have X := abs_pos.mp (h.trans_le p)
   have Y := abs_pos.mp (h.trans_le q)
-  rw [show 1/x-1/y = (y-x)/(x*y) by field_simp; ring,abs_div,abs_mul,abs_sub_comm,
+  rw [show 1/x-1/y = (y-x)/(x*y) by field_simp,abs_div,abs_mul,abs_sub_comm,
     one_div,inv_mul_eq_div]
   exact div_le_div_of_nonneg_left (abs_nonneg _) (by positivity) (by rw [sq]; exact mul_le_mul p q h.le (abs_nonneg _))
 theorem invUniform (h : 0 < a) : UniformContinuousOn recip {x | a ≤ |x|} :=
   theorem_5_4_5 ⟨1/a^2,by positivity,fun _ p _ q => hint_5_4_1 h p q⟩
 theorem exercise_5_4_1 (h : 0 < a) : UniformContinuousOn recip (Ici a) :=
-  (invUniform h).mono fun x hx => hx.trans (le_abs_self _)
+  (invUniform h).mono fun x hx => (show a ≤ |x| from (mem_Ici.mp hx).trans (le_abs_self x))
 theorem exercise_5_4_8 (p : UniformContinuous f) (q : UniformContinuous g) :
     UniformContinuous (f ∘ g) := p.comp q
 theorem exercise_5_4_9 (p : UniformContinuousOn f A) (h : 0 < a) (l : ∀ x ∈ A, a ≤ |f x|) :
@@ -53,19 +53,21 @@ theorem exercise_5_4_2 : UniformContinuousOn (fun x : ℝ => 1/x^2) (Ici 1) ∧
   have h : Bounded recip (Ici 1) := by
     refine ⟨1,zero_lt_one,fun x hx => ?_⟩
     rw [recip,abs_of_pos (one_div_pos.mpr (zero_lt_one.trans_le hx))]
-    simpa using one_div_le_one_div_of_le zero_lt_one hx
+    simpa using one_div_le_one_div_of_le zero_lt_one (mem_Ici.mp hx)
   constructor
   · have t := exercise_5_4_1 zero_lt_one
-    simpa [Pi.mul_def,recip,← sq,div_pow] using exercise_5_4_6 t t h h
+    convert exercise_5_4_6 t t h h using 1
+    funext x; simp [recip,sq,Pi.mul_def]
   · refine theorem_5_4_2_iii.mpr ⟨1,zero_lt_one,reciprocal,fun n => reciprocal (n+1),
-      by simpa using example_3_1_6_a.sub (example_3_1_6_a.comp (tendsto_add_atTop_nat 1)),fun n hn =>
+      by change Tendsto (fun n : ℕ => 1/(n:ℝ)-1/(n+1:ℕ)) atTop (𝓝 0)
+         simpa [Function.comp_def] using example_3_1_6_a.sub (example_3_1_6_a.comp (tendsto_add_atTop_nat 1)),fun n hn =>
         ⟨(reciprocalPath.2 _ hn).1,(reciprocalPath.2 _ (by omega : 1 ≤ n+1)).1,?_⟩⟩
     simp only [reciprocal,one_div,inv_pow,inv_inv,Nat.cast_add,Nat.cast_one]
     exact le_trans (by nlinarith [Nat.cast_nonneg (α := ℝ) n]) (neg_le_abs _)
 
 theorem exercise_5_4_3_a : ¬ UniformContinuousOn square (Ici 0) := by
   refine theorem_5_4_2_iii.mpr ⟨1,zero_lt_one,fun n => n+1/(n:ℝ),fun n => n,?_,fun n hn =>
-    ⟨by show 0 ≤ _; positivity,by show 0 ≤ (n:ℝ); positivity,?_⟩⟩
+    ⟨by exact mem_Ici.mpr (show 0 ≤ (n:ℝ)+1/n by positivity),by show 0 ≤ (n:ℝ); positivity,?_⟩⟩
   · change Lim (fun n => (n:ℝ)+1/n-n) 0
     simpa using (example_3_1_6_a : Lim (fun n => 1/(n:ℝ)) 0)
   · have hn' : 0 < n := hn
@@ -77,8 +79,9 @@ theorem exercise_5_4_3_b : ¬ UniformContinuousOn waves (Ioi 0) := by
     tendsto_atTop_mono (fun n => by change n ≤ 2*n; omega) tendsto_id
   refine theorem_5_4_2_iii.mpr ⟨1,zero_lt_one,zeroPhase ∘ (fun n => 2*n),peakPhase,?_,fun n hn =>
     ⟨(p115_l40.1.2 (2*n) (by omega)).1,(p115_l42.1.2 n hn).1,?_⟩⟩
-  · simpa using (p115_l40.1.1.comp t).sub p115_l42.1.1
-  · simp [p115_l40.2,p115_l42.2]
+  · exact (sub_zero (0:ℝ) ▸ (p115_l40.1.1.comp t).sub p115_l42.1.1)
+  · change 1 ≤ |waves (zeroPhase (2*n)) - waves (peakPhase n)|
+    rw [p115_l40.2,p115_l42.2]; norm_num
 theorem exercise_5_4_4 : UniformContinuous (fun x : ℝ => 1/(1+x^2)) := by
   apply uniformContinuousOn_univ.mp
   refine theorem_5_4_5 ⟨1,zero_lt_one,fun x _ y _ => ?_⟩

@@ -38,7 +38,7 @@ theorem example_5_4_1 : let g := fun x : ℝ => x^3-3*x+2
     StrictMonoOn g (Iio (-1)) ∧ StrictAntiOn g (Ioo (-1) 1) ∧ StrictMonoOn g (Ioi 1) := by
   intro g
   have h (t : ℝ) : deriv g t = 3*t^2-3 := by
-    unfold g; simp [deriv_sub,deriv_const_mul,deriv_pow]
+    simpa [g,Pi.sub_def] using (((hasDerivAt_pow 3 t).sub ((hasDerivAt_id' t).const_mul 3)).add_const 2).deriv
   have k : Continuous g := by unfold g; fun_prop
   refine ⟨strictMonoOn_of_deriv_pos (convex_Iio _) k.continuousOn ?_,
     strictAntiOn_of_deriv_neg (convex_Ioo _ _) k.continuousOn ?_,
@@ -60,7 +60,7 @@ lemma increasingNotExtreme (u : StrictMono f) (a : ℝ) : ¬ IsLocalExtr f a := 
 -- 255:59-256:27 counterexample CubicStationary | Strictly increasing cube has stationary zero and no extremum.
 theorem example_5_4_2 : StrictMono (fun x : ℝ => x^3) ∧ HasDerivAt (fun x : ℝ => x^3) 0 0 ∧
     ¬ IsLocalExtr (fun x : ℝ => x^3) 0 := by
-  have h := (by decide : Odd 3).strictMono_pow (α := ℝ)
+  have h := (by decide : Odd 3).strictMono_pow (R := ℝ)
   exact ⟨h,by simpa using hasDerivAt_pow 3 (0:ℝ),increasingNotExtreme h _⟩
 
 -- 256:28-36 open example example_5_4_3 | Both displayed branches exclude zero. Without an assigned value the bend is not a member and the pointwise question is undefined.
@@ -131,8 +131,8 @@ theorem proposition_5_4_3 (h : ContinuousAt f c) (l : a < c) (r : c < b)
 theorem example_5_4_5 (x : ℝ) (hx : x ≠ 0) : 0 < 2*x^2+ripple x ∧
     HasDerivAt (fun t => 2*t^2+ripple t) (4*x+2*x*sin x⁻¹-cos x⁻¹) x := by
   refine ⟨by nlinarith [(abs_le.mp (figure_5_5 x)).1,sq_pos_of_ne_zero hx],?_⟩
-  convert ((hasDerivAt_pow 2 x).const_mul 2).add (exercise_5_2_2_b x) using 1
-  simp [hx]; ring
+  convert! ((hasDerivAt_pow 2 x).const_mul 2).add (exercise_5_2_2_b x) using 1
+  simp [hx] <;> ring
 
 -- 257:36-43 open claim p257_l36 | Exhibit sequences on each side where the derivative takes both signs arbitrarily close to the strict minimum.
 -- 258:12-41 open proposition proposition_5_4_4 | Derive the first nonzero derivative test using pointwise Peano: odd order gives neither extremum; even order gives strict minimum for positive coefficient and strict maximum for negative.
@@ -144,8 +144,8 @@ theorem example_5_4_6 {h k u v : ℝ} (hh : 0 < h) (hk : 0 < k) (hu : 0 < u) (hv
     (m : IsMinOn (figure_5_10 a h k u v) univ x) :
     x / √(h^2+x^2) / u = (a-x) / √(k^2+(a-x)^2) / v := by
   have z := hasDerivAt_id' x
-  have l := (((z.pow 2).const_add (h^2)).sqrt (by positivity)).div_const u
-  have r := ((((z.const_sub a).pow 2).const_add (k^2)).sqrt (by positivity)).div_const v
+  have l := (((z.pow 2).const_add (h^2)).sqrt (by change h^2+x^2 ≠ 0; positivity)).div_const u
+  have r := ((((z.const_sub a).pow 2).const_add (k^2)).sqrt (by change k^2+(a-x)^2 ≠ 0; positivity)).div_const v
   have e := (m.isLocalMin univ_mem).hasDerivAt_eq_zero (l.add r)
   norm_num at e
   field_simp at e ⊢
@@ -174,20 +174,20 @@ theorem p259_l46 (hx : 0 < x) (hn : x ≠ 1) (hp : p < 0) : 0 < x^p-p*x+p-1 := b
 theorem p260_l07 (ha : 0 < a) (hb : 0 < b) (h : p.HolderConjugate q) :
     a^(1/p)*b^(1/q) ≤ 1/p*a+1/q*b :=
   geom_mean_le_arith_mean2_weighted (by have := h.pos; positivity)
-    (by have := h.symm.pos; positivity) ha.le hb.le h.one_div_add_one_div
+    (by have := h.symm.pos; positivity) ha.le hb.le (by simpa using h.one_div_add_one_div)
 
 -- 260:7-35 open claim p260_l08 | Prove reverse (5.87) for p<1, p≠0 and characterize equality as a=b in both directions.
 -- 260:36-261:16 claim FiniteHolder | (5.88) Nonnegative vectors including zero norms.
 theorem p260_l36 {n : ℕ} (X Y : Fin n → ℝ) (hx : ∀ i, 0 ≤ X i) (hy : ∀ i, 0 ≤ Y i)
     (h : p.HolderConjugate q) :
     ∑ i, X i*Y i ≤ (∑ i, X i^p)^(1/p)*(∑ i, Y i^q)^(1/q) :=
-  inner_le_Lp_mul_Lq_of_nonneg Finset.univ X Y h (fun i _ => hx i) (fun i _ => hy i)
+  inner_le_Lp_mul_Lq_of_nonneg Finset.univ h (fun i _ => hx i) (fun i _ => hy i)
 
 -- 260:36-261:16 open claim p260_l37 | Reverse Hölder requires positivity for whichever vector has negative exponent (also y for 0<p<1). Prove proportionality of power vectors in equality cases including zero vectors.
 -- 261:17-119 claim FiniteMinkowski | (5.90) Includes the n=3,p=2 triangle inequality for nonnegative coordinates.
 theorem p261_l17 {n : ℕ} (X Y : Fin n → ℝ) (hx : ∀ i, 0 ≤ X i) (hy : ∀ i, 0 ≤ Y i)
     (h : 1 < p) : (∑ i, (X i+Y i)^p)^(1/p) ≤ (∑ i, X i^p)^(1/p)+(∑ i, Y i^p)^(1/p) :=
-  Lp_add_le_of_nonneg Finset.univ X Y h.le (fun i _ => hx i) (fun i _ => hy i)
+  Lp_add_le_of_nonneg Finset.univ h.le (fun i _ => hx i) (fun i _ => hy i)
 
 -- 261:17-119 open claim p261_l18 | Reverse Minkowski (5.91) for p<1 excluding zero, positive entries for negative p, and exact collinearity conditions for equality remain.
 -- 262:5-11 example SineExtrema | At cosine zeros the value must be ±1, giving the corresponding global extremum.

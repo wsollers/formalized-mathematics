@@ -12,7 +12,7 @@ theorem p155_l17 (n : ℕ) : ∃ f : ℝ → ℝ, Continuous f ∧
     ∀ P : ℝ[X], p152_l53 (Icc 0 n) f (fun x => P.eval x) 1 → n ≤ P.natDegree := by
   classical
   refine ⟨fun x => Real.cos (x*Real.pi),by fun_prop,fun P h => ?_⟩
-  have E (k : ℕ) (hk : k ≤ n) : |(-1:ℝ)^k-P.eval k| < 1 := by
+  have E (k : ℕ) (hk : k ≤ n) : |(-1:ℝ)^k-P.eval (k:ℝ)| < 1 := by
     simpa [Real.cos_nat_mul_pi] using h (k:ℝ) ⟨Nat.cast_nonneg _,by exact_mod_cast hk⟩
   have z : P ≠ 0 := by intro t; have w := E 0 (Nat.zero_le _); norm_num [t] at w
   have H (k : ℕ) (hk : k < n) : ∃ x ∈ Ioo (k:ℝ) (k+1), P.eval x = 0 := by
@@ -30,12 +30,12 @@ theorem p155_l17 (n : ℕ) : ∃ f : ℝ → ℝ, Continuous f ∧
     ((X i hi).2.trans_le (show (i:ℝ)+1 ≤ j by exact_mod_cast Nat.succ_le_of_lt l)).trans (X j hj).1
   have t : InjOn x ↑(Finset.range n) := by
     intro i hi j hj e
-    have I := Finset.mem_range.mp hi
-    have J := Finset.mem_range.mp hj
+    have hi_lt :=  Finset.mem_range.mp hi
+    have hj_lt :=  Finset.mem_range.mp hj
     rcases lt_trichotomy i j with q|q|q
-    · exact ((lt i j I J q).ne e).elim
+    · exact ((lt i j hi_lt hj_lt q).ne e).elim
     · exact q
-    exact ((lt j i J I q).ne e.symm).elim
+    exact ((lt j i hj_lt hi_lt q).ne e.symm).elim
   have b : ((Finset.range n).image x).card ≤ P.natDegree := by
     apply card_le_degree_of_subset_roots
     intro y hy
@@ -129,9 +129,9 @@ theorem exercise_5_4_17 (hn : 0 < n) :
       cases k with
       | zero => simp
       | succ k => simp only [Nat.succ_sub_one,Nat.succ_eq_add_one]; ring]
-    simp [square,div_pow,div_eq_mul_inv,nsmul_eq_mul,mul_assoc,mul_left_comm,mul_comm]
+    simp [square,div_pow,div_eq_mul_inv,nsmul_eq_mul,mul_pow,inv_pow,map_pow,mul_assoc,mul_left_comm,mul_comm]
   have q : ((n*(n-1):ℕ):ℝ) = n*((n:ℝ)-1) := by rw [Nat.cast_mul,Nat.cast_sub hn,Nat.cast_one]
-  have u : ((n:ℝ)^2)⁻¹*(n*(n-1:ℕ):ℕ) = 1-1/(n:ℝ) := by rw [q]; field_simp; ring
+  have u : ((n:ℝ)^2)⁻¹*(n*(n-1:ℕ):ℕ) = 1-1/(n:ℝ) := by rw [q]; field_simp
   have v : ((n:ℝ)^2)⁻¹*n = 1/(n:ℝ) := by field_simp
   rw [e,bernsteinPolynomial.sum_mul_smul,bernsteinPolynomial.sum_smul,nsmul_eq_mul,nsmul_eq_mul,
     mul_add,← mul_assoc,← mul_assoc _ _ X,← map_natCast (C : ℝ →+* ℝ[X]) (n*(n-1)),

@@ -105,7 +105,7 @@ lemma candidates (x : ℝ) (N : ℕ) : ∃ V : Set ℚ, V.Finite ∧
 
 theorem appendix_4_i_3_b_hint (x : ℝ) (N : ℕ) : (low x N).Finite := by
   obtain ⟨V,v,k⟩ := candidates x N
-  apply (v.image (fun r => (r:ℝ))).subset
+  apply (v.image (fun r : ℚ => (r:ℝ))).subset
   rintro _ ⟨_,t,r,rfl,h⟩
   exact ⟨r,k r t h,rfl⟩
 

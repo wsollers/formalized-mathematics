@@ -9,8 +9,8 @@ open scoped Topology
 theorem example_9_3_19_parts : HasValue univ (fun x => x+2) 2 4 ∧
     HasValue univ (fun x => x+1) 2 3 ∧ (-1:ℝ)+1 = 0 := by
   refine ⟨?_,?_,by norm_num⟩
-  · convert proposition_9_3_14_add (BasicValues 2 2).2 (BasicValues 2 2).1 using 1 <;> norm_num
-  · convert proposition_9_3_14_add (BasicValues 2 1).2 (BasicValues 2 1).1 using 1 <;> norm_num
+  · convert proposition_9_3_14_add (BasicValues 2 2).2 (BasicValues 2 2).1 using 1 <;> first | rfl | norm_num
+  · convert proposition_9_3_14_add (BasicValues 2 1).2 (BasicValues 2 1).1 using 1 <;> first | rfl | norm_num
 abbrev ShiftedLinearValues := example_9_3_19_parts
 
 -- 243:21-27 Deleting positive one leaves the pole in the proposed domain.
@@ -59,7 +59,8 @@ theorem example_9_3_21_corrected :
       RationalIndicator (unitFrac i) = 1 ∧ RationalIndicator (irrationalFraction i) = 0 := by
   refine ⟨UnitFractionLimit,?_,fun i => ?_⟩
   · have t := theorem_6_1_19_c UnitFractionLimit (Real.sqrt 2)
-    simpa [unitFrac,irrationalFraction,div_eq_mul_inv] using t
+    unfold irrationalFraction
+    simpa [unitFrac,div_eq_mul_inv] using t
   · have q : unitFrac i ∈ Qset := ⟨1/((i:ℚ)+1),by simp [unitFrac]⟩
     have r : irrationalFraction i ∉ Qset := irrational_sqrt_two.div_natCast (Nat.succ_ne_zero i)
     exact ⟨(fracPos i).ne',by unfold irrationalFraction; positivity,

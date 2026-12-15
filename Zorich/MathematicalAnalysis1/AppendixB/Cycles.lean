@@ -50,7 +50,7 @@ theorem p589_l35 :
         ¬ ∃ q : ℝ≥0, ContractingWith q (hm.restrict g _ _) := by
   intro f g
   have d (t) : HasDerivAt f (1 - 3*t^2/5) t := by
-    simpa [f] using (hasDerivAt_id' t).sub ((hasDerivAt_pow 3 t).div_const 5)
+    simpa [f, Pi.sub_def] using (hasDerivAt_id' t).sub ((hasDerivAt_pow 3 t).div_const 5)
   have bound (t) (ht : t ∈ Icc (-1:ℝ) 1) : t^2 ≤ 1 := by nlinarith [ht.1, ht.2]
   have den (t) (ht : t ∈ Icc (-1:ℝ) 1) : 2 ≤ 5 - 3*t^2 := by linarith [bound t ht]
   have pos (t) (ht : t ∈ Icc (-1:ℝ) 1) : 0 < deriv f t := by
@@ -62,8 +62,10 @@ theorem p589_l35 :
     change t - f t / deriv f t = _
     rw [(d t).deriv]
     dsimp only [f]
-    field_simp
-    <;> ring
+    apply (eq_div_iff h.ne').mpr
+    rw [sub_mul,show 5-3*t^2 = (1-3*t^2/5)*5 by ring,
+      ← mul_assoc ((t - t^3/5)/(1-3*t^2/5)), div_mul_cancel₀ _ h'.ne']
+    ring
   have a : g (-1) = 1 := by rw [step (-1) (by norm_num)]; norm_num
   have b : g 1 = -1 := by rw [step 1 (by norm_num)]; norm_num
   have hm : MapsTo g (Icc (-1) 1) (Icc (-1) 1) := by

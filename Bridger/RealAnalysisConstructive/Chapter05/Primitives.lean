@@ -129,7 +129,7 @@ theorem p194_l05_corrected (p : 0 ≤ a) (o : a ≤ b) (r : b < 2) :
     area (fun t => (t^2-4)/(t-2)) a b = b^2/2+2*b-(a^2/2+2*a) := by
   rw [← affineArea o]
   exact (areaCongr o example_5_3_3_corrected.1.continuousOn
-    (example_5_3_3_corrected.2.symm.mono (fun _ j => ⟨p.trans j.1,j.2.trans_lt r⟩))).symm
+    (example_5_3_3_corrected.2.symm.mono (show Icc a b ⊆ Ico 0 2 from fun _ j => ⟨p.trans j.1,j.2.trans_lt r⟩))).symm
 abbrev IntegralAfterCancellation := @p194_l05_corrected
 
 theorem p194_l05_counterexample :
@@ -146,9 +146,8 @@ abbrev WrongIntegrandArea := @p194_l05_counterexample
 theorem p194_l18_counterexample :
     ¬ Tendsto (area (fun t => (t^2-4)/(t-4)) 0) (𝓝[<] 2) (𝓝 6) := by
   intro t
-  obtain ⟨x,i,j⟩ := ((Ioo_mem_nhdsLT (by norm_num : (0:ℝ) < 2) :
-      ∀ᶠ x in 𝓝[<] (2:ℝ), x ∈ Ioo 0 2).and (t.eventually (lt_mem_nhds
-      (by norm_num : (4:ℝ) < 6)))).exists
+  have inside : ∀ᶠ x in 𝓝[<] (2:ℝ), x ∈ Ioo 0 2 := Ioo_mem_nhdsLT (by norm_num)
+  obtain ⟨x,i,j⟩ := (inside.and (t.eventually (lt_mem_nhds (by norm_num : (4:ℝ) < 6)))).exists
   have h : ContinuousOn (fun y : ℝ => (y^2-4)/(y-4)) (Icc 0 x) :=
     (by fun_prop : ContinuousOn (fun y : ℝ => y^2-4) _).div (by fun_prop)
       (fun y k => by linarith [i.2,k.2])

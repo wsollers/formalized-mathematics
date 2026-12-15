@@ -44,7 +44,8 @@ abbrev UniformLimit := @definition_8_1_4
 
 theorem p241_l60 : UniformLimit F f D ↔
     ∀ ε > 0, ∃ K : ℕ, 1 ≤ K ∧ ∀ n ≥ K, ∀ x ∈ D, |F n x - f x| < ε := by
-  rw [definition_8_1_4, Metric.tendstoUniformlyOn_iff]
+  unfold UniformLimit definition_8_1_4
+  rw [Metric.tendstoUniformlyOn_iff]
   constructor
   · intro h ε p
     obtain ⟨k,hk⟩ := eventually_atTop.1 (h ε p)
@@ -107,9 +108,11 @@ theorem example_8_1_2_b : Pointwise powers tip (Ioc (-1) 1) ∧
   have P : Pointwise powers tip (Ioc (-1) 1) := by
     intro x hx
     rcases hx.2.eq_or_lt with h|h
-    · subst x; simp [p239_l35,powers,tip,Lim]
-    simpa [tip,h.ne,powers,p239_l35] using
-      tendsto_pow_atTop_nhds_zero_of_abs_lt_one (abs_lt.mpr ⟨hx.1,h⟩)
+    · subst x
+      change Tendsto (fun n : ℕ => (1:ℝ)^n) atTop (𝓝 (tip 1))
+      simp [tip]
+    rw [tip,if_neg h.ne]
+    exact tendsto_pow_atTop_nhds_zero_of_abs_lt_one (abs_lt.mpr ⟨hx.1,h⟩)
   have E (x : ℝ) (h : 1 < |x|) : Tendsto (fun n : ℕ => |x^n|) atTop atTop := by
     simp_rw [abs_pow]; exact tendsto_pow_atTop_atTop_of_one_lt h
   refine ⟨P,Set.Subset.antisymm ?_ (fun x hx => ⟨mem_univ _,_,P x hx⟩),E⟩
@@ -137,7 +140,7 @@ theorem figure_8_1_3 (n : ℕ) (p : 1 ≤ n) (x : ℝ) :
       x ≤ parabola n x := by
   have h : (0:ℝ) < n := by exact_mod_cast (show 0 < n by omega)
   have t : parabola n x = x+x^2/n := by unfold parabola; field_simp; ring
-  exact ⟨t,by simp [parabola]; ring,by simp [parabola],by rw [t]; simp [show 0 ≤ x^2/n by positivity]⟩
+  exact ⟨t,by simp [parabola] <;> ring <;> simp,by simp [parabola],by rw [t]; simp [show 0 ≤ x^2/n by positivity]⟩
 abbrev ParabolaAboveTangent := @figure_8_1_3
 
 theorem example_8_1_2_c : Pointwise parabola id univ := by
@@ -190,7 +193,7 @@ theorem example_8_1_6_c : ¬ UniformLimit parabola id univ := by
   apply moving one_pos (fun n => -(n:ℝ))
   intro n p
   rw [(figure_8_1_3 n p 0).2.1]
-  simp only [mem_univ,true_and,id,sub_neg_eq_add,zero_add,abs_of_nonneg (Nat.cast_nonneg _)]
+  simp only [mem_univ,true_and,id,sub_neg_eq_add,zero_add,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
   exact_mod_cast p
 abbrev ParabolaMovingZero := @example_8_1_6_c
 

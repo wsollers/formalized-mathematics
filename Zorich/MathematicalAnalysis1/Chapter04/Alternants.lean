@@ -27,12 +27,13 @@ theorem exercise_4_2_11_a (h : Odd P.natDegree) : ∃ x : ℝ, P.IsRoot x := by
 theorem exercise_4_2_11_b (h : P.natDegree = n) :
     ∃ s : Finset ℝ, s.card ≤ n ∧ ∀ y, ¬ ContinuousAt (fun z => sign (P.eval z)) y → y ∈ s := by
   classical
-  refine ⟨P.roots.toFinset,Multiset.toFinset_card_le.trans (P.card_roots'.trans_eq h),?_⟩
+  refine ⟨P.roots.toFinset,(Multiset.toFinset_card_le _).trans (P.card_roots'.trans_eq h),?_⟩
   intro y i
   by_cases k : P = 0
   · exact (i (by simp [k,continuousAt_const])).elim
   rw [Multiset.mem_toFinset,mem_roots k]
-  exact Classical.byContradiction fun t => i ((example_4_1_8 t).2.comp P.continuous.continuousAt)
+  by_contra t
+  exact i ((example_4_1_8 (show P.eval y ≠ 0 from t)).2.comp (f := fun z => P.eval z) P.continuous.continuousAt)
 
 def grid (a b : ℝ) (n : ℕ) (x : ℕ → ℝ) :=
   (∀ i ≤ n+1, x i ∈ Icc a b) ∧ ∀ i j, i < j → j ≤ n+1 → x i < x j
@@ -67,19 +68,19 @@ lemma vanishAlternating {c : ℝ} (hc : c ≠ 0) (g : grid a b n x) (d : P.degre
     exact mul_pos l u
   have z : (P.comp (-X)).degree < s.card := by
     rw [degree_comp_neg_X]
-    exact d.trans_lt (by simp [s])
+    exact d.trans_lt (by exact_mod_cast (show n < s.card by simp [s]))
   have e : (P.comp (-X)).coeff (s.card-1) = 0 :=
-    coeff_eq_zero_of_degree_lt (by rw [degree_comp_neg_X]; exact d.trans_lt (by simp [s]))
+    coeff_eq_zero_of_degree_lt (by rw [degree_comp_neg_X]; exact d.trans_lt (by exact_mod_cast (show n < s.card-1 by simp [s])))
   rw [Lagrange.coeff_eq_sum inj z] at e
   simp only [eval_comp,eval_neg,eval_X,v,neg_neg] at e
-  have eq : ∑ i ∈ s, c*(P.eval (x i)/D i) = 0 := by rw [← Finset.mul_sum]; exact mul_eq_zero_of_right c e.symm
+  have eq : ∑ i ∈ s, c*(P.eval (x i)/D i) = 0 := by rw [← Finset.mul_sum]; exact mul_eq_zero_of_right c e
   have pos (i) (hi : i ∈ s) : 0 ≤ c*(P.eval (x i)/D i) := by
     have j := h i (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
     have k := div_nonneg j (t i hi).le
     rw [mul_comm c, mul_assoc,mul_div_mul_left _ _ (by simp : (-1:ℝ)^i ≠ 0)] at k
     rwa [mul_div_assoc] at k
   apply eq_zero_of_degree_lt_of_eval_index_eq_zero s
-    (v := x) (fun i hi j hj k => inj hi hj (congrArg Neg.neg k)) (d.trans_lt (by simp [s]))
+    (v := x) (fun i hi j hj k => inj hi hj (congrArg Neg.neg k)) (d.trans_lt (by exact_mod_cast (show n < s.card by simp [s])))
   intro i hi
   have l := (Finset.sum_eq_zero_iff_of_nonneg pos).mp eq i hi
   exact (div_eq_zero_iff.mp ((mul_eq_zero.mp l).resolve_left hc)).resolve_right

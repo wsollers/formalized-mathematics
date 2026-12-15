@@ -206,12 +206,12 @@ theorem remark_4_2_22 (u : UC f (Iic b)) (v : UC g (Ici b)) (k : f b = g b) :
     apply proposition_4_2_8_31 (subset_univ _)
     intro x _ e p
     rcases alternatives (show x-e < x+e by linarith) b with i|i
-    · exact ⟨min x b,.inl (min_le_right _ _),abs_lt.mpr
+    · exact ⟨min x b,.inl (min_le_right x b),abs_lt.mpr
         ⟨by linarith [lt_min (show x-e < x by linarith) i],by linarith [min_le_left x b]⟩⟩
-    · exact ⟨max x b,.inr (le_max_right _ _),abs_lt.mpr
+    · exact ⟨max x b,.inr (le_max_right x b),abs_lt.mpr
         ⟨by linarith [le_max_left x b],by linarith [max_lt (show x < x+e by linarith) i]⟩⟩
   exact glueVia (fun _ t => theorem_4_2_11 t h) Subset.rfl Subset.rfl k
-    (p170_l21 u v (fun _ _ => min_le_right _ _) (fun _ _ => le_max_right _ _))
+    (p170_l21 u v (fun x _ => min_le_right x b) (fun x _ => le_max_right x b))
 
 theorem exercise_4_2_9 (u : UC f (Iic b)) (v : UC g (Ici b)) (k : f b = g b) :
     ∃! H, UC H univ ∧ EqOn H f (Iic b) ∧ EqOn H g (Ici b) := by
@@ -220,7 +220,7 @@ theorem exercise_4_2_9 (u : UC f (Iic b)) (v : UC g (Ici b)) (k : f b = g b) :
 
 theorem exercise_4_2_9_a (u : UC f (Iic b)) (v : UC g (Ici b)) :
     UC (splice f g b) univ :=
-  p170_l21 u v (fun _ _ => min_le_right _ _) (fun _ _ => le_max_right _ _)
+  p170_l21 u v (fun x _ => min_le_right x b) (fun x _ => le_max_right x b)
 theorem exercise_4_2_9_b (k : f b = g b) : EqOn (splice f g b) f (Iic b) := (p170_l16 k).1
 theorem exercise_4_2_9_c (k : f b = g b) : EqOn (splice f g b) g (Ici b) := (p170_l16 k).2
 

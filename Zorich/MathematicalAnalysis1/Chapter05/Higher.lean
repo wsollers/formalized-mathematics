@@ -38,7 +38,7 @@ theorem example_5_2_18 (n : ℕ) : iteratedDeriv n sin = fun x => sin (x+n*π/2)
 -- 228:53-58 example RepeatedCosine | Apply the sine formula one step later.
 theorem example_5_2_19 (n : ℕ) : iteratedDeriv n cos = fun x => cos (x+n*π/2) := by
   have h := example_5_2_18 (n+1)
-  rw [iteratedDeriv_succ',deriv_sin] at h
+  rw [iteratedDeriv_succ',Real.deriv_sin] at h
   rw [h]; ext x; push_cast
   rw [show x+((n:ℝ)+1)*π/2 = x+n*π/2+π/2 by ring,sin_add_pi_div_two]
 
@@ -112,6 +112,7 @@ theorem example_5_2_25 (n k : ℕ) (c : ℕ → ℝ) :
         (fun x => ∑ j ∈ s, c j*x^j)) 0 = _
       rw [iteratedDeriv_add (by fun_prop) (by fun_prop),iteratedDeriv_const_mul_field,
         iteratedDeriv_fun_pow_zero,ih]
+      split_ifs <;> simp
   rw [aux]
   simp [mul_ite,Finset.sum_ite_eq,Nat.lt_succ_iff,mul_comm]
 
@@ -125,8 +126,10 @@ theorem example_5_2_26 (n : ℕ) :
     rw [iteratedDeriv_succ,ih]; ext x
     have a := hasDerivAt_id' x
     have b := a.add_const (n*π/2)
-    rw [((((a.pow 2).sub_const (n*((n:ℝ)-1))).mul b.sin).sub
-      ((a.const_mul (2*(n:ℝ))).mul b.cos)).deriv]
+    have rate := ((((a.pow 2).sub_const (n*((n:ℝ)-1))).mul b.sin).sub
+      ((a.const_mul (2*(n:ℝ))).mul b.cos)).deriv
+    simp only [Pi.pow_apply, Pi.mul_def, Pi.sub_def] at rate
+    rw [rate]
     push_cast
     rw [show x+((n:ℝ)+1)*π/2 = x+n*π/2+π/2 by ring,sin_add_pi_div_two,cos_add_pi_div_two]
     ring
@@ -139,10 +142,10 @@ theorem example_5_2_28 {f : ℝ → ℝ} (h : Differentiable ℝ f) (k : Differe
   · intro z
     have e (x) := is_const_of_deriv_eq_zero k z x 0
     have p (x) : HasDerivAt (fun x => f x-deriv f 0*x) 0 x := by
-      simpa [e x] using (h x).hasDerivAt.sub ((hasDerivAt_id' x).const_mul (deriv f 0))
+      simpa [e x,Pi.sub_def] using (h x).hasDerivAt.sub ((hasDerivAt_id' x).const_mul (deriv f 0))
     refine ⟨deriv f 0,f 0,?_⟩; ext x
     have w := is_const_of_deriv_eq_zero (fun x => (p x).differentiableAt) (fun x => (p x).deriv) x 0
-    dsimp at w; linarith
+    linarith
   rintro ⟨a,b,rfl⟩ x
   simp
 
@@ -160,7 +163,7 @@ theorem p231_l44 (x : ℝ) :
     HasDerivAt (fun z => exp (exp z)) (exp x*exp (exp x)) x ∧
     HasDerivAt (fun z => exp z*exp (exp z)) (exp x*(exp x+1)*exp (exp x)) x := by
   have h := hasDerivAt_exp x
-  exact ⟨by simpa [mul_comm] using h.exp,by convert h.mul h.exp using 1; ring⟩
+  exact ⟨by simpa [mul_comm] using h.exp,by convert! h.mul h.exp using 1 <;> ring⟩
 
 abbrev HigherRate := @definition_5_2
 abbrev ContinuousRates := @p228_l22

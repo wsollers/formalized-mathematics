@@ -30,7 +30,7 @@ theorem p593_l38 (P : ℕ → ℝ → ℝ) :
     have e : P (n+1) - bernoulliFun (n+1) = fun _ => P (n+1) x - bernoulliFun (n+1) x :=
       funext fun t => ec t x
     have a := congrArg (fun f : ℝ → ℝ => ∫ t in (0 : ℝ)..1, f t) e
-    have c : Continuous (P (n+1)) := fun t => (hd n t).continuousAt
+    have c : Continuous (P (n+1)) := continuous_iff_continuousAt.mpr fun t => (hd n t).continuousAt
     simp only [Pi.sub_apply, integral_sub (c.intervalIntegrable _ _)
       (intervalIntegrable_bernoulliFun _ _ _), hi, integral_bernoulliFun_eq_zero
       (Nat.succ_ne_zero n), integral_const, smul_eq_mul] at a
@@ -121,7 +121,7 @@ private lemma logShift_power (N n : ℕ) (hn : n ≤ N) (x : ℝ) :
         simp only [logShift, mul_sum, ← sum_add_distrib, pow_succ' _ n]
         refine sum_congr rfl fun m _ => ?_
         rw [product_diff]
-        field_simp; ring
+        field_simp <;> ring
       _ = _ := by
         rw [ih (by omega), shift_tail, hz, Pi.zero_apply, Nat.cast_succ, Nat.add_sub_cancel]
         cases n <;> simp [pow_succ] <;> ring
@@ -130,7 +130,7 @@ private lemma logShift_B (n : ℕ) (x : ℝ) :
     logShift (n+1) (bernoulliFun (n+1)) x = (n+1 : ℝ)*bernoulliFun n x := by
   let c (k : ℕ) := (bernoulli (n+1-k) : ℝ) * (n+1).choose k
   have p : bernoulliFun (n+1) = ∑ k ∈ range (n+2), c k • (fun t : ℝ => t^k) := by
-    ext t; simp [sum_apply, p593_l48, c]
+    ext t; simp [Finset.sum_apply, p593_l48, c]
   have d : HasDerivAt (bernoulliFun (n+1))
       (∑ k ∈ range (n+2), c k * ((k : ℝ)*x^(k-1))) x := by
     rw [p]
@@ -139,7 +139,7 @@ private lemma logShift_B (n : ℕ) (x : ℝ) :
   rw [Nat.cast_succ, Nat.add_sub_cancel] at h
   rw [← h, p]
   simp only [logShift, Δ, fwdDiff_iter_finsetSum, fwdDiff_iter_const_smul,
-    sum_apply, Pi.smul_apply, smul_eq_mul, mul_sum]
+    Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_sum]
   rw [sum_comm]
   refine sum_congr rfl fun k hk => ?_
   rw [← logShift_power (n+1) k (mem_range_succ_iff.mp hk) x, logShift, mul_sum]

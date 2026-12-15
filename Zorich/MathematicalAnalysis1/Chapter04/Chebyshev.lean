@@ -96,7 +96,7 @@ theorem exercise_4_2_12_d_corrected (n : ℕ) :
       rw [coeff_C_mul,← natDegree_eq_of_degree_eq_some d,← leadingCoeff,m.leadingCoeff,mul_one]
       simp [natDegree_eq_of_degree_eq_some d,c]
     unfold U
-    rw [← e,← mul_assoc,← C_mul,inv_mul_cancel₀ q.ne',map_one,one_mul]
+    rw [← e,← mul_assoc,← Polynomial.C_mul,inv_mul_cancel₀ q.ne',map_one,one_mul]
   exact ⟨le_of_not_gt fun l => l.ne ((congrArg (fun R => err R) (unique l.le)).trans u),
     fun e => unique e.le,fun e => e.symm ▸ u⟩
 

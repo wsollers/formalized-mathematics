@@ -20,7 +20,8 @@ theorem midterm_2_13_a :
     unfold r at h
     rw [p,sub_self,q.deriv] at h
     have z := (smul_eq_zero.mp h.symm).resolve_left (by linarith [pi_pos])
-    simp only [Prod.mk.injEq,Prod.fst_zero,Prod.snd_zero] at z
+    change (-sin x,cos x) = (0,0) at z
+    rw [Prod.mk.injEq] at z
     rw [z.1,z.2] at k; norm_num at k
   rw [((hasDerivAt_id' u).smul_const v).deriv,one_smul,sub_smul]
 abbrev RevolutionVersusTranslation := @midterm_2_13_a
@@ -50,7 +51,7 @@ private lemma support [FiniteDimensional ℝ E] {S : Set E} (hs : Convex ℝ S) 
       change x ∈ (affineSpan ℝ (insert 0 A) : Set V)
       rw [e]; trivial
     obtain ⟨f,n,g⟩ := geometric_hahn_banach_of_nonempty_interior_point p
-      (x := (0:V)) (fun t => h (interior_subset t))
+      (x := (0:V)) (fun t => h (show (0:V) ∈ A from interior_subset t))
       (p.interior_nonempty_iff_affineSpan_eq_top.mpr full)
     obtain ⟨L,k,_⟩ := exists_extension_norm_eq V f
     have b (x) (hx : x ∈ S) : L x ≤ 0 := by
@@ -93,7 +94,7 @@ theorem midterm_2_13_b [FiniteDimensional ℝ E] (r v : ℝ → E) (hab : a ≤ 
       apply antitoneOn_of_deriv_nonpos (convex_Icc _ _)
         (L.continuous.comp_continuousOn (c.sub (continuousOn_id.smul continuousOn_const)))
       · rw [interior_Icc]; exact fun t ht => (p t ht).differentiableAt.differentiableWithinAt
-      rw [interior_Icc]; intro t ht; rw [(p t ht).deriv]
+      rw [interior_Icc]; intro t ht; change deriv F t ≤ 0; rw [(p t ht).deriv]
       exact k _ (subset_convexHull ℝ _ ⟨t,ht,rfl⟩)
     have ends : F a = F b := by
       unfold F; congr 1
@@ -112,7 +113,7 @@ theorem midterm_2_13_b [FiniteDimensional ℝ E] (r v : ℝ → E) (hab : a ≤ 
     · rintro _ ⟨t,ht,rfl⟩
       simpa [u] using subset_convexHull ℝ (v '' Icc a b) (mem_image_of_mem v (Ioo_subset_Icc_self ht))
     intro x hx y hy α β ha hb s
-    change α • x+β • y+w ∈ _
+    change α • x+β • y+w ∈ convexHull ℝ (v '' Icc a b)
     have t := convex_convexHull ℝ (v '' Icc a b) hx hy ha hb s
     rw [smul_add,smul_add,add_add_add_comm,← add_smul,s,one_smul] at t
     exact t

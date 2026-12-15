@@ -162,7 +162,8 @@ theorem exercise_8_5_12_well [PartialOrder Y] (a : WellChain (univ : Set X))
     obtain ⟨y,hy⟩ := b.2 v (subset_univ _) ⟨(ofLex p).2,hp⟩
     refine ⟨toLex ((ofLex p).1,y),hy.1,fun q hq => Prod.Lex.le_iff.mpr ?_⟩
     rcases (hx.2 ⟨q,hq,rfl⟩).eq_or_lt with k | k
-    · exact .inr ⟨k,hy.2 (show toLex ((ofLex p).1,(ofLex q).2) ∈ u by rw [k]; exact hq)⟩
+    · change (ofLex p).1 = (ofLex q).1 at k
+      exact .inr ⟨k,hy.2 (show toLex ((ofLex p).1,(ofLex q).2) ∈ u by rw [k]; exact hq)⟩
     · exact .inl k
 abbrev LexicographicWellOrder := @exercise_8_5_12_well
 

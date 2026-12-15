@@ -21,7 +21,7 @@ lemma diffDeriv (r : ℝ) (k : ℕ) (x : ℝ) (h : 0 < x) :
   induction k generalizing x with
   | zero => exact Real.hasDerivAt_rpow_const (.inl h.ne')
   | succ k ih =>
-    rw [powerDiff,powerDiff (r-1),mul_sub]
+    simp only [powerDiff, mul_sub]
     exact (HasDerivAt.comp_add_const x 1 (ih (x+1) (by linarith))).sub (ih x h)
 
 lemma diffValue (r : ℝ) (k : ℕ) (x : ℝ) (h : 0 < x) :
@@ -36,7 +36,8 @@ lemma diffValue (r : ℝ) (k : ℕ) (x : ℝ) (h : 0 < x) :
     obtain ⟨z,u,v⟩ := ih (r-1) y (h.trans p.1)
     refine ⟨z,p.1.le.trans u,?_⟩
     rw [show x+1-x=1 by ring,div_one,v] at e
-    rw [powerDiff,← e,derivativeFactor,Nat.cast_succ,
+    simp only [powerDiff]
+    rw [← e,derivativeFactor,Nat.cast_succ,
       show r-((k:ℝ)+1) = r-1-k by ring,mul_assoc]
 
 lemma diffPos (r : ℝ) (k : ℕ) (h : (k:ℝ) < r) : 0 < derivativeFactor r k := by
@@ -135,14 +136,15 @@ theorem exercise_3_2_5_b_negative {p : ℝ} (h : p < 0) :
   apply u.congr
   intro n
   have v := f n
-  rw [powerDiff,Nat.cast_succ] at v
+  simp only [powerDiff,Nat.cast_succ] at v
   rw [show rank (n+1) = rank n+1 by simp [rank,add_assoc],v,neg_sub]
+  rfl
 
 -- 167:67-70 exercise SinePowerClassification | The stated threshold holds for every real exponent, not only positive exponents.
 theorem exercise_3_2_5_b (p : ℝ) : conv (fun n => sin (1/(rank n)^p)) ↔ 1 < p := by
   rcases lt_trichotomy p 0 with h|h|h
   · exact iff_of_false (exercise_3_2_5_b_negative h) (by linarith)
-  · subst p; simpa using exercise_3_2_5_b_zero
+  · subst p; exact iff_of_false (by simpa only [rpow_zero, div_one] using exercise_3_2_5_b_zero) (by norm_num)
   exact exercise_3_2_5_b_positive h
 
 abbrev GrowingSinePowers := @exercise_3_2_5_b_negative

@@ -8,17 +8,17 @@ abbrev p182_l12 := (ℝ → ℝ) → ℝ → ℝ → ℝ
 abbrev IntegralRule := p182_l12
 
 def p182_l19 (f : ℝ → ℝ) (a b L U : ℝ) :=
-  ∀ x ∈ Icc a b, f x ∈ Icc L U
+  ∀ x ∈ Set.Icc a b, f x ∈ Set.Icc L U
 abbrev BetweenBounds := p182_l19
 
 -- Fix the integrand; only ordered subsegments inside S are tested.
 def condition_5_1_1 (J : ℝ → ℝ → ℝ) (f : ℝ → ℝ) (S : Set ℝ) :=
-  ∀ ⦃u v L U⦄, u ≤ v → Icc u v ⊆ S → BetweenBounds f u v L U →
-    J u v ∈ Icc (L*(v-u)) (U*(v-u))
+  ∀ ⦃u v L U⦄, u ≤ v → Set.Icc u v ⊆ S → BetweenBounds f u v L U →
+    J u v ∈ Set.Icc (L*(v-u)) (U*(v-u))
 abbrev RectangleLaw := condition_5_1_1
 
 def condition_5_1_2 (J : ℝ → ℝ → ℝ) (S : Set ℝ) :=
-  ∀ ⦃u v c⦄, c ∈ Icc u v → Icc u v ⊆ S → J u c + J c v = J u v
+  ∀ ⦃u v c⦄, c ∈ Set.Icc u v → Set.Icc u v ⊆ S → J u c + J c v = J u v
 abbrev CutLaw := condition_5_1_2
 
 variable {a b c d e u v : ℝ} {f : ℝ → ℝ} {J : ℝ → ℝ → ℝ} {S : Set ℝ}
@@ -45,7 +45,7 @@ def definition_5_1_6 (a b : ℝ) (n : ℕ) (p : ℕ → ℝ) :=
 abbrev Partition := definition_5_1_6
 
 def stepSize (p : ℕ → ℝ) (i : ℕ) := p (i+1)-p i
-def Tags (p x : ℕ → ℝ) (n : ℕ) := ∀ i < n, x i ∈ Icc (p i) (p (i+1))
+def Tags (p x : ℕ → ℝ) (n : ℕ) := ∀ i < n, x i ∈ Set.Icc (p i) (p (i+1))
 def Short (p : ℕ → ℝ) (n : ℕ) (d : ℝ) := ∀ i < n, stepSize p i < d
 def Bounds (f : ℝ → ℝ) (p L U : ℕ → ℝ) (n : ℕ) :=
   ∀ i < n, BetweenBounds f (p i) (p (i+1)) (L i) (U i)
@@ -61,14 +61,14 @@ lemma nodeOrder (P : Partition a b n p) {i j : ℕ} (ij : i ≤ j) (jn : j ≤ n
   | base => exact le_rfl
   | succ j _ ih => exact (ih (by omega)).trans (P.2.2 j (by omega))
 
-lemma node (P : Partition a b n p) {i : ℕ} (k : i ≤ n) : p i ∈ Icc a b :=
+lemma node (P : Partition a b n p) {i : ℕ} (k : i ≤ n) : p i ∈ Set.Icc a b :=
   ⟨P.1.ge.trans (nodeOrder P (Nat.zero_le i) k),(nodeOrder P k le_rfl).trans P.2.1.le⟩
 
 lemma cell (P : Partition a b n p) {i : ℕ} (k : i < n) :
-    Icc (p i) (p (i+1)) ⊆ Icc a b :=
+    Set.Icc (p i) (p (i+1)) ⊆ Set.Icc a b :=
   Icc_subset_Icc (node P k.le).1 (node P k).2
 
-theorem p183_l15 (P : Partition a b n p) (h : CutLaw J (Icc a b)) :
+theorem p183_l15 (P : Partition a b n p) (h : CutLaw J (Set.Icc a b)) :
     J a b = ∑ i ∈ range n, J (p i) (p (i+1)) := by
   have t (k : ℕ) (hk : k ≤ n) :
       J a (p k) = ∑ i ∈ range k, J (p i) (p (i+1)) := by
@@ -86,8 +86,8 @@ theorem p183_l15 (P : Partition a b n p) (h : CutLaw J (Icc a b)) :
 abbrev IntegralOverPartition := @p183_l15
 
 theorem p183_l26 (P : Partition a b n p) (B : Bounds f p L U n)
-    (h : RectangleLaw J f (Icc a b)) (k : CutLaw J (Icc a b)) :
-    J a b ∈ Icc (weighted p L n) (weighted p U n) := by
+    (h : RectangleLaw J f (Set.Icc a b)) (k : CutLaw J (Set.Icc a b)) :
+    J a b ∈ Set.Icc (weighted p L n) (weighted p U n) := by
   rw [p183_l15 P k]
   exact ⟨sum_le_sum fun i t => (h (P.2.2 i (mem_range.mp t)) (cell P (mem_range.mp t))
     (B i (mem_range.mp t))).1,
@@ -96,7 +96,7 @@ theorem p183_l26 (P : Partition a b n p) (B : Bounds f p L U n)
 abbrev PartitionRectangleBounds := @p183_l26
 
 theorem p183_l68 (P : Partition a b n p) (X : Tags p x n)
-    (r : Radius f (Icc a b) e d) (m : Short p n d) :
+    (r : Radius f (Set.Icc a b) e d) (m : Short p n d) :
     Bounds f p (fun i => f (x i)-e) (fun i => f (x i)+e) n := by
   intro i k y j
   have t := X i k
@@ -118,9 +118,9 @@ lemma offsetSums (P : Partition a b n p) (L : ℕ → ℝ) (e : ℝ) :
     ← mul_sum,p183_l70 P]
 
 theorem proposition_5_1_7 (P : Partition a b n p) (X : Tags p x n)
-    (r : Radius f (Icc a b) e d) (m : Short p n d)
-    (h : RectangleLaw J f (Icc a b)) (k : CutLaw J (Icc a b)) :
-    J a b ∈ Icc (RiemannSum f p x n-e*(b-a)) (RiemannSum f p x n+e*(b-a)) ∧
+    (r : Radius f (Set.Icc a b) e d) (m : Short p n d)
+    (h : RectangleLaw J f (Set.Icc a b)) (k : CutLaw J (Set.Icc a b)) :
+    J a b ∈ Set.Icc (RiemannSum f p x n-e*(b-a)) (RiemannSum f p x n+e*(b-a)) ∧
     |J a b-RiemannSum f p x n| ≤ e*(b-a) := by
   have t := p183_l26 P (p183_l68 P X r m) h k
   rw [(offsetSums P (fun i => f (x i)) e).1,(offsetSums P (fun i => f (x i)) e).2] at t
@@ -130,7 +130,8 @@ theorem proposition_5_1_7 (P : Partition a b n p) (X : Tags p x n)
 abbrev TaggedErrorEstimate := @proposition_5_1_7
 
 theorem p186_l04 (P : Partition a b n p) (X : Tags p x n) (B : Bounds f p L U n) :
-    RiemannSum f p x n ∈ Icc (weighted p L n) (weighted p U n) := by
+    RiemannSum f p x n ∈ Set.Icc (weighted p L n) (weighted p U n) := by
+  unfold RiemannSum definition_5_1_8 weighted
   constructor <;> apply sum_le_sum <;> intro i j <;> have k := mem_range.mp j
   · exact mul_le_mul_of_nonneg_right (B i k _ (X i k)).1 (sub_nonneg.mpr (P.2.2 i k))
   · exact mul_le_mul_of_nonneg_right (B i k _ (X i k)).2 (sub_nonneg.mpr (P.2.2 i k))

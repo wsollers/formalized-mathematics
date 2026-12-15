@@ -16,9 +16,11 @@ theorem thirdsChain (h : t ∈ Icc (1/2:ℝ) 1) : Chain 0 1 (thirds t) :=
 theorem threeWindows : Fine δ (thirds t) ↔
     (0-δ 0 ≤ 0 ∧ 1/4 ≤ 0+δ 0) ∧
     (1/2-δ (1/2) ≤ 1/4 ∧ 1/2 ≤ 1/2+δ (1/2)) ∧ (t-δ t ≤ 1/2 ∧ 1 ≤ t+δ t) := by
-  simp [Fine,definition_5_5_2_fine,thirds,Panel.span,
-    (figure_5_5_1 (by norm_num : (0:ℝ) ≤ 1/4)).1,
-    (figure_5_5_1 (by norm_num : (1/4:ℝ) ≤ 1/2)).1,(figure_5_5_1 (by norm_num : (1/2:ℝ) ≤ 1)).1]
+  simp only [Fine,definition_5_5_2_fine,thirds,List.mem_cons,List.not_mem_nil,or_false,
+    forall_eq_or_imp,forall_eq,Panel.span]
+  rw [(figure_5_5_1 (δ := δ) (t := 0) (by norm_num : (0:ℝ) ≤ 1/4)).1,
+    (figure_5_5_1 (δ := δ) (t := 1/2) (by norm_num : (1/4:ℝ) ≤ 1/2)).1,
+    (figure_5_5_1 (δ := δ) (t := t) (by norm_num : (1/2:ℝ) ≤ 1)).1]
 theorem hint_5_5_1 : window quarter 0 = Icc (-1/4) (1/4) ∧
     window quarter (1/2) = Icc (1/4) (3/4) ∧ window quarter (3/4) = Icc (3/8) (9/8) ∧
     1 ∉ window quarter (3/5) := by norm_num [window,p157_l58,quarter,ramp]

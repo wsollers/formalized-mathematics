@@ -63,7 +63,8 @@ theorem p607_l20 (n k : ℕ) :
     (mul_le_mul_of_nonneg_left (p607_l18 n).1 (by positivity)).trans_lt (Int.lt_floor_add_one _)
   have hp : (0:ℝ) ≤ (m:ℝ) := by
     have := (Real.sqrt_nonneg 2).trans (p607_l18 n).1
-    exact_mod_cast (Int.floor_nonneg.mpr (show (0:ℝ) ≤ 10^k * rootTwo n by positivity))
+    have hm : (0:ℤ) ≤ m := Int.floor_nonneg.mpr (mul_nonneg (by positivity) this)
+    exact_mod_cast hm
   rw [eq_comm, Int.floor_eq_iff, and_iff_left hu, Nat.mul_comm 2 k, pow_mul]
   have hs : ((10:ℝ)^k * Real.sqrt 2)^2 = 2 * ((10:ℝ)^k)^2 := by
     rw [mul_pow, Real.sq_sqrt (by norm_num), mul_comm]

@@ -56,7 +56,7 @@ theorem runIndex (k : ℕ) :
 -- 267:19-21 IncreasingParityRuns
 theorem p267_l19 : rearr recips (pad (terms recips ∘ weave oddRun Even)) := by
   have lower (k : ℕ) : k ≤ triangle k := by
-    have : 2*k ≤ k*(k+1) := by nlinarith
+    have : 2*k ≤ k*(k+1) := by cases k <;> nlinarith
     unfold triangle; omega
   have a : {n | oddRun n}.Infinite := infSteps fun n =>
     ⟨triangle (2*n),le_trans (by omega) (lower _),by unfold oddRun; rw [runIndex]; exact ⟨n,rfl⟩⟩
@@ -114,9 +114,10 @@ theorem crossings (ha : Tendsto (total a) atTop atTop) (hb : Tendsto (total b) a
       induction m with
       | zero => simp
       | succ m ih =>
+        rw [Nat.add_succ]
         have u := h (N+m+1) (by omega)
         simp only [walk,step,if_neg (h (N+m) (by omega))] at u ⊢
-        split at u ⊢ <;> simp_all
+        split at u <;> simp_all [Nat.add_assoc] <;> split <;> grind
     obtain ⟨m,hm⟩ := eventually_atTop.mp (hb.eventually
       (eventually_gt_atTop (total a (w N).p - goal (w N).stage)))
     have u := h (N+m+1) (by omega)
@@ -129,7 +130,8 @@ theorem crossings (ha : Tendsto (total a) atTop atTop) (hb : Tendsto (total b) a
       induction m with
       | zero => simp
       | succ m ih =>
-        simp only [walk,step,if_pos (h (N+m) (by omega)),ih.1,ih.2.1,ih.2.2,and_self]
+        rw [Nat.add_succ]
+        simp only [walk,step,if_pos (h (N+m) (by omega)),ih.1,ih.2.1,ih.2.2,and_self,Nat.add_assoc,true_and,and_true]
     obtain ⟨K,t⟩ := eventually_atTop.mp (ha.eventually
       (eventually_gt_atTop (goal (w N).stage + total b (w N).q)))
     have u := h (N+K+1) (by omega)

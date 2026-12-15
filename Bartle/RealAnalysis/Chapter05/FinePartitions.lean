@@ -67,7 +67,7 @@ theorem exercise_5_5_8_b (l : a < b) (h : ¬ Admits δ a b) :
     (fun n => by dsimp only; rw [Z]; exact S _),fun n => ⟨(z n).property.1,?_,(z n).property.2⟩⟩
   induction n with
   | zero => simp [z]
-  | succ n ih => rw [Z,W,ih,pow_succ]; ring
+  | succ n ih => dsimp only at ih ⊢; rw [Z,W,ih,pow_succ]; ring
 theorem exercise_5_5_8_c {u v : SeqR} (p : ℕ) (l : u p < v p) (h : ∀ n, c ∈ Icc (u n) (v n))
     (e : v p-u p = (b-a)/2^p) (d : (b-a)/2^p < δ c) :
     Icc (u p) (v p) ⊆ window δ c ∧ Chain (u p) (v p) [⟨u p,v p,c⟩] ∧ Fine δ [⟨u p,v p,c⟩] := by

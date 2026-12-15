@@ -88,9 +88,9 @@ theorem theorem_3_3_17_2 (h : ∀ᶠ i in atTop, |s i| ≤ t i) (k : ¬Conv s) :
 theorem proposition_3_3_18 (p : ℝ) :
     (Conv (ps p) ↔ 1 < p) ∧ (p ≤ 1 → Tendsto (pref (ps p)) atTop atTop) := by
   have h : Conv (ps p) ↔ 1 < p := by
-    rw [positiveSum (fun i => by unfold ps; positivity),← Real.summable_one_div_nat_rpow,
-      ← summable_nat_add_iff 1]
-    simp [ps]
+    rw [positiveSum (fun i => by unfold ps; positivity)]
+    unfold ps
+    simpa using (summable_nat_add_iff (f := fun n : ℕ => 1/(n:ℝ)^p) 1).trans Real.summable_one_div_nat_rpow
   refine ⟨h,fun q => theorem_3_3_17_2 (s := harm) ?_ p133_l119.2⟩
   apply Eventually.of_forall
   intro n; unfold harm ps
@@ -106,11 +106,11 @@ theorem p134_l29 (n : ℕ) :
   apply one_div_lt_one_div_of_lt (by positivity); nlinarith [Nat.cast_nonneg (α := ℝ) n]
 theorem p131_l117 : Conv (ps 3) := (proposition_3_3_18 3).1.mpr (by norm_num)
 theorem p134_l59 (p : ℝ) (q : 1 < p) (j : ℕ) :
-    (∑ i ∈ Ico (2^j) (2^(j+1)), 1/(i:ℝ)^p) ≤
+    (∑ i ∈ Ico ((2:ℕ)^j) (2^(j+1)), 1/(i:ℝ)^p) ≤
       (1/(2:ℝ)^(p-1))^j := by
   have v : (0:ℝ) < 2^j := by positivity
   calc
-    _ ≤ ∑ _i ∈ Ico (2^j) (2^(j+1)), 1/((2:ℝ)^j)^p := by
+    _ ≤ ∑ _i ∈ Ico ((2:ℕ)^j) (2^(j+1)), 1/((2:ℝ)^j)^p := by
       apply sum_le_sum; intro i t
       apply one_div_le_one_div_of_le (by positivity)
       exact rpow_le_rpow v.le (by exact_mod_cast (mem_Ico.mp t).1) (by linarith)
@@ -151,7 +151,7 @@ theorem p135_l25 {a : ℝ} (p : 0 < a) (b : ℝ) :
   have k : Lim (fun i => a+b*harm i) a := by simpa using (p133_l119.1.const_mul b).const_add a
   have w := k.eventually (lt_mem_nhds p)
   have eq (i : ℕ) : a*((i:ℝ)+1)+b = (a+b*harm i)*(i+1) := by
-    unfold harm; field_simp; ring
+    unfold harm; field_simp <;> ring
   have u : ∀ᶠ i in atTop, 0 ≤ s i := w.mono fun i l => by
     unfold s; rw [eq]; positivity
   apply escapeOfPositive u

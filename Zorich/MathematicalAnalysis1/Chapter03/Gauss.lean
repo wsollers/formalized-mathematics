@@ -21,7 +21,7 @@ theorem exercise_3_2_10_a (d : ∀ n, b (n+1) ≠ 0)
   refine ⟨b 1/x,div_ne_zero (d 0) h,(tendsto_add_atTop_iff_nat 1).mp ?_⟩
   apply ((tendsto_const_nhds (x := b 1)).div t h).congr
   intro n
-  rw [u]; have := d n; have z : b 1 ≠ 0 := d 0; field_simp
+  rw [Pi.div_apply,u]; have := d n; have z : b 1 ≠ 0 := d 0; field_simp
 
 -- 169:16-23 counterexample CrossedGaussIndices | If the denominator is alpha rather than a, use geometric errors with p zero.
 theorem exercise_3_2_10_b_obstruction :
@@ -56,14 +56,16 @@ lemma binomError (p : ℝ) :
       (rpow_pos_of_pos (rank_pos n) (2:ℝ))).le).mp ((corollary_3_1_p 2).mpr (by norm_num))
     simpa [Real.rpow_two,div_pow] using s
   apply summable_of_isBigO_nat' k
-  simpa [binomDen,Function.comp_def,Finset.sum_range_succ,falling,mul_one_div] using t
+  simpa [binomDen,Function.comp_def,Finset.sum_range_succ,falling,div_eq_mul_inv] using t
 
 lemma ratioErrorSum (s : Summable a) (p : ℝ) : Summable (ratioError p a) := by
   have d : Tendsto (binomDen p) atTop (𝓝 1) := by
-    simpa [binomDen] using (example_3_1_1.1.const_add 1).rpow_const
+    change Tendsto (fun n => (1+1/rank n)^p) atTop (𝓝 1)
+    simpa using (example_3_1_1.1.const_add 1).rpow_const
       (p := p) (Or.inl (by norm_num))
   refine summable_of_isBigO_nat' (s.sub (binomError p)) ?_
-  simpa [ratioError,div_eq_mul_inv] using
+  change (fun n => (a n-(binomDen p n-(1+p/rank n)))/binomDen p n) =O[atTop] _
+  simpa [div_eq_mul_inv] using
     (isBigO_refl (fun n => a n-(binomDen p n-(1+p/rank n))) atTop).mul
       ((d.inv₀ one_ne_zero).isBigO_one ℝ)
 
@@ -88,7 +90,7 @@ theorem exercise_3_2_10_b_corrected (d : ∀ n, b (n+1) ≠ 0)
   refine ⟨c,h,isEquivalent_of_tendsto_one ?_⟩
   have w := t.div_const c
   rw [div_self h] at w
-  exact w.congr fun n => by rw [Pi.div_apply,g,div_div_eq_mul_div]
+  exact w.congr fun n => by simp only [Pi.div_apply,g,div_div_eq_mul_div]
 
 lemma eventuallySigned (h : conv b)
     (s : (∀ᶠ n in atTop, 0 ≤ b n) ∨ (∀ᶠ n in atTop, b n ≤ 0)) : Summable b := by
@@ -110,7 +112,7 @@ theorem exercise_3_2_10_c (d : ∀ n, b (n+1) ≠ 0)
   · intro w
     apply absSeries.mpr
     apply h.summable_iff_nat.mpr
-    simpa [mul_one_div] using (j.mpr w).mul_left c
+    simpa [div_eq_mul_inv] using (j.mpr w).mul_left c
   intro u v
   have l : Summable b := by
     apply eventuallySigned v

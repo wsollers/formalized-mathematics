@@ -142,7 +142,7 @@ theorem p162_l25 (i : OrdConnected A) (m : MonotoneOn f A) (h : IsLeast A a) (r 
   have n : ¬ before A a := fun ⟨_,hx,t⟩ => (h.2 hx).not_gt t
   have L := lowLimit m h.1
   simp only [low,if_neg n] at L
-  exact ⟨by simp [theorem_5_6_3 i m h.1,jump,p162_l33,n,r,sub_eq_zero,eq_comm],
+  exact ⟨by simp [theorem_5_6_3 i m h.1,jump,p162_l33,n,r,sub_eq_zero] <;> grind,
     matching.trans (and_iff_right L)⟩
 theorem p162_l30 (i : OrdConnected A) (m : MonotoneOn f A) (h : IsGreatest A b) (l : before A b) :
     (ContinuousWithinAt f A b ↔ f b = sSup (Lvals f A b)) ∧

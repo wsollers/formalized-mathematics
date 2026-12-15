@@ -28,7 +28,7 @@ theorem exercise_4_2_7 (I : Set ℝ) :
     (fun u v _ _ => compactUC Real.continuous_sinc u v) exercise_4_2_7_hint
   have k : UC Real.sinc (Iic 0) := by
     simpa only [Real.sinc_neg] using reflectUC (T := Iic 0) h
-      (fun _ i => neg_nonneg.mpr i)
+      (fun x i => (show 0 ≤ -x from neg_nonneg.mpr i))
   obtain ⟨F,⟨u,v,w⟩,_⟩ := exercise_4_2_9 k h rfl
   have z : UC Real.sinc univ := replaceUC u (fun x _ =>
     (le_total x 0).elim (fun i => v i) (fun i => w i))
@@ -69,13 +69,13 @@ theorem p171_l43 (b : ℝ) :
     UC (fun x => Real.sin x/x) (Ioc 0 b) ∧ UC (fun x => x*Real.sin (1/x)) (Ioc 0 b) := by
   have s : Ioc (0:ℝ) b ⊆ Icc 0 b \ {0} := fun _ i => ⟨⟨i.1.le,i.2⟩,i.1.ne'⟩
   exact ⟨restrictUC (exercise_4_2_7 _).1 s,
-    by simpa [wave] using restrictUC (exercise_4_2_8_corrected one_pos 0 b).1 s⟩
+    by simpa [show wave 1 = (fun x : ℝ => x*Real.sin (1/x)) by funext x; simp [wave]] using restrictUC (exercise_4_2_8_corrected one_pos 0 b).1 s⟩
 
 theorem p173_l39 {x : ℝ} (p : 0 < x) : x^2-1/6 ≤ wave 3 x ∧ wave 3 x ≤ x^2 := by
   have t := mul_le_mul_of_nonneg_left (Real.sin_ge_sub_cube (one_div_pos.mpr p).le)
     (pow_nonneg p.le 3)
   have u := mul_le_mul_of_nonneg_left (Real.sin_le (one_div_pos.mpr p).le) (pow_nonneg p.le 3)
-  rw [show x^3*(1/x-(1/x)^3/6) = x^2-1/6 by field_simp; ring] at t
+  rw [show x^3*(1/x-(1/x)^3/6) = x^2-1/6 by field_simp <;> ring] at t
   rw [show x^3*(1/x) = x^2 by field_simp] at u
   have e : x^(3:ℝ) = x^(3:ℕ) := by simpa using Real.rpow_natCast x 3
   simpa only [wave,e] using And.intro t u

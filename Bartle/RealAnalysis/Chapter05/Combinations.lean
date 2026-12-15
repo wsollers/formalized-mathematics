@@ -75,7 +75,8 @@ theorem example_5_2_3_e :
     continuousOn_const.div continuous_sin.continuousOn (fun _ h => h),fun x => ?_⟩
   · simp_rw [show tan = fun x => sin x/cos x from funext tan_eq_sin_div_cos]
     exact continuous_sin.continuousOn.div continuous_cos.continuousOn fun _ h => h
-  · simp [ne_eq,sin_eq_zero_iff,eq_comm]
+  · rw [ne_eq, sin_eq_zero_iff, not_exists]
+    exact forall_congr' fun _ => ne_comm
 
 theorem theorem_5_2_4_a (_ : c ∈ A) (p : ContinuousWithinAt f A c) :
     ContinuousWithinAt (fun x => |f x|) A c := p.abs
@@ -86,7 +87,7 @@ theorem theorem_5_2_5_b (_ : ∀ x ∈ A, 0 ≤ f x) (p : ContinuousOn f A) :
     ContinuousOn (fun x => √(f x)) A := p.sqrt
 
 theorem theorem_5_2_6 (s : MapsTo f A B) (_ : c ∈ A) (p : ContinuousWithinAt f A c)
-    (q : ContinuousWithinAt g B (f c)) : ContinuousWithinAt (g ∘ f) A c := q.comp c p s
+    (q : ContinuousWithinAt g B (f c)) : ContinuousWithinAt (g ∘ f) A c := q.comp p s
 theorem figure_5_2_1 (s : MapsTo f A B) (hc : c ∈ A) (p : ContinuousWithinAt f A c)
     (q : ContinuousWithinAt g B (f c)) {ε : ℝ} (he : 0 < ε) :
     ∃ d > 0, ∃ r > 0, MapsTo f (A ∩ Metric.ball c r) (B ∩ Metric.ball (f c) d) ∧
@@ -96,7 +97,7 @@ theorem figure_5_2_1 (s : MapsTo f A B) (hc : c ∈ A) (p : ContinuousWithinAt f
   exact ⟨d,hd,r,hr,fun x hx => ⟨s hx.1,R hx⟩,D⟩
 theorem theorem_5_2_7 (p : ContinuousOn f A) (q : ContinuousOn g B) (s : MapsTo f A B) :
     ContinuousOn (g ∘ f) A := q.comp p s
-theorem example_5_2_8_a (p : ContinuousOn f A) : (∀ x y : ℝ, ||x|-|y|| ≤ |x-y|) ∧
+theorem example_5_2_8_a (p : ContinuousOn f A) : (∀ x y : ℝ, abs (|x| - |y|) ≤ |x-y|) ∧
     ContinuousOn (abs ∘ f) A := ⟨hint_5_1_10,theorem_5_2_7 p
       (continuous_iff_continuousAt.mpr exercise_5_1_10).continuousOn (mapsTo_univ _ _)⟩
 theorem example_5_2_8_b (p : ContinuousOn f A) (s : ∀ x ∈ A, 0 ≤ f x) :

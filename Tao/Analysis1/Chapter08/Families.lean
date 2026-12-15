@@ -82,7 +82,7 @@ theorem exercise_8_2_1 [Countable X] (f : X → ℝ) :
     (Finite X ∨ ListAbsolute f) ↔ FamilyAbsolute f := by
   rw [FamilySummability]
   rcases finite_or_infinite X with h | h
-  · exact ⟨fun _ => summable_of_finite _,fun _ => .inl h⟩
+  · exact ⟨fun _ => Summable.of_finite,fun _ => .inl h⟩
   · rw [or_iff_right (not_finite_iff_infinite.mpr h),ListedSummability
       ((CountableInfiniteBridge _).mpr ⟨inferInstance,h⟩)]
 abbrev CountableMassCriterionProof := @exercise_8_2_1
@@ -104,7 +104,9 @@ theorem exercise_8_2_2_hint (h : FamilyAbsolute f) (n : ℕ) (hn : 0 < n) :
     (show (0:ℝ) < 1/n by positivity)
   have fin : (largeTerms f n).Finite := by
     have k : ({x | |f x| ≤ 1/(n:ℝ)}ᶜ : Set X).Finite := u
-    exact k.subset fun x hx => not_le.mpr hx
+    apply k.subset
+    intro x hx
+    exact not_le.mpr (show 1/(n:ℝ) < |f x| from hx)
   refine ⟨fin,?_⟩
   rw [Set.ncard_eq_toFinset_card _ fin,← div_le_iff₀ np]
   calc

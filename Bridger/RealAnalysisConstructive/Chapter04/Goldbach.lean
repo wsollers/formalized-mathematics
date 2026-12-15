@@ -17,7 +17,7 @@ def p181_l03 (n : ℕ) (r : ℚ) : ℚ :=
 noncomputable section
 abbrev G₄ := val p180_l30
 theorem p180_l41 : goldbach ↔ G₄ = 0 := by
-  simpa only [realEq,valZero] using exercise_goldbach_2 p180_l06
+  simpa only [G₄,p180_l30,realEq,valZero] using exercise_goldbach_2 p180_l06
 
 def polygon (g x : ℝ) := g - (g+1)*max (1-3*x) 0 + (1-g)*max (3*x-2) 0
 def p180_l50 := polygon G₄
@@ -152,8 +152,8 @@ theorem p181_l12 {m : ℕ} (h : alarm m = true) : OuterZero := by
         · exact .inl ⟨by rw [stepGold,z,d]; ring,fun _ => d⟩
         · right
           rcases firstDigit p180_l06 z d with ⟨_,p⟩|⟨_,p⟩
-          · left; simpa only [realLt,valZero] using p
-          · right; simpa only [realLt,valZero] using p
+          · left; simpa only [G₄,p180_l30,realLt,valZero] using p
+          · right; simpa only [G₄,p180_l30,realLt,valZero] using p
       · exact .inr t
   obtain ⟨_,_,u,⟨n,rfl⟩,v⟩ := (p084_l15 m).mp h
   rcases scan n with t|p|p
@@ -185,8 +185,8 @@ theorem p181_l15 {x : ℝ} (i : x ∈ Icc (0:ℝ) 1) (h : p180_l50 x = 0) :
 
 theorem appendix_4_iii_1 :
     HasSum (fun i : ℕ => (p180_l09 (i+1):ℝ) / 2^(i+1)) G₄ := by
-  simpa only [p180_l09,dyad,Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_one,
-    Rat.cast_ofNat,one_div,inv_pow,div_eq_mul_inv] using p085_l04 p180_l06
+  simpa only [G₄,p180_l30,p180_l09,dyad,one_mul,Rat.cast_inv,Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_one,
+    Nat.cast_pow,Nat.cast_ofNat,Rat.cast_ofNat,one_div,inv_pow,div_eq_mul_inv] using p085_l04 p180_l06
 
 lemma parameterError {x : ℝ} (i : x ∈ Icc (0:ℝ) 1) (u v : ℝ) :
     |polygon u x-polygon v x| ≤ |u-v| := by

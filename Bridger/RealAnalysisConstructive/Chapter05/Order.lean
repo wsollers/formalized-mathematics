@@ -117,7 +117,7 @@ theorem proposition_5_2_9_counterexample :
     ContinuousOn (fun _ : ℝ => (1:ℝ)) (uIcc 0 1) ∧
     ContinuousOn (fun _ : ℝ => (2:ℝ)) (uIcc 0 1) ∧
     Noncrossing (fun _ => 1) (fun _ => 2) (uIcc 0 1) ∧
-    (∀ x ∈ uIcc 0 1, twoValues x ∈ uIcc (1:ℝ) 2) ∧ ¬ Fine (IntegralFamily twoValues 0 1) := by
+    (∀ x ∈ Set.uIcc (0:ℝ) 1, twoValues x ∈ uIcc (1:ℝ) 2) ∧ ¬ Fine (IntegralFamily twoValues 0 1) := by
   refine ⟨continuousOn_const,continuousOn_const,.inr (by intro x i; norm_num),?_,?_⟩
   · intro x _
     unfold twoValues; split <;> simp
@@ -146,7 +146,7 @@ theorem proposition_5_2_9_corrected (u : ContinuousOn g (uIcc a b))
   · rw [uIcc_of_ge o] at u v w t r
     have j := sandwichOrdered o u v w t r
     rw [areaFlip f b a,areaFlip g b a,areaFlip h b a]
-    simp only [mem_uIcc] at j ⊢
+    simp only [Set.mem_uIcc] at j ⊢
     rcases j with ⟨l,k⟩|⟨l,k⟩
     · exact .inr ⟨neg_le_neg k,neg_le_neg l⟩
     · exact .inl ⟨neg_le_neg k,neg_le_neg l⟩

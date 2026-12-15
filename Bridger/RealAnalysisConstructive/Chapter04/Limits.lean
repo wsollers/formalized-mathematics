@@ -68,7 +68,9 @@ theorem p166_l05 (u : x ≠ 2) : holed x = x+2 := by
 theorem example_4_2_4_counterexample : holed (2+1/1) ≠ 4+4/1 := by norm_num [holed]
 theorem example_4_2_4_corrected (k : ℕ) (p : 0 < k) :
     holed (2+1/(k:ℝ)) = 4+1/k := by
-  rw [p166_l05 (by have : (0:ℝ) < 1/k := by positivity; linarith)]; ring
+  have hk : (0:ℝ) < 1/k := by positivity
+  rw [p166_l05 (by linarith)]
+  ring
 theorem p165_l42 : Lim (fun n => 2+1/((n:ℝ)+1)) 2 ∧
     Lim (fun n => holed (2+1/((n:ℝ)+1))) 4 ∧ At holed 2 4 := by
   have h := tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)

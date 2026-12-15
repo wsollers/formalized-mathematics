@@ -50,7 +50,8 @@ theorem corollary_5_3_23_2_counterexample :
 abbrev MissingLeftRegularity := @corollary_5_3_23_2_counterexample
 
 lemma normEscape : Tendsto (fun x : ℝ => |x|) (cocompact ℝ) atTop := by
-  simpa [Real.norm_eq_abs] using (tendsto_norm_cocompact_atTop (E := ℝ))
+  change Tendsto (norm : ℝ → ℝ) _ _
+  exact (tendsto_norm_cocompact_atTop (E := ℝ))
 
 lemma vanishesUniform (c : Continuous f) (h : Tendsto f (cocompact ℝ) (𝓝 0)) : UC f univ :=
   p156_l04.mpr (uniformContinuousOn_univ.mpr (c.uniformContinuous_of_tendsto_cocompact h))
@@ -85,8 +86,9 @@ lemma atBothEnds (c : Continuous f)
 theorem example_5_3_21_counterexample :
     1+(-1:ℝ)^3 = 0 ∧ (-1:ℝ) ≠ 0 ∧ ∀ x : ℝ, x < -1 → 1/x^2 < x/(1+x^3) := by
   refine ⟨by norm_num,by norm_num,fun x i => ?_⟩
-  have n : 1+x^3 < 0 := by nlinarith [mul_neg_of_neg_of_pos (show x+1 < 0 by linarith)
-    (show 0 < x^2-x+1 by nlinarith [sq_nonneg x])]
+  have n : 1+x^3 < 0 := by
+    have w : 0 < x^2-x+1 := by nlinarith [sq_nonneg x]
+    nlinarith [mul_neg_of_neg_of_pos (show x+1 < 0 by linarith) w]
   rw [lt_div_iff_of_neg n,div_mul_eq_mul_div,lt_div_iff₀ (sq_pos_of_ne_zero (by linarith : x ≠ 0))]
   linarith
 abbrev CubicPoleAndWrongTail := @example_5_3_21_counterexample
@@ -106,7 +108,7 @@ theorem p197_l48 : ¬ LocalUC (fun x => x/(1+x^3)) univ := by
     change x < -1 at j
     have r : 1+x^3 < 0 := by
       nlinarith [mul_neg_of_neg_of_pos (show x+1 < 0 by linarith)
-        (show 0 < x^2-x+1 by nlinarith [sq_nonneg x])]
+          (show 0 < x^2-x+1 by nlinarith [sq_nonneg x])]
     exact (mul_div_cancel₀ _ r.ne).symm
   have v := tendsto_nhds_unique t e
   norm_num [g] at v
@@ -117,6 +119,7 @@ theorem example_5_3_21_corrected :
   apply atBothEnds (Continuous.div continuous_id (by fun_prop) (fun x => by positivity))
   filter_upwards [eventually_gt_atTop 0] with r p
   intro x i
+  change |x/(1+|x|^3)| ≤ 1/r^2
   rw [abs_div,abs_of_pos (by positivity : 0 < 1+|x|^3),i,div_le_div_iff₀
     (by positivity) (by positivity)]
   linarith
@@ -169,21 +172,21 @@ theorem exercise_5_3_15_counterexample : ∃ α : ℝ, |α| = 1/2 ∧
     ¬ ∃ y : ℝ, y^2 = -1 := ⟨1/2,by norm_num,by rintro ⟨y,r⟩; nlinarith [sq_nonneg y]⟩
 abbrev NegativeBaseObstruction := @exercise_5_3_15_counterexample
 
-theorem exercise_5_3_15_corrected (α : ℝ) : AbsolutelyIntegrable (fun x => |x|^|α|*exp (-|x|)) := by
-  have c : Continuous (fun x : ℝ => |x|^|α|*exp (-|x|)) :=
+theorem exercise_5_3_15_corrected (α : ℝ) : AbsolutelyIntegrable (fun x => |x|^|α| * exp (-|x|)) := by
+  have c : Continuous (fun x : ℝ => |x|^|α| * exp (-|x|)) :=
     (continuous_id.abs.rpow_const (fun _ => .inr (abs_nonneg α))).mul (by fun_prop)
   refine (atBothEnds c ?_).2
   filter_upwards [eventually_gt_atTop 0,p197_l50 (|α|+2)] with r p t
   rintro x rfl
   have h := t.trans_le (exp_le_exp.mpr (show |x|/2 ≤ |x| by linarith))
   rw [rpow_add p,rpow_two] at h
-  rw [abs_of_nonneg (by positivity : 0 ≤ |x|^|α|*exp (-|x|)),exp_neg,← div_eq_mul_inv,
+  rw [abs_of_nonneg (by positivity : 0 ≤ |x|^|α| * exp (-|x|)),exp_neg,← div_eq_mul_inv,
     div_le_div_iff₀ (exp_pos _) (by positivity),one_mul]
   exact h.le
 abbrev AbsolutePowerDecay := @exercise_5_3_15_corrected
 
-theorem exercise_5_3_15_real (α : ℝ) : AbsolutelyIntegrable (fun x => x^|α|*exp (-|x|)) := by
-  have c : Continuous (fun x : ℝ => x^|α|*exp (-|x|)) :=
+theorem exercise_5_3_15_real (α : ℝ) : AbsolutelyIntegrable (fun x => x^|α| * exp (-|x|)) := by
+  have c : Continuous (fun x : ℝ => x^|α| * exp (-|x|)) :=
     (continuous_id.rpow_const (fun _ => .inr (abs_nonneg α))).mul (by fun_prop)
   refine (atBothEnds c ?_).2
   filter_upwards [eventually_gt_atTop 0,p197_l50 (|α|+2)] with r p t

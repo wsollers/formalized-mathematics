@@ -56,6 +56,7 @@ theorem p188_l61 (s : ℤ) (p : 0 < a) (o : a < b) (n : ℕ) :
   unfold fermat RiemannSum definition_5_1_8 weighted
   apply sum_congr rfl
   intro i _
+  dsimp only
   rw [right,stepSize,geoStep,mul_zpow]
   unfold geo
   have t : (ratio a b n^i)^s = (ratio a b n^s)^i := by
@@ -80,7 +81,7 @@ theorem exercise_5_1_6_b (p : 0 < a) (o : a < b) (q : 0 < n) (s : ℤ) :
     have w : β-1 ≠ 0 := sub_ne_zero.mpr r.ne'
     rw [show x (i+1) = x i*β from geoStep _ _ _ _,mul_zpow,mul_zpow,slopeAtOne,
       zpow_add₀ h,zpow_add₀ k,zpow_one,zpow_one]
-    field_simp; ring
+    field_simp <;> ring
   change (∑ i ∈ range n, x (i+1)^s*(x (i+1)-x i))*slopeAtOne s β = _
   rw [sum_mul]
   simp_rw [t]
@@ -103,7 +104,7 @@ theorem exercise_5_1_6_c (p : 0 < a) (o : a < b) (s : ℤ) (h : s ≠ -1) :
       (hasDerivAt_iff_tendsto_slope.mp (hasDerivAt_zpow (s+1) (1:ℝ) (.inl one_ne_zero))).comp v
   have z : (s:ℝ)+1 ≠ 0 := by exact_mod_cast (by omega : s+1 ≠ 0)
   have u : Tendsto (fun n => ratio a b n^s) atTop (𝓝 1) := by
-    simpa using ((hasDerivAt_zpow s (1:ℝ) (.inl one_ne_zero)).continuousAt.tendsto.comp t)
+    simpa [Function.comp_def] using ((hasDerivAt_zpow s (1:ℝ) (.inl one_ne_zero)).continuousAt.tendsto.comp t)
   have w := (u.const_mul (b^(s+1)-a^(s+1))).div r z
   rw [mul_one] at w
   refine w.congr' ?_

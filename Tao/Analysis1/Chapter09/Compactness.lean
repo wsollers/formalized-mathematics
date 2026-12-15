@@ -66,7 +66,7 @@ theorem example_9_1_19 :
     ext x
     simp [X]
     grind
-  have e : X \ {2} = X := by ext x; simp [X]; grind
+  have e : X \ {2} = X := by ext x; simp [X]
   have i : IsolatedMember X 3 := by
     refine ⟨by simp [X],1,one_pos,?_⟩
     rw [d]
@@ -246,7 +246,7 @@ abbrev CompactSelection := exercise_9_1_13_hint_forward
 -- 234:32-35 Without a bound, choose a sequence escaping every integer threshold.
 theorem exercise_9_1_13_hint_reverse (X : Set ℝ) (h : ¬Confined X) :
     ∃ a : Stream, ∀ i, a i ∈ X ∧ (i:ℝ) < |a i| := by
-  apply Classical.axiomOfChoice
+  apply Classical.axiomOfChoice (r := fun (i : ℕ) (x : ℝ) => x ∈ X ∧ (i:ℝ) < |x|)
   intro i
   by_contra! k
   exact h ⟨(i:ℝ)+1,by positivity,fun x m => abs_le.mp (by linarith [k x m])⟩
@@ -291,7 +291,7 @@ abbrev EmptySupremumObstruction := exercise_9_1_15_counterexample
 
 -- 234:37-40 With nonemptiness, the real supremum touches both sides.
 theorem exercise_9_1_15_corrected (E : Set ℝ) (p : E.Nonempty) (h : Confined E) :
-    Chapter05.ExtendedSup E = (sSup E : EReal) ∧ AdherentTo E (sSup E) ∧
+    Chapter05.ExtendedSup E = ((sSup E : ℝ) : EReal) ∧ AdherentTo E (sSup E) ∧
       AdherentTo (univ \ E) (sSup E) := by
   obtain ⟨M,_,b⟩ := h
   have u : BddAbove E := ⟨M,fun _ m => (b m).2⟩

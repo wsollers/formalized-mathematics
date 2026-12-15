@@ -83,8 +83,8 @@ theorem exercise_4_3_5_b : splitPole {1}ᶜ 1 (fun x => x/(x-1)) := by
   · have t := inputLim (Iio 1) 1
     have u : Tendsto (fun x => x-1) (approach (Iio 1) 1) (𝓝[<] 0) := by
       refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using t.sub_const 1,?_⟩
-      exact (inputs _ _).mono fun _ hx => sub_neg.mpr hx.1
-    simpa only [Function.comp_def,one_div,div_eq_mul_inv] using
+      exact (inputs (Iio 1) 1).mono fun x hx => mem_Iio.mpr (sub_neg.mpr (mem_Iio.mp hx.1))
+    simpa only [Function.comp_def,one_div,div_eq_mul_inv,one_mul] using
       t.pos_mul_atBot zero_lt_one (example_4_3_9_a.2.comp u)
 
 theorem hint_4_3_5_c (hx : 0 < x) : 2/√x < (x+2)/√x :=
@@ -126,6 +126,7 @@ theorem exercise_4_3_5_e : Tendsto radicalQuotient (approach (Ioo (-1) 0) 0) atB
   have l : Tendsto (fun x => x) (approach (Ioo (-1) 0) 0) (𝓝[<] 0) :=
     tendsto_nhdsWithin_iff.mpr ⟨t,(inputs _ _).mono fun _ h => h.1.2⟩
   have u : Tendsto radicalQuotient (approach (Ioo (-1) 0) 0) atBot := by
+    change Tendsto (fun x : ℝ => √(x+1)/x) _ _
     simpa only [radicalQuotient,Function.comp_def,div_eq_mul_inv,one_mul] using
       p.pos_mul_atBot zero_lt_one (example_4_3_9_a.2.comp l)
   refine ⟨u,oppositeInfinities (rightAccum (le_refl (0:ℝ)))
@@ -141,7 +142,7 @@ theorem exercise_4_3_5_f : Tendsto radicalQuotient atTop (𝓝 0) := by
   apply t.congr'
   filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
   change √(1/x+1/x^2) = √(x+1)/x
-  rw [show 1/x+1/x^2 = (x+1)/x^2 by field_simp; ring,
+  rw [show 1/x+1/x^2 = (x+1)/x^2 by field_simp,
     sqrt_div (by positivity),sqrt_sq hx.le]
 
 theorem exercise_4_3_5_g : Tendsto (fun x : ℝ => (√x-5)/(√x+3)) atTop (𝓝 1) := by
@@ -162,7 +163,8 @@ theorem exercise_4_3_5_h : Tendsto (fun x : ℝ => (√x-x)/(√x+x)) atTop (�
     calc
       _ = 1/√x*(√x*√x) := by rw [← sq,sq_sqrt hx.le]
       _ = √x := by rw [← mul_assoc,div_mul_cancel₀ _ (sqrt_pos.mpr hx).ne',one_mul]
-  rw [← mul_div_mul_right _ _ hx.ne',sub_mul,add_mul,e,one_mul]
+  change (1/√x-1)/(1/√x+1) = _
+  rw [← mul_div_mul_right (1/√x-1) (1/√x+1) hx.ne',sub_mul,add_mul,e,one_mul]
 
 abbrev PositiveReciprocalCriterion := @exercise_4_3_4
 abbrev InverseHalfThreshold := @hint_4_3_3

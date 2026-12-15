@@ -23,7 +23,7 @@ theorem chainLt (p : Chain a b P) : a < b := by
   | join _ _ l r => exact l.trans r
 theorem panelIn (p : Chain a b P) : ∀ I ∈ P, I.l < I.r ∧ I.tag ∈ I.span ∧ I.span ⊆ Icc a b := by
   induction p with
-  | single h e => simp [Panel.span,h,e]
+  | single h e => simp [Panel.span,h,e,e.1,e.2]
   | join p q l r =>
     intro I hi
     rcases List.mem_append.mp hi with s|s
@@ -63,7 +63,7 @@ theorem p157_l35 (p : Chain a b P) (h : c < b) : p157_l33 a b c P ↔ ∃ I ∈ 
     · have w := panelIn p I t
       have k : c ≤ u := e ▸ (w.2.2 (right_mem_Icc.mpr w.1.le)).2
       rcases k.eq_or_lt with k|k
-      · subst c; exact ⟨P,Q,p,q,rfl⟩
+      · rw [k]; exact ⟨P,Q,p,q,rfl⟩
       obtain ⟨L,R,v,w,E⟩ := l k ⟨I,t,e⟩
       exact ⟨L,R ++ Q,v,.join w q,by rw [E,List.append_assoc]⟩
     obtain ⟨L,R,v,w,E⟩ := r h ⟨I,t,e⟩
@@ -128,17 +128,17 @@ theorem example_5_5_4_c :
   · by_contra e
     have l := (s I hi hx).1
     simp only [ramp,if_neg e] at l
-    linarith [lt_of_le_of_ne (tagIn p hi).1 e.symm]
+    linarith [lt_of_le_of_ne (tagIn p hi).1 (Ne.symm e)]
 abbrev tent (t : ℝ) := if t = 0 ∨ t = 1 then 1/10 else if t ≤ 1/2 then t/2 else (1-t)/2
 theorem exercise_5_5_4_a (h : t ∈ Ioc (0:ℝ) (1/2)) :
     window tent t = Icc (t/2) (3*t/2) ∧ window tent t ⊆ Ioc 0 (3/4) := by
-  have e : tent t = t/2 := by simp [tent,h.1.ne',show t ≠ 1 by linarith [h.2],h.2]
+  have e : tent t = t/2 := by unfold tent; rw [if_neg (not_or.mpr ⟨h.1.ne',by linarith [h.2]⟩),if_pos h.2]
   simp only [window,p157_l58,e]
   refine ⟨by congr 1 <;> ring,fun x hx => ?_⟩
   constructor <;> linarith [h.1,h.2,hx.1,hx.2]
 theorem exercise_5_5_4_b (h : t ∈ Ioo (1/2:ℝ) 1) :
     window tent t = Icc (-1/2+3*t/2) (1/2+t/2) ∧ window tent t ⊆ Ioo (1/4) 1 := by
-  have e : tent t = (1-t)/2 := by simp [tent,h.2.ne,show t ≠ 0 by linarith [h.1],not_le.mpr h.1]
+  have e : tent t = (1-t)/2 := by unfold tent; rw [if_neg (not_or.mpr ⟨by linarith [h.1],h.2.ne⟩),if_neg (not_le.mpr h.1)]
   simp only [window,p157_l58,e]
   refine ⟨by congr 1 <;> ring,fun x hx => ?_⟩
   constructor <;> linarith [h.1,h.2,hx.1,hx.2]

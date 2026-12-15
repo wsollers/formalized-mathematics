@@ -12,18 +12,19 @@ abbrev stepFloor := p136_l29
 
 theorem p136_l30 (x : ℝ) : IsGreatest {z : ℤ | (z:ℝ) ≤ x} ⌊x⌋ ∧
     ⌊(8.3:ℝ)⌋ = 8 ∧ ⌊π⌋ = 3 ∧ ⌊-π⌋ = -4 := by
-  refine ⟨⟨Int.floor_le _,fun _ hz => Int.le_floor.mpr hz⟩,?_,?_,?_⟩ <;>
+  refine ⟨⟨Int.floor_le x,fun _ hz => Int.le_floor.mpr hz⟩,?_,?_,?_⟩ <;>
     rw [Int.floor_eq_iff] <;> norm_num <;> constructor <;> linarith [pi_gt_three,pi_lt_four]
 
 theorem exercise_5_1_4_a (c : ℝ) : ContinuousAt stepFloor c ↔ c ≠ stepFloor c := by
   constructor
   · intro h e
-    have H : ContinuousAt stepFloor (⌊c⌋:ℝ) := e ▸ h
+    have H : ContinuousAt stepFloor (⌊c⌋:ℝ) := (congrArg (ContinuousAt stepFloor) e).mp h
     have t := tendsto_nhds_unique (H.tendsto.mono_left nhdsWithin_le_nhds)
-      (Int.tendsto_floor_left' (α := ℝ) ⌊c⌋)
+      (tendsto_floor_left' (α := ℝ) ⌊c⌋)
     simp [stepFloor,p136_l29] at t
+    linarith
   · intro h
-    exact (Int.continuousOn_floor ⌊c⌋).continuousAt
+    exact (continuousOn_floor ⌊c⌋).continuousAt
       (Ico_mem_nhds ((Int.floor_le c).lt_of_ne h.symm) (Int.lt_floor_add_one _))
 
 theorem exercise_5_1_4_b (c : ℝ) : ContinuousAt (fun x => x*stepFloor x) c ↔
@@ -88,17 +89,17 @@ theorem exercise_5_1_4_c (c : ℝ) : ContinuousAt (stepFloor ∘ sin) c ↔
         simp [stepFloor,p136_l29,e]
       exact tendsto_nhds_of_eventually_eq (h.mono fun _ hx => hx.trans h.self_of_nhds.symm)
     · have e : ⌊sin c⌋ = 0 := Int.floor_eq_iff.mpr (by norm_num; exact ⟨r.le,(sin_le_one _).lt_of_ne o⟩)
-      exact ((exercise_5_1_4_a _).mpr (by simp [stepFloor,p136_l29,e,z])).comp c continuous_sin.continuousAt
+      exact ((exercise_5_1_4_a _).mpr (by simp [stepFloor,p136_l29,e,z])).comp continuous_sin.continuousAt
 
 theorem exercise_5_1_4_d (c : ℝ) (hc : c ≠ 0) :
     ContinuousWithinAt (fun x => stepFloor (1/x)) {0}ᶜ c ↔ 1/c ≠ stepFloor (1/c) := by
   rw [← exercise_5_1_4_a]
   have H (z : ℝ) (hz : z ≠ 0) : ContinuousAt (fun x => 1/x) z := continuousAt_const.div continuousAt_id hz
-  refine ⟨fun t => ?_,fun t => (t.comp c (H _ hc)).continuousWithinAt⟩
+  refine ⟨fun t => ?_,fun t => (t.comp (H _ hc)).continuousWithinAt⟩
   have k := t.continuousAt (isClosed_singleton.isOpen_compl.mem_nhds hc)
   have u := k
   rw [← one_div_one_div c] at u
-  simpa [Function.comp_def] using u.comp (1/c) (H _ (one_div_ne_zero hc))
+  simpa [Function.comp_def] using u.comp (H _ (one_div_ne_zero hc))
 
 abbrev GreatestInteger := @p136_l29
 abbrev FloorSamples := @p136_l30

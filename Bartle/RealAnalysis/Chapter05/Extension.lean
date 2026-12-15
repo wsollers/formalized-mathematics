@@ -89,7 +89,7 @@ theorem p152_l32 (p : UniformContinuousOn f A) (i : ∀ n ≥ 1, u n ∈ A) (j :
     obtain ⟨d,hd,D⟩ := definition_5_4_1.mp p ε he
     filter_upwards [eventually_ge_atTop 1,p108_l47.mp e d hd] with n hn w
     simpa using D _ (i n hn) _ (j n hn) (by simpa using w)
-  exact ⟨t,by simpa [Pi.sub_def] using t.add h⟩
+  exact ⟨t,by simpa [Lim,Function.comp_def,Pi.sub_def] using t.add h⟩
 
 theorem p152_l27 (p : UniformContinuousOn f A) (h : a ∈ closure A) :
     ∃ L, Tendsto f (𝓝[A] a) (𝓝 L) ∧ ∀ u : SeqR, (∀ n ≥ 1, u n ∈ A) → Lim u a → Lim (f ∘ u) L := by
@@ -138,7 +138,7 @@ theorem p152_l43 (hb : 0 < b) : ¬ UniformContinuousOn waves (Ioc 0 b) ∧
     intro x hx
     by_cases e : x = 0
     · subst x; exact example_5_1_8_b.continuousWithinAt
-    · exact continuousWithinAt_id.mul (continuousWithinAt_const.div continuousWithinAt_id e).sin
+    · exact continuousWithinAt_id.mul (continuous_sin.continuousAt.comp_continuousWithinAt (continuousWithinAt_const.div continuousWithinAt_id e))
 
 theorem exercise_5_4_10 (p : UniformContinuousOn f A) (h : Bornology.IsBounded A) : Bounded f A := by
   obtain ⟨M,hm,H⟩ := (p142_l59_corrected isClosed_closure h.closure (extendClosure p)).1

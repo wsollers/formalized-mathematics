@@ -28,8 +28,8 @@ abbrev SumOnPrefixImage := @p191_l54
 def shiftPath : Equiv.Perm ℕ where
   toFun i := if i%2=0 then i+2 else i-2
   invFun i := if i=0 then 1 else if i%2=0 then i-2 else i+2
-  left_inv i := by split_ifs <;> omega
-  right_inv i := by split_ifs <;> omega
+  left_inv i := by dsimp only; split_ifs <;> first | contradiction | omega
+  right_inv i := by dsimp only; split_ifs <;> first | contradiction | omega
 
 -- 192:4-7 A permutation can send some member of every initial segment beyond that segment.
 theorem p192_l04_counterexample :
@@ -78,8 +78,8 @@ abbrev PermuteNonnegativeSeries := @proposition_7_4_1
 def example_7_4_2_swap : Equiv.Perm ℕ where
   toFun i := if i%2=0 then i+1 else i-1
   invFun i := if i%2=0 then i+1 else i-1
-  left_inv i := by split_ifs <;> omega
-  right_inv i := by split_ifs <;> omega
+  left_inv i := by dsimp only; split_ifs <;> omega
+  right_inv i := by dsimp only; split_ifs <;> omega
 abbrev SwapAdjacentPairs := example_7_4_2_swap
 
 -- 192:35-37 Remove the zero summand of the natural-index Basel identity.
@@ -87,7 +87,8 @@ theorem example_7_4_2_value : SumsTo invSquare (Real.pi^2/6) := by
   have h : SumsTo (fun n : ℕ => (1:ℝ)/(n:ℝ)^2) (Real.pi^2/6) :=
     hasSum_zeta_two.tendsto_sum_nat
   have t := (DropPrefixLimit _ 1 _).mp h
-  simpa [Prefix,definition_7_2_2_prefix,invSquare,add_comm] using t
+  unfold invSquare
+  simpa [Prefix,definition_7_2_2_prefix,add_comm] using t
 abbrev OneBasedBaselSum := example_7_4_2_value
 
 -- 192:28-37 The original and pair-swapped square reciprocals have the same specified value.

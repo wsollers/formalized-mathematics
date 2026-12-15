@@ -97,9 +97,11 @@ theorem example_8_5_6 :
     Maximal (· ∈ fiveSets) {2,3,4} ∧ Minimal (· ∈ fiveSets) {5} ∧
     Maximal (· ∈ fiveSets) {5} ∧ ¬ Minimal (· ∈ fiveSets) {2,3} ∧
     ¬ Maximal (· ∈ fiveSets) {2,3} := by
-  simp only [MinimalMember,MaximalMember,fiveSets,Set.forall_mem_insert,Set.forall_mem_singleton,
-    Set.mem_insert_iff,Set.mem_singleton_iff]
-  decide
+  simp only [definition_8_5_5_min fiveSets, definition_8_5_5_max fiveSets]
+  simp only [fiveSets,
+    Set.mem_insert_iff, Set.mem_singleton_iff, or_imp, forall_and, forall_eq]
+  repeat' apply And.intro
+  all_goals decide
 abbrev InclusionExtrema := example_8_5_6
 
 -- 220:39-41 Naturals have only a lower endpoint; integers have neither endpoint.
@@ -214,7 +216,8 @@ abbrev DivisibilityNotTotal := exercise_8_5_3
 -- 224:19-20 Every positive real has a smaller positive half.
 theorem exercise_8_5_4 : ¬ ∃ x, Minimal (· ∈ Ioi (0:ℝ)) x := by
   rintro ⟨x,h⟩
-  exact (MinimalMember _ _).mp h |>.2 _ (half_pos h.1) (half_lt_self h.1)
+  have pos : 0 < x := h.1
+  exact ((MinimalMember _ _).mp h).2 (x/2) (show 0 < x/2 from half_pos pos) (half_lt_self pos)
 abbrev NoMinimalPositiveReal := exercise_8_5_4
 
 -- 224:21-23 Tied images do not compare distinct inputs.
@@ -224,9 +227,16 @@ abbrev StrictPullback := @exercise_8_5_5_relation
 -- 224:24 Strict comparison with equality adjoined always gives a partial order.
 theorem exercise_8_5_5 [PartialOrder Y] (f : X → Y) : PosetLaws X (StrictPullback f) := by
   refine (ThreeOrderLaws _).mpr ⟨fun _ => .inr rfl,?_,?_⟩
-  · rintro x y (p|rfl) (q|rfl) <;> first | rfl | exact (p.asymm q).elim
-  · rintro x y z (p|rfl) (q|rfl) <;> first | exact .inl (p.trans q) | exact .inl p |
-      exact .inl q | exact .inr rfl
+  · intro x y p q
+    rcases p with lt | eq
+    · exact q.elim (fun rev => (lt.asymm rev).elim) Eq.symm
+    · exact eq
+  · intro x y z p q
+    rcases p with lt | rfl
+    · rcases q with gt | rfl
+      · exact .inl (lt.trans gt)
+      · exact .inl lt
+    · exact q
 abbrev PullbackPartialOrder := @exercise_8_5_5
 
 -- 224:24-27 For a total target, injectivity is necessary and sufficient.
@@ -259,9 +269,11 @@ abbrev PrincipalLowerSet := @exercise_8_5_6_ideal
 theorem exercise_8_5_6 [PartialOrder X] :
     Bijective (Set.rangeFactorization (Iic : X → Set X)) ∧
     (∀ x y : X, x ≤ y ↔ Iic x ⊆ Iic y) := by
+  have incl (x y : X) : Iic x ⊆ Iic y ↔ x ≤ y :=
+    ⟨fun h => h (show x ∈ Iic x from le_rfl), fun h _ hx => le_trans hx h⟩
   have inj : Injective (Iic : X → Set X) := fun x y h =>
-    le_antisymm (Iic_subset_Iic_iff.mp h.le) (Iic_subset_Iic_iff.mp h.ge)
-  exact ⟨(Equiv.ofInjective _ inj).bijective,fun _ _ => Iic_subset_Iic_iff.symm⟩
+    le_antisymm ((incl _ _).mp h.le) ((incl _ _).mp h.ge)
+  exact ⟨(Equiv.ofInjective _ inj).bijective,fun _ _ => (incl _ _).symm⟩
 abbrev PrincipalIdealRepresentation := @exercise_8_5_6
 
 -- 224:35-37 In a chain any two minimal members coincide, and likewise maximal members.

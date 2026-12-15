@@ -192,11 +192,12 @@ theorem figure_5_4_4 (a : ℝ) (hh : 0 ≤ h) (m : ℕ) (f : ℝ → ℝ) :
     have cover {i : ℕ} (hi : i < m) : closedCell a h i ⊆ Icc a l :=
       Icc_subset_Icc (le_add_of_nonneg_right (by positivity)) (knotMono a hh hi)
     refine ⟨S,G,fun i hi => ?_,?_,?_⟩
-    · rcases Nat.lt_succ_iff_lt_or_eq.mp hi with e|rfl
+    · rcases Nat.lt_succ_iff_lt_or_eq.mp hi with e|eq
       · exact ⟨fun x hx => (if_neg (by
           have k := (cover e (cellIn i hx)).2
           exact not_or.mpr ⟨by omega,k.not_gt⟩)).trans ((H i e).1 x hx),
           fun x hx => (L (cover e hx)).trans ((H i e).2 hx)⟩
+      subst i
       refine ⟨fun x hx => if_pos ?_,R⟩
       by_cases z : m = 0
       · exact Or.inl z

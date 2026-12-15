@@ -56,7 +56,7 @@ theorem equation_f_12 (h : Regular F p) (w : W ∈ 𝓝 p) :
   have zero : stepLinear F p p = 0 := by
     rw [stepLinear, h.unit.inverse_comp_self, sub_self]
   have b : ∀ᶠ z in 𝓝 p, ‖stepLinear F p z‖ < 1/2 :=
-    c.norm.eventually (gt_mem_nhds (by rw [zero, norm_zero]; norm_num))
+    c.norm.eventually (gt_mem_nhds (by change ‖stepLinear F p p‖ < _; rw [zero, norm_zero]; norm_num))
   obtain ⟨D, pos, sub⟩ := Metric.eventually_nhds_iff.mp ((b.and h.slices).and w)
   refine ⟨D,pos,fun x hx y hy => ?_⟩
   obtain ⟨⟨k, d⟩, m⟩ := sub (y := (x,y)) (by rw [Prod.dist_eq]; exact max_lt hx hy)
@@ -93,7 +93,8 @@ abbrev BoundaryNotInOpenSection := @p611_l52_obstruction
 theorem p611_l52_corrected {δ ε : ℝ} (x : X) (hx : x ∈ ball p.1 δ) :
     {y | (x,y) ∈ ball p.1 δ ×ˢ ball p.2 ε} = ball p.2 ε ∧
       {y | (x,y) ∈ ball p.1 δ ×ˢ closedBall p.2 ε} = closedBall p.2 ε := by
-  simp [hx]
+  change dist x p.1 < δ at hx
+  simp [hx, ball, closedBall]
 abbrev OpenAndClosedFiberSections := @p611_l52_corrected
 
 variable [CompleteSpace Y]
@@ -141,7 +142,7 @@ theorem equation_f_13 (h : Regular F p) (w : W ∈ 𝓝 p) :
     exact dist_le_zero.mp (by linarith)
   have ex : ∃ y ∈ ball p.2 D, F (x,y) = 0 := ⟨z,zD,root⟩
   have fx : f x = z := by
-    rw [show f x = ex.choose by simp [f,ex]]
+    rw [show f x = ex.choose by exact dif_pos ex]
     exact unique _ ex.choose_spec.1 ex.choose_spec.2
   rw [fx]
   exact ⟨hz, fun y hy => ⟨unique y hy, fun ey => ey.symm ▸ root⟩⟩
@@ -158,7 +159,7 @@ theorem equation_f_9 (h : Regular F p) (w : W ∈ 𝓝 p) :
   have maps : MapsTo f (ball p.1 δ) (ball p.2 D) :=
     fun _ hx => ball_subset_ball (half_le_self pos.le) (graph _ hx).1
   refine ⟨f, ball p.1 δ, ball p.2 D, isOpen_ball, isOpen_ball,
-    ⟨mem_ball_self hd.1, mem_ball_self pos⟩, (prod_mono (ball_subset_ball hd.2.le)
+    ⟨mem_ball_self hd.1, mem_ball_self pos⟩, (Set.prod_mono (ball_subset_ball hd.2.le)
       (Subset.refl _)).trans sub, maps, base, Metric.continuousAt_iff.mpr ?_, ?_⟩
   · intro ε he
     obtain ⟨r, hr, k⟩ := small (min ε (D/2))

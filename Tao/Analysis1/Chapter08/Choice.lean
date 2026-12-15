@@ -47,11 +47,11 @@ abbrev FiniteProductLabels := @example_8_4_2_finite
 -- 217:9-13 Selection for arbitrary nonempty families.
 def axiom_8_1_property : Prop := ∀ (I X : Type u) (A : I → Set X),
   (∀ i, (A i).Nonempty) → (IndexedProduct A).Nonempty
-abbrev Selection := axiom_8_1_property
+abbrev Selection := axiom_8_1_property.{u}
 
 -- 217:9-13 The ambient classical foundations supply the selection property.
 theorem axiom_8_1 : Selection.{u} := fun _ _ A h => UnrestrictedProductUsingChoice A h
-abbrev ProductChoice := axiom_8_1
+abbrev ProductChoice := axiom_8_1.{u}
 
 -- 217:14-24 A choice tuple specifies a point in every factor, not a computation rule.
 theorem remark_8_4_3 (A : I → Set X) :
@@ -62,11 +62,11 @@ abbrev ChoiceAsDependentTuple := @remark_8_4_3
 -- 217:37-43 Countable choice restricts only the index type.
 def p217_l39 : Prop := ∀ (I X : Type u) [Countable I] (A : I → Set X),
   (∀ i, (A i).Nonempty) → (IndexedProduct A).Nonempty
-abbrev CountableSelection := p217_l39
+abbrev CountableSelection := p217_l39.{u}
 
 -- 217:37-43 Full choice gives its countable restriction.
 theorem p217_l40 (h : Selection.{u}) : CountableSelection.{u} := fun I X _ => h I X
-abbrev RestrictSelection := p217_l40
+abbrev RestrictSelection := p217_l40.{u}
 
 variable {E : Set ℝ}
 
@@ -107,7 +107,7 @@ abbrev SequenceToSupremum := @lemma_8_4_5
 theorem remark_8_4_6 (ne : E.Nonempty) (b : BddAbove E) (c : IsClosed E) :
     let a := fun k => sInf (SupremumBand E k)
     (∀ k, a k ∈ E) ∧ Approaches a (sSup E) :=
-  p218_l16 _ fun k => (c.inter isClosed_Icc).csInf_mem (p218_l11 ne b)
+  p218_l16 _ fun k => (c.inter isClosed_Icc).csInf_mem (p218_l11 ne b k)
     ⟨sSup E - unitFrac k,fun _ h => h.2.1⟩
 abbrev ClosedBandInfima := @remark_8_4_6
 
@@ -122,12 +122,12 @@ abbrev RelationFibers := @exercise_8_4_1_hint
 -- 218:30-31 Apply product choice to the witness fibers.
 theorem exercise_8_4_1_forward (ac : Selection.{u}) : RelationalChoice.{u} :=
   fun X Y P h => ac X Y (fun x => {y | P x y}) (exercise_8_4_1_hint P h)
-abbrev ChooseWitnessFunctions := exercise_8_4_1_forward
+abbrev ChooseWitnessFunctions := exercise_8_4_1_forward.{u}
 
 -- 218:31-32 Conversely use the membership relation.
 theorem exercise_8_4_1_converse (r : RelationalChoice.{u}) : Selection.{u} :=
   fun I X A => r I X fun i x => x ∈ A i
-abbrev SelectByMembership := exercise_8_4_1_converse
+abbrev SelectByMembership := exercise_8_4_1_converse.{u}
 
 -- 218:24-28 A total relation has a selecting function.
 theorem proposition_8_4_7 (P : X → Y → Prop) (h : ∀ x, ∃ y, P x y) :
@@ -151,7 +151,7 @@ theorem exercise_8_4_2_forward (ac : Selection.{u}) : Transversals.{u} := by
     exact mem_singleton_iff.mpr (congrArg f e)
   · rintro rfl
     exact ⟨⟨i,rfl⟩,hf i⟩
-abbrev TransversalFromChoice := exercise_8_4_2_forward
+abbrev TransversalFromChoice := exercise_8_4_2_forward.{u}
 
 def tagged (A : I → Set X) (i : I) := {p : I × X | p.1 = i ∧ p.2 ∈ A i}
 
@@ -173,14 +173,14 @@ theorem exercise_8_4_2_converse (tr : Transversals.{u}) : Selection.{u} := by
     rw [e]
     exact ⟨p,rfl,fun _ k => k⟩
   exact ⟨fun i => (one i).exists.choose.2,fun i => (one i).exists.choose_spec.2.2⟩
-abbrev ChoiceFromTransversal := exercise_8_4_2_converse
+abbrev ChoiceFromTransversal := exercise_8_4_2_converse.{u}
 
 -- 217:35-36 Two equivalent forms of selection.
 theorem remark_8_4_4 : (Selection.{u} ↔ RelationalChoice.{u}) ∧
     (Selection.{u} ↔ Transversals.{u}) :=
   ⟨⟨exercise_8_4_1_forward,exercise_8_4_1_converse⟩,
     ⟨exercise_8_4_2_forward,exercise_8_4_2_converse⟩⟩
-abbrev ChoiceEquivalences := remark_8_4_4
+abbrev ChoiceEquivalences := remark_8_4_4.{u}
 
 def SectionsExist : Prop := ∀ (A B : Type u) (g : B → A), Surjective g →
   ∃ f : A → B, RightInverse f g
@@ -193,7 +193,7 @@ abbrev NonemptyPreimageFibers := @exercise_8_4_3_hint
 -- 219:6-9 Choose from these fibers, obtaining a right inverse.
 theorem exercise_8_4_3_section (ac : Selection.{u}) : SectionsExist.{u} :=
   fun A B g h => ac A B (fun a => g ⁻¹' {a}) (exercise_8_4_3_hint g h)
-abbrev ChoiceSplitsSurjections := exercise_8_4_3_section
+abbrev ChoiceSplitsSurjections := exercise_8_4_3_section.{u}
 
 -- 219:6-10 A right inverse is injective, including for empty carriers.
 theorem exercise_8_4_3_forward {A B : Type u} (ac : Selection.{u}) (g : B → A)
@@ -213,7 +213,7 @@ abbrev InhabitedSizeSurjectionTest := @exercise_8_4_3_comparison
 theorem exercise_8_4_3_obstruction :
     Surjective (id : Bool → Bool) ∧ Injective Bool.not ∧ ¬ RightInverse Bool.not id := by
   refine ⟨surjective_id,fun a b e => by cases a <;> cases b <;> simp_all,fun h => ?_⟩
-  exact Bool.true_ne_false (h false)
+  exact Bool.noConfusion (h false)
 abbrev ReverseInjectionNotSection := exercise_8_4_3_obstruction
 
 -- 219:12 A section of the projection picks one member per fiber; use this for disjoint sets.
@@ -229,11 +229,11 @@ theorem exercise_8_4_3_hint_converse (sec : SectionsExist.{u}) : Transversals.{u
   refine ⟨fun i => (s i).2.val,fun i => ?_⟩
   have e : (s i).1 = i := hs i
   exact (congrArg (fun j => (s i).2.val ∈ A j) e).mp (s i).2.property
-abbrev ProjectionSectionTransversal := exercise_8_4_3_hint_converse
+abbrev ProjectionSectionTransversal := exercise_8_4_3_hint_converse.{u}
 
 -- 219:10-12 With sections instead of arbitrary injections the converse follows by transversals.
 theorem exercise_8_4_3_corrected (sec : SectionsExist.{u}) : Selection.{u} :=
   exercise_8_4_2_converse (exercise_8_4_3_hint_converse sec)
-abbrev SectionsGiveChoice := exercise_8_4_3_corrected
+abbrev SectionsGiveChoice := exercise_8_4_3_corrected.{u}
 
 end Tao.Analysis1.Chapter08

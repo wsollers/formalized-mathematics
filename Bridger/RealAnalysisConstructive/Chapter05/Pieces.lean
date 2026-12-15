@@ -201,7 +201,7 @@ theorem exercise_5_3_18_pieces (i : Fin 6) : jl i < jr i ∧
     apply contUC; fin_cases i <;> simp [jumpClosed] <;> fun_prop
   refine ⟨by fin_cases i <;> norm_num [jl,jr],restrictUC h Ioo_subset_Icc_self,h,?_⟩
   intro x t b
-  fin_cases i <;> cases b <;>
+  fin_cases i <;> cases b <;> rename_i j <;> rcases j with ⟨j₁,j₂⟩ <;>
     norm_num [jl,jr,jumpClosed,example_4_2_29,mem_Ioo,mem_Ico,mem_Icc] at * <;> linarith
 abbrev JumpOpenAndClosed := @exercise_5_3_18_pieces
 

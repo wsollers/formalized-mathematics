@@ -24,8 +24,10 @@ theorem exercise_8_2_4_hint (h : OnlyConditional a) (b : Bool) :
   intro s
   have q : Summable (part a b) := by
     have k : Summable (fun i : indices a b => |a i|) := s.abs
-    rw [summable_subtype_iff_indicator] at k
-    simpa [part,indices,Set.indicator] using k
+    have k := (summable_subtype_iff_indicator (s := indices a b) (f := fun i => |a i|)).mp k
+    apply k.congr
+    intro i
+    by_cases hv : side a i = b <;> simp [part,indices,Set.indicator,hv]
   obtain ⟨n,hn⟩ := unbounded h b (∑' i, part a b i)
   exact hn.not_ge (q.sum_le_tsum (range (n+1)) fun i _ => pos a b i)
 abbrev NeitherSignSummable := @exercise_8_2_4_hint
@@ -63,7 +65,7 @@ theorem p210_l30 (h : OnlyConditional a) (b : Bool) :
   have inf : (indices a b).Infinite := by
     intro fin
     letI := fin.fintype
-    exact exercise_8_2_4_hint h b (summable_of_finite _)
+    exact exercise_8_2_4_hint h b (Summable.of_finite)
   letI := inf.to_subtype
   exact ⟨inf,Nat.Subtype.orderIsoOfNat _,(exercise_8_2_4 h b
     (Nat.Subtype.orderIsoOfNat _).toEquiv).2⟩
@@ -145,7 +147,7 @@ theorem exercise_8_2_6_up (h : OnlyConditional a) :
       M+C < balance h 0 1 n := by
     have sub : range (k+1) ⊆ used h 0 1 n := by
       rw [history]
-      exact (H N le_rfl).trans (image_mono (range_mono hn))
+      exact (H N le_rfl).trans (image_subset_image (range_mono hn))
     have v : Prefix (part a false) (k+1) ≤ ledger h 0 1 false n :=
       sum_le_sum_of_subset_of_nonneg sub fun i _ _ => pos a false i
     exact hk.trans_le (v.trans (by simpa [down] using test h 0 1 n))

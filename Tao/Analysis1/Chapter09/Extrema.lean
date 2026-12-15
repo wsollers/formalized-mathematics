@@ -69,7 +69,7 @@ variable {a b : ℝ} {f : ℝ → ℝ}
 -- 252:21-28 Choose a zero-based sequence whose magnitudes dominate their indices.
 theorem p252_l21 (h : ¬BoundedValues (Icc a b) f) :
     ∃ u : Stream, ∀ i, u i ∈ Icc a b ∧ (i:ℝ) ≤ |f (u i)| := by
-  apply Classical.axiomOfChoice
+  apply Classical.axiomOfChoice (r := fun (i : ℕ) (x : ℝ) => x ∈ Icc a b ∧ (i:ℝ) ≤ |f x|)
   intro i
   by_contra! k
   exact h ⟨i,fun _ m => (k _ m).le⟩
@@ -138,7 +138,8 @@ abbrev TargetMaximum := @p253_l34
 theorem p254_l12 (p : a < b) (f : ℝ → ℝ) (bnd : BddAbove (f '' Icc a b)) :
     ∃ u : Stream, ∀ i, u i ∈ Icc a b ∧ sSup (f '' Icc a b) - unitFrac i < f (u i) ∧
       f (u i) ≤ sSup (f '' Icc a b) := by
-  apply Classical.axiomOfChoice
+  apply Classical.axiomOfChoice (r := fun (i : ℕ) (x : ℝ) => x ∈ Icc a b ∧
+    sSup (f '' Icc a b) - unitFrac i < f x ∧ f x ≤ sSup (f '' Icc a b))
   intro i
   obtain ⟨_,⟨y,m,rfl⟩,k⟩ := exists_lt_of_lt_csSup ((nonempty_Icc.mpr p.le).image f)
     (sub_lt_self _ (fracPos i))
@@ -198,7 +199,7 @@ theorem exercise_9_6_1_b : ∃ u : ℝ → ℝ, ContinuousOn u (Ici 0) ∧ Bound
     (div_le_iff₀ (by linarith : 0 < x+1)).mpr (by linarith)
   refine ⟨fun x => 1/(x+1),continuousOn_const.div (by fun_prop)
     (fun y m => by change 0 ≤ y at m; linarith),⟨1,fun x m => ?_⟩,
-    ⟨0,le_rfl,isMaxOn_iff.mpr fun y m => by simpa using k y m⟩,?_,(RaysEscape 0).2.1⟩
+    ⟨0,le_refl (0:ℝ),isMaxOn_iff.mpr fun y m => by simpa using k y m⟩,?_,(RaysEscape 0).2.1⟩
   · change 0 ≤ x at m
     rw [abs_of_pos (by positivity)]
     exact k _ m
@@ -247,7 +248,7 @@ theorem exercise_9_6_1_d :
   obtain ⟨x,m,p⟩ := reciprocalLarge M
   have q := h (-x) ⟨by linarith [m.2],by linarith [m.1]⟩
   simp [u,m.1.ne'] at q
-  linarith
+  exact p.not_ge (by simpa [one_div] using q)
 abbrev TwoSidedUnbounded := exercise_9_6_1_d
 
 -- 255:30-31 Missing either extremum rules out the conjunction of segment domain and continuity.

@@ -14,7 +14,7 @@ theorem p141_l81 : Bounded f A ↔ IsBounded (f '' A) := by
   rw [isBounded_iff_forall_norm_le]
   simp only [forall_mem_image,Real.norm_eq_abs]
   exact ⟨fun ⟨M,_,H⟩ => ⟨M,H⟩,fun ⟨M,H⟩ =>
-    ⟨max 1 M,by positivity,fun x hx => (H x hx).trans (le_max_right _ _)⟩⟩
+    ⟨max 1 M,by positivity,fun x hx => (H hx).trans (le_max_right _ _)⟩⟩
 theorem p141_l83 : ¬ Bounded f A ↔ ∀ M > 0, ∃ x ∈ A, M < |f x| := by
   simp [Bounded,definition_5_3_1]
 
@@ -28,7 +28,7 @@ theorem p142_l07 : ContinuousOn recip (Ioi 0) ∧ ¬ Bounded recip (Ioi 0) ∧
 
 theorem theorem_5_3_2 (h : ContinuousOn f (Icc a b)) : Bounded f (Icc a b) :=
   p141_l81.mpr (isCompact_Icc.image_of_continuousOn h).isBounded
-theorem p142_l16 {u : SeqR} (p : ∀ n ≥ 1, (n:ℝ) < |f (u n)|)
+theorem p142_l16 {u : SeqR} (p : ∀ (n : ℕ), n ≥ 1 → (n:ℝ) < |f (u n)|)
     {s : ℕ → ℕ} (hs : StrictMono s) (n : ℕ) (hn : 1 ≤ n) :
     (n:ℝ) ≤ s n ∧ (s n:ℝ) < |f (u (s n))| :=
   ⟨by exact_mod_cast hs.id_le n,p _ (hn.trans (hs.id_le _))⟩
@@ -69,15 +69,15 @@ theorem figure_5_3_1 : StrictAntiOn recip (Ioi 0) ∧ recip 1 = 1 ∧ recip 2 = 
 theorem noRecipMax (s : A ⊆ Ioi 0) (d : ∀ x ∈ A, ∃ y ∈ A, y < x) : ¬ HasMax recip A := by
   rintro ⟨x,hx,H⟩
   obtain ⟨y,hy,l⟩ := d x hx
-  exact (figure_5_3_1.1 (s hy) (s hx) l).not_ge (H y hy)
+  exact (figure_5_3_1.1 (s hy) (s hx) l).not_ge (H hy)
 theorem noRecipMin (s : A ⊆ Ioi 0) (d : ∀ x ∈ A, ∃ y ∈ A, x < y) : ¬ HasMin recip A := by
   rintro ⟨x,hx,H⟩
   obtain ⟨y,hy,l⟩ := d x hx
-  exact (figure_5_3_1.1 (s hx) (s hy) l).not_ge (H y hy)
+  exact (figure_5_3_1.1 (s hx) (s hy) l).not_ge (H hy)
 theorem p143_l01 : ¬ HasMax recip (Ioi 0) ∧ ¬ HasMin recip (Ioi 0) ∧
     IsGLB (recip '' Ioi 0) 0 := by
-  refine ⟨noRecipMax Subset.rfl (fun x h => ⟨x/2,half_pos h,half_lt_self h⟩),
-    noRecipMin Subset.rfl (fun x h => ⟨x+1,h.trans (lt_add_one _),lt_add_one _⟩),?_,?_⟩
+  refine ⟨noRecipMax Subset.rfl (fun x h => ⟨x/2,mem_Ioi.mpr (half_pos (mem_Ioi.mp h)),half_lt_self (mem_Ioi.mp h)⟩),
+    noRecipMin Subset.rfl (fun x h => ⟨x+1,Set.mem_Ioi.mpr ((Set.mem_Ioi.mp h).trans (lt_add_one _)),lt_add_one _⟩),?_,?_⟩
   · rintro _ ⟨x,hx,rfl⟩; exact (one_div_pos.mpr hx).le
   · intro y hy
     by_contra! e
@@ -92,10 +92,10 @@ theorem p143_l07 : IsMaxOn recip (Icc 1 2) 1 ∧ IsMinOn recip (Icc 1 2) 2 :=
     fun _ h => one_div_le_one_div_of_le (zero_lt_one.trans_le h.1) h.2⟩
 theorem p143_l08 : HasMax recip (Ici 1) ∧ ¬ HasMin recip (Ici 1) ∧
     ¬ HasMax recip (Ioi 1) ∧ ¬ HasMin recip (Ioi 1) := by
-  refine ⟨⟨1,le_rfl,fun _ h => one_div_le_one_div_of_le zero_lt_one h⟩,
-    noRecipMin (fun _ h => zero_lt_one.trans_le h) fun x h => ⟨x+1,h.trans (lt_add_one x).le,lt_add_one _⟩,
-    noRecipMax (fun _ h => zero_lt_one.trans h) fun _ h => exists_between h,
-    noRecipMin (fun _ h => zero_lt_one.trans h) fun x h => ⟨x+1,h.trans (lt_add_one _),lt_add_one _⟩⟩
+  refine ⟨⟨1,mem_Ici.mpr le_rfl,isMaxOn_iff.mpr fun _ h => one_div_le_one_div_of_le zero_lt_one (mem_Ici.mp h)⟩,
+    noRecipMin (fun _ h => mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp h))) fun x h => ⟨x+1,h.trans (lt_add_one x).le,lt_add_one _⟩,
+    noRecipMax (fun _ h => mem_Ioi.mpr (zero_lt_one.trans (mem_Ioi.mp h))) fun _ h => exists_between h,
+    noRecipMin (fun _ h => mem_Ioi.mpr (zero_lt_one.trans (mem_Ioi.mp h))) fun x h => ⟨x+1,Set.mem_Ioi.mpr ((Set.mem_Ioi.mp h).trans (lt_add_one _)),lt_add_one _⟩⟩
 
 theorem figure_5_3_2 (x : ℝ) (hx : x ∈ Icc (-1:ℝ) 1) :
     (IsMaxOn (fun y => y^2) (Icc (-1:ℝ) 1) x ↔ x = -1 ∨ x = 1) ∧
@@ -104,13 +104,13 @@ theorem figure_5_3_2 (x : ℝ) (hx : x ∈ Icc (-1:ℝ) 1) :
   · constructor
     · intro h
       have E : (x+1)*(x-1) = 0 := by
-        nlinarith [hx.1,hx.2,show (1:ℝ)^2 ≤ x^2 from h 1 (by norm_num)]
+        nlinarith [hx.1,hx.2,show (1:ℝ)^2 ≤ x^2 from isMaxOn_iff.mp h 1 (by norm_num)]
       rcases mul_eq_zero.mp E with e|e <;> [left;right] <;> linarith
     · rintro (rfl|rfl) y hy <;> change y^2 ≤ _ <;> nlinarith [hy.1,hy.2]
-  · exact ⟨fun h => by nlinarith [show x^2 ≤ (0:ℝ)^2 from h 0 (by norm_num)],
+  · exact ⟨fun h => by nlinarith [show x^2 ≤ (0:ℝ)^2 from isMinOn_iff.mp h 0 (by norm_num)],
       by rintro rfl y hy; simpa using sq_nonneg y⟩
 theorem p143_l16 (x : ℝ) : IsMaxOn (fun _ => (1:ℝ)) univ x ∧ IsMinOn (fun _ => (1:ℝ)) univ x :=
-  ⟨fun _ _ => le_rfl,fun _ _ => le_rfl⟩
+  ⟨isMaxOn_iff.mpr fun _ _ => le_rfl,isMinOn_iff.mpr fun _ _ => le_rfl⟩
 theorem theorem_5_3_4 (l : a ≤ b) (p : ContinuousOn f (Icc a b)) :
     HasMax f (Icc a b) ∧ HasMin f (Icc a b) :=
   ⟨isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr l) p,isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr l) p⟩

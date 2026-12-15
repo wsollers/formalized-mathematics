@@ -33,8 +33,8 @@ theorem p285_l15 (x : ℝ) (z : ℂ) :
 theorem p285_l24 (h : z ≠ 0) :
     conj z = p284_l38 z.re (-z.im) ∧ z*conj z = (normSq z : ℂ) ∧
     0 < normSq z ∧ z⁻¹ = p284_l38 (z.re/normSq z) (-z.im/normSq z) ∧ z*z⁻¹ = 1 := by
-  refine ⟨by ext <;> simp [p284_l38],mul_conj z,normSq_pos.mpr h,?_,mul_inv_cancel₀ h⟩
-  ext <;> simp [p284_l38,inv_re,inv_im]
+  refine ⟨by simp [Complex.ext_iff, p284_l38],mul_conj z,normSq_pos.mpr h,?_,mul_inv_cancel₀ h⟩
+  simp [Complex.ext_iff,p284_l38,inv_re,inv_im]
 
 -- 285:35-286:11 claim ComplexPlaneMetric | (5.101–102) Euclidean metric of the coordinate pair.
 theorem p285_l35 (z w : ℂ) :
@@ -57,7 +57,8 @@ theorem p286_l27 (hz : z ≠ 0) (θ : ℝ) :
   have k : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr hz
   change (z ≠ 0 ∧ (‖z‖ : ℂ)*exp (θ*I) = z) ↔ _
   have e : (‖z‖ : ℂ)*exp (θ*I) = z ↔ exp (θ*I) = exp (z.arg*I) := by
-    rw [← mul_right_inj' k,norm_mul_exp_arg_mul_I]
+    conv_lhs => rhs; rw [← norm_mul_exp_arg_mul_I z]
+    exact mul_right_inj' k
   rw [and_iff_right hz,e,exp_eq_exp_iff_exists_int]
   constructor
   · rintro ⟨n,e⟩; refine ⟨n,?_⟩
@@ -94,7 +95,7 @@ abbrev p287_l20 := @Complex.ext_norm_arg_iff
 -- 287:24-28 claim DeMoivre | (5.108) Integral nonnegative powers.
 theorem p287_l24 (r θ : ℝ) (n : ℕ) :
     ((r:ℂ)*(cos θ+sin θ*I))^n = (r:ℂ)^n*(cos (n*θ : ℂ)+sin (n*θ : ℂ)*I) := by
-  rw [mul_pow,cos_add_sin_mul_I_pow]; ring
+  rw [mul_pow,cos_add_sin_mul_I_pow]
 
 -- 287:29-77 claim RootConstruction | Every displayed exponential branch solves the nth-root equation.
 theorem p287_l29 (n : ℕ) (hn : 0 < n) (hz : z ≠ 0) (k : ℤ) :
@@ -165,12 +166,12 @@ abbrev p288_l14 (z : ℂ) (ε : ℝ) := Metric.ball z ε
 -- 288:18-19 claim ComplexLimit | Distance convergence agrees with the neighborhood limit.
 theorem p288_l18 (u : ℕ → ℂ) (z : ℂ) :
     Tendsto u atTop (𝓝 z) ↔ Tendsto (fun n => ‖u n-z‖) atTop (𝓝 0) := by
-  simpa [dist_eq_norm] using (tendsto_iff_dist_tendsto_zero (f := u) (a := z) (l := atTop))
+  simpa [dist_eq_norm] using (tendsto_iff_dist_tendsto_zero (f := u) (a := z) (x := atTop))
 
 -- 288:20-26 claim CoordinateBounds | (5.109) Supremum and sum bounds.
 theorem p288_l20 (z w : ℂ) :
     max |z.re-w.re| |z.im-w.im| ≤ ‖z-w‖ ∧ ‖z-w‖ ≤ |z.re-w.re|+|z.im-w.im| :=
-  ⟨max_le (abs_re_le_norm _) (abs_im_le_norm _),norm_le_abs_re_add_abs_im _⟩
+  by simpa using And.intro (max_le (abs_re_le_norm (z-w)) (abs_im_le_norm (z-w))) (norm_le_abs_re_add_abs_im (z-w))
 
 -- 288:27-28 claim CoordinateLimit | Coordinatewise convergence is equivalent to complex convergence.
 theorem p288_l27 (u : ℕ → ℂ) (z : ℂ) :

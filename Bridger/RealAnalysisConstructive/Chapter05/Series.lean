@@ -8,7 +8,7 @@ abbrev exercise_5_3_17_a := proposition_3_3_16
 abbrev HarmonicIntegralExercise := @exercise_5_3_17_a
 
 theorem exercise_5_3_17_b : Conv (fun k => 1/((k:ℝ)+1)^2) := by
-  simpa [ps,rpow_two] using remark_3_3_20.2
+  simpa [ps,rpow_two] using (show Conv (fun k => ps 2 k) from remark_3_3_20.2)
 abbrev InverseSquareSeriesExercise := @exercise_5_3_17_b
 
 abbrev exercise_5_3_17_c := proposition_3_3_18

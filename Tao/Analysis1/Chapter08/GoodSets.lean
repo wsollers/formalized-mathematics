@@ -68,7 +68,7 @@ theorem sharedBelow (a : Good o s A) (b : Good o s B) {x : X} (hx : x ∈ A ∩ 
       by_contra bad
       exact hw.2.not_ge (hz.2 ⟨hw.1,bad⟩)
   have zo : z ≠ o := fun e => hz.1.2 (e.symm ▸
-    (show o ∈ past A y from ⟨a.1.2.1,lt_of_le_of_ne (a.1.2.2 hy) yo.symm⟩))
+    (show o ∈ past A y from ⟨a.1.2.1,lt_of_le_of_ne (a.1.2.2 hy) (Ne.symm yo)⟩))
   have yz := (a.2 y hy yo).trans ((congrArg s eq).trans (b.2 z hz.1.1 zo).symm)
   subst z
   exact ⟨hz.1.1,eq⟩
@@ -243,7 +243,7 @@ abbrev RaiseUpperBound := @exercise_8_5_14_hint
 -- 223:37-39 Zorn's assertion quantified over all nonempty posets.
 def lemma_8_5_15_property : Prop := ∀ (X : Type u) [PartialOrder X] [Nonempty X],
   (∀ A : Set X, TotalSubset A → BddAbove A) → ∃ x : X, IsMax x
-abbrev ZornPrinciple := lemma_8_5_15_property
+abbrev ZornPrinciple := lemma_8_5_15_property.{u}
 
 -- 225:36-38 A bound for the unextendible chain contradicts absence of maximal points.
 theorem exercise_8_5_14 (ac : Selection.{u}) : ZornPrinciple.{u} := by
@@ -252,7 +252,7 @@ theorem exercise_8_5_14 (ac : Selection.{u}) : ZornPrinciple.{u} := by
   obtain ⟨A,h,n⟩ := ExhaustStrictBounds ac o
   by_contra no
   exact n (RaiseUpperBound no (bound A h.1.1))
-abbrev SelectionGivesZorn := exercise_8_5_14
+abbrev SelectionGivesZorn := exercise_8_5_14.{u}
 
 -- 223:37-40 Every nonempty poset in which all chains have upper bounds has a maximal point.
 theorem lemma_8_5_15 [Nonempty X] (bound : ∀ A : Set X, TotalSubset A → BddAbove A) :

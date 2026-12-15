@@ -67,7 +67,7 @@ theorem theorem_5_6_5 (i : OrdConnected A) (m : p161_l33 f A) (p : ContinuousOn 
   · exact intervalTrace j n.monotoneOn (by rw [E]; exact i)
   · have e : (-g) '' (f '' A) = (fun x : ℝ => -x) '' A := by
       calc
-        _ = (fun x : ℝ => -x) '' (g '' (f '' A)) := by rw [image_image]; rfl
+        _ = (fun x : ℝ => -x) '' (g '' (f '' A)) := by simp only [image_image]; rfl
         _ = _ := by rw [E]
     have H := intervalTrace j (p161_l36.2 n.antitoneOn)
       (by rw [e]; exact theorem_5_3_10 i continuous_id.neg.continuousOn)
@@ -79,7 +79,7 @@ theorem exercise_5_6_1 (l : a ≤ b) (m : MonotoneOn f (Icc a b)) :
   have u := left_mem_Icc.mpr l
   have v := right_mem_Icc.mpr l
   exact ⟨⟨u,fun _ hx => m u hx hx.1⟩,⟨v,fun _ hx => m hx v hx.2⟩,fun t x hx =>
-    le_antisymm (not_lt.mp fun e => (t u hx.1 e).not_ge (hx.2 _ u)) hx.1.1⟩
+    le_antisymm (not_lt.mp fun e => (t u hx.1 e).not_ge (hx.2 u)) hx.1.1⟩
 theorem exercise_5_6_2 (p : MonotoneOn f A) (q : MonotoneOn g A) :
     MonotoneOn (f+g) A ∧ (StrictMonoOn f A → StrictMonoOn (f+g) A) :=
   ⟨fun _ i _ j e => add_le_add (p i j e) (q i j e),
@@ -115,7 +115,7 @@ theorem exercise_5_6_8_counterexample :
     MonotoneOn f A ∧ MonotoneOn g A ∧ (∀ x ∈ A, g x < f x) ∧
       1 ∈ f '' A ∩ g '' A ∧ ¬ InjOn f A := by
   refine ⟨fun _ _ _ _ e => max_le_max le_rfl e,fun _ _ _ _ e => sub_le_sub e le_rfl,
-    fun x _ => lt_of_lt_of_le (by dsimp; linarith : x-1 < x) (le_max_right _ _),
+    fun x _ => lt_of_lt_of_le (by linarith : x-1 < x) (le_max_right _ _),
     ⟨⟨0,by norm_num,by norm_num⟩,⟨2,by norm_num,by norm_num⟩⟩,fun i => ?_⟩
   exact zero_ne_one (i (by norm_num : (0:ℝ) ∈ Icc 0 2) (by norm_num : (1:ℝ) ∈ Icc 0 2) (by norm_num))
 theorem exercise_5_6_8_inverse (m : MonotoneOn f A) (n : MonotoneOn g A) (h : ∀ t ∈ A, g t < f t)
@@ -133,7 +133,11 @@ theorem exercise_5_6_10 (h : c ∈ Ioo a b) (p : ContinuousOn f (Icc a b)) :
   have v := right_mem_Icc.mpr l
   have w := Ioo_subset_Icc_self h
   constructor <;> intro t i <;> rcases p.strictMonoOn_of_injOn_Icc' l i with m|m <;>
-    linarith [m u w h.1,m w v h.2,t _ u,t _ v]
+    first
+    | exact (m w v h.2).not_ge (isMaxOn_iff.mp t b v)
+    | exact (m u w h.1).not_ge (isMaxOn_iff.mp t a u)
+    | exact (m u w h.1).not_ge (isMinOn_iff.mp t a u)
+    | exact (m w v h.2).not_ge (isMinOn_iff.mp t b v)
 theorem exercise_5_6_12 (p : ContinuousOn f (Icc 0 1)) (i : InjOn f (Icc 0 1)) (e : f 0 < f 1) :
     StrictMonoOn f (Icc 0 1) := p.strictMonoOn_of_injOn_Icc zero_le_one e.le i
 

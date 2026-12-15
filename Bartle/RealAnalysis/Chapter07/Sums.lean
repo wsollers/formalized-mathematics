@@ -49,7 +49,6 @@ theorem small (h : a < b) (hd : 0 < d) : ∃ P, Chain a b P ∧ mesh P < d := by
   obtain ⟨P,p,hp⟩ := theorem_5_5_5 h (δ := fun _ => d/3) (fun _ _ => by dsimp; positivity)
   obtain ⟨I,i,E⟩ := p207_l10 p
   have w := (figure_5_5_1 (panelIn p I i).1.le).2 (hp I i)
-  dsimp at w
   exact ⟨P,p,by linarith⟩
 
 def retag (T : Panel → ℝ) (P : Panels) := P.map fun I => {I with tag := T I}
@@ -57,7 +56,7 @@ def retag (T : Panel → ℝ) (P : Panels) := P.map fun I => {I with tag := T I}
 theorem retagged (p : Chain a b P) (T : Panel → ℝ) (h : ∀ I ∈ P, T I ∈ I.span) :
     Chain a b (retag T P) ∧ mesh (retag T P) = mesh P := by
   induction p with
-  | single l e => exact ⟨.single l (h _ (by simp)),rfl⟩
+  | single l e => exact ⟨.single l (h _ List.mem_cons_self),rfl⟩
   | join p q l r =>
     obtain ⟨u,v⟩ := l (fun I i => h I (List.mem_append_left _ i))
     obtain ⟨s,t⟩ := r (fun I i => h I (List.mem_append_right _ i))
@@ -87,7 +86,7 @@ theorem p207_l24 (p : Chain a b P) :
     have E := congrArg Panel.tag he
     dsimp at E
     exact mul_right_cancel₀ (sub_pos.mpr w).ne' (add_left_cancel E)
-  exact ((Set.Icc_infinite zero_lt_one).image_of_injOn H).mono (by
+  exact ((Set.infinite_image_iff H).mpr (Set.Icc_infinite zero_lt_one)).mono (by
     rintro _ ⟨t,ht,rfl⟩
     exact ⟨(p207_l21 p t ht).1,by simp [R,retag,Function.comp_def]⟩)
 
@@ -134,7 +133,7 @@ theorem example_7_1_3_a (k a b : ℝ) : HasR (fun _ => k) a b (k*(b-a)) :=
 
 theorem sMono (p : Chain a b P) (h : ∀ I ∈ P, f I.tag ≤ g I.tag) : S f P ≤ S g P := by
   induction p with
-  | single l _ => simp only [sOne]; exact mul_le_mul_of_nonneg_right (h _ (by simp)) (sub_nonneg.mpr l.le)
+  | single l _ => simp only [sOne]; exact mul_le_mul_of_nonneg_right (h _ List.mem_cons_self) (sub_nonneg.mpr l.le)
   | join _ _ l r =>
     rw [sAppend,sAppend]
     exact add_le_add (l fun _ i => h _ (List.mem_append_left _ i)) (r fun _ i => h _ (List.mem_append_right _ i))

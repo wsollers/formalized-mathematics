@@ -18,6 +18,7 @@ theorem exercise_5_1_3 (l : a < b) (r : b < c) (p : ContinuousOn f (Icc a b))
   rw [E]
   refine (p.congr fun x hx => if_pos hx.2).union_of_isClosed (q.congr ?_) isClosed_Icc isClosed_Icc
   intro x hx
+  dsimp only
   split
   · have : x = b := le_antisymm ‹x ≤ b› hx.1
     rwa [this]
@@ -58,17 +59,20 @@ theorem exercise_5_1_9_a (s : A ⊆ B) (hc : c ∈ A) (e : EqOn g f A)
 theorem exercise_5_1_9_b : ∃ (A B : Set ℝ) (f g : ℝ → ℝ) (c : ℝ), A ⊆ B ∧ c ∈ A ∧
     EqOn g f A ∧ ContinuousWithinAt g A c ∧ ¬ ContinuousWithinAt f B c :=
   ⟨{0},univ,Real.sign,fun _ => 0,0,subset_univ _,rfl,by simp [EqOn,Real.sign_zero],
-    continuousWithinAt_const,by simpa using example_5_1_6_f.2⟩
+    continuousWithinAt_const,by simpa only [continuousWithinAt_univ] using example_5_1_6_f.2⟩
 
-theorem hint_5_1_10 (x y : ℝ) : ||x|-|y|| ≤ |x-y| := abs_abs_sub_abs_le x y
+theorem hint_5_1_10 (x y : ℝ) : abs (|x| - |y|) ≤ |x-y| := abs_abs_sub_abs_le x y
 theorem exercise_5_1_10 (c : ℝ) : ContinuousAt (fun x => |x|) c := by
   simp only [Metric.continuousAt_iff,Real.dist_eq]
   exact fun ε he => ⟨ε,he,fun x hx => (hint_5_1_10 x c).trans_lt hx⟩
 
 theorem exercise_5_1_11 {K : ℝ} (hk : 0 < K) (h : ∀ x y, |f x-f y| ≤ K*|x-y|) :
     Continuous f := by
-  have l : LipschitzWith ⟨K,hk.le⟩ f :=
-    lipschitzWith_iff_dist_le_mul.mpr fun x y => by simpa only [Real.dist_eq] using h x y
+  have l : LipschitzWith ⟨K,hk.le⟩ f := by
+    rw [lipschitzWith_iff_dist_le_mul]
+    intro x y
+    change dist (f x) (f y) ≤ K * dist x y
+    simpa only [Real.dist_eq] using h x y
   exact l.continuous
 
 theorem exercise_5_1_12 (h : Continuous f) (z : ∀ q : ℚ, f q = 0) (c : ℝ) : f c = 0 := by

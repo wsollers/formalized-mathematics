@@ -106,20 +106,21 @@ lemma assemble (h : DenseIn S T) (k : UC f S) (a : EqOn F f S)
   exact ⟨F,v,a,fun _ _ r => p168_l03 r u,fun _ w z => p168_l04 h w v (z.trans a.symm)⟩
 
 theorem theorem_4_2_11 (k : UC f S) (h : DenseIn S T) : Extension f S T := by
+  have continuous := k
   choose! D m using k
   have point (x : ℝ) (i : x ∈ T) :
       ∃ Y : Number, Approaches f S x (val Y) ∧ (x ∈ S → val Y = f x) :=
     ⟨p167_l24 h m i,p167_l33 h m i,fun j => p167_l25 h m j⟩
   have : Nonempty Number := ⟨0⟩
   choose! Y u using point
-  exact assemble (F := fun x => val (Y x)) h k (fun _ j => (u _ (h.1 j)).2 j)
+  exact assemble (F := fun x => val (Y x)) h continuous (fun _ j => (u _ (h.1 j)).2 j)
     (fun _ i => (u _ i).1)
 
 def SeqValue (f : ℝ → ℝ) (S : Set ℝ) (x y : ℝ) :=
   ∃ s : SeqR, (∀ n, s n ∈ S) ∧ Lim s x ∧ Lim (f ∘ s) y
 
 theorem exercise_4_2_1 (k : UC f S) (h : DenseIn S T) :
-    ∃ F, ∀ x ∈ T, SeqValue f S x (F x) := by
+    ∃ F : ℝ → ℝ, ∀ x ∈ T, SeqValue f S x (F x) := by
   have point (x) (i : x ∈ T) : ∃ y, SeqValue f S x y := by
     obtain ⟨s,j,l⟩ := proposition_4_2_8_12 h x i
     obtain ⟨Y,u,_⟩ := proposition_4_2_1_2 k j l

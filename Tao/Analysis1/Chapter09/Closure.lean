@@ -101,8 +101,10 @@ theorem p230_l14 :
       (show (2:ℝ) ∈ Icc 1.5 3 by norm_num)
     norm_num at p
   · intro i j E
-    have p : (i:ℝ) ∈ Icc (j:ℝ) j ∩ Qset := E ▸
-      (show (i:ℝ) ∈ Icc (i:ℝ) i ∩ Qset from ⟨⟨le_rfl,le_rfl⟩,i,by simp⟩)
+    have p : (i:ℝ) ∈ Icc (j:ℝ) j ∩ Qset := by
+      dsimp only at E
+      rw [← E]
+      exact ⟨⟨le_rfl,le_rfl⟩,i,by simp⟩
     exact_mod_cast p.1.2.antisymm p.1.1
 abbrev MixedSetExamples := p230_l14
 
@@ -251,17 +253,29 @@ theorem examples_9_1_16_intervals (a b : ℝ) (h : a < b) :
   refine ⟨isClosed_Icc,isClosed_Ici,isClosed_Iic,isClosed_univ,?_,?_,?_,?_,?_⟩
   · exact fun c => (lt_irrefl a) (((ClosedAdherence _).mp c).2 a (EndpointHits _ _ h).1).1
   · intro c
-    have k : a ∈ closure (Ioc a b) := by simp [closure_Ioc h.ne,h.le]
-    simp [c.closure_eq] at k
+    have k : a ∈ closure (Ioc a b) := by
+      rw [closure_Ioc h.ne]
+      exact ⟨le_rfl,h.le⟩
+    rw [c.closure_eq] at k
+    exact (lt_irrefl _) k.1
   · intro c
-    have k : b ∈ closure (Ico a b) := by simp [closure_Ico h.ne,h.le]
-    simp [c.closure_eq] at k
+    have k : b ∈ closure (Ico a b) := by
+      rw [closure_Ico h.ne]
+      exact ⟨h.le,le_rfl⟩
+    rw [c.closure_eq] at k
+    exact (lt_irrefl _) k.2
   · intro c
-    have k : a ∈ closure (Ioi a) := by simp [closure_Ioi]
-    simp [c.closure_eq] at k
+    have k : a ∈ closure (Ioi a) := by
+      rw [closure_Ioi]
+      exact le_refl a
+    rw [c.closure_eq] at k
+    exact (lt_irrefl a) k
   · intro c
-    have k : a ∈ closure (Iio a) := by simp [closure_Iio]
-    simp [c.closure_eq] at k
+    have k : a ∈ closure (Iio a) := by
+      rw [closure_Iio]
+      exact le_refl a
+    rw [c.closure_eq] at k
+    exact (lt_irrefl a) k
 abbrev ClosedIntervalExamples := examples_9_1_16_intervals
 
 -- 232:8-9 The rational subset misses irrational closure points.
@@ -302,9 +316,10 @@ theorem exercise_9_1_4 :
     ∃ X Y : Set ℝ, closure (X ∩ Y) ≠ closure X ∩ closure Y := by
   refine ⟨Iio 0,Ioi 0,fun h => ?_⟩
   have k : Iio (0:ℝ) ∩ Ioi 0 = ∅ :=
-    eq_empty_iff_forall_notMem.mpr fun _ m => lt_asymm m.1 m.2
+    eq_empty_iff_forall_notMem.mpr fun x m => (show x < 0 from m.1).not_gt (show 0 < x from m.2)
   have p : (0:ℝ) ∈ closure (Iio 0) ∩ closure (Ioi 0) := by simp [closure_Iio,closure_Ioi]
-  simp [← h,k] at p
+  rw [← h,k,closure_empty] at p
+  exact p
 abbrev ClosureIntersectionStrict := exercise_9_1_4
 
 -- 234:8-9 Use the reciprocal selection equivalence.

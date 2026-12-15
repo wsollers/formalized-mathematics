@@ -102,7 +102,9 @@ abbrev DistinctSquareGraphs := p235_l37
 theorem p236_l04 : (3:ℝ)^2 = 9 ∧ HasDerivAt (fun x : ℝ => x^2) 6 3 ∧
     HasDerivAt (fun _ : ℝ => (9:ℝ)) 0 3 ∧ (6:ℝ) ≠ 0 := by
   refine ⟨by norm_num,?_,hasDerivAt_const _ _,by norm_num⟩
-  convert (hasDerivAt_id' (3:ℝ)).pow 2 using 1 <;> norm_num
+  have h := hasDerivAt_pow 2 (3:ℝ)
+  norm_num at h
+  exact h
 abbrev DerivativeNeedsFunction := p236_l04
 
 variable {X : Type*} (f g : X → ℝ) (x : X)

@@ -50,7 +50,7 @@ private lemma coeff_bound (n : ℕ) : ‖coeffB n‖ ≤ 2^n := by
     · simp [hz, coeffB]
     have h := convolution (n+1)
     rw [sum_range_succ, Nat.sub_self, Nat.factorial_zero, Nat.cast_one, div_one,
-      if_neg (by omega : n+1 ≠ 1), add_zero, add_left_eq_self, sum_range_succ,
+      if_neg (by omega : n+1 ≠ 1), add_zero, add_eq_right, sum_range_succ,
       Nat.add_sub_cancel_left, Nat.factorial_one, Nat.cast_one, div_one] at h
     rw [eq_neg_of_add_eq_zero_right h, norm_neg]
     refine (norm_sum_le _ _).trans ((sum_le_sum (g := fun i => (2 : ℝ)^i) ?_).trans ?_)

@@ -136,7 +136,7 @@ theorem exercise_4_2_6_b : UC (fun x => Real.exp (-1/x)) (Ioi 0) := by
       ⟨a/2,half_pos p,fun x (i : a ≤ x) => by linarith [le_abs_self x]⟩
     have m : MapsTo (fun x : ℝ => 1/x) (Ici a) (Ici 0) :=
       fun x i => (one_div_pos.mpr (p.trans_le i)).le
-    simpa [Function.comp_def,g] using proposition_4_1_12_corrected (exercise_4_2_6_a 0) v m
+    simpa [Function.comp_def,g,div_eq_mul_inv] using proposition_4_1_12_corrected (exercise_4_2_6_a 0) v m
   obtain ⟨F,v,u,_,_⟩ := (p171_l37 one_pos
     (fun a _ i _ _ => restrictUC (k a i) (fun _ t => t.1)) l).2
   intro e p

@@ -34,8 +34,7 @@ theorem exercise_4_2_5_a_strict :
   constructor
   · intro u v i j
     have t : v < 0 := (j ⟨i,le_rfl⟩).2
-    apply proposition_4_1_15_2 (by simpa using
-      proposition_4_1_11_2 (example_4_1_10_id (Icc u v)) (-1))
+    apply proposition_4_1_15_2 (by simpa using proposition_4_1_11_2 (example_4_1_10_id (Icc u v)) (-1))
     exact ⟨-v/2,by linarith,fun x k => by linarith [k.2,le_abs_self (-x)]⟩
   · intro h
     apply (p160_l41 one_pos).2.2

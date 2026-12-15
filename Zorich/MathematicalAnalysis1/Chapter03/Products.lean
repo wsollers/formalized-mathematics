@@ -37,7 +37,8 @@ lemma absSeries : conv (fun i => |a i|) ↔ Summable a := by
 lemma logLike (t : Tendsto a atTop (𝓝 0)) : (fun i => log (1+a i)) ~[atTop] a := by
   have k : (fun x => log (1+x)) ~[𝓝 (0:ℝ)] id := by
     apply IsLittleO.isEquivalent
-    simpa [Pi.sub_def] using (p165_l102 (m := 1) (by norm_num) (p165_l84 1))
+    change (fun x : ℝ => log (1+x)-x) =o[𝓝 0] (fun x => x)
+    simpa [Pi.sub_def,id_def] using (p165_l102 (m := 1) (by norm_num) (p165_l84 1))
   exact k.comp_tendsto t
 
 -- 168:47-53 exercise AbsoluteLogTest | Recover small increments by exponentiating before applying limit comparison.
@@ -62,7 +63,8 @@ theorem exercise_3_2_8_a (h : productConv a) : Tendsto a atTop (𝓝 1) := by
   rw [div_self k] at r
   apply r.congr
   intro n
-  simp only [Function.comp_apply,partialProduct,Finset.prod_range_succ]
+  change partialProduct a (n+1) / partialProduct a n = a n
+  simp only [partialProduct,Finset.prod_range_succ]
   exact mul_div_cancel_left₀ _ (Finset.prod_ne_zero_iff.mpr fun i _ => p i)
 
 -- 168:62-66 exercise PositiveProductTest | The positive-factor criterion with product convergence on the left.
@@ -75,7 +77,9 @@ lemma oneSign {u : ℕ → ℝ} (p : (∀ n, 0 ≤ u n) ∨ (∀ n, u n ≤ 0)) 
   · exact (positiveBridge h).mp s
   obtain ⟨x,t⟩ := s
   have r : Summable (fun n => -u n) := (positiveBridge fun n => neg_nonneg.mpr (h n)).mp
-    ⟨-x,by simpa [part,definition_3_1_18] using t.neg⟩
+    ⟨-x,by
+      change Tendsto (fun k => ∑ n ∈ Finset.range k, -u n) atTop (𝓝 (-x))
+      simpa only [Finset.sum_neg_distrib] using t.neg⟩
   simpa using r.neg
 
 lemma productSmall (p : ∀ i, 1+a i ≠ 0) (s : Summable a) : productConv (fun n => 1+a n) :=
@@ -86,7 +90,7 @@ lemma productSmall (p : ∀ i, 1+a i ≠ 0) (s : Summable a) : productConv (fun 
 theorem exercise_3_2_8_c_obstruction : ∃ u : ℕ → ℝ, (∀ n, u n < 0) ∧ conv u ∧
     ¬productConv (fun n => 1+u n) := by
   have s := (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).neg
-  exact ⟨fun n => -((1/2:ℝ)^n),fun _ => by simp; positivity,⟨_,s.hasSum.tendsto_sum_nat⟩,
+  exact ⟨fun n => -((1/2:ℝ)^n),fun _ => by simp <;> positivity,⟨_,s.hasSum.tendsto_sum_nat⟩,
     fun k => nonzeroFactors k 0 (by simp)⟩
 
 -- 168:67-71 correction FixedSignProduct | Exclude zero factors; any exceptional negative factors form a finite prefix.
@@ -157,8 +161,10 @@ theorem p168_l72 {x : ℝ} (p : |x| < 1) :
     rw [← div_div,div_eq_mul_inv _ (1-x^(2*(k+1)))]
     apply HasSum.tsum_eq
     apply b.congr
-    intro n
-    unfold a
+    intro S
+    apply Finset.sum_congr rfl
+    intro n _
+    dsimp only [a]
     rw [← pow_mul,← pow_mul,show (2*n+1)*(k+1) = k+1+2*(k+1)*n by ring,pow_add]
     ring
   have b := s.tsum_comm
@@ -211,16 +217,18 @@ theorem exercise_3_2_9_b_viete : radical 0 = √(1/2) ∧
       cos_pi_over_two_pow]; rfl
   have w := (exercise_3_2_9_b (π/2)).1
   rw [← e,sinc_of_ne_zero (half_pos pi_pos).ne',sin_pi_div_two] at w
-  refine ⟨?_,?_,by simpa using (tendsto_const_nhds (x := (1:ℝ))).div w
-    (by have := pi_pos; positivity)⟩
+  have four : Real.sqrt 4 = 2 := by rw [show (4:ℝ) = 2^2 by norm_num, Real.sqrt_sq (by norm_num)]
+  refine ⟨?_,?_,?_⟩
+  rotate_left 2
+  · simpa [Pi.div_def] using (tendsto_const_nhds (x := (1:ℝ))).div w (by have := pi_pos; positivity)
   · rw [show (1:ℝ)/2 = 2/4 by norm_num,Real.sqrt_div (by norm_num)]
-    norm_num [radical,sqrtTwoAddSeries]
+    norm_num [radical,sqrtTwoAddSeries,four]
   intro n
   have u : 0 ≤ sqrtTwoAddSeries 0 (n+1) := by rw [sqrtTwoAddSeries]; positivity
   unfold radical
   rw [sqrtTwoAddSeries,show (1:ℝ)/2+sqrtTwoAddSeries 0 (n+1)/2/2 =
     (2+sqrtTwoAddSeries 0 (n+1))/4 by ring,Real.sqrt_div (by positivity)]
-  norm_num
+  norm_num [four]
 
 -- 168:102-169:8 exercise SquaredSincEquation | Iterate the halving hint and use continuity at zero, with no division by cosine.
 theorem exercise_3_2_9_c (u : ℝ → ℝ) :
@@ -245,7 +253,7 @@ theorem exercise_3_2_9_c (u : ℝ → ℝ) :
         show 2*(x/2^(n+1)) = x/2^n by rw [pow_succ]; ring]
       exact ih
   rintro rfl
-  exact ⟨by simp,fun x => by rw [sincDouble,mul_pow],
+  exact ⟨by simp,fun x => by dsimp only; rw [sincDouble,mul_pow],
     continuousAt_iff_punctured_nhds.mp (continuous_sinc.pow 2).continuousAt⟩
 
 abbrev OrderedProduct := @p168_l54

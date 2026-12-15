@@ -24,7 +24,7 @@ theorem p174_l18 (p : 0 < a) :
   have k := proposition_4_1_15_2 (example_4_1_10_id (Ici a))
     ⟨a/2,half_pos p,fun x (i : a ≤ x) => by linarith [le_abs_self x]⟩
   refine ⟨exercise_4_1_4 (by positivity) (exercise_4_1_6_log p),?_,k,?_⟩
-  · simpa using reflectUC (T := Iic a) (exercise_4_2_6_a (-a)) (fun _ i => neg_le_neg i)
+  · simpa using reflectUC (T := Iic a) (exercise_4_2_6_a (-a)) (fun x i => (show -a ≤ -x from neg_le_neg i))
   · have v := reflectUC (T := Iic (-a)) k (fun x (i : x ≤ -a) => show a ≤ -x by linarith)
     simpa using proposition_4_1_11_2 v (-1)
 
@@ -125,8 +125,7 @@ theorem p174_l36_trig :
       UC Real.tan (Icc a b) ∧ UC (fun x => 1/Real.cos x) (Icc a b)) ∧
     ((∀ x ∈ Icc a b, Real.sin x ≠ 0) →
       UC (fun x => Real.cos x/Real.sin x) (Icc a b) ∧ UC (fun x => 1/Real.sin x) (Icc a b)) :=
-  ⟨fun h => ⟨by simpa only [← Real.tan_eq_sin_div_cos] using
-      p174_l36 _ _ Real.continuous_sin Real.continuous_cos h,
+  ⟨fun h => ⟨by simpa only [← Real.tan_eq_sin_div_cos] using p174_l36 _ _ Real.continuous_sin Real.continuous_cos h,
     p174_l36 _ _ continuous_const Real.continuous_cos h⟩,
     fun h => ⟨p174_l36 _ _ Real.continuous_cos Real.continuous_sin h,
       p174_l36 _ _ continuous_const Real.continuous_sin h⟩⟩

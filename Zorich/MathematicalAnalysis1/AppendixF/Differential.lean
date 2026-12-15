@@ -45,7 +45,7 @@ theorem p612_l12 [CompleteSpace Y] (b : Branch F f a)
   have fresh : Regular F (x,f x) := ⟨r,k.1,d,k.2,i⟩
   obtain ⟨u,U,V,oU,_,m,_,_,base,cu,gu⟩ := equation_f_9 fresh (W := univ) univ_mem
   have t' : Tendsto (fun y => (y,u y)) (𝓝 x) (𝓝 (x,f x)) := by
-    simpa only [base] using (tendsto_id.prodMk_nhds cu.tendsto)
+    simpa only [base,id_eq] using (tendsto_id.prodMk_nhds cu.tendsto)
   have eq : f =ᶠ[𝓝 x] u := by
     filter_upwards [t'.eventually g, oU.mem_nhds m.1] with y hy um
     exact (hy.mp ((gu y (u y)).mpr ⟨um,rfl⟩).2).symm
@@ -63,9 +63,9 @@ lemma splitDerivative {p : X × Y} (d : DifferentiableAt ℝ F p) :
     (d.hasFDerivAt.comp p.2 (hasFDerivAt_prodMk_right p.1 p.2)).fderiv
   convert d.hasFDerivAt using 1
   rw [l, r]
-  ext z
-  simp only [coprod_apply, comp_apply, ← map_add, inl_apply, inr_apply]
-  simp
+  apply ContinuousLinearMap.ext
+  rintro ⟨x,y⟩
+  simp [coprod_apply, comp_apply, ← map_add, inl_apply, inr_apply]
 
 theorem p612_l36 {p : X × Y} (d : DifferentiableAt ℝ F p) :
     (fun z => F z - F p -
@@ -154,8 +154,9 @@ theorem equation_f_14 (b : Branch F f a) (d : DifferentiableAt ℝ F (a,f a))
       calc
         _ ≤ ‖-(L (x-a))‖ + ‖B.inverse (R x)‖ := by
           rw [eq]; exact norm_sub_le _ _
-        _ ≤ _ := add_le_add (by rw [norm_neg]; exact (L.le_opNorm _).trans
-          (mul_le_mul_of_nonneg_right bound (norm_nonneg _))) hx
+        _ ≤ _ := by
+          rw [norm_neg]
+          exact add_le_add ((L.le_opNorm _).trans (mul_le_mul_of_nonneg_right bound (norm_nonneg _))) hx
     linarith [(p613_l58_corrected v (by norm_num)).2.2 (norm_nonneg _) (norm_nonneg _) le_rfl]
   apply HasFDerivAt.of_isLittleO
   refine (small.trans_isBigO big).neg_left.congr_left fun x => ?_

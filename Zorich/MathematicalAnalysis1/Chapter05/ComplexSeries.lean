@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Zorich.MathematicalAnalysis1.Chapter05.ComplexPlane
 import Mathlib.Analysis.Analytic.RadiusLiminf
 import Mathlib.Analysis.Analytic.OfScalars
@@ -24,14 +25,14 @@ theorem proposition_5_5_2 : p288_l39 u ↔
   · intro h ε he
     obtain ⟨N,k⟩ := h ε he
     refine ⟨N,fun m hm n hn => ?_⟩
-    rw [← Finset.Ico_succ_right_eq_Icc,Finset.sum_Ico_eq_sub _ (by omega),← dist_eq_norm]
+    rw [← Finset.Ico_succ_right_eq_Icc,show Order.succ n = n+1 by rfl,Finset.sum_Ico_eq_sub _ (by omega),← dist_eq_norm]
     exact k _ (by omega) _ (by omega)
   intro h ε he
   obtain ⟨N,k⟩ := h ε he
   have aux (m n : ℕ) (hm : N < m) (hn : m < n) :
       dist (∑ i ∈ Finset.range n, u i) (∑ i ∈ Finset.range m, u i) < ε := by
     have r := k m hm (n-1) (by omega)
-    rwa [← Finset.Ico_succ_right_eq_Icc,Nat.sub_add_cancel (by omega : 1 ≤ n),
+    rwa [← Finset.Ico_succ_right_eq_Icc,show Order.succ (n-1) = n-1+1 by rfl,Nat.sub_add_cancel (by omega : 1 ≤ n),
       Finset.sum_Ico_eq_sub _ hn.le,← dist_eq_norm] at r
   refine ⟨N+1,fun m hm n hn => ?_⟩
   rcases lt_trichotomy m n with l|rfl|l
@@ -58,14 +59,14 @@ theorem example_5_5_1 (z : ℂ) : p289_l12 (fun n => z^n/n.factorial) := by
 -- 289:24-41 example AbsoluteSine | Examples 2 and 2′: odd subsequence of the norm majorant.
 theorem example_5_5_2 (z : ℂ) : p289_l12 (fun n => (-1)^n*z^(2*n+1)/(2*n+1).factorial) := by
   simpa [p289_l12,Function.comp_def,norm_mul,norm_pow,norm_div] using
-    (Real.summable_pow_div_factorial ‖z‖).comp_injective (f := fun n : ℕ => 2*n+1)
-      (by intro i j e; omega)
+    (Real.summable_pow_div_factorial ‖z‖).comp_injective (i := fun n : ℕ => 2*n+1)
+      (by intro i j e; dsimp only at e; omega)
 
 -- 289:26-41 example AbsoluteCosine | Examples 3 and 3′: even subsequence.
 theorem example_5_5_3 (z : ℂ) : p289_l12 (fun n => (-1)^n*z^(2*n)/(2*n).factorial) := by
   simpa [p289_l12,Function.comp_def,norm_mul,norm_pow,norm_div] using
-    (Real.summable_pow_div_factorial ‖z‖).comp_injective (f := fun n : ℕ => 2*n)
-      (by intro i j e; omega)
+    (Real.summable_pow_div_factorial ‖z‖).comp_injective (i := fun n : ℕ => 2*n)
+      (by intro i j e; dsimp only at e; omega)
 
 -- 289:42-46 example ComplexGeometric | Absolute convergence for norm below one, failure of ordered convergence elsewhere.
 theorem example_5_5_4 (z : ℂ) :
@@ -86,7 +87,8 @@ def p289_l47 (c : ℕ → ℂ) (a z : ℂ) (n : ℕ) := c n*(z-a)^n
 theorem proposition_5_5_3 (c : ℕ → ℂ) :
     (ofScalars ℂ c).radius⁻¹ = limsup
       (fun n => ((‖c n‖₊ ^ (1/(n:ℝ)) : ℝ≥0) : ℝ≥0∞)) atTop := by
-  simpa [← coe_nnnorm,ofScalars_norm] using (ofScalars ℂ c).radius_inv_eq_limsup
+  have h (n : ℕ) : ‖ofScalars ℂ c n‖₊ = ‖c n‖₊ := NNReal.eq (ofScalars_norm _ _ _)
+  simpa [h] using (ofScalars ℂ c).radius_inv_eq_limsup
 
 -- 290:23-25 claim InsideRadius | Absolute convergence inside the radius.
 theorem p290_l23 (h : (‖z-w‖₊ : ℝ≥0∞) < (ofScalars ℂ u).radius) :
@@ -207,7 +209,7 @@ theorem proposition_5_5_5 (hu : p289_l12 u) (hv : p289_l12 v) :
     (∑' i, u i)*(∑' j, v j) = ∑' p : ℕ × ℕ, u p.1*v p.2 := by
   refine ⟨?_,tsum_mul_tsum_of_summable_norm hu hv⟩
   simpa [norm_mul] using summable_mul_of_summable_norm (f := fun i => ‖u i‖) (g := fun i => ‖v i‖)
-    (by simpa using hu : Summable fun i => ‖‖u i‖‖) (by simpa using hv : Summable fun i => ‖‖v i‖‖)
+    (by simpa [p289_l12] using hu : Summable fun i => ‖‖u i‖‖) (by simpa [p289_l12] using hv : Summable fun i => ‖‖v i‖‖)
 
 -- 292:71-79 definition ComplexExponentialSum | (5.117) Exponential defined by the factorial series.
 theorem p292_l71 (z : ℂ) : HasSum (fun n : ℕ => z^n/n.factorial) (exp z) := by
@@ -231,7 +233,8 @@ abbrev p293_l04 := @Complex.exp_mul_I
 -- 293:35-43 claim CircularParity | Negation and the negative imaginary exponential.
 theorem p293_l35 (z : ℂ) :
     cos (-z) = cos z ∧ sin (-z) = -sin z ∧ exp (-z*I) = cos z-sin z*I := by
-  simp [exp_mul_I,sub_eq_add_neg]
+  rw [exp_mul_I]
+  simp [sub_eq_add_neg]
 
 -- 293:44-65 claim ExponentialCircular | (5.121) Both trigonometric functions recovered from exponentials.
 theorem p293_l44 (z : ℂ) :
@@ -244,7 +247,8 @@ theorem p293_l44 (z : ℂ) :
 -- 294:4-15 counterexample CoshVariableMismatch | Setting y=0 and z=1 gives unequal values.
 theorem p294_l04_obstruction : cosh 0 ≠ cosh 1 := by
   have e := Real.one_lt_cosh.mpr (by norm_num : (1:ℝ) ≠ 0)
-  intro h; have k := congrArg Complex.re h; simp at k; linarith
+  intro h
+  exact e.ne (by simpa [← Complex.ofReal_one, Complex.cosh_ofReal_re] using congrArg Complex.re h)
 
 -- 294:4-15 correction ExponentialHyperbolic | (5.122) Consistent argument.
 theorem p294_l04_corrected (z : ℂ) :

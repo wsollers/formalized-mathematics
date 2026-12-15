@@ -160,7 +160,7 @@ theorem p246_l31 (p : ContinuousOn f X) (q : ContinuousOn g X) :
     ContinuousOn (f+g) X ∧ ContinuousOn (f-g) X ∧ ContinuousOn (f ⊔ g) X ∧
     ContinuousOn (f ⊓ g) X ∧ ContinuousOn (f*g) X ∧
     ((∀ y ∈ X, g y ≠ 0) → ContinuousOn (f/g) X) :=
-  ⟨p.add q,p.sub q,p.max q,p.min q,p.mul q,fun h => p.div q h⟩
+  ⟨p.add q,p.sub q,(fun x hx => (p x hx).max (q x hx)),(fun x hx => (p x hx).min (q x hx)),p.mul q,fun h => p.div q h⟩
 abbrev ContinuousDomainArithmetic := @p246_l31
 
 -- 246:35-42 The maximum quotient is continuous off the two denominator zeros.

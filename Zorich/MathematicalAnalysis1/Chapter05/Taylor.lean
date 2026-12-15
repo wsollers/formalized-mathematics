@@ -47,14 +47,14 @@ theorem corollary_5_3_3_2 (hx : a ≠ x) (h : ContDiffOn ℝ n f (uIcc a x))
 -- 240:18-45 example ExponentialTaylor | (5.57–59) Maclaurin expansion and Lagrange error with its strict bound off zero.
 theorem example_5_3_3 (n : ℕ) (x : ℝ) : HasSum (fun i : ℕ => x^i/i.factorial) (exp x) ∧
     (x ≠ 0 → ∃ t ∈ uIoo 0 x, p238_l42 exp n (uIcc 0 x) 0 x = exp t*x^(n+1)/(n+1).factorial ∧
-      |exp t*x^(n+1)/(n+1).factorial| < exp |x|*|x|^(n+1)/(n+1).factorial) := by
+      |exp t*x^(n+1)/(n+1).factorial| < exp |x| * |x|^(n+1)/(n+1).factorial) := by
   refine ⟨p165_l29 x,fun h => ?_⟩
   obtain ⟨t,p,e⟩ := taylor_mean_remainder_lagrange_iteratedDeriv h.symm
     (contDiff_exp.contDiffOn (n := (n:WithTop ℕ∞)+1))
   refine ⟨t,p,by simpa [p238_l42,example_5_2_17] using e,?_⟩
   have l : t < |x| := p.2.trans_le (max_le (abs_nonneg _) (le_abs_self _))
   rw [abs_div,abs_mul,abs_pow,abs_of_pos (exp_pos _),abs_of_pos (by positivity : (0:ℝ)<(n+1).factorial)]
-  gcongr; exact exp_lt_exp.mpr l
+  gcongr
 
 -- 241:4-9 example FixedBaseTaylor | Every positive nonunit base.
 theorem example_5_3_4 (a x : ℝ) (ha : 0 < a) (hn : a ≠ 1) :
@@ -67,7 +67,7 @@ theorem example_5_3_5 (n : ℕ) (h : x ≠ 0) :
     ∃ t ∈ uIoo 0 x, p238_l42 sin n (uIcc 0 x) 0 x =
       sin (t+((n+1:ℕ):ℝ)*π/2)*x^(n+1)/(n+1).factorial := by
   refine ⟨p165_l39 x,?_⟩
-  simpa [p238_l42,example_5_2_18] using
+  simpa only [p238_l42,example_5_2_18,sub_zero,smul_eq_mul] using
     taylor_mean_remainder_lagrange_iteratedDeriv (f := sin) (n := n) h.symm (by fun_prop)
 
 -- 241:33-50 example CosineTaylor | (5.62–63) Even series and shifted phase remainder.
@@ -76,7 +76,7 @@ theorem example_5_3_6 (n : ℕ) (h : x ≠ 0) :
     ∃ t ∈ uIoo 0 x, p238_l42 cos n (uIcc 0 x) 0 x =
       cos (t+((n+1:ℕ):ℝ)*π/2)*x^(n+1)/(n+1).factorial := by
   refine ⟨p165_l34 x,?_⟩
-  simpa [p238_l42,example_5_2_19] using
+  simpa only [p238_l42,example_5_2_19,sub_zero,smul_eq_mul] using
     taylor_mean_remainder_lagrange_iteratedDeriv (f := cos) (n := n) h.symm (by fun_prop)
 
 -- 241:51-65 example HyperbolicSineTaylor | (5.64) Positive odd series.
@@ -197,7 +197,7 @@ theorem p246_l20 (h : Convex ℝ E) (k : a ∈ E) (c : ContDiffOn ℝ n f E) :
 theorem p246_l45_obstruction : let g := fun x : ℝ => if x < 1 then (0:ℝ) else 1
     g 1-g 0 = 1 ∧ ∀ t ∈ Ioo (0:ℝ) 1, HasDerivAt g 0 t := by
   intro g
-  refine ⟨by norm_num [g],fun t ht => (hasDerivAt_const _ _).congr_of_eventuallyEq ?_⟩
+  refine ⟨by norm_num [g],fun t ht => (hasDerivAt_const t (0:ℝ)).congr_of_eventuallyEq ?_⟩
   filter_upwards [gt_mem_nhds ht.2] with z hz using if_pos hz
 
 -- 247:19-33 claim NextPowerBound | The intermediate-point derivative bound gives order n+1 with its factorial.
@@ -216,14 +216,14 @@ theorem p247_l34 (n : ℕ) :
     (fun x => sinh x-∑ i ∈ Finset.range (n+1), x^(2*i+1)/(2*i+1).factorial)
       =O[𝓝 0] (fun x => x^(2*n+3)) := by
   constructor
-  · simpa [monomial,div_eq_mul_inv,mul_comm,Nat.mul_add] using
+  · simpa [monomial,div_eq_mul_inv,mul_comm,Nat.mul_add,Nat.add_mul] using
       tailBound (c := fun i => ((2*i).factorial:ℝ)⁻¹) (d := fun i => 2*i)
-        (F := cosh) (by intro i j h; omega)
-        (fun x _ => by simpa [monomial,div_eq_mul_inv,mul_comm] using example_5_3_8 x) (n+1)
-  simpa [monomial,div_eq_mul_inv,mul_comm,Nat.mul_add,add_assoc] using
+        (F := cosh) (by intro i j h; dsimp only; omega)
+        (fun x _ => by simpa [show monomial = (fun c d x n => c n * x ^ d n) from rfl,div_eq_mul_inv,mul_comm] using example_5_3_8 x) (n+1)
+  simpa [monomial,div_eq_mul_inv,mul_comm,Nat.mul_add,Nat.add_mul,add_assoc] using
     tailBound (c := fun i => ((2*i+1).factorial:ℝ)⁻¹) (d := fun i => 2*i+1)
-      (F := sinh) (by intro i j h; omega)
-      (fun x _ => by simpa [monomial,div_eq_mul_inv,mul_comm] using example_5_3_7 x) (n+1)
+      (F := sinh) (by intro i j h; dsimp only; omega)
+      (fun x _ => by simpa [show monomial = (fun c d x n => c n * x ^ d n) from rfl,div_eq_mul_inv,mul_comm] using example_5_3_7 x) (n+1)
 
 abbrev TaylorAtMember := @definition_5_3_5
 abbrev MatchingJet := @p238_l19

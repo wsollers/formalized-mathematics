@@ -69,7 +69,7 @@ theorem exercise_4_1_6_log (p : 0 < c) : Lip Real.log (Ici c) (1/c) := by
     have v := p.trans_le j
     rw [← Real.log_div u.ne' v.ne']
     apply (Real.log_le_sub_one_of_pos (div_pos u v)).trans
-    rw [show x/y-1 = (x-y)/y by field_simp; ring,one_div,inv_mul_eq_div]
+    rw [show x/y-1 = (x-y)/y by field_simp <;> ring,one_div,inv_mul_eq_div]
     exact (div_le_div_of_nonneg_right (le_abs_self _) v.le).trans
       (div_le_div_of_nonneg_left (abs_nonneg _) p j)
   intro x i y j
@@ -79,7 +79,8 @@ theorem exercise_4_1_6_log (p : 0 < c) : Lip Real.log (Ici c) (1/c) := by
 
 theorem proposition_4_1_8_2_corrected (p : 0 < a) (k : a ≠ 1) (q : 0 < c) :
     UC (Real.logb a) (Ici c) := by
-  simpa only [Real.logb,div_eq_mul_inv,mul_comm] using
+  unfold Real.logb
+  simpa only [div_eq_mul_inv,mul_comm] using
     proposition_4_1_11_2 (exercise_4_1_4 (by positivity) (exercise_4_1_6_log q)) (Real.log a)⁻¹
 
 theorem proposition_4_1_8_2_counterexample : ¬ ∃ x : ℝ, (1:ℝ)^x = 2 := by simp
@@ -95,7 +96,7 @@ theorem p157_l29 (k : ℕ) :
   have t (n : ℕ) : logSample n = 1/(Real.exp 1)^n := by
     rw [logSample,Real.exp_neg,← Real.exp_nat_mul,mul_one,one_div]
   refine ⟨t k,?_,?_⟩
-  · rw [t,t,pow_succ]; field_simp; ring
+  · rw [t,t,pow_succ] <;> field_simp <;> ring
   · simp only [logSample,Real.log_exp,Nat.cast_add,Nat.cast_one]; ring
 
 theorem p157_l26 {f : ℝ → ℝ} {S : Set ℝ} (p : 0 < e)

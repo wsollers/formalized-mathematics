@@ -32,7 +32,7 @@ theorem example_5_3_1 :
       (by norm_num : (-1:ℝ)<0))] with x hx h
     have p : -1 < x := lt_of_le_of_ne hx.1 (Ne.symm hx.2)
     norm_num [figure_5_8,show x < 2 from lt_trans h (by norm_num)]
-    nlinarith [show x < 0 from h]
+    rw [abs_of_neg h]; linarith
   · filter_upwards [self_mem_nhdsWithin] with x hx
     have p : x ≠ 0 := hx.2
     norm_num [figure_5_8]; split_ifs <;> nlinarith [sq_pos_of_ne_zero p]
@@ -78,14 +78,14 @@ theorem p233_l35_obstruction :
     (∀ h : ℝ, ((1+h)-1)^2-(1-1)^2 = (0+h)*h) ∧
     ¬ Tendsto (fun h : ℝ => h) (𝓝[≠] 1) (𝓝 0) := by
   refine ⟨fun x _ => by simp [sq_nonneg],?_,fun h => by ring,?_⟩
-  · simpa using ((hasDerivAt_id' (1:ℝ)).sub_const 1).pow 2
+  · simpa [Pi.pow_def] using ((hasDerivAt_id' (1:ℝ)).sub_const 1).pow 2
   intro h
   exact one_ne_zero (tendsto_nhds_unique (tendsto_id.mono_left nhdsWithin_le_nhds) h)
 
 -- 234:14-17 counterexample EndpointFermat | The strict endpoint maximum has nonzero relative derivative.
 theorem p234_l14 : HasDerivWithinAt figure_5_8 (-2) (Ici (-1)) (-1) := by
   apply HasDerivAt.hasDerivWithinAt
-  have h : HasDerivAt (fun x : ℝ => x^2) (-2) (-1) := by norm_num; convert hasDerivAt_pow 2 (-1:ℝ); norm_num
+  have h : HasDerivAt (fun x : ℝ => x^2) (-2) (-1) := by simpa using hasDerivAt_pow 2 (-1:ℝ)
   apply h.congr_of_eventuallyEq
   filter_upwards [gt_mem_nhds (by norm_num : (-1:ℝ) < 2)] with x hx using if_pos hx
 
@@ -123,6 +123,7 @@ theorem p236_l09 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   obtain ⟨t,p,q⟩ := theorem_5_3_1 h (L.continuous.comp_continuousOn c) v
   have j := L.hasFDerivAt.comp_hasDerivAt t ((u t p).differentiableAt (isOpen_Ioo.mem_nhds p)).hasDerivAt
   rw [j.deriv,Function.comp_apply,Function.comp_apply,← map_sub,e] at q
+  change ‖r b-r a‖ = L (deriv r t)*(b-a) at q
   rw [q]
   apply mul_le_mul_of_nonneg_right _ (sub_nonneg.mpr h.le)
   exact (le_abs_self _).trans ((L.le_opNorm _).trans ((mul_le_of_le_one_left
@@ -187,7 +188,7 @@ theorem proposition_5_3_2 (h : a < b) (c : ContinuousOn f (Icc a b))
 theorem p237_l51 (t : ℝ) : HasDerivAt (fun s => ((cos s,sin s),s)) ((-sin t,cos t),1) t ∧
     ((cos (2*π),sin (2*π)),2*π) - ((cos 0,sin 0),0) = ((0,0),2*π) ∧
     (-sin t,cos t) ≠ (0,0) := by
-  refine ⟨(p235_l31 t).2.1.prodMk (hasDerivAt_id' t),by simp,fun e => ?_⟩
+  refine ⟨(p235_l31 t).2.1.prodMk (hasDerivAt_id' t),by simp <;> rfl,fun e => ?_⟩
   simp at e; have p := (p235_l31 t).2.2; simp [e.1,e.2] at p
 
 abbrev LocalExtremalPair := @definition_5_3_1

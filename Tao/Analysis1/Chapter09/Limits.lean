@@ -130,8 +130,8 @@ abbrev AmbientExtension := @p238_l29
 theorem example_9_3_8 : LocallyClose (Icc 1 3) (·^2) 2 4 0.01 := by
   refine ⟨adheres (by norm_num),0.001,by norm_num,by norm_num,fun y m => ?_⟩
   obtain ⟨l,u⟩ := abs_lt.mp m.2
-  exact abs_le.mpr (by constructor <;> nlinarith [mul_pos (sub_pos.mpr u)
-    (show 0 < y+2.001 by linarith)])
+  have k := mul_pos (sub_pos.mpr u) (show 0 < y+2.001 by linarith)
+  exact abs_le.mpr (by constructor <;> nlinarith)
 abbrev SquareFinerWindow := example_9_3_8
 
 theorem seqWithin {u : Stream} (m : ∀ i, u i ∈ E) (t : Approaches u x) :

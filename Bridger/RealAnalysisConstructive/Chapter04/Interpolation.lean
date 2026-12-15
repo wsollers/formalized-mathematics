@@ -17,7 +17,9 @@ theorem p170_l11 (x y : ℕ → ℝ) (f : ℕ → ℝ → ℝ) (n : ℕ) (h : Pi
     | succ j _ ih => exact (ih (by omega)).trans (h j (by omega)).1.le
   induction n with
   | zero =>
-    exact ⟨_,constantUC (y 0) _,fun _ t => by omega,fun i t => by obtain rfl : i = 0 := by omega; rfl⟩
+    exact ⟨_,constantUC (y 0) _,fun _ t => by omega,fun i t => by
+      obtain rfl : i = 0 := by omega
+      rfl⟩
   | succ n ih =>
     obtain ⟨F,u,k,l⟩ := ih (fun i t => h i (by omega)) (fun i j o s => m i j o (by omega))
     obtain ⟨a,b,c,d⟩ := h n (by omega)

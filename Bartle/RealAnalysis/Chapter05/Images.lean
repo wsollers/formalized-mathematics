@@ -21,10 +21,10 @@ theorem exercise_5_3_15 (h : a < b) :
   have t : ContinuousOn square (Icc a b) := example_5_1_6_c.continuousOn
   constructor
   · intro l
-    have m := (squaresPlus l).mono (Icc_subset_Ici_self (b := b))
+    have m := (squaresPlus l).mono (Icc_subset_Ici_self : Icc a b ⊆ Ici a)
     exact ⟨t.image_Ioo_of_strictMonoOn h.le m,t.image_Icc_of_monotoneOn h.le m.monotoneOn⟩
   · intro l
-    have m := (squaresMinus l).mono (Icc_subset_Iic_self (a := a))
+    have m := (squaresMinus l).mono (Icc_subset_Iic_self : Icc a b ⊆ Iic b)
     exact ⟨t.image_Ioo_of_strictAntiOn h.le m,t.image_Icc_of_antitoneOn h.le m.antitoneOn⟩
 
 theorem hint_5_3_15 (h : a < 0) (k : 0 < b) :
@@ -71,7 +71,7 @@ theorem exercise_5_3_16 (h : 0 ≤ a) (k : a ≤ b) :
   have p := decayOn.mono s
   have q := decayAnti.mono s
   exact ⟨p.image_Ioo_of_strictAntiOn k q,p.image_Icc_of_antitoneOn k q.antitoneOn,
-    p.image_Ico_of_strictAntiOn k q,fun S => (image_image _ _ _).symm⟩
+    p.image_Ico_of_strictAntiOn k q,fun S => (image_image decay square S).symm⟩
 theorem hint_5_3_16 (l : a < b) :
     (a < 0 → 0 < b → bell '' Ioo a b = Ioc (min (bell a) (bell b)) 1) ∧
     (0 < a → bell '' Ioo a b = Ioo (bell b) (bell a)) ∧ bell '' Icc (-1) 1 = Icc (1/2) 1 := by
@@ -81,16 +81,18 @@ theorem hint_5_3_16 (l : a < b) :
     rw [E,hint_5_3_15 h k |>.1,(exercise_5_3_16 le_rfl ((sq_nonneg a).trans (le_max_left _ _))).2.2.1]
     have m := decayAnti.antitoneOn
     rcases le_total (a^2) (b^2) with u|u
-    · rw [max_eq_right u,min_eq_right (show bell b ≤ bell a from m (sq_nonneg _) (sq_nonneg _) u)]
+    · rw [max_eq_right u,min_eq_right (show bell b ≤ bell a from m (mem_Ici.mpr (sq_nonneg _)) (mem_Ici.mpr (sq_nonneg _)) u)]
       simp [decay,bell]
-    · rw [max_eq_left u,min_eq_left (show bell a ≤ bell b from m (sq_nonneg _) (sq_nonneg _) u)]
+    · rw [max_eq_left u,min_eq_left (show bell a ≤ bell b from m (mem_Ici.mpr (sq_nonneg _)) (mem_Ici.mpr (sq_nonneg _)) u)]
       simp [decay,bell]
   constructor
   · intro h
     rw [E,((exercise_5_3_15 l).1 h.le).1]
-    exact (exercise_5_3_16 (sq_nonneg _) ((squaresPlus h.le) le_rfl l.le l).le).1
+    exact (exercise_5_3_16 (sq_nonneg _) ((squaresPlus h.le) (mem_Ici.mpr le_rfl) (mem_Ici.mpr l.le) l).le).1
   · rw [E,(hint_5_3_15 (by norm_num : (-1:ℝ)<0) zero_lt_one).2]
-    norm_num [(exercise_5_3_16 (a := 0) (b := 1) le_rfl zero_le_one).2.1,decay]
+    norm_num only [neg_one_sq,one_pow,max_self]
+    rw [(exercise_5_3_16 (a := 0) (b := 1) le_rfl zero_le_one).2.1]
+    norm_num [decay]
 
 theorem exercise_5_3_16_rays (h : 0 ≤ a) :
     decay '' Ici a = Ioc 0 (decay a) ∧ decay '' Ioi a = Ioo 0 (decay a) := by
@@ -130,7 +132,7 @@ theorem figure_5_3_4 : Continuous bell ∧ (∀ x, bell (-x) = bell x ∧ 0 < be
 theorem p146_l27 : bell '' Ioo (-1) 1 = Ioc (1/2) 1 ∧ ¬ IsOpen (bell '' Ioo (-1) 1) ∧
     bell '' Ici 0 = Ioc 0 1 ∧ ¬ IsClosed (bell '' Ici 0) := by
   have E : bell '' Ioo (-1) 1 = Ioc (1/2) 1 := by
-    simpa [bell] using (hint_5_3_16 (by norm_num : (-1:ℝ)<1)).1 (by norm_num) zero_lt_one
+    convert (hint_5_3_16 (by norm_num : (-1:ℝ)<1)).1 (by norm_num) zero_lt_one using 1 <;> norm_num [bell]
   have H : bell '' Ici 0 = Ioc 0 1 := by
     rw [(exercise_5_3_16 (a := 0) (b := 1) le_rfl zero_le_one).2.2.2,
       (hint_5_3_15_rays 0).2.2 _ (Or.inl Subset.rfl),(exercise_5_3_16_rays le_rfl).1]
@@ -139,7 +141,7 @@ theorem p146_l27 : bell '' Ioo (-1) 1 = Ioc (1/2) 1 ∧ ¬ IsOpen (bell '' Ioo (
   refine ⟨rfl,fun o => ?_,rfl,fun cl => ?_⟩
   · obtain ⟨d,hd,h⟩ := Metric.isOpen_iff.mp o 1 (by norm_num)
     have q := h (show 1+d/2 ∈ Metric.ball (1:ℝ) d by
-      simp [Metric.mem_ball,Real.dist_eq,abs_of_pos (half_pos hd),half_lt_self hd])
+      simp [Metric.mem_ball,Real.dist_eq,abs_of_pos hd,abs_of_pos (half_pos hd),half_lt_self hd])
     linarith [q.2]
   · have z := cl.closure_eq
     rw [closure_Ioc zero_ne_one] at z

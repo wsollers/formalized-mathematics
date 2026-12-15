@@ -56,7 +56,7 @@ theorem p163_l19 (l : a ≤ b) (m : MonotoneOn f (Icc a b)) (S : Finset ℝ)
   exact aux S h _ (m (left_mem_Icc.mpr l) (right_mem_Icc.mpr l) l) fun x hx => by
     rcases (h x hx).2.eq_or_lt with e|e
     · subst x
-      have n : ¬ after (Icc a b) b := fun ⟨_,j,r⟩ => j.2.not_lt r
+      have n : ¬ after (Icc a b) b := fun ⟨_,j,r⟩ => (not_lt_of_ge j.2) r
       simp [high,n]
     exact aboveHigh m (h x hx) (right_mem_Icc.mpr l) e
 theorem figure_5_6_2 (l : a ≤ b) (m : MonotoneOn f (Icc a b)) (S : Finset ℝ)
@@ -83,8 +83,10 @@ theorem p164_l03 (m : p161_l32 f univ) (h : p141_l50 f) :
     Continuous f ∧ ∀ x, f x = f 1*x := by
   have e : ∃ x, ContinuousAt f x := by
     by_contra! k
-    exact not_countable_univ ((theorem_5_6_4 m).mono fun x _ =>
-      ⟨mem_univ x,by simpa [continuousWithinAt_univ] using k x⟩)
+    apply (not_countable_univ (α := ℝ))
+    apply (theorem_5_6_4 m).mono
+    intro x _
+    exact ⟨mem_univ x,by simpa only [continuousWithinAt_univ] using k x⟩
   obtain ⟨x,p⟩ := e
   exact ⟨exercise_5_2_12 h p,exercise_5_2_13 h (exercise_5_2_12 h p)⟩
 

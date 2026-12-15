@@ -15,7 +15,7 @@ theorem p212_l38 :
   constructor
   · intro h
     by_cases a : 1 ∈ s <;> by_cases b : 2 ∈ s
-    · have e : s = {1,2} := Subset.antisymm h (by simp [a,b])
+    · have e : s = {1,2} := Subset.antisymm h (by intro i hi; rcases hi with rfl | hi; exact a; exact mem_singleton_iff.mp hi ▸ b)
       simp [e]
     · have e : s = {1} := by ext i; have u := @h i; simp at u ⊢; grind
       simp [e]

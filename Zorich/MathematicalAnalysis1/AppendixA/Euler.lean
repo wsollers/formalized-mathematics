@@ -12,10 +12,10 @@ theorem problem_a_5_6_series (z : ℂ) :
       exp (I*z) = cos z + I*sin z := by
   have s : HasSum (fun n : ℕ => (I*z)^n / n.factorial) (cos z + I*sin z) := by
     refine HasSum.even_add_odd ?_ ?_
-    · convert Chapter05.p292_l80 z using 1
+    · convert! Chapter05.p292_l80 z using 1
       funext n
       rw [mul_pow, pow_mul I, I_sq]
-    · convert (Chapter05.p292_l84 z).mul_left I using 1
+    · convert! (Chapter05.p292_l84 z).mul_left I using 1
       funext n
       rw [mul_pow, pow_succ I, pow_mul I, I_sq]
       ring

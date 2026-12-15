@@ -19,6 +19,10 @@ abbrev Absolute := definition_3_3_26
 def Conditional (s : SeqR) := Conv s ∧ ¬Absolute s
 variable {s t : SeqR} {x y r : ℝ}
 
+@[simp] lemma pref_zero_sequence : pref (fun _ => 0) = fun _ => 0 := by
+  funext n
+  simp [pref]
+
 @[simp] lemma pref_zero (s : SeqR) : pref s 0 = 0 := by simp [pref]
 lemma step (s : SeqR) (n : ℕ) : pref s (n+1) = pref s n+s n := sum_range_succ _ _
 theorem p130_l03 (s : SeqR) : definition_3_3_1 s 0 = s 0 ∧
@@ -37,10 +41,14 @@ lemma escapesUp (p : ∀ i, 0 ≤ s i) :
   rw [positiveSum p]; exact not_summable_iff_tendsto_nat_atTop_of_nonneg p
 abbrev PositiveSeriesDichotomy := @escapesUp
 lemma SumTo.scale (h : SumTo s x) (c : ℝ) : SumTo (fun n => c*s n) (c*x) := by
-  simpa [SumTo,Lim,pref,mul_sum] using h.const_mul c
+  unfold SumTo Lim
+  unfold pref
+  simpa [pref,mul_sum] using h.const_mul c
 theorem proposition_3_3_3 (h : SumTo s x) (k : SumTo t y) (c d : ℝ) :
     SumTo (fun n => c*s n+d*t n) (c*x+d*y) := by
-  simpa [SumTo,Lim,pref,sum_add_distrib,mul_sum] using (h.const_mul c).add (k.const_mul d)
+  unfold SumTo Lim
+  unfold pref
+  simpa [pref,sum_add_distrib,mul_sum] using (h.const_mul c).add (k.const_mul d)
 
 lemma bothSides (h : ∀ n, ∃ i ≥ n, s i ≤ 0) (k : ∀ n, ∃ i ≥ n, 1 ≤ s i) :
     ¬(∃ x, Lim s x) ∧ ¬(Tendsto s atTop atTop ∨ Tendsto s atTop atBot) := by
@@ -89,8 +97,10 @@ theorem example_3_3_5 :
     intro n
     simpa [pref] using sum_le_sum (s := range n)
       (fun i _ => show (1:ℝ) ≤ (i:ℝ)+1 by simp)
-  exact ⟨u,by simpa [Function.comp_def,pref,log_div,log_pow,one_div] using
-    tendsto_neg_atTop_atBot.comp u⟩
+  refine ⟨u, (tendsto_neg_atTop_atBot.comp u).congr fun n => ?_⟩
+  simp [Function.comp_def,pref,log_div,log_pow,one_div,Finset.sum_neg_distrib,neg_add_rev]
+  rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl; intro i _; ring
 
 def zenoList (i : ℕ) := (1:ℝ)/2^(i+1)
 theorem p131_l18 (n : ℕ) :
@@ -130,7 +140,7 @@ theorem corollary_3_3_9 (a : ℝ) (p : |r| < 1) : SumTo (fun i => a*r^i) (a/(1-r
   rw [sub_zero,mul_one] at u
   exact u.congr fun i => (proposition_3_3_8_corrected a (abs_lt.mp p).2.ne i).symm
 theorem p131_l135 (a : ℝ) (p : |r| < 1) (n : ℕ) :
-    |pref (fun i => a*r^i) n-a/(1-r)| = |a/(1-r)|*|r|^n := by
+    |pref (fun i => a*r^i) n-a/(1-r)| = |a/(1-r)| * |r|^n := by
   rw [proposition_3_3_8_corrected a (abs_lt.mp p).2.ne,← abs_pow,← abs_mul,
     show a*(1-r^n)/(1-r)-a/(1-r) = -(a/(1-r)*r^n) by ring,abs_neg]
 theorem example_3_3_10 : SumTo (fun n => (-1:ℝ)^n/2^n) (2/3) := by
@@ -157,7 +167,7 @@ theorem proposition_3_3_11_1 (s : SeqR) (N : ℕ) : Conv s ↔ Conv (tail s N) :
   constructor
   · rintro ⟨x,h⟩; exact ⟨_,(proposition_3_3_11_2 s N x).mp h⟩
   · rintro ⟨x,h⟩
-    exact ⟨x+pref s N,(proposition_3_3_11_2 _ _ _).mpr (by simpa using h)⟩
+    exact ⟨x+pref s N,(proposition_3_3_11_2 s N _).mpr (by simpa using h)⟩
 abbrev exercise_3_3_1_a := proposition_3_3_11_1
 abbrev exercise_3_3_1_b := proposition_3_3_11_2
 theorem p132_l49 (s : SeqR) {m n : ℕ} (p : m ≤ n) :
@@ -199,7 +209,7 @@ theorem example_3_3_15 : Lim third (1/3) ∧ Tendsto (pref third) atTop atTop :=
     norm_num at v
     apply v.congr'
     filter_upwards [eventually_gt_atTop 0] with n p
-    unfold third; field_simp; ring
+    unfold third; field_simp <;> ring
   exact ⟨h,(escapesUp (fun n => by unfold third; positivity)).mp
     (corollary_3_3_14 fun t => (by norm_num : (1:ℝ)/3 ≠ 0) (tendsto_nhds_unique h t))⟩
 

@@ -43,7 +43,7 @@ lemma dominated [l.NeBot] (s : OrdConnected S) (u : LocalUC f S) (v : LocalUC g 
 
 theorem proposition_5_3_18_1 (u : LocalUC f (Ici a)) (v : LocalUC g (Ici a))
     (h : ∀ x ∈ Ici a, 0 ≤ f x ∧ f x ≤ g x) (t : AtRight g a) : AtRight f a :=
-  dominated ordConnected_Ici u v le_rfl (Ici_mem_atTop a)
+  dominated ordConnected_Ici u v (Set.mem_Ici.mpr le_rfl) (Ici_mem_atTop a)
     (fun x i => by rw [abs_of_nonneg (h x i).1]; exact (h x i).2) t
 abbrev IntegralComparison := @proposition_5_3_18_1
 
@@ -52,10 +52,10 @@ theorem proposition_5_3_18_2 (u : LocalUC f (Ici a)) (v : LocalUC g (Ici a))
     Tendsto (area g a) atTop atTop := by
   rcases t with t|t
   · obtain ⟨x,i,j⟩ := ((eventually_ge_atTop a).and (t.eventually (eventually_lt_atBot 0))).exists
-    exact (j.not_ge (localNonneg u le_rfl i i (fun y k => (h y k.1).1))).elim
+    exact (j.not_ge (localNonneg u (Set.mem_Ici.mpr le_rfl) i i (fun y k => (h y k.1).1))).elim
   · apply tendsto_atTop_mono' _ _ t
     filter_upwards [eventually_ge_atTop a] with x i
-    exact areaMono i (ucCont (u le_rfl i)) (ucCont (v le_rfl i)) (fun y j => (h y j.1).2)
+    exact areaMono i (ucCont (u (mem_Ici.mpr le_rfl) i)) (ucCont (v (Set.mem_Ici.mpr le_rfl) i)) (fun y j => (h y j.1).2)
 abbrev IntegralDivergenceComparison := @proposition_5_3_18_2
 
 abbrev exercise_5_3_2 := @proposition_5_3_18_2
@@ -69,7 +69,7 @@ lemma dominatedEventually (u : LocalUC f (Ici a)) (v : LocalUC g (Ici a))
   have o := le_max_left a b
   exact (lemma_5_3_12 u o).1.mp (dominated ordConnected_Ici
     (localRestrict u (Ici_subset_Ici.mpr o)) (localRestrict v (Ici_subset_Ici.mpr o))
-    le_rfl (Ici_mem_atTop _) (fun x i => q x ((le_max_right _ _).trans i))
+    (Set.mem_Ici.mpr le_rfl) (Ici_mem_atTop _) (fun x i => q x ((le_max_right _ _).trans i))
     ((lemma_5_3_12 v o).1.mpr t))
 
 lemma scaledRight (u : LocalUC f (Ici a)) (t : AtRight f a) (r : ℝ) :
@@ -77,7 +77,7 @@ lemma scaledRight (u : LocalUC f (Ici a)) (t : AtRight f a) (r : ℝ) :
   obtain ⟨x,h⟩ := t
   refine ⟨r*x,(h.const_mul r).congr' ?_⟩
   filter_upwards [eventually_ge_atTop a] with b o
-  exact (areaScale o (ucCont (u le_rfl o)) r).symm
+  exact (areaScale o (ucCont (u (Set.mem_Ici.mpr le_rfl) o)) r).symm
 
 theorem proposition_5_3_19 (u : LocalUC f (Ici a)) (v : LocalUC g (Ici a))
     (p : ∀ x ∈ Ici a, 0 ≤ f x) (q : ∀ x ∈ Ici a, 0 ≤ g x)
@@ -133,14 +133,15 @@ theorem p198_l04 (k : UC f S) : UC (PositivePart f) S ∧ UC (NegativePart f) S 
     intro e q
     obtain ⟨d,p,r⟩ := k e q
     exact ⟨d,p,fun x i y j z => (abs_abs_sub_abs_le_abs_sub _ _).trans (r x i y j z)⟩
-  simpa only [PositivePart,NegativePart,p197_l65,p197_l68,div_eq_mul_inv,mul_comm] using
+  change UC (fun x => (|f x|+f x)/2) S ∧ UC (fun x => (|f x|-f x)/2) S
+  simpa only [div_eq_mul_inv,mul_comm] using
     And.intro (proposition_4_1_11_2 (proposition_4_1_11_1 t k) (2:ℝ)⁻¹)
       (proposition_4_1_11_2 (exercise_4_1_2_difference t k) (2:ℝ)⁻¹)
 abbrev UniformParts := @p198_l04
 
 theorem corollary_5_3_23_1_corrected (u : LocalUC f (Ici a))
     (t : AtRight (fun x => |f x|) a) : AtRight f a :=
-  dominated ordConnected_Ici u (localAbs u) le_rfl (Ici_mem_atTop a) (fun _ _ => le_rfl) t
+  dominated ordConnected_Ici u (localAbs u) (Set.mem_Ici.mpr le_rfl) (Ici_mem_atTop a) (fun _ _ => le_rfl) t
 abbrev AbsoluteRightConvergence := @corollary_5_3_23_1_corrected
 
 theorem corollary_5_3_23_2_corrected (h : AbsolutelyIntegrable f) : ∃ L, Whole f L := by
