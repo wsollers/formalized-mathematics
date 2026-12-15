@@ -1,9 +1,9 @@
 # Remaining work on the four analysis books
 
 Snapshot: [15 December 2026, `9417142`][snapshot]. All four books have been
-read through their final mathematical units. **Lean was not run and the
-proofs remain unverified.** Use these drafts to compare statements and
-proof strategies, not yet as a checked reference.
+read through their final mathematical units. The snapshot records draft
+coverage before compilation. Check the [Lean build][ci] for compilation
+status and the issue records below for unresolved mathematical readings.
 
 **Start the proof work with Zorich §5.3.** Its endpoint Taylor result and
 coefficient uniqueness argument support several later exercises. For
@@ -134,24 +134,23 @@ exclusion notes only when the replacement source resolves the ambiguity.
    correction. For a genuine proof gap, supply the original conclusion
    under the original hypotheses and update the import list and progress
    notes. Do not count a second source occurrence as a second proof.
-3. **Only when compilation is authorized**, plan a separate verification
-   pass. The [Lake configuration][lake] does not register these four author
-   libraries. Arrange explicit build coverage for each root, check its
-   imports with the pinned toolchain, and audit the assumptions of the
-   comparison theorems. A successful default build alone would not suffice.
+3. All four author roots are now [default Lake targets][lake]. Check the
+   [GitHub build][ci] for the revision under review, repair compilation
+   failures and audit the assumptions of each comparison theorem before
+   using it as a reference.
 
 [snapshot]: https://github.com/wsollers/formalized-mathematics/commit/941714225e766dbc2ff8d550f54306cbaa37ac01
 [tao]: Tao/Analysis1/PROGRESS.md
 [tao-issues]: Tao/Analysis1/coverage/issues.json
 [choice]: Tao/Analysis1/Chapter08/Choice.lean
 [pi]: Tao/Analysis1/Chapter05/Pi.lean
-[zorich]: Zoerich/MathematicalAnalysis1/PROGRESS.md
-[zorich-issues]: Zoerich/MathematicalAnalysis1/coverage/issues.json
-[zorich-manifest]: Zoerich/MathematicalAnalysis1/coverage/manifest.json
-[dual]: Zoerich/MathematicalAnalysis1/AppendixC/Examples.lean
-[coordinates]: Zoerich/MathematicalAnalysis1/AppendixF/Coordinates.lean
-[taylor]: Zoerich/MathematicalAnalysis1/Chapter05/Taylor.lean
-[rank]: Zoerich/MathematicalAnalysis1/Chapter08/Rank.lean
+[zorich]: Zorich/MathematicalAnalysis1/PROGRESS.md
+[zorich-issues]: Zorich/MathematicalAnalysis1/coverage/issues.json
+[zorich-manifest]: Zorich/MathematicalAnalysis1/coverage/manifest.json
+[dual]: Zorich/MathematicalAnalysis1/AppendixC/Examples.lean
+[coordinates]: Zorich/MathematicalAnalysis1/AppendixF/Coordinates.lean
+[taylor]: Zorich/MathematicalAnalysis1/Chapter05/Taylor.lean
+[rank]: Zorich/MathematicalAnalysis1/Chapter08/Rank.lean
 [bridger]: Bridger/RealAnalysisConstructive/PROGRESS.md
 [bridger-issues]: Bridger/RealAnalysisConstructive/coverage/issues.json
 [divergence]: Bridger/RealAnalysisConstructive/Chapter08/Divergence.lean
@@ -160,3 +159,4 @@ exclusion notes only when the replacement source resolves the ambiguity.
 [components]: Bartle/RealAnalysis/Chapter11/Components.lean
 [metric]: Bartle/RealAnalysis/Chapter11/MetricTopology.lean
 [lake]: lakefile.toml
+[ci]: https://github.com/wsollers/formalized-mathematics/actions/workflows/lean.yml
