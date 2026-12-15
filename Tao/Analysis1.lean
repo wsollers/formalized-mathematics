@@ -75,3 +75,16 @@ import Tao.Analysis1.Chapter07.Greedy
 import Tao.Analysis1.Chapter07.RootTest
 import Tao.Analysis1.Chapter07.Ratios
 import Tao.Analysis1.Chapter07.Boundary
+import Tao.Analysis1.Chapter08.Countability
+import Tao.Analysis1.Chapter08.Products
+import Tao.Analysis1.Chapter08.Families
+import Tao.Analysis1.Chapter08.DoubleSums
+import Tao.Analysis1.Chapter08.Conditional
+import Tao.Analysis1.Chapter08.Cantor
+import Tao.Analysis1.Chapter08.Comparison
+import Tao.Analysis1.Chapter08.Choice
+import Tao.Analysis1.Chapter08.Orders
+import Tao.Analysis1.Chapter08.WellOrders
+import Tao.Analysis1.Chapter08.GoodSets
+import Tao.Analysis1.Chapter08.Maximality
+import Tao.Analysis1.Chapter08.InitialSegments

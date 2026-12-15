@@ -14,9 +14,10 @@ source records, not distinct problems or independent errors.
 | 5 | PDF 111–142, opening and §§5.1–5.6, including all 24 exercises and their subparts | 277 | 9 | 7 |
 | 6 | PDF 143–171, §§6.1–6.7, including all 35 exercises, subparts and hints | 264 | 6 | 5 |
 | 7 | PDF 172–197, §§7.1–7.5, including all 18 exercises, subparts and hints | 211 | 6 | 6 |
-| **Total** | **1590 source records** | **1519** | **42** | **29** |
+| 8 | PDF 198–227, §§8.1–8.5, including all 44 exercises, subparts and hints | 282 | 9 | 5 |
+| **Total** | **1886 source records** | **1801** | **51** | **34** |
 
-Next: Chapter 8 (`Chapter08`), PDF 198 (printed 181).
+Next: Chapter 9 (`Chapter09`), PDF 228 (printed 211).
 
 Chapter 1 distinguishes an exceptional integral slice and a local power
 limit from unrestricted readings. The mixed-partial example needs a scalar
@@ -88,6 +89,22 @@ rearrangement tends to `L′`, not the absolute sum `L` (193). The second
 triple ends with `−1/10` (194). A weak lower bound of one alone permits
 unit closeness, but the strict root hypothesis gives strict crossings
 (195). No separate unfinished proof step was identified.
+
+Chapter 8 covers printed pages 181–210. Its 296 records include
+enumerations, absolutely summable families, Fubini, conditional
+rearrangements, Cantor's diagonal, cardinal comparison, selection,
+ordered sets, the good-set construction and applications of Zorn.
+
+Four literal readings have obstructions and corrected statements. An
+empty union need not be denumerable (PDF 202); support is **at most**
+countable (208); divergence to infinity concerns prefixes, not the
+limits of existing real tails (212); and orders on `X` compare elements
+of `X`, not elements of the space of orders (226).
+
+One proof gap remains: the converse of Exercise 8.4.3 (PDF 219) asks
+for choice from the bare existence of reverse injections. The section
+version is proved separately. The example showing that an injection
+need not choose from the right fibers does not refute the implication.
 
 Review covered rendered pages, source spans, names, dependencies and
 proof text only. **Lean was not run and the proofs remain unverified.**

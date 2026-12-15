@@ -240,4 +240,39 @@ source-labelled declaration; helpers and aliases do not add records.
   nonzero terms. Exercise 7.5.2 allows **real** exponents and `x = 0`;
   the harmonic and reciprocal-square examples settle equality cases.
 
+## Chapter 8
+
+- `Enumerable X` means `Nonempty (ℕ ≃ X)`, starting at zero. `Countable X`
+  includes finite carriers. An increasing enumeration of a natural subset
+  selects the least unused point; `ReducedFractionList` uses Mathlib's
+  denumerable coding of reduced rationals, not the many-to-one quotient map.
+- `ListAbsolute` is Chapter 7 absolute convergence after some bijective
+  listing. `FamilyAbsolute` bounds absolute sums over finite selections.
+  Both have bridges to `Summable`, the former on denumerable domains.
+  `SupportTotal` agrees with `tsum`, including on finite or empty support.
+  The array interchange theorem assumes joint summability.
+- For a merely conditional series the Chapter 7 greedy permutation consumes
+  the least unused index of the requested sign. Zero is nonnegative; ties
+  choose a negative term. Infinite endpoints concern prefix limits in
+  `EReal` or divergence of each fixed tail, not real-valued infinite sums.
+- Decimal coding starts at `10^0`; later digits weigh at most one ninth
+  of the deciding place. The nested-set comparison takes the largest
+  set as the ambient type and shifts only the iterated difference layers.
+  The continuum hypothesis is stated, not assumed. Relative independence
+  from formal set theories is distinct from these object-level claims.
+- Selection, transversals, sections, Zorn, maximal chains, well ordering
+  and disjoint packings are propositions at a common universe level.
+  The implications take the principle used as an argument; this is not
+  a formalization of independence in ZF. Unique minima or singleton fibers
+  specify the choices in the reverse directions. A section of a surjection
+  is stronger data than an arbitrary injection in the opposite direction.
+  The supremum approximation uses the closed band at label `k+1`.
+- `TotalSubset` is a chain in the ambient partial order. `WellChain`
+  uses least elements, equivalent to minimal elements on a chain.
+  `Good` pieces share the same root and strict-bound selector. The union
+  argument uses induction at common endpoints. In Exercise 8.5.19 a
+  `Piece` has its own carrier and comparison, false outside that carrier;
+  end extension preserves whole lower columns, equivalently equality
+  or restriction before the first new point.
+
 **Lean was not run and the proofs remain unverified.**
