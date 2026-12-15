@@ -51,7 +51,8 @@
     {"id":"example_11_9_2_rational","pdf":[314,314],"lines":[41,42],"issue":"Relative differentiation at zero and one uses only the interior-facing side. Both slopes exist; the jump argument works in the interior.","counterexample":"exercise_11_9_1_counterexample","correction":"exercise_11_9_1_corrected"},
     {"id":"p316_l27","pdf":[316,316],"lines":[27,29],"issue":"For singletons there is no relative slope under Definition 10.1.1. The claim holds on nontrivial intervals, and vacuously on the empty interval.","counterexample":"p316_l27_counterexample","correction":"p316_l27_corrected"},
     {"id":"exercise_11_9_1","pdf":[317,317],"lines":[5,9],"issue":"Both rational endpoints admit one-sided derivatives. Restrict the exclusion to interior rational points.","counterexample":"exercise_11_9_1_counterexample","correction":"exercise_11_9_1_corrected"},
-    {"id":"exercise_11_9_3","pdf":[317,317],"lines":[14,20],"issue":"Altering the endpoint value can create a jump without changing any integral; the equivalence holds in the interior.","counterexample":"exercise_11_9_3_counterexample","correction":"exercise_11_9_3_corrected"}
+    {"id":"exercise_11_9_3","pdf":[317,317],"lines":[14,20],"issue":"Altering the endpoint value can create a jump without changing any integral; the equivalence holds in the interior.","counterexample":"exercise_11_9_3_counterexample","correction":"exercise_11_9_3_corrected"},
+    {"id":"p340_l06","pdf":[340,340],"lines":[6,9],"issue":"A literal ban on examples misses exhaustive case analysis. Without further hypotheses a proper subset of tests cannot certify all predicates.","counterexample":"p340_l06_counterexample","correction":"p340_l06_corrected"}
   ],
   "exclusions": [
     {"pdf":[18,18],"lines":[1,25],"reason":"Subject descriptions and the course overview give no theorem about Fourier synthesis or other fields of analysis. The concrete function-space structure is recorded at p018_l12."},
@@ -239,6 +240,30 @@
     {"pdf":[316,316],"lines":[25,27],"reason":"Computing with a known primitive repeats theorem_11_9_4."},
     {"pdf":[317,317],"lines":[21,26],"reason":"Transition to integration by parts."},
     {"pdf":[318,318],"lines":[20,22],"reason":"The finite ordinary integral identity uses exercise_11_4_3, not just the two-cell step identity cited here. The product calculation is p318_l21."},
-    {"pdf":[321,321],"lines":[57,59],"reason":"No assertion of a formula for a general nonmonotone substitution."}
+    {"pdf":[321,321],"lines":[57,59],"reason":"No assertion of a formula for a general nonmonotone substitution."},
+    {"pdf":[322,323],"lines":[3,19],"reason":"Study and writing advice; soundness of finite arguments is recorded separately."},
+    {"pdf":[324,324],"lines":[12,28],"reason":"Editorial guidance on notation and grading."},
+    {"pdf":[324,325],"lines":[39,13],"reason":"Nonmathematical judgments and limits of applicability, without a specified model."},
+    {"pdf":[325,325],"lines":[28,36],"reason":"Utility and efficiency are not mathematical predicates here."},
+    {"pdf":[326,326],"lines":[20,24],"reason":"Index of connectives developed individually below."},
+    {"pdf":[330,331],"lines":[40,4],"reason":"Recap of vacuity, p329_l22."},
+    {"pdf":[331,331],"lines":[36,37],"reason":"Transition to the parity proof."},
+    {"pdf":[332,332],"lines":[23,33],"reason":"Proof economy advice following the two ways of proving the corollary."},
+    {"pdf":[333,333],"lines":[3,10],"reason":"Truth order and equivalence repeat p330_l21; the doubling example is recorded separately."},
+    {"pdf":[334,334],"lines":[4,9],"reason":"Explanation of the discharged assumption in proposition_A_2_6."},
+    {"pdf":[334,334],"lines":[15,25],"reason":"Notation and style advice; p334_l23 captures the symbolic example."},
+    {"pdf":[334,334],"lines":[28,31],"reason":"Introduction to the direct proof schema."},
+    {"pdf":[334,334],"lines":[35,35],"reason":"Transition from the proof schema to the sine example."},
+    {"pdf":[335,335],"lines":[20,21],"reason":"Transition to the ratio-test example."},
+    {"pdf":[336,336],"lines":[13,17],"reason":"Introduction to the two-premise case split."},
+    {"pdf":[336,336],"lines":[28,32],"reason":"Recap of methods illustrated by the proof schemata."},
+    {"pdf":[336,337],"lines":[38,13],"reason":"Advice on choosing a method and tracking assumptions separately from goals."},
+    {"pdf":[337,337],"lines":[20,27],"reason":"No specific calculus or list is assigned; p337_l16 gives the finite truth-table argument."},
+    {"pdf":[340,340],"lines":[18,24],"reason":"Universal notation and synonyms; see p339_l03 and p339_l19."},
+    {"pdf":[343,343],"lines":[3,12],"reason":"Historical dates and taxonomy are background; the syllogism and unary-information limitation are recorded."},
+    {"pdf":[343,343],"lines":[29,30],"reason":"Transition from homogeneous swaps to the integer counterexample."},
+    {"pdf":[344,344],"lines":[30,33],"reason":"Orientation to the order of proof and witnesses."},
+    {"pdf":[346,346],"lines":[13,18],"reason":"Review of relations and predicates from A.1; no new comparison is proposed for the arithmetic term."},
+    {"pdf":[346,346],"lines":[28,31],"reason":"Introduction to the four equality laws, with the fourth continued on PDF 347."}
   ]
 }

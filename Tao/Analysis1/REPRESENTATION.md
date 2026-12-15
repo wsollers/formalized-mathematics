@@ -383,4 +383,37 @@ source-labelled declaration; helpers and aliases do not add records.
   substitution the derivative factor retains its sign: the result is
   minus the integral on the target interval in increasing order.
 
+## Appendix A: Mathematical logic
+
+- `Statement` is `Prop`. The small arithmetic token fragment distinguishes
+  a failed parse from a parsed false equation. A quotient with zero
+  denominator has no book value, even though Lean's field division is
+  total. Shape checking and a real sine range obstruction give the other
+  domain failures. A grade fixed by numerical complementation in Remark
+  A.1.2 is not a third truth value in Lean.
+- An open statement is a predicate on assignments, not a closed claim.
+  Its truth may vary or be constant. Binary case splitting on finitely
+  many propositional inputs is distinct from varying the objects to
+  which predicates apply. Informal examples use propositional parameters,
+  not assumptions about empirical facts. In A.3 the schematic intermediate
+  arrows and case split are explicit premises, not unqualified assertions
+  about arbitrary propositions.
+- In Proposition A.3.3 offset `i` represents `n = i + 1`. Positivity
+  licenses each division. Chapter 7's consecutive-integer ratio limit
+  and ratio test prove convergence of the **ordered** series. The two
+  proofs of Proposition A.6.2 use Chapter 10's chord slope on `[0,x]`;
+  the radius `π/3` is independent of both `x` and the intermediate point.
+- A universal move is the opponent's and an existential move the prover's.
+  A response may depend on preceding moves only. The root response uses
+  Chapter 5's positive root. Negation changes the binder: in the cosine
+  and quadratic examples distinguish the rule from coincidental truth
+  values of other sentences about the same fixed functions.
+- Use ordinary equality on the intended carrier. Decimal nines reuse
+  Chapter 5's real class. A proposed new equivalence is equality on
+  `Quotient`; operations and predicates must respect representatives to
+  descend. On integers, equality modulo ten is the **least** equivalence
+  compatible with translations and scalings that identifies 12 and 2.
+  Arbitrary functions in the substitution rule act on the new carrier,
+  not on unreduced integer representatives.
+
 **Lean was not run and the proofs remain unverified.**

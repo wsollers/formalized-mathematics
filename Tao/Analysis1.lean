@@ -134,3 +134,11 @@ import Tao.Analysis1.Chapter11.UnboundedDerivative
 import Tao.Analysis1.Chapter11.OneSided
 import Tao.Analysis1.Chapter11.Parts
 import Tao.Analysis1.Chapter11.Substitution
+import Tao.Analysis1.AppendixA.Statements
+import Tao.Analysis1.AppendixA.Connectives
+import Tao.Analysis1.AppendixA.Implication
+import Tao.Analysis1.AppendixA.Proofs
+import Tao.Analysis1.AppendixA.Variables
+import Tao.Analysis1.AppendixA.Nested
+import Tao.Analysis1.AppendixA.Witnesses
+import Tao.Analysis1.AppendixA.Equality

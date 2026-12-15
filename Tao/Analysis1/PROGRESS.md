@@ -18,9 +18,10 @@ source records, not distinct problems or independent errors.
 | 9 | PDF 228–267, §§9.1–9.10, including all 44 exercises, subparts and hints | 323 | 20 | 9 |
 | 10 | PDF 268–283, §§10.1–10.5, including all 24 exercises, subparts and hints | 135 | 0 | 3 |
 | 11 | PDF 284–321, §§11.1–11.10, including all 35 exercises, subparts and hints | 211 | 1 | 6 |
-| **Total** | **2594 source records** | **2470** | **72** | **52** |
+| A | PDF 322–347, §§A.1–A.7, all eight exercises including A.5.1(a–e) | 152 | 9 | 1 |
+| **Total** | **2756 source records** | **2622** | **81** | **53** |
 
-Next: Appendix A (`AppendixA`), PDF 322 (printed 305).
+Next: Appendix B (`AppendixB`), PDF 348 (printed 331).
 
 Chapter 1 distinguishes an exceptional integral slice and a local power
 limit from unrestricted readings. The mixed-partial example needs a scalar
@@ -153,6 +154,18 @@ primitive has both relative endpoint derivatives (Example 11.9.2 on
 (316). The converse in Exercise 11.9.3 on 317 holds in the interior
 but an endpoint jump need not affect the primitive. No separate
 unfinished proof step was identified in Chapter 11.
+
+Appendix A covers printed pages 305–330. Its 162 records include the
+distinction between syntax and truth, classical connectives, proof
+schemata, quantifier order and equality. The proofs use the ordered
+ratio test for Proposition A.3.3 and give both mean-value arguments
+for Proposition A.6.2. The five games in Exercise A.5.1 have explicit
+moves or counterstrategies.
+
+One literal reading remains open (PDF 340): exhaustive examples can
+prove a universal statement on a finite type. A Boolean counterexample
+and an exact criterion for sufficient coverage are recorded separately.
+No separate unfinished proof step was identified in Appendix A.
 
 Review covered rendered pages, source spans, names, dependencies and
 proof text only. **Lean was not run and the proofs remain unverified.**
