@@ -1,7 +1,8 @@
 # Mathematical Analysis I — progress
 
-The source and proof-text pass covers PDF 22–605, through printed page 590,
-Appendix E §E.8. The pass includes examples,
+The source and proof-text pass covers PDF 22–614, ending at printed page 599,
+Appendix F Problem 6(b). This is the end of the mathematical source,
+not a claim of proof completion. The pass includes examples,
 mathematical figures, proof constructions, exercises, hints, continuations
 and links from the two semester review lists.
 
@@ -88,7 +89,14 @@ and links from the two semester review lists.
 | §E.7 Distributional differentiation | 604 | 7 | 1 | 1 | 9 |
 | §E.8 Step and delta derivatives, biduals | 604–605 | 12 | 1 | 1 | 14 |
 | Appendix E | 598–605 | 76 | 8 | 7 | 91 |
-| Cumulative | 22–605 | 3,174 | 211 | 342 | 3,727 |
+| §F.1 and §F.2 through Problem 1 | 606–608 | 12 | 0 | 1 | 13 |
+| §F.2.1 Fixed points and Picard iteration | 608–610 | 21 | 1 | 3 | 25 |
+| §§F.3.1–2 Local graph by contraction | 610–612 | 12 | 0 | 1 | 13 |
+| §§F.3.3–4 Continuity and differential | 612–613 | 8 | 0 | 1 | 9 |
+| §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
+| Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
+| Appendix F | 606–614 | 72 | 1 | 6 | 79 |
+| Cumulative | 22–614 | 3,246 | 212 | 348 | 3,806 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -219,7 +227,8 @@ Two further questions lack physical data: rim height for overflow and a
 model of particle settling and boundary flow. The retained-volume cases
 and the ideal tracer calculation have their own records.
 
-The other 20 records concern proof gaps, not necessarily distinct results.
+The other 20 records concern proof gaps at the Chapter 8 pass, not
+necessarily distinct results. Two have later drafts in Appendix F.
 These include Sylvester’s criterion, the minimal-surface variation, the
 spherical determinant (also requested as Exercise 8.6.1), coordinate
 selection and chart assembly for the rank and dependence theorems,
@@ -325,8 +334,47 @@ rather than almost-everywhere identification and the two omitted minus
 signs in derivative calculations. No independent proof step is deferred
 for Appendix E.
 
+**Appendix F.** Reviewed PDF 606:1–614:37, including the review links,
+(F.1)–(F.15) and both primed estimates, Definition 1, Example 1 and
+Problems 1, 2(a,b), 3, 4(a,b), 5 and 6(a,b), including both dimension
+questions. The proof of (F.9) constructs one branch by frozen-slope
+contractions, not by the Chapter 8 theorem. There is no separate hint list.
+
+Six original readings have separate obstructions and corrected results:
+`p607_l44` (iterate index), `p609_l08` (existence without a starting
+point on the empty carrier), `p610_l04` (polynomial degree), `problem_f_3`
+(time regularity), `p611_l52` (open versus closed section) and `p613_l58`
+(strict comparison at zero slope). No independent proof step is deferred
+for this appendix.
+
+## End of the source pass
+
+The totals above reconcile the eight chapters, both examination units and
+six appendices in [SOURCE.md](SOURCE.md). The book imports all 253 modules,
+including the nine in Appendix F. Of 333 exclusion records, 329 cover
+exposition and review links within PDF 22–614, including 27 in F. The
+other four identify the front matter (1–21), references (615–618),
+subject index (619–628) and name index (629–630).
+
+Of the 348 open originals, 217 have both a linked obstruction and a
+correction. Five have an obstruction only (`p267_l04`, `exercise_5_7_1_a`,
+`exercise_5_7_4_b`, `exercise_5_7_5_j`, `exercise_8_6_4_e`); one has a
+correction only (`example_8_7_8`). These links do not establish every
+clause of the originals, especially the remaining integration constructions.
+
+The other 125 records concern proofs, missing model assumptions or
+interpretations: Chapters 1, 2, 3, 5, 6 and 8 contribute 1, 8, 3, 89, 2
+and 22 respectively. Three have later constructions without changing the
+original IDs or issue records: `problem_c_2_2_a` supplies `p282_l59`;
+`p614_l35_patch` completes independent equations locally for
+`exercise_8_6_4_c` (the given rows come last); `p614_l36` supplies the
+ambient cube charts of `p540_l33`. This leaves 122 records in that
+group without such a follow-up, not 122 distinct theorems. The
+full-row-rank argument does not choose a prescribed coordinate minor,
+straighten a deficient constant rank, or settle the converse chart
+problems. The jet computation does not resolve the relative endpoint
+Taylor problem in §5.3.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
-
-**Next source:** AppendixF, PDF 606, printed page 591.

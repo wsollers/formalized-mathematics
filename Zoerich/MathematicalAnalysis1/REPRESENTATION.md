@@ -953,5 +953,78 @@ its dual in finite dimension. In infinite dimension strict rank growth
 precludes surjectivity. The strict inclusion of regular forms is a
 separate assertion witnessed by δ.
 
+## Appendix F
+
+`Zoerich.MathematicalAnalysis1.AppendixF` covers PDF 606–614, printed
+591–599. The introduction and numerical reminders point to §8.5 and
+Appendix B through the exclusions. Formula IDs ending in `_prime` distinguish
+(F.6′) and (F.14′) from their unprimed counterparts.
+
+**F.2.** Count iterates from the initial value at zero. For √2 the
+positive Newton recurrence starts at 3/2. Error below 10⁻ᵏ and agreement
+of k truncated decimal places are different tests: compare the square
+of the scaled integer part to twice the square of the scale. The first
+precisions are 0, 2, 5 and 11. For the scalar mean-value estimate the
+orbit stays in one convex region; that need not make the whole region
+invariant. The diagram in Problem 1 is encoded by successive vertical
+and horizontal endpoints, with a free slope in (−1,1) giving approach
+on one side, alternation or a single step.
+
+**F.2.1.** Completeness is equivalent to convergence of every Cauchy
+sequence in these metrics. The punctured-interval argument includes the
+endpoints. A contraction can have different source and target; iteration
+uses a self-map on a complete subset with an actual initial point. The
+seed matters even for existence: on the empty metric carrier, distance
+conditions are vacuous. For (F.7) the integral is oriented and the
+derivatives at interval endpoints are within the interval. From the zero
+curve the nth exponential approximation uses powers strictly below n.
+Lipschitz control in the state alone permits a reciprocal singularity in
+time. With continuity in time and a Banach target, choose a symmetric
+interval small enough both to keep the curves in a fixed ball and to
+make the first Picard step contract in the uniform metric.
+
+**F.3.1–4.** Work over the reals in normed spaces, requiring completeness
+only of the dependent space for the construction. Total representatives
+on a product are used only near the base point in the supplied domain W.
+The vertical derivative differentiates a slice; no total derivative is
+presupposed. `Regular` requires the base zero, continuity there of the
+map and vertical derivative, existence of that partial nearby, and a
+bounded two-sided inverse at the base. Keep the center in the formulas
+and freeze that inverse. On one product neighborhood the vertical step
+has derivative norm below 1/2. Displacing the center by less than half
+the smaller radius sends the closed iteration ball into its interior.
+Uniqueness on the large ball identifies all small-radius choices and
+gives continuity at the center.
+
+`Branch` records continuity and local equivalence of the equation and
+the graph. Recenter the construction to propagate continuity, using
+uniqueness to identify the original germ. Total differentiability at the
+point gives a remainder small compared with the sum of the two increment
+norms. Absorption gives a bound with constant 2a+1 even if the product
+a of the inverse and horizontal operator norms is zero. This yields the
+derivative −B⁻¹A without assuming the branch differentiable.
+
+**F.3.5–6 and the closing problems.** Continuous partials give the
+total derivative and the continuous slope along the graph. Induct on
+positive finite orders by differentiating this slope. The second
+derivative takes two separate graph directions. The real or complex
+scalar calculation uses derivatives over that scalar field, not a real
+derivative of a nonholomorphic function. For Problem 5 use raw Fréchet
+jets. In ordered-partition composition only the single whole block
+contains the unknown jet; every other block is smaller. Solve with the
+same vertical inverse, then divide by the factorial for the homogeneous
+Taylor term. No convergence of a smooth Taylor series is assumed.
+
+For Problem 6 the matrix has equation rows and dependent-variable
+columns. Continuity of the operator is tested entry by entry. The
+zero fiber of a linear map is its kernel, with codimension measured
+by the quotient. For a regular nonlinear level, project onto the kernel
+of the differential and use orthonormal coordinates there, followed by
+the original equations. The resulting local diffeomorphism straightens
+the level to the slice of §8.7, which is then restricted and rescaled to
+the unit cube. Only points on the level need full rank; the origin
+condition ensures nonemptiness. This is a surface, not necessarily a
+linear subspace.
+
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**

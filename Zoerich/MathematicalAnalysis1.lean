@@ -242,3 +242,12 @@ import Zoerich.MathematicalAnalysis1.AppendixE.Representation
 import Zoerich.MathematicalAnalysis1.AppendixE.Moments
 import Zoerich.MathematicalAnalysis1.AppendixE.Differentiation
 import Zoerich.MathematicalAnalysis1.AppendixE.Delta
+import Zoerich.MathematicalAnalysis1.AppendixF.Iteration
+import Zoerich.MathematicalAnalysis1.AppendixF.Principle
+import Zoerich.MathematicalAnalysis1.AppendixF.Picard
+import Zoerich.MathematicalAnalysis1.AppendixF.Existence
+import Zoerich.MathematicalAnalysis1.AppendixF.Differential
+import Zoerich.MathematicalAnalysis1.AppendixF.Regularity
+import Zoerich.MathematicalAnalysis1.AppendixF.SecondOrder
+import Zoerich.MathematicalAnalysis1.AppendixF.Coefficients
+import Zoerich.MathematicalAnalysis1.AppendixF.Coordinates
