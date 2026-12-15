@@ -52,6 +52,7 @@
     {"id":"p235_l40","pdf":[235,235],"lines":[37,42],"issue":"Equality is possible, even under the differentiability assumptions. Use a weak inequality.","counterexample":"p235_l40_counterexample","correction":"p235_l40_corrected"},
     {"id":"example_7_4_10","pdf":[236,236],"lines":[44,61],"issue":"The derivative belongs to the unscaled Gaussian. The displayed numerical comparisons remain true even with the printed factor four, by a separate approximation.","counterexample":"example_7_4_10_counterexample","correction":"example_7_4_10_corrected"},
     {"id":"exercise_7_4_11","pdf":[237,237],"lines":[62,67],"issue":"The stated scaling fails for a quartic. Combining the two preceding rules gives a cubic length factor at doubled index.","counterexample":"exercise_7_4_11_counterexample","correction":"exercise_7_4_11_corrected"},
+    {"id":"p248_l10","pdf":[248,248],"lines":[3,15],"issue":"The finite norm is defined only for bounded functions. On a nonclosed bounded interval even a single early derivative difference can be unbounded. Apply the estimate on the common Cauchy tail instead.","counterexample":"p248_l10_counterexample","correction":"p248_l10_corrected"},
     {"id":"hint_2_4_14_b","pdf":[374,374],"lines":[34,35],"issue":"The numerical inequalities in the decrement step force an upper bound, not membership in the strict cut. The witness y = 2, m = 5 refutes the arithmetic inference alone; at the actual supremum the large-square case is impossible. Exercise 2.4.14 uses the corrected argument.","counterexample":"hint_2_4_14_b_counterexample","correction":"hint_2_4_14_b_corrected"},
     {"id":"hint_3_1_15","pdf":[375,375],"lines":[7,7],"issue":"At four the two sides agree. The weak bound followed by a strict reciprocal estimate is enough.","counterexample":"hint_3_1_15_counterexample","correction":"hint_3_1_15_corrected"},
     {"id":"hint_3_3_11","pdf":[375,375],"lines":[28,29],"issue":"At n=1 the block contains one term equal to 1/2. Use a weak first comparison and the strict upper bound one.","counterexample":"hint_3_3_11_counterexample","correction":"hint_3_3_11_corrected"},
@@ -62,7 +63,10 @@
     {"id":"hint_5_3_8","pdf":[378,378],"lines":[65,65],"issue":"The residual is strictly negative throughout [1.4687,1.4765]. Bisection instead yields opposite signs at 1.4765625 and 1.484375.","counterexample":"hint_5_3_8_counterexample","correction":"hint_5_3_8_corrected"},
     {"id":"hint_5_6_8","pdf":[380,380],"lines":[25,26],"issue":"The symbol y₂ is unbound. With f(x)=x, g(x)=x−1 and height 1, g(1) is not 1. Substitute the chosen second preimage x₂, not an arbitrary ordinate, in the inequality chain.","counterexample":"hint_5_6_8_counterexample","correction":"hint_5_6_8_corrected"},
     {"id":"hint_7_3_18_c","pdf":[383,383],"lines":[36,36],"issue":"After x=√t the polynomial part is 2x−2. Its integral on [1,2] is one, not three.","counterexample":"hint_7_3_18_c_counterexample","correction":"exercise_7_3_18_c"},
-    {"id":"hint_7_3_19_c","pdf":[383,383],"lines":[39,40],"issue":"Evenness removes the absolute value, not the coefficient of t. The two continuous integrands differ strictly away from zero.","counterexample":"hint_7_3_19_c_counterexample","correction":"exercise_7_3_19_c"}
+    {"id":"hint_7_3_19_c","pdf":[383,383],"lines":[39,40],"issue":"Evenness removes the absolute value, not the coefficient of t. The two continuous integrands differ strictly away from zero.","counterexample":"hint_7_3_19_c_counterexample","correction":"exercise_7_3_19_c"},
+    {"id":"p384_l43","pdf":[384,384],"lines":[42,43],"issue":"A radius-one tail need not have diameter one. Use radius one half or directly request a pairwise diameter of one.","counterexample":"p384_l43_counterexample","correction":"p384_l43_corrected"},
+    {"id":"p385_l13","pdf":[385,385],"lines":[12,13],"issue":"The scan gives 0.549302; the finite tail bound puts cosine at one within 0.0000005 of 0.540302.","counterexample":"p385_l13_counterexample","correction":"p385_l13_corrected"},
+    {"id":"hint_8_4_6","pdf":[385,385],"lines":[22,23],"issue":"Read literally the strict bound permits A=x=0, making its right side zero. Restore the positive radius from 8.4.1; the convergence conclusion holds also on the singleton.","counterexample":"hint_8_4_6_counterexample","correction":"hint_8_4_6_corrected"}
   ],
   "exclusions": [
     {"pdf":[13,13],"lines":[13,44],"reason":"Chapter roadmap, terminology preferences and reading advice are not separate assertions; the rational enumeration preview is p013_l30."},
@@ -123,8 +127,27 @@
     {"pdf":[235,235],"lines":[35,35],"reason":"Appendix D proof pointer for 7.4.6, established directly here."},
     {"pdf":[235,235],"lines":[60,62],"reason":"The informal cost comparison is not a universal error inequality. The precise reuse identities are Exercises 9 and 10."},
     {"pdf":[236,236],"lines":[27,28],"reason":"Appendix D proof pointer for 7.4.8; the proof here uses two signed half-panels."},
+    {"pdf":[239,239],"lines":[13,27],"reason":"Chapter roadmap. The preservation claims with their precise hypotheses are treated in §8.2."},
+    {"pdf":[246,246],"lines":[44,48],"reason":"Interchange preview; the precise statements are Theorems 8.2.2–4."},
+    {"pdf":[247,247],"lines":[48,51],"reason":"Comparison of two proofs of derivative interchange; the integral variant is Exercise 8.2.11."},
+    {"pdf":[249,249],"lines":[57,61],"reason":"Forward reference and transition to bounded convergence, whose integrability hypotheses are retained in 8.2.5."},
+    {"pdf":[250,250],"lines":[31,33],"reason":"The four counterexamples in Exercises 8.2.17–20 already cover the necessity discussion."},
+    {"pdf":[251,251],"lines":[65,84],"reason":"Overview of the exponential and logarithm construction, carried out in §8.3."},
+    {"pdf":[253,254],"lines":[61,5],"reason":"Euler approximations and the motivation for rational, then real powers are covered by 3.3.6, 8.3.6(v), 8.3.10 and Exercises 8.3.1 and 10."},
+    {"pdf":[257,257],"lines":[14,15],"reason":"Power monotonicity is Exercise 8.3.13. The zero exponent on the next line is recorded separately."},
+    {"pdf":[257,257],"lines":[18,18],"reason":"Reference to the existing power graphs of Figure 5.6.8."},
+    {"pdf":[258,258],"lines":[62,69],"reason":"Historical and pedagogical comparison of geometric and analytic introductions to trigonometry."},
     {"pdf":[371,371],"lines":[11,16],"reason":"Advice on when to use hints. Repeated conclusions and proof instructions in the chapter hints are linked in REPRESENTATION.md rather than counted twice; independent steps are recorded separately."},
     {"pdf":[383,383],"lines":[72,72],"reason":"The threshold in the hint is included in Exercise 7.4.6."},
-    {"pdf":[383,383],"lines":[80,84],"reason":"Numerical answers are part of the error theorems for Exercises 7.4.14–20; no second records for repeated decimal values."}
+    {"pdf":[383,383],"lines":[80,84],"reason":"Numerical answers are part of the error theorems for Exercises 7.4.14–20; no second records for repeated decimal values."},
+    {"pdf":[384,384],"lines":[15,15],"reason":"The integer and noninteger cases are both conclusions of Exercise 8.1.10."},
+    {"pdf":[384,384],"lines":[31,31],"reason":"The three cases of the limit already occur in Exercises 8.1.4 and 8.2.1."},
+    {"pdf":[384,384],"lines":[40,40],"reason":"Both the limit and failure of uniform convergence are recorded with Exercise 8.2.6."},
+    {"pdf":[384,384],"lines":[47,50],"reason":"Exercise 8.2.10 contains both answers; the two theorems suggested for 8.2.11 are used in its proof."},
+    {"pdf":[384,384],"lines":[55,55],"reason":"The suggested witness is constructed in Exercise 8.2.20."},
+    {"pdf":[384,384],"lines":[64,65],"reason":"Taylor comparison is part of the proof of Exercise 8.3.3."},
+    {"pdf":[384,384],"lines":[69,70],"reason":"The logarithmic decimals and cutoff are proved with Exercises 8.3.6 and 7."},
+    {"pdf":[384,384],"lines":[75,79],"reason":"The power identities are proved via logarithms in 8.3.11(c) and 8.3.12(b); Exercise 8.3.15 differentiates the given quotient."},
+    {"pdf":[385,385],"lines":[5,6],"reason":"The change of base and its decimal specialization are both covered by Exercise 8.3.17."}
   ]
 }

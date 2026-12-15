@@ -305,6 +305,49 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Chapter 8
+
+- `Family` uses natural indices with zero as padding. Positive cutoffs
+  and all termwise hypotheses start at one unless the formula starts
+  later. `Pointwise` applies `Chapter03.Lim` at each point of the stated
+  domain. `UniformLimit` is `TendstoUniformlyOn` at `atTop`; the two cutoff
+  lemmas distinguish the order of the quantifiers. Moving points may
+  depend on a strictly increasing subsequence.
+- `SupNorm` is the supremum of the absolute image. Its estimates require
+  `Chapter05.Bounded`, and the empty-domain value is zero. In contrast,
+  `PairControl` bounds only differences on a common tail. This permits the
+  derivative interchange argument on bounded intervals that are not closed:
+  the anchor controls values and the mean value theorem controls secants.
+  `Chapter06.Relative` includes one-sided derivatives at included endpoints.
+- Riemann hypotheses use `Chapter07.R` and `HasR`. The integral estimates
+  retain the tagged sums; bounded convergence requires integrability of
+  the limit as well as the terms, and uses the Chapter 7 bridge. `Oriented`
+  and `J` handle reversed and equal endpoints. At zero the continuous
+  extension of the sine quotient is one; any finite changes at that endpoint
+  preserve each integral. Dini's proof takes a maximum of finitely many
+  tag indices for either monotone direction. Empty and singleton intervals
+  do not require a partition.
+- `ExpSection n` includes the term of degree `n`. Its first book section
+  is `1+x`. Finite geometric comparisons precede passage to the limit.
+  Standard functions are identified by their series and initial data,
+  with uniqueness via Taylor estimates. The inverse in 8.3.8 is on the
+  positive image, as in the two displayed compositions: `p255_l13` also
+  rules out surjectivity onto the whole real line. Positive-base powers
+  agree with the earlier root convention. Exercises 8.3.11–12 reuse the
+  individual proofs of 8.3.11–12. In 8.3.9 the normalized displacement
+  can be negative; the tangent inequality is proved for every real input
+  before taking products, including the equality case.
+- `EvenSection s n` and `OddSection s n` have `n` terms, starting with
+  `1` and `x`. The sign `s = −1` gives the circular recurrences, `s = 1`
+  the hyperbolic ones. `oscillator s f` requires differentiability and
+  an actual derivative of `deriv f` equal to `s·f`. The two initial values
+  determine a solution by the common jet estimate. Integrating alternating
+  polynomial bounds controls the least positive zeros. The sine bisection
+  follows midpoint signs; independent finite-section signs identify the
+  selected dyadic cell after twelve steps.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
@@ -365,6 +408,14 @@ record. Repeated conclusions are counted once.
 | 7.3 | 383 | 9(a–c) → 18; 10 → 19; 11(a,b) → 21; 13 → 22; 16(a–d) → 24, 26, 28, 30; 18(a–d) → 32, 34, 36, 37; 19 → 39–40; 20(b) → 41–42; 21(a–d) → 43, 45, 46, 48; 22 → 50 |
 | 7.3 | 230 | 15 → 22–29; 17 → 53–61; 20(b) → 95–98 (in the exercises) |
 | 7.4 | 383 | 1 → 65; 3 → 66; 4 → 68; 5 → 70; 6 → 72; 12 → 74–75; 13 → 77–78; 14, 15 → 80; 16, 17 → 81; 18, 19 → 82; 20 → 84 |
+| 8.1 | 383 | 1 → 93; 3 → 94; 5 → 95; 7 → 97 |
+| 8.1 | 384 | 9 → 13; 10 → 15; 11 → 17; 14 → 19; 15 → 21; 18 → 22; 20 → 24; 23 → 26–27 |
+| 8.2 | 384 | 1 → 31; 4 → 35–38; 6 → 40; 7 → 42–43; 8 → 45; 10 → 47–48; 11 → 50; 13 → 52; 15 → 53; 20 → 55 |
+| 8.3 | 258 | 9 → 23–32 (in the exercise) |
+| 8.3 | 384 | 1 → 59–60; 2 → 62; 3 → 64–65; 5 → 67; 6 → 69; 7 → 70; 10 → 72–73; 11(c) → 75; 12(b) → 77; 15 → 79 |
+| 8.3 | 385 | 17 → 5–6 |
+| 8.4 | 263 | 5 → 51–52; 6 → 54–61 (in the exercises) |
+| 8.4 | 385 | 1 → 12–13; 4 → 15–16; 5 → 18–20; 6 → 22–23; 7 → 25; 8 → 27–29; 9 → 30–31 |
 
 The repeated set in the last sentence of the hint to 1.1.2 adds only a
 reflexive equality; `theorem_1_1_4_b` proves both intended inclusions.

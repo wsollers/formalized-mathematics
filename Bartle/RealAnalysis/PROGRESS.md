@@ -14,9 +14,10 @@ and `open` counts original statements not established as written. The
 | 5 | PDF 131–168 (printed 119–156), §§5.1–5.6; hints PDF 378–380 | 361 | 13 | 11 |
 | 6 | PDF 169–204 (printed 157–192), §§6.1–6.4; hints PDF 380–381 | 289 | 9 | 9 |
 | 7 | PDF 205–238 (printed 193–226), §§7.1–7.4; hints PDF 381–383 | 297 | 8 | 13 |
-| **Total** | **2,357 source records** | **2,219** | **75** | **63** |
+| 8 | PDF 239–264 (printed 227–252), §§8.1–8.4; hints PDF 383–385 | 253 | 17 | 4 |
+| **Total** | **2,631 source records** | **2,472** | **92** | **67** |
 
-**Next source:** Chapter 8, PDF 239 (printed 227).
+**Next source:** Chapter 9, PDF 265 (printed 253).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -152,5 +153,26 @@ and a separate corrected result:
 
 No additional unfinished mathematical argument was identified in the
 Chapter 7 text pass. The finite arithmetic scripts are also uncompiled.
+
+Chapter 8 adds 274 records covering 24, 20, 17 and 10 exercises respectively,
+including their subparts, all eight figures, examples and selected hints.
+The drafts cover pointwise and uniform convergence, derivative and Riemann
+integral interchange, Dini's theorem by fine partitions, and the exponential,
+logarithmic, circular and hyperbolic functions. The numerical arguments
+include error estimates and a sine-sign bisection for π.
+
+The four new [open readings](coverage/issues.json) each have a separate
+obstruction and correction:
+
+- PDF 248: an early derivative difference need not have a finite norm.
+  A common tail bound suffices for the interchange theorem.
+- Hint 8.2.7: closeness to the limit within one need not give a pairwise
+  bound of one. Use half the radius or a pairwise cutoff.
+- Hint 8.4.1: the six-place value of cos 1 is 0.540302, not 0.549302.
+- Hint 8.4.6: the strict finite-tail estimate needs a positive radius;
+  at radius zero both sides vanish.
+
+No separate unfinished mathematical argument was identified in the
+Chapter 8 text pass.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**
