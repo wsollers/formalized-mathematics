@@ -63,8 +63,8 @@ theorem exercise_1_2_16 (n : ℕ) (hn : 1 ≤ n) : n^2 < 2^n ↔ n = 1 ∨ 5 ≤
   · refine iff_of_true ?_ (Or.inr h)
     refine principle_1_2_3 5 (by decide) (fun k => k^2 < 2^k) (by decide) ?_ n h
     intro k hk ih
-    rw [pow_succ]
-    nlinarith
+    rw [pow_succ 2 k]
+    nlinarith [Nat.mul_le_mul_right k hk]
   · have h4 : n ≤ 4 := by omega
     interval_cases n <;> decide
 

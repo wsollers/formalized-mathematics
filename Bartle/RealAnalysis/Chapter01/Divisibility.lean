@@ -100,6 +100,7 @@ theorem exercise_1_2_17 :
   · obtain ⟨a,ha⟩ := exercise_1_2_6 n hn
     refine ⟨(a : ℤ)-n,?_⟩
     have h : (n : ℤ)^3+5*n = 6*a := by exact_mod_cast ha
+    change (n : ℤ)^3-n = 6*((a : ℤ)-n)
     linarith
   · intro m hm
     have h : (m : ℤ) ∣ 6 := by

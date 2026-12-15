@@ -114,6 +114,7 @@ private theorem prime_once (p k : ℕ) (hp : p.Prime) (hk : ¬ p ∣ k) :
   obtain ⟨a,b,_,_,hc,he⟩ := p037_l13 r _ (Nat.mul_pos hp.pos hkp) h
   have ha : p ∣ a := hp.dvd_of_dvd_pow (show p ∣ a^2 by rw [he,mul_assoc]; exact dvd_mul_right _ _)
   obtain ⟨u,hu⟩ := ha
+  have ha : p ∣ a := ⟨u,hu⟩
   have eq : k*b^2 = p*u^2 := by
     apply Nat.eq_of_mul_eq_mul_left hp.pos
     rw [← mul_assoc, ← he, hu]
@@ -135,7 +136,7 @@ theorem hint_2_1_6 (q : ℤ) (h : Even (3*q^2)) : Even (q^2) ∧ Even q := by
 theorem exercise_2_1_6 : ¬ ∃ s : ℚ, s^2 = 6 := by
   have h := prime_once 2 3 Nat.prime_two (by decide)
   norm_num at h
-  exact h
+  exact fun ⟨s,hs⟩ => h s hs
 
 theorem hint_2_1_7 (p : ℕ) : ∃ m : ℕ, p = 3*m ∨ p = 3*m+1 ∨ p = 3*m+2 :=
   ⟨p/3, by omega⟩

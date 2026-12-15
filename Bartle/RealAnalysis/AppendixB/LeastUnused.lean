@@ -134,7 +134,7 @@ theorem p358_l10 (h : T ⊆ S) (e : S ≃ Ioi (0 : ℕ)) :
     intro t u he
     have eq : (⟨t.val, h t.property⟩ : S) = ⟨u.val, h u.property⟩ :=
       e.injective (Subtype.ext he)
-    exact Subtype.ext (congrArg Subtype.val eq)
+    exact Subtype.ext (congrArg (fun z : S => z.val) eq)
   have count := theorem_b_4 (sub.trans pos)
   let d := Equiv.ofInjective g inj
   exact ⟨theorem_b_4 pos, sub, count, ⟨d, fun _ => rfl⟩, (p030_l17 d).mpr count⟩

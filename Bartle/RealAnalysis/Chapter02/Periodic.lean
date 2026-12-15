@@ -91,7 +91,7 @@ theorem p061_l58 (r : Fin q) : ∃ i j : ℕ, i < j ∧ j ≤ q ∧
 private theorem rationalExpansion (d : ℕ → Fin 10) (h : ofDigits d ∈ range ((↑) : ℚ → ℝ)) :
     p061_l46 d := by
   rcases (ofDigits_le_one d).eq_or_lt with t|t
-  · exact (p061_l50 d 9 ⟨0,(endDigits (by decide) d 0).2 (by simpa [tailAt] using t)⟩).1
+  · exact (p061_l50 d 9 ⟨0,(endDigits (by decide) d 0).2 (by change ofDigits d = 1; exact t)⟩).1
   obtain ⟨z,hz⟩ := h
   have hz0 : 0 ≤ z := by exact_mod_cast (hz.symm ▸ ofDigits_nonneg d : (0 : ℝ) ≤ (z : ℝ))
   have e : (z.num.natAbs : ℝ)/z.den = ofDigits d := by

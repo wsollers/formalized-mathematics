@@ -94,7 +94,7 @@ theorem p060_l26 (d : ℕ → Fin 2) (n : ℕ) (x : ℝ) (h : x ∈ p060_l46 d n
     rw [s,ofDigitsTerm,mem_Icc]
     have k := (d n).isLt
     rcases show (d n).val = 0 ∨ (d n).val = 1 by omega with e|e <;>
-      norm_num [e,m] <;> constructor <;> intro t <;> grind
+      norm_num [e,m] <;> intro t <;> linarith [a.1, a.2]
   · have k : (2 : ℝ)^n*l = numeral d n := by simpa [l] using scalePrefix (by decide) d n
     unfold m
     rw [mul_add,mul_inv_cancel₀ (by positivity),pow_succ',mul_assoc,k]

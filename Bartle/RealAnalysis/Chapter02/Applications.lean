@@ -57,7 +57,7 @@ theorem example_2_4_2_b :
     let D := Icc (0 : ℝ) 1
     (∀ x ∈ D, x^2 ≤ id x) ∧ IsGreatest ((fun x => x^2) '' D) 1 ∧
     IsLeast (id '' D) 0 ∧ IsGreatest (id '' D) 1 ∧ ¬ (∀ x ∈ D, ∀ y ∈ D, x^2 ≤ id y) := by
-  simp only [image_id,id_eq]
+  simp only [id_eq, image_id']
   refine ⟨?_,⟨⟨1,by simp,by norm_num⟩,?_⟩,isLeast_Icc zero_le_one,isGreatest_Icc zero_le_one,?_⟩
   · rintro x ⟨hx,hx'⟩; nlinarith
   · rintro _ ⟨x,⟨hx,hx'⟩,rfl⟩; nlinarith
@@ -110,7 +110,7 @@ theorem exercise_2_4_4_b (S : Set ℝ) (h : S.Nonempty) (b : definition_2_3_1_c 
 theorem exercise_2_4_5 {X : Type*} [Nonempty X] (f : X → ℝ) (b : p051_l34 f) (a : ℝ) :
     IsLUB (range fun x => a+f x) (a+sSup (range f)) ∧
     IsGLB (range fun x => a+f x) (a+sInf (range f)) := by
-  refine ⟨by simpa [image_range,Function.comp_def] using
+  refine ⟨by simpa only [← range_comp'] using
     example_2_4_1_a _ (range_nonempty f) b.1 a,⟨?_,?_⟩⟩
   · rintro _ ⟨x,rfl⟩; exact add_le_add le_rfl (csInf_le b.2 (mem_range_self x))
   · intro v hv

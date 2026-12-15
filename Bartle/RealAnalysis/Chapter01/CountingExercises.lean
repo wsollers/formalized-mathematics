@@ -47,7 +47,7 @@ theorem exercise_1_3_5 :
 
 theorem exercise_1_3_6 :
     Ici (2 : ℕ) ⊂ Ici 1 ∧ BijOn Nat.succ (Ici 1) (Ici 2) := by
-  refine ⟨ssubset_iff_exists.mpr ⟨Ici_subset_Ici.mpr (by decide),1,le_rfl,by simp⟩,
+  refine ⟨ssubset_iff_exists.mpr ⟨Ici_subset_Ici.mpr (by decide),1,mem_Ici.mpr le_rfl,by simp⟩,
     fun i hi => Nat.succ_le_succ hi,Nat.succ_injective.injOn,?_⟩
   intro j hj
   change 2 ≤ j at hj

@@ -41,7 +41,8 @@ theorem definition_1_3_6_b (X : Type*) :
   · rintro (h|⟨e⟩)
     · letI := h
       infer_instance
-    · exact e.countable_iff.mp inferInstance
+    · obtain ⟨equiv⟩ := e
+      exact equiv.countable_iff.mp inferInstance
 
 theorem definition_1_3_6_c (X : Type*) : Uncountable X ↔ ¬Countable X := not_countable_iff.symm
 
@@ -172,7 +173,8 @@ theorem theorem_1_3_10_corrected (X : Type*) (hx : Nonempty X) :
         exact (he.false x).elim
       obtain ⟨f,hf,_⟩ := p031_l18 n hn e
       exact ⟨f,hf⟩
-    · exact ⟨e,e.surjective⟩
+    · obtain ⟨equiv⟩ := e
+      exact ⟨equiv,equiv.surjective⟩
   · rintro ⟨f,hf⟩
     obtain ⟨g,hg,_⟩ := p031_l29 f hf
     exact p031_l32 g hg

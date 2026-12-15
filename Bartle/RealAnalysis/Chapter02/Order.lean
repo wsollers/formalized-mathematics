@@ -6,7 +6,7 @@ namespace Bartle.RealAnalysis.Chapter02
 noncomputable section
 open Set
 
-theorem property_2_1_5 : (Ioi (0 : ℝ)).Nonempty := ⟨1, one_pos⟩
+theorem property_2_1_5 : (Ioi (0 : ℝ)).Nonempty := ⟨1, show (0 : ℝ) < 1 from one_pos⟩
 
 theorem property_2_1_5_i (a b : ℝ) : 0 < a → 0 < b → 0 < a+b := add_pos
 
@@ -23,7 +23,7 @@ theorem p037_l51 (x : ℝ) :
   simp only [mem_union, mem_Ioi, mem_singleton_iff, neg_pos, neg_eq_zero]
   grind
 
-theorem definition_2_1_6_a (a b : ℝ) : a-b ∈ Ioi (0 : ℝ) ↔ b < a := sub_pos
+theorem definition_2_1_6_a (a b : ℝ) : a-b ∈ Ioi (0 : ℝ) ↔ b < a := mem_Ioi.trans sub_pos
 
 theorem definition_2_1_6_b (a b : ℝ) : a-b ∈ Ioi (0 : ℝ) ∪ {0} ↔ b ≤ a :=
   (p037_l51 _).1.trans sub_nonneg

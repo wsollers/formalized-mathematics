@@ -129,7 +129,7 @@ theorem p022_l41 :
     graphOn Real.sqrt (Ici 0) = Prod.swap ⁻¹' graphOn square (Ici 0) := by
   have h : LeftInvOn Real.sqrt square (Ici 0) := fun _ hx => Real.sqrt_sq hx
   refine ⟨fun hi => (by norm_num : (-1 : ℝ) ≠ 1) (hi (by norm_num [square])),
-    ⟨fun _ _ => sq_nonneg _,h.injOn,fun y hy => ⟨√y,Real.sqrt_nonneg _,Real.sq_sqrt hy⟩⟩, ?_⟩
+    ⟨fun x _ => show 0 ≤ x^2 from sq_nonneg x,h.injOn,fun y hy => ⟨√y,Real.sqrt_nonneg _,Real.sq_sqrt hy⟩⟩, ?_⟩
   ext ⟨x,y⟩
   simp only [mem_graphOn, mem_preimage, Prod.swap_prod_mk, mem_Ici]
   constructor

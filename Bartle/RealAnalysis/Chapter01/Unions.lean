@@ -18,8 +18,7 @@ theorem p032_l24_counterexample :
   let A := fun i : ℕ => if i = 0 then (∅ : Set ℕ) else {1}
   refine ⟨A,fun _ => to_countable _,⟨1,mem_iUnion.mpr ⟨1,by simp [A]⟩⟩,?_⟩
   rintro ⟨f,_⟩
-  have := (f 0 0).property
-  simp [A] at this
+  exact (f 0 0).property
 
 theorem p032_l24_corrected (A : ℕ → Set α) (hc : ∀ i, (A i).Countable)
     (hne : ∀ i, (A i).Nonempty) : ∃ f : ∀ i, ℕ → A i, ∀ i, Surjective (f i) := by
@@ -48,6 +47,7 @@ theorem p032_l36 (A : ℕ → Set α) (f : ∀ i, ℕ → A i) (hf : ∀ i, Surj
   · intro hx
     obtain ⟨i,j,_,hj⟩ := p032_l29 A f hf hx
     refine ⟨diagonal.symm (i,j),?_⟩
+    dsimp only
     rw [diagonal.apply_symm_apply]
     exact hj.1
 

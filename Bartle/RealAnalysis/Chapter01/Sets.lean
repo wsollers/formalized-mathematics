@@ -53,20 +53,20 @@ theorem example_1_1_2_b_even :
   ext n
   constructor
   · rintro ⟨h,k,hk⟩
-    exact ⟨k, show 0 < k by omega, by omega⟩
+    exact ⟨k, show 0 < k by omega, by dsimp only; omega⟩
   · rintro ⟨k,hk,rfl⟩
     change 0 < k at hk
-    exact ⟨by omega, k, by omega⟩
+    exact ⟨by dsimp only; omega, k, by dsimp only; omega⟩
 
 theorem example_1_1_2_b_odd :
     {n : ℕ | 0 < n ∧ Odd n} = (fun k => 2*k-1) '' Ioi (0 : ℕ) := by
   ext n
   constructor
   · rintro ⟨h,k,hk⟩
-    exact ⟨k+1, Nat.succ_pos _, by omega⟩
+    exact ⟨k+1, Nat.succ_pos _, by dsimp only; omega⟩
   · rintro ⟨k,hk,rfl⟩
     change 0 < k at hk
-    exact ⟨by omega, k-1, by omega⟩
+    exact ⟨by dsimp only; omega, k-1, by dsimp only; omega⟩
 
 abbrev definition_1_1_3_a := A ∪ B
 

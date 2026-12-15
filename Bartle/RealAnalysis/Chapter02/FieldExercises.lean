@@ -53,7 +53,7 @@ theorem exercise_2_1_4 (a : ℝ) (h : a*a = a) : a = 0 ∨ a = 1 :=
   or_iff_not_imp_left.mpr fun ha => theorem_2_1_2_b a a ha h
 
 theorem exercise_2_1_5 (a b : ℝ) (_ha : a ≠ 0) (_hb : b ≠ 0) : 1/(a*b) = (1/a)*(1/b) := by
-  simp [mul_inv]
+  simp [mul_inv, mul_comm]
 
 theorem exercise_2_1_8_a (x y : ℝ) (hx : x ∈ range ((↑) : ℚ → ℝ))
     (hy : y ∈ range ((↑) : ℚ → ℝ)) :

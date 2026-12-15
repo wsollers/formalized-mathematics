@@ -21,7 +21,7 @@ theorem p043_l18 : |(5 : ℝ)| = 5 ∧ |(-8 : ℝ)| = 8 := by norm_num
 theorem p043_l19 (a : ℝ) : 0 ≤ |a| ∧ (|a| = 0 ↔ a = 0) ∧ |-a| = |a| :=
   ⟨abs_nonneg _,abs_eq_zero,abs_neg _⟩
 
-theorem theorem_2_2_2_a (a b : ℝ) : |a*b| = |a|*|b| := abs_mul _ _
+theorem theorem_2_2_2_a (a b : ℝ) : |a*b| = |a| * |b| := abs_mul _ _
 
 theorem theorem_2_2_2_b (a : ℝ) : |a|^2 = a^2 := sq_abs _
 
@@ -34,7 +34,7 @@ theorem theorem_2_2_3 (a b : ℝ) : |a+b| ≤ |a|+|b| := abs_add_le _ _
 theorem p043_l49_counterexample : ∃ a b : ℝ, |a+b| = |a|+|b| ∧ ¬ 0 < a*b :=
   ⟨0,1,by norm_num⟩
 
-theorem corollary_2_2_4_a (a b : ℝ) : | |a|-|b| | ≤ |a-b| := by
+theorem corollary_2_2_4_a (a b : ℝ) : abs (|a| - |b|) ≤ |a-b| := by
   have ha := theorem_2_2_3 (a-b) b
   have hb := theorem_2_2_3 (b-a) a
   rw [sub_add_cancel] at ha

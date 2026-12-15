@@ -20,7 +20,7 @@ theorem exercise_2_2_2 (a b : ℝ) : |a+b| = |a|+|b| ↔ 0 ≤ a*b := by
     rw [e] at hs
     nlinarith [mul_nonneg (abs_nonneg a) (abs_nonneg b)]
   · intro h
-    have he : |a|*|b| = a*b := (abs_mul a b).symm.trans (abs_of_nonneg h)
+    have he : |a| * |b| = a*b := (abs_mul a b).symm.trans (abs_of_nonneg h)
     have ht := theorem_2_2_3 a b
     nlinarith [abs_nonneg (a+b)]
 
@@ -117,7 +117,7 @@ theorem exercise_2_2_13_c (x y : ℝ) : |x*y| ≤ 2 ↔
   simp [h]
 
 theorem exercise_2_2_13_d (x y : ℝ) : 2 ≤ |x|-|y| ↔ x ≤ -(2+|y|) ∨ 2+|y| ≤ x := by
-  rw [le_sub_iff_add_le,abs_eq_max_neg x,le_max_iff]; grind
+  rw [le_sub_iff_add_le,(show |x| = max x (-x) from abs_eq_max_neg),le_max_iff]; grind
 
 theorem exercise_2_2_14 (a ε δ : ℝ) (he : 0 < ε) (hd : 0 < δ) :
     0 < min ε δ ∧ 0 < max ε δ ∧ ball a ε ∩ ball a δ = ball a (min ε δ) ∧

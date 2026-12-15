@@ -59,7 +59,7 @@ theorem p025_l24 :
     (∀ k : ℕ, 1 ≤ k → k = k+5 → k+1 = k+1+5) ∧
     (1 : ℕ) ≠ 6 ∧ ∀ n : ℕ, 1 ≤ n → n ≠ n+5 := by
   refine ⟨fun k _ h => ?_, by decide, fun n _ => by omega⟩
-  simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using congrArg (· + 1) h
+  omega
 
 theorem principle_1_2_3 (m : ℕ) (hm : 1 ≤ m) (P : ℕ → Prop)
     (base : P m) (step : ∀ k, m ≤ k → P k → P (k+1)) : ∀ n, m ≤ n → P n := by

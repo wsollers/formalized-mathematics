@@ -47,7 +47,7 @@ theorem exercise_2_4_8_a :
     IsGLB ((fun x => 2*x+1) '' Ioo (0 : ℝ) 1) 1 := by
   have hu := example_2_3_5_c.1
   have hl := example_2_3_5_c.2.1
-  have he := Ioo_nonempty.mpr (zero_lt_one : (0 : ℝ) < 1)
+  have he := nonempty_Ioo.mpr (zero_lt_one : (0 : ℝ) < 1)
   refine ⟨fun x _ => ?_,⟨?_,?_⟩⟩
   · simpa only [hu.csSup_eq he] using example_2_4_1_a _ he hu.bddAbove (2*x)
   · rintro _ ⟨x,hx,rfl⟩; linarith [hl.1 hx]
@@ -73,7 +73,7 @@ theorem exercise_2_4_9_a :
     (∀ x ∈ Ioo (0 : ℝ) 1, IsGreatest ((fun y => if x < y then (0 : ℝ) else 1) '' Ioo 0 1) 1) ∧
     IsGLB ((fun _ => (1 : ℝ)) '' Ioo (0 : ℝ) 1) 1 := by
   refine ⟨fun x hx => ⟨⟨x,hx,by simp⟩,?_⟩,IsLeast.isGLB ⟨⟨1/2,by norm_num,rfl⟩,?_⟩⟩
-  · rintro _ ⟨y,_,rfl⟩; split <;> norm_num
+  · rintro _ ⟨y,_,rfl⟩; dsimp only; split <;> norm_num
   · rintro _ ⟨_,_,rfl⟩; exact le_rfl
 
 theorem exercise_2_4_9_b :
@@ -81,7 +81,7 @@ theorem exercise_2_4_9_b :
     IsLUB ((fun _ => (0 : ℝ)) '' Ioo (0 : ℝ) 1) 0 ∧ (0 : ℝ) < 1 := by
   refine ⟨fun y hy => ⟨⟨y/2,⟨half_pos hy.1,(half_lt_self hy.1).trans hy.2⟩,
     if_pos (half_lt_self hy.1)⟩,?_⟩,IsGreatest.isLUB ⟨⟨1/2,by norm_num,rfl⟩,?_⟩,zero_lt_one⟩
-  · rintro _ ⟨x,_,rfl⟩; split <;> norm_num
+  · rintro _ ⟨x,_,rfl⟩; dsimp only; split <;> norm_num
   · rintro _ ⟨_,_,rfl⟩; exact le_rfl
 
 private theorem rowBound (h : X → Y → ℝ)

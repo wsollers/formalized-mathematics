@@ -111,7 +111,7 @@ private theorem gridZero (hb : 1 < b) (x : ℝ) (hx : x ∈ Ico (0 : ℝ) 1)
   let d := digits x b
   have e : ofDigits d = x := ofDigits_digits hb hx
   have t : (b : ℝ)^n * p060_l44 d n = (m : ℝ) := by
-    simpa only [h,Nat.floor_natCast] using ofDigits_digits_sum_eq (b := b) hx n
+    simpa only [p060_l44, d, h, Nat.floor_natCast] using ofDigits_digits_sum_eq (b := b) hx n
   have k := scaleDigits hb d n
   rw [e,h,← scalePrefix hb d n,t] at k
   exact ⟨d,e,n,(endDigits hb d n).1 (by linarith)⟩
@@ -226,7 +226,7 @@ theorem p060_l62 (x : ℝ) (h : x ∈ Icc (0 : ℝ) 1) :
 theorem p061_l33_counterexample :
     (1 : ℝ) = 10/10^1 ∧ ∀ d : ℕ → Fin 10, ofDigits d = 1 → ∀ i, (d i).val = 9 := by
   refine ⟨by norm_num,fun d h i => ?_⟩
-  exact (endDigits (by decide) d 0).2 (by simpa [tailAt] using h) i (Nat.zero_le _)
+  exact (endDigits (by decide) d 0).2 (by change ofDigits d = 1; exact h) i (Nat.zero_le _)
 
 theorem p061_l35 (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) :
     if ∃ n m : ℕ, 0 < n ∧ 0 < m ∧ m < 10^n ∧ (10 : ℝ)^n*x = m then twoChoices 10 x

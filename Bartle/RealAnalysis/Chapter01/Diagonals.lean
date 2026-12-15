@@ -60,7 +60,7 @@ theorem theorem_1_3_8 : Bijective rankPair ∧ definition_1_3_6_a (ℕ × ℕ) :
           simp [rankPair,diagonalStart]
         | succ b =>
           refine ⟨(a+1,b),?_⟩
-          simp only [rankPair,show a+1+b = a+b.succ by omega]
+          simp only [rankPair,Nat.succ_eq_add_one, show a+1+b = a+(b+1) by omega]
           omega
   exact ⟨h,⟨(Equiv.ofBijective _ h).symm⟩⟩
 
@@ -118,7 +118,7 @@ theorem p032_l13 : (Iio (0 : ℚ)).Countable ∧
   have hn : (Iio (0 : ℚ)).Countable := by
     apply (p031_l50.2.2.image (fun q => -q)).mono
     intro q hq
-    exact ⟨-q,neg_pos.mpr hq,neg_neg _⟩
+    exact ⟨-q,mem_Ioi.mpr (neg_pos.mpr (mem_Iio.mp hq)),neg_neg _⟩
   have e : Iio (0 : ℚ) ∪ {0} ∪ Ioi 0 = univ := by
     refine eq_univ_of_forall fun q => ?_
     rcases lt_trichotomy q 0 with h|h|h

@@ -9,7 +9,7 @@ open Set
 theorem exercise_2_3_1 : BddBelow (Ici (0 : ℝ)) ∧ ¬ BddAbove (Ici (0 : ℝ)) ∧
     IsGLB (Ici (0 : ℝ)) 0 :=
   ⟨isGLB_Ici.bddBelow,fun hb =>
-    p048_l23.2.2.1.2 (property_2_3_6 _ ⟨0,le_rfl⟩ hb),isGLB_Ici⟩
+    p048_l23.2.2.1.2 (property_2_3_6 _ ⟨0,mem_Ici.mpr le_rfl⟩ hb),isGLB_Ici⟩
 
 theorem hint_2_3_1 (v : ℝ) (h : 0 < v) : v/2 ∈ Ici (0 : ℝ) ∧ v/2 < v :=
   ⟨(half_pos h).le,half_lt_self h⟩
