@@ -295,7 +295,15 @@
     {"id":"exercise_8_7_7_smooth","pdf":[562,562],"lines":[13,22],"issue":"The tangent estimate is proved separately. Induct on derivatives of polynomial-in-1/x coefficients times the Gaussian and sine or cosine to get all-order flatness."},
     {"id":"exercise_8_7_7_b_other","pdf":[562,562],"lines":[25,25],"issue":"Prove unique roots of tan u=1/(2u) on each positive branch (jπ,jπ+π/2), and alternating strict extrema there and at the reflected arguments. Transfer back by inversion."},
     {"id":"exercise_8_7_9_a","pdf":[563,563],"lines":[4,5],"issue":"Singular configurations give global minima; even positive column lengths do not rescue the claim. Column constraints also do not force row orthogonality at a maximum.","counterexample":"exercise_8_7_9_a_obstruction","correction":"exercise_8_7_9_b"},
-    {"id":"exercise_8_7_12_a_stability","pdf":[563,563],"lines":[39,43],"issue":"Instability need not occur at a maximum: an explicit saddle has an escaping trajectory. For strict wells the separate confinement theorem uses conservation of mechanical energy.","counterexample":"exercise_8_7_12_a_obstruction","correction":"exercise_8_7_12_a_well"}
+    {"id":"exercise_8_7_12_a_stability","pdf":[563,563],"lines":[39,43],"issue":"Instability need not occur at a maximum: an explicit saddle has an escaping trajectory. For strict wells the separate confinement theorem uses conservation of mechanical energy.","counterexample":"exercise_8_7_12_a_obstruction","correction":"exercise_8_7_12_a_well"},
+    {"id":"midterm_2_5_b_hint","pdf":[566,566],"lines":[42,45],"issue":"The n=1 case contradicts this hint. It is the seed whose first n jets vanish.","counterexample":"midterm_2_5_b_hint_obstruction","correction":"midterm_2_5_b_hint_corrected"},
+    {"id":"midterm_2_11","pdf":[567,567],"lines":[29,32],"issue":"There is no such launch. The ideal support admits rest, and the energy law forces it. A perturbation would change the data.","counterexample":"midterm_2_11_obstruction","correction":"midterm_2_11_rest"},
+    {"id":"midterm_2_12_b","pdf":[567,567],"lines":[51,54],"issue":"The displayed root of the product is geometric, not harmonic.","counterexample":"midterm_2_12_b_obstruction","correction":"midterm_2_12_b_corrected"},
+    {"id":"midterm_3_9","pdf":[569,569],"lines":[10,12],"issue":"Using points of the ambient set rather than the candidate grid makes the empty grid admissible; then the entropy logarithm is undefined.","counterexample":"midterm_3_9_obstruction","correction":"midterm_3_9_grid"},
+    {"id":"midterm_4_7","pdf":[571,571],"lines":[12,14],"issue":"In infinite dimension separation does not imply surjectivity onto the algebraic dual.","counterexample":"midterm_4_7_obstruction","correction":"midterm_4_7_corrected"},
+    {"id":"midterm_4_7_a","pdf":[571,571],"lines":[15,16],"issue":"The second factor must use y, not x; with B(g,v) the inverse acts on a row covector.","counterexample":"midterm_4_7_a_obstruction","correction":"midterm_4_7_a_corrected"},
+    {"id":"midterm_4_7_b","pdf":[571,571],"lines":[20,30],"issue":"The second coordinate must have a distinct index.","counterexample":"midterm_4_7_b_obstruction","correction":"midterm_4_7_b_corrected"},
+    {"id":"midterm_4_8_b6","pdf":[572,572],"lines":[57,60],"issue":"In the printed (p,q) order the sum of oriented areas and the first-slot convention give the opposite signs; use the second slot or negate the form.","counterexample":"midterm_4_8_b6_obstruction","correction":"midterm_4_8_b6_corrected"}
   ],
   "exclusions": [
     {"pdf":[22,22],"lines":[6,7],"reason":"Introductory comments on the language of the text."},
@@ -454,6 +462,20 @@
     {"pdf":[550,550],"lines":[81,82],"reason":"Cross-volume reference on the necessary criterion."},
     {"pdf":[553,553],"lines":[7,9],"reason":"Heading and transition to the sufficient criterion."},
     {"pdf":[556,556],"lines":[39,42],"reason":"Transition from the criterion to the Lagrangian examples."},
-    {"pdf":[559,559],"lines":[4,11],"reason":"Preview of mechanics and headings for the final exercise set."}
+    {"pdf":[559,559],"lines":[4,11],"reason":"Preview of mechanics and headings for the final exercise set."},
+    {"pdf":[564,564],"lines":[1,3],"reason":"Examination and introductory topic headings."},
+    {"pdf":[564,564],"lines":[32,35],"reason":"Publication and page footer."},
+    {"pdf":[565,565],"lines":[1,2],"reason":"Running header and printed page number; no problem content."},
+    {"pdf":[565,565],"lines":[83,83],"reason":"Heading for the second examination; numbering restarts."},
+    {"pdf":[566,566],"lines":[1,3],"reason":"Running header and printed page number; no problem content."},
+    {"pdf":[567,567],"lines":[1,2],"reason":"Running header and printed page number; no problem content."},
+    {"pdf":[568,568],"lines":[1,3],"reason":"Running header and printed page number; no problem content."},
+    {"pdf":[568,568],"lines":[16,16],"reason":"Heading for the third examination; numbering restarts."},
+    {"pdf":[569,569],"lines":[1,2],"reason":"Running header and printed page number; no problem content."},
+    {"pdf":[569,569],"lines":[42,42],"reason":"Heading for the fourth examination; numbering restarts."},
+    {"pdf":[570,570],"lines":[1,3],"reason":"Running header and printed page number; no problem content."},
+    {"pdf":[571,571],"lines":[1,2],"reason":"Running header and printed page number; no problem content."},
+    {"pdf":[572,572],"lines":[1,3],"reason":"Running header and printed page number; no problem content."},
+    {"pdf":[573,573],"lines":[1,2],"reason":"Running header and printed page number; no problem content."}
   ]
 }

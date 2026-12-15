@@ -534,5 +534,69 @@ index fixes columns. In mechanics, energy confinement at a strict well
 and instability at a saddle are separate statements. Zero virtual work
 is the mathematical content assigned to the final interpretive question.
 
+## Midterms
+
+`midterm_E_P` uses the examination and its local problem number, with
+suffixes for subparts and separate mathematical claims. Each restart
+of numbering is independent. References to earlier results use direct
+abbreviations, including the repeated convex-hull problem and the final
+Legendre-transform calculations. Page labels in this unit are PDF minus 19.
+
+**Numbers and limits.** Lengths are in metres for the two Earth problems.
+The first hoop stays concentric; for the raised band the two free segments
+are tangent. Quarter-turn copies of a complex logarithmic spiral give the
+four pursuit paths up to their common endpoint. The square-root loop has
+an explicit residual stopping test. The exponential count includes the
+constant term. Graphs use real logarithms only for positive argument and
+positive base different from one. The rational angle omits both poles of
+its argument; the branch limits are −π/2 on both sides of −1, π/2 and
+−π/2 at 1, and −π/4 at either infinity.
+
+**One-variable differentiation.** A selected mean-value point need not
+sample every approach. The Taylor argument uses differentiability of the
+last derivative at the center rather than its neighborhood continuity.
+The endpoint jets belong to the seed before differentiation. At the
+summit, the energy law with zero launch speed forces rest, not a path to
+the ground. For nonempty finite power means use positive entries on the
+negative ray, finite Hölder against a constant on each ray, and the
+geometric limit at zero to join them. Convex containment is in the
+actual hull, not its closure: project in its span and use the equal
+endpoint values.
+
+**Integration and topology.** The integral inequalities pass from finite
+weighted sums through tagged limits. Changes of clock are monotone
+surjections in either direction, not repeated traversals. The band
+stretches uniformly after each centimetre; the arrival estimate brackets
+the first whole second. Angles give local charts for a circle and a
+product of circles. The finite-support model inherits the ℓ² distance;
+continuous functions on a nondegenerate compact segment use the sup
+norm. Their reciprocal absolute area has range `[1/(b−a),∞)`.
+For entropy the witnesses lie in the finite candidate, with strict mesh.
+The minimum is used only after existence. Ball packings bound the
+covering number of any bounded Euclidean set with interior, without
+measurability of the set. The reciprocal sequence including zero gives
+dimension 1/2 in the ordinary real metric.
+
+**Several-variable differentiation.** The matrix exponential correction
+is the degree-one term of the recentered noncommutative series.
+Relative error uses a nonzero reference value; the exact room bound
+includes all product terms. Cyclic derivatives require regular solved
+slices at the same point. The implicit quadratic coefficient is recovered
+along arbitrary input lines by solving with the same invertible output
+block. Rescaling the unit sphere by positive semiaxes gives the ellipsoid;
+the limiting contact is independent of the chosen minimizer.
+
+Dual representation requires finite dimension for the general algebraic
+claim. Use `xᵀBy`, so the representing row is the covector times `B⁻¹`.
+The planar components are distinct slots. Perpendicular velocity gives
+zero instantaneous derivative; constancy requires this along the path.
+Polar components refer to the orthonormal frame at positive radius.
+Phase variables are two Euclidean blocks in `(p,q)` order; the scalar
+pairing is the sum of their inner products. For the printed oriented
+areas, `ω(w,v)=dH(v)` gives `(Hq,−Hp)` while `ω(v,w)=dH(v)` gives
+the Hamilton signs `(−Hq,Hp)` of Problem 9. Momentum inversion is
+local at a regular velocity Hessian, with time held fixed in the
+partial transform.
+
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**

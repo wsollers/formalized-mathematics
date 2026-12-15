@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-The source and proof-text pass covers PDF 22–563, through printed page 543,
-§8.7.4 Exercise 12(d). The pass includes examples,
+The source and proof-text pass covers PDF 22–573, through printed page 554,
+Midterms 4, Problem 9(c). The pass includes examples,
 mathematical figures, proof constructions, exercises, hints and continuations.
 
 | Coverage | PDF | Implemented | Referenced | Open | Total |
@@ -47,7 +47,12 @@ mathematical figures, proof constructions, exercises, hints and continuations.
 | §8.6 Inverses, rank and Morse reduction | 518–537 | 63 | 1 | 13 | 77 |
 | §8.7 Surfaces and constrained extrema | 537–563 | 135 | 4 | 20 | 159 |
 | Chapter 8 | 447–563 | 493 | 15 | 52 | 560 |
-| Cumulative | 22–563 | 2,758 | 163 | 296 | 3,217 |
+| Midterms 1: Introduction | 564–565 | 23 | 1 | 0 | 24 |
+| Midterms 2: One-variable differential calculus | 565–568 | 22 | 3 | 3 | 28 |
+| Midterms 3: Integration and several variables | 568–569 | 25 | 6 | 1 | 32 |
+| Midterms 4: Several-variable differential calculus | 569–573 | 44 | 15 | 4 | 63 |
+| Midterms | 564–573 | 114 | 25 | 8 | 147 |
+| Cumulative | 22–573 | 2,872 | 188 | 304 | 3,364 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -188,8 +193,17 @@ bound, the distance Hessian and the oscillatory contact example. The
 constrained second-variation test is drafted independently of the full
 rank and Morse normal forms.
 
+**Midterms.** All four examinations (13, 13, 11 and 9 problems) include
+their lettered parts and continuations. The eight open records retain
+original readings with separate obstructions and corrections: the endpoint
+hint for the Rodrigues polynomial, release at exact rest, the name of the
+order-zero mean, grid witness membership, unrestricted dual representation,
+two repeated coordinate symbols and the Hamiltonian sign convention.
+There is no separate deferred proof step in this unit. The statuses describe
+the written drafts and references, not successful elaboration.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
 
-**Next source:** Midterms, PDF 564, printed page 545.
+**Next source:** ExaminationTopics, PDF 574, printed page 555.
