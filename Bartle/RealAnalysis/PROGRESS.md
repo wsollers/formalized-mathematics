@@ -17,9 +17,10 @@ and `open` counts original statements not established as written. The
 | 8 | PDF 239–264 (printed 227–252), §§8.1–8.4; hints PDF 383–385 | 253 | 17 | 4 |
 | 9 | PDF 265–285 (printed 253–273), §§9.1–9.4; hints PDF 385–387 | 276 | 4 | 10 |
 | 10 | PDF 286–323 (printed 274–311), §§10.1–10.4; hints PDF 387–391 | 355 | 0 | 7 |
-| **Total** | **3,283 source records** | **3,103** | **96** | **84** |
+| 11 | PDF 324–345 (printed 312–333), §§11.1–11.4; hints PDF 391–392 | 251 | 2 | 9 |
+| **Total** | **3,545 source records** | **3,354** | **98** | **93** |
 
-**Next source:** Chapter 11, PDF 324 (printed 312).
+**Next source:** AppendixA, PDF 346 (printed 334).
 
 Chapter 1 includes all 22, 20 and 12 exercises respectively, with their
 subparts, the figures, and the independent steps in the selected hints.
@@ -227,5 +228,37 @@ and corrected conclusions:
 
 No separate unfinished mathematical argument was identified in the
 Chapter 10 text pass.
+
+Chapter 11 covers the four sections, all 24, 15, 10 and 12 exercises
+respectively, their subparts, both figures and the matching selected
+hints. The 262 records include the Cantor construction, open covers,
+relative continuity, three plane metrics, both continuous-function
+metrics and the semimetric quotient. Each of the
+[nine open readings](coverage/issues.json) has a separate obstruction
+and correction:
+
+- PDF 329: the deleted gap starting at `7/9` rules out the
+  proposed power-of-two numerator rule. Use the actual retained-cell
+  codes.
+- PDF 330: the scan shows `3` before two fractional ternary strings.
+  Both represent `1/3`.
+- Hint 11.1.21: a weak lower cut can equal the test point, which then
+  misses the left-open interval. Choose the cut strictly below it.
+- Example 11.2.3(c): a selection with largest index one makes the
+  proposed witness one, outside `(0,1)`. Half the reciprocal works.
+- Exercise 11.2.8: an empty family intersects to the whole line.
+  A nonempty family supplies a compact containing set.
+- Proof of 11.3.2: the open witness must be intersected with the domain
+  before claiming containment in its relative preimage.
+- Application 11.3.5(2): an infinite compact image can have an isolated
+  maximum. A missing supremum, however, would be a cluster point.
+- Definition 11.4.9: test each point of the proposed open set, not
+  every ambient point. Otherwise even the empty real set fails.
+- Exercise 11.4.12: the stated radius bound needs a center, so the
+  ambient carrier must be nonempty, even for the empty compact set.
+
+No separate unfinished argument was identified in the Chapter 11
+text review. The missing and overprinted transitions on PDFs 328
+and 344 are recorded as reconstruction limits.
 
 This is a source and proof-text pass only. **Lean was not run and the proofs remain unverified.**

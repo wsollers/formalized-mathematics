@@ -458,6 +458,56 @@ are null. The [issues](coverage/issues.json) link the corrected statements.
 
 **Lean was not run and the proofs remain unverified.**
 
+## Chapter 11
+
+- A real neighborhood is a member of `𝓝 x`, not necessarily open or
+  symmetric. Interior, frontier, closure and the Chapter 4 punctured
+  cluster test use the ambient real line. Nonempty, open, order-connected
+  components include rays and the whole line. `parts` removes repetitions
+  before testing uniqueness. Least rational labels count the components.
+  The scan resumes mid-proof on PDF 328. The displayed inclusions and
+  Exercises 19–22 determine the half-open cuts `Ioc a x` and `Ico x b`.
+  Comparing sets of bounds retains infinite ends without using a numeric
+  default for an unbounded infimum or supremum.
+  Hint 11.1.3 gives a union step; the exercise itself proves the finite
+  intersection result by induction.
+- The level-zero Cantor approximant is the unit segment. Appending a
+  ternary zero or two gives the retained grid cells; rescaling identifies
+  their later stages with `preCantorSet`. Lengths use real volume, and
+  Chapter 7 supplies the null-set bridge. Digit positions start at zero
+  for the first fractional digit. Ambiguous endpoints use the unique
+  representation without ones before halving digits for the binary map.
+- Indexed covers allow repeated sets. A `Finset` selects indices, while
+  arbitrary subcovers use range inclusion. `idx n = n+1` enumerates
+  positive labels. The compactness test is equivalent to the finite
+  subcover definition; the gauge comparison uses nondegenerate segments
+  and Chapter 5 tagged partitions. Domain-restricted inverse images
+  intersect the ambient preimage with the domain. `invFunOn` is tested
+  only on the image of an injection.
+- `MetricLaws` and `SemimetricLaws` keep the distance explicit and
+  induce `MetricSpace` and `PseudoMetricSpace`. Positive sequences can
+  be padded at zero, and all book tail tests require positive cutoffs.
+  For pairs of reals the Euclidean metric comes from `WithLp 2`;
+  coordinate maxima use the usual product distance. The closed unit
+  balls in Exercise 8 are described by their boundary inequalities.
+  The overprinted passage on PDF 344 is read only as the whole-space
+  open-cover criterion, consistent with the hint to Exercise 11.
+- `UnitCurve` is the continuous-map type on the closed unit segment.
+  Clipping the argument extends a curve for the earlier real-domain
+  predicates. `supDist` is the Chapter 8 supremum norm of a difference.
+  `areaDist` carries a Chapter 7 ordinary Riemann witness. The ramps
+  have the printed formulas for `n ≥ 3`; earlier terms only pad the
+  sequence. To exclude a continuous area limit, fixed left and right
+  plateaus force incompatible values at the midpoint. A discontinuous
+  pointwise limit alone would not suffice.
+- In contrast, `meanGap` uses Chapter 10's Lebesgue class and generalized
+  integral on a nondegenerate segment. It acts on functions, not classes
+  modulo null sets. Its zero pairs are exactly the almost-everywhere
+  equal ones. `SeparationQuotient` describes identification for any
+  pseudometric.
+
+**Lean was not run and the proofs remain unverified.**
+
 ## Selected hints
 
 Line numbers below are on the indicated hint PDF page. Each exercise
@@ -542,6 +592,11 @@ record. Repeated conclusions are counted once.
 | 10.3 | 390 | 19 → 3; 20(a,c) → 5–8 |
 | 10.4 | 390 | 1(a,c) → 12–13; 2(a,c) → 15–17; 3(a,c,e) → 19–22; 4(a,b) → 24–27; 6 → 29–32; 7 → 34–35; 10(a–d) → 37–48; 12 → 52–54; 13(a) → 56–59; 14(a–c) → 61–71 |
 | 10.4 | 391 | 15(a,c–f) → 7–22; 16(a–d,f,g) → 26–39 |
+| 11.1 | 391 | 1 → 61; 3 → 63–67; 5 → 69; 7 → 70; 10 → 72–73; 12 → 75–76; 13 → 78; 15 → 80–82; 19 → 84–85; 21 → 87–88; 23 → 90–91; 24 → 93 |
+| 11.2 | 391 | 1 → 100; 3 → 101 |
+| 11.2 | 392 | 5 → 9–10; 7 → 12; 10 → 14–17; 12 → 19–20; 15 → 22 |
+| 11.3 | 392 | 1(a) → 30–31; 3 → 33; 4 → 34; 8 → 35; 9 → 37–40 |
+| 11.4 | 392 | 1 → 50–52; 2 → 54–56; 3 → 58–60; 4 → 62–66; 6 → 68–70; 7 → 72–74; 10 → 76–82; 11 → 84–93 |
 
 The repeated set in the last sentence of the hint to 1.1.2 adds only a
 reflexive equality; `theorem_1_1_4_b` proves both intended inclusions.
