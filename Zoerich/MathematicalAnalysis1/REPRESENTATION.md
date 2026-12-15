@@ -654,5 +654,66 @@ is the least such bound. The fixed-point result uses a self-map on a
 nonempty complete metric space, one factor `0 ≤ K < 1` and iteration
 starting at index zero from any point.
 
+## Appendix A
+
+`Zoerich.MathematicalAnalysis1.AppendixA` covers PDF 578–586, printed
+559–567. Examples and calculations use their local section and number.
+The six problems run across sections without restarting. Exclusions
+link repeated mathematics to the original IDs and identify narrative,
+historical remarks and study advice, including the closing §A.5.2.
+
+**A.1–2.** Tagged disjoint unions distinguish occurrences when counting.
+The point approximation uses a bounded object in a metric space with
+diameter below the resolution. Its representative is an actual member;
+the triangle inequality controls range error from any observer. For
+optimization, a preorder expresses preference and a set constrains the
+available inputs. The equivalence with a greatest image value does not
+postulate that such a choice exists.
+
+**A.3.** Time zero precedes the first doubling. The two discrete
+sequences model unrestricted counts up to the capacity fixed by the
+one-organism sequence at second 60. Under (A.1), set `x₀` to 1 or 2
+and `k` to `log 2` per second. The ODE is a modeling assumption, not
+a consequence of observations at integer times alone. Solutions use
+`HasDerivAt` on the indicated time segments. For (A.2) the resource
+factor reduces the per-capita rate. The absolute rate need not decrease
+throughout. The explicit solution stays in `[0,M]`; uniqueness follows
+by damping the difference of two solutions and comparing its square.
+Cooling damps the signed excess over ambient temperature.
+
+One spatial coordinate is positive downward in free fall. In (A.3)
+mass is positive and fixed. Linear drag is `−kv`; interpreting the
+second alternative as a power gives `−kv|v|`, opposing either sign of
+motion. A force `−k x″` instead changes the effective mass and need
+not bound speed. All physical balances are model premises.
+
+**A.4.** The increment in (A.4) is signed. The quotient in (A.5) uses
+one base point and a two-sided punctured step. The residual in (A.6)
+vanishes at zero, so its little-oh estimate also holds on the full
+neighborhood. The descending polynomial array begins with the highest
+power. In calculation 5 the expansion, not its final line, gives the
+cubic derivative.
+
+Problem 4 uses §5.2 Examples 16–21 for the general derivatives, including
+the two missing cells. Use a positive exponential base and the positive
+base domains `x > −1` and `x > 0` for shifted and ordinary real powers.
+At zero a natural exponent uses the polynomial continuation. A negative
+power diverges. For `n < α < n+1`, extend by zero on the right: the jet
+through order `n` vanishes, but the next right slope has no finite
+limit. No value assigned by totalized differentiation outside its domain
+is counted as a rate.
+
+**A.5.** In (A.8–9) the positive order is `n+1`. Each lower derivative
+exists locally and the highest is required only at the center. Induction
+uses the derivative of the Taylor polynomial and a convex neighborhood
+inside the domain of the first derivative. This real-line argument is
+distinct from the one-sided statement on PDF 245–246. For (A.10) use
+the earlier stronger local tail bound. For (A.11–13) hold the input
+fixed and let the order grow; local little-oh alone does not justify
+an infinite expansion. Polynomial prefixes converge pointwise. The
+cosine denominator is `(2k)!`. In §A.5.1 the three complex series are
+absolutely summable, so Problem 6 can pair the even and odd subseries
+and then specialize to π.
+
 The inventory records scripts and source references, not checked proofs.
 **Lean was not run and the proofs remain unverified.**

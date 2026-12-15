@@ -1,7 +1,7 @@
 # Mathematical Analysis I — progress
 
-The source and proof-text pass covers PDF 22–577, through printed page 558,
-Examination Topics §2.1, item 30. The pass includes examples,
+The source and proof-text pass covers PDF 22–586, through printed page 567,
+Appendix A §A.5.2. The pass includes examples,
 mathematical figures, proof constructions, exercises, hints, continuations
 and links from the two semester review lists.
 
@@ -56,7 +56,13 @@ and links from the two semester review lists.
 | Examination Topics §1.1 (review links only) | 574–575 | 0 | 0 | 0 | 0 |
 | Examination Topics §2.1 (new material) | 576–577 | 22 | 1 | 0 | 23 |
 | Examination Topics | 574–577 | 22 | 1 | 0 | 23 |
-| Cumulative | 22–577 | 2,894 | 189 | 304 | 3,387 |
+| §A.1 Abstraction | 578–579 | 2 | 0 | 0 | 2 |
+| §A.2 Number, function and law | 579 | 3 | 0 | 0 | 3 |
+| §A.3 Modeling and differential equations | 580–582 | 18 | 0 | 2 | 20 |
+| §A.4 Derivatives and Table A.1 | 582–584 | 25 | 0 | 4 | 29 |
+| §A.5 Taylor and series, including A.5.1–2 | 584–586 | 11 | 0 | 1 | 12 |
+| Appendix A | 578–586 | 59 | 0 | 7 | 66 |
+| Cumulative | 22–586 | 2,953 | 189 | 311 | 3,453 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -222,8 +228,22 @@ constant-rank reduction, dependence and elementary factorization
 remain incomplete. Where a reference uses a corrected reading, the
 original retains its earlier status.
 
+**Appendix A.** The introductory lecture includes the glass puzzle,
+Examples 1–3, Problems 1–6, calculations 1–7, the six rows of Table A.1
+and formulas (A.1)–(A.13). Review links in the exclusions point to the
+original function, derivative and series results without counting them
+again. The closing §A.5.2 is a discussion of study, not a new exercise.
+
+Seven readings remain open, each with a separate obstruction and
+correction: unrestricted iteration after one differentiation, literal
+acceleration drag, signed displacement called distance, the two bases
+in (A.5), the cubic rate, unrestricted zero evaluation in the real-power
+row and the scope of the factorial in (A.12). No additional proof step
+is deferred for this unit. The local two-sided Taylor argument does not
+resolve the earlier relative endpoint problem in §5.3.
+
 See [coverage](coverage/manifest.json), [issues and exclusions](coverage/issues.json)
 and [representation](REPRESENTATION.md) for the individual source spans and
 remaining obligations. **Lean was not run and the proofs remain unverified.**
 
-**Next source:** AppendixA, PDF 578, printed page 559.
+**Next source:** AppendixB, PDF 587, printed page 569.
