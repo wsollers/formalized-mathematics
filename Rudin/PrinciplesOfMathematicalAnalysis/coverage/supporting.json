@@ -7868,5 +7868,59 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PositiveBoundary.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DenseSimplexInterior",
     "purpose": "Dense Simplex Interior. Formal statement: theorem helper_simplex_dense (k : ℕ) : closure (interior (Q k)) = Q k"
+  },
+  {
+    "id": "support.ch10.helper_simplex_frontier",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L020.example_10_4_tetrahedron"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_simplex_frontier",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NullSimplexFrontier",
+    "purpose": "Null Simplex Frontier. Formal statement: theorem helper_simplex_frontier (k : ℕ) : volume (frontier (Q k)) = 0"
+  },
+  {
+    "id": "support.ch10.helper_top_jacobian",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P262L003.theorem_10_9_chain",
+      "P263L032.definition_10_11_jacobian"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_top_jacobian",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TopJacobianFactor",
+    "purpose": "Top Jacobian Factor. Formal statement: theorem helper_top_jacobian {g : (R k) → R k} {x : R k} (h : DifferentiableAt ℝ g x) (L : Fin k → Fin k) : J L g x = J L id (g x) * (fderiv ℝ g x).det"
+  },
+  {
+    "id": "support.ch10.helper_top_substitution",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_closed",
+      "P263L026.definition_10_11_integral",
+      "support.ch10.helper_simplex_frontier",
+      "support.ch10.helper_top_jacobian"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_top_substitution",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveTopSubstitution",
+    "purpose": "Positive Top Substitution. Formal statement: theorem helper_top_substitution {g : (R k) → R k} (h : InjOn g (Q k)) (c : ∀ x ∈ Q k, DifferentiableAt ℝ g x) (p : ∀ x ∈ interior (Q k), 0 ≤ (fderiv ℝ g x).det) (A : (Fin k → Fin k) → (R k) → ℝ) : F A (Q k) g = F A (g '' Q k) id"
+  },
+  {
+    "id": "support.ch10.helper_curve_value",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L026.definition_10_11_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_curve_value",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereSurface.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LineIntegralFromZero",
+    "purpose": "Line Integral From Zero. Formal statement: def helper_curve_value (A : (Fin 1 → Fin n) → (R n) → ℝ) (b : ℝ) (γ : ℝ → R n)"
   }
 ]

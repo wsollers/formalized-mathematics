@@ -43,3 +43,5 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Reorder
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Chains
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothChains
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveBoundary
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Square
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereSurface

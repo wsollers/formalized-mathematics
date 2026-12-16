@@ -56415,5 +56415,494 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveImageBoundary",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PositiveBoundary.lean",
     "formal_statement": "def definition_10_31_image (T : (R (k+1)) → R (k+1))"
+  },
+  {
+    "id": "P280L003.definition_10_31_invariance",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 3,
+      "line_end": 11
+    },
+    "original_identifier": "definition 10 31 invariance",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Equal images of two injective positive parametrizations give the same boundary functional on all continuous forms. Proof omitted in the book.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_invariance",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveBoundaryIndependence",
+    "lean_file": null
+  },
+  {
+    "id": "P280L012.definition_10_31_union",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 12,
+      "line_end": 21
+    },
+    "original_identifier": "definition 10 31 union",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For pieces with pairwise disjoint interiors concatenate their positive boundaries.",
+    "status": "verified",
+    "dependencies": [
+      "P279L049.definition_10_31_image"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_union",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PiecewisePositiveBoundary",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "formal_statement": "def definition_10_31_union (t : List ((R (k+1)) → R (k+1)))"
+  },
+  {
+    "id": "P280L022.definition_10_31_reflection",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 22,
+      "line_end": 25
+    },
+    "original_identifier": "definition 10 31 reflection",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Reflect the standard triangle through the center of the square.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_reflection",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquareReflection",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "formal_statement": "def definition_10_31_reflection (u : R 2) : R 2 := 1 - u"
+  },
+  {
+    "id": "P280L022.definition_10_31_square",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 22,
+      "line_end": 25
+    },
+    "original_identifier": "definition 10 31 square",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The two images cover exactly the unit square.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L026.example_10_4_cube",
+      "P280L022.definition_10_31_reflection"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_square",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquareTriangulation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "formal_statement": "theorem definition_10_31_square : I = Q 2 ∪ T '' Q 2"
+  },
+  {
+    "id": "P280L027.definition_10_31_jacobian",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 27,
+      "line_end": 27
+    },
+    "original_identifier": "definition 10 31 jacobian",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The reflection has positive determinant one.",
+    "status": "verified",
+    "dependencies": [
+      "P280L022.definition_10_31_reflection"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_jacobian",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ReflectionJacobian",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "formal_statement": "theorem definition_10_31_jacobian (x : R 2) : (fderiv ℝ T x).det = 1"
+  },
+  {
+    "id": "P280L022.definition_10_31_disjoint",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 22,
+      "line_end": 29
+    },
+    "original_identifier": "definition 10 31 disjoint",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The triangles meet only on a set of area zero.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P280L022.definition_10_31_reflection",
+      "support.ch10.helper_simplex_frontier"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_disjoint",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TriangulationNullOverlap",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "formal_statement": "theorem definition_10_31_disjoint : AEDisjoint volume (Q 2) (T '' Q 2)"
+  },
+  {
+    "id": "P280L029.definition_10_31_triangles",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 29,
+      "line_end": 29
+    },
+    "original_identifier": "definition 10 31 triangles",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The two ordered triples parametrize the two halves of the square.",
+    "status": "verified",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "P280L022.definition_10_31_reflection"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_triangles",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquareTriangleVertices",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "formal_statement": "theorem definition_10_31_triangles : S ![0,a₁,a₂] = id ∧ S ![1,a₂,a₁] = T"
+  },
+  {
+    "id": "P280L030.definition_10_31_perimeter",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 30,
+      "line_end": 39
+    },
+    "original_identifier": "definition 10 31 perimeter",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Adding the triangle boundaries cancels the diagonal and leaves the four perimeter edges.",
+    "status": "verified",
+    "dependencies": [
+      "P277L032.definition_10_28_integral",
+      "P277L036.definition_10_28_add",
+      "P278L008.definition_10_28_cancel",
+      "P278L013.definition_10_29",
+      "P278L022.definition_10_29_cycle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_perimeter",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquarePerimeterCancellation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "formal_statement": "theorem definition_10_31_perimeter (A : (Fin 1 → Fin 2) → (R 2) → ℝ) : definition_10_28_integral (definition_10_29 ![0,a₁,a₂] ++ definition_10_29 ![1,a₂,a₁]) A = definition_10_28_integral [(1,![0,a₁]),(1,![a₁,1]),(1,![1,a₂]),(1,![a₂,0])] A"
+  },
+  {
+    "id": "P280L041.definition_10_31_split",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 41,
+      "line_end": 44
+    },
+    "original_identifier": "definition 10 31 split",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Evaluate a two-form over the square by adding both triangle integrals.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L026.example_10_4_cube",
+      "P256L019.example_10_4_compact",
+      "P263L026.definition_10_11_integral",
+      "P263L032.definition_10_11_jacobian",
+      "P280L022.definition_10_31_reflection",
+      "P280L022.definition_10_31_square",
+      "P280L027.definition_10_31_jacobian",
+      "P280L022.definition_10_31_disjoint",
+      "support.ch10.helper_form_integrable",
+      "support.ch10.helper_top_substitution"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_split",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquareFormSplit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "formal_statement": "theorem definition_10_31_split (A : (Fin 2 → Fin 2) → (R 2) → ℝ) (c : ∀ L, ContinuousOn (A L) I) : F A I id = F A (Q 2) id + F A (Q 2) T"
+  },
+  {
+    "id": "P280L041.definition_10_31_surface",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 41,
+      "line_end": 44
+    },
+    "original_identifier": "definition 10 31 surface",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The same equality holds for a parametrized square surface.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L026.example_10_4_cube",
+      "P256L019.example_10_4_closed",
+      "P263L026.definition_10_11_integral",
+      "P271L026.definition_10_21",
+      "P273L037.theorem_10_24",
+      "P274L036.theorem_10_25",
+      "P280L022.definition_10_31_reflection",
+      "P280L022.definition_10_31_square",
+      "P280L041.definition_10_31_split"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_surface",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquareParametrizedSplit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "formal_statement": "theorem definition_10_31_surface {Φ : (R 2) → R n} (h : ∀ x ∈ I, ContDiffAt ℝ 1 Φ x) (a : (Fin 2 → Fin n) → (R n) → ℝ) (c : ∀ L, ContinuousOn (a L) (Φ '' I)) : F a I Φ = F a (Q 2) Φ + F a (Q 2) (Φ ∘ T)"
+  },
+  {
+    "id": "P280L045.definition_10_31_param_boundary",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 280,
+      "printed_page": "271",
+      "line_start": 45,
+      "line_end": 50
+    },
+    "original_identifier": "definition 10 31 param boundary",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Compose the two boundaries with the parametrization.",
+    "status": "verified",
+    "dependencies": [
+      "P278L013.definition_10_29",
+      "P279L009.definition_10_30_transform",
+      "P279L014.definition_10_30_boundary",
+      "P279L014.definition_10_30_compat",
+      "P280L022.definition_10_31_reflection",
+      "P280L029.definition_10_31_triangles"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_param_boundary",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquareBoundaryTransformation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Square.lean",
+    "formal_statement": "theorem definition_10_31_param_boundary (Φ : (R 2) → R n) : definition_10_30_boundary Φ ++ definition_10_30_boundary (Φ ∘ T) = definition_10_30_transform Φ (definition_10_29 ![0,a₁,a₂] ++ definition_10_29 ![1,a₂,a₁])"
+  },
+  {
+    "id": "P281L003.example_10_32",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 281,
+      "printed_page": "272",
+      "line_start": 3,
+      "line_end": 4
+    },
+    "original_identifier": "example 10 32",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Parametrize the sphere by inclination and azimuth.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_32",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereSurface",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereSurface.lean",
+    "formal_statement": "def example_10_32 (x : R 2) : R 3"
+  },
+  {
+    "id": "P281L006.example_10_32_range",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 281,
+      "printed_page": "272",
+      "line_start": 6,
+      "line_end": 7
+    },
+    "original_identifier": "example 10 32 range",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The rectangle maps onto the unit sphere.",
+    "status": "verified",
+    "dependencies": [
+      "P264L031.example_10_12_c",
+      "P264L047.example_10_12_ball",
+      "P281L003.example_10_32",
+      "support.ch10.helper_spherical_length"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_32_range",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereImage",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereSurface.lean",
+    "formal_statement": "theorem example_10_32_range : Z '' D = {x : R 3 | ∑ i, (x i)^2 = 1}"
+  },
+  {
+    "id": "P281L006.example_10_32_surface",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 281,
+      "printed_page": "272",
+      "line_start": 6,
+      "line_end": 7
+    },
+    "original_identifier": "example 10 32 surface",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The parametrization is a two-surface on the rectangular domain.",
+    "status": "verified",
+    "dependencies": [
+      "P263L003.definition_10_10",
+      "P281L003.example_10_32"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_32_surface",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereParametrization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereSurface.lean",
+    "formal_statement": "theorem example_10_32_surface : definition_10_10 D univ Z"
+  },
+  {
+    "id": "P281L009.example_10_32_edges",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 281,
+      "printed_page": "272",
+      "line_start": 9,
+      "line_end": 20
+    },
+    "original_identifier": "example 10 32 edges",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The oriented rectangle edges give the meridian, south pole, reverse meridian and north pole.",
+    "status": "verified",
+    "dependencies": [
+      "P281L003.example_10_32"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_32_edges",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereRectangleEdges",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereSurface.lean",
+    "formal_statement": "theorem example_10_32_edges (u v : ℝ) : Z ![u,0] = ![sin u,0,cos u] ∧ Z ![π,v] = ![0,0,-1] ∧ Z ![π-u,2*π] = ![sin u,0,-cos u] ∧ Z ![0,2*π-v] = ![0,0,1]"
+  },
+  {
+    "id": "P281L021.example_10_32_constant",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 281,
+      "printed_page": "272",
+      "line_start": 21,
+      "line_end": 23
+    },
+    "original_identifier": "example 10 32 constant",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Constant paths contribute zero.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_line",
+      "support.ch10.helper_curve_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_32_constant",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConstantEdgeIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereSurface.lean",
+    "formal_statement": "theorem example_10_32_constant (A : (Fin 1 → Fin n) → (R n) → ℝ) (b : ℝ) (h : 0 ≤ b) (x : R n) : helper_curve_value A b (fun _ => x) = 0"
+  },
+  {
+    "id": "P281L024.example_10_32_reverse",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 281,
+      "printed_page": "272",
+      "line_start": 24,
+      "line_end": 26
+    },
+    "original_identifier": "example 10 32 reverse",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Reversing the meridian reverses any one-form integral.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_line",
+      "support.ch10.helper_curve_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_32_reverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ReverseMeridianIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereSurface.lean",
+    "formal_statement": "theorem example_10_32_reverse (A : (Fin 1 → Fin n) → (R n) → ℝ) (b : ℝ) (h : 0 ≤ b) (γ : ℝ → R n) (c : Differentiable ℝ γ) : helper_curve_value A b (fun t => γ (b-t)) = -helper_curve_value A b γ"
+  },
+  {
+    "id": "P281L028.example_10_32_boundary",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 281,
+      "printed_page": "272",
+      "line_start": 28,
+      "line_end": 35
+    },
+    "original_identifier": "example 10 32 boundary",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The four oriented edges cancel on every one-form.",
+    "status": "verified",
+    "dependencies": [
+      "P281L003.example_10_32",
+      "P281L009.example_10_32_edges",
+      "P281L021.example_10_32_constant",
+      "P281L024.example_10_32_reverse",
+      "support.ch10.helper_curve_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_32_boundary",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereBoundaryVanishes",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereSurface.lean",
+    "formal_statement": "theorem example_10_32_boundary (A : (Fin 1 → Fin 3) → (R 3) → ℝ) : helper_curve_value A π (fun u => Z ![u,0]) + helper_curve_value A (2*π) (fun v => Z ![π,v]) + helper_curve_value A π (fun u => Z ![π-u,2*π]) + helper_curve_value A (2*π) (fun v => Z ![0,2*π-v]) = 0"
+  },
+  {
+    "id": "P281L039.theorem_10_33",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 281,
+      "printed_page": "272",
+      "line_start": 39,
+      "line_end": 47
+    },
+    "original_identifier": "theorem 10 33",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrating the exterior derivative over a C2 chain equals integrating the C1 form over its oriented boundary.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_33",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StokesTheorem",
+    "lean_file": null
   }
 ]

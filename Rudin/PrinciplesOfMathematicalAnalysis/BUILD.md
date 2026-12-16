@@ -185,3 +185,5 @@ BasicWedge, Wedge, Differential, Rotation, Leibniz, Squared and Pullback cover 1
 PullbackProduct, PullbackHessian, PullbackDerivative, PullbackComposition, Transport and AffineSimplex cover 10.22 through formula (78).
 
 Barycentric, OrientedMinor, Reorder, Chains, SmoothChains and PositiveBoundary cover orientation through the first part of 10.31.
+
+Square and SphereSurface cover the triangulation in 10.31 and the sphere example 10.32.

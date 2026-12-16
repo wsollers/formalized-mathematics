@@ -9981,5 +9981,79 @@
       "P279L046",
       "P279L051"
     ]
+  },
+  "280": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "0e70e786a1ae9e19596bc7bceea628bc0e591b67fcb1808c80be256f808b4929",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P280L003.definition_10_31_invariance",
+      "P280L012.definition_10_31_union",
+      "P280L022.definition_10_31_reflection",
+      "P280L022.definition_10_31_square",
+      "P280L027.definition_10_31_jacobian",
+      "P280L022.definition_10_31_disjoint",
+      "P280L029.definition_10_31_triangles",
+      "P280L030.definition_10_31_perimeter",
+      "P280L041.definition_10_31_split",
+      "P280L041.definition_10_31_surface",
+      "P280L045.definition_10_31_param_boundary"
+    ],
+    "excluded_ids": [
+      "P280L001",
+      "P280L003",
+      "P280L006",
+      "P280L010",
+      "P280L014",
+      "P280L016",
+      "P280L019",
+      "P280L021",
+      "P280L024",
+      "P280L027",
+      "P280L029",
+      "P280L032",
+      "P280L034",
+      "P280L037",
+      "P280L039",
+      "P280L041",
+      "P280L044",
+      "P280L050"
+    ]
+  },
+  "281": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "a7b3e460c3b5447900c0eea097af17758c9cc318adf5097a4de8adf20694dfb8",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P281L003.example_10_32",
+      "P281L006.example_10_32_range",
+      "P281L006.example_10_32_surface",
+      "P281L009.example_10_32_edges",
+      "P281L021.example_10_32_constant",
+      "P281L024.example_10_32_reverse",
+      "P281L028.example_10_32_boundary",
+      "P281L039.theorem_10_33"
+    ],
+    "excluded_ids": [
+      "P281L001",
+      "P281L003",
+      "P281L006",
+      "P281L009",
+      "P281L012",
+      "P281L014",
+      "P281L016",
+      "P281L018",
+      "P281L020",
+      "P281L023",
+      "P281L026",
+      "P281L028",
+      "P281L030",
+      "P281L037",
+      "P281L039",
+      "P281L042",
+      "P281L044"
+    ]
   }
 }
