@@ -221,3 +221,5 @@ SegmentPotential, Road, Periods and Slit cover Exercises 24–26.
 BoxIntegral, BoxFlux, BoxRadial, Annulus and SectionNormal cover Exercises 27–30.
 
 GreenFields, GreenIdentities, Maximum and PlaneGreen develop Exercise 31.
+
+Mobius, Spiral and MobiusEdge complete the exercise sequence through 32. PowerShell and Bash cascades both passed for the full Rudin tree through Chapter 10.

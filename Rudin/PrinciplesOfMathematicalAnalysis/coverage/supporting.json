@@ -11295,5 +11295,92 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PlaneGreen.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlaneDivergenceTheorem",
     "purpose": "Plane Divergence Theorem. Formal statement: theorem helper_plane_divergence (o : IsOpen E) (r : helper_decomposition E t) {H : (R 2) → R 2} (a : ContDiffOn ℝ 1 H E) : (∫ x in Ω t, D H x) = helper_plane_flux t H"
+  },
+  {
+    "id": "support.ch10.helper_band_radius",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_band_radius",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Mobius.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BandRadius",
+    "purpose": "Band Radius. Formal statement: def helper_band_radius (θ t : ℝ) := 1-t*sin θ"
+  },
+  {
+    "id": "support.ch10.helper_band_positive",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_band_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_band_positive",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Mobius.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BandRadiusPositive",
+    "purpose": "Band Radius Positive. Formal statement: theorem helper_band_positive (θ : ℝ) {t : ℝ} (h : |t| < 1) : 0 < r θ t"
+  },
+  {
+    "id": "support.ch10.helper_band_angle",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_band_angle",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Mobius.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BandPolarAngle",
+    "purpose": "Band Polar Angle. Formal statement: theorem helper_band_angle {θ φ : ℝ} (a : θ ∈ Ico (0:ℝ) π) (b : φ ∈ Ico (0:ℝ) π) (u : cos (2*θ) = cos (2*φ)) (w : sin (2*θ) = sin (2*φ)) : θ = φ"
+  },
+  {
+    "id": "support.ch10.helper_band_frame",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P307L008.exercise_10_32_map",
+      "support.ch10.helper_band_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_band_frame",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Mobius.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MobiusCenterTangents",
+    "purpose": "Mobius Center Tangents. Formal statement: theorem helper_band_frame (θ : ℝ) : HasDerivAt (fun u => M u 0) ![-2*sin (2*θ),2*cos (2*θ),0] θ ∧ HasDerivAt (M θ) ![-sin θ*cos (2*θ),-sin θ*sin (2*θ),cos θ] 0"
+  },
+  {
+    "id": "support.ch10.helper_xy",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_xy",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spiral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.HorizontalProjection",
+    "purpose": "Horizontal Projection. Formal statement: def helper_xy (γ : ℝ → R 3) (t : ℝ) : R 2 := ![γ t 0,γ t 1]"
+  },
+  {
+    "id": "support.ch10.helper_spiral_period",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L026.definition_10_11_line",
+      "P286L003.example_10_36",
+      "P286L009.example_10_36_circle",
+      "support.ch10.helper_angular_period"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_spiral_period",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spiral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SpiralAngularPeriod",
+    "purpose": "Spiral Angular Period. Formal statement: theorem helper_spiral_period {a b s : ℝ} {ρ θ : ℝ → ℝ} (ab : a ≤ b) (c : Differentiable ℝ ρ) (p : ∀ t, 0 < ρ t) (d : ∀ t, HasDerivAt θ s t) : H (fun t => example_10_36_circle (ρ t) (θ t)) a b = (b-a)*s"
+  },
+  {
+    "id": "support.ch10.helper_band_spiral",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P307L008.exercise_10_32_map",
+      "support.ch10.helper_angular_period",
+      "support.ch10.helper_band_radius",
+      "support.ch10.helper_band_positive",
+      "support.ch10.helper_xy",
+      "support.ch10.helper_spiral_period"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_band_spiral",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spiral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProjectedSpiralPeriod",
+    "purpose": "Projected Spiral Period. Formal statement: theorem helper_band_spiral {t : ℝ} (h : |t| < 1) (a b : ℝ) : let g := P (fun u => M (a+b*u) t) ContDiff ℝ 1 g ∧ (∀ u, g u ≠ 0) ∧ H g 0 1 = 2*b"
   }
 ]

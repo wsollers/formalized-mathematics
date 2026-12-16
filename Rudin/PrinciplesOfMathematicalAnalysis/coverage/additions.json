@@ -63083,11 +63083,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Identify the reversed seam and prove injectivity elsewhere for the parametrized Moebius band. Account for nonorientability.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P307L008.exercise_10_32_map",
+      "support.ch10.helper_band_radius",
+      "support.ch10.helper_band_positive",
+      "support.ch10.helper_band_angle"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_32",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MobiusParametrization",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Mobius.lean",
+    "formal_statement": "theorem exercise_10_32 (h : δ < 1) : (∀ t, M π t = M 0 (-t)) ∧ InjOn (fun u : ℝ × ℝ => M u.1 u.2) (Ico 0 π ×ˢ Icc (-δ) δ)"
   },
   {
     "id": "P307L021.exercise_10_32_boundary",
@@ -63104,11 +63110,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Compute the four boundary paths, corner identifications and projected winding numbers, including the doubled seam.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P307L008.exercise_10_32_map",
+      "support.ch10.helper_band_radius"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_32_boundary",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MobiusParametricBoundary",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/MobiusEdge.lean",
+    "formal_statement": "theorem exercise_10_32_boundary : X 0 = ![1,0,-δ] ∧ X 1 = ![1,0,δ] ∧ Z₃ 0 = X 0 ∧ Z₃ 1 = X 1 ∧ Y = U ∧ U = fun u : ℝ => ![1,0,δ-2*δ*u]"
   },
   {
     "id": "P307L040.exercise_10_32_edge",
@@ -63125,11 +63135,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Concatenate the first spiral and reversed third spiral to obtain the single geometric edge with the given parametrization.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P307L008.exercise_10_32_map",
+      "support.ch10.helper_band_radius"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_32_edge",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MobiusGeometricEdge",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/MobiusEdge.lean",
+    "formal_statement": "theorem exercise_10_32_edge : (∀ u : ℝ, Γ (π*u) = X u) ∧ (∀ u : ℝ, Γ (π+π*u) = Z₃ (1-u)) ∧ Γ 0 = Γ (2*π)"
   },
   {
     "id": "P307L050.exercise_10_32_integrals",
@@ -63147,11 +63161,22 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Distinguish the parametric boundary from the geometric edge by their angular periods zero and four pi.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_line",
+      "P307L021.exercise_10_32_boundary",
+      "P307L008.exercise_10_32_map",
+      "support.ch10.helper_angular_period",
+      "support.ch10.helper_band_radius",
+      "support.ch10.helper_band_positive",
+      "support.ch10.helper_xy",
+      "support.ch10.helper_spiral_period",
+      "support.ch10.helper_band_spiral"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_32_integrals",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MobiusAngularIntegrals",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/MobiusEdge.lean",
+    "formal_statement": "theorem exercise_10_32_integrals (h : 0 < δ) (p : δ < 1) : H (P X) 0 1 + H (P Y) 0 1 + H (P Z₃) 0 1 + H (P U) 0 1 = 0 ∧ H (P Γ) 0 (2*π) = 4*π"
   },
   {
     "id": "P299L054.exercise_10_12_inverse",
@@ -64014,5 +64039,84 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.HarmonicTotalNormalDerivative",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenIdentities.lean",
     "formal_statement": "theorem exercise_10_31_normal (o : IsOpen E) (b : ContDiffOn ℝ 2 h E) (r : helper_decomposition E t) (z : EqOn (D (G h)) 0 E) : S t (fun y ν => G h y ⬝ᵥ ν) = 0"
+  },
+  {
+    "id": "P307L008.exercise_10_32_map",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 307,
+      "printed_page": "298",
+      "line_start": 8,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 10 32",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Identify the reversed seam and prove injectivity elsewhere for the parametrized Moebius band. Account for nonorientability.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch10.helper_band_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_32_map",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MobiusBand",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Mobius.lean",
+    "formal_statement": "def exercise_10_32_map (θ t : ℝ) : R 3"
+  },
+  {
+    "id": "P307L008.exercise_10_32_orientation",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 307,
+      "printed_page": "298",
+      "line_start": 8,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 10 32",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Identify the reversed seam and prove injectivity elsewhere for the parametrized Moebius band. Account for nonorientability.",
+    "status": "verified",
+    "dependencies": [
+      "P307L008.exercise_10_32_map",
+      "support.ch10.helper_band_radius",
+      "support.ch10.helper_band_frame"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_32_orientation",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NoContinuousTransverseField",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Mobius.lean",
+    "formal_statement": "theorem exercise_10_32_orientation (V : (R 3) → R 3) (h : ContinuousOn (fun θ => V (M θ 0)) (Icc 0 π)) : ∃ θ ∈ Icc 0 π, V (M θ 0) ⬝ᵥ (deriv (fun u => M u 0) θ ⨯₃ deriv (M θ) 0) = 0"
+  },
+  {
+    "id": "P307L030.exercise_10_32_winding",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 307,
+      "printed_page": "298",
+      "line_start": 30,
+      "line_end": 39
+    },
+    "original_identifier": "exercise 10 32",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Identify the reversed seam and prove injectivity elsewhere for the parametrized Moebius band. Account for nonorientability.",
+    "status": "verified",
+    "dependencies": [
+      "P302L045.exercise_10_21_f",
+      "P307L008.exercise_10_32_map",
+      "support.ch10.helper_complex_path",
+      "support.ch10.helper_band_radius",
+      "support.ch10.helper_xy",
+      "support.ch10.helper_band_spiral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_32_winding",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SpiralWindingNumbers",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/MobiusEdge.lean",
+    "formal_statement": "theorem exercise_10_32_winding (h : 0 < δ) (p : δ < 1) : idx 0 1 (Z (P X)) = 1 ∧ idx 0 1 (Z (P Z₃)) = -1"
   }
 ]

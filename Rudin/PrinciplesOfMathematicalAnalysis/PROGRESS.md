@@ -1,7 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 10 through PDF 308.
-Verified through Chapter 10 Exercise 31. Twenty disputed originals
+Verified through Chapter 10 Exercise 32 with the exceptions below. The C² assertion
+of 10.43(b′) is pending. Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +18,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 308 (PDF 1–308) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,525 |
+| Verified source declarations | 2,532 |
 | Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 25 (20 disputed, 5 pending) |
-| Direct aliases checked | 3,390 |
-| Verified supporting declarations counted separately | 865 |
-| Chapter 10 verified source / supporting declarations | 508 / 286 |
+| Total inventoried unverified source entries | 21 (20 disputed, 1 pending) |
+| Direct aliases checked | 3,404 |
+| Verified supporting declarations counted separately | 872 |
+| Chapter 10 verified source / supporting declarations | 515 / 293 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -42,7 +43,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,525 verified entries include definitions, examples, identities, claims,
+2,532 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -558,10 +559,12 @@ The coordinate primitive works for any convex open domain preserved by the two c
 
 The Green identities use weighted gradients and their antisymmetric difference. The planar boundary form uses the outward conormal (dy, −dx). Harmonic uniqueness is proved on any compact subset with vanishing frontier data by a quadratic perturbation and a linewise second derivative argument. This avoids requiring vanishing on internal simplex faces.
 
+For Exercise 32 the cut rectangle is injective after removing one vertical side. Every continuous vector field along its centerline fails transversality somewhere, by the sign reversal of the cross product. The projected spirals have winding numbers +1 and −1. The two vertical traversals agree, and the angular periods are zero on the parametrized boundary and 4π on the single geometric edge.
+
 ## Validation
 
-Both build cascades passed through Theorem 10.38 on PDF 287. All 17 checker regression tests passed.
-The shared compiler audit checked 3,390 declarations and 6,780 constants
+Both build cascades passed through Exercise 32 on PDF 308. All 17 checker regression tests passed.
+The shared compiler audit checked 3,404 declarations and 6,808 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -571,5 +574,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 10 Exercise 32.
+The next source position is Chapter 11, Set Functions on PDF 309.
 The PDF and OCR remain outside Git.

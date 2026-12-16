@@ -124,3 +124,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GreenFields
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GreenIdentities
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Maximum
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlaneGreen
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Mobius
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Spiral
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MobiusEdge

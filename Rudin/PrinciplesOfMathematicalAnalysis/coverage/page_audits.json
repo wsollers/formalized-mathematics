@@ -11045,7 +11045,10 @@
       "P307L008.exercise_10_32",
       "P307L021.exercise_10_32_boundary",
       "P307L040.exercise_10_32_edge",
-      "P307L050.exercise_10_32_integrals"
+      "P307L050.exercise_10_32_integrals",
+      "P307L008.exercise_10_32_map",
+      "P307L008.exercise_10_32_orientation",
+      "P307L030.exercise_10_32_winding"
     ],
     "excluded_ids": [
       "P307L001",
