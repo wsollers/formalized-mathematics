@@ -40954,11 +40954,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Bounded frequency times coefficient and midpoint convergence for global and local monotonicity.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_monotone_pair",
+      "support.ch08.helper_representative",
+      "P195L021.definition_8_9_fourier"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_17",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MonotoneFourier",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/MonotoneFourier.lean",
+    "formal_statement": "theorem exercise_8_17 (P : Function.Periodic f (2*π)) (C : Measurable f) (D : ∀ x, |f x| ≤ B) (M : MonotoneOn f (Ico (-π) π) ∨ AntitoneOn f (Ico (-π) π)) (x : ℝ) : ∃ a b : ℂ, Tendsto (fun t => (f (x-t):ℂ)) (𝓝[>] 0) (𝓝 a) ∧ Tendsto (fun t => (f (x+t):ℂ)) (𝓝[>] 0) (𝓝 b) ∧ Tendsto (fun n => FourierPartialSum (fun y => (f y:ℂ)) n x) atTop (𝓝 ((a+b)/2))"
   },
   {
     "id": "P209L025.exercise_8_18",
@@ -40975,11 +40980,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Determine signs of both trigonometric expressions on the first quadrant.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_trig_sign"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_18",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigSigns",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/TrigSigns.lean",
+    "formal_statement": "theorem exercise_8_18 {x : ℝ} (p : 0 < x) (h : x < π/2) : x^3 - sin x^2*tan x < 0 ∧ 2*x^2 - sin x^2 - x*tan x < 0"
   },
   {
     "id": "P209L033.exercise_8_19",
@@ -40996,11 +41004,19 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Periodic continuous averages for an irrational rotation converge to the period mean at every start.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P194L038.definition_8_9_convert",
+      "P195L014.definition_8_9_partial",
+      "P199L043.theorem_8_15",
+      "P209L033.exercise_8_19_average",
+      "P209L033.exercise_8_19_poly"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_19",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IrrationalAverages",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rotation.lean",
+    "formal_statement": "theorem exercise_8_19 (A : Irrational (α/π)) (x : ℝ) {f : ℝ → ℂ} (C : Continuous f) (P : Function.Periodic f (2*π)) : Tendsto (RotationMean α x f) atTop (𝓝 ((∫ t in -π..π, f t)/(2*π:ℂ)))"
   },
   {
     "id": "P209L041.exercise_8_20",
@@ -41017,11 +41033,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Piecewise chord and tangent estimates, integrals, log-factorial bounds and exponential ratio.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P209L041.exercise_8_20_log"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_20",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ElementaryStirling",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
+    "formal_statement": "theorem exercise_8_20 {n : ℕ} (h : 2 ≤ n) : exp (7/8) < (n.factorial:ℝ)/((n/exp 1)^n * √n) ∧ (n.factorial:ℝ)/((n/exp 1)^n * √n) < exp 1"
   },
   {
     "id": "P210L007.exercise_8_21",
@@ -42612,5 +42631,319 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerConvolution",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
     "formal_statement": "theorem exercise_8_15_convolution {f : ℝ → ℂ} (P : PeriodicFourierSeries f) (x : ℝ) (I : IntervalIntegrable (fun t => f (x-t)) volume (-π) π) (N : ℕ) : FejerMean f N x = (∫ t in -π..π, f (x-t)*FejerKernel N t)/(2*π:ℂ)"
+  },
+  {
+    "id": "P209L011.exercise_8_17_bound",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 11,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 8 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded frequency times coefficient and midpoint convergence for global and local monotonicity.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P195L021.definition_8_9_coeff",
+      "P194L031.definition_8_9_period",
+      "support.ch08.helper_shift_bound",
+      "support.ch08.helper_mode_unit",
+      "support.ch08.helper_half_period"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_17_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MonotoneFourierBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Jump.lean",
+    "formal_statement": "theorem exercise_8_17_bound (P : Function.Periodic f (2*π)) (C : Measurable f) (D : ∀ x, |f x| ≤ B) (M : MonotoneOn f (Ico (-π) π)) {n : ℕ} (hn : 0 < n) {m : ℤ} (hm : m = n ∨ m = -(n:ℤ)) : n*‖FourierCoefficient (fun x => ↑(f x)) m‖ ≤ B"
+  },
+  {
+    "id": "P209L011.exercise_8_17_midpoint",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 11,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 8 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded frequency times coefficient and midpoint convergence for global and local monotonicity.",
+    "status": "verified",
+    "dependencies": [
+      "P089L012.exercise_3_14_weighted_difference",
+      "P089L012.exercise_3_14e",
+      "P195L014.definition_8_9_partial",
+      "P195L021.definition_8_9_fourier",
+      "P208L042.exercise_8_16",
+      "P209L011.exercise_8_17_bound",
+      "support.ch03.helper_limit_iff",
+      "support.ch08.helper_mode_unit",
+      "P194L038.definition_8_9_mode",
+      "P195L021.definition_8_9_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_17_midpoint",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MonotoneMidpointConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Jump.lean",
+    "formal_statement": "theorem exercise_8_17_midpoint (P : Function.Periodic f (2*π)) (C : Measurable f) (D : ∀ x, |f x| ≤ B) (M : MonotoneOn f (Ico (-π) π)) {x : ℝ} {a b : ℂ} (L : Tendsto (fun t => (f (x-t):ℂ)) (𝓝[>] 0) (𝓝 a)) (R : Tendsto (fun t => (f (x+t):ℂ)) (𝓝[>] 0) (𝓝 b)) : Tendsto (fun n => FourierPartialSum (fun y => (f y:ℂ)) n x) atTop (𝓝 ((a+b)/2))"
+  },
+  {
+    "id": "P209L011.exercise_8_17_local",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 11,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 8 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded frequency times coefficient and midpoint convergence for global and local monotonicity.",
+    "status": "verified",
+    "dependencies": [
+      "P199L026.localization",
+      "P209L011.exercise_8_17",
+      "support.ch08.helper_representative",
+      "P195L021.definition_8_9_fourier"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_17_local",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LocalMonotoneFourier",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/MonotoneFourier.lean",
+    "formal_statement": "theorem exercise_8_17_local (P : Function.Periodic f (2*π)) (C : AEMeasurable f volume) (D : ∀ x, |f x| ≤ B) {α β x : ℝ} (H : Ioo α β ⊆ Ico (-π) π) (M : MonotoneOn f (Ioo α β) ∨ AntitoneOn f (Ioo α β)) (hx : x ∈ Ioo α β) : ∃ a b : ℂ, Tendsto (fun t => (f (x-t):ℂ)) (𝓝[>] 0) (𝓝 a) ∧ Tendsto (fun t => (f (x+t):ℂ)) (𝓝[>] 0) (𝓝 b) ∧ Tendsto (fun n => FourierPartialSum (fun y => (f y:ℂ)) n x) atTop (𝓝 ((a+b)/2))"
+  },
+  {
+    "id": "P209L011.exercise_8_17_both_bounds",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 11,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 8 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded frequency times coefficient and midpoint convergence for global and local monotonicity.",
+    "status": "verified",
+    "dependencies": [
+      "P209L011.exercise_8_17_bound",
+      "support.ch08.helper_negative_coeff",
+      "P195L021.definition_8_9_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_17_both_bounds",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BothSignsCoefficientBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/MonotoneFourier.lean",
+    "formal_statement": "theorem exercise_8_17_both_bounds (P : Function.Periodic f (2*π)) (C : Measurable f) (D : ∀ x, |f x| ≤ B) (M : MonotoneOn f (Ico (-π) π) ∨ AntitoneOn f (Ico (-π) π)) (m : ℤ) : |(m:ℝ)| * ‖FourierCoefficient (fun x => (f x:ℂ)) m‖ ≤ B"
+  },
+  {
+    "id": "P209L033.exercise_8_19_average",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 33,
+      "line_end": 40
+    },
+    "original_identifier": "exercise 8 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Periodic continuous averages for an irrational rotation converge to the period mean at every start.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_19_average",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RotationMean",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rotation.lean",
+    "formal_statement": "def exercise_8_19_average (α x : ℝ) (f : ℝ → ℂ) (N : ℕ)"
+  },
+  {
+    "id": "P209L033.exercise_8_19_mode",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 33,
+      "line_end": 40
+    },
+    "original_identifier": "exercise 8 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Periodic continuous averages for an irrational rotation converge to the period mean at every start.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P209L033.exercise_8_19_average",
+      "support.ch08.helper_mode_unit",
+      "support.ch08.helper_nonresonant"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_19_mode",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IrrationalModeAverage",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rotation.lean",
+    "formal_statement": "theorem exercise_8_19_mode (A : Irrational (α/π)) (x : ℝ) (k : ℤ) : Tendsto (RotationMean α x (Mode k)) atTop (𝓝 (if k = 0 then 1 else 0))"
+  },
+  {
+    "id": "P209L033.exercise_8_19_poly",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 33,
+      "line_end": 40
+    },
+    "original_identifier": "exercise 8 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Periodic continuous averages for an irrational rotation converge to the period mean at every start.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P194L038.definition_8_9_convert",
+      "P194L046.definition_8_9_mean",
+      "P195L014.definition_8_9_partial",
+      "P209L033.exercise_8_19_average",
+      "P209L033.exercise_8_19_mode",
+      "P194L031.definition_8_9"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_19_poly",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IrrationalPolynomialAverage",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rotation.lean",
+    "formal_statement": "theorem exercise_8_19_poly (A : Irrational (α/π)) (x : ℝ) {f : ℝ → ℂ} (H : TrigonometricPolynomial f) : Tendsto (RotationMean α x f) atTop (𝓝 ((∫ t in -π..π, f t)/(2*π:ℂ)))"
+  },
+  {
+    "id": "P209L041.exercise_8_20_chord",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 41,
+      "line_end": 65
+    },
+    "original_identifier": "exercise 8 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Piecewise chord and tangent estimates, integrals, log-factorial bounds and exponential ratio.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_20_chord",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogChord",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
+    "formal_statement": "def exercise_8_20_chord (x : ℝ)"
+  },
+  {
+    "id": "P209L041.exercise_8_20_tangent",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 41,
+      "line_end": 65
+    },
+    "original_identifier": "exercise 8 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Piecewise chord and tangent estimates, integrals, log-factorial bounds and exponential ratio.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_20_tangent",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogTangent",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
+    "formal_statement": "def exercise_8_20_tangent (x : ℝ)"
+  },
+  {
+    "id": "P209L041.exercise_8_20_bounds",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 41,
+      "line_end": 65
+    },
+    "original_identifier": "exercise 8 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Piecewise chord and tangent estimates, integrals, log-factorial bounds and exponential ratio.",
+    "status": "verified",
+    "dependencies": [
+      "P209L041.exercise_8_20_chord",
+      "P209L041.exercise_8_20_tangent"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_20_bounds",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogPolygonBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
+    "formal_statement": "theorem exercise_8_20_bounds {x : ℝ} (h : 1 ≤ x) : LogChord x ≤ log x ∧ log x ≤ LogTangent x"
+  },
+  {
+    "id": "P209L041.exercise_8_20_integrals",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 41,
+      "line_end": 65
+    },
+    "original_identifier": "exercise 8 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Piecewise chord and tangent estimates, integrals, log-factorial bounds and exponential ratio.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_log_cells",
+      "P209L041.exercise_8_20_chord",
+      "P209L041.exercise_8_20_tangent"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_20_integrals",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogPolygonIntegrals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
+    "formal_statement": "theorem exercise_8_20_integrals {n : ℕ} (h : 1 ≤ n) : IntervalIntegrable LogChord volume 1 n ∧ (∫ x in (1:ℝ)..n, LogChord x) = log n.factorial - log n / 2 ∧ IntervalIntegrable LogTangent volume 1 n ∧ (∫ x in (1:ℝ)..n, LogTangent x) = log n.factorial - log n / 2 + 1/8 - 1/(8*n)"
+  },
+  {
+    "id": "P209L041.exercise_8_20_log",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 41,
+      "line_end": 65
+    },
+    "original_identifier": "exercise 8 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Piecewise chord and tangent estimates, integrals, log-factorial bounds and exponential ratio.",
+    "status": "verified",
+    "dependencies": [
+      "P209L041.exercise_8_20_bounds",
+      "P209L041.exercise_8_20_integrals"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_20_log",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ElementaryStirlingLog",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
+    "formal_statement": "theorem exercise_8_20_log {n : ℕ} (h : 2 ≤ n) : 7/8 < log n.factorial - (n+1/2)*log n + (n:ℝ) ∧ log n.factorial - (n+1/2)*log n + (n:ℝ) < 1"
   }
 ]

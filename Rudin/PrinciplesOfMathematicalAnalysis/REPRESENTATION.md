@@ -886,3 +886,13 @@ singularities. For Exercise 16 the unilateral limits are the limits of
 f(x−t) and f(x+t) as positive t tends to zero. Symmetry reduces the
 proof to the same concentration estimate used for uniform convergence.
 A single possibly exceptional point has zero measure.
+
+Exercise 17 uses the half-open period to permit endpoint jumps.
+Translating by half a wavelength negates the mode. The part of the
+interval crossing the period boundary has length π/|n|. Bounding its
+contribution gives the required coefficient estimate. Chapter 3
+Exercise 14(e) transfers convergence of the means to partial sums.
+The local case periodizes a monotone extension and uses localization.
+Exercise 19 takes complex values and assumes α/π irrational, as printed.
+Exercise 20 represents the requested graphs by their piecewise functions
+and computes both integrals by summing affine cells.

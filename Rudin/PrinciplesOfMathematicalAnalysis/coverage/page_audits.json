@@ -7453,7 +7453,19 @@
       "P209L011.exercise_8_17",
       "P209L025.exercise_8_18",
       "P209L033.exercise_8_19",
-      "P209L041.exercise_8_20"
+      "P209L041.exercise_8_20",
+      "P209L011.exercise_8_17_bound",
+      "P209L011.exercise_8_17_midpoint",
+      "P209L011.exercise_8_17_local",
+      "P209L011.exercise_8_17_both_bounds",
+      "P209L033.exercise_8_19_average",
+      "P209L033.exercise_8_19_mode",
+      "P209L033.exercise_8_19_poly",
+      "P209L041.exercise_8_20_chord",
+      "P209L041.exercise_8_20_tangent",
+      "P209L041.exercise_8_20_bounds",
+      "P209L041.exercise_8_20_integrals",
+      "P209L041.exercise_8_20_log"
     ],
     "excluded_ids": [
       "P209L001",

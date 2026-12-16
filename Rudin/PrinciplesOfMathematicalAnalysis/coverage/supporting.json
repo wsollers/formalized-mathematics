@@ -6659,5 +6659,134 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/FejerLimit.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerEven",
     "purpose": "Fejer Even. Formal statement: theorem helper_fejer_even (N : ℕ) (t : ℝ) : FejerKernel N (-t) = FejerKernel N t"
+  },
+  {
+    "id": "support.ch08.helper_jump_integrable",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_jump_integrable",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Jump.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BoundedMonotoneIntegrability",
+    "purpose": "Bounded Monotone Integrability. Formal statement: theorem helper_jump_integrable (C : Measurable f) (D : ∀ x, |f x| ≤ B) : Integrable f μ"
+  },
+  {
+    "id": "support.ch08.helper_shift_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_jump_integrable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_shift_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Jump.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MonotoneTranslationBound",
+    "purpose": "Monotone Translation Bound. Formal statement: theorem helper_shift_bound (P : Function.Periodic f (2*π)) (C : Measurable f) (D : ∀ x, |f x| ≤ B) (M : MonotoneOn f (Ico (-π) π)) {d : ℝ} (p : 0 < d) (h : d ≤ π) : (∫ t, |f (t+d) - f t| ∂μ) ≤ 4*B*d"
+  },
+  {
+    "id": "support.ch08.helper_mode_unit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_mode_unit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Jump.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModeNormOne",
+    "purpose": "Mode Norm One. Formal statement: theorem helper_mode_unit (m : ℤ) (x : ℝ) : ‖Mode m x‖ = 1"
+  },
+  {
+    "id": "support.ch08.helper_half_period",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_half_period",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Jump.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HalfPeriodSign",
+    "purpose": "Half Period Sign. Formal statement: theorem helper_half_period {n : ℕ} (hn : 0 < n) {m : ℤ} (hm : m = n ∨ m = -(n:ℤ)) (t : ℝ) : Mode m (t+π/n) = -Mode m t"
+  },
+  {
+    "id": "support.ch08.helper_negative_coeff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P195L021.definition_8_9_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_negative_coeff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Jump.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NegativeFourierCoefficient",
+    "purpose": "Negative Fourier Coefficient. Formal statement: theorem helper_negative_coeff (f : ℝ → ℝ) (m : ℤ) : FourierCoefficient (fun x => (↑((-f) x):ℂ)) m = -FourierCoefficient (fun x => (f x:ℂ)) m"
+  },
+  {
+    "id": "support.ch08.helper_monotone_pair",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P195L014.definition_8_9_partial",
+      "P195L021.definition_8_9_fourier",
+      "P209L011.exercise_8_17_midpoint",
+      "support.ch08.helper_negative_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_monotone_pair",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Jump.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BothMonotonicityDirections",
+    "purpose": "Both Monotonicity Directions. Formal statement: theorem helper_monotone_pair (P : Function.Periodic f (2*π)) (C : Measurable f) (D : ∀ x, |f x| ≤ B) (M : MonotoneOn f (Ico (-π) π) ∨ AntitoneOn f (Ico (-π) π)) {x : ℝ} {a b : ℂ} (L : Tendsto (fun t => (f (x-t):ℂ)) (𝓝[>] 0) (𝓝 a)) (R : Tendsto (fun t => (f (x+t):ℂ)) (𝓝[>] 0) (𝓝 b)) : Tendsto (fun n => FourierPartialSum (fun y => (f y:ℂ)) n x) atTop (𝓝 ((a+b)/2))"
+  },
+  {
+    "id": "support.ch08.helper_representative",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_representative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/MonotoneFourier.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MonotoneRepresentative",
+    "purpose": "Monotone Representative. Formal statement: theorem helper_representative (D : ∀ x, |f x| ≤ B) {s : Set ℝ} (M : MonotoneOn f s ∨ AntitoneOn f s) : ∃ g : ℝ → ℝ, (Monotone g ∨ Antitone g) ∧ EqOn f g s"
+  },
+  {
+    "id": "support.ch08.helper_trig_sign",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_trig_sign",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/TrigSigns.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TripleAngleAuxiliary",
+    "purpose": "Triple Angle Auxiliary. Formal statement: theorem helper_trig_sign {x : ℝ} (p : 0 < x) (h : x < π/2) : 0 < x*(1+2*cos x^2)-3*sin x*cos x"
+  },
+  {
+    "id": "support.ch08.helper_nonresonant",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_nonresonant",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rotation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IrrationalNonresonance",
+    "purpose": "Irrational Nonresonance. Formal statement: theorem helper_nonresonant (A : Irrational (α/π)) {k : ℤ} (h : k ≠ 0) : Mode k α ≠ 1"
+  },
+  {
+    "id": "support.ch08.helper_affine_cell",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_affine_cell",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AffineCellIntegral",
+    "purpose": "Affine Cell Integral. Formal statement: theorem helper_affine_cell {f : ℝ → ℝ} {a b u v : ℝ} (h : a ≤ b) (H : ∀ x ∈ Ioo a b, f x = u*x+v) : IntervalIntegrable f volume a b ∧ (∫ x in a..b, f x) = u*((b^2-a^2)/2)+(b-a)*v"
+  },
+  {
+    "id": "support.ch08.helper_log_cells",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P209L041.exercise_8_20_chord",
+      "P209L041.exercise_8_20_tangent",
+      "support.ch08.helper_affine_cell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_log_cells",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.UnitLogIntegrals",
+    "purpose": "Unit Log Integrals. Formal statement: theorem helper_log_cells (n : ℕ) (h : 1 ≤ n) : IntervalIntegrable LogChord volume n (n+1) ∧ (∫ x in (n:ℝ)..n+1, LogChord x) = (log n+log (n+1))/2 ∧ IntervalIntegrable LogTangent volume n (n+1) ∧ (∫ x in (n:ℝ)..n+1, LogTangent x) = (log n+log (n+1))/2 + 1/(8*n) - 1/(8*(n+1))"
   }
 ]

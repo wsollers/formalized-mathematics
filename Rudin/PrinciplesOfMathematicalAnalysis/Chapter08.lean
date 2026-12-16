@@ -37,3 +37,8 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Sawtooth
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Quadratic
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Fejer
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerLimit
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Jump
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MonotoneFourier
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigSigns
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Rotation
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogPolygon

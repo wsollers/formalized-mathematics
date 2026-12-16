@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 8 through PDF 212.
-Verified through Chapter 8 Exercise 16. Seventeen disputed originals
+Verified through Chapter 8 Exercise 20. Seventeen disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 212 (PDF 1–212) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,681 |
+| Verified source declarations | 1,697 |
 | Inventoried disputed source statements | 17 |
-| Total inventoried unverified source entries | 32 (17 disputed, 15 pending) |
-| Direct aliases checked | 2,197 |
-| Verified supporting declarations counted separately | 516 |
-| Chapter 8 verified source / supporting declarations | 163 / 70 |
+| Total inventoried unverified source entries | 28 (17 disputed, 11 pending) |
+| Direct aliases checked | 2,224 |
+| Verified supporting declarations counted separately | 527 |
+| Chapter 8 verified source / supporting declarations | 179 / 81 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
 | Chapter 5 verified source / supporting declarations | 119 / 24 |
@@ -32,13 +32,13 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
 | Remaining unreviewed OCR paragraph candidates | 2,163 |
-| Reviewed candidate dispositions | 3,516 |
+| Reviewed candidate dispositions | 3,527 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,681 verified entries include definitions, examples, identities, claims,
+1,697 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -434,10 +434,14 @@ Exercises 15–16 establish the Fejér kernel and its estimates, the
 convolution identity, uniform convergence on the period and convergence
 to the midpoint of the one-sided limits at a jump.
 
+Exercises 17–20 cover the coefficient bound and midpoint theorem for
+monotone data, localization, both sign inequalities, irrational
+rotation averages, and the chord and tangent integral bounds for Stirling.
+
 ## Validation
 
 PowerShell and Git Bash cascades and 17 regression tests passed through Chapter 8 Exercise 16.
-The shared compiler audit checked 2,197 declarations and 4,394 constants
+The shared compiler audit checked 2,224 declarations and 4,448 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -447,5 +451,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Exercise 17, PDF 209 / printed 200.
+The next source position is Exercise 21, PDF 210 / printed 201.
 The PDF and OCR remain outside Git.
