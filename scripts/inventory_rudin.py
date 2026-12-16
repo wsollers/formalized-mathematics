@@ -9,12 +9,34 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "Rudin/PrinciplesOfMathematicalAnalysis/coverage"
 SOURCE_ID = "SRC-000281"
 SOURCE_SHA = "bbb03fa01ba626ffffbebcfc00d94c4f1eac3ad13cda3e8c145c50bac2c201f5"
 PREFIX = "Rudin.PrinciplesOfMathematicalAnalysis"
+# Last numbered heading and last exercise on the reviewed pages of each chapter.
+# Subparts share the same heading. Unnumbered claims have separate page audits.
+HEADING_ENDS = [(38, 20), (47, 30), (55, 25), (34, 26), (19, 29), (27, 19),
+                (33, 26), (22, 31), (43, 31), (51, 32), (45, 18)]
+
+
+def numbered_headings_reviewed(items):
+    seen = set()
+    for row in items:
+        if row.get("source_review") != "image-reviewed":
+            continue
+        name = (row.get("lean_declaration") or "").split(".")[-1]
+        match = re.match(r"([a-z]+)_(\d+)_(\d+)[a-z]?(?:_|$)", name)
+        if match and int(match[2]) == row.get("chapter"):
+            seen.add((int(match[2]), match[1] == "exercise", int(match[3])))
+    return all((chapter, exercise, n) in seen
+               for chapter, ends in enumerate(HEADING_ENDS, 1)
+               for exercise, end in zip((False, True), ends)
+               for n in range(1, end + 1))
+
+
 # Chapter starts and exercise starts, as printed in contents PDF 4-7.
 CHAPTERS = [
     (1, 1, 21, "The Real and Complex Number Systems"),
@@ -101,7 +123,7 @@ def generate(source):
     return {"schema_version": 1, "source_id": SOURCE_ID, "source_sha256": SOURCE_SHA,
         "edition": "Third edition, McGraw-Hill; copyright 1976", "pdf_pages": 351,
         "source_reader": "legacy-ocr-with-image-review", "full_source_inventory_complete": False,
-        "numbered_heading_inventory_complete": False,
+        "numbered_heading_inventory_complete": numbered_headings_reviewed(items),
         "chapters": [{"number": n, "title": t, "printed_page": s, "pdf_page": s + 9,
                       "exercises_printed_page": e} for n, s, e, t in CHAPTERS],
         "pages": pages, "candidate_register": candidates,

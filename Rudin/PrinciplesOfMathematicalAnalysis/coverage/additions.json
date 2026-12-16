@@ -68032,11 +68032,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "A nonnegative measurable function with zero integral vanishes almost everywhere.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_1",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonnegativeZeroIntegral",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Exercises01.lean",
+    "formal_statement": "theorem exercise_11_1 {u : X → ℝ≥0∞} (m : Measurable u) (z : (∫⁻ x, u x ∂μ) = 0) : u =ᵐ[μ] 0 := (lintegral_eq_zero_iff m).mp z"
   },
   {
     "id": "P341L024.exercise_11_2",
@@ -68053,11 +68054,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Zero integral on each measurable subset implies vanishing almost everywhere.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22",
+      "P323L040.definition_11_22_integrable",
+      "P323L040.definition_11_22_bridge",
+      "support.ch11.helper_signed_real"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_2",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ZeroOnSubsets",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Exercises01.lean",
+    "formal_statement": "theorem exercise_11_2 (m : Measurable f) (z : ∀ A, MeasurableSet A → J (μ.restrict A) f = 0) : f =ᵐ[μ] 0"
   },
   {
     "id": "P341L027.exercise_11_3",
@@ -68074,11 +68081,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The set of convergence of a measurable sequence is measurable.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_3",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableConvergenceSet",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Exercises01.lean",
+    "formal_statement": "theorem exercise_11_3 {Y : Type*} [MetricSpace Y] [CompleteSpace Y] [SecondCountableTopology Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] {v : ℕ → X → Y} (m : ∀ n, Measurable (v n)) : MeasurableSet {x | ∃ y, Tendsto (fun n => v n x) atTop (𝓝 y)}"
   },
   {
     "id": "P341L030.exercise_11_4",
@@ -68095,11 +68103,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "A bounded measurable multiplier preserves integrability.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_4",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedMultiplier",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Exercises01.lean",
+    "formal_statement": "theorem exercise_11_4 {K : Type*} [RCLike K] {v w : X → K} (i : Integrable v μ) (m : Measurable w) {c : ℝ} (h : ∀ x, ‖w x‖ ≤ c) : Integrable (fun x => v x * w x) μ"
   },
   {
     "id": "P341L031.exercise_11_5",
@@ -68116,11 +68125,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The alternating reflected half-interval indicators have pointwise lower limit zero and integrals one half.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P325L019.theorem_11_24_characteristic",
+      "P341L031.exercise_11_5_half"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_5",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AlternatingHalves",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Exercises01.lean",
+    "formal_statement": "theorem exercise_11_5 : let v := fun n => (exercise_11_5_half n).indicator (fun _ => (1:ℝ≥0∞)) (∀ x ∈ Icc (0:ℝ) 1, liminf (fun n => v n x) atTop = 0) ∧ ∀ n, (∫⁻ x in Icc (0:ℝ) 1, v n x) = 1/2"
   },
   {
     "id": "P342L003.exercise_11_6",
@@ -68137,11 +68150,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Height reciprocal n on the interval of radius n converges uniformly to zero with integral two. Contrast the finite measure case.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P342L003.exercise_11_6_function"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_6",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SpreadingMass",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Spreading.lean",
+    "formal_statement": "theorem exercise_11_6 : TendstoUniformly exercise_11_6_function 0 atTop ∧ (∀ n : ℕ, 0 < n → (∫ x, exercise_11_6_function n x) = 2) ∧ ¬ ∃ g : ℝ → ℝ, Integrable g ∧ ∀ n, ∀ᵐ x, ‖exercise_11_6_function n x‖ ≤ g x"
   },
   {
     "id": "P342L013.exercise_11_7",
@@ -68158,11 +68174,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Give a necessary and sufficient condition for Riemann–Stieltjes integrability.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P133L017.theorem_6_6",
+      "P342L013.exercise_11_7_mass",
+      "P342L013.exercise_11_7_bounds"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_7",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.StieltjesCriterion",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/StieltjesCriterion.lean",
+    "formal_statement": "theorem exercise_11_7 (ab : a ≤ b) (m : MonotoneOn α (Icc a b)) (h : BoundedOnInterval f a b) : RSIntegrable f α a b ↔ ∀ δ > 0, ∀ ε > 0, ∃ P, exercise_11_7_mass f α a b δ P < ε"
   },
   {
     "id": "P342L016.exercise_11_8",
@@ -68179,11 +68200,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The Riemann primitive differentiates to the integrand almost everywhere.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P137L005.theorem_6_12_c",
+      "P332L008.theorem_11_33_a",
+      "P333L040.theorem_11_33_derivative"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_8",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RiemannPrimitive",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/StieltjesCriterion.lean",
+    "formal_statement": "theorem exercise_11_8 (h : RiemannIntegrable f a b) : ∀ᵐ x ∂volume.restrict (Icc a b), HasDerivAt (fun y => RiemannIntegral f a y) (f x) x"
   },
   {
     "id": "P342L019.exercise_11_9",
@@ -68200,11 +68226,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The Lebesgue primitive is continuous.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P331L046.theorem_11_33_notation"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_9",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ContinuousPrimitive",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/StieltjesCriterion.lean",
+    "formal_statement": "theorem exercise_11_9 (i : IntegrableOn f (Icc a b)) : ContinuousOn (theorem_11_33_notation f a) (Icc a b) := intervalIntegral.continuousOn_primitive_Icc i"
   },
   {
     "id": "P342L021.exercise_11_10",
@@ -68221,11 +68250,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Square integrability implies integrability on finite measures. The reciprocal of one plus absolute value on the line shows the limitation.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_10",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteMeasureInclusion",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Exercises10.lean",
+    "formal_statement": "theorem exercise_11_10 [IsFiniteMeasure μ] (h : MemLp f 2 μ) : Integrable f μ"
   },
   {
     "id": "P342L032.exercise_11_11",
@@ -68242,11 +68272,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Absolute integral distance gives a complete metric modulo almost everywhere equality.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_11",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeanComplete",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Exercises10.lean",
+    "formal_statement": "theorem exercise_11_11 (μ : Measure X) : (∀ u v : Lp ℂ 1 μ, dist u v = ∫ x, ‖u x - v x‖ ∂μ) ∧ CompleteSpace (Lp ℂ 1 μ)"
   },
   {
     "id": "P342L038.exercise_11_12",
@@ -68263,11 +68294,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Integral in the second variable of the bounded separately continuous function on the unit square is continuous.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_12",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SeparateContinuity",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Exercises10.lean",
+    "formal_statement": "theorem exercise_11_12 (u : ℝ → ℝ → ℝ) (b : ∀ x ∈ Icc (0:ℝ) 1, ∀ y ∈ Icc (0:ℝ) 1, |u x y| ≤ 1) (s : ∀ x ∈ Icc (0:ℝ) 1, ContinuousOn (u x) (Icc 0 1)) (t : ∀ y ∈ Icc (0:ℝ) 1, ContinuousOn (fun x => u x y) (Icc 0 1)) : ContinuousOn (fun x => ∫ y in (0:ℝ)..1, u x y) (Icc 0 1)"
   },
   {
     "id": "P342L047.exercise_11_13",
@@ -68285,11 +68317,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The positive integral frequency sines on the standard interval form a closed bounded noncompact subset in square mean.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P196L008.definition_8_10_real",
+      "P342L047.exercise_11_13_sine"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_13",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SeparatedSines",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SeparatedSines.lean",
+    "formal_statement": "theorem exercise_11_13 : IsClosed (range exercise_11_13_sine) ∧ Bornology.IsBounded (range exercise_11_13_sine) ∧ ¬ IsCompact (range exercise_11_13_sine)"
   },
   {
     "id": "P343L016.exercise_11_14",
@@ -68306,11 +68342,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Measurability of complex functions is equivalent to measurable inverse images of opens.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_14",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ComplexOpenPreimages",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SeparatedSines.lean",
+    "formal_statement": "theorem exercise_11_14 {X : Type*} [MeasurableSpace X] (u : X → ℂ) : Measurable u ↔ ∀ V, IsOpen V → MeasurableSet (u ⁻¹' V)"
   },
   {
     "id": "P343L019.exercise_11_15",
@@ -68327,11 +68364,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The length plus extra unit at the excluded left end is additive but nonregular with no countably additive extension.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_15",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EndpointCharge",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Endpoint.lean",
+    "formal_statement": "def exercise_11_15 (A : Set ℝ) : ℝ"
   },
   {
     "id": "P343L028.exercise_11_16",
@@ -68348,11 +68386,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "For strictly increasing positive integer frequencies the sine sequence converges only on a null set. Compare first and second moments on subsets.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P341L027.exercise_11_3",
+      "P343L029.exercise_11_16_first",
+      "P343L033.exercise_11_16_second"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_16",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SineConvergenceNull",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SineLimits.lean",
+    "formal_statement": "theorem exercise_11_16 (h : Function.Injective n) : volume {x ∈ Ioo (-π) π | ∃ y : ℝ, Tendsto (fun k => sin (n k*x)) atTop (𝓝 y)} = 0"
   },
   {
     "id": "P343L036.exercise_11_17",
@@ -68369,11 +68412,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Only finitely many integer frequencies have sine bounded below by a fixed positive number on a fixed positive measure subset.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch11.helper_few_sines"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_17",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FewPositiveSines",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SineLimits.lean",
+    "formal_statement": "theorem exercise_11_17 (a : A ⊆ Ioo (-π) π) (p : volume A ≠ 0) {δ : ℝ} (d : 0 < δ) : {j : ℤ | ∀ x ∈ A, δ ≤ sin (j*x)}.Finite"
   },
   {
     "id": "P343L038.exercise_11_18",
@@ -68390,11 +68436,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Equality in integral Schwarz means proportionality almost everywhere when the first function has nonzero norm. Record the zero case separately.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P335L003.definition_11_34_norm",
+      "P335L003.definition_11_34_norm_bridge",
+      "P336L037.definition_11_39_coeff"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_18",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SchwarzEquality",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Equality.lean",
+    "formal_statement": "theorem exercise_11_18 (h : MemLp f 2 μ) (k : MemLp g 2 μ) : ‖∫ x, f x * conj (g x) ∂μ‖^2 = (∫ x, ‖f x‖^2 ∂μ) * (∫ x, ‖g x‖^2 ∂μ) ↔ f =ᵐ[μ] 0 ∨ ∃ c : ℂ, ∀ᵐ x ∂μ, g x = c * f x"
   },
   {
     "id": "P343L038.exercise_11_18_asPrinted",
@@ -68759,5 +68810,347 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CompleteModes",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Coordinates.lean",
     "formal_statement": "theorem definition_11_44_modes : definition_11_44 Chapter08.NormalizedMode"
+  },
+  {
+    "id": "P341L031.exercise_11_5_half",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 341,
+      "printed_page": "332",
+      "line_start": 31,
+      "line_end": 43
+    },
+    "original_identifier": "exercise 11 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The alternating reflected half-interval indicators have pointwise lower limit zero and integrals one half.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_5_half",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AlternatingIntervals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Exercises01.lean",
+    "formal_statement": "def exercise_11_5_half (n : ℕ) := if n % 2 = 0 then Ioc (1/2:ℝ) 1 else Ico (0:ℝ) (1/2)"
+  },
+  {
+    "id": "P342L003.exercise_11_6_function",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 3,
+      "line_end": 11
+    },
+    "original_identifier": "exercise 11 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Height reciprocal n on the interval of radius n converges uniformly to zero with integral two. Contrast the finite measure case.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_6_function",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SpreadingFunction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Spreading.lean",
+    "formal_statement": "def exercise_11_6_function (n : ℕ)"
+  },
+  {
+    "id": "P342L008.exercise_11_6_finite",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 8,
+      "line_end": 11
+    },
+    "original_identifier": "exercise 11 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Uniform Finite Measure.",
+    "status": "verified",
+    "dependencies": [
+      "P165L003.uniform_boundedness"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_6_finite",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.UniformFiniteMeasure",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Spreading.lean",
+    "formal_statement": "theorem exercise_11_6_finite [IsFiniteMeasure μ] {v : ℕ → X → ℝ} {u : X → ℝ} (m : ∀ n, Measurable (v n)) (h : ∀ n, ∃ c, ∀ x, ‖v n x‖ < c) (t : TendstoUniformly v u atTop) : (∃ g : X → ℝ, Integrable g μ ∧ ∀ n x, ‖v n x‖ ≤ g x) ∧ Tendsto (fun n => ∫ x, v n x ∂μ) atTop (𝓝 (∫ x, u x ∂μ))"
+  },
+  {
+    "id": "P342L013.exercise_11_7_mass",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 13,
+      "line_end": 14
+    },
+    "original_identifier": "exercise 11 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Give a necessary and sufficient condition for Riemann–Stieltjes integrability.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_7_mass",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OscillationMass",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/StieltjesCriterion.lean",
+    "formal_statement": "def exercise_11_7_mass (f α : ℝ → ℝ) (a b δ : ℝ) (P : List ℝ)"
+  },
+  {
+    "id": "P342L013.exercise_11_7_bounds",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 13,
+      "line_end": 14
+    },
+    "original_identifier": "exercise 11 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Give a necessary and sufficient condition for Riemann–Stieltjes integrability.",
+    "status": "verified",
+    "dependencies": [
+      "P131L003.definition_6_2_upper",
+      "P131L003.definition_6_2_lower",
+      "P342L013.exercise_11_7_mass",
+      "support.ch08.helper_sum",
+      "support.ch06.helper_cons",
+      "support.ch06.helper_cell_bounds"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_7_bounds",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OscillationMassBounds",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/StieltjesCriterion.lean",
+    "formal_statement": "theorem exercise_11_7_bounds {K δ : ℝ} (d : 0 < δ) (P : List ℝ) (ab : a ≤ b) (m : MonotoneOn α (Icc a b)) (h : ∀ x ∈ Icc a b, |f x| ≤ K) : δ * exercise_11_7_mass f α a b δ P ≤ UpperSum f α P a b - LowerSum f α P a b ∧ UpperSum f α P a b - LowerSum f α P a b ≤ δ * (α b - α a) + 2*K * exercise_11_7_mass f α a b δ P"
+  },
+  {
+    "id": "P342L023.exercise_11_10_line",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 23,
+      "line_end": 31
+    },
+    "original_identifier": "exercise 11 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Reciprocal Tail.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_10_line",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ReciprocalTail",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Exercises10.lean",
+    "formal_statement": "theorem exercise_11_10_line : let u := fun x : ℝ => (1+|x|)⁻¹ MemLp u 2 volume ∧ ¬ Integrable u"
+  },
+  {
+    "id": "P342L047.exercise_11_13_sine",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 47,
+      "line_end": 15,
+      "pdf_page_end": 343
+    },
+    "original_identifier": "exercise 11 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The positive integral frequency sines on the standard interval form a closed bounded noncompact subset in square mean.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_13_sine",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SineClass",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SeparatedSines.lean",
+    "formal_statement": "def exercise_11_13_sine (n : ℕ) : H := ((√π : ℝ):ℂ) • RealModeVector (some (n,true))"
+  },
+  {
+    "id": "P342L047.exercise_11_13_value",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 47,
+      "line_end": 15,
+      "pdf_page_end": 343
+    },
+    "original_identifier": "exercise 11 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The positive integral frequency sines on the standard interval form a closed bounded noncompact subset in square mean.",
+    "status": "verified",
+    "dependencies": [
+      "P195L048.definition_8_10_values",
+      "P342L047.exercise_11_13_sine"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_13_value",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SineClassValue",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SeparatedSines.lean",
+    "formal_statement": "theorem exercise_11_13_value (n : ℕ) : ∀ᵐ x ∂M, exercise_11_13_sine n x = (sin ((n+1:ℝ)*x) : ℂ)"
+  },
+  {
+    "id": "P343L019.exercise_11_15_add",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 19,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 11 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The length plus extra unit at the excluded left end is additive but nonregular with no countably additive extension.",
+    "status": "verified",
+    "dependencies": [
+      "P343L019.exercise_11_15"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_15_add",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EndpointAdditive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Endpoint.lean",
+    "formal_statement": "theorem exercise_11_15_add {A B : Set ℝ} (a : A ⊆ Ioc 0 1) (b : B ⊆ Ioc 0 1) (m : MeasurableSet B) (h : Disjoint A B) : J (A ∪ B) = J A + J B"
+  },
+  {
+    "id": "P343L019.exercise_11_15_values",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 19,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 11 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The length plus extra unit at the excluded left end is additive but nonregular with no countably additive extension.",
+    "status": "verified",
+    "dependencies": [
+      "P343L019.exercise_11_15"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_15_values",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EndpointIntervals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Endpoint.lean",
+    "formal_statement": "theorem exercise_11_15_values {a b : ℝ} (l : 0 < a) (k : a ≤ b) : J (Icc a b) = b-a ∧ J (Ico a b) = b-a ∧ J (Ioc a b) = b-a ∧ J (Ioo a b) = b-a ∧ J (Ioc 0 b) = 1+b ∧ J (Ioo 0 b) = 1+b"
+  },
+  {
+    "id": "P343L019.exercise_11_15_nonregular",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 19,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 11 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The length plus extra unit at the excluded left end is additive but nonregular with no countably additive extension.",
+    "status": "verified",
+    "dependencies": [
+      "P343L019.exercise_11_15",
+      "P343L019.exercise_11_15_values"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_15_nonregular",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NotInnerRegular",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Endpoint.lean",
+    "formal_statement": "theorem exercise_11_15_nonregular {F : Set ℝ} (c : IsClosed F) (s : F ⊆ Ioc 0 1) : J F + 1/2 < J (Ioc 0 1)"
+  },
+  {
+    "id": "P343L019.exercise_11_15_no_extension",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 19,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 11 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The length plus extra unit at the excluded left end is additive but nonregular with no countably additive extension.",
+    "status": "verified",
+    "dependencies": [
+      "P310L007.definition_11_1_sigma",
+      "P310L016.definition_11_2",
+      "P310L021.definition_11_2_countable",
+      "P311L013.theorem_11_3",
+      "P343L019.exercise_11_15",
+      "P343L019.exercise_11_15_values"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_15_no_extension",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NoSigmaExtension",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Endpoint.lean",
+    "formal_statement": "theorem exercise_11_15_no_extension (C : Set (Set ℝ)) (r : definition_11_1_sigma C) (φ : Set ℝ → EReal) (u : definition_11_2 C φ) (h : definition_11_2_countable C φ) (e : ∀ a : ℝ, 0 ≤ a → a ≤ 1 → Ioc a 1 ∈ C ∧ φ (Ioc a 1) = ↑(J (Ioc a 1))) : False"
+  },
+  {
+    "id": "P343L029.exercise_11_16_first",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 29,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 11 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine Cosine Moments.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_mode_circle",
+      "support.ch08.helper_mem_mode",
+      "support.ch11.helper_vanishing_modes"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_16_first",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SineCosineMoments",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Moments.lean",
+    "formal_statement": "theorem exercise_11_16_first (h : Function.Injective n) (m : MeasurableSet A) (a : A ⊆ Icc (-π) π) : Tendsto (fun k => ∫ x in A, sin (n k * x)) atTop (𝓝 0) ∧ Tendsto (fun k => ∫ x in A, cos (n k * x)) atTop (𝓝 0)"
+  },
+  {
+    "id": "P343L033.exercise_11_16_second",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "original_identifier": "exercise 11 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine Square Moments.",
+    "status": "verified",
+    "dependencies": [
+      "P343L029.exercise_11_16_first"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_16_second",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SineSquareMoments",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Moments.lean",
+    "formal_statement": "theorem exercise_11_16_second (h : Function.Injective n) (m : MeasurableSet A) (a : A ⊆ Icc (-π) π) : Tendsto (fun k => 2 * ∫ x in A, sin (n k * x)^2) atTop (𝓝 (volume.real A))"
   }
 ]

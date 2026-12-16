@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 11 through PDF 351, including the bibliography, symbols and index after Exercise 18.
-Verified through Theorem 11.45 and the Hilbert coordinate correspondence with the exceptions below. The C² assertion
+Verified through Chapter 11, Exercise 18 with the exceptions below. The C² assertion
 of 10.43(b′) is pending. Twenty-four disputed originals
 remain open. Full-book completion is pending.
 
@@ -18,12 +18,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 351 (PDF 1–351) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,699 |
+| Verified source declarations | 2,731 |
 | Inventoried disputed source statements | 24 |
-| Total inventoried unverified source entries | 43 (24 disputed, 19 pending) |
-| Direct aliases checked | 3,643 |
-| Verified supporting declarations counted separately | 944 |
-| Chapter 11 verified source / supporting declarations | 167 / 72 |
+| Total inventoried unverified source entries | 25 (24 disputed, 1 pending) |
+| Direct aliases checked | 3,677 |
+| Verified supporting declarations counted separately | 946 |
+| Chapter 11 verified source / supporting declarations | 199 / 74 |
 | Chapter 11 disputed originals | 4 |
 | Chapter 10 verified source / supporting declarations | 515 / 293 |
 | Chapter 10 disputed originals | 1 |
@@ -45,7 +45,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,699 verified entries include definitions, examples, identities, claims,
+2,731 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -579,18 +579,20 @@ For 11.33 the interior steps use right-closed cells and are zero outside (a,b]. 
 
 The square mean arguments use Lp ℂ 2 μ as the quotient. Chapter 8 already gives the normalized trigonometric energy identity for MemLp, and the new proof transfers it to the unnormalized norm and proves uniqueness almost everywhere. The geometric subsequence has absolutely summable increments almost everywhere. NULL-MODIFICATION records the incomplete-space caveat at PDF 339. On the trivial sigma-algebra with zero measure a nonconstant modification of zero need not be measurable. Measurable replacements preserve the norm. Riesz–Fischer and Parseval use the complex inner product linear in its second variable.
 
+Exercise 7 uses the total Stieltjes weight of cells with large oscillation for arbitrary increasing integrators. The endpoint charge adds an ultrafilter limit from the right at zero to length on (0,1]. The intervals (1/(n+1),1] rule out a countably additive extension. The sine limits use the normalized modes of Chapter 8 and Bessel’s inequality. Exercise 18 includes the zero first function as a separate equality case. The counterexample to the printed criterion remains in `Square`.
+
 ## Validation
 
-Both build cascades passed through Exercise 32 on PDF 308. All 17 checker regression tests passed.
-The shared compiler audit checked 3,643 declarations and 7,286 constants
+Both build cascades passed through Exercise 18 on PDF 343, including the book and author. All 18 checker regression tests passed.
+The shared compiler audit checked 3,677 declarations and 7,354 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
-by commit 514ac64. That document and the checker have been preserved.
+by commit 514ac64. That document and the empty-file requirement have been preserved.
 The disputed statements and pending proofs still prevent
 whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 11, Exercise 1.
+Source traversal ends at Exercise 11.18 on printed page 334 and the back matter on PDF 344–351. The remaining proof gap is the C² conclusion in 10.43(b′). The C¹ result does not settle it. See coverage/issues.json for the 24 disputed entries.
 The PDF and OCR remain outside Git.

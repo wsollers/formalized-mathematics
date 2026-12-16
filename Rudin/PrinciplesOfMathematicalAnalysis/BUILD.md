@@ -239,3 +239,5 @@ Lebesgue, Bounds, Indefinite, Convergence and Domination cover 11.21–11.32 inc
 DarbouxSteps, Envelopes, Criterion, Pointwise and Fundamental prove the comparison results through 11.33. ComplexIntegral and Square cover the extension to complex functions and 11.34–37.
 
 Density, Orthonormal, Parseval, Complete, Representatives and Coordinates cover 11.38 through 11.45 and the Hilbert coordinate correspondence.
+
+The final Chapter 11 exercise modules in import order are `Exercises01`, `Spreading`, `StieltjesCriterion`, `Exercises10`, `SeparatedSines`, `Endpoint`, `Moments`, `SineLimits` and `Equality`. The chapter, book and author targets include all nine.

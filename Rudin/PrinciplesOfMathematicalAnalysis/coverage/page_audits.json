@@ -12129,7 +12129,8 @@
       "P341L024.exercise_11_2",
       "P341L027.exercise_11_3",
       "P341L030.exercise_11_4",
-      "P341L031.exercise_11_5"
+      "P341L031.exercise_11_5",
+      "P341L031.exercise_11_5_half"
     ],
     "excluded_ids": [
       "P341L001",
@@ -12160,7 +12161,14 @@
       "P342L021.exercise_11_10",
       "P342L032.exercise_11_11",
       "P342L038.exercise_11_12",
-      "P342L047.exercise_11_13"
+      "P342L047.exercise_11_13",
+      "P342L003.exercise_11_6_function",
+      "P342L008.exercise_11_6_finite",
+      "P342L013.exercise_11_7_mass",
+      "P342L013.exercise_11_7_bounds",
+      "P342L023.exercise_11_10_line",
+      "P342L047.exercise_11_13_sine",
+      "P342L047.exercise_11_13_value"
     ],
     "excluded_ids": [
       "P342L001",
@@ -12196,7 +12204,15 @@
       "P343L036.exercise_11_17",
       "P343L038.exercise_11_18",
       "P343L038.exercise_11_18_asPrinted",
-      "P343L038.exercise_11_18_zero"
+      "P343L038.exercise_11_18_zero",
+      "P342L047.exercise_11_13_sine",
+      "P342L047.exercise_11_13_value",
+      "P343L019.exercise_11_15_add",
+      "P343L019.exercise_11_15_values",
+      "P343L019.exercise_11_15_nonregular",
+      "P343L019.exercise_11_15_no_extension",
+      "P343L029.exercise_11_16_first",
+      "P343L033.exercise_11_16_second"
     ],
     "excluded_ids": [
       "P343L001",

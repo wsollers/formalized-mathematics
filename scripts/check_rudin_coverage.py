@@ -7,6 +7,7 @@ import re
 import sys
 
 import check_coverage as shared
+from inventory_rudin import numbered_headings_reviewed
 from inventory_rudin import DEST, SOURCE_ID, SOURCE_SHA, PREFIX, CHAPTERS, printed_page, chapter_at, generate
 
 MANIFEST = DEST / "manifest.json"
@@ -26,6 +27,8 @@ def validate_manifest(m):
         errors.append("Chapter contents mismatch")
     page_map = {p["pdf_page"]: p for p in pages}
     items, helpers = m["items"], m.get("supporting_declarations", [])
+    if m.get("numbered_heading_inventory_complete") and not numbered_headings_reviewed(items):
+        errors.append("Numbered heading missing image-reviewed item")
     issue_ids = {issue["id"] for issue in m.get("source_issues", [])}
     ids = [r["id"] for r in items + helpers]
     if len(ids) != len(set(ids)):

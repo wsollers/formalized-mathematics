@@ -62,12 +62,13 @@ and `issues.json` records unfinished review. The generator preserves these
 registers and never converts retrieval into review or compilation into source
 coverage. No extracted source paragraphs are stored in Git.
 
-PDF 1–28 are fully accounted for; PDF 29 is partially reviewed through
-appendix Step 6 (OCR line 11). The rest of the book, including exercise subparts and the
-Chapter 1 appendix, still requires review. Both the numbered-heading and
-full-source-inventory completion flags remain false. Implementation proceeds
-only on reviewed entries in source order; no exhaustive inventory or full-book
-completion is claimed.
+All 351 PDF pages have image reviews, including the bibliography (344–345),
+symbols (346–347) and index (348–351). All 5,652 OCR candidates have
+dispositions. The numbered-heading check accounts for 414 numbered headings
+and 287 exercise numbers across eleven chapters. Subparts and unnumbered
+claims are tracked separately from this count. The full-source inventory
+flag remains false while the source issues in `coverage/issues.json` remain
+open. A checked correction does not verify the disputed original.
 
 ## Reviewed source issues
 

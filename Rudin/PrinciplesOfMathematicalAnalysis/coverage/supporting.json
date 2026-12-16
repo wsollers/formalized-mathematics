@@ -12328,5 +12328,33 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Coordinates.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BasisFromCompleteness",
     "purpose": "Basis From Completeness. Formal statement: theorem helper_basis (h : definition_11_44 v) : ∃ b : HilbertBasis ι ℂ E, ⇑b = v"
+  },
+  {
+    "id": "support.ch11.helper_vanishing_modes",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P196L008.definition_8_10_modes",
+      "P196L008.definition_8_10_complex",
+      "P196L014.definition_8_10_coeff",
+      "P197L023.theorem_8_12",
+      "support.ch08.helper_inner_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_vanishing_modes",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Moments.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.VanishingModeMoments",
+    "purpose": "Vanishing Mode Moments. Formal statement: theorem helper_vanishing_modes (h : Function.Injective n) (m : MeasurableSet A) (a : A ⊆ Icc (-π) π) : Tendsto (fun k => ∫ x in A, Mode (n k) x) atTop (𝓝 0)"
+  },
+  {
+    "id": "support.ch11.helper_few_sines",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P343L029.exercise_11_16_first"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_few_sines",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SineLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FewSinesMeasurable",
+    "purpose": "Few Sines Measurable. Formal statement: theorem helper_few_sines (m : MeasurableSet A) (a : A ⊆ Ioo (-π) π) (p : volume A ≠ 0) {δ : ℝ} (d : 0 < δ) : {j : ℤ | ∀ x ∈ A, δ ≤ sin (j*x)}.Finite"
   }
 ]

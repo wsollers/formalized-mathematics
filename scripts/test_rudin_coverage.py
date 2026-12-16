@@ -55,9 +55,16 @@ class RudinCoverageTests(unittest.TestCase):
         self.reject("Dependency cycle")
 
     def test_dropped_candidate(self):
-        row = next(i for i in self.m["items"] if i["status"] == "located")
-        self.m["items"].remove(row)
+        key = self.m["candidate_register"][0]["id"]
+        self.m["excluded_candidates"].pop(key, None)
+        self.m["items"] = [r for r in self.m["items"] if r["id"] != key]
         self.reject("silently dropped")
+
+    def test_missing_numbered_exercise(self):
+        self.m["numbered_heading_inventory_complete"] = True
+        self.m["items"] = [r for r in self.m["items"]
+                           if ".exercise_11_18" not in (r.get("lean_declaration") or "")]
+        self.reject("Numbered heading missing")
 
     def test_unsupported_inventory_completion(self):
         self.m["full_source_inventory_complete"] = True
@@ -65,7 +72,9 @@ class RudinCoverageTests(unittest.TestCase):
         self.assertTrue(checker.completion_errors(self.m))
 
     def test_forged_completed_page(self):
-        next(p for p in self.m["pages"] if p["unnumbered_review"] == "pending")["unnumbered_review"] = "complete"
+        page = self.m["pages"][-1]
+        page["unnumbered_review"] = "complete"
+        self.m["page_audits"].pop(str(page["pdf_page"]), None)
         self.reject("missing matching image-audit")
 
     def test_audit_drops_item(self):
