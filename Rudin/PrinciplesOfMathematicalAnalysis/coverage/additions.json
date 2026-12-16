@@ -62771,11 +62771,27 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Compute the exterior derivative of the explicit pair of coordinate integrals for a closed two-form on an open three-cell.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P265L003.definition_10_13",
+      "P269L037.definition_10_18",
+      "P290L006.definition_10_42_line",
+      "P290L009.definition_10_42_flux",
+      "P290L024.definition_10_42_curl",
+      "P291L006.theorem_10_43_field_curl",
+      "P291L007.theorem_10_43_div_form",
+      "P305L038.exercise_10_27_field",
+      "support.ch10.helper_reset",
+      "support.ch10.helper_box_integral",
+      "support.ch10.helper_box_reset",
+      "support.ch10.helper_box_horizontal",
+      "support.ch10.helper_box_upper",
+      "support.ch10.helper_div_slice"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_27",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoxFluxPrimitive",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxFlux.lean",
+    "formal_statement": "theorem exercise_10_27 (o : IsOpen E) (w : Convex ℝ E) (l : MapsTo (B 1 b) E E) (m : MapsTo (B 2 c) E E) (a : ContDiffOn ℝ 1 G E) (h : definition_10_13 E (definition_10_18 (F G)) 0) : ContDiffOn ℝ 1 (A G b c) E ∧ definition_10_13 E (F G) (definition_10_18 (L (A G b c)))"
   },
   {
     "id": "P305L054.exercise_10_27_radial",
@@ -62792,11 +62808,25 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Evaluate the integrals for the solid angle form and compare the choice of basepoint with the primitive in Exercise 22.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P290L024.definition_10_42_curl",
+      "P303L003.exercise_10_22_potential",
+      "P303L003.exercise_10_22_curl",
+      "P305L038.exercise_10_27_field",
+      "support.ch10.helper_flux",
+      "support.ch10.helper_axis_radius",
+      "support.ch10.helper_polar_factor",
+      "support.ch10.helper_axis_open",
+      "support.ch10.helper_potential_smooth",
+      "support.ch10.helper_reset",
+      "support.ch10.helper_box_integral",
+      "support.ch10.helper_box_ftc"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_27_radial",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoxRadialPrimitive",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxRadial.lean",
+    "formal_statement": "theorem exercise_10_27_radial (b : ℝ) {x : R 3} (hx : x ∈ W) : exercise_10_27_field (fun y j => helper_flux j y) b 0 x = A x"
   },
   {
     "id": "P306L011.exercise_10_28",
@@ -62813,11 +62843,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Evaluate and compare the integral of the exterior derivative of x cubed dy and the boundary integral on an annulus.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P269L037.definition_10_18",
+      "P286L009.example_10_36_circle",
+      "support.ch10.helper_annular_density",
+      "support.ch10.helper_annular_circle"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_28",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AnnularStokes",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Annulus.lean",
+    "formal_statement": "theorem exercise_10_28 {a b : ℝ} (_ha : 0 < a) (h : a < b) : F (d ω) (Icc ![a,0] ![b,2*π]) T = 3*π/4 * (b^4-a^4) ∧ F ω ((fun u : R 1 => u 0) ⁻¹' Icc a b) (fun u => C (u 0) 0) + F ω D (fun u => C b (u 0)) - F ω ((fun u : R 1 => u 0) ⁻¹' Icc a b) (fun u => C (u 0) (2*π)) - F ω D (fun u => C a (u 0)) = 3*π/4 * (b^4-a^4)"
   },
   {
     "id": "P306L021.exercise_10_29",
@@ -62834,11 +62871,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Construct the section needed for 10.38 and prove C1 regularity of its integral.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P287L026.theorem_10_38_integrand",
+      "support.ch10.helper_smooth_selection",
+      "support.ch10.helper_integral_c1",
+      "support.ch10.helper_integrand_diff"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_29",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothSectionExistence",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SectionNormal.lean",
+    "formal_statement": "theorem exercise_10_29 {n : ℕ} {E : Set (R n)} (o : IsOpen E) (v : Convex ℝ E) (p : Fin n) : ∃ g : (R n) → R n, ContDiffOn ℝ 1 g E ∧ MapsTo g E E ∧ (∀ x ∈ E, ∀ i < p, g x i = x i) ∧ (∀ x y, (∀ i < p, x i = y i) → g x = g y) ∧ ∀ f : (R n) → ℝ, ContDiffOn ℝ 1 f E → ContDiffOn ℝ 1 (fun x => ∫ t in I, theorem_10_38_integrand p g f x t) E"
   },
   {
     "id": "P306L026.exercise_10_30",
@@ -62855,11 +62898,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Verify the three-column normal determinant and the identity numbered 137.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch10.helper_length",
+      "support.ch10.helper_length_sq"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_30",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NormalDeterminants",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SectionNormal.lean",
+    "formal_statement": "theorem exercise_10_30 (α β : R 3) : let N := α ⨯₃ β Matrix.det (Matrix.transpose ![α,β,N]) = helper_length N ^ 2 ∧ N ⬝ᵥ α = 0 ∧ N ⬝ᵥ β = 0"
   },
   {
     "id": "P306L035.exercise_10_31",
@@ -63856,5 +63903,30 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TrianglePeriodByStokes",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SegmentPotential.lean",
     "formal_statement": "theorem exercise_10_24_triangle (v : Convex ℝ E) (h : definition_10_34_closed E ω) {p x y : R n} (a : p ∈ E) (b : x ∈ E) (c : y ∈ E) : P ω p y - P ω p x = P ω x y"
+  },
+  {
+    "id": "P305L038.exercise_10_27_field",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 305,
+      "printed_page": "296",
+      "line_start": 38,
+      "line_end": 53
+    },
+    "original_identifier": "exercise 10 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Compute the exterior derivative of the explicit pair of coordinate integrals for a closed two-form on an open three-cell.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch10.helper_reset",
+      "support.ch10.helper_box_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_27_field",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TwoCoordinatePrimitive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxFlux.lean",
+    "formal_statement": "def exercise_10_27_field (G : (R 3) → R 3) (b c : ℝ) (x : R 3) : R 3"
   }
 ]

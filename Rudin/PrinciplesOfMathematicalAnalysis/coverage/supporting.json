@@ -10920,5 +10920,205 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Slit.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConnectedAxisComplement",
     "purpose": "Connected Axis Complement. Formal statement: theorem helper_slit_overlap : IsConnected (U 1 ∩ U (-1))"
+  },
+  {
+    "id": "support.ch10.helper_reset",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_reset",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ResetCoordinate",
+    "purpose": "Reset Coordinate. Formal statement: def helper_reset (p : Fin 3) (b : ℝ) (x : R 3) := update x p b"
+  },
+  {
+    "id": "support.ch10.helper_box_integral",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_reset"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_box_integral",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateIntegral",
+    "purpose": "Coordinate Integral. Formal statement: def helper_box_integral (p : Fin 3) (b : ℝ) (f : (R 3) → ℝ) (x : R 3)"
+  },
+  {
+    "id": "support.ch10.helper_box_reset",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_reset"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_box_reset",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ResetDerivative",
+    "purpose": "Reset Derivative. Formal statement: theorem helper_box_reset (p : Fin 3) (b : ℝ) : ContDiff ℝ 1 (B p b) ∧ ∀ x j, fderiv ℝ (B p b) x (v j) = if j = p then 0 else v j"
+  },
+  {
+    "id": "support.ch10.helper_box_param",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P287L026.theorem_10_38_segment",
+      "P287L026.theorem_10_38_integrand",
+      "support.ch10.helper_reset",
+      "support.ch10.helper_box_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_box_param",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateIntegralUnitInterval",
+    "purpose": "Coordinate Integral Unit Interval. Formal statement: theorem helper_box_param (p : Fin 3) (b : ℝ) (f : (R 3) → ℝ) : J p b f = fun x => ∫ t in I, H p (B p b) f x t"
+  },
+  {
+    "id": "support.ch10.helper_box_horizontal",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P287L026.theorem_10_38_segment",
+      "P287L026.theorem_10_38_integrand",
+      "support.ch10.helper_integral_c1",
+      "support.ch10.helper_segment_maps",
+      "support.ch10.helper_integrand_diff",
+      "support.ch10.helper_reset",
+      "support.ch10.helper_box_integral",
+      "support.ch10.helper_box_reset",
+      "support.ch10.helper_box_param"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_box_horizontal",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateIntegralTransverseDerivative",
+    "purpose": "Coordinate Integral Transverse Derivative. Formal statement: theorem helper_box_horizontal (o : IsOpen E) (w : Convex ℝ E) (m : MapsTo (B p b) E E) (c : ContDiffOn ℝ 1 f E) : ContDiffOn ℝ 1 (J p b f) E ∧ ∀ x ∈ E, ∀ j : Fin 3, j ≠ p → fderiv ℝ (J p b f) x (v j) = J p b (fun z => fderiv ℝ f z (v j)) x"
+  },
+  {
+    "id": "support.ch10.helper_box_slice",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_reset"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_box_slice",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateSliceVelocity",
+    "purpose": "Coordinate Slice Velocity. Formal statement: theorem helper_box_slice (p : Fin 3) (x : R 3) (t : ℝ) : HasDerivAt (fun s => B p s x) (v p) t"
+  },
+  {
+    "id": "support.ch10.helper_slice_maps",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_reset"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_slice_maps",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateSliceInCell",
+    "purpose": "Coordinate Slice In Cell. Formal statement: theorem helper_slice_maps (w : Convex ℝ E) (m : MapsTo (B p b) E E) {x} (hx : x ∈ E) : MapsTo (fun s => B p s x) (uIcc b (x p)) E"
+  },
+  {
+    "id": "support.ch10.helper_slice_cont",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_reset",
+      "support.ch10.helper_box_slice"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_slice_cont",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateSliceContinuous",
+    "purpose": "Coordinate Slice Continuous. Formal statement: theorem helper_slice_cont (p : Fin 3) (x : R 3) : Continuous (fun s => B p s x)"
+  },
+  {
+    "id": "support.ch10.helper_box_upper",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_reset",
+      "support.ch10.helper_box_integral",
+      "support.ch10.helper_box_horizontal",
+      "support.ch10.helper_box_slice",
+      "support.ch10.helper_slice_maps",
+      "support.ch10.helper_slice_cont"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_box_upper",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateIntegralUpperDerivative",
+    "purpose": "Coordinate Integral Upper Derivative. Formal statement: theorem helper_box_upper (o : IsOpen E) (w : Convex ℝ E) (m : MapsTo (B p b) E E) (c : ContDiffOn ℝ 1 f E) {x} (hx : x ∈ E) : fderiv ℝ (J p b f) x (v p) = f x"
+  },
+  {
+    "id": "support.ch10.helper_box_ftc",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_reset",
+      "support.ch10.helper_box_integral",
+      "support.ch10.helper_box_slice",
+      "support.ch10.helper_slice_cont"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_box_ftc",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxIntegral.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateIntegralFundamentalTheorem",
+    "purpose": "Coordinate Integral Fundamental Theorem. Formal statement: theorem helper_box_ftc (o : IsOpen E) (c : ContDiffOn ℝ 1 f E) {x : R 3} (u : MapsTo (fun s => B p s x) (uIcc b (x p)) E) : J p b (fun z => fderiv ℝ f z (v p)) x = f x - f (B p b x)"
+  },
+  {
+    "id": "support.ch10.helper_div_slice",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P290L028.definition_10_42_div",
+      "support.ch10.helper_reset",
+      "support.ch10.helper_box_integral",
+      "support.ch10.helper_slice_maps",
+      "support.ch10.helper_slice_cont",
+      "support.ch10.helper_box_ftc"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_div_slice",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxFlux.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IntegratedDivergence",
+    "purpose": "Integrated Divergence. Formal statement: theorem helper_div_slice (o : IsOpen E) (w : Convex ℝ E) (m : MapsTo (B 2 c) E E) (a : ContDiffOn ℝ 1 G E) (h : EqOn (D G) 0 E) {x} (hx : x ∈ E) : J 2 c (fun z => fderiv ℝ (fun y => G y 0) z (v 0)) x + J 2 c (fun z => fderiv ℝ (fun y => G y 1) z (v 1)) x = -(G x 2 - G (B 2 c x) 2)"
+  },
+  {
+    "id": "support.ch10.helper_annular_jacobian",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_annular_jacobian",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Annulus.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AnnularJacobian",
+    "purpose": "Annular Jacobian. Formal statement: theorem helper_annular_jacobian (u : R 2) : (fderiv ℝ T u).det = u 0"
+  },
+  {
+    "id": "support.ch10.helper_annular_density",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P269L037.definition_10_18",
+      "P286L009.example_10_36_circle",
+      "P292L003.theorem_10_45_differential",
+      "support.ch10.helper_top_jacobian",
+      "support.ch10.helper_annular_jacobian"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_annular_density",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Annulus.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AnnularDensity",
+    "purpose": "Annular Density. Formal statement: theorem helper_annular_density (u : R 2) : (∑ i, d ω i (T u) * J i T u) = 3 * u 0 ^ 3 * cos (u 1) ^ 2"
+  },
+  {
+    "id": "support.ch10.helper_annular_circle",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P263L026.definition_10_11_line",
+      "P286L009.example_10_36_circle",
+      "support.ch10.helper_green"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_annular_circle",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Annulus.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubicCircleIntegral",
+    "purpose": "Cubic Circle Integral. Formal statement: theorem helper_annular_circle (r : ℝ) : F ω D (fun u => C r (u 0)) = r^4 * (3*π/4)"
   }
 ]

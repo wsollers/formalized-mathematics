@@ -115,3 +115,8 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SegmentPotential
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Road
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Periods
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Slit
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoxIntegral
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoxFlux
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoxRadial
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Annulus
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SectionNormal

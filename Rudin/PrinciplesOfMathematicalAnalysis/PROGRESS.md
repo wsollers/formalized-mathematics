@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 10 through PDF 308.
-Verified through Chapter 10 Exercise 26. Twenty disputed originals
+Verified through Chapter 10 Exercise 30. Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 308 (PDF 1–308) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,513 |
+| Verified source declarations | 2,519 |
 | Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 35 (20 disputed, 15 pending) |
-| Direct aliases checked | 3,351 |
-| Verified supporting declarations counted separately | 838 |
-| Chapter 10 verified source / supporting declarations | 496 / 259 |
+| Total inventoried unverified source entries | 30 (20 disputed, 10 pending) |
+| Direct aliases checked | 3,371 |
+| Verified supporting declarations counted separately | 852 |
+| Chapter 10 verified source / supporting declarations | 502 / 273 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -42,7 +42,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,513 verified entries include definitions, examples, identities, claims,
+2,519 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -554,10 +554,12 @@ Exercise 23 uses coordinate selections and alternating determinants. The recursi
 
 Exercises 24–26 use triangle Stokes and differentiation of a segment integral at its source. Smooth stopped paths can be joined without corners, giving a well-defined period potential on each reachable class even for continuous coefficients. Two slit-space primitives differ by a constant on the connected complement of the axis, so they glue without needing a spanning surface.
 
+The coordinate primitive works for any convex open domain preserved by the two coordinate resets, including the specified open box. Taking base height zero yields the off-axis solid-angle potential. The annular calculation uses the original parameter rectangle and its four signed sides. The section proof records dependence on the earlier coordinates, and the normal determinant uses columns as printed.
+
 ## Validation
 
 Both build cascades passed through Theorem 10.38 on PDF 287. All 17 checker regression tests passed.
-The shared compiler audit checked 3,351 declarations and 6,702 constants
+The shared compiler audit checked 3,371 declarations and 6,742 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -567,5 +569,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 10 Exercise 27.
+The next source position is Chapter 10 Exercise 31.
 The PDF and OCR remain outside Git.

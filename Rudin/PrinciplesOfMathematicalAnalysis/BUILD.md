@@ -217,3 +217,5 @@ AngularIndex, AngularHomotopy, AngularCharts and AngularLift cover 21. SolidAngl
 RadialDerivative, RadialPrimitive, RecursivePrimitive, RadialCycle, RadialObstruction and RadialScale develop Exercise 23.
 
 SegmentPotential, Road, Periods and Slit cover Exercises 24–26.
+
+BoxIntegral, BoxFlux, BoxRadial, Annulus and SectionNormal cover Exercises 27–30.
