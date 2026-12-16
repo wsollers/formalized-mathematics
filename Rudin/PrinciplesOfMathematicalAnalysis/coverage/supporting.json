@@ -11382,5 +11382,43 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spiral.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProjectedSpiralPeriod",
     "purpose": "Projected Spiral Period. Formal statement: theorem helper_band_spiral {t : ℝ} (h : |t| < 1) (a b : ℝ) : let g := P (fun u => M (a+b*u) t) ContDiff ℝ 1 g ∧ (∀ u, g u ≠ 0) ∧ H g 0 1 = 2*b"
+  },
+  {
+    "id": "support.ch11.helper_ring",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P310L003.definition_11_1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_ring",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetFunctions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonemptyRingBridge",
+    "purpose": "Nonempty Ring Bridge. Formal statement: theorem helper_ring (h : R C) (m : C.Nonempty) : IsSetRing C"
+  },
+  {
+    "id": "support.ch11.helper_series_finite",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_series_finite",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetSeries.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteTermsOfFiniteLimit",
+    "purpose": "Finite Terms Of Finite Limit. Formal statement: theorem helper_series_finite {f : ℕ → EReal} {x : ℝ} (h : Tendsto (fun n => ∑ i ∈ Finset.range n, f i) atTop (𝓝 (x:EReal))) (j : ℕ) : ((f j).toReal : EReal) = f j"
+  },
+  {
+    "id": "support.ch11.helper_countable_add",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P310L003.definition_11_1",
+      "P310L016.definition_11_2",
+      "P310L017.definition_11_2_add",
+      "P310L021.definition_11_2_countable",
+      "support.ch11.helper_ring"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_countable_add",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetAdditivity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CountableImpliesBinary",
+    "purpose": "Countable Implies Binary. Formal statement: theorem helper_countable_add (r : R C) (u : Φ C φ) (h : CA C φ) : Add C φ"
   }
 ]

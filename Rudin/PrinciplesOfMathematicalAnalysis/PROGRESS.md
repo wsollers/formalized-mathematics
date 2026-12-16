@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 10 through PDF 308.
-Verified through Chapter 10 Exercise 32 with the exceptions below. The C² assertion
+Updated 2026-12-16. Reviewed Chapter 11 through PDF 319.
+Verified through Theorem 11.3 with the exceptions below. The C² assertion
 of 10.43(b′) is pending. Twenty disputed originals
 remain open. Full-book completion is pending.
 
@@ -16,13 +16,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 308 (PDF 1–308) |
+| Fully image-audited pages | 319 (PDF 1–319) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,532 |
+| Verified source declarations | 2,547 |
 | Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 21 (20 disputed, 1 pending) |
-| Direct aliases checked | 3,404 |
-| Verified supporting declarations counted separately | 872 |
+| Total inventoried unverified source entries | 63 (20 disputed, 43 pending) |
+| Direct aliases checked | 3,422 |
+| Verified supporting declarations counted separately | 875 |
+| Chapter 11 verified source / supporting declarations | 15 / 3 |
 | Chapter 10 verified source / supporting declarations | 515 / 293 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
@@ -36,14 +37,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 566 |
-| Reviewed candidate dispositions | 5,086 |
+| Remaining unreviewed OCR paragraph candidates | 401 |
+| Reviewed candidate dispositions | 5,251 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,532 verified entries include definitions, examples, identities, claims,
+2,547 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -561,10 +562,12 @@ The Green identities use weighted gradients and their antisymmetric difference. 
 
 For Exercise 32 the cut rectangle is injective after removing one vertical side. Every continuous vector field along its centerline fails transversality somewhere, by the sign reversal of the cross product. The projected spirals have winding numbers +1 and −1. The two vertical traversals agree, and the angular periods are zero on the parametrized boundary and 4π on the single geometric edge.
 
+Rudin's ring definition permits the empty family. A nonempty ring agrees with Mathlib's IsSetRing. Set functions take EReal values, with a finite witness and a common choice of excluded infinity. Countable additivity requires convergence of ordered partial sums for every disjoint enumeration whose union lies in the domain. The rearrangement result of Chapter 3 then forces absolute convergence for finite limits.
+
 ## Validation
 
 Both build cascades passed through Exercise 32 on PDF 308. All 17 checker regression tests passed.
-The shared compiler audit checked 3,404 declarations and 6,808 constants
+The shared compiler audit checked 3,422 declarations and 6,844 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -574,5 +577,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 11, Set Functions on PDF 309.
+The next source position is Definition 11.4 on PDF 311.
 The PDF and OCR remain outside Git.
