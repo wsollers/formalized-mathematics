@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 11 through PDF 319.
-Verified through Example 11.6 with the exceptions below. The C² assertion
-of 10.43(b′) is pending. Twenty-one disputed originals
+Verified through Theorem 11.10 with the exceptions below. The C² assertion
+of 10.43(b′) is pending. Twenty-two disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -18,13 +18,13 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 319 (PDF 1–319) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,561 |
-| Inventoried disputed source statements | 21 |
-| Total inventoried unverified source entries | 52 (21 disputed, 31 pending) |
-| Direct aliases checked | 3,450 |
-| Verified supporting declarations counted separately | 889 |
-| Chapter 11 verified source / supporting declarations | 29 / 17 |
-| Chapter 11 disputed originals | 1 |
+| Verified source declarations | 2,584 |
+| Inventoried disputed source statements | 22 |
+| Total inventoried unverified source entries | 34 (22 disputed, 12 pending) |
+| Direct aliases checked | 3,493 |
+| Verified supporting declarations counted separately | 909 |
+| Chapter 11 verified source / supporting declarations | 52 / 37 |
+| Chapter 11 disputed originals | 2 |
 | Chapter 10 verified source / supporting declarations | 515 / 293 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
@@ -45,7 +45,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,561 verified entries include definitions, examples, identities, claims,
+2,584 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -567,10 +567,12 @@ Rudin's ring definition permits the empty family. A nonempty ring agrees with Ma
 
 Boxes are products of bounded order-connected subsets of the line. The four endpoint choices are equivalent to that definition. Coordinate cuts give a semiring, whose finite unions admit disjoint partitions. Product volume is a witness of decomposition independence. Regularity follows for any locally finite Borel measure by first approximating compact subsets of boxes by their coordinate hulls. The Stieltjes construction uses right limits and a one-coordinate product. At coincident endpoints the printed open-interval formula can be negative, as verified for the unit step. See STIELTJES-EMPTY-JUMP.
 
+Outer content uses infinite cost outside the open elementary family. Compact subcovers give agreement with the original finite content. The proof identifies finite approximation with finite Carathéodory measurable sets via tails of near-minimal covers. Exhaustion by cubes then gives exact agreement of the two measurability predicates. The quotient uses an extended metric since the real line is infinitely far from the empty set. See MEASURE-DISTANCE-INFINITE.
+
 ## Validation
 
 Both build cascades passed through Exercise 32 on PDF 308. All 17 checker regression tests passed.
-The shared compiler audit checked 3,450 declarations and 6,900 constants
+The shared compiler audit checked 3,493 declarations and 6,986 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -580,5 +582,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Definition 11.7 on PDF 313.
+The next source position is Remarks 11.11 on PDF 318.
 The PDF and OCR remain outside Git.

@@ -227,3 +227,5 @@ Mobius, Spiral and MobiusEdge complete the exercise sequence through 32. PowerSh
 Chapter11 adds SetFunctions, SetSeries and SetAdditivity through Theorem 11.3.
 
 Intervals, BoxRing, Elementary, RegularContent and Stieltjes prove the interval, volume and regularity results of 11.4–11.6.
+
+Outer, MeasureDistance, SetLimits, Splitting, Approximation and Extension prove the extension theorem.

@@ -143,5 +143,12 @@
     "reason": "PDF 312, printed 303, lines 41–47. Definition 11.4 permits equal endpoints. The increasing unit step has left limit zero and right limit one there, so this would assign minus one to the empty set.",
     "resolution_required": "Require distinct endpoints for the open formula or take the positive part. The other three formulas hold with equal endpoints.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.example_11_6_jump"
+  },
+  {
+    "id": "MEASURE-DISTANCE-INFINITE",
+    "status": "open",
+    "reason": "PDF 315, printed 306, lines 35–41. Lebesgue outer content of the entire real line is infinite and equals its distance to the empty set. Passing to distance-zero classes does not change this.",
+    "resolution_required": "Use an extended metric on the full quotient, or an ordinary metric on each component of finite mutual distance.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_infinite"
   }
 ]

@@ -11214,7 +11214,8 @@
       "P313L009.definition_11_7",
       "P313L018.definition_11_7_mono",
       "P313L023.theorem_11_8",
-      "P313L025.theorem_11_8_b"
+      "P313L025.theorem_11_8_b",
+      "P313L009.definition_11_7_inf"
     ],
     "excluded_ids": [
       "P313L001",
@@ -11275,7 +11276,9 @@
       "P315L003.theorem_11_10_symm",
       "P315L018.theorem_11_10_distance",
       "P315L028.theorem_11_10_zero",
-      "P315L035.theorem_11_10_quotient"
+      "P315L035.theorem_11_10_quotient",
+      "P315L035.measure_metric_asPrinted",
+      "P315L035.theorem_11_10_infinite"
     ],
     "excluded_ids": [
       "P315L001",
@@ -11298,7 +11301,8 @@
       "P316L001.theorem_11_10_reverse",
       "P316L030.theorem_11_10_limits",
       "P316L039.theorem_11_10_add",
-      "P316L049.theorem_11_10_split"
+      "P316L049.theorem_11_10_split",
+      "P316L030.theorem_11_10_limits_ring"
     ],
     "excluded_ids": [
       "P316L001",
@@ -11333,7 +11337,8 @@
       "P316L049.theorem_11_10_split",
       "P317L013.theorem_11_10_finite",
       "P317L025.theorem_11_10_closure",
-      "P317L046.theorem_11_10_measure"
+      "P317L046.theorem_11_10_measure",
+      "P317L046.theorem_11_10_measure_apply"
     ],
     "excluded_ids": [
       "P317L001",

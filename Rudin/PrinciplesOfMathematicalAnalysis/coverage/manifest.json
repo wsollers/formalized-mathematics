@@ -174811,11 +174811,47 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Infimum over countable open elementary covers of sums of a finite nonnegative regular content.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P312L029.definition_11_5",
+        "support.ch11.helper_box_semiring",
+        "support.ch11.helper_content_zero",
+        "support.ch11.helper_cover_cost",
+        "support.ch11.helper_cost_open"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_7",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterContent",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+      "formal_statement": "def definition_11_7 (h : Reg n \u03bc) (f : \u2200 A \u2208 E n, \u03bc A \u2260 \u221e) : OuterMeasure (R n)"
+    },
+    {
+      "id": "P313L009.definition_11_7_inf",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 313,
+        "printed_page": "304",
+        "line_start": 9,
+        "line_end": 17
+      },
+      "original_identifier": "definition 11 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Infimum over countable open elementary covers of sums of a finite nonnegative regular content.",
+      "status": "verified",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P312L029.definition_11_5",
+        "P313L009.definition_11_7",
+        "support.ch11.helper_cover_cost",
+        "support.ch11.helper_cost_open"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_7_inf",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OpenElementaryCoverInfimum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+      "formal_statement": "theorem definition_11_7_inf (h : Reg n \u03bc) (f : \u2200 A \u2208 E n, \u03bc A \u2260 \u221e) (A : Set (R n)) : M h f A = \u2a05 (t : \u2115 \u2192 Set (R n)) (_ : \u2200 i, t i \u2208 E n \u2227 IsOpen (t i)) (_ : A \u2286 \u22c3 i, t i), \u2211' i, \u03bc (t i)"
     },
     {
       "id": "P313L018.definition_11_7_mono",
@@ -174832,11 +174868,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Outer content is nonnegative and monotone.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P312L029.definition_11_5",
+        "P313L009.definition_11_7"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_7_mono",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterContentMonotone",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+      "formal_statement": "theorem definition_11_7_mono (h : Reg n \u03bc) (f : \u2200 A \u2208 E n, \u03bc A \u2260 \u221e) (s : A \u2286 B) : 0 \u2264 M h f A \u2227 M h f A \u2264 M h f B := \u27e8bot_le,measure_mono s\u27e9"
     },
     {
       "id": "P313L023.theorem_11_8",
@@ -174854,11 +174895,22 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Agreement with the elementary content by open approximation and compact subcover.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P312L029.definition_11_5",
+        "P313L009.definition_11_7",
+        "P313L009.definition_11_7_inf",
+        "support.ch11.helper_box_semiring",
+        "support.ch11.helper_elementary_bounds",
+        "support.ch11.helper_cost_open",
+        "support.ch11.helper_content_mono",
+        "support.ch11.helper_content_cover"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_8",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterExtension",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+      "formal_statement": "theorem theorem_11_8 (h : Reg n \u03bc) (f : \u2200 A \u2208 E n, \u03bc A \u2260 \u221e) (a : A \u2208 E n) : M h f A = \u03bc A"
     },
     {
       "id": "P313L025.theorem_11_8_b",
@@ -174876,11 +174928,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Countable subadditivity via near-minimal covers with summable errors.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P312L029.definition_11_5",
+        "P313L009.definition_11_7"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_8_b",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterSubadditivity",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+      "formal_statement": "theorem theorem_11_8_b (h : Reg n \u03bc) (f : \u2200 A \u2208 E n, \u03bc A \u2260 \u221e) (t : \u2115 \u2192 Set (R n)) : M h f (\u22c3 i, t i) \u2264 \u2211' i, M h f (t i) := measure_iUnion_le _"
     },
     {
       "id": "P314L028.definition_11_9",
@@ -174897,11 +174954,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Distance is outer content of the symmetric difference and convergence means distance tends to zero.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_9",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasureDistance",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+      "formal_statement": "def definition_11_9 (m : OuterMeasure (R n)) (A B : Set (R n)) := m (A \u2206 B)"
     },
     {
       "id": "P314L035.definition_11_9_finite",
@@ -174918,11 +174976,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Elementary sets approximate a finitely measurable set in measure distance.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P314L028.definition_11_9"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_9_finite",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FinitelyMeasurable",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+      "formal_statement": "def definition_11_9_finite (m : OuterMeasure (R n)) (A : Set (R n))"
     },
     {
       "id": "P314L038.definition_11_9_measurable",
@@ -174939,11 +175001,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Measurable sets are countable unions of finitely measurable sets.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P314L035.definition_11_9_finite"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_9_measurable",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CountableMeasurability",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+      "formal_statement": "def definition_11_9_measurable (m : OuterMeasure (R n)) (A : Set (R n))"
     },
     {
       "id": "P314L046.theorem_11_10",
@@ -174960,11 +175025,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Measurable sets form a sigma-ring and outer content is countably additive on them.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P310L007.definition_11_1_sigma",
+        "P314L038.definition_11_9_measurable",
+        "P317L025.theorem_11_10_closure",
+        "support.ch11.helper_measurable_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasureExtension",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Extension.lean",
+      "formal_statement": "theorem theorem_11_10 : definition_11_1_sigma {A | Meas O A} \u2227 \u2200 s : \u2115 \u2192 Set (R n), (\u2200 i, Meas O (s i)) \u2192 Pairwise (Disjoint on s) \u2192 O (\u22c3 i, s i) = \u2211' i, O (s i)"
     },
     {
       "id": "P315L003.theorem_11_10_symm",
@@ -174981,11 +175052,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Symmetry, diagonal, triangle and binary union, intersection and difference inclusions.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_symm",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SymmetricDifferenceBounds",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+      "formal_statement": "theorem theorem_11_10_symm (A B C D : Set (R n)) : A \u2206 B = B \u2206 A \u2227 A \u2206 A = \u2205 \u2227 A \u2206 C \u2286 A \u2206 B \u222a B \u2206 C \u2227 ((A \u222a C) \u2206 (B \u222a D)) \u2286 A \u2206 B \u222a C \u2206 D \u2227 ((A \u2229 C) \u2206 (B \u2229 D)) \u2286 A \u2206 B \u222a C \u2206 D \u2227 ((A \\ C) \u2206 (B \\ D)) \u2286 A \u2206 B \u222a C \u2206 D"
     },
     {
       "id": "P315L018.theorem_11_10_distance",
@@ -175002,11 +175074,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Corresponding extended pseudometric and binary operation estimates.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P314L028.definition_11_9",
+        "P315L003.theorem_11_10_symm",
+        "support.ch11.helper_distance_triangle"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_distance",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasureDistanceBounds",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+      "formal_statement": "theorem theorem_11_10_distance (m : OuterMeasure (R n)) (A B C D : Set (R n)) : d m A B = d m B A \u2227 d m A A = 0 \u2227 d m A C \u2264 d m A B + d m B C \u2227 d m (A \u222a C) (B \u222a D) \u2264 d m A B + d m C D \u2227 d m (A \u2229 C) (B \u2229 D) \u2264 d m A B + d m C D \u2227 d m (A \\ C) (B \\ D) \u2264 d m A B + d m C D"
     },
     {
       "id": "P315L028.theorem_11_10_zero",
@@ -175023,11 +175100,69 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Countable subsets have zero Lebesgue distance from the empty set.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P313L023.theorem_11_8",
+        "P314L028.definition_11_9",
+        "support.ch11.helper_elementary_point",
+        "support.ch11.helper_lebesgue_outer"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_zero",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CountableZeroDistance",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetLimits.lean",
+      "formal_statement": "theorem theorem_11_10_zero (a : A.Countable) : d (L n) A \u2205 = 0"
+    },
+    {
+      "id": "P315L035.measure_metric_asPrinted",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 315,
+        "printed_page": "306",
+        "line_start": 35,
+        "line_end": 41
+      },
+      "original_identifier": "measure metric asPrinted",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Distance modulo null symmetric difference is asserted to be an ordinary metric on classes of all subsets.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.measure_metric_asPrinted",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AllSubsetsMetricAsPrinted",
+      "lean_file": null,
+      "statement_validity": "false-as-stated",
+      "issue_id": "MEASURE-DISTANCE-INFINITE"
+    },
+    {
+      "id": "P315L035.theorem_11_10_infinite",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 315,
+        "printed_page": "306",
+        "line_start": 35,
+        "line_end": 41
+      },
+      "original_identifier": "theorem 11 10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Unbounded Measure Distance.",
+      "status": "verified",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L003.definition_11_4_elementary",
+        "P313L023.theorem_11_8",
+        "P314L028.definition_11_9",
+        "support.ch11.helper_box",
+        "support.ch11.helper_lebesgue_outer"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_infinite",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.UnboundedMeasureDistance",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetLimits.lean",
+      "formal_statement": "theorem theorem_11_10_infinite : d (L 1) univ \u2205 = \u221e"
     },
     {
       "id": "P315L035.theorem_11_10_quotient",
@@ -175044,11 +175179,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Identify distance-zero sets and characterize the closure of elementary sets. Check whether distances can be infinite.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P314L028.definition_11_9",
+        "P314L035.definition_11_9_finite",
+        "support.ch11.helper_distance_space"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_quotient",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasureMetricQuotient",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+      "formal_statement": "theorem theorem_11_10_quotient (m : OuterMeasure (R n)) (A B : Set (R n)) : letI := helper_distance_space m (SeparationQuotient.mk A = SeparationQuotient.mk B \u2194 d m A B = 0) \u2227 (MF m A \u2194 SeparationQuotient.mk A \u2208 closure (SeparationQuotient.mk '' E n))"
     },
     {
       "id": "P316L001.theorem_11_10_reverse",
@@ -175065,11 +175206,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Outer content differences are bounded by distance when at least one is finite.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P314L028.definition_11_9",
+        "P315L018.theorem_11_10_distance",
+        "support.ch11.helper_distance_triangle"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_reverse",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterContentDifference",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+      "formal_statement": "theorem theorem_11_10_reverse (m : OuterMeasure (R n)) (A B : Set (R n)) : m A - m B \u2264 d m A B \u2227 m B - m A \u2264 d m A B"
     },
     {
       "id": "P316L030.theorem_11_10_limits",
@@ -175086,11 +175232,43 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Union, intersection, difference and outer content respect convergence. Finitely measurable sets have finite content and form a ring.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P314L028.definition_11_9",
+        "P315L018.theorem_11_10_distance",
+        "support.ch11.helper_outer_limit"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_limits",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasuredSetLimits",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetLimits.lean",
+      "formal_statement": "theorem theorem_11_10_limits {s t : \u2115 \u2192 Set (R n)} (a : Tendsto (fun i => d m A (s i)) atTop (\ud835\udcdd 0)) (b : Tendsto (fun i => d m B (t i)) atTop (\ud835\udcdd 0)) : Tendsto (fun i => d m (A \u222a B) (s i \u222a t i)) atTop (\ud835\udcdd 0) \u2227 Tendsto (fun i => d m (A \u2229 B) (s i \u2229 t i)) atTop (\ud835\udcdd 0) \u2227 Tendsto (fun i => d m (A \\ B) (s i \\ t i)) atTop (\ud835\udcdd 0) \u2227 Tendsto (fun i => m (s i)) atTop (\ud835\udcdd (m A))"
+    },
+    {
+      "id": "P316L030.theorem_11_10_limits_ring",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 316,
+        "printed_page": "307",
+        "line_start": 30,
+        "line_end": 38
+      },
+      "original_identifier": "theorem 11 10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Finite Measurable Ring.",
+      "status": "verified",
+      "dependencies": [
+        "P310L003.definition_11_1",
+        "P312L017.definition_11_4_ring",
+        "P314L035.definition_11_9_finite",
+        "P316L030.theorem_11_10_limits"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_limits_ring",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteMeasurableRing",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetLimits.lean",
+      "formal_statement": "theorem theorem_11_10_limits_ring (m : OuterMeasure (R n)) : definition_11_1 {A | MF m A}"
     },
     {
       "id": "P316L039.theorem_11_10_add",
@@ -175107,11 +175285,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Extend the modular identity and additivity to finitely measurable sets.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P314L035.definition_11_9_finite",
+        "support.ch11.helper_finite_split"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_add",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteMeasurableModularity",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Splitting.lean",
+      "formal_statement": "theorem theorem_11_10_add (a : MF O A) (b : MF O B) : O A + O B = O (A \u222a B) + O (A \u2229 B)"
     },
     {
       "id": "P316L049.theorem_11_10_split",
@@ -175129,11 +175311,18 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Disjointify the measurable representation and sum the measures of the pieces.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P314L035.definition_11_9_finite",
+        "P314L038.definition_11_9_measurable",
+        "P316L030.theorem_11_10_limits_ring",
+        "support.ch11.helper_ring",
+        "support.ch11.helper_finite_split"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_split",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DisjointFinitePieces",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Extension.lean",
+      "formal_statement": "theorem theorem_11_10_split (a : Meas O A) : \u2203 s : \u2115 \u2192 Set (R n), (\u2200 i, MF O (s i)) \u2227 Pairwise (Disjoint on s) \u2227 A = \u22c3 i, s i \u2227 O A = \u2211' i, O (s i)"
     },
     {
       "id": "P317L013.theorem_11_10_finite",
@@ -175150,11 +175339,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A measurable set of finite measure is finitely measurable via finite partial unions.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P314L035.definition_11_9_finite",
+        "P314L038.definition_11_9_measurable",
+        "support.ch11.helper_finite_iff",
+        "support.ch11.helper_measurable_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_finite",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteMeasureCriterion",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+      "formal_statement": "theorem theorem_11_10_finite (a : Meas O A) : MF O A \u2194 O A \u2260 \u221e"
     },
     {
       "id": "P317L025.theorem_11_10_closure",
@@ -175171,11 +175366,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Extend countable additivity and close under countable union, intersection and relative difference.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P310L007.definition_11_1_sigma",
+        "P310L011.definition_11_1_iInter",
+        "P314L038.definition_11_9_measurable",
+        "support.ch11.helper_measurable_iff"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_closure",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableClosure",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Extension.lean",
+      "formal_statement": "theorem theorem_11_10_closure : definition_11_1_sigma {A | Meas O A} \u2227 \u2200 s : \u2115 \u2192 Set (R n), (\u2200 i, Meas O (s i)) \u2192 Meas O (\u22c2 i, s i)"
     },
     {
       "id": "P317L046.theorem_11_10_measure",
@@ -175192,11 +175393,38 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Restrict outer content to measurable sets, with volume producing Lebesgue measure.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_measure",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ExtendedMeasure",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Extension.lean",
+      "formal_statement": "def theorem_11_10_measure : @Measure (R n) (O).caratheodory"
+    },
+    {
+      "id": "P317L046.theorem_11_10_measure_apply",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 317,
+        "printed_page": "308",
+        "line_start": 46,
+        "line_end": 50
+      },
+      "original_identifier": "theorem 11 10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Extended Measure Value.",
+      "status": "verified",
+      "dependencies": [
+        "P314L038.definition_11_9_measurable",
+        "P317L046.theorem_11_10_measure",
+        "support.ch11.helper_measurable_iff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_measure_apply",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ExtendedMeasureValue",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Extension.lean",
+      "formal_statement": "theorem theorem_11_10_measure_apply (a : Meas O A) : theorem_11_10_measure h f A = O A"
     },
     {
       "id": "P318L009.remarks_11_11",
@@ -231383,7 +231611,8 @@
         "P313L009.definition_11_7",
         "P313L018.definition_11_7_mono",
         "P313L023.theorem_11_8",
-        "P313L025.theorem_11_8_b"
+        "P313L025.theorem_11_8_b",
+        "P313L009.definition_11_7_inf"
       ],
       "excluded_ids": [
         "P313L001",
@@ -231444,7 +231673,9 @@
         "P315L003.theorem_11_10_symm",
         "P315L018.theorem_11_10_distance",
         "P315L028.theorem_11_10_zero",
-        "P315L035.theorem_11_10_quotient"
+        "P315L035.theorem_11_10_quotient",
+        "P315L035.measure_metric_asPrinted",
+        "P315L035.theorem_11_10_infinite"
       ],
       "excluded_ids": [
         "P315L001",
@@ -231467,7 +231698,8 @@
         "P316L001.theorem_11_10_reverse",
         "P316L030.theorem_11_10_limits",
         "P316L039.theorem_11_10_add",
-        "P316L049.theorem_11_10_split"
+        "P316L049.theorem_11_10_split",
+        "P316L030.theorem_11_10_limits_ring"
       ],
       "excluded_ids": [
         "P316L001",
@@ -231502,7 +231734,8 @@
         "P316L049.theorem_11_10_split",
         "P317L013.theorem_11_10_finite",
         "P317L025.theorem_11_10_closure",
-        "P317L046.theorem_11_10_measure"
+        "P317L046.theorem_11_10_measure",
+        "P317L046.theorem_11_10_measure_apply"
       ],
       "excluded_ids": [
         "P317L001",
@@ -243213,6 +243446,290 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegularRestrictionToElementarySets",
       "purpose": "Regular Restriction To Elementary Sets. Formal statement: theorem helper_measure_regular (\u03bc : Measure (R n)) [IsLocallyFiniteMeasure \u03bc] : definition_11_5 n \u03bc"
+    },
+    {
+      "id": "support.ch11.helper_content_zero",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P312L029.definition_11_5",
+        "support.ch11.helper_box_semiring"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_content_zero",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegularEmptyContent",
+      "purpose": "Regular Empty Content. Formal statement: theorem helper_content_zero (h : Reg n \u03bc) (f : \u2200 A \u2208 E n, \u03bc A \u2260 \u221e) : \u03bc \u2205 = 0"
+    },
+    {
+      "id": "support.ch11.helper_cover_cost",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_cover_cost",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OpenBoxCoverCost",
+      "purpose": "Open Box Cover Cost. Formal statement: def helper_cover_cost (\u03bc : Set (R n) \u2192 \u211d\u22650\u221e) (A : Set (R n))"
+    },
+    {
+      "id": "support.ch11.helper_cost_open",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "support.ch11.helper_cover_cost"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_cost_open",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryCoverCost",
+      "purpose": "Elementary Cover Cost. Formal statement: theorem helper_cost_open (\u03bc : Set (R n) \u2192 \u211d\u22650\u221e) (a : A \u2208 E n \u2227 IsOpen A) : helper_cover_cost \u03bc A = \u03bc A"
+    },
+    {
+      "id": "support.ch11.helper_content_mono",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P312L017.definition_11_4_ring",
+        "P312L029.definition_11_5"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_content_mono",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MonotoneElementaryContent",
+      "purpose": "Monotone Elementary Content. Formal statement: theorem helper_content_mono (h : Reg n \u03bc) (a : A \u2208 E n) (b : B \u2208 E n) (s : A \u2286 B) : \u03bc A \u2264 \u03bc B"
+    },
+    {
+      "id": "support.ch11.helper_content_cover",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P312L029.definition_11_5",
+        "support.ch11.helper_box_semiring",
+        "support.ch11.helper_content_zero",
+        "support.ch11.helper_content_mono"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_content_cover",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryFiniteCoverBound",
+      "purpose": "Elementary Finite Cover Bound. Formal statement: theorem helper_content_cover (h : Reg n \u03bc) (f : \u2200 A \u2208 E n, \u03bc A \u2260 \u221e) {t : \u2115 \u2192 Set (R n)} (a : \u2200 i, t i \u2208 E n) (F : Finset \u2115) : \u03bc (\u22c3 i \u2208 F, t i) \u2264 \u2211 i \u2208 F, \u03bc (t i)"
+    },
+    {
+      "id": "support.ch11.helper_distance_triangle",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P314L028.definition_11_9"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_distance_triangle",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterTriangle",
+      "purpose": "Outer Triangle. Formal statement: theorem helper_distance_triangle (m : OuterMeasure (R n)) (A B C : Set (R n)) : d m A C \u2264 d m A B + d m B C"
+    },
+    {
+      "id": "support.ch11.helper_distance_space",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P314L028.definition_11_9",
+        "P315L018.theorem_11_10_distance",
+        "support.ch11.helper_distance_triangle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_distance_space",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterPseudometric",
+      "purpose": "Outer Pseudometric. Formal statement: def helper_distance_space (m : OuterMeasure (R n)) : PseudoEMetricSpace (Set (R n)) where edist := d m edist_self := fun x => (theorem_11_10_distance m x x x x).2.1 edist_comm := fun x y => (theorem_11_10_distance m x y x y).1 edist_triangle := helper_distance_triangle m"
+    },
+    {
+      "id": "support.ch11.helper_elementary_point",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L003.definition_11_4_elementary",
+        "support.ch11.helper_box_mem"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_point",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementarySingleton",
+      "purpose": "Elementary Singleton. Formal statement: theorem helper_elementary_point (x : R n) : {x} \u2208 E n"
+    },
+    {
+      "id": "support.ch11.helper_lebesgue_outer",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L035.example_11_6",
+        "P313L009.definition_11_7",
+        "support.ch11.helper_elementary_finite"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_lebesgue_outer",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryLebesgueOuterMeasure",
+      "purpose": "Elementary Lebesgue Outer Measure. Formal statement: def helper_lebesgue_outer (n : \u2115) [NeZero n]"
+    },
+    {
+      "id": "support.ch11.helper_outer_limit",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P314L028.definition_11_9",
+        "support.ch11.helper_distance_space"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_outer_limit",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetLimits.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterContentContinuous",
+      "purpose": "Outer Content Continuous. Formal statement: theorem helper_outer_limit {s : \u2115 \u2192 Set (R n)} (a : Tendsto (fun i => d m A (s i)) atTop (\ud835\udcdd 0)) : Tendsto (fun i => m (s i)) atTop (\ud835\udcdd (m A))"
+    },
+    {
+      "id": "support.ch11.helper_elementary_split",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P313L023.theorem_11_8",
+        "P313L009.definition_11_7_inf",
+        "support.ch11.helper_box_semiring"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_split",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Splitting.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryCaratheodorySplitting",
+      "purpose": "Elementary Caratheodory Splitting. Formal statement: theorem helper_elementary_split (a : A \u2208 E n) : MeasurableSet[(O).caratheodory] A"
+    },
+    {
+      "id": "support.ch11.helper_finite_split",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P314L028.definition_11_9",
+        "P314L035.definition_11_9_finite",
+        "P315L018.theorem_11_10_distance",
+        "P316L030.theorem_11_10_limits",
+        "support.ch11.helper_outer_limit",
+        "support.ch11.helper_elementary_split"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_finite_split",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Splitting.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteApproximationSplitting",
+      "purpose": "Finite Approximation Splitting. Formal statement: theorem helper_finite_split (a : MF O A) : MeasurableSet[(O).caratheodory] A"
+    },
+    {
+      "id": "support.ch11.helper_finite_value",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P313L023.theorem_11_8",
+        "P314L035.definition_11_9_finite",
+        "P316L001.theorem_11_10_reverse"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_finite_value",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Splitting.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteApproximationHasFiniteContent",
+      "purpose": "Finite Approximation Has Finite Content. Formal statement: theorem helper_finite_value (a : MF O A) : O A \u2260 \u221e"
+    },
+    {
+      "id": "support.ch11.helper_near_cover",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P313L009.definition_11_7_inf"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_near_cover",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NearlyOptimalCover",
+      "purpose": "Nearly Optimal Cover. Formal statement: theorem helper_near_cover (b : O A \u2260 \u221e) {\u03b5 : \u211d\u22650\u221e} (p : 0 < \u03b5) : \u2203 t : \u2115 \u2192 Set (R n), (\u2200 i, t i \u2208 E n \u2227 IsOpen (t i)) \u2227 A \u2286 \u22c3 i, t i \u2227 (\u2211' i, \u03bc (t i)) < O A + \u03b5"
+    },
+    {
+      "id": "support.ch11.helper_split_approx",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "P313L023.theorem_11_8",
+        "P314L028.definition_11_9",
+        "support.ch11.helper_box_semiring",
+        "support.ch11.helper_near_cover"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_split_approx",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteSplittingApproximation",
+      "purpose": "Finite Splitting Approximation. Formal statement: theorem helper_split_approx (a : MeasurableSet[(O).caratheodory] A) (b : O A \u2260 \u221e) {\u03b5 : \u211d\u22650\u221e} (p : 0 < \u03b5) : \u2203 V \u2208 E n, d O A V \u2264 \u03b5"
+    },
+    {
+      "id": "support.ch11.helper_finite_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P314L035.definition_11_9_finite",
+        "support.ch11.helper_finite_split",
+        "support.ch11.helper_finite_value",
+        "support.ch11.helper_split_approx"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_finite_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteApproximationCriterion",
+      "purpose": "Finite Approximation Criterion. Formal statement: theorem helper_finite_iff : MF O A \u2194 MeasurableSet[(O).caratheodory] A \u2227 O A \u2260 \u221e"
+    },
+    {
+      "id": "support.ch11.helper_cube",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch11.helper_box"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_cube",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ExhaustingCube",
+      "purpose": "Exhausting Cube. Formal statement: def helper_cube (n i : \u2115) := Box (fun _ : Fin n => Icc (-(i:\u211d)) i)"
+    },
+    {
+      "id": "support.ch11.helper_cube_mem",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L003.definition_11_4_elementary",
+        "support.ch11.helper_cube"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_cube_mem",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CubeElementary",
+      "purpose": "Cube Elementary. Formal statement: theorem helper_cube_mem (i : \u2115) : helper_cube n i \u2208 E n"
+    },
+    {
+      "id": "support.ch11.helper_cube_cover",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch11.helper_box_mem",
+        "support.ch11.helper_cube"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_cube_cover",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CubeExhaustion",
+      "purpose": "Cube Exhaustion. Formal statement: theorem helper_cube_cover (A : Set (R n)) : A = \u22c3 i, A \u2229 helper_cube n i"
+    },
+    {
+      "id": "support.ch11.helper_measurable_iff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P313L023.theorem_11_8",
+        "P314L038.definition_11_9_measurable",
+        "support.ch11.helper_elementary_split",
+        "support.ch11.helper_finite_split",
+        "support.ch11.helper_finite_iff",
+        "support.ch11.helper_cube",
+        "support.ch11.helper_cube_mem",
+        "support.ch11.helper_cube_cover"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_measurable_iff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurabilityViaSplitting",
+      "purpose": "Measurability Via Splitting. Formal statement: theorem helper_measurable_iff : Meas O A \u2194 MeasurableSet[(O).caratheodory] A"
     }
   ],
   "source_issues": [
@@ -243360,6 +243877,13 @@
       "reason": "PDF 312, printed 303, lines 41\u201347. Definition 11.4 permits equal endpoints. The increasing unit step has left limit zero and right limit one there, so this would assign minus one to the empty set.",
       "resolution_required": "Require distinct endpoints for the open formula or take the positive part. The other three formulas hold with equal endpoints.",
       "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.example_11_6_jump"
+    },
+    {
+      "id": "MEASURE-DISTANCE-INFINITE",
+      "status": "open",
+      "reason": "PDF 315, printed 306, lines 35\u201341. Lebesgue outer content of the entire real line is infinite and equals its distance to the empty set. Passing to distance-zero classes does not change this.",
+      "resolution_required": "Use an extended metric on the full quotient, or an ordinary metric on each component of finite mutual distance.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_infinite"
     }
   ]
 }

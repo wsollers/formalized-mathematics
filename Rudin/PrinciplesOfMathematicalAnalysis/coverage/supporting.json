@@ -11617,5 +11617,289 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegularRestrictionToElementarySets",
     "purpose": "Regular Restriction To Elementary Sets. Formal statement: theorem helper_measure_regular (μ : Measure (R n)) [IsLocallyFiniteMeasure μ] : definition_11_5 n μ"
+  },
+  {
+    "id": "support.ch11.helper_content_zero",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L003.definition_11_4_elementary",
+      "P312L029.definition_11_5",
+      "support.ch11.helper_box_semiring"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_content_zero",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegularEmptyContent",
+    "purpose": "Regular Empty Content. Formal statement: theorem helper_content_zero (h : Reg n μ) (f : ∀ A ∈ E n, μ A ≠ ∞) : μ ∅ = 0"
+  },
+  {
+    "id": "support.ch11.helper_cover_cost",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L003.definition_11_4_elementary"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_cover_cost",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OpenBoxCoverCost",
+    "purpose": "Open Box Cover Cost. Formal statement: def helper_cover_cost (μ : Set (R n) → ℝ≥0∞) (A : Set (R n))"
+  },
+  {
+    "id": "support.ch11.helper_cost_open",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L003.definition_11_4_elementary",
+      "support.ch11.helper_cover_cost"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_cost_open",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryCoverCost",
+    "purpose": "Elementary Cover Cost. Formal statement: theorem helper_cost_open (μ : Set (R n) → ℝ≥0∞) (a : A ∈ E n ∧ IsOpen A) : helper_cover_cost μ A = μ A"
+  },
+  {
+    "id": "support.ch11.helper_content_mono",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L003.definition_11_4_elementary",
+      "P312L017.definition_11_4_ring",
+      "P312L029.definition_11_5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_content_mono",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MonotoneElementaryContent",
+    "purpose": "Monotone Elementary Content. Formal statement: theorem helper_content_mono (h : Reg n μ) (a : A ∈ E n) (b : B ∈ E n) (s : A ⊆ B) : μ A ≤ μ B"
+  },
+  {
+    "id": "support.ch11.helper_content_cover",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L003.definition_11_4_elementary",
+      "P312L029.definition_11_5",
+      "support.ch11.helper_box_semiring",
+      "support.ch11.helper_content_zero",
+      "support.ch11.helper_content_mono"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_content_cover",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Outer.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryFiniteCoverBound",
+    "purpose": "Elementary Finite Cover Bound. Formal statement: theorem helper_content_cover (h : Reg n μ) (f : ∀ A ∈ E n, μ A ≠ ∞) {t : ℕ → Set (R n)} (a : ∀ i, t i ∈ E n) (F : Finset ℕ) : μ (⋃ i ∈ F, t i) ≤ ∑ i ∈ F, μ (t i)"
+  },
+  {
+    "id": "support.ch11.helper_distance_triangle",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P314L028.definition_11_9"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_distance_triangle",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterTriangle",
+    "purpose": "Outer Triangle. Formal statement: theorem helper_distance_triangle (m : OuterMeasure (R n)) (A B C : Set (R n)) : d m A C ≤ d m A B + d m B C"
+  },
+  {
+    "id": "support.ch11.helper_distance_space",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P314L028.definition_11_9",
+      "P315L018.theorem_11_10_distance",
+      "support.ch11.helper_distance_triangle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_distance_space",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureDistance.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterPseudometric",
+    "purpose": "Outer Pseudometric. Formal statement: def helper_distance_space (m : OuterMeasure (R n)) : PseudoEMetricSpace (Set (R n)) where edist := d m edist_self := fun x => (theorem_11_10_distance m x x x x).2.1 edist_comm := fun x y => (theorem_11_10_distance m x y x y).1 edist_triangle := helper_distance_triangle m"
+  },
+  {
+    "id": "support.ch11.helper_elementary_point",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "P312L003.definition_11_4_elementary",
+      "support.ch11.helper_box_mem"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_point",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementarySingleton",
+    "purpose": "Elementary Singleton. Formal statement: theorem helper_elementary_point (x : R n) : {x} ∈ E n"
+  },
+  {
+    "id": "support.ch11.helper_lebesgue_outer",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L035.example_11_6",
+      "P313L009.definition_11_7",
+      "support.ch11.helper_elementary_finite"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_lebesgue_outer",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryLebesgueOuterMeasure",
+    "purpose": "Elementary Lebesgue Outer Measure. Formal statement: def helper_lebesgue_outer (n : ℕ) [NeZero n]"
+  },
+  {
+    "id": "support.ch11.helper_outer_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P314L028.definition_11_9",
+      "support.ch11.helper_distance_space"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_outer_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetLimits.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterContentContinuous",
+    "purpose": "Outer Content Continuous. Formal statement: theorem helper_outer_limit {s : ℕ → Set (R n)} (a : Tendsto (fun i => d m A (s i)) atTop (𝓝 0)) : Tendsto (fun i => m (s i)) atTop (𝓝 (m A))"
+  },
+  {
+    "id": "support.ch11.helper_elementary_split",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L003.definition_11_4_elementary",
+      "P313L023.theorem_11_8",
+      "P313L009.definition_11_7_inf",
+      "support.ch11.helper_box_semiring"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_split",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Splitting.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryCaratheodorySplitting",
+    "purpose": "Elementary Caratheodory Splitting. Formal statement: theorem helper_elementary_split (a : A ∈ E n) : MeasurableSet[(O).caratheodory] A"
+  },
+  {
+    "id": "support.ch11.helper_finite_split",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P314L028.definition_11_9",
+      "P314L035.definition_11_9_finite",
+      "P315L018.theorem_11_10_distance",
+      "P316L030.theorem_11_10_limits",
+      "support.ch11.helper_outer_limit",
+      "support.ch11.helper_elementary_split"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_finite_split",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Splitting.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteApproximationSplitting",
+    "purpose": "Finite Approximation Splitting. Formal statement: theorem helper_finite_split (a : MF O A) : MeasurableSet[(O).caratheodory] A"
+  },
+  {
+    "id": "support.ch11.helper_finite_value",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P313L023.theorem_11_8",
+      "P314L035.definition_11_9_finite",
+      "P316L001.theorem_11_10_reverse"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_finite_value",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Splitting.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteApproximationHasFiniteContent",
+    "purpose": "Finite Approximation Has Finite Content. Formal statement: theorem helper_finite_value (a : MF O A) : O A ≠ ∞"
+  },
+  {
+    "id": "support.ch11.helper_near_cover",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L003.definition_11_4_elementary",
+      "P313L009.definition_11_7_inf"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_near_cover",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NearlyOptimalCover",
+    "purpose": "Nearly Optimal Cover. Formal statement: theorem helper_near_cover (b : O A ≠ ∞) {ε : ℝ≥0∞} (p : 0 < ε) : ∃ t : ℕ → Set (R n), (∀ i, t i ∈ E n ∧ IsOpen (t i)) ∧ A ⊆ ⋃ i, t i ∧ (∑' i, μ (t i)) < O A + ε"
+  },
+  {
+    "id": "support.ch11.helper_split_approx",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L003.definition_11_4_elementary",
+      "P313L023.theorem_11_8",
+      "P314L028.definition_11_9",
+      "support.ch11.helper_box_semiring",
+      "support.ch11.helper_near_cover"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_split_approx",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteSplittingApproximation",
+    "purpose": "Finite Splitting Approximation. Formal statement: theorem helper_split_approx (a : MeasurableSet[(O).caratheodory] A) (b : O A ≠ ∞) {ε : ℝ≥0∞} (p : 0 < ε) : ∃ V ∈ E n, d O A V ≤ ε"
+  },
+  {
+    "id": "support.ch11.helper_finite_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P314L035.definition_11_9_finite",
+      "support.ch11.helper_finite_split",
+      "support.ch11.helper_finite_value",
+      "support.ch11.helper_split_approx"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_finite_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteApproximationCriterion",
+    "purpose": "Finite Approximation Criterion. Formal statement: theorem helper_finite_iff : MF O A ↔ MeasurableSet[(O).caratheodory] A ∧ O A ≠ ∞"
+  },
+  {
+    "id": "support.ch11.helper_cube",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_box"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_cube",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ExhaustingCube",
+    "purpose": "Exhausting Cube. Formal statement: def helper_cube (n i : ℕ) := Box (fun _ : Fin n => Icc (-(i:ℝ)) i)"
+  },
+  {
+    "id": "support.ch11.helper_cube_mem",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "P312L003.definition_11_4_elementary",
+      "support.ch11.helper_cube"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_cube_mem",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CubeElementary",
+    "purpose": "Cube Elementary. Formal statement: theorem helper_cube_mem (i : ℕ) : helper_cube n i ∈ E n"
+  },
+  {
+    "id": "support.ch11.helper_cube_cover",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_box_mem",
+      "support.ch11.helper_cube"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_cube_cover",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CubeExhaustion",
+    "purpose": "Cube Exhaustion. Formal statement: theorem helper_cube_cover (A : Set (R n)) : A = ⋃ i, A ∩ helper_cube n i"
+  },
+  {
+    "id": "support.ch11.helper_measurable_iff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P313L023.theorem_11_8",
+      "P314L038.definition_11_9_measurable",
+      "support.ch11.helper_elementary_split",
+      "support.ch11.helper_finite_split",
+      "support.ch11.helper_finite_iff",
+      "support.ch11.helper_cube",
+      "support.ch11.helper_cube_mem",
+      "support.ch11.helper_cube_cover"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_measurable_iff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurabilityViaSplitting",
+    "purpose": "Measurability Via Splitting. Formal statement: theorem helper_measurable_iff : Meas O A ↔ MeasurableSet[(O).caratheodory] A"
   }
 ]
