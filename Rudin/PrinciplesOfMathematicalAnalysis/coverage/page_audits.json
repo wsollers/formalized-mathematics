@@ -10268,5 +10268,70 @@
       "P287L051",
       "P287L053"
     ]
+  },
+  "288": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "2239bc5ed17fa8499ee8fc2bd37c479ba93f18369d9cbfeb7a0b957eff45ab2c",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P288L013.theorem_10_39_later",
+      "P288L023.theorem_10_39_split",
+      "P288L029.theorem_10_39_primitives",
+      "P288L033.theorem_10_39_beta"
+    ],
+    "excluded_ids": [
+      "P288L001",
+      "P288L003",
+      "P288L005",
+      "P288L009",
+      "P288L011",
+      "P288L015",
+      "P288L017",
+      "P288L022",
+      "P288L028",
+      "P288L031",
+      "P288L036",
+      "P288L041"
+    ]
+  },
+  "289": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "1e11625895529a88c95839c91c391f66344c5e63abe61b4b0418f77907505d5a",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P289L003.theorem_10_40",
+      "P289L009.theorem_10_40_convex",
+      "P289L016.theorem_10_40_pullback",
+      "P289L018.theorem_10_40_inverse",
+      "P289L037.remark_10_41",
+      "P289L037.remark_10_41_vertices",
+      "P289L037.remark_10_41_partial",
+      "P289L037.remark_10_41_image",
+      "P289L037.remark_10_41_cover",
+      "P289L037.remark_10_41_overlap",
+      "P289L037.remark_10_41_scale",
+      "P289L037.remark_10_41_range",
+      "P289L037.remark_10_41_piece",
+      "P289L037.remark_10_41_map",
+      "P289L037.remark_10_41_partition",
+      "P289L037.remark_10_41_null"
+    ],
+    "excluded_ids": [
+      "P289L001",
+      "P289L003",
+      "P289L007",
+      "P289L009",
+      "P289L013",
+      "P289L016",
+      "P289L021",
+      "P289L023",
+      "P289L025",
+      "P289L037",
+      "P289L040",
+      "P289L044",
+      "P289L046"
+    ]
   }
 }

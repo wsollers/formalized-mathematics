@@ -8517,5 +8517,411 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VerticalProductRule",
     "purpose": "Vertical Product Rule. Formal statement: theorem helper_vertical_identity (o : IsOpen E) (v : Convex ℝ E) (c : ContDiffOn ℝ 1 f E) (h : ∀ x ∈ E, ∀ j > p, fderiv ℝ f x (vec j) = 0) (b : ContDiffOn ℝ 1 g E) (m : MapsTo g E E) (r : ∀ x ∈ E, ∀ i < p, g x i = x i) (s : ∀ x ∈ E, ∀ j ≥ p, fderiv ℝ g x (vec j) = 0) {x} (hx : x ∈ E) {j} (hj : j ≥ p) {t} (ht : t ∈ I) : HasDerivAt (fun u => (vec j : R n) p * (u * f (seg g x u))) (fderiv ℝ (fun y => H p g f y t) x (vec j)) t"
+  },
+  {
+    "id": "support.ch10.helper_minor",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_minor",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Directions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionMinor",
+    "purpose": "Direction Minor. Formal statement: def helper_minor (I : Fin k → Fin n) (W : Fin k → R n)"
+  },
+  {
+    "id": "support.ch10.helper_value",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_minor"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_value",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Directions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormEvaluation",
+    "purpose": "Form Evaluation. Formal statement: def helper_value (A : (Fin k → Fin n) → (R n) → ℝ) (x : R n) (W : Fin k → R n)"
+  },
+  {
+    "id": "support.ch10.helper_value_zero",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L032.definition_10_11_matrix",
+      "P265L003.definition_10_13",
+      "P265L004.definition_10_13_zero",
+      "support.ch10.helper_density",
+      "support.ch10.helper_density_detect",
+      "support.ch10.helper_minor",
+      "support.ch10.helper_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_value_zero",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Directions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ZeroFormEvaluation",
+    "purpose": "Zero Form Evaluation. Formal statement: theorem helper_value_zero (o : IsOpen E) (a : ∀ I, ContinuousOn (A I) E) (h : definition_10_13 E A 0) {x : R n} (hx : x ∈ E) (W : Fin k → R n) : valf A x W = 0"
+  },
+  {
+    "id": "support.ch10.helper_value_eq",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L003.definition_10_10_compact",
+      "P263L032.definition_10_11_matrix",
+      "P265L003.definition_10_13",
+      "support.ch10.helper_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_value_eq",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Directions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EvaluationDeterminesForm",
+    "purpose": "Evaluation Determines Form. Formal statement: theorem helper_value_eq {B : (Fin k → Fin n) → (R n) → ℝ} (h : ∀ x ∈ E, ∀ W, valf A x W = valf B x W) : definition_10_13 E A B"
+  },
+  {
+    "id": "support.ch10.helper_minor_first",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_minor"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_minor_first",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Directions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateRowExpansion",
+    "purpose": "Coordinate Row Expansion. Formal statement: theorem helper_minor_first (i : Fin n) (I : Fin k → Fin n) (W : Fin (k+1) → R n) : M (Fin.cons i I) W = ∑ j, (-1:ℝ)^j.val * W j i * M I (W ∘ j.succAbove)"
+  },
+  {
+    "id": "support.ch10.helper_minor_column",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_minor"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_minor_column",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Directions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionColumnExpansion",
+    "purpose": "Direction Column Expansion. Formal statement: theorem helper_minor_column (I : Fin (k+1) → Fin n) (w : R n) (W : Fin k → R n) : M I (Fin.cons w W) = ∑ i, (-1:ℝ)^i.val * w (I i) * M (I ∘ i.succAbove) W"
+  },
+  {
+    "id": "support.ch10.helper_minor_replace",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_minor",
+      "support.ch10.helper_minor_column"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_minor_replace",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Directions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionReinsertion",
+    "purpose": "Direction Reinsertion. Formal statement: theorem helper_minor_replace (I : Fin (k+1) → Fin n) (W : Fin (k+1) → R n) (j : Fin (k+1)) : (-1:ℝ)^j.val * M I (Fin.cons (W j) (W ∘ j.succAbove)) = M I W"
+  },
+  {
+    "id": "support.ch10.helper_value_d",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L037.definition_10_18",
+      "support.ch10.helper_minor",
+      "support.ch10.helper_value",
+      "support.ch10.helper_minor_first"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_value_d",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Directions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExteriorDerivativeEvaluation",
+    "purpose": "Exterior Derivative Evaluation. Formal statement: theorem helper_value_d (x : R n) (W : Fin (k+1) → R n) : valf (d A) x W = ∑ j, (-1:ℝ)^j.val * ∑ I, fderiv ℝ (A I) x (W j) * M I (W ∘ j.succAbove)"
+  },
+  {
+    "id": "support.ch10.helper_closed_value",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L029.definition_10_18_continuous",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_minor",
+      "support.ch10.helper_value_zero",
+      "support.ch10.helper_value_d"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_closed_value",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Directions.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedRadialIdentity",
+    "purpose": "Closed Radial Identity. Formal statement: theorem helper_closed_value {B : (Fin (k+1) → Fin n) → (R n) → ℝ} (h : definition_10_34_closed E B) {x : R n} (hx : x ∈ E) (r : R n) (W : Fin (k+1) → R n) : (∑ j, (-1:ℝ)^j.val * ∑ I, fderiv ℝ (B I) x (W j) * M I (Fin.cons r (W ∘ j.succAbove))) = ∑ I, fderiv ℝ (B I) x r * M I W"
+  },
+  {
+    "id": "support.ch10.helper_ray",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_ray",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialAverage.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialPath",
+    "purpose": "Radial Path. Formal statement: def helper_ray (a x : R n) (t : ℝ) := a + t • (x - a)"
+  },
+  {
+    "id": "support.ch10.helper_average",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_ray"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_average",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialAverage.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WeightedRadialAverage",
+    "purpose": "Weighted Radial Average. Formal statement: def helper_average (k : ℕ) (a : R n) (f : (R n) → ℝ) (x : R n)"
+  },
+  {
+    "id": "support.ch10.helper_average_diff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_integral_c1",
+      "support.ch10.helper_segment_maps",
+      "support.ch10.helper_ray",
+      "support.ch10.helper_average"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_average_diff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialAverage.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialAverageDerivative",
+    "purpose": "Radial Average Derivative. Formal statement: theorem helper_average_diff (k : ℕ) (o : IsOpen E) (v : Convex ℝ E) (m : a ∈ E) (c : ContDiffOn ℝ 1 f E) : ContDiffOn ℝ 1 (avg k a f) E ∧ ∀ x ∈ E, ∀ w : R n, fderiv ℝ (avg k a f) x w = ∫ t in U, t^(k+1) * fderiv ℝ f (ray a x t) w"
+  },
+  {
+    "id": "support.ch10.helper_average_cont",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_segment_maps",
+      "support.ch10.helper_ray"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_average_cont",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialAverage.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialDerivativeContinuous",
+    "purpose": "Radial Derivative Continuous. Formal statement: theorem helper_average_cont (k : ℕ) (o : IsOpen E) (v : Convex ℝ E) (m : a ∈ E) (c : ContDiffOn ℝ 1 f E) {x : R n} (hx : x ∈ E) (w : R n) : ContinuousOn (fun t => t^(k+1) * fderiv ℝ f (ray a x t) w) U"
+  },
+  {
+    "id": "support.ch10.helper_average_identity",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_segment_maps",
+      "support.ch10.helper_segment_deriv",
+      "support.ch10.helper_ray",
+      "support.ch10.helper_average",
+      "support.ch10.helper_average_diff",
+      "support.ch10.helper_average_cont"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_average_identity",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialAverage.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialFundamentalIdentity",
+    "purpose": "Radial Fundamental Identity. Formal statement: theorem helper_average_identity (k : ℕ) (o : IsOpen E) (v : Convex ℝ E) (m : a ∈ E) (c : ContDiffOn ℝ 1 f E) {x : R n} (hx : x ∈ E) : ((k:ℝ)+1) * avg k a f x + fderiv ℝ (avg k a f) x (x-a) = f x"
+  },
+  {
+    "id": "support.ch10.helper_average_closed",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L037.definition_10_18",
+      "P269L029.definition_10_18_continuous",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_segment_maps",
+      "support.ch10.helper_minor",
+      "support.ch10.helper_value",
+      "support.ch10.helper_value_zero",
+      "support.ch10.helper_value_eq",
+      "support.ch10.helper_ray",
+      "support.ch10.helper_average",
+      "support.ch10.helper_average_diff",
+      "support.ch10.helper_average_cont"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_average_closed",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialAverage.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AveragingPreservesClosedness",
+    "purpose": "Averaging Preserves Closedness. Formal statement: theorem helper_average_closed (v : Convex ℝ E) (m : a ∈ E) (c : definition_10_34_closed E B) : definition_10_34_closed E (fun I => avg k a (B I))"
+  },
+  {
+    "id": "support.ch10.helper_interior_product",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_interior_product",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Contraction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialContraction",
+    "purpose": "Radial Contraction. Formal statement: def helper_interior_product (a : R n) (B : (Fin (k+1) → Fin n) → (R n) → ℝ) (J : Fin k → Fin n) (x : R n)"
+  },
+  {
+    "id": "support.ch10.helper_contraction_smooth",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_interior_product"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_contraction_smooth",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Contraction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothContraction",
+    "purpose": "Smooth Contraction. Formal statement: theorem helper_contraction_smooth (a : R n) (o : IsOpen E) (c : ∀ I, ContDiffOn ℝ 1 (B I) E) (J) : ContDiffOn ℝ 1 (ι a B J) E"
+  },
+  {
+    "id": "support.ch10.helper_contraction_eval",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_value",
+      "support.ch10.helper_minor_column",
+      "support.ch10.helper_interior_product"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_contraction_eval",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Contraction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EvaluateContraction",
+    "purpose": "Evaluate Contraction. Formal statement: theorem helper_contraction_eval (a x : R n) (W : Fin k → R n) : valf (ι a B) x W = valf B x (Fin.cons (x-a) W)"
+  },
+  {
+    "id": "support.ch10.helper_minor_linear",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_minor"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_minor_linear",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Contraction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FirstColumnFunctional",
+    "purpose": "First Column Functional. Formal statement: def helper_minor_linear (I : Fin (k+1) → Fin n) (W : Fin k → R n) : (R n) →L[ℝ] ℝ"
+  },
+  {
+    "id": "support.ch10.helper_minor_linear_apply",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_minor",
+      "support.ch10.helper_minor_column",
+      "support.ch10.helper_minor_linear"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_minor_linear_apply",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Contraction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FirstColumnLinear",
+    "purpose": "First Column Linear. Formal statement: theorem helper_minor_linear_apply (I : Fin (k+1) → Fin n) (W : Fin k → R n) (w : R n) : helper_minor_linear I W w = M I (Fin.cons w W)"
+  },
+  {
+    "id": "support.ch10.helper_contraction_derivative",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_minor",
+      "support.ch10.helper_interior_product",
+      "support.ch10.helper_contraction_smooth",
+      "support.ch10.helper_contraction_eval",
+      "support.ch10.helper_minor_linear",
+      "support.ch10.helper_minor_linear_apply"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_contraction_derivative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Contraction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DifferentiateContraction",
+    "purpose": "Differentiate Contraction. Formal statement: theorem helper_contraction_derivative (a : R n) (o : IsOpen E) (c : ∀ I, ContDiffOn ℝ 1 (B I) E) {x : R n} (hx : x ∈ E) (W : Fin k → R n) (w : R n) : (∑ I, fderiv ℝ (ι a B I) x w * M I W) = (∑ I, fderiv ℝ (B I) x w * M I (Fin.cons (x-a) W)) + ∑ I, B I x * M I (Fin.cons w W)"
+  },
+  {
+    "id": "support.ch10.helper_contraction_formula",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L037.definition_10_18",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_minor",
+      "support.ch10.helper_value",
+      "support.ch10.helper_minor_replace",
+      "support.ch10.helper_value_d",
+      "support.ch10.helper_closed_value",
+      "support.ch10.helper_interior_product",
+      "support.ch10.helper_contraction_derivative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_contraction_formula",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Poincare.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialContractionFormula",
+    "purpose": "Radial Contraction Formula. Formal statement: theorem helper_contraction_formula (a : R n) (h : definition_10_34_closed E B) {x : R n} (hx : x ∈ E) (W : Fin (k+1) → R n) : valf (d (ι a B)) x W = ∑ I, (((k:ℝ)+1)*B I x + fderiv ℝ (B I) x (x-a)) * M I W"
+  },
+  {
+    "id": "support.ch10.helper_pullback_regular",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L029.definition_10_18_df",
+      "P271L026.definition_10_21"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pullback_regular",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ExactTransport.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothFormPullback",
+    "purpose": "Smooth Form Pullback. Formal statement: theorem helper_pullback_regular (o : IsOpen E) (u : IsOpen U) (t : MapsTo T E U) (c : ContDiffOn ℝ 2 T E) (a : ∀ I, ContDiffOn ℝ 1 (A I) U) (L) : ContDiffOn ℝ 1 (pb T A L) E"
+  },
+  {
+    "id": "support.ch10.helper_pullback_eq",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L003.definition_10_10_compact",
+      "P265L003.definition_10_13",
+      "P271L026.definition_10_21",
+      "P274L036.theorem_10_25"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pullback_eq",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ExactTransport.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackRespectsEquality",
+    "purpose": "Pullback Respects Equality. Formal statement: theorem helper_pullback_eq {B : (Fin k → Fin n) → (R n) → ℝ} (o : IsOpen E) (t : MapsTo T E U) (c : ContDiffOn ℝ 2 T E) (e : eqf U A B) : eqf E (pb T A) (pb T B)"
+  },
+  {
+    "id": "support.ch10.helper_prefix_injective",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_vertices",
+      "P289L037.remark_10_41_partial"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_prefix_injective",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Staircase.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StaircaseInjective",
+    "purpose": "Staircase Injective. Formal statement: theorem helper_prefix_injective (σ : Equiv.Perm (Fin k)) : Injective (S (P σ))"
+  },
+  {
+    "id": "support.ch10.helper_distinct_ae",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_distinct_ae",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Staircase.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DistinctCoordinatesAlmostEverywhere",
+    "purpose": "Distinct Coordinates Almost Everywhere. Formal statement: theorem helper_distinct_ae (k : ℕ) : ∀ᵐ x : R k ∂volume, Injective x"
+  },
+  {
+    "id": "support.ch10.helper_scale_injective",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P289L037.remark_10_41_scale"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_scale_injective",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NondegenerateScaling",
+    "purpose": "Nondegenerate Scaling. Formal statement: theorem helper_scale_injective (l : ∀ i, a i < b i) : Injective (T a b)"
+  },
+  {
+    "id": "support.ch10.helper_orientation",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_orientation",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineOrientation",
+    "purpose": "Affine Orientation. Formal statement: def helper_orientation (p : Fin (k+1) → R k) : ℤˣ"
+  },
+  {
+    "id": "support.ch10.helper_signed_substitution",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_closed",
+      "P263L026.definition_10_11_integral",
+      "P275L032.definition_10_26_simplex",
+      "P275L044.definition_10_26_linear",
+      "support.ch10.helper_top_jacobian",
+      "support.ch10.helper_orientation"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_signed_substitution",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SignedSimplexSubstitution",
+    "purpose": "Signed Simplex Substitution. Formal statement: theorem helper_signed_substitution {p : Fin (k+1) → R k} (h : Injective (S p)) (A : (Fin k → Fin k) → (R k) → ℝ) : F A (S p '' Q k) id = ((helper_orientation p : ℤ) : ℝ) * F A (Q k) (S p)"
   }
 ]

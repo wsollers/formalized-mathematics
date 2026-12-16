@@ -58193,11 +58193,23 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Every closed positive-degree C1 form on a convex open set has a C1 primitive.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P284L020.definition_10_34",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_value_eq",
+      "support.ch10.helper_average",
+      "support.ch10.helper_average_identity",
+      "support.ch10.helper_average_closed",
+      "support.ch10.helper_interior_product",
+      "support.ch10.helper_contraction_smooth",
+      "support.ch10.helper_contraction_formula"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_39",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PoincareLemma",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Poincare.lean",
+    "formal_statement": "theorem theorem_10_39 (v : Convex ℝ E) (h : definition_10_34_closed E B) : definition_10_34 E B"
   },
   {
     "id": "P287L048.theorem_10_39_filtration",
@@ -58214,11 +58226,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Standard coefficients are supported on indices from the first p coordinates.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P266L034.definition_10_14_standard"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_39_filtration",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.InitialCoordinateForms",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Directions.lean",
+    "formal_statement": "def theorem_10_39_filtration (E : Set (R n)) (p : ℕ) (A : (Fin k → Fin n) → (R n) → ℝ)"
   },
   {
     "id": "P287L019.theorem_10_38_factor",
@@ -58243,5 +58258,542 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProjectedCoefficient",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
     "formal_statement": "theorem theorem_10_38_factor (o : IsOpen E) (v : Convex ℝ E) (c : ContDiffOn ℝ 1 f E) (h : ∀ x ∈ E, ∀ j > p, fderiv ℝ f x (vec j) = 0) : ∃ φ : (R (p.val+1)) → ℝ, ∀ x ∈ E, f x = φ (fun i => x (Fin.castLE p.isLt i))"
+  },
+  {
+    "id": "P288L013.theorem_10_39_later",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 288,
+      "printed_page": "279",
+      "line_start": 13,
+      "line_end": 22
+    },
+    "original_identifier": "theorem 10 39 later",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Closed standard forms supported through p have coefficients independent of later coordinates.",
+    "status": "verified",
+    "dependencies": [
+      "P267L003.theorem_10_15",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_value",
+      "support.ch10.helper_value_eq",
+      "support.ch10.helper_minor_column",
+      "support.ch10.helper_closed_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_39_later",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnusedCoordinateDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Filtration.lean",
+    "formal_statement": "theorem theorem_10_39_later (h : definition_10_34_closed E B) (s : ∀ I, ¬StrictMono I → B I = 0) (u : ∀ I, (∃ x ∈ E, B I x ≠ 0) → ∀ i, I i ≤ p) (I : Fin (k+1) → Fin n) (x : R n) (hx : x ∈ E) (j : Fin n) (hj : j > p) : fderiv ℝ (B I) x (vec j) = 0"
+  },
+  {
+    "id": "P288L023.theorem_10_39_split",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 288,
+      "printed_page": "279",
+      "line_start": 23,
+      "line_end": 29
+    },
+    "original_identifier": "theorem 10 39 split",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Each nonzero standard term either uses only lower coordinates or ends in p.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_39_split",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SplitHighestIndex",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Filtration.lean",
+    "formal_statement": "theorem theorem_10_39_split (s : ∀ I, ¬StrictMono I → B I = 0) (u : ∀ I, (∃ x ∈ E, B I x ≠ 0) → ∀ i, I i ≤ p) (I : Fin (k+1) → Fin n) {x : R n} (hx : x ∈ E) (b : B I x ≠ 0) : (∀ i, I i < p) ∨ (I (Fin.last k) = p ∧ ∀ i : Fin k, I i.castSucc < p)"
+  },
+  {
+    "id": "P288L029.theorem_10_39_primitives",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 288,
+      "printed_page": "279",
+      "line_start": 29,
+      "line_end": 32
+    },
+    "original_identifier": "theorem 10 39 primitives",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrate the coefficients with respect to p while preserving vanishing later partial derivatives.",
+    "status": "verified",
+    "dependencies": [
+      "P284L023.definition_10_34_closed",
+      "P287L003.theorem_10_38",
+      "P288L013.theorem_10_39_later"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_39_primitives",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.HighestIndexPrimitives",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Filtration.lean",
+    "formal_statement": "theorem theorem_10_39_primitives (v : Convex ℝ E) (h : definition_10_34_closed E B) (s : ∀ I, ¬StrictMono I → B I = 0) (u : ∀ I, (∃ x ∈ E, B I x ≠ 0) → ∀ i, I i ≤ p) : ∃ G : (Fin (k+1) → Fin n) → (R n) → ℝ, ∀ I, ContDiffOn ℝ 1 (G I) E ∧ ∀ x ∈ E, fderiv ℝ (G I) x (vec p) = B I x ∧ ∀ j > p, fderiv ℝ (G I) x (vec j) = 0"
+  },
+  {
+    "id": "P288L033.theorem_10_39_beta",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 288,
+      "printed_page": "279",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "original_identifier": "theorem 10 39 beta",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Select the primitives indexed by the tuples ending in p to define the auxiliary lower-degree form.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_39_beta",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LowerDegreeAuxiliary",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Filtration.lean",
+    "formal_statement": "def theorem_10_39_beta (p : Fin n) (G : (Fin (k+1) → Fin n) → (R n) → ℝ) (I : Fin k → Fin n)"
+  },
+  {
+    "id": "P289L003.theorem_10_40",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 3,
+      "line_end": 7
+    },
+    "original_identifier": "theorem 10 40",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Transport the property that every closed form of a fixed degree is exact by a smooth equivalence.",
+    "status": "verified",
+    "dependencies": [
+      "P271L026.definition_10_21",
+      "P272L014.theorem_10_22_c",
+      "P284L020.definition_10_34",
+      "P284L023.definition_10_34_closed",
+      "P289L016.theorem_10_40_pullback",
+      "P289L018.theorem_10_40_inverse",
+      "support.ch10.helper_pullback_regular",
+      "support.ch10.helper_pullback_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_40",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactnessUnderEquivalence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ExactTransport.lean",
+    "formal_statement": "theorem theorem_10_40 {B : (Fin (k+1) → Fin n) → (R n) → ℝ} (o : IsOpen E) (t : MapsTo T E U) (s : MapsTo S U E) (c : ContDiffOn ℝ 2 T E) (b : ContDiffOn ℝ 2 S U) (r : RightInvOn S T U) (e : ∀ A : (Fin (k+1) → Fin n) → (R n) → ℝ, definition_10_34_closed E A → definition_10_34 E A) (a : definition_10_34_closed U B) : definition_10_34 U B"
+  },
+  {
+    "id": "P289L009.theorem_10_40_convex",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 9,
+      "line_end": 14
+    },
+    "original_identifier": "theorem 10 40 convex",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every closed form of positive degree on a domain smoothly equivalent to an open convex set is exact.",
+    "status": "verified",
+    "dependencies": [
+      "P284L020.definition_10_34",
+      "P284L023.definition_10_34_closed",
+      "P287L041.theorem_10_39",
+      "P289L003.theorem_10_40"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_40_convex",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConvexEquivalentDomain",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ExactTransport.lean",
+    "formal_statement": "theorem theorem_10_40_convex {B : (Fin (k+1) → Fin n) → (R n) → ℝ} (o : IsOpen E) (v : Convex ℝ E) (t : MapsTo T E U) (s : MapsTo S U E) (c : ContDiffOn ℝ 2 T E) (b : ContDiffOn ℝ 2 S U) (r : RightInvOn S T U) (a : definition_10_34_closed U B) : definition_10_34 U B"
+  },
+  {
+    "id": "P289L016.theorem_10_40_pullback",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 16,
+      "line_end": 17
+    },
+    "original_identifier": "theorem 10 40 pullback",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pulling back a closed form along a C2 map preserves closedness.",
+    "status": "verified",
+    "dependencies": [
+      "P271L026.definition_10_21",
+      "P272L014.theorem_10_22_c",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_pullback_regular",
+      "support.ch10.helper_pullback_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_40_pullback",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackClosed",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ExactTransport.lean",
+    "formal_statement": "theorem theorem_10_40_pullback (o : IsOpen E) (t : MapsTo T E U) (c : ContDiffOn ℝ 2 T E) (a : definition_10_34_closed U A) : definition_10_34_closed E (pb T A)"
+  },
+  {
+    "id": "P289L018.theorem_10_40_inverse",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 18,
+      "line_end": 23
+    },
+    "original_identifier": "theorem 10 40 inverse",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pulling back twice along inverse maps restores the form.",
+    "status": "verified",
+    "dependencies": [
+      "P263L003.definition_10_10_compact",
+      "P263L032.definition_10_11_jacobian",
+      "P265L003.definition_10_13",
+      "P271L026.definition_10_21",
+      "P274L036.theorem_10_25"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_40_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.InversePullbackIdentity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ExactTransport.lean",
+    "formal_statement": "theorem theorem_10_40_inverse (o : IsOpen E) (u : IsOpen U) (s : MapsTo S U E) (c : ContDiffOn ℝ 2 T E) (b : ContDiffOn ℝ 2 S U) (r : RightInvOn S T U) : eqf U A (pb S (pb T A))"
+  },
+  {
+    "id": "P289L037.remark_10_41",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every cell integrates continuous top forms like a finite oriented affine chain.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_compact",
+      "P263L026.definition_10_11_integral",
+      "P263L032.definition_10_11_jacobian",
+      "P275L032.definition_10_26_simplex",
+      "P277L032.definition_10_28_integral",
+      "P289L037.remark_10_41_piece",
+      "P289L037.remark_10_41_map",
+      "P289L037.remark_10_41_partition",
+      "P289L037.remark_10_41_null",
+      "support.ch10.helper_form_integrable",
+      "support.ch10.helper_prefix_injective",
+      "support.ch10.helper_scale_injective",
+      "support.ch10.helper_orientation",
+      "support.ch10.helper_signed_substitution"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellAsChain",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
+    "formal_statement": "theorem remark_10_41 (l : a ≤ b) : ∃ C : List (ℤˣ × (Fin (k+1) → R k)), ∀ A : (Fin k → Fin k) → (R k) → ℝ, (∀ I, ContinuousOn (A I) (Icc a b)) → F A (Icc a b) id = definition_10_28_integral C A"
+  },
+  {
+    "id": "P289L037.remark_10_41_vertices",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 vertices",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Use successive nested coordinate subsets as vertices.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_vertices",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StaircaseVertices",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Staircase.lean",
+    "formal_statement": "def remark_10_41_vertices (σ : Equiv.Perm (Fin k)) : Fin (k+1) → R k"
+  },
+  {
+    "id": "P289L037.remark_10_41_partial",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 partial",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ordered coordinates on each simplex are cumulative sums.",
+    "status": "verified",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_vertices"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_partial",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StaircasePartialSums",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Staircase.lean",
+    "formal_statement": "theorem remark_10_41_partial (σ : Equiv.Perm (Fin k)) (x : R k) (i : Fin k) : S (P σ) x (σ i) = ∑ j ∈ Finset.Iic i, x j"
+  },
+  {
+    "id": "P289L037.remark_10_41_image",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 image",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The image is exactly the part of the cube with the specified coordinate ordering.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_vertices",
+      "P289L037.remark_10_41_partial"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_image",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StaircaseImage",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Staircase.lean",
+    "formal_statement": "theorem remark_10_41_image (σ : Equiv.Perm (Fin k)) : S (P σ) '' Q k = {x : R k | x ∈ Icc 0 1 ∧ Monotone (x ∘ σ)}"
+  },
+  {
+    "id": "P289L037.remark_10_41_cover",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 cover",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "All such simplices cover the cube.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_vertices",
+      "P289L037.remark_10_41_image"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_cover",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnitCubeTriangulation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Staircase.lean",
+    "formal_statement": "theorem remark_10_41_cover (k : ℕ) : (⋃ σ : Equiv.Perm (Fin k), S (P σ) '' Q k) = Icc 0 1"
+  },
+  {
+    "id": "P289L037.remark_10_41_overlap",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 overlap",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Distinct orderings overlap only on a null set.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_vertices",
+      "P289L037.remark_10_41_image",
+      "support.ch10.helper_distinct_ae"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_overlap",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NullStaircaseOverlap",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Staircase.lean",
+    "formal_statement": "theorem remark_10_41_overlap {σ τ : Equiv.Perm (Fin k)} (e : σ ≠ τ) : AEDisjoint volume (S (P σ) '' Q k) (S (P τ) '' Q k)"
+  },
+  {
+    "id": "P289L037.remark_10_41_scale",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 scale",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Map the cube onto the cell by diagonal scaling and translation.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_scale",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellScaling",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
+    "formal_statement": "def remark_10_41_scale (a b x : R k) := a + x * (b-a)"
+  },
+  {
+    "id": "P289L037.remark_10_41_range",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 range",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The range is the entire closed cell, including degenerate cases.",
+    "status": "verified",
+    "dependencies": [
+      "P289L037.remark_10_41_scale"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_range",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellScalingRange",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
+    "formal_statement": "theorem remark_10_41_range (l : a ≤ b) : T a b '' Icc 0 1 = Icc a b"
+  },
+  {
+    "id": "P289L037.remark_10_41_piece",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 piece",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Apply the affine scaling to each vertex.",
+    "status": "verified",
+    "dependencies": [
+      "P289L037.remark_10_41_vertices",
+      "P289L037.remark_10_41_scale"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_piece",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellSimplexVertices",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
+    "formal_statement": "def remark_10_41_piece (a b : R k) (σ : Equiv.Perm (Fin k)) := T a b ∘ P σ"
+  },
+  {
+    "id": "P289L037.remark_10_41_map",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 map",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Vertex scaling gives composition with the cell parametrization.",
+    "status": "verified",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_vertices",
+      "P289L037.remark_10_41_scale",
+      "P289L037.remark_10_41_piece"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_map",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ScaledSimplexMap",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
+    "formal_statement": "theorem remark_10_41_map (a b : R k) (σ : Equiv.Perm (Fin k)) : S (R₀ a b σ) = T a b ∘ S (P σ)"
+  },
+  {
+    "id": "P289L037.remark_10_41_partition",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 partition",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The scaled simplices cover the cell.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_cover",
+      "P289L037.remark_10_41_range",
+      "P289L037.remark_10_41_piece",
+      "P289L037.remark_10_41_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_partition",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellTriangulation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
+    "formal_statement": "theorem remark_10_41_partition (l : a ≤ b) : (⋃ σ : Equiv.Perm (Fin k), S (R₀ a b σ) '' Q k) = Icc a b"
+  },
+  {
+    "id": "P289L037.remark_10_41_null",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 289,
+      "printed_page": "280",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "remark 10 41 null",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "In nondegenerate cells the pieces meet only on a null set.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_overlap",
+      "P289L037.remark_10_41_scale",
+      "P289L037.remark_10_41_piece",
+      "P289L037.remark_10_41_map",
+      "support.ch10.helper_scale_injective"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remark_10_41_null",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ScaledNullOverlap",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
+    "formal_statement": "theorem remark_10_41_null (l : ∀ i, a i < b i) {σ τ : Equiv.Perm (Fin k)} (e : σ ≠ τ) : AEDisjoint volume (S (R₀ a b σ) '' Q k) (S (R₀ a b τ) '' Q k)"
   }
 ]

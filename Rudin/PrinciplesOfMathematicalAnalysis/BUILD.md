@@ -197,3 +197,5 @@ Closed, Detection and Exact cover 10.34–10.35.
 Angular, Flux, SphereFlux and FluxObstruction cover 10.36–10.37.
 
 Section, Fibers, IntegralC1 and Vertical prove Theorem 10.38.
+
+Directions, RadialAverage, Contraction, Poincare and Filtration cover 10.39. ExactTransport covers 10.40. Staircase and CellChain cover 10.41.
