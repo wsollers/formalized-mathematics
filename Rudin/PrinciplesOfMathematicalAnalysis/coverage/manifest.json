@@ -169053,10 +169053,16 @@
       "source_review": "image-reviewed",
       "summary": "Printed C2 vector potential for a C1 divergence-free field on an open set C2-equivalent to a convex domain. Regularity beyond C1 remains pending.",
       "status": "inventoried",
-      "dependencies": [],
+      "dependencies": [
+        "P290L024.definition_10_42_curl",
+        "P290L028.definition_10_42_div",
+        "P290L045.theorem_10_43_b_c1",
+        "support.ch10.helper_curl_gauge"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_b_converse",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceFreePotential",
-      "lean_file": null
+      "lean_file": null,
+      "formal_statement": "theorem theorem_10_43_b_converse (o : IsOpen E) (v : IsOpen V) (w : Convex \u211d V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn \u211d 2 T V) (b : ContDiffOn \u211d 2 S E) (r : RightInvOn S T E) (l : LeftInvOn S T V) (c : ContDiffOn \u211d 1 F E) (z : EqOn (divg F) 0 E) : \u2203 G, ContDiffOn \u211d 2 G E \u2227 EqOn F (curl G) E"
     },
     {
       "id": "P290L045.theorem_10_43_b_c1",
@@ -243647,21 +243653,50 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SineLimits.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FewSinesMeasurable",
       "purpose": "Few Sines Measurable. Formal statement: theorem helper_few_sines (m : MeasurableSet A) (a : A \u2286 Ioo (-\u03c0) \u03c0) (p : volume A \u2260 0) {\u03b4 : \u211d} (d : 0 < \u03b4) : {j : \u2124 | \u2200 x \u2208 A, \u03b4 \u2264 sin (j*x)}.Finite"
+    },
+    {
+      "id": "support.ch10.helper_curl_sub",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L024.definition_10_42_curl"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_curl_sub",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Regularity.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CurlOfDifference",
+      "purpose": "Curl Of Difference. Formal statement: theorem helper_curl_sub (o : IsOpen E) (h : ContDiffOn \u211d 1 H E) (g : ContDiffOn \u211d 1 G E) : EqOn (curl (H - G)) (curl H - curl G) E"
+    },
+    {
+      "id": "support.ch10.helper_curl_gauge",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L019.definition_10_42_grad",
+        "P290L024.definition_10_42_curl",
+        "P290L035.theorem_10_43_a",
+        "P290L041.theorem_10_43_a_converse",
+        "support.ch10.helper_curl_sub"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_curl_gauge",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Regularity.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VectorPotentialGaugeCriterion",
+      "purpose": "Vector Potential Gauge Criterion. Formal statement: theorem helper_curl_gauge (o : IsOpen E) (v : IsOpen V) (w : Convex \u211d V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn \u211d 2 T V) (b : ContDiffOn \u211d 2 S E) (r : RightInvOn S T E) (g : ContDiffOn \u211d 1 G E) (q : EqOn F (curl G) E) : (\u2203 H, ContDiffOn \u211d 2 H E \u2227 EqOn F (curl H) E) \u2194 \u2203 u, ContDiffOn \u211d 2 u E \u2227 ContDiffOn \u211d 2 (G + grad u) E"
     }
   ],
   "source_issues": [
     {
       "id": "OCR-PROVENANCE",
-      "status": "open",
+      "status": "resolved",
       "reason": "The selected image-only PDF is cataloged, but Librarian has no extracted pages. Legacy OCR is available for all 351 pages, with incorrect placeholder metadata sha256: ocr. Formula symbols, ordering and numbering are unreliable.",
       "resolution_required": "Review every source page against the supplied PDF images; retain OCR only as a fingerprinted locator aid. Complete all page audits before closing this issue.",
-      "reviewed_scope": "PDF1-91 fully image audited; Chapter3 all numbered items, exercise subparts and substantive unnumbered claims inventoried at parent/claim level. Proof completion remains incremental."
+      "reviewed_scope": "All 351 source pages have matching image audits. Legacy OCR is retained only for fingerprinted locators. The catalog metadata limitation remains."
     },
     {
       "id": "FULL-BOOK-INVENTORY",
-      "status": "open",
+      "status": "resolved",
       "reason": "All body OCR paragraphs are registered, but this is not an exhaustive reviewed mathematical inventory. Named results, exercise subparts, proof-only claims, and unnumbered statements after the initial increment require page review.",
-      "resolution_required": "Proceed in book order, split/merge candidates with explicit image-reviewed dispositions, audit all pages and all numbered headings before full-inventory acceptance."
+      "resolution_required": "Proceed in book order, split/merge candidates with explicit image-reviewed dispositions, audit all pages and all numbered headings before full-inventory acceptance.",
+      "reviewed_scope": "All 5,652 candidates have reviewed dispositions. The heading register covers 414 numbered items and 287 exercise numbers across Chapters 1\u201311. This resolves traversal and accounting only. Individual disputes still prevent full inventory acceptance."
     },
     {
       "id": "POWER-DIFFERENCE-EXPONENT-ONE",

@@ -21,11 +21,11 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Verified source declarations | 2,731 |
 | Inventoried disputed source statements | 24 |
 | Total inventoried unverified source entries | 25 (24 disputed, 1 pending) |
-| Direct aliases checked | 3,677 |
-| Verified supporting declarations counted separately | 946 |
+| Direct aliases checked | 3,679 |
+| Verified supporting declarations counted separately | 948 |
 | Chapter 11 verified source / supporting declarations | 199 / 74 |
 | Chapter 11 disputed originals | 4 |
-| Chapter 10 verified source / supporting declarations | 515 / 293 |
+| Chapter 10 verified source / supporting declarations | 515 / 295 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -584,7 +584,7 @@ Exercise 7 uses the total Stieltjes weight of cells with large oscillation for a
 ## Validation
 
 Both build cascades passed through Exercise 18 on PDF 343, including the book and author. All 18 checker regression tests passed.
-The shared compiler audit checked 3,677 declarations and 7,354 constants
+The shared compiler audit checked 3,679 declarations and 7,358 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -594,5 +594,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-Source traversal ends at Exercise 11.18 on printed page 334 and the back matter on PDF 344–351. The remaining proof gap is the C² conclusion in 10.43(b′). The C¹ result does not settle it. See coverage/issues.json for the 24 disputed entries.
+Source traversal ends at Exercise 11.18 on printed page 334 and the back matter on PDF 344–351. The remaining proof gap is the C² conclusion in 10.43(b′). The C¹ result does not settle it. The verified `VectorPotentialGaugeCriterion` reduces the missing step to finding a C² scalar u for which G + ∇u is C², given the constructed C¹ potential G. The 22 open issues in `coverage/issues.json` cover 24 disputed entries. The OCR and traversal tasks have matching page and heading evidence and are resolved.
 The PDF and OCR remain outside Git.

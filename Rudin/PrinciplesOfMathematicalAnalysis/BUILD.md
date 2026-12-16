@@ -241,3 +241,5 @@ DarbouxSteps, Envelopes, Criterion, Pointwise and Fundamental prove the comparis
 Density, Orthonormal, Parseval, Complete, Representatives and Coordinates cover 11.38 through 11.45 and the Hilbert coordinate correspondence.
 
 The final Chapter 11 exercise modules in import order are `Exercises01`, `Spreading`, `StieltjesCriterion`, `Exercises10`, `SeparatedSines`, `Endpoint`, `Moments`, `SineLimits` and `Equality`. The chapter, book and author targets include all nine.
+
+Chapter 10 also imports `Regularity` for the curl difference rule and the equivalent condition for 10.43(b′). Both declarations count as supporting results.

@@ -12356,5 +12356,33 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SineLimits.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FewSinesMeasurable",
     "purpose": "Few Sines Measurable. Formal statement: theorem helper_few_sines (m : MeasurableSet A) (a : A ⊆ Ioo (-π) π) (p : volume A ≠ 0) {δ : ℝ} (d : 0 < δ) : {j : ℤ | ∀ x ∈ A, δ ≤ sin (j*x)}.Finite"
+  },
+  {
+    "id": "support.ch10.helper_curl_sub",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P290L024.definition_10_42_curl"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_curl_sub",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Regularity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CurlOfDifference",
+    "purpose": "Curl Of Difference. Formal statement: theorem helper_curl_sub (o : IsOpen E) (h : ContDiffOn ℝ 1 H E) (g : ContDiffOn ℝ 1 G E) : EqOn (curl (H - G)) (curl H - curl G) E"
+  },
+  {
+    "id": "support.ch10.helper_curl_gauge",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P290L019.definition_10_42_grad",
+      "P290L024.definition_10_42_curl",
+      "P290L035.theorem_10_43_a",
+      "P290L041.theorem_10_43_a_converse",
+      "support.ch10.helper_curl_sub"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_curl_gauge",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Regularity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VectorPotentialGaugeCriterion",
+    "purpose": "Vector Potential Gauge Criterion. Formal statement: theorem helper_curl_gauge (o : IsOpen E) (v : IsOpen V) (w : Convex ℝ V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn ℝ 2 T V) (b : ContDiffOn ℝ 2 S E) (r : RightInvOn S T E) (g : ContDiffOn ℝ 1 G E) (q : EqOn F (curl G) E) : (∃ H, ContDiffOn ℝ 2 H E ∧ EqOn F (curl H) E) ↔ ∃ u, ContDiffOn ℝ 2 u E ∧ ContDiffOn ℝ 2 (G + grad u) E"
   }
 ]

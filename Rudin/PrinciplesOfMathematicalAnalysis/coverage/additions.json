@@ -59116,10 +59116,16 @@
     "source_review": "image-reviewed",
     "summary": "Printed C2 vector potential for a C1 divergence-free field on an open set C2-equivalent to a convex domain. Regularity beyond C1 remains pending.",
     "status": "inventoried",
-    "dependencies": [],
+    "dependencies": [
+      "P290L024.definition_10_42_curl",
+      "P290L028.definition_10_42_div",
+      "P290L045.theorem_10_43_b_c1",
+      "support.ch10.helper_curl_gauge"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_b_converse",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceFreePotential",
-    "lean_file": null
+    "lean_file": null,
+    "formal_statement": "theorem theorem_10_43_b_converse (o : IsOpen E) (v : IsOpen V) (w : Convex ℝ V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn ℝ 2 T V) (b : ContDiffOn ℝ 2 S E) (r : RightInvOn S T E) (l : LeftInvOn S T V) (c : ContDiffOn ℝ 1 F E) (z : EqOn (divg F) 0 E) : ∃ G, ContDiffOn ℝ 2 G E ∧ EqOn F (curl G) E"
   },
   {
     "id": "P290L045.theorem_10_43_b_c1",
