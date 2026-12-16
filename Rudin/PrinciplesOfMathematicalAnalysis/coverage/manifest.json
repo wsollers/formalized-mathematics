@@ -2115,49 +2115,49 @@
       "printed_page": "281",
       "source_text_sha256": "ce7984eb1b40c51853a6ef578f7bb80d42931ab099b41fc05199607ba8bf5e03",
       "line_count": 49,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 291,
       "printed_page": "282",
       "source_text_sha256": "e0721417f611f035f1faef1fc089eeb8e51f0d8c8d7398ca55c2b716b4f338b1",
       "line_count": 46,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 292,
       "printed_page": "283",
       "source_text_sha256": "adf9513d1116741d3203989c7f0b3de10ed966214f9438e2bfd325cb5043f437",
       "line_count": 46,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 293,
       "printed_page": "284",
       "source_text_sha256": "36b46b50e9c46207f3654f585b873d5ad1ac38806566cf3ae4953ee66805b5fb",
       "line_count": 53,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 294,
       "printed_page": "285",
       "source_text_sha256": "ac4d0e02c1183b1638fc773e59fad50cc4240807d4b735314a029a6b2c71b3ae",
       "line_count": 48,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 295,
       "printed_page": "286",
       "source_text_sha256": "832a55e72d6806f0f0bda47542e87820380e89a3d490acee3d4db865c2ea896d",
       "line_count": 48,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 296,
       "printed_page": "287",
       "source_text_sha256": "45ce293d023263e2e80920c9564bf91cdef095042b458ab1cbea187f241c1d5c",
       "line_count": 49,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 297,
@@ -168734,27 +168734,8 @@
       "formal_statement": "def remark_10_41_vertices (\u03c3 : Equiv.Perm (Fin k)) : Fin (k+1) \u2192 R k"
     },
     {
-      "id": "P290L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 290,
-        "printed_page": "281",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P290L003",
-      "kind": "source-candidate",
+      "id": "P290L003.definition_10_42",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -168763,55 +168744,64 @@
         "line_start": 3,
         "line_end": 6
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 42",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A vector field is a continuous map on an open subset of three-space.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_42",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VectorField",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "formal_statement": "def definition_10_42 (E : Set (R 3)) (F : (R 3) \u2192 R 3) := IsOpen E \u2227 ContinuousOn F E"
     },
     {
-      "id": "P290L008",
-      "kind": "source-candidate",
+      "id": "P290L006.definition_10_42_line",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 290,
         "printed_page": "281",
-        "line_start": 8,
-        "line_end": 10
+        "line_start": 6,
+        "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 42 line",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Form the one-form with the vector components as coefficients.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_42_line",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CirculationForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "formal_statement": "def definition_10_42_line (F : (R 3) \u2192 R 3) (I : Fin 1 \u2192 Fin 3) (x : R 3) := F x (I 0)"
     },
     {
-      "id": "P290L012",
-      "kind": "source-candidate",
+      "id": "P290L009.definition_10_42_flux",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 290,
         "printed_page": "281",
-        "line_start": 12,
+        "line_start": 9,
         "line_end": 13
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 42 flux",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Assign the components to cyclic coordinate pairs.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_42_flux",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FluxForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "formal_statement": "def definition_10_42_flux (F : (R 3) \u2192 R 3) (I : Fin 2 \u2192 Fin 3) (x : R 3)"
     },
     {
-      "id": "P290L015",
-      "kind": "source-candidate",
+      "id": "P290L015.definition_10_42_flux_rep",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -168820,454 +168810,521 @@
         "line_start": 15,
         "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 42 flux rep",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Antisymmetrization gives the field representing any continuous two-form.",
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P290L003.definition_10_42",
+        "P290L009.definition_10_42_flux",
+        "support.ch10.helper_axial",
+        "support.ch10.helper_flux_rep"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_42_flux_rep",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TwoFormField",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "formal_statement": "theorem definition_10_42_flux_rep (o : IsOpen E) (h : \u2200 I, ContinuousOn (B I) E) : \u2203 F, definition_10_42 E F \u2227 eqf E B (ff F)"
     },
     {
-      "id": "P290L019",
-      "kind": "source-candidate",
+      "id": "P290L015.definition_10_42_line_rep",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 290,
+        "printed_page": "281",
+        "line_start": 15,
+        "line_end": 17
+      },
+      "original_identifier": "definition 10 42 line rep",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Recover a continuous field representing any continuous one-form.",
+      "status": "verified",
+      "dependencies": [
+        "P290L003.definition_10_42",
+        "P290L006.definition_10_42_line"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_42_line_rep",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OneFormField",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "formal_statement": "theorem definition_10_42_line_rep {A : (Fin 1 \u2192 Fin 3) \u2192 (R 3) \u2192 \u211d} (o : IsOpen E) (h : \u2200 I, ContinuousOn (A I) E) : \u2203 F, definition_10_42 E F \u2227 A = lf F"
+    },
+    {
+      "id": "P290L019.definition_10_42_grad",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 290,
         "printed_page": "281",
         "line_start": 19,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P290L021",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 290,
-        "printed_page": "281",
-        "line_start": 21,
         "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 42 grad",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Assemble the three scalar partial derivatives.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_42_grad",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FieldGradient",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "formal_statement": "def definition_10_42_grad (u : (R 3) \u2192 \u211d) (x : R 3) (i : Fin 3)"
     },
     {
-      "id": "P290L023",
-      "kind": "source-candidate",
+      "id": "P290L019.definition_10_42_grad_field",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 290,
         "printed_page": "281",
-        "line_start": 23,
-        "line_end": 25
+        "line_start": 19,
+        "line_end": 23
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 42 grad field",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A C1 scalar function has continuous gradient.",
+      "status": "verified",
+      "dependencies": [
+        "P290L003.definition_10_42",
+        "P290L019.definition_10_42_grad"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_42_grad_field",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GradientVectorField",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "formal_statement": "theorem definition_10_42_grad_field (o : IsOpen E) (h : ContDiffOn \u211d 1 u E) : definition_10_42 E (grad u)"
     },
     {
-      "id": "P290L027",
-      "kind": "source-candidate",
+      "id": "P290L024.definition_10_42_curl",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 290,
         "printed_page": "281",
-        "line_start": 27,
+        "line_start": 24,
+        "line_end": 27
+      },
+      "original_identifier": "definition 10 42 curl",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define curl by the three cyclic partial differences.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_42_curl",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FieldCurl",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "formal_statement": "def definition_10_42_curl (F : (R 3) \u2192 R 3) (x : R 3) : R 3"
+    },
+    {
+      "id": "P290L028.definition_10_42_div",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 290,
+        "printed_page": "281",
+        "line_start": 28,
         "line_end": 29
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 42 div",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define divergence by the trace of the derivative.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_42_div",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FieldDivergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "formal_statement": "def definition_10_42_div (F : (R 3) \u2192 R 3) (x : R 3)"
     },
     {
-      "id": "P290L031",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 290,
-        "printed_page": "281",
-        "line_start": 31,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P290L035",
-      "kind": "source-candidate",
+      "id": "P290L035.theorem_10_43_a",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 290,
         "printed_page": "281",
         "line_start": 35,
-        "line_end": 36
+        "line_end": 38
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 43 a",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The gradient of a C2 function has zero curl.",
+      "status": "verified",
+      "dependencies": [
+        "P270L020.theorem_10_20_b",
+        "P290L019.definition_10_42_grad",
+        "P290L024.definition_10_42_curl",
+        "P291L004.theorem_10_43_closed",
+        "support.ch10.helper_gradient_smooth"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CurlGradientZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Curl.lean",
+      "formal_statement": "theorem theorem_10_43_a (o : IsOpen E) (h : ContDiffOn \u211d 2 u E) : EqOn (curl (grad u)) 0 E"
     },
     {
-      "id": "P290L038",
-      "kind": "source-candidate",
+      "id": "P290L035.theorem_10_43_b",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 290,
         "printed_page": "281",
-        "line_start": 38,
+        "line_start": 35,
         "line_end": 39
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 43 b",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The curl of a C2 field has zero divergence.",
+      "status": "verified",
+      "dependencies": [
+        "P284L020.definition_10_34",
+        "P284L025.definition_10_34_implication",
+        "P290L006.definition_10_42_line",
+        "P290L009.definition_10_42_flux",
+        "P290L024.definition_10_42_curl",
+        "P290L028.definition_10_42_div",
+        "P291L006.theorem_10_43_field_curl",
+        "P291L007.theorem_10_43_div_form",
+        "support.ch10.helper_field_smooth",
+        "support.ch10.helper_field_flux",
+        "support.ch10.helper_curl_smooth"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceCurlZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Curl.lean",
+      "formal_statement": "theorem theorem_10_43_b (o : IsOpen E) (h : ContDiffOn \u211d 2 G E) : EqOn (divg (curl G)) 0 E"
     },
     {
-      "id": "P290L041",
-      "kind": "source-candidate",
+      "id": "P290L041.theorem_10_43_a_converse",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 290,
         "printed_page": "281",
         "line_start": 41,
-        "line_end": 42
+        "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 43 a converse",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "On an open set C2-equivalent to a convex domain, every C1 curl-free field has a C2 scalar potential.",
+      "status": "verified",
+      "dependencies": [
+        "P284L023.definition_10_34_closed",
+        "P285L006.remarks_10_35_primitive",
+        "P289L009.theorem_10_40_convex",
+        "P290L006.definition_10_42_line",
+        "P290L019.definition_10_42_grad",
+        "P290L024.definition_10_42_curl",
+        "P291L004.theorem_10_43_closed",
+        "support.ch10.helper_field_smooth",
+        "support.ch10.helper_potential_regular"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_a_converse",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CurlFreePotential",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Curl.lean",
+      "formal_statement": "theorem theorem_10_43_a_converse (o : IsOpen E) (v : IsOpen V) (w : Convex \u211d V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn \u211d 2 T V) (b : ContDiffOn \u211d 2 S E) (r : RightInvOn S T E) (c : ContDiffOn \u211d 1 F E) (z : EqOn (curl F) 0 E) : \u2203 u, ContDiffOn \u211d 2 u E \u2227 EqOn F (grad u) E"
     },
     {
-      "id": "P290L044",
-      "kind": "source-candidate",
+      "id": "P290L041.theorem_10_43_b_converse",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 290,
         "printed_page": "281",
-        "line_start": 44,
+        "line_start": 41,
         "line_end": 45
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 10 43 b converse",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Printed C2 vector potential for a C1 divergence-free field on an open set C2-equivalent to a convex domain. Regularity beyond C1 remains pending.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_b_converse",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceFreePotential",
       "lean_file": null
     },
     {
-      "id": "P290L047",
-      "kind": "source-candidate",
+      "id": "P290L045.theorem_10_43_b_c1",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 290,
         "printed_page": "281",
-        "line_start": 47,
-        "line_end": 49
+        "line_start": 45,
+        "line_end": 15,
+        "pdf_page_end": 291
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 43 b c1",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The proof by exactness directly yields a C1 vector potential.",
+      "status": "verified",
+      "dependencies": [
+        "P284L023.definition_10_34_closed",
+        "P289L009.theorem_10_40_convex",
+        "P290L009.definition_10_42_flux",
+        "P290L015.definition_10_42_line_rep",
+        "P290L024.definition_10_42_curl",
+        "P290L028.definition_10_42_div",
+        "P291L006.theorem_10_43_field_curl",
+        "P291L007.theorem_10_43_div_form",
+        "support.ch10.helper_field_flux"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_b_c1",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceFreeC1Potential",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Curl.lean",
+      "formal_statement": "theorem theorem_10_43_b_c1 (o : IsOpen E) (v : IsOpen V) (w : Convex \u211d V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn \u211d 2 T V) (b : ContDiffOn \u211d 2 S E) (r : RightInvOn S T E) (c : ContDiffOn \u211d 1 F E) (z : EqOn (divg F) 0 E) : \u2203 G, ContDiffOn \u211d 1 G E \u2227 EqOn F (curl G) E"
     },
     {
-      "id": "P291L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 291,
-        "printed_page": "282",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P291L003",
-      "kind": "source-candidate",
+      "id": "P291L003.theorem_10_43_gradient",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 291,
         "printed_page": "282",
         "line_start": 3,
-        "line_end": 4
+        "line_end": 3
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 43 gradient",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Equality with a gradient is equivalent to equality of the associated one-form with the differential.",
+      "status": "verified",
+      "dependencies": [
+        "P263L003.definition_10_10_compact",
+        "P265L003.definition_10_13",
+        "P269L029.definition_10_18_df",
+        "P290L006.definition_10_42_line",
+        "P290L019.definition_10_42_grad",
+        "support.ch10.helper_one_coeff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_gradient",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FieldGradientCriterion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Curl.lean",
+      "formal_statement": "theorem theorem_10_43_gradient (o : IsOpen E) (f : ContinuousOn F E) (h : ContDiffOn \u211d 1 u E) : EqOn F (grad u) E \u2194 eqf E (lf F) (definition_10_18_df u)"
     },
     {
-      "id": "P291L006",
-      "kind": "source-candidate",
+      "id": "P291L004.theorem_10_43_closed",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 291,
+        "printed_page": "282",
+        "line_start": 4,
+        "line_end": 4
+      },
+      "original_identifier": "theorem 10 43 closed",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Curl vanishes exactly when the differential of the circulation form is zero.",
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P269L037.definition_10_18",
+        "P290L006.definition_10_42_line",
+        "P290L009.definition_10_42_flux",
+        "P290L024.definition_10_42_curl",
+        "P291L006.theorem_10_43_field_curl"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_closed",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CurlCriterion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Curl.lean",
+      "formal_statement": "theorem theorem_10_43_closed (o : IsOpen E) (c : ContDiffOn \u211d 1 G E) : EqOn (curl G) 0 E \u2194 eqf E (d (lf G)) 0"
+    },
+    {
+      "id": "P291L006.theorem_10_43_curl_form",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 291,
         "printed_page": "282",
         "line_start": 6,
+        "line_end": 6
+      },
+      "original_identifier": "theorem 10 43 curl form",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The differential of the circulation form equals the flux form of the curl.",
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P269L037.definition_10_18",
+        "P290L006.definition_10_42_line",
+        "P290L009.definition_10_42_flux",
+        "P290L024.definition_10_42_curl",
+        "support.ch10.helper_partial_pair",
+        "support.ch10.helper_axial",
+        "support.ch10.helper_flux_rep"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_curl_form",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CurlAsDifferential",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "formal_statement": "theorem theorem_10_43_curl_form (F : (R 3) \u2192 R 3) : eqf E (d (lf F)) (ff (curl F))"
+    },
+    {
+      "id": "P291L006.theorem_10_43_field_curl",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 291,
+        "printed_page": "282",
+        "line_start": 6,
+        "line_end": 6
+      },
+      "original_identifier": "theorem 10 43 field curl",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Equality with a curl is equivalent to equality of the flux form with a differential.",
+      "status": "verified",
+      "dependencies": [
+        "P263L003.definition_10_10_compact",
+        "P265L003.definition_10_13",
+        "P269L037.definition_10_18",
+        "P290L006.definition_10_42_line",
+        "P290L009.definition_10_42_flux",
+        "P290L024.definition_10_42_curl",
+        "P291L006.theorem_10_43_curl_form",
+        "support.ch10.helper_flux_unique",
+        "support.ch10.helper_curl_cont"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_field_curl",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FieldCurlCriterion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Curl.lean",
+      "formal_statement": "theorem theorem_10_43_field_curl (o : IsOpen E) (f : ContinuousOn F E) (c : ContDiffOn \u211d 1 G E) : EqOn F (curl G) E \u2194 eqf E (ff F) (d (lf G))"
+    },
+    {
+      "id": "P291L007.theorem_10_43_div_form",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 291,
+        "printed_page": "282",
+        "line_start": 7,
         "line_end": 7
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 43 div form",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Divergence vanishes exactly when the differential of the flux form vanishes.",
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P269L037.definition_10_18",
+        "P269L029.definition_10_18_continuous",
+        "P290L009.definition_10_42_flux",
+        "P290L028.definition_10_42_div",
+        "support.ch10.helper_minor",
+        "support.ch10.helper_value",
+        "support.ch10.helper_value_zero",
+        "support.ch10.helper_value_eq",
+        "support.ch10.helper_field_flux",
+        "support.ch10.helper_divergence_eval"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_div_form",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceCriterion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Divergence.lean",
+      "formal_statement": "theorem theorem_10_43_div_form (o : IsOpen E) (c : ContDiffOn \u211d 1 F E) : EqOn (divg F) 0 E \u2194 eqf E (d (ff F)) 0"
     },
     {
-      "id": "P291L009",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 291,
-        "printed_page": "282",
-        "line_start": 9,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P291L012",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 291,
-        "printed_page": "282",
-        "line_start": 12,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P291L015",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 291,
-        "printed_page": "282",
-        "line_start": 15,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P291L017",
-      "kind": "source-candidate",
+      "id": "P291L017.definition_10_44",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 291,
         "printed_page": "282",
         "line_start": 17,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P291L020",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 291,
-        "printed_page": "282",
-        "line_start": 20,
-        "line_end": 21
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P291L023",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 291,
-        "printed_page": "282",
-        "line_start": 23,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P291L025",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 291,
-        "printed_page": "282",
-        "line_start": 25,
         "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 44",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Weight the standard volume form by a scalar function.",
+      "status": "verified",
+      "dependencies": [
+        "P265L017.definition_10_13_term"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_44",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VolumeElement",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VolumeElement.lean",
+      "formal_statement": "def definition_10_44 (f : (R k) \u2192 \u211d) := definition_10_13_term id f"
     },
     {
-      "id": "P291L028",
-      "kind": "source-candidate",
+      "id": "P291L028.definition_10_44_jacobian",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 291,
         "printed_page": "282",
         "line_start": 28,
-        "line_end": 30
+        "line_end": 32
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 44 jacobian",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The density on a parametrized surface uses the signed Jacobian.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P265L017.definition_10_13_term",
+        "P291L017.definition_10_44"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_44_jacobian",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VolumeDensity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VolumeElement.lean",
+      "formal_statement": "theorem definition_10_44_jacobian (f : (R k) \u2192 \u211d) : F (definition_10_44 f) D \u03a6 = \u222b u in D, f (\u03a6 u) * (fderiv \u211d \u03a6 u).det"
     },
     {
-      "id": "P291L032",
-      "kind": "source-candidate",
+      "id": "P291L028.definition_10_44_substitution",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 291,
         "printed_page": "282",
-        "line_start": 32,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P291L035",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 291,
-        "printed_page": "282",
-        "line_start": 35,
+        "line_start": 28,
         "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 44 substitution",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positive injective parametrizations give the ordinary integral over the image.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P291L017.definition_10_44",
+        "P291L028.definition_10_44_jacobian"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_44_substitution",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveVolumeIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VolumeElement.lean",
+      "formal_statement": "theorem definition_10_44_substitution (m : MeasurableSet D) (h : InjOn \u03a6 D) (c : \u2200 x \u2208 D, DifferentiableAt \u211d \u03a6 x) (p : \u2200 x \u2208 D, 0 \u2264 (fderiv \u211d \u03a6 x).det) (f : (R k) \u2192 \u211d) : F (definition_10_44 f) D \u03a6 = \u222b x in \u03a6 '' D, f x"
     },
     {
-      "id": "P291L038",
-      "kind": "source-candidate",
+      "id": "P291L038.definition_10_44_volume",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -169276,834 +169333,546 @@
         "line_start": 38,
         "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 44 volume",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrating the unit density gives volume.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P291L017.definition_10_44",
+        "P291L028.definition_10_44_substitution"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_44_volume",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParametricVolume",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VolumeElement.lean",
+      "formal_statement": "theorem definition_10_44_volume (m : MeasurableSet D) (h : InjOn \u03a6 D) (c : \u2200 x \u2208 D, DifferentiableAt \u211d \u03a6 x) (p : \u2200 x \u2208 D, 0 \u2264 (fderiv \u211d \u03a6 x).det) : F (definition_10_44 1) D \u03a6 = volume.real (\u03a6 '' D)"
     },
     {
-      "id": "P291L042",
-      "kind": "source-candidate",
+      "id": "P291L042.theorem_10_45",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 291,
         "printed_page": "282",
         "line_start": 42,
-        "line_end": 44
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P291L046",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 291,
-        "printed_page": "282",
-        "line_start": 46,
         "line_end": 46
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 45",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate a C1 planar form over the positive boundary by integrating the scalar curl over the region.",
+      "status": "verified",
+      "dependencies": [
+        "P279L003.definition_10_30_integral",
+        "P280L012.definition_10_31_union",
+        "P292L003.theorem_10_45_differential",
+        "support.ch10.helper_region",
+        "support.ch10.helper_decomposition",
+        "support.ch10.helper_region_stokes",
+        "support.ch10.helper_green"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_45",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GreenTheorem",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Green.lean",
+      "formal_statement": "theorem theorem_10_45 (o : IsOpen E) (h : helper_decomposition E t) {\u03b1 \u03b2 : (R 2) \u2192 \u211d} (a : ContDiffOn \u211d 1 \u03b1 E) (b : ContDiffOn \u211d 1 \u03b2 E) : Cint (bd t) (helper_green \u03b1 \u03b2) = \u222b x in helper_region t, fderiv \u211d \u03b2 x (vec 0) - fderiv \u211d \u03b1 x (vec 1)"
     },
     {
-      "id": "P292L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 292,
-        "printed_page": "283",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P292L003",
-      "kind": "source-candidate",
+      "id": "P292L003.theorem_10_45_differential",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 292,
         "printed_page": "283",
         "line_start": 3,
-        "line_end": 5
+        "line_end": 11
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 45 differential",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The exterior derivative evaluated on the coordinate pair gives the scalar curl.",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P269L037.definition_10_18",
+        "support.ch10.helper_partial_pair",
+        "support.ch10.helper_green"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_45_differential",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GreenDifferential",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Green.lean",
+      "formal_statement": "theorem theorem_10_45_differential (\u03b1 \u03b2 : (R 2) \u2192 \u211d) (x : R 2) : (\u2211 I, d (helper_green \u03b1 \u03b2) I x * J I id x) = fderiv \u211d \u03b2 x (vec 0) - fderiv \u211d \u03b1 x (vec 1)"
     },
     {
-      "id": "P292L007",
-      "kind": "source-candidate",
+      "id": "P292L012.theorem_10_45_area",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 292,
         "printed_page": "283",
-        "line_start": 7,
-        "line_end": 9
+        "line_start": 12,
+        "line_end": 16
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 45 area",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Half the boundary integral of x dy minus y dx gives area.",
+      "status": "verified",
+      "dependencies": [
+        "P279L003.definition_10_30_integral",
+        "P280L012.definition_10_31_union",
+        "P291L042.theorem_10_45",
+        "support.ch10.helper_region",
+        "support.ch10.helper_decomposition",
+        "support.ch10.helper_green"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_45_area",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SymmetricAreaIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Green.lean",
+      "formal_statement": "theorem theorem_10_45_area (o : IsOpen E) (h : helper_decomposition E t) : (1/2:\u211d) * Cint (bd t) (helper_green (fun x => -x 1) (fun x => x 0)) = volume.real (helper_region t)"
     },
     {
-      "id": "P292L011",
-      "kind": "source-candidate",
+      "id": "P292L017.theorem_10_45_area_x",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 292,
         "printed_page": "283",
-        "line_start": 11,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P292L016",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 292,
-        "printed_page": "283",
-        "line_start": 16,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P292L019",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 292,
-        "printed_page": "283",
-        "line_start": 19,
+        "line_start": 17,
         "line_end": 19
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 45 area x",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The boundary integral of x dy gives area.",
+      "status": "verified",
+      "dependencies": [
+        "P279L003.definition_10_30_integral",
+        "P280L012.definition_10_31_union",
+        "P291L042.theorem_10_45",
+        "support.ch10.helper_region",
+        "support.ch10.helper_decomposition",
+        "support.ch10.helper_green"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_45_area_x",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FirstCoordinateAreaIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Green.lean",
+      "formal_statement": "theorem theorem_10_45_area_x (o : IsOpen E) (h : helper_decomposition E t) : Cint (bd t) (helper_green 0 (fun x => x 0)) = volume.real (helper_region t)"
     },
     {
-      "id": "P292L021",
-      "kind": "source-candidate",
+      "id": "P292L021.definition_10_46",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 292,
         "printed_page": "283",
         "line_start": 21,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P292L024",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 292,
-        "printed_page": "283",
-        "line_start": 24,
-        "line_end": 24
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P292L026",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 292,
-        "printed_page": "283",
-        "line_start": 26,
         "line_end": 28
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The three cyclic minors constitute the oriented normal.",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SurfaceNormal",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "def definition_10_46 (\u03a6 : (R 2) \u2192 R 3) (p : R 2) : R 3"
     },
     {
-      "id": "P292L030",
-      "kind": "source-candidate",
+      "id": "P292L030.definition_10_46_integral",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 292,
         "printed_page": "283",
         "line_start": 30,
-        "line_end": 31
+        "line_end": 34
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 integral",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Weight the integrand by the Euclidean length of the normal.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "support.ch10.helper_length"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_integral",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AreaIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "def definition_10_46_integral (\u03a6 : (R 2) \u2192 R 3) (D : Set (R 2)) (f : (R 3) \u2192 \u211d)"
     },
     {
-      "id": "P292L033",
-      "kind": "source-candidate",
+      "id": "P292L035.definition_10_46_area",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 292,
         "printed_page": "283",
-        "line_start": 33,
+        "line_start": 35,
         "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 area",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate the constant one to define area.",
+      "status": "verified",
+      "dependencies": [
+        "P292L030.definition_10_46_integral"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_area",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SurfaceArea",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "def definition_10_46_area (\u03a6 : (R 2) \u2192 R 3) (D : Set (R 2))"
     },
     {
-      "id": "P292L039",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 292,
-        "printed_page": "283",
-        "line_start": 39,
-        "line_end": 41
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P292L043",
-      "kind": "source-candidate",
+      "id": "P292L043.definition_10_46_tangent",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 292,
         "printed_page": "283",
         "line_start": 43,
-        "line_end": 44
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P292L046",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 292,
-        "printed_page": "283",
-        "line_start": 46,
         "line_end": 46
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 tangent",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Take the two columns of the surface differential.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_tangent",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TangentColumns",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "def definition_10_46_tangent (\u03a6 : (R 2) \u2192 R 3) (p : R 2) (j : Fin 2)"
     },
     {
-      "id": "P293L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L003",
-      "kind": "source-candidate",
+      "id": "P293L003.definition_10_46_linear",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 293,
         "printed_page": "284",
         "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L005",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L007",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 7,
         "line_end": 7
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 linear",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reconstruct the derivative by linearity from the two tangent columns.",
+      "status": "verified",
+      "dependencies": [
+        "P292L043.definition_10_46_tangent"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_linear",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TangentLinearMap",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "theorem definition_10_46_linear (\u03a6 : (R 2) \u2192 R 3) (p u : R 2) : fderiv \u211d \u03a6 p u = u 0 \u2022 tanv \u03a6 p 0 + u 1 \u2022 tanv \u03a6 p 1"
     },
     {
-      "id": "P293L009",
-      "kind": "source-candidate",
+      "id": "P293L009.definition_10_46_rank",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 293,
         "printed_page": "284",
         "line_start": 9,
-        "line_end": 11
+        "line_end": 10
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 rank",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The normal is nonzero precisely for independent tangent columns.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "P292L043.definition_10_46_tangent",
+        "P293L019.definition_10_46_cross"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_rank",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RegularNormal",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "theorem definition_10_46_rank (h : DifferentiableAt \u211d \u03a6 p) : N \u03a6 p \u2260 0 \u2194 LinearIndependent \u211d ![tanv \u03a6 p 0,tanv \u03a6 p 1]"
     },
     {
-      "id": "P293L013",
-      "kind": "source-candidate",
+      "id": "P293L011.definition_10_46_plane",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 293,
         "printed_page": "284",
-        "line_start": 13,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L015",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 15,
+        "line_start": 11,
         "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 plane",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Translate the derivative range by the image point.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_plane",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TangentPlane",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "def definition_10_46_plane (\u03a6 : (R 2) \u2192 R 3) (p : R 2)"
     },
     {
-      "id": "P293L019",
-      "kind": "source-candidate",
+      "id": "P293L019.definition_10_46_cross",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 293,
         "printed_page": "284",
         "line_start": 19,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L021",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 21,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L024",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 24,
         "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 cross",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cyclic minors give the cross product of the tangent columns.",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_matrix",
+        "P292L021.definition_10_46",
+        "P292L043.definition_10_46_tangent"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_cross",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NormalCrossProduct",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "theorem definition_10_46_cross (h : DifferentiableAt \u211d \u03a6 p) : N \u03a6 p = (tanv \u03a6 p 0) \u2a2f\u2083 (tanv \u03a6 p 1)"
     },
     {
-      "id": "P293L026",
-      "kind": "source-candidate",
+      "id": "P293L026.definition_10_46_perp",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 293,
         "printed_page": "284",
         "line_start": 26,
-        "line_end": 27
+        "line_end": 29
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 perp",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The normal annihilates every displacement in the tangent plane.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "P293L003.definition_10_46_linear",
+        "P293L011.definition_10_46_plane",
+        "P293L019.definition_10_46_cross"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_perp",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NormalToPlane",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "theorem definition_10_46_perp (h : DifferentiableAt \u211d \u03a6 p) {x : R 3} (m : x \u2208 definition_10_46_plane \u03a6 p) : (x - \u03a6 p) \u2b1d\u1d65 N \u03a6 p = 0"
     },
     {
-      "id": "P293L029",
-      "kind": "source-candidate",
+      "id": "P293L030.definition_10_46_det",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 293,
         "printed_page": "284",
-        "line_start": 29,
-        "line_end": 30
+        "line_start": 30,
+        "line_end": 34
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 det",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The determinant of the frame equals the squared Euclidean length of the normal.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "P292L043.definition_10_46_tangent",
+        "P293L019.definition_10_46_cross",
+        "support.ch10.helper_length",
+        "support.ch10.helper_length_sq"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_det",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NormalDeterminant",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "theorem definition_10_46_det (h : DifferentiableAt \u211d \u03a6 p) : Matrix.det ![tanv \u03a6 p 0,tanv \u03a6 p 1,N \u03a6 p] = len (N \u03a6 p) ^ 2"
     },
     {
-      "id": "P293L032",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 32,
-        "line_end": 32
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L034",
-      "kind": "source-candidate",
+      "id": "P293L034.definition_10_46_positive",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 293,
         "printed_page": "284",
         "line_start": 34,
-        "line_end": 34
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L036",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 36,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L038",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 38,
         "line_end": 38
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 positive",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A rank-two frame gives positive orientation.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "P292L043.definition_10_46_tangent",
+        "P293L009.definition_10_46_rank",
+        "P293L030.definition_10_46_det"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveTangentFrame",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "theorem definition_10_46_positive (h : DifferentiableAt \u211d \u03a6 p) (q : LinearIndependent \u211d ![tanv \u03a6 p 0,tanv \u03a6 p 1]) : 0 < Matrix.det ![tanv \u03a6 p 0,tanv \u03a6 p 1,N \u03a6 p]"
     },
     {
-      "id": "P293L040",
-      "kind": "source-candidate",
+      "id": "P293L040.definition_10_46_gram",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 293,
         "printed_page": "284",
         "line_start": 40,
-        "line_end": 43
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L045",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 45,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P293L047",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 47,
         "line_end": 47
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 gram",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The Gram area of the tangent parallelogram equals the length of the normal.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "P292L043.definition_10_46_tangent",
+        "P293L019.definition_10_46_cross",
+        "support.ch10.helper_length",
+        "support.ch10.helper_length_sq"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_gram",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TangentParallelogram",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "theorem definition_10_46_gram (h : DifferentiableAt \u211d \u03a6 p) : let a := tanv \u03a6 p 0 let b := tanv \u03a6 p 1 \u221a((a \u2b1d\u1d65 a)*(b \u2b1d\u1d65 b) - (a \u2b1d\u1d65 b)^2) = len (N \u03a6 p)"
     },
     {
-      "id": "P293L049",
-      "kind": "source-candidate",
+      "id": "P293L049.definition_10_46_affine",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 293,
         "printed_page": "284",
         "line_start": 49,
-        "line_end": 51
+        "line_end": 3,
+        "pdf_page_end": 294
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 affine",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "An affine surface has area equal to its constant area density times parameter area.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "P292L030.definition_10_46_integral",
+        "P292L035.definition_10_46_area",
+        "P292L043.definition_10_46_tangent",
+        "P293L019.definition_10_46_cross",
+        "support.ch10.helper_length"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_affine",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineSurfaceArea",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "theorem definition_10_46_affine (D : Set (R 2)) (q : R 3) (L : (R 2) \u2192L[\u211d] (R 3)) : definition_10_46_area (fun x => q + L x) D = len (N (fun x => q + L x) 0) * volume.real D"
     },
     {
-      "id": "P293L053",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 293,
-        "printed_page": "284",
-        "line_start": 53,
-        "line_end": 53
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P294L001",
-      "kind": "source-candidate",
+      "id": "P294L004.definition_10_46_approx",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P294L003",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 294,
-        "printed_page": "285",
-        "line_start": 3,
+        "line_start": 4,
         "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 46 approx",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Tagged box sums of the weighted tangent-plane densities converge to the surface integral.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "P292L030.definition_10_46_integral",
+        "support.ch10.helper_length",
+        "support.ch10.helper_length_cont",
+        "support.ch10.helper_normal_cont",
+        "support.ch10.helper_box_approx"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_46_approx",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SurfaceRiemannSums",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "formal_statement": "theorem definition_10_46_approx (B : Box (Fin 2)) (h : \u2200 p \u2208 B.Icc, ContDiffAt \u211d 1 \u03a6 p) {f : (R 3) \u2192 \u211d} (c : ContinuousOn f (\u03a6 '' B.Icc)) (l : IntegrationParams) : HasIntegral B l (fun p => f (\u03a6 p) * len (N \u03a6 p)) ((volume : Measure (R 2)).toBoxAdditive.toSMul (E := \u211d)) (definition_10_46_integral \u03a6 B.Icc f)"
     },
     {
-      "id": "P294L010",
-      "kind": "source-candidate",
+      "id": "P294L010.example_10_47_cell",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
         "line_start": 10,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P294L012",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 294,
-        "printed_page": "285",
-        "line_start": 12,
         "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 cell",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Radial and two angular intervals form the cell.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_cell",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TorusCell",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "formal_statement": "def example_10_47_cell (a : \u211d) := Icc (0 : R 3) ![a,2*\u03c0,2*\u03c0]"
     },
     {
-      "id": "P294L014",
-      "kind": "source-candidate",
+      "id": "P294L014.example_10_47",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
         "line_start": 14,
-        "line_end": 14
+        "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Parametrize the solid torus by radial distance and two angles.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SolidTorusMap",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "formal_statement": "def example_10_47 (b : \u211d) (x : R 3) : R 3"
     },
     {
-      "id": "P294L016",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 294,
-        "printed_page": "285",
-        "line_start": 16,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P294L020",
-      "kind": "source-candidate",
+      "id": "P294L020.example_10_47_injective",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -170112,207 +169881,298 @@
         "line_start": 20,
         "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 injective",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The tube parametrization is injective in the interior.",
+      "status": "verified",
+      "dependencies": [
+        "P294L010.example_10_47_cell",
+        "P294L014.example_10_47",
+        "support.ch10.helper_torus_positive",
+        "support.ch10.helper_torus_radius",
+        "support.ch10.helper_angle_unique",
+        "support.ch10.helper_torus_interior"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_injective",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TorusInteriorInjective",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "formal_statement": "theorem example_10_47_injective (h : a < b) : InjOn (T b) (interior (K a))"
     },
     {
-      "id": "P294L023",
-      "kind": "source-candidate",
+      "id": "P294L020.example_10_47_range",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
-        "line_start": 23,
-        "line_end": 23
+        "line_start": 20,
+        "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 range",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Identify the image by its distance from the central circle.",
+      "status": "verified",
+      "dependencies": [
+        "P294L010.example_10_47_cell",
+        "P294L014.example_10_47",
+        "support.ch10.helper_radial",
+        "support.ch10.helper_torus_positive",
+        "support.ch10.helper_torus_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_range",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SolidTorusImage",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "formal_statement": "theorem example_10_47_range (ha : 0 < a) (h : a < b) : T b '' K a = {y : R 3 | (y 0)^2 + (\u221a((y 1)^2+(y 2)^2)-b)^2 \u2264 a^2}"
     },
     {
-      "id": "P294L025",
-      "kind": "source-candidate",
+      "id": "P294L021.example_10_47_det",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
-        "line_start": 25,
+        "line_start": 21,
         "line_end": 25
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 det",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Compute the signed volume density.",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P294L014.example_10_47",
+        "support.ch10.helper_torus_smooth",
+        "support.ch10.helper_torus_derivative"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_det",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TubeJacobian",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "formal_statement": "theorem example_10_47_det (b : \u211d) (x : R 3) : (fderiv \u211d (T b) x).det = x 0 * (b + x 0 * sin (x 1))"
     },
     {
-      "id": "P294L027",
-      "kind": "source-candidate",
+      "id": "P294L027.example_10_47_positive",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
         "line_start": 27,
-        "line_end": 28
+        "line_end": 27
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 positive",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Only the zero-radius face has zero Jacobian.",
+      "status": "verified",
+      "dependencies": [
+        "P294L010.example_10_47_cell",
+        "P294L014.example_10_47",
+        "P294L021.example_10_47_det",
+        "support.ch10.helper_torus_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TubeJacobianSign",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeVolume.lean",
+      "formal_statement": "theorem example_10_47_positive (h : a < b) {x : R 3} (hx : x \u2208 K a) : 0 \u2264 (fderiv \u211d (T b) x).det \u2227 (0 < (fderiv \u211d (T b) x).det \u2194 0 < x 0)"
     },
     {
-      "id": "P294L030",
-      "kind": "source-candidate",
+      "id": "P294L027.example_10_47_volume",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
-        "line_start": 30,
-        "line_end": 30
+        "line_start": 27,
+        "line_end": 32
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 volume",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate the Jacobian to get twice pi squared times the small radius squared times the large radius.",
+      "status": "verified",
+      "dependencies": [
+        "P294L010.example_10_47_cell",
+        "P294L014.example_10_47",
+        "P294L020.example_10_47_injective",
+        "P294L021.example_10_47_det",
+        "P294L027.example_10_47_positive",
+        "support.ch10.helper_torus_smooth",
+        "support.ch10.helper_interior_volume"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_volume",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SolidTorusVolume",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeVolume.lean",
+      "formal_statement": "theorem example_10_47_volume (ha : 0 < a) (h : a < b) : volume.real (T b '' K a) = 2 * \u03c0^2 * a^2 * b"
     },
     {
-      "id": "P294L032",
-      "kind": "source-candidate",
+      "id": "P294L033.example_10_47_boundary",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
-        "line_start": 32,
-        "line_end": 33
+        "line_start": 33,
+        "line_end": 41
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 boundary",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The signed face sum reduces to the outer surface.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P294L014.example_10_47",
+        "P294L033.example_10_47_period",
+        "P294L037.example_10_47_inner",
+        "P294L039.example_10_47_surface"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_boundary",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TorusBoundaryCancellation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "theorem example_10_47_boundary (a b : \u211d) (A : (Fin 2 \u2192 Fin 3) \u2192 (R 3) \u2192 \u211d) : let U := Icc (0 : R 2) ![a,2*\u03c0] F A D (Z a b) - F A D (Z 0 b) - (F A U (fun x => T b ![x 0,2*\u03c0,x 1]) - F A U (fun x => T b ![x 0,0,x 1])) + (F A U (fun x => T b ![x 0,x 1,2*\u03c0]) - F A U (fun x => T b ![x 0,x 1,0])) = F A D (Z a b)"
     },
     {
-      "id": "P294L035",
-      "kind": "source-candidate",
+      "id": "P294L033.example_10_47_period",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
-        "line_start": 35,
-        "line_end": 39
+        "line_start": 33,
+        "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 period",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The two pairs of angular faces have coincident parametrizations.",
+      "status": "verified",
+      "dependencies": [
+        "P294L014.example_10_47"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_period",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TorusSeams",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "theorem example_10_47_period (b : \u211d) (x : R 2) : T b ![x 0,0,x 1] = T b ![x 0,2*\u03c0,x 1] \u2227 T b ![x 0,x 1,0] = T b ![x 0,x 1,2*\u03c0]"
     },
     {
-      "id": "P294L041",
-      "kind": "source-candidate",
+      "id": "P294L037.example_10_47_inner",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
-        "line_start": 41,
-        "line_end": 42
+        "line_start": 37,
+        "line_end": 38
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 inner",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The central circle contributes zero to any two-form integral.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P263L032.definition_10_11_matrix",
+        "P294L039.example_10_47_surface",
+        "support.ch10.helper_torus_derivative",
+        "support.ch10.helper_surface_derivative",
+        "support.ch10.helper_surface_smooth"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_inner",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.InnerFaceVanishes",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "theorem example_10_47_inner (b : \u211d) (A : (Fin 2 \u2192 Fin 3) \u2192 (R 3) \u2192 \u211d) : F A D (Z 0 b) = 0"
     },
     {
-      "id": "P294L044",
-      "kind": "source-candidate",
+      "id": "P294L039.example_10_47_surface",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
-        "line_start": 44,
-        "line_end": 46
+        "line_start": 39,
+        "line_end": 41
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 surface",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Hold the radial coordinate at the outer radius.",
+      "status": "verified",
+      "dependencies": [
+        "P294L014.example_10_47"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_surface",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TorusSurfaceMap",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "def example_10_47_surface (a b : \u211d) (u : R 2) := T b ![a,u 0,u 1]"
     },
     {
-      "id": "P294L048",
-      "kind": "source-candidate",
+      "id": "P294L042.example_10_47_normal",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 294,
         "printed_page": "285",
-        "line_start": 48,
+        "line_start": 42,
+        "line_end": 45
+      },
+      "original_identifier": "example 10 47 normal",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cross product is a positive scalar multiple of the radial direction.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "P292L043.definition_10_46_tangent",
+        "P293L019.definition_10_46_cross",
+        "P294L039.example_10_47_surface",
+        "P294L046.example_10_47_unit",
+        "support.ch10.helper_torus_derivative",
+        "support.ch10.helper_surface_derivative",
+        "support.ch10.helper_surface_smooth"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_normal",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TorusOutwardNormal",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "theorem example_10_47_normal (a b : \u211d) (u : R 2) : N (Z a b) u = (a*(b+a*sin (u 0))) \u2022 \u03bd u"
+    },
+    {
+      "id": "P294L046.example_10_47_unit",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 294,
+        "printed_page": "285",
+        "line_start": 46,
         "line_end": 48
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 unit",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the radial direction by the two angles.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_unit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TorusUnitNormal",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "def example_10_47_unit (u : R 2) : R 3"
     },
     {
-      "id": "P295L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 295,
-        "printed_page": "286",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P295L003",
-      "kind": "source-candidate",
+      "id": "P295L003.example_10_47_density",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -170321,55 +170181,80 @@
         "line_start": 3,
         "line_end": 4
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 density",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The area density is the product of the radii of the coordinate circles.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "P294L039.example_10_47_surface",
+        "P294L042.example_10_47_normal",
+        "P295L003.example_10_47_unit_length",
+        "support.ch10.helper_length",
+        "support.ch10.helper_torus_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_density",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TubeAreaDensity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "theorem example_10_47_density (ha : 0 < a) (h : a < b) (u : R 2) : len (N (Z a b) u) = a*(b+a*sin (u 0))"
     },
     {
-      "id": "P295L006",
-      "kind": "source-candidate",
+      "id": "P295L003.example_10_47_unit_length",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 295,
         "printed_page": "286",
-        "line_start": 6,
-        "line_end": 6
+        "line_start": 3,
+        "line_end": 3
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 unit length",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The radial direction has length one.",
+      "status": "verified",
+      "dependencies": [
+        "P294L046.example_10_47_unit",
+        "support.ch10.helper_length",
+        "support.ch10.helper_length_sq"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_unit_length",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnitTubeDirection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "theorem example_10_47_unit_length (u : R 2) : len (\u03bd u) = 1"
     },
     {
-      "id": "P295L008",
-      "kind": "source-candidate",
+      "id": "P295L004.example_10_47_area",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 295,
         "printed_page": "286",
-        "line_start": 8,
+        "line_start": 4,
         "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 area",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate the area element to obtain four pi squared times the product of the radii.",
+      "status": "verified",
+      "dependencies": [
+        "P292L030.definition_10_46_integral",
+        "P292L035.definition_10_46_area",
+        "P294L039.example_10_47_surface",
+        "P295L003.example_10_47_density"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_area",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TubeSurfaceArea",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "theorem example_10_47_area (ha : 0 < a) (h : a < b) : definition_10_46_area (Z a b) D = 4*\u03c0^2*a*b"
     },
     {
-      "id": "P295L010",
-      "kind": "source-candidate",
+      "id": "P295L010.example_10_47_outward",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -170378,17 +170263,28 @@
         "line_start": 10,
         "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 outward",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Small positive radial displacements leave the solid torus.",
+      "status": "verified",
+      "dependencies": [
+        "P294L010.example_10_47_cell",
+        "P294L014.example_10_47",
+        "P294L020.example_10_47_range",
+        "P294L039.example_10_47_surface",
+        "P294L046.example_10_47_unit",
+        "support.ch10.helper_torus_positive",
+        "support.ch10.helper_torus_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_outward",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OutwardTorusDirection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "theorem example_10_47_outward (ha : 0 < a) (h : a < b) (u : R 2) {t : \u211d} (p : 0 < t) (q : a + t < b) : Z a b u + t \u2022 \u03bd u \u2209 T b '' K a"
     },
     {
-      "id": "P295L014",
-      "kind": "source-candidate",
+      "id": "P295L014.example_10_47_top",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -170397,245 +170293,154 @@
         "line_start": 14,
         "line_end": 15
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 47 top",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Both angles pi over two give the top height and an upward normal.",
+      "status": "verified",
+      "dependencies": [
+        "P292L021.definition_10_46",
+        "P294L010.example_10_47_cell",
+        "P294L014.example_10_47",
+        "P294L039.example_10_47_surface",
+        "P294L042.example_10_47_normal",
+        "P294L046.example_10_47_unit",
+        "support.ch10.helper_torus_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_47_top",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UppermostTubePoint",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "formal_statement": "theorem example_10_47_top (ha : 0 < a) (h : a < b) : IsGreatest ((fun x : R 3 => x 2) '' (T b '' K a)) (b+a) \u2227 N (Z a b) ![\u03c0/2,\u03c0/2] = (a*(b+a)) \u2022 (vec 2 : R 3)"
     },
     {
-      "id": "P295L017",
-      "kind": "source-candidate",
+      "id": "P295L017.definition_10_48",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 295,
         "printed_page": "286",
         "line_start": 17,
-        "line_end": 20
+        "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 48",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The tangent is the derivative vector.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CurveTangent",
       "lean_file": null
     },
     {
-      "id": "P295L022",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 295,
-        "printed_page": "286",
-        "line_start": 22,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P295L024",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 295,
-        "printed_page": "286",
-        "line_start": 24,
-        "line_end": 24
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P295L026",
-      "kind": "source-candidate",
+      "id": "P295L026.definition_10_48_length",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 295,
         "printed_page": "286",
         "line_start": 26,
-        "line_end": 27
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 48 length",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The chosen direction has length one even at zero.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_length",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionUnit",
       "lean_file": null
     },
     {
-      "id": "P295L029",
-      "kind": "source-candidate",
+      "id": "P295L026.definition_10_48_unit",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 295,
         "printed_page": "286",
-        "line_start": 29,
-        "line_end": 29
+        "line_start": 26,
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 48 unit",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Normalize a vector using the first coordinate unit vector at zero.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_unit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChosenDirection",
       "lean_file": null
     },
     {
-      "id": "P295L031",
-      "kind": "source-candidate",
+      "id": "P295L027.definition_10_48_factor",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 295,
         "printed_page": "286",
-        "line_start": 31,
-        "line_end": 32
+        "line_start": 27,
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 48 factor",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A vector equals its Euclidean length times its chosen unit direction.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_factor",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionFactorization",
       "lean_file": null
     },
     {
-      "id": "P295L034",
-      "kind": "source-candidate",
+      "id": "P295L032.definition_10_48_dot",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 295,
         "printed_page": "286",
-        "line_start": 34,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P295L038",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 295,
-        "printed_page": "286",
-        "line_start": 38,
+        "line_start": 32,
         "line_end": 39
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 48 dot",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The circulation integral integrates the field dotted with the velocity.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_dot",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CirculationDotProduct",
       "lean_file": null
     },
     {
-      "id": "P295L041",
-      "kind": "source-candidate",
+      "id": "P295L041.definition_10_48_integral",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 295,
         "printed_page": "286",
         "line_start": 41,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P295L044",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 295,
-        "printed_page": "286",
-        "line_start": 44,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P295L047",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 295,
-        "printed_page": "286",
-        "line_start": 47,
         "line_end": 48
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 48 integral",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate the tangential component against speed.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_integral",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TangentialIntegral",
       "lean_file": null
     },
     {
-      "id": "P296L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L003",
-      "kind": "source-candidate",
+      "id": "P296L003.definition_10_48_image",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -170644,316 +170449,98 @@
         "line_start": 3,
         "line_end": 6
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 48 image",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "An injective parametrization lets a direction descend to the image.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_image",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionOnImage",
       "lean_file": null
     },
     {
-      "id": "P296L008",
-      "kind": "source-candidate",
+      "id": "P296L008.definition_10_49",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 296,
         "printed_page": "287",
         "line_start": 8,
-        "line_end": 11
+        "line_end": 22
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 49",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrating the flux form gives the integral of the dot product with the oriented normal.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_49",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FluxDotProduct",
       "lean_file": null
     },
     {
-      "id": "P296L013",
-      "kind": "source-candidate",
+      "id": "P296L023.definition_10_49_normal",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 296,
         "printed_page": "287",
-        "line_start": 13,
-        "line_end": 13
+        "line_start": 23,
+        "line_end": 28
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 49 normal",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Use the same normalization convention at singular points.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_49_normal",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnitNormal",
       "lean_file": null
     },
     {
-      "id": "P296L015",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 15,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L018",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 18,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L021",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 21,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L025",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 25,
-        "line_end": 26
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L028",
-      "kind": "source-candidate",
+      "id": "P296L028.definition_10_49_integral",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 296,
         "printed_page": "287",
         "line_start": 28,
-        "line_end": 28
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 49 integral",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate the normal component with respect to area.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_49_integral",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NormalAreaIntegral",
       "lean_file": null
     },
     {
-      "id": "P296L030",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 30,
-        "line_end": 30
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L032",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 32,
-        "line_end": 32
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L034",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 34,
-        "line_end": 34
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L036",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 36,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L038",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 38,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L040",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 40,
-        "line_end": 41
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L043",
-      "kind": "source-candidate",
+      "id": "P296L043.theorem_10_50",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 296,
         "printed_page": "287",
         "line_start": 43,
-        "line_end": 44
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L046",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 46,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P296L048",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 296,
-        "printed_page": "287",
-        "line_start": 48,
         "line_end": 49
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 10 50",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The flux of curl equals boundary circulation.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_50",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VectorStokes",
       "lean_file": null
     },
     {
@@ -219660,6 +219247,861 @@
       "source_review": "image-reviewed",
       "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
       "covered_by": []
+    },
+    "P290L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P290L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L003.definition_10_42",
+        "P290L006.definition_10_42_line"
+      ]
+    },
+    "P290L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L006.definition_10_42_line",
+        "P290L009.definition_10_42_flux"
+      ]
+    },
+    "P290L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L009.definition_10_42_flux"
+      ]
+    },
+    "P290L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L015.definition_10_42_line_rep",
+        "P290L015.definition_10_42_flux_rep"
+      ]
+    },
+    "P290L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L019.definition_10_42_grad",
+        "P290L019.definition_10_42_grad_field"
+      ]
+    },
+    "P290L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L019.definition_10_42_grad",
+        "P290L019.definition_10_42_grad_field"
+      ]
+    },
+    "P290L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L019.definition_10_42_grad_field",
+        "P290L024.definition_10_42_curl"
+      ]
+    },
+    "P290L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L024.definition_10_42_curl",
+        "P290L028.definition_10_42_div"
+      ]
+    },
+    "P290L031": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P290L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L035.theorem_10_43_a",
+        "P290L035.theorem_10_43_b"
+      ]
+    },
+    "P290L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L035.theorem_10_43_a",
+        "P290L035.theorem_10_43_b"
+      ]
+    },
+    "P290L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L041.theorem_10_43_a_converse",
+        "P290L041.theorem_10_43_b_converse"
+      ]
+    },
+    "P290L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L041.theorem_10_43_a_converse",
+        "P290L041.theorem_10_43_b_converse",
+        "P290L045.theorem_10_43_b_c1"
+      ]
+    },
+    "P290L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L045.theorem_10_43_b_c1"
+      ]
+    },
+    "P291L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L045.theorem_10_43_b_c1"
+      ]
+    },
+    "P291L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L045.theorem_10_43_b_c1",
+        "P291L003.theorem_10_43_gradient",
+        "P291L004.theorem_10_43_closed"
+      ]
+    },
+    "P291L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L045.theorem_10_43_b_c1",
+        "P291L006.theorem_10_43_curl_form",
+        "P291L006.theorem_10_43_field_curl",
+        "P291L007.theorem_10_43_div_form"
+      ]
+    },
+    "P291L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L045.theorem_10_43_b_c1"
+      ]
+    },
+    "P291L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L045.theorem_10_43_b_c1"
+      ]
+    },
+    "P291L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P290L045.theorem_10_43_b_c1"
+      ]
+    },
+    "P291L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P291L017.definition_10_44"
+      ]
+    },
+    "P291L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P291L017.definition_10_44"
+      ]
+    },
+    "P291L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P291L017.definition_10_44"
+      ]
+    },
+    "P291L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P291L017.definition_10_44"
+      ]
+    },
+    "P291L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P291L028.definition_10_44_jacobian",
+        "P291L028.definition_10_44_substitution"
+      ]
+    },
+    "P291L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P291L028.definition_10_44_jacobian",
+        "P291L028.definition_10_44_substitution"
+      ]
+    },
+    "P291L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P291L028.definition_10_44_substitution"
+      ]
+    },
+    "P291L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P291L038.definition_10_44_volume"
+      ]
+    },
+    "P291L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P291L042.theorem_10_45"
+      ]
+    },
+    "P291L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P291L042.theorem_10_45"
+      ]
+    },
+    "P292L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P292L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L003.theorem_10_45_differential"
+      ]
+    },
+    "P292L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L003.theorem_10_45_differential"
+      ]
+    },
+    "P292L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L003.theorem_10_45_differential",
+        "P292L012.theorem_10_45_area"
+      ]
+    },
+    "P292L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L012.theorem_10_45_area",
+        "P292L017.theorem_10_45_area_x"
+      ]
+    },
+    "P292L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L017.theorem_10_45_area_x"
+      ]
+    },
+    "P292L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L021.definition_10_46"
+      ]
+    },
+    "P292L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L021.definition_10_46"
+      ]
+    },
+    "P292L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L021.definition_10_46"
+      ]
+    },
+    "P292L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L030.definition_10_46_integral"
+      ]
+    },
+    "P292L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L030.definition_10_46_integral",
+        "P292L035.definition_10_46_area"
+      ]
+    },
+    "P292L039": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P292L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L043.definition_10_46_tangent"
+      ]
+    },
+    "P292L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P292L043.definition_10_46_tangent"
+      ]
+    },
+    "P293L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P293L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L003.definition_10_46_linear"
+      ]
+    },
+    "P293L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L003.definition_10_46_linear"
+      ]
+    },
+    "P293L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L003.definition_10_46_linear"
+      ]
+    },
+    "P293L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L009.definition_10_46_rank",
+        "P293L011.definition_10_46_plane"
+      ]
+    },
+    "P293L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L011.definition_10_46_plane"
+      ]
+    },
+    "P293L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L011.definition_10_46_plane"
+      ]
+    },
+    "P293L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L019.definition_10_46_cross"
+      ]
+    },
+    "P293L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L019.definition_10_46_cross"
+      ]
+    },
+    "P293L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L019.definition_10_46_cross"
+      ]
+    },
+    "P293L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L026.definition_10_46_perp"
+      ]
+    },
+    "P293L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L026.definition_10_46_perp",
+        "P293L030.definition_10_46_det"
+      ]
+    },
+    "P293L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L030.definition_10_46_det"
+      ]
+    },
+    "P293L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L030.definition_10_46_det",
+        "P293L034.definition_10_46_positive"
+      ]
+    },
+    "P293L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L034.definition_10_46_positive"
+      ]
+    },
+    "P293L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L034.definition_10_46_positive"
+      ]
+    },
+    "P293L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L040.definition_10_46_gram"
+      ]
+    },
+    "P293L045": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L040.definition_10_46_gram"
+      ]
+    },
+    "P293L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L040.definition_10_46_gram"
+      ]
+    },
+    "P293L049": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L049.definition_10_46_affine"
+      ]
+    },
+    "P293L053": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L049.definition_10_46_affine"
+      ]
+    },
+    "P294L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L049.definition_10_46_affine"
+      ]
+    },
+    "P294L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P293L049.definition_10_46_affine",
+        "P294L004.definition_10_46_approx"
+      ]
+    },
+    "P294L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L010.example_10_47_cell"
+      ]
+    },
+    "P294L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L010.example_10_47_cell"
+      ]
+    },
+    "P294L014": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L014.example_10_47"
+      ]
+    },
+    "P294L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L014.example_10_47"
+      ]
+    },
+    "P294L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L014.example_10_47",
+        "P294L020.example_10_47_injective",
+        "P294L020.example_10_47_range",
+        "P294L021.example_10_47_det"
+      ]
+    },
+    "P294L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L021.example_10_47_det"
+      ]
+    },
+    "P294L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L021.example_10_47_det"
+      ]
+    },
+    "P294L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L027.example_10_47_positive",
+        "P294L027.example_10_47_volume"
+      ]
+    },
+    "P294L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L027.example_10_47_volume"
+      ]
+    },
+    "P294L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L027.example_10_47_volume",
+        "P294L033.example_10_47_period",
+        "P294L033.example_10_47_boundary"
+      ]
+    },
+    "P294L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L033.example_10_47_period",
+        "P294L037.example_10_47_inner",
+        "P294L033.example_10_47_boundary",
+        "P294L039.example_10_47_surface"
+      ]
+    },
+    "P294L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L033.example_10_47_boundary",
+        "P294L039.example_10_47_surface",
+        "P294L042.example_10_47_normal"
+      ]
+    },
+    "P294L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L042.example_10_47_normal",
+        "P294L046.example_10_47_unit"
+      ]
+    },
+    "P294L048": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P294L046.example_10_47_unit"
+      ]
+    },
+    "P295L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P295L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L003.example_10_47_unit_length",
+        "P295L003.example_10_47_density",
+        "P295L004.example_10_47_area"
+      ]
+    },
+    "P295L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L004.example_10_47_area"
+      ]
+    },
+    "P295L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L004.example_10_47_area"
+      ]
+    },
+    "P295L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L010.example_10_47_outward"
+      ]
+    },
+    "P295L014": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L014.example_10_47_top"
+      ]
+    },
+    "P295L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L017.definition_10_48"
+      ]
+    },
+    "P295L022": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L017.definition_10_48"
+      ]
+    },
+    "P295L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L017.definition_10_48"
+      ]
+    },
+    "P295L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L017.definition_10_48",
+        "P295L026.definition_10_48_unit",
+        "P295L026.definition_10_48_length",
+        "P295L027.definition_10_48_factor"
+      ]
+    },
+    "P295L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L026.definition_10_48_unit",
+        "P295L026.definition_10_48_length",
+        "P295L027.definition_10_48_factor"
+      ]
+    },
+    "P295L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L026.definition_10_48_unit",
+        "P295L026.definition_10_48_length",
+        "P295L027.definition_10_48_factor",
+        "P295L032.definition_10_48_dot"
+      ]
+    },
+    "P295L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L032.definition_10_48_dot"
+      ]
+    },
+    "P295L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L032.definition_10_48_dot"
+      ]
+    },
+    "P295L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L041.definition_10_48_integral"
+      ]
+    },
+    "P295L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L041.definition_10_48_integral"
+      ]
+    },
+    "P295L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P295L041.definition_10_48_integral"
+      ]
+    },
+    "P296L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P296L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L003.definition_10_48_image"
+      ]
+    },
+    "P296L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L008.definition_10_49"
+      ]
+    },
+    "P296L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L008.definition_10_49"
+      ]
+    },
+    "P296L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L008.definition_10_49"
+      ]
+    },
+    "P296L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L008.definition_10_49"
+      ]
+    },
+    "P296L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L008.definition_10_49",
+        "P296L023.definition_10_49_normal"
+      ]
+    },
+    "P296L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L023.definition_10_49_normal"
+      ]
+    },
+    "P296L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L023.definition_10_49_normal",
+        "P296L028.definition_10_49_integral"
+      ]
+    },
+    "P296L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L028.definition_10_49_integral"
+      ]
+    },
+    "P296L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L028.definition_10_49_integral"
+      ]
+    },
+    "P296L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L028.definition_10_49_integral"
+      ]
+    },
+    "P296L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L028.definition_10_49_integral"
+      ]
+    },
+    "P296L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L028.definition_10_49_integral"
+      ]
+    },
+    "P296L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L028.definition_10_49_integral"
+      ]
+    },
+    "P296L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L043.theorem_10_50"
+      ]
+    },
+    "P296L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L043.theorem_10_50"
+      ]
+    },
+    "P296L048": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P296L043.theorem_10_50"
+      ]
     }
   },
   "page_audits": {
@@ -229997,6 +230439,265 @@
         "P289L044",
         "P289L046"
       ]
+    },
+    "290": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "ce7984eb1b40c51853a6ef578f7bb80d42931ab099b41fc05199607ba8bf5e03",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P290L003.definition_10_42",
+        "P290L006.definition_10_42_line",
+        "P290L009.definition_10_42_flux",
+        "P290L015.definition_10_42_line_rep",
+        "P290L015.definition_10_42_flux_rep",
+        "P290L019.definition_10_42_grad",
+        "P290L019.definition_10_42_grad_field",
+        "P290L024.definition_10_42_curl",
+        "P290L028.definition_10_42_div",
+        "P290L035.theorem_10_43_a",
+        "P290L035.theorem_10_43_b",
+        "P290L041.theorem_10_43_a_converse",
+        "P290L041.theorem_10_43_b_converse",
+        "P290L045.theorem_10_43_b_c1"
+      ],
+      "excluded_ids": [
+        "P290L001",
+        "P290L003",
+        "P290L008",
+        "P290L012",
+        "P290L015",
+        "P290L019",
+        "P290L021",
+        "P290L023",
+        "P290L027",
+        "P290L031",
+        "P290L035",
+        "P290L038",
+        "P290L041",
+        "P290L044",
+        "P290L047"
+      ]
+    },
+    "291": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "e0721417f611f035f1faef1fc089eeb8e51f0d8c8d7398ca55c2b716b4f338b1",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P290L045.theorem_10_43_b_c1",
+        "P291L003.theorem_10_43_gradient",
+        "P291L004.theorem_10_43_closed",
+        "P291L006.theorem_10_43_curl_form",
+        "P291L006.theorem_10_43_field_curl",
+        "P291L007.theorem_10_43_div_form",
+        "P291L017.definition_10_44",
+        "P291L028.definition_10_44_jacobian",
+        "P291L028.definition_10_44_substitution",
+        "P291L038.definition_10_44_volume",
+        "P291L042.theorem_10_45"
+      ],
+      "excluded_ids": [
+        "P291L001",
+        "P291L003",
+        "P291L006",
+        "P291L009",
+        "P291L012",
+        "P291L015",
+        "P291L017",
+        "P291L020",
+        "P291L023",
+        "P291L025",
+        "P291L028",
+        "P291L032",
+        "P291L035",
+        "P291L038",
+        "P291L042",
+        "P291L046"
+      ]
+    },
+    "292": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "adf9513d1116741d3203989c7f0b3de10ed966214f9438e2bfd325cb5043f437",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P292L003.theorem_10_45_differential",
+        "P292L012.theorem_10_45_area",
+        "P292L017.theorem_10_45_area_x",
+        "P292L021.definition_10_46",
+        "P292L030.definition_10_46_integral",
+        "P292L035.definition_10_46_area",
+        "P292L043.definition_10_46_tangent"
+      ],
+      "excluded_ids": [
+        "P292L001",
+        "P292L003",
+        "P292L007",
+        "P292L011",
+        "P292L016",
+        "P292L019",
+        "P292L021",
+        "P292L024",
+        "P292L026",
+        "P292L030",
+        "P292L033",
+        "P292L039",
+        "P292L043",
+        "P292L046"
+      ]
+    },
+    "293": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "36b46b50e9c46207f3654f585b873d5ad1ac38806566cf3ae4953ee66805b5fb",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P293L003.definition_10_46_linear",
+        "P293L009.definition_10_46_rank",
+        "P293L011.definition_10_46_plane",
+        "P293L019.definition_10_46_cross",
+        "P293L026.definition_10_46_perp",
+        "P293L030.definition_10_46_det",
+        "P293L034.definition_10_46_positive",
+        "P293L040.definition_10_46_gram",
+        "P293L049.definition_10_46_affine"
+      ],
+      "excluded_ids": [
+        "P293L001",
+        "P293L003",
+        "P293L005",
+        "P293L007",
+        "P293L009",
+        "P293L013",
+        "P293L015",
+        "P293L019",
+        "P293L021",
+        "P293L024",
+        "P293L026",
+        "P293L029",
+        "P293L032",
+        "P293L034",
+        "P293L036",
+        "P293L038",
+        "P293L040",
+        "P293L045",
+        "P293L047",
+        "P293L049",
+        "P293L053"
+      ]
+    },
+    "294": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "ac4d0e02c1183b1638fc773e59fad50cc4240807d4b735314a029a6b2c71b3ae",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P293L049.definition_10_46_affine",
+        "P294L004.definition_10_46_approx",
+        "P294L010.example_10_47_cell",
+        "P294L014.example_10_47",
+        "P294L020.example_10_47_injective",
+        "P294L020.example_10_47_range",
+        "P294L021.example_10_47_det",
+        "P294L027.example_10_47_positive",
+        "P294L027.example_10_47_volume",
+        "P294L033.example_10_47_period",
+        "P294L037.example_10_47_inner",
+        "P294L033.example_10_47_boundary",
+        "P294L039.example_10_47_surface",
+        "P294L042.example_10_47_normal",
+        "P294L046.example_10_47_unit"
+      ],
+      "excluded_ids": [
+        "P294L001",
+        "P294L003",
+        "P294L010",
+        "P294L012",
+        "P294L014",
+        "P294L016",
+        "P294L020",
+        "P294L023",
+        "P294L025",
+        "P294L027",
+        "P294L030",
+        "P294L032",
+        "P294L035",
+        "P294L041",
+        "P294L044",
+        "P294L048"
+      ]
+    },
+    "295": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "832a55e72d6806f0f0bda47542e87820380e89a3d490acee3d4db865c2ea896d",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P295L003.example_10_47_unit_length",
+        "P295L003.example_10_47_density",
+        "P295L004.example_10_47_area",
+        "P295L010.example_10_47_outward",
+        "P295L014.example_10_47_top",
+        "P295L017.definition_10_48",
+        "P295L026.definition_10_48_unit",
+        "P295L026.definition_10_48_length",
+        "P295L027.definition_10_48_factor",
+        "P295L032.definition_10_48_dot",
+        "P295L041.definition_10_48_integral"
+      ],
+      "excluded_ids": [
+        "P295L001",
+        "P295L003",
+        "P295L006",
+        "P295L008",
+        "P295L010",
+        "P295L014",
+        "P295L017",
+        "P295L022",
+        "P295L024",
+        "P295L026",
+        "P295L029",
+        "P295L031",
+        "P295L034",
+        "P295L038",
+        "P295L041",
+        "P295L044",
+        "P295L047"
+      ]
+    },
+    "296": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "45ce293d023263e2e80920c9564bf91cdef095042b458ab1cbea187f241c1d5c",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P296L003.definition_10_48_image",
+        "P296L008.definition_10_49",
+        "P296L023.definition_10_49_normal",
+        "P296L028.definition_10_49_integral",
+        "P296L043.theorem_10_50"
+      ],
+      "excluded_ids": [
+        "P296L001",
+        "P296L003",
+        "P296L008",
+        "P296L013",
+        "P296L015",
+        "P296L018",
+        "P296L021",
+        "P296L025",
+        "P296L028",
+        "P296L030",
+        "P296L032",
+        "P296L034",
+        "P296L036",
+        "P296L038",
+        "P296L040",
+        "P296L043",
+        "P296L046",
+        "P296L048"
+      ]
     }
   },
   "supporting_declarations": [
@@ -238924,6 +239625,452 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellChain.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SignedSimplexSubstitution",
       "purpose": "Signed Simplex Substitution. Formal statement: theorem helper_signed_substitution {p : Fin (k+1) \u2192 R k} (h : Injective (S p)) (A : (Fin k \u2192 Fin k) \u2192 (R k) \u2192 \u211d) : F A (S p '' Q k) id = ((helper_orientation p : \u2124) : \u211d) * F A (Q k) (S p)"
+    },
+    {
+      "id": "support.ch10.helper_axial",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_axial",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AxialComponents",
+      "purpose": "Axial Components. Formal statement: def helper_axial (B : (Fin 2 \u2192 Fin 3) \u2192 (R 3) \u2192 \u211d) (x : R 3) : R 3"
+    },
+    {
+      "id": "support.ch10.helper_axial_eval",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_minor",
+        "support.ch10.helper_value",
+        "support.ch10.helper_axial"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_axial_eval",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EvaluateTwoForm",
+      "purpose": "Evaluate Two Form. Formal statement: theorem helper_axial_eval (x : R 3) (W : Fin 2 \u2192 R 3) : valf B x W = helper_axial B x 0 * helper_minor ![1,2] W + helper_axial B x 1 * helper_minor ![2,0] W + helper_axial B x 2 * helper_minor ![0,1] W"
+    },
+    {
+      "id": "support.ch10.helper_axial_flux",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L009.definition_10_42_flux",
+        "support.ch10.helper_axial"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_axial_flux",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RecoverFluxComponents",
+      "purpose": "Recover Flux Components. Formal statement: theorem helper_axial_flux (F : (R 3) \u2192 R 3) : helper_axial (ff F) = F"
+    },
+    {
+      "id": "support.ch10.helper_flux_rep",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P290L009.definition_10_42_flux",
+        "support.ch10.helper_value_eq",
+        "support.ch10.helper_axial",
+        "support.ch10.helper_axial_eval",
+        "support.ch10.helper_axial_flux"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_flux_rep",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TwoFormReconstruction",
+      "purpose": "Two Form Reconstruction. Formal statement: theorem helper_flux_rep : eqf E B (ff (helper_axial B))"
+    },
+    {
+      "id": "support.ch10.helper_field_smooth",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L006.definition_10_42_line"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_field_smooth",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CirculationSmooth",
+      "purpose": "Circulation Smooth. Formal statement: theorem helper_field_smooth {l : WithTop \u2115\u221e} (h : ContDiffOn \u211d l F E) (I) : ContDiffOn \u211d l (lf F I) E := contDiffOn_pi.mp h _"
+    },
+    {
+      "id": "support.ch10.helper_field_flux",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L009.definition_10_42_flux"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_field_flux",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FluxSmooth",
+      "purpose": "Flux Smooth. Formal statement: theorem helper_field_flux {l : WithTop \u2115\u221e} (h : ContDiffOn \u211d l F E) (I) : ContDiffOn \u211d l (ff F I) E"
+    },
+    {
+      "id": "support.ch10.helper_eq_values",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P265L003.definition_10_13",
+        "P265L004.definition_10_13_zero",
+        "support.ch10.helper_form_integrable",
+        "support.ch10.helper_value",
+        "support.ch10.helper_value_zero"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_eq_values",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EqualFormValues",
+      "purpose": "Equal Form Values. Formal statement: theorem helper_eq_values {k n : \u2115} {E : Set (R n)} {A B : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d} (o : IsOpen E) (a : \u2200 I, ContinuousOn (A I) E) (b : \u2200 I, ContinuousOn (B I) E) (e : eqf E A B) {x : R n} (hx : x \u2208 E) (W : Fin k \u2192 R n) : valf A x W = valf B x W"
+    },
+    {
+      "id": "support.ch10.helper_flux_unique",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P290L009.definition_10_42_flux",
+        "support.ch10.helper_minor",
+        "support.ch10.helper_axial_eval",
+        "support.ch10.helper_axial_flux",
+        "support.ch10.helper_eq_values"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_flux_unique",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FluxUniqueness",
+      "purpose": "Flux Uniqueness. Formal statement: theorem helper_flux_unique (o : IsOpen E) (a : ContinuousOn F E) (b : ContinuousOn G E) (e : eqf E (ff F) (ff G)) : EqOn F G E"
+    },
+    {
+      "id": "support.ch10.helper_curl_cont",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L024.definition_10_42_curl"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_curl_cont",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorFields.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ContinuousCurl",
+      "purpose": "Continuous Curl. Formal statement: theorem helper_curl_cont (o : IsOpen E) (c : ContDiffOn \u211d 1 F E) : ContinuousOn (curl F) E"
+    },
+    {
+      "id": "support.ch10.helper_divergence_eval",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P269L037.definition_10_18",
+        "P290L009.definition_10_42_flux",
+        "P290L028.definition_10_42_div",
+        "support.ch10.helper_minor",
+        "support.ch10.helper_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_divergence_eval",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Divergence.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceEvaluation",
+      "purpose": "Divergence Evaluation. Formal statement: theorem helper_divergence_eval (F : (R 3) \u2192 R 3) (x : R 3) (W : Fin 3 \u2192 R 3) : valf (d (ff F)) x W = divg F x * M id W"
+    },
+    {
+      "id": "support.ch10.helper_gradient_smooth",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L019.definition_10_42_grad"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_gradient_smooth",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Curl.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothGradient",
+      "purpose": "Smooth Gradient. Formal statement: theorem helper_gradient_smooth (o : IsOpen E) (h : ContDiffOn \u211d 2 u E) : ContDiffOn \u211d 1 (grad u) E"
+    },
+    {
+      "id": "support.ch10.helper_curl_smooth",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L024.definition_10_42_curl"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_curl_smooth",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Curl.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothCurl",
+      "purpose": "Smooth Curl. Formal statement: theorem helper_curl_smooth (o : IsOpen E) (h : ContDiffOn \u211d 2 G E) : ContDiffOn \u211d 1 (curl G) E"
+    },
+    {
+      "id": "support.ch10.helper_potential_regular",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L019.definition_10_42_grad"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_potential_regular",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Curl.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PotentialGainsDerivative",
+      "purpose": "Potential Gains Derivative. Formal statement: theorem helper_potential_regular (o : IsOpen E) (c : ContDiffOn \u211d 1 F E) (h : ContDiffOn \u211d 1 u E) (e : EqOn F (grad u) E) : ContDiffOn \u211d 2 u E"
+    },
+    {
+      "id": "support.ch10.helper_region",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P256L019.example_10_4_simplex"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_region",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VolumeElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnionOfSimplexImages",
+      "purpose": "Union Of Simplex Images. Formal statement: def helper_region (t : List ((R k) \u2192 R k)) := \u22c3 T \u2208 t, T '' Q k"
+    },
+    {
+      "id": "support.ch10.helper_positive",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "P278L041.definition_10_30"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_positive",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VolumeElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveParametrization",
+      "purpose": "Positive Parametrization. Formal statement: def helper_positive (E : Set (R k)) (T : (R k) \u2192 R k)"
+    },
+    {
+      "id": "support.ch10.helper_decomposition",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "support.ch10.helper_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_decomposition",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VolumeElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveCellDecomposition",
+      "purpose": "Positive Cell Decomposition. Formal statement: def helper_decomposition (E : Set (R k)) (t : List ((R k) \u2192 R k))"
+    },
+    {
+      "id": "support.ch10.helper_region_compact",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P256L019.example_10_4_compact",
+        "support.ch10.helper_region",
+        "support.ch10.helper_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_region_compact",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VolumeElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CompactRegion",
+      "purpose": "Compact Region. Formal statement: theorem helper_region_compact {E : Set (R k)} {t : List ((R k) \u2192 R k)} (h : \u2200 T \u2208 t, helper_positive E T) : IsCompact (helper_region t) \u2227 helper_region t \u2286 E"
+    },
+    {
+      "id": "support.ch10.helper_image_edge",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "P256L019.example_10_4_closed",
+        "P279L046.definition_10_31_closure",
+        "support.ch10.helper_simplex_frontier",
+        "support.ch10.helper_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_image_edge",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VolumeElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NullImageEdge",
+      "purpose": "Null Image Edge. Formal statement: theorem helper_image_edge {T : (R k) \u2192 R k} {E : Set (R k)} (h : helper_positive E T) : \u2200\u1d50 x \u2202volume, x \u2208 T '' Q k \u2192 x \u2208 interior (T '' Q k)"
+    },
+    {
+      "id": "support.ch10.helper_region_stokes",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "P256L019.example_10_4_compact",
+        "P263L032.definition_10_11_jacobian",
+        "P269L037.definition_10_18",
+        "P276L030.definition_10_26_identity",
+        "P279L003.definition_10_30_integral",
+        "P279L014.definition_10_30_boundary",
+        "P279L014.definition_10_30_compat",
+        "P279L037.definition_10_31",
+        "P279L049.definition_10_31_image",
+        "P280L012.definition_10_31_union",
+        "P282L016.theorem_10_33_simplex",
+        "support.ch10.helper_vertices",
+        "support.ch10.helper_top_substitution",
+        "support.ch10.helper_region",
+        "support.ch10.helper_decomposition",
+        "support.ch10.helper_region_compact",
+        "support.ch10.helper_image_edge"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_region_stokes",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VolumeElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveRegionStokes",
+      "purpose": "Positive Region Stokes. Formal statement: theorem helper_region_stokes {E : Set (R (k+1))} {t : List ((R (k+1)) \u2192 R (k+1))} {A : (Fin k \u2192 Fin (k+1)) \u2192 (R (k+1)) \u2192 \u211d} {g : (R (k+1)) \u2192 \u211d} (h : helper_decomposition E t) (o : IsOpen E) (a : \u2200 I, ContDiffOn \u211d 1 (A I) E) (c : ContinuousOn g E) (e : \u2200 x \u2208 E, (\u2211 I, definition_10_18 A I x * J I id x) = g x) : Cint (bd t) A = \u222b x in helper_region t, g x"
+    },
+    {
+      "id": "support.ch10.helper_green",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_green",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Green.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GreenForm",
+      "purpose": "Green Form. Formal statement: def helper_green (\u03b1 \u03b2 : (R 2) \u2192 \u211d) (I : Fin 1 \u2192 Fin 2)"
+    },
+    {
+      "id": "support.ch10.helper_length",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_length",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EuclideanThreeLength",
+      "purpose": "Euclidean Three Length. Formal statement: def helper_length (x : R 3) := \u2016(WithLp.toLp 2 x : EuclideanSpace \u211d (Fin 3))\u2016"
+    },
+    {
+      "id": "support.ch10.helper_length_sq",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_length"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_length_sq",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LengthSquaredDotProduct",
+      "purpose": "Length Squared Dot Product. Formal statement: theorem helper_length_sq (v : R 3) : len v ^ 2 = v \u2b1d\u1d65 v"
+    },
+    {
+      "id": "support.ch10.helper_length_cont",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_length"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_length_cont",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ContinuousLength",
+      "purpose": "Continuous Length. Formal statement: theorem helper_length_cont : Continuous len"
+    },
+    {
+      "id": "support.ch10.helper_normal_cont",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P292L021.definition_10_46"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_normal_cont",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ContinuousNormal",
+      "purpose": "Continuous Normal. Formal statement: theorem helper_normal_cont {D : Set (R 2)} (h : \u2200 p \u2208 D, ContDiffAt \u211d 1 \u03a6 p) : ContinuousOn (N \u03a6) D"
+    },
+    {
+      "id": "support.ch10.helper_box_approx",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_box_approx",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AreaElement.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoxApproximation",
+      "purpose": "Box Approximation. Formal statement: theorem helper_box_approx (B : Box (Fin 2)) (g : (R 2) \u2192 \u211d) (c : ContinuousOn g B.Icc) (l : IntegrationParams) : HasIntegral B l g ((volume : Measure (R 2)).toBoxAdditive.toSMul (E := \u211d)) (\u222b x in B.Icc, g x)"
+    },
+    {
+      "id": "support.ch10.helper_torus_positive",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_torus_positive",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveTubeRadius",
+      "purpose": "Positive Tube Radius. Formal statement: theorem helper_torus_positive (h : a < b) {t : \u211d} (l : t \u2208 Icc 0 a) (u : \u211d) : 0 < b + t*sin u"
+    },
+    {
+      "id": "support.ch10.helper_torus_radius",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P294L014.example_10_47"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_torus_radius",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TubeRadiusSquared",
+      "purpose": "Tube Radius Squared. Formal statement: theorem helper_torus_radius (b : \u211d) (x : R 3) : (T b x 1)^2 + (T b x 2)^2 = (b+x 0*sin (x 1))^2"
+    },
+    {
+      "id": "support.ch10.helper_angle_unique",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_angle_unique",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UniqueInteriorAngle",
+      "purpose": "Unique Interior Angle. Formal statement: theorem helper_angle_unique {s t : \u211d} (p : s \u2208 Ioo 0 (2*\u03c0)) (q : t \u2208 Ioo 0 (2*\u03c0)) (c : cos s = cos t) (u : sin s = sin t) : s = t"
+    },
+    {
+      "id": "support.ch10.helper_torus_interior",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P294L010.example_10_47_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_torus_interior",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.InteriorTubeCoordinates",
+      "purpose": "Interior Tube Coordinates. Formal statement: theorem helper_torus_interior {x : R 3} (h : x \u2208 interior (K a)) : \u2200 i, x i \u2208 Ioo 0 (![a,2*\u03c0,2*\u03c0] i)"
+    },
+    {
+      "id": "support.ch10.helper_torus_smooth",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P294L014.example_10_47"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_torus_smooth",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothTubeMap",
+      "purpose": "Smooth Tube Map. Formal statement: theorem helper_torus_smooth (b : \u211d) : ContDiff \u211d 2 (T b)"
+    },
+    {
+      "id": "support.ch10.helper_torus_derivative",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P294L014.example_10_47",
+        "support.ch10.helper_torus_smooth"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_torus_derivative",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidTorus.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TubeDerivative",
+      "purpose": "Tube Derivative. Formal statement: theorem helper_torus_derivative (b : \u211d) (x w : R 3) : let r := b + x 0 * sin (x 1) let s := w 0 * sin (x 1) + x 0 * (cos (x 1) * w 1) fderiv \u211d (T b) x w = ![w 0 * cos (x 1) - x 0 * sin (x 1) * w 1, s*cos (x 2) - r*sin (x 2)*w 2,s*sin (x 2) + r*cos (x 2)*w 2]"
+    },
+    {
+      "id": "support.ch10.helper_interior_volume",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_interior_volume",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeVolume.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VolumeByInteriorJacobian",
+      "purpose": "Volume By Interior Jacobian. Formal statement: theorem helper_interior_volume {D : Set (R k)} {g : (R k) \u2192 R k} (s : Convex \u211d D) (c : Differentiable \u211d g) (j : InjOn g (interior D)) (p : \u2200 x \u2208 D, 0 \u2264 (fderiv \u211d g x).det) : volume.real (g '' D) = \u222b x in D, (fderiv \u211d g x).det"
+    },
+    {
+      "id": "support.ch10.helper_surface_derivative",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P294L014.example_10_47",
+        "P294L039.example_10_47_surface",
+        "support.ch10.helper_torus_smooth"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_surface_derivative",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TubeSurfaceDerivative",
+      "purpose": "Tube Surface Derivative. Formal statement: theorem helper_surface_derivative (a b : \u211d) (u w : R 2) : fderiv \u211d (Z a b) u w = fderiv \u211d (T b) ![a,u 0,u 1] ![0,w 0,w 1]"
+    },
+    {
+      "id": "support.ch10.helper_surface_smooth",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P294L039.example_10_47_surface",
+        "support.ch10.helper_torus_smooth"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_surface_smooth",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TubeSurface.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothTorusSurface",
+      "purpose": "Smooth Torus Surface. Formal statement: theorem helper_surface_smooth (a b : \u211d) : ContDiff \u211d 2 (Z a b)"
     }
   ],
   "source_issues": [
