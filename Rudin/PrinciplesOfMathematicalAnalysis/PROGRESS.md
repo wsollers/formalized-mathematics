@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 9 through PDF 247.
-Verified through Example 9.29, formula (58) applied to the system. Eighteen disputed originals
+Updated 2026-12-16. Reviewed Chapter 9 through PDF 253.
+Verified through Chapter 9 Exercise 11. Eighteen disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,14 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 247 (PDF 1–247) |
+| Fully image-audited pages | 253 (PDF 1–253) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,861 |
+| Verified source declarations | 1,878 |
 | Inventoried disputed source statements | 18 |
-| Total inventoried unverified source entries | 18 (18 disputed, 0 pending) |
-| Direct aliases checked | 2,416 |
+| Total inventoried unverified source entries | 38 (18 disputed, 20 pending) |
+| Direct aliases checked | 2,433 |
 | Verified supporting declarations counted separately | 555 |
-| Chapter 9 verified source / supporting declarations | 141 / 11 |
+| Chapter 9 verified source / supporting declarations | 158 / 11 |
 | Chapter 8 verified source / supporting declarations | 202 / 98 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
@@ -32,14 +32,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 1,599 |
-| Reviewed candidate dispositions | 4,053 |
+| Remaining unreviewed OCR paragraph candidates | 1,478 |
+| Reviewed candidate dispositions | 4,174 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,861 verified entries include definitions, examples, identities, claims,
+1,878 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -485,10 +485,12 @@ open set. Graph values lie in the projection kernel.
 
 The determinant expansion sums over all tuples, with repeated indices contributing zero. The mixed-partial argument uses two applications of the mean value theorem on a rectangle. Theorem 9.42 uses the Chapter 7 uniform-limit theorem for the Riemann–Stieltjes integral. In 9.43 the Gaussian integral uses differentiation under the integral and integration by parts. The undivided differential equation holds for all real parameters, while division in (109) requires a nonzero parameter.
 
+Exercises 1–5 use real submodules and Riesz representation. Exercise 6 uses total division at the origin and tests the diagonal. Exercise 7 telescopes changes along coordinate segments using a separate bound for each partial. Exercise 10 only needs the segment between the two points to lie in the domain. Removing the vertical axis gives a counterexample without this condition.
+
 ## Validation
 
 Both build cascades passed through Example 9.29. All 17 checker regression tests passed at the Chapter 8 checkpoint.
-The shared compiler audit checked 2,416 declarations and 4,832 constants
+The shared compiler audit checked 2,433 declarations and 4,866 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -498,5 +500,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 9 Exercise 1, PDF 248 / printed 239.
+The next source position is Chapter 9 Exercise 12, PDF 248–249 / printed 239–240.
 The PDF and OCR remain outside Git.

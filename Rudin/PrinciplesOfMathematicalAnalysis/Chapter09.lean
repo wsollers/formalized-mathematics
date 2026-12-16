@@ -35,3 +35,7 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SmoothSlices
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CosineError
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Gaussian
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianError
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Exercises01
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Exercise06
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Exercise07
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Exercises08
