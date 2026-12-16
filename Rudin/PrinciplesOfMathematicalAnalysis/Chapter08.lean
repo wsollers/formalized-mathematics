@@ -8,3 +8,8 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Trigonometry
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Roots
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Modes
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigPolynomials
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Projection
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IntervalModes
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealModes
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PartialEnergy
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DirichletKernel

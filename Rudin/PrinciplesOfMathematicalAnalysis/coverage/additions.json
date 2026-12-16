@@ -39541,11 +39541,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Pairwise orthogonality on the interval and unit square integral for normalization.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_10",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.OrthogonalSystem",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Projection.lean",
+    "formal_statement": "def definition_8_10 (v : ι → E) := ∀ i j, i ≠ j → inner ℂ (v i) (v j) = 0"
   },
   {
     "id": "P194L031.definition_8_9_period",
@@ -39570,5 +39571,1636 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModePeriod",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
     "formal_statement": "theorem definition_8_9_period (n : ℤ) : Function.Periodic (Mode n) (2*π)"
+  },
+  {
+    "id": "P196L003.definition_8_10_normal",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 196,
+      "printed_page": "187",
+      "line_start": 3,
+      "line_end": 7
+    },
+    "original_identifier": "definition 8 10 normal",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Unit norm and pairwise orthogonality characterize orthonormality.",
+    "status": "verified",
+    "dependencies": [
+      "P195L048.definition_8_10"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_10_normal",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.OrthonormalSystem",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Projection.lean",
+    "formal_statement": "theorem definition_8_10_normal : Orthonormal ℂ v ↔ OrthogonalSystem v ∧ ∀ i, ‖v i‖ = 1"
+  },
+  {
+    "id": "P196L008.definition_8_10_modes",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 196,
+      "printed_page": "187",
+      "line_start": 8,
+      "line_end": 13
+    },
+    "original_identifier": "definition 8 10 modes",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex exponentials normalized by the square root of the period.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_vector"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_10_modes",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NormalizedMode",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/IntervalModes.lean",
+    "formal_statement": "def definition_8_10_modes (n : ℤ) : H := ((√(2*π):ℝ):ℂ)⁻¹ • ModeVector n"
+  },
+  {
+    "id": "P196L008.definition_8_10_complex",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 196,
+      "printed_page": "187",
+      "line_start": 8,
+      "line_end": 13
+    },
+    "original_identifier": "definition 8 10 complex",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Normalized integer exponentials are orthonormal on the symmetric period.",
+    "status": "verified",
+    "dependencies": [
+      "P196L008.definition_8_10_modes",
+      "support.ch08.helper_gram",
+      "support.ch08.helper_root_square"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_10_complex",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ComplexTrigonometricSystem",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/IntervalModes.lean",
+    "formal_statement": "theorem definition_8_10_complex : Orthonormal ℂ NormalizedMode"
+  },
+  {
+    "id": "P196L008.definition_8_10_real",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 196,
+      "printed_page": "187",
+      "line_start": 8,
+      "line_end": 13
+    },
+    "original_identifier": "definition 8 10 real",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Normalized constant and positive sine and cosine frequencies are orthonormal.",
+    "status": "verified",
+    "dependencies": [
+      "P196L008.definition_8_10_modes",
+      "P196L008.definition_8_10_complex",
+      "support.ch08.helper_gram",
+      "support.ch08.helper_real_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_10_real",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealTrigonometricSystem",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/RealModes.lean",
+    "formal_statement": "theorem definition_8_10_real : Orthonormal ℂ RealModeVector"
+  },
+  {
+    "id": "P196L014.definition_8_10_coeff",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 196,
+      "printed_page": "187",
+      "line_start": 14,
+      "line_end": 19
+    },
+    "original_identifier": "definition 8 10 coeff",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Coefficient relative to an orthonormal system.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_10_coeff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RelativeCoefficient",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Projection.lean",
+    "formal_statement": "def definition_8_10_coeff (v : ι → E) (f : E) (i : ι) := inner ℂ (v i) f"
+  },
+  {
+    "id": "P196L014.definition_8_10_integral",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 196,
+      "printed_page": "187",
+      "line_start": 14,
+      "line_end": 19
+    },
+    "original_identifier": "definition 8 10 integral",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integral formula for the inner product on the interval.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_10_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IntervalCoefficient",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Projection.lean",
+    "formal_statement": "theorem definition_8_10_integral {a b : ℝ} (v f : Lp ℂ 2 (volume.restrict (Icc a b))) : inner ℂ v f = ∫ x in Icc a b, f x * conj (v x)"
+  },
+  {
+    "id": "P196L020.definition_8_10_sum",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 196,
+      "printed_page": "187",
+      "line_start": 20,
+      "line_end": 29
+    },
+    "original_identifier": "definition 8 10 sum",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Finite partial sums with relative coefficients imply no pointwise convergence by definition.",
+    "status": "verified",
+    "dependencies": [
+      "P196L014.definition_8_10_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_10_sum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.OrthogonalPartialSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Projection.lean",
+    "formal_statement": "def definition_8_10_sum (v : ι → E) (f : E) (s : Finset ι)"
+  },
+  {
+    "id": "P196L031.theorem_8_11",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 196,
+      "printed_page": "187",
+      "line_start": 31,
+      "line_end": 17,
+      "pdf_page_end": 197
+    },
+    "original_identifier": "theorem 8 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Finite orthogonal partial sums uniquely minimize squared error among the same frequencies.",
+    "status": "verified",
+    "dependencies": [
+      "P196L031.theorem_8_11_identity",
+      "P196L014.definition_8_10_coeff",
+      "P196L020.definition_8_10_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BestMeanSquareApproximation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Projection.lean",
+    "formal_statement": "theorem theorem_8_11 (H : Orthonormal ℂ v) (f : E) (s : Finset ι) (a : ι → ℂ) : ‖f - OrthogonalPartialSum v f s‖^2 ≤ ‖f - ∑ i ∈ s, a i • v i‖^2 ∧ (‖f - OrthogonalPartialSum v f s‖^2 = ‖f - ∑ i ∈ s, a i • v i‖^2 ↔ ∀ i ∈ s, a i = RelativeCoefficient v f i)"
+  },
+  {
+    "id": "P197L017.theorem_8_11_finite",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 197,
+      "printed_page": "188",
+      "line_start": 17,
+      "line_end": 21
+    },
+    "original_identifier": "theorem 8 11 finite",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Squared partial sum norm equals coefficient energy and is bounded by total energy.",
+    "status": "verified",
+    "dependencies": [
+      "P196L020.definition_8_10_sum",
+      "P196L014.definition_8_10_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_11_finite",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FiniteBesselInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Projection.lean",
+    "formal_statement": "theorem theorem_8_11_finite (H : Orthonormal ℂ v) (f : E) (s : Finset ι) : ‖OrthogonalPartialSum v f s‖^2 = ∑ i ∈ s, ‖RelativeCoefficient v f i‖^2 ∧ ∑ i ∈ s, ‖RelativeCoefficient v f i‖^2 ≤ ‖f‖^2"
+  },
+  {
+    "id": "P197L023.theorem_8_12",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 197,
+      "printed_page": "188",
+      "line_start": 23,
+      "line_end": 32
+    },
+    "original_identifier": "theorem 8 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Coefficient squares are summable with bounded sum and coefficients tend to zero.",
+    "status": "verified",
+    "dependencies": [
+      "P196L014.definition_8_10_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BesselInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Projection.lean",
+    "formal_statement": "theorem theorem_8_12 {u : ℕ → E} (H : Orthonormal ℂ u) (f : E) : Summable (fun i => ‖RelativeCoefficient u f i‖^2) ∧ (∑' i, ‖RelativeCoefficient u f i‖^2) ≤ ‖f‖^2 ∧ Tendsto (RelativeCoefficient u f) atTop (𝓝 0)"
+  },
+  {
+    "id": "P197L034.definition_8_13",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 197,
+      "printed_page": "188",
+      "line_start": 34,
+      "line_end": 41
+    },
+    "original_identifier": "definition 8 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Periodic integrable functions and their symmetric Fourier sums.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PeriodicFourierSeries",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/PartialEnergy.lean",
+    "formal_statement": "def definition_8_13 (f : ℝ → ℂ) : Prop"
+  },
+  {
+    "id": "P197L041.definition_8_13_bound",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 197,
+      "printed_page": "188",
+      "line_start": 41,
+      "line_end": 8,
+      "pdf_page_end": 198
+    },
+    "original_identifier": "definition 8 13 bound",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Normalized energy bounds finite coefficient sums.",
+    "status": "verified",
+    "dependencies": [
+      "P195L021.definition_8_9_coeff",
+      "P196L008.definition_8_10_modes",
+      "P196L008.definition_8_10_complex",
+      "support.ch08.helper_inner_mode",
+      "support.ch08.helper_root_square",
+      "support.ch08.helper_interval_energy"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_13_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierEnergyBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/IntervalModes.lean",
+    "formal_statement": "theorem definition_8_13_bound (f : ℝ → ℂ) (hf : MemLp f 2 μ) (s : Finset ℤ) : ∑ m ∈ s, ‖FourierCoefficient f m‖^2 ≤ (∫ x in -π..π, ‖f x‖^2) / (2*π)"
+  },
+  {
+    "id": "P198L003.definition_8_13_energy",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 198,
+      "printed_page": "189",
+      "line_start": 3,
+      "line_end": 8
+    },
+    "original_identifier": "definition 8 13 energy",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Normalized squared integral of the partial sum equals finite coefficient energy.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_gram",
+      "support.ch08.helper_interval_energy",
+      "support.ch08.helper_l2_sum",
+      "P195L014.definition_8_9_partial",
+      "P195L021.definition_8_9_coeff",
+      "P195L021.definition_8_9_fourier",
+      "support.ch08.helper_vector"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_13_energy",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierPartialEnergy",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/PartialEnergy.lean",
+    "formal_statement": "theorem definition_8_13_energy (f : ℝ → ℂ) (N : ℕ) : (∫ t in -π..π, ‖FourierPartialSum f N t‖^2) / (2*π) = ∑ i ∈ Finset.Icc (-(N:ℤ)) N, ‖FourierCoefficient f i‖^2"
+  },
+  {
+    "id": "P198L009.definition_8_13_kernel",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 198,
+      "printed_page": "189",
+      "line_start": 9,
+      "line_end": 21
+    },
+    "original_identifier": "definition 8 13 kernel",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Symmetric sum of modes and its sine quotient away from multiples of the period.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_13_kernel",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DirichletKernel",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/DirichletKernel.lean",
+    "formal_statement": "def definition_8_13_kernel (N : ℕ) (x : ℝ)"
+  },
+  {
+    "id": "P198L022.definition_8_13_convolution",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 198,
+      "printed_page": "189",
+      "line_start": 22,
+      "line_end": 36
+    },
+    "original_identifier": "definition 8 13 convolution",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Two interval convolution formulas for the partial sum.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P195L014.definition_8_9_partial",
+      "P195L021.definition_8_9_coeff",
+      "P195L021.definition_8_9_fourier",
+      "P194L031.definition_8_9_period",
+      "P198L009.definition_8_13_kernel",
+      "P198L034.period_integral",
+      "support.ch08.helper_mode_shift",
+      "P197L034.definition_8_13"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_13_convolution",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DirichletConvolution",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/DirichletKernel.lean",
+    "formal_statement": "theorem definition_8_13_convolution {f : ℝ → ℂ} (P : PeriodicFourierSeries f) (N : ℕ) (x : ℝ) : FourierPartialSum f N x = (∫ t in -π..π, f t * DirichletKernel N (x-t))/(2*π:ℂ) ∧ FourierPartialSum f N x = (∫ t in -π..π, f (x-t) * DirichletKernel N t)/(2*π:ℂ)"
+  },
+  {
+    "id": "P198L034.period_integral",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 198,
+      "printed_page": "189",
+      "line_start": 34,
+      "line_end": 36
+    },
+    "original_identifier": "period integral",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Invariance of the integral over any interval of one period.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.period_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PeriodIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/PartialEnergy.lean",
+    "formal_statement": "theorem period_integral {f : ℝ → ℂ} (P : Function.Periodic f (2*π)) (a : ℝ) : (∫ t in a..a+2*π, f t) = ∫ t in -π..π, f t"
+  },
+  {
+    "id": "P198L041.theorem_8_14",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 198,
+      "printed_page": "189",
+      "line_start": 41,
+      "line_end": 24,
+      "pdf_page_end": 199
+    },
+    "original_identifier": "theorem 8 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pointwise convergence under a local linear bound on increments.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_14",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LocalFourierConvergence",
+    "lean_file": null
+  },
+  {
+    "id": "P198L047.dirichlet_error",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 198,
+      "printed_page": "189",
+      "line_start": 47,
+      "line_end": 24,
+      "pdf_page_end": 199
+    },
+    "original_identifier": "dirichlet error",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Normalized kernel mass, bounded auxiliary function and oscillatory integral formula.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.dirichlet_error",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierErrorFormula",
+    "lean_file": null
+  },
+  {
+    "id": "P199L026.localization",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 199,
+      "printed_page": "190",
+      "line_start": 26,
+      "line_end": 42
+    },
+    "original_identifier": "localization",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Vanishing on an open interval gives zero limit there and local agreement gives asymptotically equal sums.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.localization",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierLocalization",
+    "lean_file": null
+  },
+  {
+    "id": "P199L043.theorem_8_15",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 199,
+      "printed_page": "190",
+      "line_start": 43,
+      "line_end": 57
+    },
+    "original_identifier": "theorem 8 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous periodic functions admit uniform approximation by trigonometric polynomials.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigonometricApproximation",
+    "lean_file": null
+  },
+  {
+    "id": "P200L003.theorem_8_16",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 200,
+      "printed_page": "191",
+      "line_start": 3,
+      "line_end": 6,
+      "pdf_page_end": 201
+    },
+    "original_identifier": "theorem 8 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Mean square convergence, mixed integral formula and energy identity for periodic integrable functions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ParsevalIdentity",
+    "lean_file": null
+  },
+  {
+    "id": "P200L018.quadratic_mean",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 200,
+      "printed_page": "191",
+      "line_start": 18,
+      "line_end": 22
+    },
+    "original_identifier": "quadratic mean",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Normalized integral square norm.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.quadratic_mean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.QuadraticMean",
+    "lean_file": null
+  },
+  {
+    "id": "P200L023.periodic_density",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 200,
+      "printed_page": "191",
+      "line_start": 23,
+      "line_end": 40
+    },
+    "original_identifier": "periodic density",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous periodic approximation and mean-square contraction of Fourier partial sums.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.periodic_density",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PeriodicMeanApproximation",
+    "lean_file": null
+  },
+  {
+    "id": "P200L041.parseval_finite",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 200,
+      "printed_page": "191",
+      "line_start": 41,
+      "line_end": 4,
+      "pdf_page_end": 201
+    },
+    "original_identifier": "parseval finite",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pairing of a partial sum and a function equals the finite coefficient pairing, with Schwarz error bound.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.parseval_finite",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ParsevalFinitePairing",
+    "lean_file": null
+  },
+  {
+    "id": "P201L020.definition_8_17",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 201,
+      "printed_page": "192",
+      "line_start": 20,
+      "line_end": 27
+    },
+    "original_identifier": "definition 8 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergent positive-axis integral defining the gamma function for positive arguments.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaIntegral",
+    "lean_file": null
+  },
+  {
+    "id": "P201L029.theorem_8_18",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 201,
+      "printed_page": "192",
+      "line_start": 29,
+      "line_end": 45
+    },
+    "original_identifier": "theorem 8 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Recurrence, factorial values, logarithmic convexity and the Holder estimate.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaProperties",
+    "lean_file": null
+  },
+  {
+    "id": "P202L003.theorem_8_19",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 202,
+      "printed_page": "193",
+      "line_start": 3,
+      "line_end": 32
+    },
+    "original_identifier": "theorem 8 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positive normalized log-convex solutions of the recurrence coincide with gamma.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BohrMollerup",
+    "lean_file": null
+  },
+  {
+    "id": "P202L010.gamma_log_bounds",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 202,
+      "printed_page": "193",
+      "line_start": 10,
+      "line_end": 32
+    },
+    "original_identifier": "gamma log bounds",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Logarithmic difference quotient inequalities and finite-product error estimate for arguments in the unit interval.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.gamma_log_bounds",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaLogBounds",
+    "lean_file": null
+  },
+  {
+    "id": "P202L034.gamma_limit",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 202,
+      "printed_page": "193",
+      "line_start": 34,
+      "line_end": 41
+    },
+    "original_identifier": "gamma limit",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Finite product limit for every positive argument.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.gamma_limit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.EulerGammaLimit",
+    "lean_file": null
+  },
+  {
+    "id": "P202L042.theorem_8_20",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 202,
+      "printed_page": "193",
+      "line_start": 42,
+      "line_end": 21,
+      "pdf_page_end": 203
+    },
+    "original_identifier": "theorem 8 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integral of the beta density equals the gamma quotient for positive arguments.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_20",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaIntegral",
+    "lean_file": null
+  },
+  {
+    "id": "P203L003.beta_properties",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 203,
+      "printed_page": "194",
+      "line_start": 3,
+      "line_end": 21
+    },
+    "original_identifier": "beta properties",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Unit argument value, log convexity, recurrence and normalization in the first variable.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.beta_properties",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaProperties",
+    "lean_file": null
+  },
+  {
+    "id": "P203L022.theorem_8_21",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 203,
+      "printed_page": "194",
+      "line_start": 22,
+      "line_end": 26
+    },
+    "original_identifier": "theorem 8 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Beta integral under the sine squared substitution.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_21",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigonometricBeta",
+    "lean_file": null
+  },
+  {
+    "id": "P203L027.gamma_half",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 203,
+      "printed_page": "194",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "original_identifier": "gamma half",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Gamma at one half equals the square root of pi.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.gamma_half",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaHalfValue",
+    "lean_file": null
+  },
+  {
+    "id": "P203L029.gamma_square",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 203,
+      "printed_page": "194",
+      "line_start": 29,
+      "line_end": 31
+    },
+    "original_identifier": "gamma square",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Gamma integral after squaring the integration variable.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.gamma_square",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GaussianGammaSubstitution",
+    "lean_file": null
+  },
+  {
+    "id": "P203L032.gaussian",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 203,
+      "printed_page": "194",
+      "line_start": 32,
+      "line_end": 35
+    },
+    "original_identifier": "gaussian",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Full real Gaussian integral.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.gaussian",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GaussianIntegral",
+    "lean_file": null
+  },
+  {
+    "id": "P203L036.duplication",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 203,
+      "printed_page": "194",
+      "line_start": 36,
+      "line_end": 40
+    },
+    "original_identifier": "duplication",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Gamma duplication formula for positive arguments.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.duplication",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaDuplication",
+    "lean_file": null
+  },
+  {
+    "id": "P203L041.theorem_8_22",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 203,
+      "printed_page": "194",
+      "line_start": 41,
+      "line_end": 47,
+      "pdf_page_end": 204
+    },
+    "original_identifier": "theorem 8 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Asymptotic ratio for gamma at a continuous positive argument, with factorial specialization.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealStirling",
+    "lean_file": null
+  },
+  {
+    "id": "P204L003.stirling_aux",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 204,
+      "printed_page": "195",
+      "line_start": 3,
+      "line_end": 16
+    },
+    "original_identifier": "stirling aux",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Transformed gamma integral and continuous monotone logarithmic correction with endpoint limits.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.stirling_aux",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingAuxiliary",
+    "lean_file": null
+  },
+  {
+    "id": "P204L016.stirling_dominance",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 204,
+      "printed_page": "195",
+      "line_start": 16,
+      "line_end": 40
+    },
+    "original_identifier": "stirling dominance",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Rescaled integral, local uniform Gaussian limit, negative and positive tail majorants and convergence of integrals.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.stirling_dominance",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingDomination",
+    "lean_file": null
+  },
+  {
+    "id": "P205L004.exercise_8_1",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 205,
+      "printed_page": "196",
+      "line_start": 4,
+      "line_end": 11
+    },
+    "original_identifier": "exercise 8 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Smooth extension of the exponential of negative reciprocal square with every derivative zero at the origin.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FlatExponential",
+    "lean_file": null
+  },
+  {
+    "id": "P205L012.exercise_8_2",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 205,
+      "printed_page": "196",
+      "line_start": 12,
+      "line_end": 23
+    },
+    "original_identifier": "exercise 8 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Two unequal iterated sums of the signed triangular array.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TriangularArray",
+    "lean_file": null
+  },
+  {
+    "id": "P205L024.exercise_8_3",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 205,
+      "printed_page": "196",
+      "line_start": 24,
+      "line_end": 28
+    },
+    "original_identifier": "exercise 8 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Interchange nonnegative double sums including infinite outcomes.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NonnegativeDoubleSum",
+    "lean_file": null
+  },
+  {
+    "id": "P205L029.exercise_8_4",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 205,
+      "printed_page": "196",
+      "line_start": 29,
+      "line_end": 39
+    },
+    "original_identifier": "exercise 8 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Difference quotients for exponential and logarithm, variable power limit at zero and exponential sequence limit.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BasicLimits",
+    "lean_file": null
+  },
+  {
+    "id": "P206L003.exercise_8_5",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 3,
+      "line_end": 17
+    },
+    "original_identifier": "exercise 8 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Four limits involving variable powers, nth roots and trigonometric differences.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RefinedLimits",
+    "lean_file": null
+  },
+  {
+    "id": "P206L018.exercise_8_6",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 18,
+      "line_end": 25
+    },
+    "original_identifier": "exercise 8 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine nonzero differentiable and continuous solutions of the multiplicative addition equation.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialEquation",
+    "lean_file": null
+  },
+  {
+    "id": "P206L026.exercise_8_7",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 26,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 8 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Strict bounds for the sine quotient on the first quadrant.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.JordanBounds",
+    "lean_file": null
+  },
+  {
+    "id": "P206L028.exercise_8_8",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 28,
+      "line_end": 31
+    },
+    "original_identifier": "exercise 8 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine of integer multiples and failure for a fractional multiplier.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MultipleAngleBound",
+    "lean_file": null
+  },
+  {
+    "id": "P206L032.exercise_8_9",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 32,
+      "line_end": 37
+    },
+    "original_identifier": "exercise 8 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergence and numerical value of the harmonic correction and threshold estimate for sum greater than one hundred.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.EulerConstant",
+    "lean_file": null
+  },
+  {
+    "id": "P206L038.exercise_8_10",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 38,
+      "line_end": 12,
+      "pdf_page_end": 207
+    },
+    "original_identifier": "exercise 8 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Divergence of reciprocal primes and comparison by a finite Euler product.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PrimeReciprocals",
+    "lean_file": null
+  },
+  {
+    "id": "P207L013.exercise_8_11",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 207,
+      "printed_page": "198",
+      "line_start": 13,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 8 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Small positive parameter limit of normalized Laplace integral for locally integrable functions tending to one.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LaplaceFinalValue",
+    "lean_file": null
+  },
+  {
+    "id": "P207L021.exercise_8_12",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 207,
+      "printed_page": "198",
+      "line_start": 21,
+      "line_end": 28
+    },
+    "original_identifier": "exercise 8 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Periodic pulse coefficients, sine sum, squared sine sum, sinc square integral and half-period specialization.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseSeries",
+    "lean_file": null
+  },
+  {
+    "id": "P207L029.exercise_8_13",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 207,
+      "printed_page": "198",
+      "line_start": 29,
+      "line_end": 34
+    },
+    "original_identifier": "exercise 8 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sawtooth Parseval evaluation of the sum of reciprocal squares.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SawtoothBasel",
+    "lean_file": null
+  },
+  {
+    "id": "P208L003.exercise_8_14",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 208,
+      "printed_page": "199",
+      "line_start": 3,
+      "line_end": 12
+    },
+    "original_identifier": "exercise 8 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cosine expansion of the squared tent and reciprocal square and fourth power sums.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_14",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.QuadraticCosines",
+    "lean_file": null
+  },
+  {
+    "id": "P208L013.exercise_8_15",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 208,
+      "printed_page": "199",
+      "line_start": 13,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 8 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cesaro kernel formula, positivity, mass, tail, convolution and uniform Fejer convergence.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerUniform",
+    "lean_file": null
+  },
+  {
+    "id": "P208L042.exercise_8_16",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 208,
+      "printed_page": "199",
+      "line_start": 42,
+      "line_end": 45
+    },
+    "original_identifier": "exercise 8 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cesaro sums tend to the midpoint of the unilateral limits.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerPointwise",
+    "lean_file": null
+  },
+  {
+    "id": "P209L011.exercise_8_17",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 11,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 8 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded frequency times coefficient and midpoint convergence for global and local monotonicity.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MonotoneFourier",
+    "lean_file": null
+  },
+  {
+    "id": "P209L025.exercise_8_18",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 25,
+      "line_end": 32
+    },
+    "original_identifier": "exercise 8 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine signs of both trigonometric expressions on the first quadrant.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigSigns",
+    "lean_file": null
+  },
+  {
+    "id": "P209L033.exercise_8_19",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 33,
+      "line_end": 40
+    },
+    "original_identifier": "exercise 8 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Periodic continuous averages for an irrational rotation converge to the period mean at every start.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IrrationalAverages",
+    "lean_file": null
+  },
+  {
+    "id": "P209L041.exercise_8_20",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 209,
+      "printed_page": "200",
+      "line_start": 41,
+      "line_end": 65
+    },
+    "original_identifier": "exercise 8 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Piecewise chord and tangent estimates, integrals, log-factorial bounds and exponential ratio.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_20",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ElementaryStirling",
+    "lean_file": null
+  },
+  {
+    "id": "P210L007.exercise_8_21",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 210,
+      "printed_page": "201",
+      "line_start": 7,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 8 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Normalized absolute Dirichlet integrals grow logarithmically with bounded remainder.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_21",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LebesgueConstants",
+    "lean_file": null
+  },
+  {
+    "id": "P210L021.exercise_8_22",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 210,
+      "printed_page": "201",
+      "line_start": 21,
+      "line_end": 37
+    },
+    "original_identifier": "exercise 8 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "General real binomial series, differential equation and positive gamma form.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_22",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NewtonBinomial",
+    "lean_file": null
+  },
+  {
+    "id": "P210L038.exercise_8_23",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 210,
+      "printed_page": "201",
+      "line_start": 38,
+      "line_end": 54
+    },
+    "original_identifier": "exercise 8 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Logarithmic derivative integral is an integer for smooth nonvanishing loops. Compute the index of integer windings.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_23",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CurveIndex",
+    "lean_file": null
+  },
+  {
+    "id": "P210L055.exercise_8_24",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 210,
+      "printed_page": "201",
+      "line_start": 55,
+      "line_end": 59
+    },
+    "original_identifier": "exercise 8 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Zero index for loops avoiding the negative axis, with translation argument.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_24",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SlitIndex",
+    "lean_file": null
+  },
+  {
+    "id": "P211L009.exercise_8_25",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 211,
+      "printed_page": "202",
+      "line_start": 9,
+      "line_end": 15
+    },
+    "original_identifier": "exercise 8 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Equality of indices for loops satisfying the relative perturbation inequality.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_25",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IndexStability",
+    "lean_file": null
+  },
+  {
+    "id": "P211L016.exercise_8_26",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 211,
+      "printed_page": "202",
+      "line_start": 16,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 8 26",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Well-defined index by close trigonometric approximation with slit and perturbation properties.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_26",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ContinuousIndex",
+    "lean_file": null
+  },
+  {
+    "id": "P211L031.exercise_8_27",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 211,
+      "printed_page": "202",
+      "line_start": 31,
+      "line_end": 49
+    },
+    "original_identifier": "exercise 8 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous complex function with positive integral degree growth has a zero via circle indices.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_27",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AsymptoticRoot",
+    "lean_file": null
+  },
+  {
+    "id": "P211L050.exercise_8_28",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 211,
+      "printed_page": "202",
+      "line_start": 50,
+      "line_end": 63
+    },
+    "original_identifier": "exercise 8 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous map from closed disk to unit circle has a boundary antipode.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_28",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DiskAntipode",
+    "lean_file": null
+  },
+  {
+    "id": "P212L003.exercise_8_29",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 212,
+      "printed_page": "203",
+      "line_start": 3,
+      "line_end": 10
+    },
+    "original_identifier": "exercise 8 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every continuous self-map of the closed disk has a fixed point.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_29",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BrouwerDisk",
+    "lean_file": null
+  },
+  {
+    "id": "P212L011.exercise_8_30",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 212,
+      "printed_page": "203",
+      "line_start": 11,
+      "line_end": 18
+    },
+    "original_identifier": "exercise 8 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Fixed-shift gamma ratio tends to one after scaling.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_30",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaRatio",
+    "lean_file": null
+  },
+  {
+    "id": "P212L019.exercise_8_31",
+    "kind": "exercise",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 212,
+      "printed_page": "203",
+      "line_start": 19,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 8 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sharp scaled mass limit for the polynomial kernels.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_31",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.KernelMassLimit",
+    "lean_file": null
+  },
+  {
+    "id": "P196L031.theorem_8_11_identity",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 196,
+      "printed_page": "187",
+      "line_start": 31,
+      "line_end": 17,
+      "pdf_page_end": 197
+    },
+    "original_identifier": "theorem 8 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Finite orthogonal partial sums uniquely minimize squared error among the same frequencies.",
+    "status": "verified",
+    "dependencies": [
+      "P196L014.definition_8_10_coeff",
+      "P196L020.definition_8_10_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_11_identity",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.OrthogonalErrorIdentity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Projection.lean",
+    "formal_statement": "theorem theorem_8_11_identity (H : Orthonormal ℂ v) (f : E) (s : Finset ι) (a : ι → ℂ) : ‖f - ∑ i ∈ s, a i • v i‖^2 = ‖f - OrthogonalPartialSum v f s‖^2 + ‖OrthogonalPartialSum v f s - ∑ i ∈ s, a i • v i‖^2"
+  },
+  {
+    "id": "P195L048.definition_8_10_values",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 195,
+      "printed_page": "186",
+      "line_start": 48,
+      "line_end": 7,
+      "pdf_page_end": 196
+    },
+    "original_identifier": "definition 8 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pairwise orthogonality on the interval and unit square integral for normalization.",
+    "status": "verified",
+    "dependencies": [
+      "P191L009.trig_definitions",
+      "P194L038.definition_8_9_mode",
+      "P196L008.definition_8_10_modes",
+      "support.ch08.helper_mode_circle",
+      "support.ch08.helper_mem_mode",
+      "support.ch08.helper_real_mode",
+      "support.ch08.helper_vector"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_10_values",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealModeRepresentatives",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/RealModes.lean",
+    "formal_statement": "theorem definition_8_10_values (n : ℕ) : (∀ᵐ t ∂μ, RealModeVector none t = ((√(2*π):ℝ):ℂ)⁻¹) ∧ (∀ᵐ t ∂μ, RealModeVector (some (n,false)) t = cos ((n+1:ℝ)*t) / ((√π:ℝ):ℂ)) ∧ (∀ᵐ t ∂μ, RealModeVector (some (n,true)) t = sin ((n+1:ℝ)*t) / ((√π:ℝ):ℂ))"
+  },
+  {
+    "id": "P197L034.definition_8_13_sine",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 197,
+      "printed_page": "188",
+      "line_start": 34,
+      "line_end": 41
+    },
+    "original_identifier": "definition 8 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Periodic integrable functions and their symmetric Fourier sums.",
+    "status": "verified",
+    "dependencies": [
+      "P191L009.trig_definitions",
+      "P198L009.definition_8_13_kernel",
+      "support.ch06.helper_circle",
+      "support.ch08.helper_mode_circle",
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_13_sine",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DirichletSineQuotient",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/DirichletKernel.lean",
+    "formal_statement": "theorem definition_8_13_sine (N : ℕ) (x : ℝ) (p : sin (x/2) ≠ 0) : DirichletKernel N x = (sin ((N+(1/2:ℝ))*x) : ℂ) / sin (x/2)"
   }
 ]

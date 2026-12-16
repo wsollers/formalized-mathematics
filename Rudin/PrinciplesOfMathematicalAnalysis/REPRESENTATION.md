@@ -825,3 +825,13 @@ phase claims are separate results, without reproducing the entire
 contradiction argument. Fourier frequencies are integers with symmetric
 finite cutoffs. The normalized coefficient uses the complex interval
 integral. The calculations in 8.9 apply to finite sums of continuous modes.
+
+The interval model for 8.10–8.13 is complex L² with ordinary restricted
+volume. The inner product is linear in the second argument. Functions
+equal almost everywhere give the same coefficients. The real modes
+are represented by paired complex modes, with their pointwise formulas
+checked almost everywhere. Finite sums use arbitrary finite index sets
+for 8.11 and symmetric integer intervals in 8.13. The sine quotient is
+asserted only where its denominator is nonzero. The finite sum defines
+the kernel everywhere. The convolution formulas need interval integrability
+and periodicity, without any pointwise convergence assumption.

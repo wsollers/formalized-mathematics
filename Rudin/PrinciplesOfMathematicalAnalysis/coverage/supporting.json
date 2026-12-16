@@ -5926,5 +5926,127 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/TrigPolynomials.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ConjugateMode",
     "purpose": "Conjugate Mode. Formal statement: theorem helper_conj_mode (n : ℤ) (x : ℝ) : conj (Mode n x) = Mode (-n) x"
+  },
+  {
+    "id": "support.ch08.helper_mem_mode",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P191L009.trig_definitions",
+      "P194L038.definition_8_9_mode",
+      "support.ch08.helper_mode_circle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_mem_mode",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/IntervalModes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModeSquareIntegrable",
+    "purpose": "Mode Square Integrable. Formal statement: theorem helper_mem_mode (n : ℤ) : MemLp (Mode n) 2 μ"
+  },
+  {
+    "id": "support.ch08.helper_vector",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_mem_mode",
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_vector",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/IntervalModes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModeVector",
+    "purpose": "Mode Vector. Formal statement: def helper_vector (n : ℤ) : H := (helper_mem_mode n).toLp (Mode n)"
+  },
+  {
+    "id": "support.ch08.helper_inner_mode",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P196L014.definition_8_10_integral",
+      "support.ch08.helper_conj_mode",
+      "support.ch08.helper_mem_mode",
+      "support.ch08.helper_vector",
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_inner_mode",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/IntervalModes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IntervalModeInnerProduct",
+    "purpose": "Interval Mode Inner Product. Formal statement: theorem helper_inner_mode (f : ℝ → ℂ) (hf : MemLp f 2 μ) (m : ℤ) : inner ℂ (ModeVector m) (hf.toLp f) = ∫ x in -π..π, f x * Mode (-m) x"
+  },
+  {
+    "id": "support.ch08.helper_gram",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L046.definition_8_9_mean",
+      "support.ch08.helper_modes",
+      "support.ch08.helper_mem_mode",
+      "support.ch08.helper_inner_mode",
+      "P194L038.definition_8_9_mode",
+      "support.ch08.helper_vector"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_gram",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/IntervalModes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModeGramMatrix",
+    "purpose": "Mode Gram Matrix. Formal statement: theorem helper_gram (m n : ℤ) : inner ℂ (ModeVector m) (ModeVector n) = if m = n then (2*π:ℂ) else 0"
+  },
+  {
+    "id": "support.ch08.helper_root_square",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_root_square",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/IntervalModes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PeriodRootSquare",
+    "purpose": "Period Root Square. Formal statement: theorem helper_root_square : ((√(2*π):ℝ):ℂ)^2 = 2*π"
+  },
+  {
+    "id": "support.ch08.helper_interval_energy",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P196L014.definition_8_10_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_interval_energy",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/IntervalModes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IntervalSquareNorm",
+    "purpose": "Interval Square Norm. Formal statement: theorem helper_interval_energy (f : ℝ → ℂ) (hf : MemLp f 2 μ) : ‖hf.toLp f‖^2 = ∫ x in -π..π, ‖f x‖^2"
+  },
+  {
+    "id": "support.ch08.helper_real_mode",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P196L008.definition_8_10_modes",
+      "support.ch08.helper_vector"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_real_mode",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/RealModes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealModeVector",
+    "purpose": "Real Mode Vector. Formal statement: def helper_real_mode : Option (ℕ × Bool) → H | none => NormalizedMode 0 | some (n,false) => ((2*((√π:ℝ):ℂ))⁻¹) • (ModeVector (n+1:ℕ) + ModeVector (-(↑(n+1:ℕ):ℤ))) | some (n,true) => ((2*((√π:ℝ):ℂ)*Complex.I)⁻¹) • (ModeVector (n+1:ℕ) - ModeVector (-(↑(n+1:ℕ):ℤ)))"
+  },
+  {
+    "id": "support.ch08.helper_l2_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_mem_mode",
+      "support.ch08.helper_vector",
+      "P194L038.definition_8_9_mode",
+      "P195L014.definition_8_9_partial"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_l2_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/PartialEnergy.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FiniteModeRepresentative",
+    "purpose": "Finite Mode Representative. Formal statement: theorem helper_l2_sum (c : ℤ → ℂ) (N : ℕ) : (⇑(∑ i ∈ Finset.Icc (-(N:ℤ)) N, c i • ModeVector i)) =ᵐ[μ] TrigPartial c N"
+  },
+  {
+    "id": "support.ch08.helper_mode_shift",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_mode_shift",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/DirichletKernel.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TranslatedMode",
+    "purpose": "Translated Mode. Formal statement: theorem helper_mode_shift (n : ℤ) (x t : ℝ) : Mode n (x-t) = Mode (-n) t * Mode n x"
   }
 ]

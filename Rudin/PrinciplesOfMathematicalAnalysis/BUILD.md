@@ -121,3 +121,5 @@ Chapter 8 uses the same chapter scripts. Powers, Higher, Abel and Recenter
 cover 8.1–8.5. Exponential covers equations (25)–(35).
 Logarithms, Trigonometry and Roots cover 8.6–8.8. Modes and
 TrigPolynomials cover Definition 8.9 and equations (59)–(63).
+Projection, IntervalModes, RealModes, PartialEnergy and DirichletKernel
+cover 8.10–8.13.
