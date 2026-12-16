@@ -9579,5 +9579,148 @@
       "P267L061",
       "P267L063"
     ]
+  },
+  "268": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "96385a76ec83a0e4228b72643d31d030ecd9371db3ec5173c2004ee394adae39",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P268L003.definition_10_16_repeated",
+      "P268L006.definition_10_16_count",
+      "P268L010.definition_10_16_cross",
+      "P268L010.definition_10_16_sign",
+      "P268L006.definition_10_16_sorted",
+      "P268L027.definition_10_16_assoc",
+      "P268L046.definition_10_17"
+    ],
+    "excluded_ids": [
+      "P268L001",
+      "P268L003",
+      "P268L006",
+      "P268L010",
+      "P268L012",
+      "P268L016",
+      "P268L018",
+      "P268L025",
+      "P268L027",
+      "P268L030",
+      "P268L032",
+      "P268L035",
+      "P268L040",
+      "P268L044",
+      "P268L046",
+      "P268L049",
+      "P268L051"
+    ]
+  },
+  "269": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "294c5293730060a804fd59e2fc7434f9c71d8977f50b2b5077f5d19b6c042742",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P268L046.definition_10_17",
+      "P269L003.definition_10_17_pair",
+      "P269L007.definition_10_17_continuous",
+      "P269L010.definition_10_17_distributive",
+      "P269L017.definition_10_17_assoc",
+      "P269L022.definition_10_17_scalar",
+      "P269L029.definition_10_18_df",
+      "P269L037.definition_10_18",
+      "P269L029.definition_10_18_continuous",
+      "P269L043.example_10_19",
+      "P269L046.example_10_19_chain"
+    ],
+    "excluded_ids": [
+      "P269L001",
+      "P269L003",
+      "P269L007",
+      "P269L010",
+      "P269L013",
+      "P269L017",
+      "P269L021",
+      "P269L025",
+      "P269L027",
+      "P269L029",
+      "P269L033",
+      "P269L035",
+      "P269L037",
+      "P269L040",
+      "P269L042",
+      "P269L046",
+      "P269L048"
+    ]
+  },
+  "270": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "1354ac318b24c7f4127a49fce76fde2bf5202a52c22149a833612836b0725201",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P269L043.example_10_19",
+      "P269L046.example_10_19_chain",
+      "P270L010.example_10_19_nonexact",
+      "P270L010.example_10_19_derivative",
+      "P270L010.example_10_19_nonzero",
+      "P270L017.theorem_10_20_a",
+      "P270L023.theorem_10_20_product",
+      "P270L043.theorem_10_20_rotate",
+      "P270L020.theorem_10_20_b"
+    ],
+    "excluded_ids": [
+      "P270L001",
+      "P270L003",
+      "P270L005",
+      "P270L007",
+      "P270L010",
+      "P270L014",
+      "P270L016",
+      "P270L019",
+      "P270L023",
+      "P270L026",
+      "P270L028",
+      "P270L032",
+      "P270L034",
+      "P270L037",
+      "P270L040",
+      "P270L043",
+      "P270L045"
+    ]
+  },
+  "271": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "6d3512e29bb4d9daef7769193944ddd7ea619b92b933b3528413c9ce0f6c27e9",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P270L043.theorem_10_20_rotate",
+      "P270L020.theorem_10_20_b",
+      "P271L009.theorem_10_20_mixed",
+      "P271L009.theorem_10_20_pair",
+      "P271L026.definition_10_21",
+      "P271L033.definition_10_21_component",
+      "P271L026.definition_10_21_continuous"
+    ],
+    "excluded_ids": [
+      "P271L001",
+      "P271L003",
+      "P271L008",
+      "P271L011",
+      "P271L013",
+      "P271L015",
+      "P271L018",
+      "P271L020",
+      "P271L024",
+      "P271L026",
+      "P271L029",
+      "P271L031",
+      "P271L033",
+      "P271L036",
+      "P271L038",
+      "P271L041",
+      "P271L044",
+      "P271L047"
+    ]
   }
 }

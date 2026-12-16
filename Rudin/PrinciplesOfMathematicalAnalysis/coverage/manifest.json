@@ -1961,28 +1961,28 @@
       "printed_page": "259",
       "source_text_sha256": "96385a76ec83a0e4228b72643d31d030ecd9371db3ec5173c2004ee394adae39",
       "line_count": 52,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 269,
       "printed_page": "260",
       "source_text_sha256": "294c5293730060a804fd59e2fc7434f9c71d8977f50b2b5077f5d19b6c042742",
       "line_count": 48,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 270,
       "printed_page": "261",
       "source_text_sha256": "1354ac318b24c7f4127a49fce76fde2bf5202a52c22149a833612836b0725201",
       "line_count": 45,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 271,
       "printed_page": "262",
       "source_text_sha256": "6d3512e29bb4d9daef7769193944ddd7ea619b92b933b3528413c9ce0f6c27e9",
       "line_count": 49,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 272,
@@ -164135,27 +164135,8 @@
       "formal_statement": "def definition_10_16 {p q : \u2115} (I : Fin p \u2192 Fin n) (L : Fin q \u2192 Fin n)"
     },
     {
-      "id": "P268L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P268L003",
-      "kind": "source-candidate",
+      "id": "P268L003.definition_10_16_repeated",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -164164,340 +164145,197 @@
         "line_start": 3,
         "line_end": 4
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 16 repeated",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "If the factors share an index the basic product vanishes.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P265L003.definition_10_13",
+        "P265L004.definition_10_13_zero",
+        "P265L017.definition_10_13_term",
+        "P265L030.definition_10_13_repeated",
+        "P267L051.definition_10_16"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_repeated",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SharedIndexWedgeZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+      "formal_statement": "theorem definition_10_16_repeated {i : Fin p} {j : Fin q} (h : U i = V j) : definition_10_13 E (definition_10_16 U V) 0"
     },
     {
-      "id": "P268L006",
-      "kind": "source-candidate",
+      "id": "P268L006.definition_10_16_count",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 268,
         "printed_page": "259",
         "line_start": 6,
-        "line_end": 8
+        "line_end": 13
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 16 count",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Count the pairs for which the second index precedes the first.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_count",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CrossInversions",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+      "formal_statement": "def definition_10_16_count (U : Fin p \u2192 Fin n) (V : Fin q \u2192 Fin n)"
     },
     {
-      "id": "P268L010",
-      "kind": "source-candidate",
+      "id": "P268L006.definition_10_16_sorted",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 268,
+        "printed_page": "259",
+        "line_start": 6,
+        "line_end": 25
+      },
+      "original_identifier": "definition 10 16 sorted",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Sorting two disjoint increasing tuples gives (53).",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P266L014.definition_10_14_order",
+        "P268L006.definition_10_16_count",
+        "P268L010.definition_10_16_sign"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_sorted",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SortedWedge",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+      "formal_statement": "theorem definition_10_16_sorted (u : StrictMono U) (v : StrictMono V) (b : \u2200 i j, U i \u2260 V j) {x : R (p+q)} {P : (R (p+q)) \u2192 R n} (h : DifferentiableAt \u211d P x) : J (ap U V) P x = (-1 : \u211d) ^ definition_10_16_count U V * J (ap U V \u2218 Tuple.sort (ap U V)) P x"
+    },
+    {
+      "id": "P268L010.definition_10_16_cross",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 268,
         "printed_page": "259",
         "line_start": 10,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P268L012",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 12,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P268L016",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 16,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P268L018",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 18,
         "line_end": 23
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 16 cross",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Split the signature into the two internal signatures and the signs of cross differences.",
+      "status": "verified",
+      "dependencies": [
+        "P266L020.definition_10_14_sign",
+        "support.ch10.helper_tuple_sign"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_cross",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CrossSignature",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+      "formal_statement": "theorem definition_10_16_cross (U : Fin p \u2192 Fin n) (V : Fin q \u2192 Fin n) : sig (ap U V) = sig U * sig V * \u220f i, \u220f j, Int.sign ((U i).val * (-1:\u2124) + (V j).val)"
     },
     {
-      "id": "P268L025",
-      "kind": "source-candidate",
+      "id": "P268L010.definition_10_16_sign",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 268,
         "printed_page": "259",
-        "line_start": 25,
-        "line_end": 25
+        "line_start": 10,
+        "line_end": 23
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 16 sign",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Each negative cross difference contributes one minus sign.",
+      "status": "verified",
+      "dependencies": [
+        "P266L020.definition_10_14_sign",
+        "P266L020.definition_10_14_positive",
+        "P268L006.definition_10_16_count",
+        "P268L010.definition_10_16_cross"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_sign",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasicWedgeSign",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+      "formal_statement": "theorem definition_10_16_sign (u : StrictMono U) (v : StrictMono V) (b : \u2200 i j, U i \u2260 V j) : sig (ap U V) = (-1:\u2124) ^ definition_10_16_count U V"
     },
     {
-      "id": "P268L027",
-      "kind": "source-candidate",
+      "id": "P268L027.definition_10_16_assoc",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 268,
         "printed_page": "259",
         "line_start": 27,
-        "line_end": 28
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P268L030",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 30,
-        "line_end": 30
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P268L032",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 32,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P268L035",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 35,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P268L040",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 40,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P268L044",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 44,
         "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 16 assoc",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Concatenation of three tuples is associative after transport of the length.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_assoc",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasicWedgeAssociativity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+      "formal_statement": "theorem definition_10_16_assoc (U : Fin p \u2192 Fin n) (V : Fin q \u2192 Fin n) (W : Fin r \u2192 Fin n) : ap (ap U V) W = ap U (ap V W) \u2218 Fin.cast (Nat.add_assoc p q r)"
     },
     {
-      "id": "P268L046",
-      "kind": "source-candidate",
+      "id": "P268L046.definition_10_17",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 268,
         "printed_page": "259",
         "line_start": 46,
-        "line_end": 47
+        "line_end": 8,
+        "pdf_page_end": 269
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 17",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Give the coefficient of each concatenated tuple by splitting the tuple between the factors.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WedgeProduct",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+      "formal_statement": "def definition_10_17 (a : (Fin p \u2192 Fin n) \u2192 (R n) \u2192 \u211d) (b : (Fin q \u2192 Fin n) \u2192 (R n) \u2192 \u211d) (L : Fin (p+q) \u2192 Fin n) (x : R n)"
     },
     {
-      "id": "P268L049",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 49,
-        "line_end": 49
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P268L051",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 268,
-        "printed_page": "259",
-        "line_start": 51,
-        "line_end": 52
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P269L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 269,
-        "printed_page": "260",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P269L003",
-      "kind": "source-candidate",
+      "id": "P269L003.definition_10_17_pair",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 269,
         "printed_page": "260",
         "line_start": 3,
-        "line_end": 5
+        "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 17 pair",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Pair coefficients multiply as in (57).",
+      "status": "verified",
+      "dependencies": [
+        "P268L046.definition_10_17"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17_pair",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProductCoefficients",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+      "formal_statement": "theorem definition_10_17_pair (U : Fin p \u2192 Fin n) (V : Fin q \u2192 Fin n) (x : R n) : wedge a b (ap U V) x = a U x * b V x"
     },
     {
-      "id": "P269L007",
-      "kind": "source-candidate",
+      "id": "P269L007.definition_10_17_continuous",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -164506,131 +164344,95 @@
         "line_start": 7,
         "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 17 continuous",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The product has continuous coefficients.",
+      "status": "verified",
+      "dependencies": [
+        "P268L046.definition_10_17"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17_continuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WedgeContinuity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+      "formal_statement": "theorem definition_10_17_continuous (ha : \u2200 I, ContinuousOn (a I) E) (hb : \u2200 L, ContinuousOn (b L) E) (K : Fin (p+q) \u2192 Fin n) : ContinuousOn (wedge a b K) E := (ha _).mul (hb _)"
     },
     {
-      "id": "P269L010",
-      "kind": "source-candidate",
+      "id": "P269L010.definition_10_17_distributive",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 269,
         "printed_page": "260",
         "line_start": 10,
-        "line_end": 11
+        "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 17 distributive",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Both distributive laws hold on presentations.",
+      "status": "verified",
+      "dependencies": [
+        "P268L046.definition_10_17"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17_distributive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WedgeDistributivity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+      "formal_statement": "theorem definition_10_17_distributive : wedge (a+a') b = wedge a b + wedge a' b \u2227 wedge a (b+b') = wedge a b + wedge a b'"
     },
     {
-      "id": "P269L013",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 269,
-        "printed_page": "260",
-        "line_start": 13,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P269L017",
-      "kind": "source-candidate",
+      "id": "P269L017.definition_10_17_assoc",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 269,
         "printed_page": "260",
         "line_start": 17,
-        "line_end": 19
+        "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 17 assoc",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Formula (58) holds on coefficient presentations with the corresponding degree identification.",
+      "status": "verified",
+      "dependencies": [
+        "P268L046.definition_10_17"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17_assoc",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WedgeAssociativity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+      "formal_statement": "theorem definition_10_17_assoc (c : (Fin r \u2192 Fin n) \u2192 (R n) \u2192 \u211d) (K : Fin (p+q+r) \u2192 Fin n) : wedge (wedge a b) c K = wedge a (wedge b c) (K \u2218 Fin.cast (Nat.add_assoc p q r).symm)"
     },
     {
-      "id": "P269L021",
-      "kind": "source-candidate",
+      "id": "P269L022.definition_10_17_scalar",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 269,
         "printed_page": "260",
-        "line_start": 21,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P269L025",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 269,
-        "printed_page": "260",
-        "line_start": 25,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P269L027",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 269,
-        "printed_page": "260",
-        "line_start": 27,
+        "line_start": 22,
         "line_end": 27
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 17 scalar",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Multiplication on either side by a zero-form scales each coefficient.",
+      "status": "verified",
+      "dependencies": [
+        "P268L046.definition_10_17",
+        "P269L003.definition_10_17_pair"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17_scalar",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WedgeZeroForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+      "formal_statement": "theorem definition_10_17_scalar (f : (R n) \u2192 \u211d) (U : Fin p \u2192 Fin n) (x : R n) : wedge (fun _ : Fin 0 \u2192 Fin n => f) a (ap Fin.elim0 U) x = f x * a U x \u2227 wedge a (fun _ : Fin 0 \u2192 Fin n => f) (ap U Fin.elim0) x = f x * a U x"
     },
     {
-      "id": "P269L029",
-      "kind": "source-candidate",
+      "id": "P269L029.definition_10_18_continuous",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -164639,226 +164441,142 @@
         "line_start": 29,
         "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 18 continuous",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A C1 presentation gives continuous coefficients for its exterior derivative.",
+      "status": "verified",
+      "dependencies": [
+        "P269L037.definition_10_18"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_18_continuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExteriorDerivativeContinuous",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+      "formal_statement": "theorem definition_10_18_continuous (o : IsOpen E) (c : \u2200 I, ContDiffOn \u211d 1 (A I) E) (L : Fin (k+1) \u2192 Fin n) : ContinuousOn (definition_10_18 A L) E"
     },
     {
-      "id": "P269L033",
-      "kind": "source-candidate",
+      "id": "P269L029.definition_10_18_df",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 269,
         "printed_page": "260",
-        "line_start": 33,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P269L035",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 269,
-        "printed_page": "260",
-        "line_start": 35,
+        "line_start": 29,
         "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 18 df",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The differential of a scalar function has coordinate partials as coefficients.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_18_df",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FunctionDifferential",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+      "formal_statement": "def definition_10_18_df (f : (R n) \u2192 \u211d) (I : Fin 1 \u2192 Fin n) (x : R n)"
     },
     {
-      "id": "P269L037",
-      "kind": "source-candidate",
+      "id": "P269L037.definition_10_18",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 269,
         "printed_page": "260",
         "line_start": 37,
-        "line_end": 38
+        "line_end": 42
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 18",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Differentiate each coefficient and prepend its differential to the tuple in (60).",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_18",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExteriorDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+      "formal_statement": "def definition_10_18 (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d) (I : Fin (k+1) \u2192 Fin n) (x : R n)"
     },
     {
-      "id": "P269L040",
-      "kind": "source-candidate",
+      "id": "P269L043.example_10_19",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 269,
         "printed_page": "260",
-        "line_start": 40,
-        "line_end": 40
+        "line_start": 43,
+        "line_end": 8,
+        "pdf_page_end": 270
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 19",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The integral of df depends only on the endpoints.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P263L026.definition_10_11_line",
+        "P269L029.definition_10_18_df",
+        "P269L046.example_10_19_chain"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_19",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactFormEndpoints",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+      "formal_statement": "theorem example_10_19 {b : \u211d} (hb : 0 \u2264 b) (c : \u2200 t \u2208 Icc (0:\u211d) b, ContDiffAt \u211d 1 f (\u03b3 t)) (h : \u2200 t \u2208 Icc (0:\u211d) b, ContDiffAt \u211d 1 \u03b3 t) : F (definition_10_18_df f) ((fun u : R 1 => u 0) \u207b\u00b9' Icc 0 b) (fun u => \u03b3 (u 0)) = f (\u03b3 b) - f (\u03b3 0)"
     },
     {
-      "id": "P269L042",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 269,
-        "printed_page": "260",
-        "line_start": 42,
-        "line_end": 44
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P269L046",
-      "kind": "source-candidate",
+      "id": "P269L046.example_10_19_chain",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 269,
         "printed_page": "260",
         "line_start": 46,
-        "line_end": 46
+        "line_end": 3,
+        "pdf_page_end": 270
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 19 chain",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The integrand in (61) is the derivative of the composite.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_19_chain",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateChainRule",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+      "formal_statement": "theorem example_10_19_chain {t : \u211d} (c : DifferentiableAt \u211d f (\u03b3 t)) (h : DifferentiableAt \u211d \u03b3 t) : \u2211 i, fderiv \u211d f (\u03b3 t) (e i) * deriv (fun s => \u03b3 s i) t = deriv (f \u2218 \u03b3) t"
     },
     {
-      "id": "P269L048",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 269,
-        "printed_page": "260",
-        "line_start": 48,
-        "line_end": 48
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P270L001",
-      "kind": "source-candidate",
+      "id": "P270L010.example_10_19_derivative",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 270,
         "printed_page": "261",
-        "line_start": 1,
-        "line_end": 1
+        "line_start": 10,
+        "line_end": 14
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 19 derivative",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The derivative of x dy is dx wedge dy.",
+      "status": "verified",
+      "dependencies": [
+        "P265L017.definition_10_13_term",
+        "P269L037.definition_10_18"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_19_derivative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateFormDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Squared.lean",
+      "formal_statement": "theorem example_10_19_derivative : d (fun (I : Fin 1 \u2192 Fin 2) (x : R 2) => if I 0 = 1 then x 0 else 0) = definition_10_13_term ![0,1] 1"
     },
     {
-      "id": "P270L003",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 270,
-        "printed_page": "261",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P270L005",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 270,
-        "printed_page": "261",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P270L007",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 270,
-        "printed_page": "261",
-        "line_start": 7,
-        "line_end": 8
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P270L010",
-      "kind": "source-candidate",
+      "id": "P270L010.example_10_19_nonexact",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -164867,583 +164585,283 @@
         "line_start": 10,
         "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 19 nonexact",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The plane form x dy cannot equal the differential of a C1 function, by its nonzero integral around the ellipse.",
+      "status": "verified",
+      "dependencies": [
+        "P264L014.example_10_12_b",
+        "P264L018.example_10_12_ellipse",
+        "P264L020.example_10_12_xy",
+        "P269L029.definition_10_18_df",
+        "P269L043.example_10_19"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_19_nonexact",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NonexactCoordinateForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+      "formal_statement": "theorem example_10_19_nonexact : \u00ac \u2203 f : (R 2) \u2192 \u211d, ContDiff \u211d 1 f \u2227 definition_10_18_df f = (fun I x => if I 0 = 1 then x 0 else 0)"
     },
     {
-      "id": "P270L014",
-      "kind": "source-candidate",
+      "id": "P270L010.example_10_19_nonzero",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 270,
         "printed_page": "261",
-        "line_start": 14,
+        "line_start": 10,
         "line_end": 14
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 19 nonzero",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The area form is nonzero by uniqueness.",
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P265L017.definition_10_13_term",
+        "P267L003.theorem_10_15"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_19_nonzero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateAreaNonzero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Squared.lean",
+      "formal_statement": "theorem example_10_19_nonzero : \u00acdefinition_10_13 (Set.univ : Set (R 2)) (definition_10_13_term ![0,1] 1) 0"
     },
     {
-      "id": "P270L016",
-      "kind": "source-candidate",
+      "id": "P270L017.theorem_10_20_a",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 270,
         "printed_page": "261",
-        "line_start": 16,
-        "line_end": 17
+        "line_start": 17,
+        "line_end": 19
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 20 a",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The exterior derivative satisfies the signed product rule (63).",
+      "status": "verified",
+      "dependencies": [
+        "P263L003.definition_10_10_compact",
+        "P263L032.definition_10_11_jacobian",
+        "P265L003.definition_10_13",
+        "P265L020.definition_10_13_permute",
+        "P268L046.definition_10_17",
+        "P269L037.definition_10_18",
+        "P270L023.theorem_10_20_product",
+        "P270L043.theorem_10_20_rotate",
+        "support.ch10.helper_rotate"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GradedLeibnizRule",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Leibniz.lean",
+      "formal_statement": "theorem theorem_10_20_a (o : IsOpen E) (c : \u2200 I, ContDiffOn \u211d 1 (a I) E) (g : \u2200 I, ContDiffOn \u211d 1 (b I) E) : definition_10_13 E (d (wedge a b)) (fun L x => wedge (d a) b (L \u2218 Fin.cast (by omega : p+1+q = p+q+1)) x + (-1:\u211d)^p * wedge a (d b) L x)"
     },
     {
-      "id": "P270L019",
-      "kind": "source-candidate",
+      "id": "P270L020.theorem_10_20_b",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 270,
         "printed_page": "261",
-        "line_start": 19,
-        "line_end": 21
+        "line_start": 20,
+        "line_end": 24,
+        "pdf_page_end": 271
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 20 b",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "On C2 forms the iterated exterior derivative vanishes.",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P265L003.definition_10_13",
+        "P265L004.definition_10_13_zero",
+        "P265L020.definition_10_13_permute",
+        "P269L037.definition_10_18",
+        "P271L009.theorem_10_20_pair"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExteriorDerivativeSquared",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Squared.lean",
+      "formal_statement": "theorem theorem_10_20_b (o : IsOpen E) (c : \u2200 I, ContDiffOn \u211d 2 (A I) E) : definition_10_13 E (d (d A)) 0"
     },
     {
-      "id": "P270L023",
-      "kind": "source-candidate",
+      "id": "P270L023.theorem_10_20_product",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 270,
         "printed_page": "261",
         "line_start": 23,
-        "line_end": 24
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P270L026",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 270,
-        "printed_page": "261",
-        "line_start": 26,
-        "line_end": 26
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P270L028",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 270,
-        "printed_page": "261",
-        "line_start": 28,
-        "line_end": 30
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P270L032",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 270,
-        "printed_page": "261",
-        "line_start": 32,
-        "line_end": 32
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P270L034",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 270,
-        "printed_page": "261",
-        "line_start": 34,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P270L037",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 270,
-        "printed_page": "261",
-        "line_start": 37,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P270L040",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 270,
-        "printed_page": "261",
-        "line_start": 40,
         "line_end": 41
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 20 product",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Differentiate paired coefficients with the product rule, positioning the new index at the head.",
+      "status": "verified",
+      "dependencies": [
+        "P268L046.definition_10_17",
+        "P269L037.definition_10_18",
+        "P270L043.theorem_10_20_rotate",
+        "support.ch10.helper_rotate"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_product",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DifferentiatedCoefficients",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Leibniz.lean",
+      "formal_statement": "theorem theorem_10_20_product {x : R n} (c : \u2200 I, DifferentiableAt \u211d (a I) x) (g : \u2200 I, DifferentiableAt \u211d (b I) x) (L : Fin (p+q+1) \u2192 Fin n) : d (wedge a b) L x = wedge (d a) b (L \u2218 Fin.cast (by omega : p+1+q = p+q+1)) x + wedge a (d b) (L \u2218 helper_rotate p q) x"
     },
     {
-      "id": "P270L043",
-      "kind": "source-candidate",
+      "id": "P270L043.theorem_10_20_rotate",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 270,
         "printed_page": "261",
         "line_start": 43,
-        "line_end": 43
+        "line_end": 6,
+        "pdf_page_end": 271
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 20 rotate",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Moving the new index past p places gives sign negative one to the p.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch10.helper_rotate"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_rotate",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GradedRotationSign",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Rotation.lean",
+      "formal_statement": "theorem theorem_10_20_rotate (p q : \u2115) : let \u03c3 := helper_rotate p q (Equiv.Perm.sign \u03c3 : \u2124) = (-1:\u2124)^p \u2227 (\u2200 i : Fin p, \u03c3 (Fin.castAdd (q+1) i) = (Fin.castAdd q i).succ) \u2227 \u03c3 (Fin.natAdd p (0 : Fin (q+1))) = 0 \u2227 \u2200 j : Fin q, \u03c3 (Fin.natAdd p j.succ) = (Fin.natAdd p j).succ"
     },
     {
-      "id": "P270L045",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 270,
-        "printed_page": "261",
-        "line_start": 45,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L001",
-      "kind": "source-candidate",
+      "id": "P271L009.theorem_10_20_mixed",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 271,
         "printed_page": "262",
-        "line_start": 1,
-        "line_end": 1
+        "line_start": 9,
+        "line_end": 20
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 20 mixed",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Symmetry of second partials for each scalar coefficient.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_mixed",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MixedCoordinatePartials",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Squared.lean",
+      "formal_statement": "theorem theorem_10_20_mixed {x : R n} (c : ContDiffAt \u211d 2 f x) (i j : Fin n) : fderiv \u211d (fun y => fderiv \u211d f y (e j)) x (e i) = fderiv \u211d (fun y => fderiv \u211d f y (e i)) x (e j)"
     },
     {
-      "id": "P271L003",
-      "kind": "source-candidate",
+      "id": "P271L009.theorem_10_20_pair",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 271,
         "printed_page": "262",
-        "line_start": 3,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L008",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 8,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L011",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 11,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L013",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 13,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L015",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 15,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L018",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 18,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L020",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 20,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L024",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 24,
+        "line_start": 9,
         "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 20 pair",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Swapping the first two indices preserves the coefficients of the second derivative.",
+      "status": "verified",
+      "dependencies": [
+        "P269L037.definition_10_18",
+        "P271L009.theorem_10_20_mixed"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_pair",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SymmetricDerivativePair",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Squared.lean",
+      "formal_statement": "theorem theorem_10_20_pair {x : R n} (c : \u2200 I, ContDiffAt \u211d 2 (A I) x) (L : Fin (k+2) \u2192 Fin n) : d (d A) (L \u2218 Equiv.swap 0 1) x = d (d A) L x"
     },
     {
-      "id": "P271L026",
-      "kind": "source-candidate",
+      "id": "P271L026.definition_10_21",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 271,
         "printed_page": "262",
         "line_start": 26,
-        "line_end": 27
+        "line_end": 47
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Expand formula (67) using products of component partial derivatives.",
+      "status": "verified",
+      "dependencies": [
+        "P269L029.definition_10_18_df"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_21",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormPullback",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pullback.lean",
+      "formal_statement": "def definition_10_21 (T : (R n) \u2192 R m) (a : (Fin k \u2192 Fin m) \u2192 (R m) \u2192 \u211d) (L : Fin k \u2192 Fin n) (x : R n)"
     },
     {
-      "id": "P271L029",
-      "kind": "source-candidate",
+      "id": "P271L026.definition_10_21_continuous",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 271,
         "printed_page": "262",
-        "line_start": 29,
-        "line_end": 29
+        "line_start": 26,
+        "line_end": 47
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Expand formula (67) using products of component partial derivatives.",
+      "status": "verified",
+      "dependencies": [
+        "P271L026.definition_10_21",
+        "P271L033.definition_10_21_component"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_21_continuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackContinuity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pullback.lean",
+      "formal_statement": "theorem definition_10_21_continuous {V : Set (R m)} (o : IsOpen E) (c : ContDiffOn \u211d 1 T E) (t : MapsTo T E V) (g : \u2200 I, ContinuousOn (a I) V) (L : Fin k \u2192 Fin n) : ContinuousOn (pb T a L) E"
     },
     {
-      "id": "P271L031",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 31,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L033",
-      "kind": "source-candidate",
+      "id": "P271L033.definition_10_21_component",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 271,
         "printed_page": "262",
         "line_start": 33,
-        "line_end": 34
+        "line_end": 41
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L036",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 36,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L038",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 38,
-        "line_end": 39
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L041",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 41,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L044",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 44,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P271L047",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 271,
-        "printed_page": "262",
-        "line_start": 47,
-        "line_end": 49
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 21 component",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Each component differential in (66) is a continuous one-form.",
+      "status": "verified",
+      "dependencies": [
+        "P263L020.definition_10_11",
+        "P269L029.definition_10_18_df"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_21_component",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ComponentOneForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pullback.lean",
+      "formal_statement": "theorem definition_10_21_component (o : IsOpen E) (c : ContDiffOn \u211d 1 T E) (i : Fin m) : definition_10_11 1 E (df (fun y => T y i))"
     },
     {
       "id": "P272L001",
@@ -219159,6 +218577,541 @@
       "covered_by": [
         "P267L051.definition_10_16"
       ]
+    },
+    "P268L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P268L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L003.definition_10_16_repeated"
+      ]
+    },
+    "P268L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L006.definition_10_16_count",
+        "P268L006.definition_10_16_sorted"
+      ]
+    },
+    "P268L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L006.definition_10_16_count",
+        "P268L010.definition_10_16_cross",
+        "P268L010.definition_10_16_sign",
+        "P268L006.definition_10_16_sorted"
+      ]
+    },
+    "P268L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L006.definition_10_16_count",
+        "P268L010.definition_10_16_cross",
+        "P268L010.definition_10_16_sign",
+        "P268L006.definition_10_16_sorted"
+      ]
+    },
+    "P268L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L010.definition_10_16_cross",
+        "P268L010.definition_10_16_sign",
+        "P268L006.definition_10_16_sorted"
+      ]
+    },
+    "P268L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L010.definition_10_16_cross",
+        "P268L010.definition_10_16_sign",
+        "P268L006.definition_10_16_sorted"
+      ]
+    },
+    "P268L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L006.definition_10_16_sorted"
+      ]
+    },
+    "P268L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L027.definition_10_16_assoc"
+      ]
+    },
+    "P268L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L027.definition_10_16_assoc"
+      ]
+    },
+    "P268L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L027.definition_10_16_assoc"
+      ]
+    },
+    "P268L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L027.definition_10_16_assoc"
+      ]
+    },
+    "P268L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L027.definition_10_16_assoc"
+      ]
+    },
+    "P268L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L027.definition_10_16_assoc"
+      ]
+    },
+    "P268L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L046.definition_10_17"
+      ]
+    },
+    "P268L049": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L046.definition_10_17"
+      ]
+    },
+    "P268L051": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L046.definition_10_17"
+      ]
+    },
+    "P269L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L046.definition_10_17"
+      ]
+    },
+    "P269L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L046.definition_10_17",
+        "P269L003.definition_10_17_pair"
+      ]
+    },
+    "P269L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P268L046.definition_10_17",
+        "P269L003.definition_10_17_pair",
+        "P269L007.definition_10_17_continuous"
+      ]
+    },
+    "P269L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L010.definition_10_17_distributive"
+      ]
+    },
+    "P269L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L010.definition_10_17_distributive"
+      ]
+    },
+    "P269L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L010.definition_10_17_distributive",
+        "P269L017.definition_10_17_assoc"
+      ]
+    },
+    "P269L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L017.definition_10_17_assoc",
+        "P269L022.definition_10_17_scalar"
+      ]
+    },
+    "P269L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L022.definition_10_17_scalar"
+      ]
+    },
+    "P269L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L022.definition_10_17_scalar"
+      ]
+    },
+    "P269L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L029.definition_10_18_df",
+        "P269L029.definition_10_18_continuous"
+      ]
+    },
+    "P269L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L029.definition_10_18_df"
+      ]
+    },
+    "P269L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L029.definition_10_18_df"
+      ]
+    },
+    "P269L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L037.definition_10_18"
+      ]
+    },
+    "P269L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L037.definition_10_18"
+      ]
+    },
+    "P269L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L037.definition_10_18",
+        "P269L043.example_10_19"
+      ]
+    },
+    "P269L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L043.example_10_19",
+        "P269L046.example_10_19_chain"
+      ]
+    },
+    "P269L048": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L043.example_10_19",
+        "P269L046.example_10_19_chain"
+      ]
+    },
+    "P270L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L043.example_10_19",
+        "P269L046.example_10_19_chain"
+      ]
+    },
+    "P270L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L043.example_10_19",
+        "P269L046.example_10_19_chain"
+      ]
+    },
+    "P270L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L043.example_10_19"
+      ]
+    },
+    "P270L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P269L043.example_10_19"
+      ]
+    },
+    "P270L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L010.example_10_19_nonexact",
+        "P270L010.example_10_19_derivative",
+        "P270L010.example_10_19_nonzero"
+      ]
+    },
+    "P270L014": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L010.example_10_19_derivative",
+        "P270L010.example_10_19_nonzero"
+      ]
+    },
+    "P270L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L017.theorem_10_20_a"
+      ]
+    },
+    "P270L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L017.theorem_10_20_a",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P270L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L023.theorem_10_20_product",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P270L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L023.theorem_10_20_product",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P270L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L023.theorem_10_20_product",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P270L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L023.theorem_10_20_product",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P270L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L023.theorem_10_20_product",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P270L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L023.theorem_10_20_product",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P270L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L023.theorem_10_20_product",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P270L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L043.theorem_10_20_rotate",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P270L045": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L043.theorem_10_20_rotate",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P271L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L043.theorem_10_20_rotate",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P271L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L043.theorem_10_20_rotate",
+        "P270L020.theorem_10_20_b"
+      ]
+    },
+    "P271L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L020.theorem_10_20_b",
+        "P271L009.theorem_10_20_mixed",
+        "P271L009.theorem_10_20_pair"
+      ]
+    },
+    "P271L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L020.theorem_10_20_b",
+        "P271L009.theorem_10_20_mixed",
+        "P271L009.theorem_10_20_pair"
+      ]
+    },
+    "P271L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L020.theorem_10_20_b",
+        "P271L009.theorem_10_20_mixed",
+        "P271L009.theorem_10_20_pair"
+      ]
+    },
+    "P271L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L020.theorem_10_20_b",
+        "P271L009.theorem_10_20_mixed",
+        "P271L009.theorem_10_20_pair"
+      ]
+    },
+    "P271L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L020.theorem_10_20_b",
+        "P271L009.theorem_10_20_mixed",
+        "P271L009.theorem_10_20_pair"
+      ]
+    },
+    "P271L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L020.theorem_10_20_b",
+        "P271L009.theorem_10_20_mixed",
+        "P271L009.theorem_10_20_pair"
+      ]
+    },
+    "P271L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P270L020.theorem_10_20_b",
+        "P271L009.theorem_10_20_pair"
+      ]
+    },
+    "P271L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P271L026.definition_10_21"
+      ]
+    },
+    "P271L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P271L026.definition_10_21"
+      ]
+    },
+    "P271L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P271L026.definition_10_21"
+      ]
+    },
+    "P271L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P271L026.definition_10_21",
+        "P271L033.definition_10_21_component"
+      ]
+    },
+    "P271L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P271L026.definition_10_21",
+        "P271L033.definition_10_21_component"
+      ]
+    },
+    "P271L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P271L026.definition_10_21",
+        "P271L033.definition_10_21_component"
+      ]
+    },
+    "P271L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P271L026.definition_10_21",
+        "P271L033.definition_10_21_component"
+      ]
+    },
+    "P271L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P271L026.definition_10_21"
+      ]
+    },
+    "P271L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P271L026.definition_10_21"
+      ]
     }
   },
   "page_audits": {
@@ -228742,6 +228695,149 @@
         "P267L061",
         "P267L063"
       ]
+    },
+    "268": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "96385a76ec83a0e4228b72643d31d030ecd9371db3ec5173c2004ee394adae39",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P268L003.definition_10_16_repeated",
+        "P268L006.definition_10_16_count",
+        "P268L010.definition_10_16_cross",
+        "P268L010.definition_10_16_sign",
+        "P268L006.definition_10_16_sorted",
+        "P268L027.definition_10_16_assoc",
+        "P268L046.definition_10_17"
+      ],
+      "excluded_ids": [
+        "P268L001",
+        "P268L003",
+        "P268L006",
+        "P268L010",
+        "P268L012",
+        "P268L016",
+        "P268L018",
+        "P268L025",
+        "P268L027",
+        "P268L030",
+        "P268L032",
+        "P268L035",
+        "P268L040",
+        "P268L044",
+        "P268L046",
+        "P268L049",
+        "P268L051"
+      ]
+    },
+    "269": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "294c5293730060a804fd59e2fc7434f9c71d8977f50b2b5077f5d19b6c042742",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P268L046.definition_10_17",
+        "P269L003.definition_10_17_pair",
+        "P269L007.definition_10_17_continuous",
+        "P269L010.definition_10_17_distributive",
+        "P269L017.definition_10_17_assoc",
+        "P269L022.definition_10_17_scalar",
+        "P269L029.definition_10_18_df",
+        "P269L037.definition_10_18",
+        "P269L029.definition_10_18_continuous",
+        "P269L043.example_10_19",
+        "P269L046.example_10_19_chain"
+      ],
+      "excluded_ids": [
+        "P269L001",
+        "P269L003",
+        "P269L007",
+        "P269L010",
+        "P269L013",
+        "P269L017",
+        "P269L021",
+        "P269L025",
+        "P269L027",
+        "P269L029",
+        "P269L033",
+        "P269L035",
+        "P269L037",
+        "P269L040",
+        "P269L042",
+        "P269L046",
+        "P269L048"
+      ]
+    },
+    "270": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "1354ac318b24c7f4127a49fce76fde2bf5202a52c22149a833612836b0725201",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P269L043.example_10_19",
+        "P269L046.example_10_19_chain",
+        "P270L010.example_10_19_nonexact",
+        "P270L010.example_10_19_derivative",
+        "P270L010.example_10_19_nonzero",
+        "P270L017.theorem_10_20_a",
+        "P270L023.theorem_10_20_product",
+        "P270L043.theorem_10_20_rotate",
+        "P270L020.theorem_10_20_b"
+      ],
+      "excluded_ids": [
+        "P270L001",
+        "P270L003",
+        "P270L005",
+        "P270L007",
+        "P270L010",
+        "P270L014",
+        "P270L016",
+        "P270L019",
+        "P270L023",
+        "P270L026",
+        "P270L028",
+        "P270L032",
+        "P270L034",
+        "P270L037",
+        "P270L040",
+        "P270L043",
+        "P270L045"
+      ]
+    },
+    "271": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "6d3512e29bb4d9daef7769193944ddd7ea619b92b933b3528413c9ce0f6c27e9",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P270L043.theorem_10_20_rotate",
+        "P270L020.theorem_10_20_b",
+        "P271L009.theorem_10_20_mixed",
+        "P271L009.theorem_10_20_pair",
+        "P271L026.definition_10_21",
+        "P271L033.definition_10_21_component",
+        "P271L026.definition_10_21_continuous"
+      ],
+      "excluded_ids": [
+        "P271L001",
+        "P271L003",
+        "P271L008",
+        "P271L011",
+        "P271L013",
+        "P271L015",
+        "P271L018",
+        "P271L020",
+        "P271L024",
+        "P271L026",
+        "P271L029",
+        "P271L031",
+        "P271L033",
+        "P271L036",
+        "P271L038",
+        "P271L041",
+        "P271L044",
+        "P271L047"
+      ]
     }
   },
   "supporting_declarations": [
@@ -236349,6 +236445,29 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormAlgebra.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormIntegrability",
       "purpose": "Form Integrability. Formal statement: theorem helper_form_integrable (d : definition_10_10_domain D) (m : MapsTo \u03a6 D E) (p : \u2200 u \u2208 D, ContDiffAt \u211d 1 \u03a6 u) (c : \u2200 I, ContinuousOn (A I) E) : IntegrableOn (fun u => \u2211 I, A I (\u03a6 u) * J I \u03a6 u) D"
+    },
+    {
+      "id": "support.ch10.helper_tuple_sign",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P241L003.definition_9_33",
+        "P266L020.definition_10_14_sign"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_tuple_sign",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PairwiseSignature",
+      "purpose": "Pairwise Signature. Formal statement: theorem helper_tuple_sign (U : Fin p \u2192 Fin n) : sig U = \u220f i, \u220f j, if i < j then Int.sign ((U j).val - ((U i).val : \u2124)) else 1"
+    },
+    {
+      "id": "support.ch10.helper_rotate",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_rotate",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Rotation.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RotateLeadingBlock",
+      "purpose": "Rotate Leading Block. Formal statement: def helper_rotate (p q : \u2115) : Equiv.Perm (Fin (p+q+1))"
     }
   ],
   "source_issues": [

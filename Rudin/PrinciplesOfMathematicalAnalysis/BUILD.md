@@ -179,3 +179,5 @@ FormAlgebra and Alternation cover 10.13.
 BasicForms covers 10.14.
 
 TestSurface covers 10.15 and the definition in (52).
+
+BasicWedge, Wedge, Differential, Rotation, Leibniz, Squared and Pullback cover 10.16–10.21.

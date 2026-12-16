@@ -7603,5 +7603,28 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormAlgebra.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormIntegrability",
     "purpose": "Form Integrability. Formal statement: theorem helper_form_integrable (d : definition_10_10_domain D) (m : MapsTo Φ D E) (p : ∀ u ∈ D, ContDiffAt ℝ 1 Φ u) (c : ∀ I, ContinuousOn (A I) E) : IntegrableOn (fun u => ∑ I, A I (Φ u) * J I Φ u) D"
+  },
+  {
+    "id": "support.ch10.helper_tuple_sign",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P241L003.definition_9_33",
+      "P266L020.definition_10_14_sign"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_tuple_sign",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PairwiseSignature",
+    "purpose": "Pairwise Signature. Formal statement: theorem helper_tuple_sign (U : Fin p → Fin n) : sig U = ∏ i, ∏ j, if i < j then Int.sign ((U j).val - ((U i).val : ℤ)) else 1"
+  },
+  {
+    "id": "support.ch10.helper_rotate",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_rotate",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Rotation.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RotateLeadingBlock",
+    "purpose": "Rotate Leading Block. Formal statement: def helper_rotate (p q : ℕ) : Equiv.Perm (Fin (p+q+1))"
   }
 ]

@@ -54196,5 +54196,734 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasicWedge",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TestSurface.lean",
     "formal_statement": "def definition_10_16 {p q : ℕ} (I : Fin p → Fin n) (L : Fin q → Fin n)"
+  },
+  {
+    "id": "P268L003.definition_10_16_repeated",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 268,
+      "printed_page": "259",
+      "line_start": 3,
+      "line_end": 4
+    },
+    "original_identifier": "definition 10 16 repeated",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "If the factors share an index the basic product vanishes.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P265L003.definition_10_13",
+      "P265L004.definition_10_13_zero",
+      "P265L017.definition_10_13_term",
+      "P265L030.definition_10_13_repeated",
+      "P267L051.definition_10_16"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_repeated",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SharedIndexWedgeZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+    "formal_statement": "theorem definition_10_16_repeated {i : Fin p} {j : Fin q} (h : U i = V j) : definition_10_13 E (definition_10_16 U V) 0"
+  },
+  {
+    "id": "P268L006.definition_10_16_count",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 268,
+      "printed_page": "259",
+      "line_start": 6,
+      "line_end": 13
+    },
+    "original_identifier": "definition 10 16 count",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Count the pairs for which the second index precedes the first.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_count",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CrossInversions",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+    "formal_statement": "def definition_10_16_count (U : Fin p → Fin n) (V : Fin q → Fin n)"
+  },
+  {
+    "id": "P268L010.definition_10_16_cross",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 268,
+      "printed_page": "259",
+      "line_start": 10,
+      "line_end": 23
+    },
+    "original_identifier": "definition 10 16 cross",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Split the signature into the two internal signatures and the signs of cross differences.",
+    "status": "verified",
+    "dependencies": [
+      "P266L020.definition_10_14_sign",
+      "support.ch10.helper_tuple_sign"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_cross",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CrossSignature",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+    "formal_statement": "theorem definition_10_16_cross (U : Fin p → Fin n) (V : Fin q → Fin n) : sig (ap U V) = sig U * sig V * ∏ i, ∏ j, Int.sign ((U i).val * (-1:ℤ) + (V j).val)"
+  },
+  {
+    "id": "P268L010.definition_10_16_sign",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 268,
+      "printed_page": "259",
+      "line_start": 10,
+      "line_end": 23
+    },
+    "original_identifier": "definition 10 16 sign",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Each negative cross difference contributes one minus sign.",
+    "status": "verified",
+    "dependencies": [
+      "P266L020.definition_10_14_sign",
+      "P266L020.definition_10_14_positive",
+      "P268L006.definition_10_16_count",
+      "P268L010.definition_10_16_cross"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_sign",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasicWedgeSign",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+    "formal_statement": "theorem definition_10_16_sign (u : StrictMono U) (v : StrictMono V) (b : ∀ i j, U i ≠ V j) : sig (ap U V) = (-1:ℤ) ^ definition_10_16_count U V"
+  },
+  {
+    "id": "P268L006.definition_10_16_sorted",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 268,
+      "printed_page": "259",
+      "line_start": 6,
+      "line_end": 25
+    },
+    "original_identifier": "definition 10 16 sorted",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sorting two disjoint increasing tuples gives (53).",
+    "status": "verified",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P266L014.definition_10_14_order",
+      "P268L006.definition_10_16_count",
+      "P268L010.definition_10_16_sign"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_sorted",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SortedWedge",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+    "formal_statement": "theorem definition_10_16_sorted (u : StrictMono U) (v : StrictMono V) (b : ∀ i j, U i ≠ V j) {x : R (p+q)} {P : (R (p+q)) → R n} (h : DifferentiableAt ℝ P x) : J (ap U V) P x = (-1 : ℝ) ^ definition_10_16_count U V * J (ap U V ∘ Tuple.sort (ap U V)) P x"
+  },
+  {
+    "id": "P268L027.definition_10_16_assoc",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 268,
+      "printed_page": "259",
+      "line_start": 27,
+      "line_end": 44
+    },
+    "original_identifier": "definition 10 16 assoc",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Concatenation of three tuples is associative after transport of the length.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16_assoc",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasicWedgeAssociativity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicWedge.lean",
+    "formal_statement": "theorem definition_10_16_assoc (U : Fin p → Fin n) (V : Fin q → Fin n) (W : Fin r → Fin n) : ap (ap U V) W = ap U (ap V W) ∘ Fin.cast (Nat.add_assoc p q r)"
+  },
+  {
+    "id": "P268L046.definition_10_17",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 268,
+      "printed_page": "259",
+      "line_start": 46,
+      "line_end": 8,
+      "pdf_page_end": 269
+    },
+    "original_identifier": "definition 10 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Give the coefficient of each concatenated tuple by splitting the tuple between the factors.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WedgeProduct",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+    "formal_statement": "def definition_10_17 (a : (Fin p → Fin n) → (R n) → ℝ) (b : (Fin q → Fin n) → (R n) → ℝ) (L : Fin (p+q) → Fin n) (x : R n)"
+  },
+  {
+    "id": "P269L003.definition_10_17_pair",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 269,
+      "printed_page": "260",
+      "line_start": 3,
+      "line_end": 8
+    },
+    "original_identifier": "definition 10 17 pair",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pair coefficients multiply as in (57).",
+    "status": "verified",
+    "dependencies": [
+      "P268L046.definition_10_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17_pair",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProductCoefficients",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+    "formal_statement": "theorem definition_10_17_pair (U : Fin p → Fin n) (V : Fin q → Fin n) (x : R n) : wedge a b (ap U V) x = a U x * b V x"
+  },
+  {
+    "id": "P269L007.definition_10_17_continuous",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 269,
+      "printed_page": "260",
+      "line_start": 7,
+      "line_end": 8
+    },
+    "original_identifier": "definition 10 17 continuous",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The product has continuous coefficients.",
+    "status": "verified",
+    "dependencies": [
+      "P268L046.definition_10_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17_continuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WedgeContinuity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+    "formal_statement": "theorem definition_10_17_continuous (ha : ∀ I, ContinuousOn (a I) E) (hb : ∀ L, ContinuousOn (b L) E) (K : Fin (p+q) → Fin n) : ContinuousOn (wedge a b K) E := (ha _).mul (hb _)"
+  },
+  {
+    "id": "P269L010.definition_10_17_distributive",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 269,
+      "printed_page": "260",
+      "line_start": 10,
+      "line_end": 17
+    },
+    "original_identifier": "definition 10 17 distributive",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Both distributive laws hold on presentations.",
+    "status": "verified",
+    "dependencies": [
+      "P268L046.definition_10_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17_distributive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WedgeDistributivity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+    "formal_statement": "theorem definition_10_17_distributive : wedge (a+a') b = wedge a b + wedge a' b ∧ wedge a (b+b') = wedge a b + wedge a b'"
+  },
+  {
+    "id": "P269L017.definition_10_17_assoc",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 269,
+      "printed_page": "260",
+      "line_start": 17,
+      "line_end": 21
+    },
+    "original_identifier": "definition 10 17 assoc",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Formula (58) holds on coefficient presentations with the corresponding degree identification.",
+    "status": "verified",
+    "dependencies": [
+      "P268L046.definition_10_17"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17_assoc",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WedgeAssociativity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+    "formal_statement": "theorem definition_10_17_assoc (c : (Fin r → Fin n) → (R n) → ℝ) (K : Fin (p+q+r) → Fin n) : wedge (wedge a b) c K = wedge a (wedge b c) (K ∘ Fin.cast (Nat.add_assoc p q r).symm)"
+  },
+  {
+    "id": "P269L022.definition_10_17_scalar",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 269,
+      "printed_page": "260",
+      "line_start": 22,
+      "line_end": 27
+    },
+    "original_identifier": "definition 10 17 scalar",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Multiplication on either side by a zero-form scales each coefficient.",
+    "status": "verified",
+    "dependencies": [
+      "P268L046.definition_10_17",
+      "P269L003.definition_10_17_pair"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_17_scalar",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WedgeZeroForm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Wedge.lean",
+    "formal_statement": "theorem definition_10_17_scalar (f : (R n) → ℝ) (U : Fin p → Fin n) (x : R n) : wedge (fun _ : Fin 0 → Fin n => f) a (ap Fin.elim0 U) x = f x * a U x ∧ wedge a (fun _ : Fin 0 → Fin n => f) (ap U Fin.elim0) x = f x * a U x"
+  },
+  {
+    "id": "P269L029.definition_10_18_df",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 269,
+      "printed_page": "260",
+      "line_start": 29,
+      "line_end": 35
+    },
+    "original_identifier": "definition 10 18 df",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The differential of a scalar function has coordinate partials as coefficients.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_18_df",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FunctionDifferential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+    "formal_statement": "def definition_10_18_df (f : (R n) → ℝ) (I : Fin 1 → Fin n) (x : R n)"
+  },
+  {
+    "id": "P269L037.definition_10_18",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 269,
+      "printed_page": "260",
+      "line_start": 37,
+      "line_end": 42
+    },
+    "original_identifier": "definition 10 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Differentiate each coefficient and prepend its differential to the tuple in (60).",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExteriorDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+    "formal_statement": "def definition_10_18 (A : (Fin k → Fin n) → (R n) → ℝ) (I : Fin (k+1) → Fin n) (x : R n)"
+  },
+  {
+    "id": "P269L029.definition_10_18_continuous",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 269,
+      "printed_page": "260",
+      "line_start": 29,
+      "line_end": 31
+    },
+    "original_identifier": "definition 10 18 continuous",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A C1 presentation gives continuous coefficients for its exterior derivative.",
+    "status": "verified",
+    "dependencies": [
+      "P269L037.definition_10_18"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_18_continuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExteriorDerivativeContinuous",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+    "formal_statement": "theorem definition_10_18_continuous (o : IsOpen E) (c : ∀ I, ContDiffOn ℝ 1 (A I) E) (L : Fin (k+1) → Fin n) : ContinuousOn (definition_10_18 A L) E"
+  },
+  {
+    "id": "P269L043.example_10_19",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 269,
+      "printed_page": "260",
+      "line_start": 43,
+      "line_end": 8,
+      "pdf_page_end": 270
+    },
+    "original_identifier": "example 10 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The integral of df depends only on the endpoints.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P263L026.definition_10_11_line",
+      "P269L029.definition_10_18_df",
+      "P269L046.example_10_19_chain"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactFormEndpoints",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+    "formal_statement": "theorem example_10_19 {b : ℝ} (hb : 0 ≤ b) (c : ∀ t ∈ Icc (0:ℝ) b, ContDiffAt ℝ 1 f (γ t)) (h : ∀ t ∈ Icc (0:ℝ) b, ContDiffAt ℝ 1 γ t) : F (definition_10_18_df f) ((fun u : R 1 => u 0) ⁻¹' Icc 0 b) (fun u => γ (u 0)) = f (γ b) - f (γ 0)"
+  },
+  {
+    "id": "P269L046.example_10_19_chain",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 269,
+      "printed_page": "260",
+      "line_start": 46,
+      "line_end": 3,
+      "pdf_page_end": 270
+    },
+    "original_identifier": "example 10 19 chain",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The integrand in (61) is the derivative of the composite.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_19_chain",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateChainRule",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+    "formal_statement": "theorem example_10_19_chain {t : ℝ} (c : DifferentiableAt ℝ f (γ t)) (h : DifferentiableAt ℝ γ t) : ∑ i, fderiv ℝ f (γ t) (e i) * deriv (fun s => γ s i) t = deriv (f ∘ γ) t"
+  },
+  {
+    "id": "P270L010.example_10_19_nonexact",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 270,
+      "printed_page": "261",
+      "line_start": 10,
+      "line_end": 12
+    },
+    "original_identifier": "example 10 19 nonexact",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The plane form x dy cannot equal the differential of a C1 function, by its nonzero integral around the ellipse.",
+    "status": "verified",
+    "dependencies": [
+      "P264L014.example_10_12_b",
+      "P264L018.example_10_12_ellipse",
+      "P264L020.example_10_12_xy",
+      "P269L029.definition_10_18_df",
+      "P269L043.example_10_19"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_19_nonexact",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NonexactCoordinateForm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Differential.lean",
+    "formal_statement": "theorem example_10_19_nonexact : ¬ ∃ f : (R 2) → ℝ, ContDiff ℝ 1 f ∧ definition_10_18_df f = (fun I x => if I 0 = 1 then x 0 else 0)"
+  },
+  {
+    "id": "P270L010.example_10_19_derivative",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 270,
+      "printed_page": "261",
+      "line_start": 10,
+      "line_end": 14
+    },
+    "original_identifier": "example 10 19 derivative",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The derivative of x dy is dx wedge dy.",
+    "status": "verified",
+    "dependencies": [
+      "P265L017.definition_10_13_term",
+      "P269L037.definition_10_18"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_19_derivative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateFormDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Squared.lean",
+    "formal_statement": "theorem example_10_19_derivative : d (fun (I : Fin 1 → Fin 2) (x : R 2) => if I 0 = 1 then x 0 else 0) = definition_10_13_term ![0,1] 1"
+  },
+  {
+    "id": "P270L010.example_10_19_nonzero",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 270,
+      "printed_page": "261",
+      "line_start": 10,
+      "line_end": 14
+    },
+    "original_identifier": "example 10 19 nonzero",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The area form is nonzero by uniqueness.",
+    "status": "verified",
+    "dependencies": [
+      "P265L003.definition_10_13",
+      "P265L017.definition_10_13_term",
+      "P267L003.theorem_10_15"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_19_nonzero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateAreaNonzero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Squared.lean",
+    "formal_statement": "theorem example_10_19_nonzero : ¬definition_10_13 (Set.univ : Set (R 2)) (definition_10_13_term ![0,1] 1) 0"
+  },
+  {
+    "id": "P270L017.theorem_10_20_a",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 270,
+      "printed_page": "261",
+      "line_start": 17,
+      "line_end": 19
+    },
+    "original_identifier": "theorem 10 20 a",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The exterior derivative satisfies the signed product rule (63).",
+    "status": "verified",
+    "dependencies": [
+      "P263L003.definition_10_10_compact",
+      "P263L032.definition_10_11_jacobian",
+      "P265L003.definition_10_13",
+      "P265L020.definition_10_13_permute",
+      "P268L046.definition_10_17",
+      "P269L037.definition_10_18",
+      "P270L023.theorem_10_20_product",
+      "P270L043.theorem_10_20_rotate",
+      "support.ch10.helper_rotate"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GradedLeibnizRule",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Leibniz.lean",
+    "formal_statement": "theorem theorem_10_20_a (o : IsOpen E) (c : ∀ I, ContDiffOn ℝ 1 (a I) E) (g : ∀ I, ContDiffOn ℝ 1 (b I) E) : definition_10_13 E (d (wedge a b)) (fun L x => wedge (d a) b (L ∘ Fin.cast (by omega : p+1+q = p+q+1)) x + (-1:ℝ)^p * wedge a (d b) L x)"
+  },
+  {
+    "id": "P270L023.theorem_10_20_product",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 270,
+      "printed_page": "261",
+      "line_start": 23,
+      "line_end": 41
+    },
+    "original_identifier": "theorem 10 20 product",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Differentiate paired coefficients with the product rule, positioning the new index at the head.",
+    "status": "verified",
+    "dependencies": [
+      "P268L046.definition_10_17",
+      "P269L037.definition_10_18",
+      "P270L043.theorem_10_20_rotate",
+      "support.ch10.helper_rotate"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_product",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DifferentiatedCoefficients",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Leibniz.lean",
+    "formal_statement": "theorem theorem_10_20_product {x : R n} (c : ∀ I, DifferentiableAt ℝ (a I) x) (g : ∀ I, DifferentiableAt ℝ (b I) x) (L : Fin (p+q+1) → Fin n) : d (wedge a b) L x = wedge (d a) b (L ∘ Fin.cast (by omega : p+1+q = p+q+1)) x + wedge a (d b) (L ∘ helper_rotate p q) x"
+  },
+  {
+    "id": "P270L043.theorem_10_20_rotate",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 270,
+      "printed_page": "261",
+      "line_start": 43,
+      "line_end": 6,
+      "pdf_page_end": 271
+    },
+    "original_identifier": "theorem 10 20 rotate",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Moving the new index past p places gives sign negative one to the p.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch10.helper_rotate"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_rotate",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GradedRotationSign",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Rotation.lean",
+    "formal_statement": "theorem theorem_10_20_rotate (p q : ℕ) : let σ := helper_rotate p q (Equiv.Perm.sign σ : ℤ) = (-1:ℤ)^p ∧ (∀ i : Fin p, σ (Fin.castAdd (q+1) i) = (Fin.castAdd q i).succ) ∧ σ (Fin.natAdd p (0 : Fin (q+1))) = 0 ∧ ∀ j : Fin q, σ (Fin.natAdd p j.succ) = (Fin.natAdd p j).succ"
+  },
+  {
+    "id": "P270L020.theorem_10_20_b",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 270,
+      "printed_page": "261",
+      "line_start": 20,
+      "line_end": 24,
+      "pdf_page_end": 271
+    },
+    "original_identifier": "theorem 10 20 b",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "On C2 forms the iterated exterior derivative vanishes.",
+    "status": "verified",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P265L003.definition_10_13",
+      "P265L004.definition_10_13_zero",
+      "P265L020.definition_10_13_permute",
+      "P269L037.definition_10_18",
+      "P271L009.theorem_10_20_pair"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExteriorDerivativeSquared",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Squared.lean",
+    "formal_statement": "theorem theorem_10_20_b (o : IsOpen E) (c : ∀ I, ContDiffOn ℝ 2 (A I) E) : definition_10_13 E (d (d A)) 0"
+  },
+  {
+    "id": "P271L009.theorem_10_20_mixed",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 271,
+      "printed_page": "262",
+      "line_start": 9,
+      "line_end": 20
+    },
+    "original_identifier": "theorem 10 20 mixed",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Symmetry of second partials for each scalar coefficient.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_mixed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MixedCoordinatePartials",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Squared.lean",
+    "formal_statement": "theorem theorem_10_20_mixed {x : R n} (c : ContDiffAt ℝ 2 f x) (i j : Fin n) : fderiv ℝ (fun y => fderiv ℝ f y (e j)) x (e i) = fderiv ℝ (fun y => fderiv ℝ f y (e i)) x (e j)"
+  },
+  {
+    "id": "P271L009.theorem_10_20_pair",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 271,
+      "printed_page": "262",
+      "line_start": 9,
+      "line_end": 24
+    },
+    "original_identifier": "theorem 10 20 pair",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Swapping the first two indices preserves the coefficients of the second derivative.",
+    "status": "verified",
+    "dependencies": [
+      "P269L037.definition_10_18",
+      "P271L009.theorem_10_20_mixed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_20_pair",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SymmetricDerivativePair",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Squared.lean",
+    "formal_statement": "theorem theorem_10_20_pair {x : R n} (c : ∀ I, ContDiffAt ℝ 2 (A I) x) (L : Fin (k+2) → Fin n) : d (d A) (L ∘ Equiv.swap 0 1) x = d (d A) L x"
+  },
+  {
+    "id": "P271L026.definition_10_21",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 271,
+      "printed_page": "262",
+      "line_start": 26,
+      "line_end": 47
+    },
+    "original_identifier": "definition 10 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Expand formula (67) using products of component partial derivatives.",
+    "status": "verified",
+    "dependencies": [
+      "P269L029.definition_10_18_df"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_21",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormPullback",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pullback.lean",
+    "formal_statement": "def definition_10_21 (T : (R n) → R m) (a : (Fin k → Fin m) → (R m) → ℝ) (L : Fin k → Fin n) (x : R n)"
+  },
+  {
+    "id": "P271L033.definition_10_21_component",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 271,
+      "printed_page": "262",
+      "line_start": 33,
+      "line_end": 41
+    },
+    "original_identifier": "definition 10 21 component",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Each component differential in (66) is a continuous one-form.",
+    "status": "verified",
+    "dependencies": [
+      "P263L020.definition_10_11",
+      "P269L029.definition_10_18_df"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_21_component",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ComponentOneForm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pullback.lean",
+    "formal_statement": "theorem definition_10_21_component (o : IsOpen E) (c : ContDiffOn ℝ 1 T E) (i : Fin m) : definition_10_11 1 E (df (fun y => T y i))"
+  },
+  {
+    "id": "P271L026.definition_10_21_continuous",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 271,
+      "printed_page": "262",
+      "line_start": 26,
+      "line_end": 47
+    },
+    "original_identifier": "definition 10 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Expand formula (67) using products of component partial derivatives.",
+    "status": "verified",
+    "dependencies": [
+      "P271L026.definition_10_21",
+      "P271L033.definition_10_21_component"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_21_continuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackContinuity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pullback.lean",
+    "formal_statement": "theorem definition_10_21_continuous {V : Set (R m)} (o : IsOpen E) (c : ContDiffOn ℝ 1 T E) (t : MapsTo T E V) (g : ∀ I, ContinuousOn (a I) V) (L : Fin k → Fin n) : ContinuousOn (pb T a L) E"
   }
 ]
