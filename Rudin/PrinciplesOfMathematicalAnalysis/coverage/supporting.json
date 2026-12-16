@@ -7148,5 +7148,122 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AnglePeriod",
     "purpose": "Angle Period. Formal statement: theorem helper_period {s t : ℝ} (hc : cos s = cos t) (hs : sin s = sin t) : ∃ k : ℤ, k * (2*π) = s-t"
+  },
+  {
+    "id": "support.ch09.helper_cubic_velocity",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_cubic_velocity",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicVelocity",
+    "purpose": "Cubic Velocity. Formal statement: def helper_cubic_velocity (p v : B) : ℝ"
+  },
+  {
+    "id": "support.ch09.helper_radius_positive",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_radius_positive",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PositiveSquaredRadius",
+    "purpose": "Positive Squared Radius. Formal statement: theorem helper_radius_positive {p : B} (h : p ≠ 0) : 0 < p.1^2+p.2^2"
+  },
+  {
+    "id": "support.ch09.helper_cubic_regular",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P249L033.exercise_9_14_quotient",
+      "support.ch09.helper_cubic_velocity",
+      "support.ch09.helper_radius_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_cubic_regular",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicRegularChain",
+    "purpose": "Cubic Regular Chain. Formal statement: theorem helper_cubic_regular {γ : ℝ → B} {t : ℝ} {v : B} (hd : HasDerivAt γ v t) (h : γ t ≠ 0) : HasDerivAt (fun u => Q (γ u)) (D (γ t) v) t"
+  },
+  {
+    "id": "support.ch09.helper_cubic_estimate",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch09.helper_cubic_velocity",
+      "support.ch09.helper_radius_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_cubic_estimate",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicVelocityBound",
+    "purpose": "Cubic Velocity Bound. Formal statement: theorem helper_cubic_estimate (p v : B) : |D p v| ≤ 5 * |v.1| + |v.2|"
+  },
+  {
+    "id": "support.ch09.helper_velocity",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_velocity",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CurveVelocity",
+    "purpose": "Curve Velocity. Formal statement: def helper_velocity (p v : B) := if p = 0 then Q v else D p v"
+  },
+  {
+    "id": "support.ch09.helper_velocity_scale",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch09.helper_cubic_velocity",
+      "support.ch09.helper_radius_positive",
+      "support.ch09.helper_velocity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_velocity_scale",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.VelocityHomogeneity",
+    "purpose": "Velocity Homogeneity. Formal statement: theorem helper_velocity_scale (p v : B) {r : ℝ} (hr : r ≠ 0) : V (r • p) v = V p v"
+  },
+  {
+    "id": "support.ch09.helper_velocity_self",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P249L033.exercise_9_14_quotient",
+      "support.ch09.helper_cubic_velocity",
+      "support.ch09.helper_radius_positive",
+      "support.ch09.helper_velocity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_velocity_self",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.VelocityRadial",
+    "purpose": "Velocity Radial. Formal statement: theorem helper_velocity_self (v : B) : V v v = Q v"
+  },
+  {
+    "id": "support.ch09.helper_velocity_continuous",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P249L033.exercise_9_14_quotient",
+      "P249L033.exercise_9_14_bound",
+      "support.ch09.helper_cubic_velocity",
+      "support.ch09.helper_radius_positive",
+      "support.ch09.helper_cubic_estimate",
+      "support.ch09.helper_velocity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_velocity_continuous",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.VelocityContinuity",
+    "purpose": "Velocity Continuity. Formal statement: theorem helper_velocity_continuous (p v : B) (h : p = 0 → v = 0) : ContinuousAt (fun z : B × B => V z.1 z.2) (p,v)"
+  },
+  {
+    "id": "support.ch09.helper_velocity_curve",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P249L033.exercise_9_14_curve",
+      "support.ch09.helper_cubic_regular",
+      "support.ch09.helper_velocity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_velocity_curve",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.VelocityFormula",
+    "purpose": "Velocity Formula. Formal statement: theorem helper_velocity_curve {γ : ℝ → B} (hd : Differentiable ℝ γ) (t : ℝ) : deriv (fun x => Q (γ x)) t = V (γ t) (deriv γ t)"
   }
 ]

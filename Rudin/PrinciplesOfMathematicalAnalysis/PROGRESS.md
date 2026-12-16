@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 9 through PDF 253.
-Verified through Chapter 9 Exercise 13. Eighteen disputed originals
+Verified through Chapter 9 Exercise 16. Eighteen disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 253 (PDF 1–253) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,894 |
+| Verified source declarations | 1,917 |
 | Inventoried disputed source statements | 18 |
-| Total inventoried unverified source entries | 36 (18 disputed, 18 pending) |
-| Direct aliases checked | 2,453 |
-| Verified supporting declarations counted separately | 559 |
-| Chapter 9 verified source / supporting declarations | 174 / 15 |
+| Total inventoried unverified source entries | 33 (18 disputed, 15 pending) |
+| Direct aliases checked | 2,485 |
+| Verified supporting declarations counted separately | 568 |
+| Chapter 9 verified source / supporting declarations | 197 / 24 |
 | Chapter 8 verified source / supporting declarations | 202 / 98 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
@@ -39,7 +39,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,894 verified entries include definitions, examples, identities, claims,
+1,917 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -489,10 +489,12 @@ Exercises 1–5 use real submodules and Riesz representation. Exercise 6 uses to
 
 Exercise 12 uses real triples for points and pairs of angles for the compact parameter space. The two coordinate derivatives encode the gradient test for the smooth components. The speed identity sums the three squared velocity components explicitly to use the Euclidean metric. Exercise 13 differentiates the squared norm to prove tangency to the unit sphere.
 
+In Exercise 14 the quotient is homogeneous. Its restriction to every differentiable curve is differentiable and preserves continuous differentiability, even at zero velocity. Exercise 15 separates line minima from planar minima via a smooth factor along each line and an explicit parabola. Exercise 16 uses negative derivatives arbitrarily near zero and the intermediate value theorem to refute local injectivity.
+
 ## Validation
 
 Both build cascades and all 17 checker regression tests passed through Chapter 9 Exercise 13.
-The shared compiler audit checked 2,453 declarations and 4,906 constants
+The shared compiler audit checked 2,485 declarations and 4,970 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -502,5 +504,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 9 Exercise 14, PDF 249 / printed 240.
+The next source position is Chapter 9 Exercise 17, PDF 250 / printed 241.
 The PDF and OCR remain outside Git.

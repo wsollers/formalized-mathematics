@@ -155,3 +155,5 @@ TupleSign and Determinants cover 9.33–9.38. Rectangle, Mixed, Parameter, Smoot
 Exercises01, Exercise06, Exercise07 and Exercises08 cover Chapter 9 Exercises 1–11.
 
 Torus and TorusCritical cover Exercise 12. UnitCurve covers Exercise 13.
+
+Cubic, CubicCurve, LineMinimum and Oscillating cover Exercises 14–16.

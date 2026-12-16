@@ -157384,11 +157384,268 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P249L033.exercise_9_14_quotient",
+        "P249L033.exercise_9_14_curve",
+        "support.ch09.helper_cubic_regular",
+        "support.ch09.helper_cubic_estimate"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DirectionalCounterexample",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "formal_statement": "theorem exercise_9_14 (x y : \u211d) : (\u2203 d : \u211d, HasDerivAt (fun t => Q (t,y)) d x \u2227 |d| \u2264 5) \u2227 (\u2203 d : \u211d, HasDerivAt (fun t => Q (x,t)) d y \u2227 |d| \u2264 1)"
+    },
+    {
+      "id": "P249L033.exercise_9_14_bound",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 33,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 9 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P249L033.exercise_9_14_quotient",
+        "support.ch09.helper_radius_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+      "formal_statement": "theorem exercise_9_14_bound (p : B) : |Q p| \u2264 |p.1|"
+    },
+    {
+      "id": "P249L033.exercise_9_14_continuous",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 33,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 9 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P249L033.exercise_9_14_quotient",
+        "P249L033.exercise_9_14_bound",
+        "support.ch09.helper_radius_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14_continuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicContinuity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+      "formal_statement": "theorem exercise_9_14_continuous : Continuous Q"
+    },
+    {
+      "id": "P249L033.exercise_9_14_curve",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 33,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 9 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P249L033.exercise_9_14_quotient",
+        "P249L033.exercise_9_14_continuous",
+        "P249L033.exercise_9_14_scale"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14_curve",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicSingularChain",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "formal_statement": "theorem exercise_9_14_curve {\u03b3 : \u211d \u2192 B} {t : \u211d} {v : B} (hd : HasDerivAt \u03b3 v t) (h : \u03b3 t = 0) : HasDerivAt (fun u => Q (\u03b3 u)) (Q v) t"
+    },
+    {
+      "id": "P249L033.exercise_9_14_differentiable",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 33,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 9 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P249L033.exercise_9_14_curve",
+        "support.ch09.helper_cubic_regular"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14_differentiable",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicAlongCurve",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "formal_statement": "theorem exercise_9_14_differentiable {\u03b3 : \u211d \u2192 B} (hd : Differentiable \u211d \u03b3) : Differentiable \u211d (fun t => Q (\u03b3 t))"
+    },
+    {
+      "id": "P249L033.exercise_9_14_direction",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 33,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 9 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P249L033.exercise_9_14_scale"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14_direction",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicDirectionalDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+      "formal_statement": "theorem exercise_9_14_direction (v : B) : HasLineDerivAt \u211d Q (Q v) 0 v"
+    },
+    {
+      "id": "P249L033.exercise_9_14_failure",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 33,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 9 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P249L033.exercise_9_14_quotient",
+        "P249L033.exercise_9_14_direction"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14_failure",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.NonlinearDirectionalDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+      "formal_statement": "theorem exercise_9_14_failure : \u00ac DifferentiableAt \u211d Q 0"
+    },
+    {
+      "id": "P249L033.exercise_9_14_quotient",
+      "kind": "definition",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 33,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 9 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14_quotient",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicQuotient",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+      "formal_statement": "def exercise_9_14_quotient (p : B) := p.1 ^ 3 / (p.1^2+p.2^2)"
+    },
+    {
+      "id": "P249L033.exercise_9_14_scale",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 33,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 9 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P249L033.exercise_9_14_quotient",
+        "support.ch09.helper_radius_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14_scale",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicHomogeneity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+      "formal_statement": "theorem exercise_9_14_scale (p : B) (c : \u211d) : Q (c \u2022 p) = c * Q p"
+    },
+    {
+      "id": "P249L033.exercise_9_14_smooth",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 33,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 9 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P249L033.exercise_9_14_differentiable",
+        "support.ch09.helper_velocity",
+        "support.ch09.helper_velocity_scale",
+        "support.ch09.helper_velocity_self",
+        "support.ch09.helper_velocity_continuous",
+        "support.ch09.helper_velocity_curve"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14_smooth",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicAlongSmoothCurve",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "formal_statement": "theorem exercise_9_14_smooth {\u03b3 : \u211d \u2192 B} (h\u03b3 : ContDiff \u211d 1 \u03b3) : ContDiff \u211d 1 (fun t => Q (\u03b3 t))"
+    },
+    {
+      "id": "P249L033.exercise_9_14_unit",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 33,
+        "line_end": 51
+      },
+      "original_identifier": "exercise 9 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The cubic quotient has bounded partials, bounded directional derivatives and differentiable curve restrictions with the stated regularity, but no derivative at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P249L033.exercise_9_14_bound"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_14_unit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicUnitBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+      "formal_statement": "theorem exercise_9_14_unit {v : B} (hv : v.1^2+v.2^2 = 1) : |Q v| \u2264 1"
     },
     {
       "id": "P249L054.exercise_9_15",
@@ -157406,11 +157663,162 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A continuous rational function has strict minima along every line and fails to minimize along the parabola.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_15",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LineMinimum",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LineMinimum.lean",
+      "formal_statement": "theorem exercise_9_15 (x y : \u211d) : 4*x^4*y^2 \u2264 (x^4+y^2)^2"
+    },
+    {
+      "id": "P249L054.exercise_9_15_continuous",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 54,
+        "line_end": 24,
+        "pdf_page_end": 250
+      },
+      "original_identifier": "exercise 9 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A continuous rational function has strict minima along every line and fails to minimize along the parabola.",
+      "status": "verified",
+      "dependencies": [
+        "P249L054.exercise_9_15"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_15_continuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ParabolicContinuity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LineMinimum.lean",
+      "formal_statement": "theorem exercise_9_15_continuous : Continuous F"
+    },
+    {
+      "id": "P249L054.exercise_9_15_factor",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 54,
+        "line_end": 24,
+        "pdf_page_end": 250
+      },
+      "original_identifier": "exercise 9 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A continuous rational function has strict minima along every line and fails to minimize along the parabola.",
+      "status": "verified",
+      "dependencies": [
+        "P249L054.exercise_9_15_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_15_factor",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RadialFactorization",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LineMinimum.lean",
+      "formal_statement": "theorem exercise_9_15_factor (\u03b8 : \u211d) : \u2203 r : \u211d \u2192 \u211d, ContDiff \u211d 1 r \u2227 r 0 = 1 \u2227 \u2200 t, F (t*cos \u03b8,t*sin \u03b8) = t^2*r t"
+    },
+    {
+      "id": "P249L054.exercise_9_15_lines",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 54,
+        "line_end": 24,
+        "pdf_page_end": 250
+      },
+      "original_identifier": "exercise 9 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A continuous rational function has strict minima along every line and fails to minimize along the parabola.",
+      "status": "verified",
+      "dependencies": [
+        "P249L054.exercise_9_15_map",
+        "P249L054.exercise_9_15_factor"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_15_lines",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.StrictLineMinimum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LineMinimum.lean",
+      "formal_statement": "theorem exercise_9_15_lines (\u03b8 : \u211d) : let g := fun t => F (t*cos \u03b8,t*sin \u03b8) g 0 = 0 \u2227 HasDerivAt g 0 0 \u2227 HasDerivAt (deriv g) 2 0 \u2227 \u2200\u1da0 t in \ud835\udcdd[\u2260] (0:\u211d), g 0 < g t"
+    },
+    {
+      "id": "P249L054.exercise_9_15_map",
+      "kind": "definition",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 54,
+        "line_end": 24,
+        "pdf_page_end": 250
+      },
+      "original_identifier": "exercise 9 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A continuous rational function has strict minima along every line and fails to minimize along the parabola.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_15_map",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ParabolicExample",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LineMinimum.lean",
+      "formal_statement": "def exercise_9_15_map (p : \u211d \u00d7 \u211d)"
+    },
+    {
+      "id": "P249L054.exercise_9_15_not_minimum",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 54,
+        "line_end": 24,
+        "pdf_page_end": 250
+      },
+      "original_identifier": "exercise 9 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A continuous rational function has strict minima along every line and fails to minimize along the parabola.",
+      "status": "verified",
+      "dependencies": [
+        "P249L054.exercise_9_15_map",
+        "P249L054.exercise_9_15_parabola"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_15_not_minimum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.NoPlanarMinimum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LineMinimum.lean",
+      "formal_statement": "theorem exercise_9_15_not_minimum : \u00ac IsLocalMin F 0"
+    },
+    {
+      "id": "P249L054.exercise_9_15_parabola",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 249,
+        "printed_page": "240",
+        "line_start": 54,
+        "line_end": 24,
+        "pdf_page_end": 250
+      },
+      "original_identifier": "exercise 9 15",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A continuous rational function has strict minima along every line and fails to minimize along the parabola.",
+      "status": "verified",
+      "dependencies": [
+        "P249L054.exercise_9_15_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_15_parabola",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.NegativeParabola",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LineMinimum.lean",
+      "formal_statement": "theorem exercise_9_15_parabola (x : \u211d) : F (x,x^2) = -x^4"
     },
     {
       "id": "P250L025.exercise_9_16",
@@ -157427,11 +157835,109 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Nonzero derivative at zero and bounded derivative nearby without local injectivity.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P250L025.exercise_9_16_map",
+        "P250L025.exercise_9_16_origin",
+        "P250L025.exercise_9_16_derivative"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_16",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OscillatingInverse",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Oscillating.lean",
+      "formal_statement": "theorem exercise_9_16 (s : Set \u211d) (hs : s \u2208 \ud835\udcdd 0) : \u00ac InjOn F s"
+    },
+    {
+      "id": "P250L025.exercise_9_16_bound",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 250,
+        "printed_page": "241",
+        "line_start": 25,
+        "line_end": 31
+      },
+      "original_identifier": "exercise 9 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nonzero derivative at zero and bounded derivative nearby without local injectivity.",
+      "status": "verified",
+      "dependencies": [
+        "P250L025.exercise_9_16_origin",
+        "P250L025.exercise_9_16_derivative"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_16_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OscillatoryBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Oscillating.lean",
+      "formal_statement": "theorem exercise_9_16_bound {t : \u211d} (ht : |t| < 1) : DifferentiableAt \u211d F t \u2227 |deriv F t| \u2264 7"
+    },
+    {
+      "id": "P250L025.exercise_9_16_derivative",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 250,
+        "printed_page": "241",
+        "line_start": 25,
+        "line_end": 31
+      },
+      "original_identifier": "exercise 9 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nonzero derivative at zero and bounded derivative nearby without local injectivity.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_16_derivative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OscillatoryDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Oscillating.lean",
+      "formal_statement": "theorem exercise_9_16_derivative {t : \u211d} (ht : t \u2260 0) : HasDerivAt F (1+4*t*sin t\u207b\u00b9-2*cos t\u207b\u00b9) t"
+    },
+    {
+      "id": "P250L025.exercise_9_16_map",
+      "kind": "definition",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 250,
+        "printed_page": "241",
+        "line_start": 25,
+        "line_end": 31
+      },
+      "original_identifier": "exercise 9 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nonzero derivative at zero and bounded derivative nearby without local injectivity.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_16_map",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OscillatoryPerturbation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Oscillating.lean",
+      "formal_statement": "def exercise_9_16_map (t : \u211d) := t + 2*t^2*sin t\u207b\u00b9"
+    },
+    {
+      "id": "P250L025.exercise_9_16_origin",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 250,
+        "printed_page": "241",
+        "line_start": 25,
+        "line_end": 31
+      },
+      "original_identifier": "exercise 9 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nonzero derivative at zero and bounded derivative nearby without local injectivity.",
+      "status": "verified",
+      "dependencies": [
+        "P250L025.exercise_9_16_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_16_origin",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OscillatoryDerivativeAtZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Oscillating.lean",
+      "formal_statement": "theorem exercise_9_16_origin : HasDerivAt F 1 0"
     },
     {
       "id": "P250L032.exercise_9_17",
@@ -224038,7 +224544,23 @@
         "P248L057.exercise_9_12_extrema",
         "P248L057.exercise_9_12_saddle",
         "P248L057.exercise_9_12_classify",
-        "P248L057.exercise_9_12_circles"
+        "P248L057.exercise_9_12_circles",
+        "P249L033.exercise_9_14_quotient",
+        "P249L033.exercise_9_14_bound",
+        "P249L033.exercise_9_14_continuous",
+        "P249L033.exercise_9_14_scale",
+        "P249L033.exercise_9_14_direction",
+        "P249L033.exercise_9_14_unit",
+        "P249L033.exercise_9_14_failure",
+        "P249L033.exercise_9_14_curve",
+        "P249L033.exercise_9_14_differentiable",
+        "P249L033.exercise_9_14_smooth",
+        "P249L054.exercise_9_15_map",
+        "P249L054.exercise_9_15_continuous",
+        "P249L054.exercise_9_15_parabola",
+        "P249L054.exercise_9_15_not_minimum",
+        "P249L054.exercise_9_15_factor",
+        "P249L054.exercise_9_15_lines"
       ],
       "excluded_ids": [
         "P249L001",
@@ -224077,7 +224599,17 @@
         "P250L048.exercise_9_18",
         "P250L051.exercise_9_19",
         "P250L059.exercise_9_20",
-        "P250L062.exercise_9_21"
+        "P250L062.exercise_9_21",
+        "P249L054.exercise_9_15_map",
+        "P249L054.exercise_9_15_continuous",
+        "P249L054.exercise_9_15_parabola",
+        "P249L054.exercise_9_15_not_minimum",
+        "P249L054.exercise_9_15_factor",
+        "P249L054.exercise_9_15_lines",
+        "P250L025.exercise_9_16_map",
+        "P250L025.exercise_9_16_origin",
+        "P250L025.exercise_9_16_derivative",
+        "P250L025.exercise_9_16_bound"
       ],
       "excluded_ids": [
         "P250L001",
@@ -231353,6 +231885,123 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AnglePeriod",
       "purpose": "Angle Period. Formal statement: theorem helper_period {s t : \u211d} (hc : cos s = cos t) (hs : sin s = sin t) : \u2203 k : \u2124, k * (2*\u03c0) = s-t"
+    },
+    {
+      "id": "support.ch09.helper_cubic_velocity",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_cubic_velocity",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicVelocity",
+      "purpose": "Cubic Velocity. Formal statement: def helper_cubic_velocity (p v : B) : \u211d"
+    },
+    {
+      "id": "support.ch09.helper_radius_positive",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_radius_positive",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Cubic.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PositiveSquaredRadius",
+      "purpose": "Positive Squared Radius. Formal statement: theorem helper_radius_positive {p : B} (h : p \u2260 0) : 0 < p.1^2+p.2^2"
+    },
+    {
+      "id": "support.ch09.helper_cubic_regular",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P249L033.exercise_9_14_quotient",
+        "support.ch09.helper_cubic_velocity",
+        "support.ch09.helper_radius_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_cubic_regular",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicRegularChain",
+      "purpose": "Cubic Regular Chain. Formal statement: theorem helper_cubic_regular {\u03b3 : \u211d \u2192 B} {t : \u211d} {v : B} (hd : HasDerivAt \u03b3 v t) (h : \u03b3 t \u2260 0) : HasDerivAt (fun u => Q (\u03b3 u)) (D (\u03b3 t) v) t"
+    },
+    {
+      "id": "support.ch09.helper_cubic_estimate",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch09.helper_cubic_velocity",
+        "support.ch09.helper_radius_positive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_cubic_estimate",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicVelocityBound",
+      "purpose": "Cubic Velocity Bound. Formal statement: theorem helper_cubic_estimate (p v : B) : |D p v| \u2264 5 * |v.1| + |v.2|"
+    },
+    {
+      "id": "support.ch09.helper_velocity",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_velocity",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CurveVelocity",
+      "purpose": "Curve Velocity. Formal statement: def helper_velocity (p v : B) := if p = 0 then Q v else D p v"
+    },
+    {
+      "id": "support.ch09.helper_velocity_scale",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch09.helper_cubic_velocity",
+        "support.ch09.helper_radius_positive",
+        "support.ch09.helper_velocity"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_velocity_scale",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.VelocityHomogeneity",
+      "purpose": "Velocity Homogeneity. Formal statement: theorem helper_velocity_scale (p v : B) {r : \u211d} (hr : r \u2260 0) : V (r \u2022 p) v = V p v"
+    },
+    {
+      "id": "support.ch09.helper_velocity_self",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P249L033.exercise_9_14_quotient",
+        "support.ch09.helper_cubic_velocity",
+        "support.ch09.helper_radius_positive",
+        "support.ch09.helper_velocity"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_velocity_self",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.VelocityRadial",
+      "purpose": "Velocity Radial. Formal statement: theorem helper_velocity_self (v : B) : V v v = Q v"
+    },
+    {
+      "id": "support.ch09.helper_velocity_continuous",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P249L033.exercise_9_14_quotient",
+        "P249L033.exercise_9_14_bound",
+        "support.ch09.helper_cubic_velocity",
+        "support.ch09.helper_radius_positive",
+        "support.ch09.helper_cubic_estimate",
+        "support.ch09.helper_velocity"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_velocity_continuous",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.VelocityContinuity",
+      "purpose": "Velocity Continuity. Formal statement: theorem helper_velocity_continuous (p v : B) (h : p = 0 \u2192 v = 0) : ContinuousAt (fun z : B \u00d7 B => V z.1 z.2) (p,v)"
+    },
+    {
+      "id": "support.ch09.helper_velocity_curve",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P249L033.exercise_9_14_curve",
+        "support.ch09.helper_cubic_regular",
+        "support.ch09.helper_velocity"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_velocity_curve",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.VelocityFormula",
+      "purpose": "Velocity Formula. Formal statement: theorem helper_velocity_curve {\u03b3 : \u211d \u2192 B} (hd : Differentiable \u211d \u03b3) (t : \u211d) : deriv (fun x => Q (\u03b3 x)) t = V (\u03b3 t) (deriv \u03b3 t)"
     }
   ],
   "source_issues": [

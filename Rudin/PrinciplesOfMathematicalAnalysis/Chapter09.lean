@@ -42,3 +42,7 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Exercises08
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Torus
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TorusCritical
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.UnitCurve
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Cubic
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicCurve
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LineMinimum
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Oscillating

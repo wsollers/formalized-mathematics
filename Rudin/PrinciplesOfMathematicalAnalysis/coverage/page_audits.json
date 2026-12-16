@@ -8785,7 +8785,23 @@
       "P248L057.exercise_9_12_extrema",
       "P248L057.exercise_9_12_saddle",
       "P248L057.exercise_9_12_classify",
-      "P248L057.exercise_9_12_circles"
+      "P248L057.exercise_9_12_circles",
+      "P249L033.exercise_9_14_quotient",
+      "P249L033.exercise_9_14_bound",
+      "P249L033.exercise_9_14_continuous",
+      "P249L033.exercise_9_14_scale",
+      "P249L033.exercise_9_14_direction",
+      "P249L033.exercise_9_14_unit",
+      "P249L033.exercise_9_14_failure",
+      "P249L033.exercise_9_14_curve",
+      "P249L033.exercise_9_14_differentiable",
+      "P249L033.exercise_9_14_smooth",
+      "P249L054.exercise_9_15_map",
+      "P249L054.exercise_9_15_continuous",
+      "P249L054.exercise_9_15_parabola",
+      "P249L054.exercise_9_15_not_minimum",
+      "P249L054.exercise_9_15_factor",
+      "P249L054.exercise_9_15_lines"
     ],
     "excluded_ids": [
       "P249L001",
@@ -8824,7 +8840,17 @@
       "P250L048.exercise_9_18",
       "P250L051.exercise_9_19",
       "P250L059.exercise_9_20",
-      "P250L062.exercise_9_21"
+      "P250L062.exercise_9_21",
+      "P249L054.exercise_9_15_map",
+      "P249L054.exercise_9_15_continuous",
+      "P249L054.exercise_9_15_parabola",
+      "P249L054.exercise_9_15_not_minimum",
+      "P249L054.exercise_9_15_factor",
+      "P249L054.exercise_9_15_lines",
+      "P250L025.exercise_9_16_map",
+      "P250L025.exercise_9_16_origin",
+      "P250L025.exercise_9_16_derivative",
+      "P250L025.exercise_9_16_bound"
     ],
     "excluded_ids": [
       "P250L001",
