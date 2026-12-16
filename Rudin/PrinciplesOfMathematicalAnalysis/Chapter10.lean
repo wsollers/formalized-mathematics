@@ -45,3 +45,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothChains
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveBoundary
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Square
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereSurface
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexFTC
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StokesFaces
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Stokes

@@ -10055,5 +10055,103 @@
       "P281L042",
       "P281L044"
     ]
+  },
+  "282": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "0b0e3807768838fe9a1ae16ee2afb300974d941f44f797e5cfe3ca77225c0430",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P282L016.theorem_10_33_simplex",
+      "P282L040.theorem_10_33_standard",
+      "P282L047.theorem_10_33_interval",
+      "P282L056.theorem_10_33_component"
+    ],
+    "excluded_ids": [
+      "P282L001",
+      "P282L003",
+      "P282L006",
+      "P282L008",
+      "P282L010",
+      "P282L012",
+      "P282L014",
+      "P282L016",
+      "P282L018",
+      "P282L020",
+      "P282L024",
+      "P282L026",
+      "P282L032",
+      "P282L034",
+      "P282L037",
+      "P282L040",
+      "P282L045",
+      "P282L047",
+      "P282L050",
+      "P282L053",
+      "P282L056",
+      "P282L059",
+      "P282L061"
+    ]
+  },
+  "283": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "428d6beac9cffe1b1c9e896cf7eac3d1a1e947377c5e95b528af3e4a32254cd0",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P282L056.theorem_10_33_component",
+      "P283L011.theorem_10_33_upper",
+      "P283L015.theorem_10_33_reorder",
+      "P283L020.theorem_10_33_upper_map",
+      "P283L026.theorem_10_33_lower_map",
+      "P283L030.theorem_10_33_top_minor",
+      "P283L030.theorem_10_33_minor",
+      "P283L030.theorem_10_33_projection"
+    ],
+    "excluded_ids": [
+      "P283L001",
+      "P283L003",
+      "P283L005",
+      "P283L009",
+      "P283L013",
+      "P283L015",
+      "P283L018",
+      "P283L020",
+      "P283L023",
+      "P283L041"
+    ]
+  },
+  "284": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "bc4ffd2a084b9052a0f8207f9cc737795f723f6b8389ff2c4c162f1b0fefc239",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P282L056.theorem_10_33_component",
+      "P283L030.theorem_10_33_minor",
+      "P284L011.theorem_10_33_ftc",
+      "P284L020.definition_10_34",
+      "P284L023.definition_10_34_closed",
+      "P284L025.definition_10_34_implication",
+      "P284L035.remarks_10_35_a"
+    ],
+    "excluded_ids": [
+      "P284L001",
+      "P284L003",
+      "P284L007",
+      "P284L011",
+      "P284L014",
+      "P284L018",
+      "P284L020",
+      "P284L023",
+      "P284L025",
+      "P284L027",
+      "P284L031",
+      "P284L033",
+      "P284L035",
+      "P284L038",
+      "P284L040",
+      "P284L047"
+    ]
   }
 }

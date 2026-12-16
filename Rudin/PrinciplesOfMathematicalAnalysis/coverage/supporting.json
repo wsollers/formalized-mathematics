@@ -7922,5 +7922,70 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereSurface.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LineIntegralFromZero",
     "purpose": "Line Integral From Zero. Formal statement: def helper_curve_value (A : (Fin 1 → Fin n) → (R n) → ℝ) (b : ℝ) (γ : ℝ → R n)"
+  },
+  {
+    "id": "support.ch10.helper_insert",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_insert",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexFTC.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SliceInsertion",
+    "purpose": "Slice Insertion. Formal statement: def helper_insert (r : Fin (k+1)) (v : R k) (t : ℝ) : R (k+1)"
+  },
+  {
+    "id": "support.ch10.helper_insert_mem",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "support.ch10.helper_insert"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_insert_mem",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexFTC.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexSliceCriterion",
+    "purpose": "Simplex Slice Criterion. Formal statement: theorem helper_insert_mem (r : Fin (k+1)) (v : R k) (t : ℝ) : ins r v t ∈ Q (k+1) ↔ v ∈ Q k ∧ t ∈ Icc 0 (1-∑ i, v i)"
+  },
+  {
+    "id": "support.ch10.helper_insert_deriv",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_insert"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_insert_deriv",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexFTC.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SliceVelocity",
+    "purpose": "Slice Velocity. Formal statement: theorem helper_insert_deriv (r : Fin (k+1)) (v : R k) (t : ℝ) : HasDerivAt (ins r v) (vec r) t"
+  },
+  {
+    "id": "support.ch10.helper_integral_slices",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_closed",
+      "support.ch10.helper_insert",
+      "support.ch10.helper_insert_mem"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_integral_slices",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexFTC.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexFubini",
+    "purpose": "Simplex Fubini. Formal statement: theorem helper_integral_slices (r : Fin (k+1)) (h : IntegrableOn f (Q (k+1))) : (∫ x in Q (k+1), f x) = ∫ v in Q k, ∫ t in Icc 0 (1-∑ i, v i), f (ins r v t)"
+  },
+  {
+    "id": "support.ch10.helper_pullback_c1",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P269L029.definition_10_18_df",
+      "P271L026.definition_10_21",
+      "P278L041.definition_10_30"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pullback_c1",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Stokes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothPulledCoefficients",
+    "purpose": "Smooth Pulled Coefficients. Formal statement: theorem helper_pullback_c1 (s : definition_10_30 W T) (a : ∀ I, ContDiffOn ℝ 1 (A I) W) (L : Fin k → Fin (k+1)) (x : R (k+1)) (hx : x ∈ Q (k+1)) : ContDiffAt ℝ 1 (pb T A L) x"
   }
 ]

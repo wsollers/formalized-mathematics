@@ -187,3 +187,5 @@ PullbackProduct, PullbackHessian, PullbackDerivative, PullbackComposition, Trans
 Barycentric, OrientedMinor, Reorder, Chains, SmoothChains and PositiveBoundary cover orientation through the first part of 10.31.
 
 Square and SphereSurface cover the triangulation in 10.31 and the sphere example 10.32.
+
+SimplexFTC, StokesFaces and Stokes prove 10.33 for oriented C² chains.

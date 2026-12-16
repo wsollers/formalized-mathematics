@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 10 through PDF 281.
-Verified through Example 10.32, with the omitted proof in 10.31 pending. Twenty disputed originals
+Updated 2026-12-16. Reviewed Chapter 10 through PDF 284.
+Verified through Theorem 10.33, with boundary independence in 10.31 pending. Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,14 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 281 (PDF 1–281) |
+| Fully image-audited pages | 284 (PDF 1–284) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,270 |
+| Verified source declarations | 2,283 |
 | Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 22 (20 disputed, 2 pending) |
-| Direct aliases checked | 2,890 |
-| Verified supporting declarations counted separately | 620 |
-| Chapter 10 verified source / supporting declarations | 253 / 41 |
+| Total inventoried unverified source entries | 25 (20 disputed, 5 pending) |
+| Direct aliases checked | 2,908 |
+| Verified supporting declarations counted separately | 625 |
+| Chapter 10 verified source / supporting declarations | 266 / 46 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -35,14 +35,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 1,044 |
-| Reviewed candidate dispositions | 4,608 |
+| Remaining unreviewed OCR paragraph candidates | 995 |
+| Reviewed candidate dispositions | 4,657 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,270 verified entries include definitions, examples, identities, claims,
+2,283 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -524,10 +524,12 @@ For 10.27 an augmented vertex determinant supplies the permutation sign. Variabl
 
 The two triangles meet on a null set. Opposite diagonal edges cancel in the chain integral. Parametrizing the sphere gives two constant paths and a meridian traversed in opposite directions. The general independence assertion on PDF 280 is still pending. Its proof is omitted by Rudin and will need the Stokes result and passage to continuous forms.
 
+Fubini and the fundamental theorem evaluate each coordinate slice. A cofactor expansion handles arbitrary index tuples, including repeated indices. Pullback reduces the smooth simplex to the standard one and list summation gives the chain identity. The proof also covers the zero-dimensional faces of an interval.
+
 ## Validation
 
 Both build cascades passed through the positive image boundary definition on PDF 279. All 17 checker regression tests passed.
-The shared compiler audit checked 2,890 declarations and 5,780 constants
+The shared compiler audit checked 2,908 declarations and 5,816 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -537,5 +539,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Theorem 10.33, PDF 281 / printed 272.
+The next source position is Definition 10.34, PDF 284 / printed 275.
 The PDF and OCR remain outside Git.
