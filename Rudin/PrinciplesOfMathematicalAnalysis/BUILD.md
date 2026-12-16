@@ -193,3 +193,5 @@ SimplexFTC, StokesFaces and Stokes prove 10.33 for oriented C² chains.
 SmoothDensity and Independence supply the omitted proof of 10.31.
 
 Closed, Detection and Exact cover 10.34–10.35.
+
+Angular, Flux, SphereFlux and FluxObstruction cover 10.36–10.37.

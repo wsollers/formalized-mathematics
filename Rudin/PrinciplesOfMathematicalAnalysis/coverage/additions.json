@@ -57644,5 +57644,368 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoundarySquared",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
     "formal_statement": "theorem remarks_10_35_boundary {D : List (ℤˣ × ((R (k+2)) → R n))} (h : chain E D) (a : ∀ I, ContinuousOn (A I) E) : Cint (bd (bd D)) A = 0"
+  },
+  {
+    "id": "P286L003.example_10_36",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 3,
+      "line_end": 8
+    },
+    "original_identifier": "example 10 36",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define the angular one-form in the punctured plane by (110).",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_36",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AngularForm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Angular.lean",
+    "formal_statement": "def example_10_36 (I : Fin 1 → Fin 2) (x : R 2)"
+  },
+  {
+    "id": "P286L009.example_10_36_closed",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 9,
+      "line_end": 9
+    },
+    "original_identifier": "example 10 36 closed",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The mixed partials agree off the origin.",
+    "status": "verified",
+    "dependencies": [
+      "P284L023.definition_10_34_closed",
+      "P284L035.remarks_10_35_a",
+      "P286L003.example_10_36",
+      "support.ch10.helper_radius_ne"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_36_closed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AngularFormClosed",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Angular.lean",
+    "formal_statement": "theorem example_10_36_closed : definition_10_34_closed E η"
+  },
+  {
+    "id": "P286L009.example_10_36_circle",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 9,
+      "line_end": 11
+    },
+    "original_identifier": "example 10 36 circle",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Traverse a circle of positive radius by (111).",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_36_circle",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadiusCircle",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Angular.lean",
+    "formal_statement": "def example_10_36_circle (r t : ℝ) : R 2 := ![r*cos t,r*sin t]"
+  },
+  {
+    "id": "P286L013.example_10_36_loop",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 13,
+      "line_end": 16
+    },
+    "original_identifier": "example 10 36 loop",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The parametrized circle lies in the punctured plane and its endpoints coincide.",
+    "status": "verified",
+    "dependencies": [
+      "P286L009.example_10_36_circle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_36_loop",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CircleIsClosed",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Angular.lean",
+    "formal_statement": "theorem example_10_36_loop {r : ℝ} (hr : 0 < r) : ContDiff ℝ 2 (γ r) ∧ (∀ t, γ r t ∈ E) ∧ γ r 0 = γ r (2*π)"
+  },
+  {
+    "id": "P286L018.example_10_36_integral",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 18,
+      "line_end": 24
+    },
+    "original_identifier": "example 10 36 integral",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The angular form integrates to two pi on every positive-radius circle.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P263L026.definition_10_11_line",
+      "P286L003.example_10_36",
+      "P286L009.example_10_36_circle",
+      "P286L013.example_10_36_loop"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_36_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CircleAngularIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Angular.lean",
+    "formal_statement": "theorem example_10_36_integral {r : ℝ} (hr : 0 < r) : F η D (G r) = 2*π"
+  },
+  {
+    "id": "P286L026.example_10_36_nonexact",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 26,
+      "line_end": 31
+    },
+    "original_identifier": "example 10 36 nonexact",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The angular form has no global primitive.",
+    "status": "verified",
+    "dependencies": [
+      "P284L020.definition_10_34",
+      "P285L030.remarks_10_35_loop",
+      "P286L003.example_10_36",
+      "P286L009.example_10_36_closed",
+      "P286L013.example_10_36_loop",
+      "P286L018.example_10_36_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_36_nonexact",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AngularFormNonexact",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Angular.lean",
+    "formal_statement": "theorem example_10_36_nonexact : ¬definition_10_34 E η"
+  },
+  {
+    "id": "P286L032.example_10_36_nonboundary",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 32,
+      "line_end": 33
+    },
+    "original_identifier": "example 10 36 nonboundary",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "No smooth two-chain in the punctured plane has this circle as boundary.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P279L025.definition_10_30_total",
+      "P285L033.remarks_10_35_c",
+      "P286L003.example_10_36",
+      "P286L009.example_10_36_closed",
+      "P286L018.example_10_36_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_36_nonboundary",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CircleDoesNotBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Angular.lean",
+    "formal_statement": "theorem example_10_36_nonboundary {r : ℝ} (hr : 0 < r) {C : List (ℤˣ × ((R 2) → R 2))} (h : definition_10_30_chain E C) : ¬∀ A : (Fin 1 → Fin 2) → (R 2) → ℝ, (∀ I, ContinuousOn (A I) E) → F A D (G r) = definition_10_30_integral (definition_10_30_total C) A"
+  },
+  {
+    "id": "P286L035.example_10_37",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 35,
+      "line_end": 41
+    },
+    "original_identifier": "example 10 37",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define the solid-angle two-form by the three cyclic terms (114).",
+    "status": "verified",
+    "dependencies": [
+      "support.ch10.helper_flux"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_37",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SolidAngleForm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flux.lean",
+    "formal_statement": "def example_10_37 (I : Fin 2 → Fin 3)"
+  },
+  {
+    "id": "P286L041.example_10_37_closed",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 41,
+      "line_end": 42
+    },
+    "original_identifier": "example 10 37 closed",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The radial flux form is closed away from the origin.",
+    "status": "verified",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix",
+      "P265L004.definition_10_13_zero",
+      "P265L030.definition_10_13_repeated",
+      "P269L037.definition_10_18",
+      "P284L023.definition_10_34_closed",
+      "P286L035.example_10_37",
+      "support.ch10.helper_radius",
+      "support.ch10.helper_flux",
+      "support.ch10.helper_flux_c1",
+      "support.ch10.helper_flux_partial",
+      "support.ch10.helper_cycle_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_37_closed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SolidAngleClosed",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flux.lean",
+    "formal_statement": "theorem example_10_37_closed : definition_10_34_closed E ζ"
+  },
+  {
+    "id": "P286L044.example_10_37_density",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 44,
+      "line_end": 48
+    },
+    "original_identifier": "example 10 37 density",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The sphere pullback has density sine of the inclination.",
+    "status": "verified",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix",
+      "P281L003.example_10_32",
+      "P286L035.example_10_37",
+      "support.ch10.helper_flux",
+      "support.ch10.helper_cycle_sum",
+      "support.ch10.helper_sphere_smooth",
+      "support.ch10.helper_sphere_partials",
+      "support.ch10.helper_sphere_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_37_density",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereFluxDensity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereFlux.lean",
+    "formal_statement": "theorem example_10_37_density (u : R 2) : (∑ I, ζ I (Z u) * J I Z u) = sin (u 0)"
+  },
+  {
+    "id": "P286L044.example_10_37_integral",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 44,
+      "line_end": 48
+    },
+    "original_identifier": "example 10 37 integral",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrating over the rectangular parameter domain gives four pi.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P281L003.example_10_32",
+      "P286L035.example_10_37",
+      "P286L044.example_10_37_density"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_37_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereFluxIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereFlux.lean",
+    "formal_statement": "theorem example_10_37_integral : F ζ D Z = 4*π"
+  },
+  {
+    "id": "P286L050.example_10_37_nonexact",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 50,
+      "line_end": 52
+    },
+    "original_identifier": "example 10 37 nonexact",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The solid-angle form is not exact on punctured three-space.",
+    "status": "verified",
+    "dependencies": [
+      "P281L003.example_10_32",
+      "P284L020.definition_10_34",
+      "P286L035.example_10_37",
+      "P286L044.example_10_37_integral",
+      "support.ch10.helper_sphere_smooth",
+      "support.ch10.helper_sphere_maps",
+      "support.ch10.helper_sphere_exact_zero"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_37_nonexact",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SolidAngleNonexact",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FluxObstruction.lean",
+    "formal_statement": "theorem example_10_37_nonexact : ¬definition_10_34 E ζ"
+  },
+  {
+    "id": "P286L050.example_10_37_nonboundary",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 286,
+      "printed_page": "277",
+      "line_start": 50,
+      "line_end": 52
+    },
+    "original_identifier": "example 10 37 nonboundary",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "No smooth three-chain in punctured space has the unit sphere as boundary.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P279L025.definition_10_30_total",
+      "P281L003.example_10_32",
+      "P285L033.remarks_10_35_c",
+      "P286L035.example_10_37",
+      "P286L041.example_10_37_closed",
+      "P286L044.example_10_37_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_37_nonboundary",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereDoesNotBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FluxObstruction.lean",
+    "formal_statement": "theorem example_10_37_nonboundary {C : List (ℤˣ × ((R 3) → R 3))} (h : definition_10_30_chain E C) : ¬∀ A : (Fin 2 → Fin 3) → (R 3) → ℝ, (∀ I, ContinuousOn (A I) E) → F A D Z = definition_10_30_integral (definition_10_30_total C) A"
   }
 ]

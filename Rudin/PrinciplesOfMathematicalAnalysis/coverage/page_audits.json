@@ -10189,5 +10189,46 @@
       "P285L049",
       "P285L051"
     ]
+  },
+  "286": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "05768ed05b30bdb80b2a95686f9e1d810969c7e7cbf40657b58d46552ce477d9",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P286L003.example_10_36",
+      "P286L009.example_10_36_closed",
+      "P286L009.example_10_36_circle",
+      "P286L013.example_10_36_loop",
+      "P286L018.example_10_36_integral",
+      "P286L026.example_10_36_nonexact",
+      "P286L032.example_10_36_nonboundary",
+      "P286L035.example_10_37",
+      "P286L041.example_10_37_closed",
+      "P286L044.example_10_37_density",
+      "P286L044.example_10_37_integral",
+      "P286L050.example_10_37_nonexact",
+      "P286L050.example_10_37_nonboundary"
+    ],
+    "excluded_ids": [
+      "P286L001",
+      "P286L003",
+      "P286L006",
+      "P286L013",
+      "P286L016",
+      "P286L018",
+      "P286L020",
+      "P286L023",
+      "P286L026",
+      "P286L029",
+      "P286L031",
+      "P286L035",
+      "P286L037",
+      "P286L039",
+      "P286L041",
+      "P286L044",
+      "P286L048",
+      "P286L050"
+    ]
   }
 }

@@ -8254,5 +8254,194 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OneFormCoefficients",
     "purpose": "One Form Coefficients. Formal statement: theorem helper_one_coeff (o : IsOpen E) (c : ∀ I, ContinuousOn (ω I) E) {η : (Fin 1 → Fin n) → (R n) → ℝ} (b : ∀ I, ContinuousOn (η I) E) (e : eqf E ω η) (I : Fin 1 → Fin n) {x : R n} (m : x ∈ E) : ω I x = η I x"
+  },
+  {
+    "id": "support.ch10.helper_radius_ne",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radius_ne",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Angular.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlaneRadiusNonzero",
+    "purpose": "Plane Radius Nonzero. Formal statement: theorem helper_radius_ne {x : R 2} (hx : x ∈ E) : x 0 ^ 2 + x 1 ^ 2 ≠ 0"
+  },
+  {
+    "id": "support.ch10.helper_radius",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radius",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flux.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadiusSquared",
+    "purpose": "Radius Squared. Formal statement: def helper_radius (x : R 3) := x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2"
+  },
+  {
+    "id": "support.ch10.helper_radius_pos",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radius_pos",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flux.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PuncturedRadiusPositive",
+    "purpose": "Punctured Radius Positive. Formal statement: theorem helper_radius_pos {x : R 3} (hx : x ∈ E) : 0 < helper_radius x"
+  },
+  {
+    "id": "support.ch10.helper_flux",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_flux",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flux.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialFluxCoefficient",
+    "purpose": "Radial Flux Coefficient. Formal statement: def helper_flux (j : Fin 3) (x : R 3)"
+  },
+  {
+    "id": "support.ch10.helper_flux_c1",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_radius",
+      "support.ch10.helper_radius_pos",
+      "support.ch10.helper_flux"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_flux_c1",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flux.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothFlux",
+    "purpose": "Smooth Flux. Formal statement: theorem helper_flux_c1 (j : Fin 3) : ContDiffOn ℝ 1 (helper_flux j) E"
+  },
+  {
+    "id": "support.ch10.helper_flux_partial",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_radius",
+      "support.ch10.helper_radius_pos",
+      "support.ch10.helper_flux",
+      "support.ch10.helper_flux_c1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_flux_partial",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flux.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialFluxDerivative",
+    "purpose": "Radial Flux Derivative. Formal statement: theorem helper_flux_partial {x : R 3} (hx : x ∈ E) (j : Fin 3) : fderiv ℝ (helper_flux j) x (vec j) = (helper_radius x - 3 * x j ^ 2) / (helper_radius x ^ 2 * √(helper_radius x))"
+  },
+  {
+    "id": "support.ch10.helper_cycle_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P286L035.example_10_37",
+      "support.ch10.helper_flux"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_cycle_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flux.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SolidAngleTerms",
+    "purpose": "Solid Angle Terms. Formal statement: theorem helper_cycle_sum {M : Type} [AddCommMonoid M] (g : (Fin 2 → Fin 3) → ((R 3) → ℝ) → M) (h : ∀ I, g I 0 = 0) : (∑ I, g I (ζ I)) = g ![1,2] (rad 0) + g ![2,0] (rad 1) + g ![0,1] (rad 2)"
+  },
+  {
+    "id": "support.ch10.helper_sphere_smooth",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P281L003.example_10_32"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_sphere_smooth",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereFlux.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothSphereMap",
+    "purpose": "Smooth Sphere Map. Formal statement: theorem helper_sphere_smooth : ContDiff ℝ 2 Z"
+  },
+  {
+    "id": "support.ch10.helper_sphere_partials",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P281L003.example_10_32",
+      "support.ch10.helper_sphere_smooth"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_sphere_partials",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereFlux.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereTangentVectors",
+    "purpose": "Sphere Tangent Vectors. Formal statement: theorem helper_sphere_partials (u : R 2) : fderiv ℝ Z u (vec 0) = ![cos (u 0)*cos (u 1),cos (u 0)*sin (u 1),-sin (u 0)] ∧ fderiv ℝ Z u (vec 1) = ![-sin (u 0)*sin (u 1),sin (u 0)*cos (u 1),0]"
+  },
+  {
+    "id": "support.ch10.helper_sphere_radius",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P281L003.example_10_32",
+      "support.ch10.helper_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_sphere_radius",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SphereFlux.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereRadiusOne",
+    "purpose": "Sphere Radius One. Formal statement: theorem helper_sphere_radius (u : R 2) : helper_radius (Z u) = 1"
+  },
+  {
+    "id": "support.ch10.helper_period_integral",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_period_integral",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FluxObstruction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OppositeFacesCancel",
+    "purpose": "Opposite Faces Cancel. Formal statement: theorem helper_period_integral (r : Fin 2) (g : (R 2) → ℝ) (c : ContDiff ℝ 1 g) (e : ∀ x : R 1, g (r.insertNth (b₀ r) x) = g (r.insertNth 0 x)) : (∫ x in D, fderiv ℝ g x (vec r)) = 0"
+  },
+  {
+    "id": "support.ch10.helper_sphere_maps",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P281L003.example_10_32",
+      "support.ch10.helper_radius",
+      "support.ch10.helper_sphere_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_sphere_maps",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FluxObstruction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereAvoidsOrigin",
+    "purpose": "Sphere Avoids Origin. Formal statement: theorem helper_sphere_maps : MapsTo Z univ E"
+  },
+  {
+    "id": "support.ch10.helper_sphere_pullback",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L029.definition_10_18_df",
+      "P271L026.definition_10_21",
+      "P281L003.example_10_32",
+      "support.ch10.helper_sphere_smooth"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_sphere_pullback",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FluxObstruction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SpherePullbackTangent",
+    "purpose": "Sphere Pullback Tangent. Formal statement: theorem helper_sphere_pullback (i : Fin 2) (x : R 2) : pb Z A₁ (fun _ => i) x = ∑ j : Fin 3, A₁ (fun _ => j) (Z x) * fderiv ℝ Z x (vec i) j"
+  },
+  {
+    "id": "support.ch10.helper_sphere_exact_zero",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix",
+      "P269L029.definition_10_18_df",
+      "P269L037.definition_10_18",
+      "P271L026.definition_10_21",
+      "P272L014.theorem_10_22_c",
+      "P274L036.theorem_10_25",
+      "P281L003.example_10_32",
+      "support.ch10.helper_partial_pair",
+      "support.ch10.helper_sphere_smooth",
+      "support.ch10.helper_sphere_partials",
+      "support.ch10.helper_period_integral",
+      "support.ch10.helper_sphere_maps",
+      "support.ch10.helper_sphere_pullback"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_sphere_exact_zero",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FluxObstruction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactSphereIntegralZero",
+    "purpose": "Exact Sphere Integral Zero. Formal statement: theorem helper_sphere_exact_zero (a : ∀ I, ContDiffOn ℝ 1 (A₁ I) E) : F (d A₁) D Z = 0"
   }
 ]
