@@ -29,3 +29,9 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises05
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises06
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises09
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises10
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises11
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Pulse
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincSteps
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseConsequences
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Sawtooth
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Quadratic

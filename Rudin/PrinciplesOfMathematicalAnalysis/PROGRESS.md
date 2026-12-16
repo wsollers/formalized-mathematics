@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 8 through PDF 212.
-Verified through Chapter 8 Exercise 10. Seventeen disputed originals
+Verified through Chapter 8 Exercise 14. Seventeen disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 212 (PDF 1–212) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,659 |
+| Verified source declarations | 1,672 |
 | Inventoried disputed source statements | 17 |
-| Total inventoried unverified source entries | 38 (17 disputed, 21 pending) |
-| Direct aliases checked | 2,156 |
-| Verified supporting declarations counted separately | 497 |
-| Chapter 8 verified source / supporting declarations | 141 / 51 |
+| Total inventoried unverified source entries | 34 (17 disputed, 17 pending) |
+| Direct aliases checked | 2,180 |
+| Verified supporting declarations counted separately | 508 |
+| Chapter 8 verified source / supporting declarations | 154 / 62 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
 | Chapter 5 verified source / supporting declarations | 119 / 24 |
@@ -32,13 +32,13 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
 | Remaining unreviewed OCR paragraph candidates | 2,163 |
-| Reviewed candidate dispositions | 3,497 |
+| Reviewed candidate dispositions | 3,508 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,659 verified entries include definitions, examples, identities, claims,
+1,672 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -426,10 +426,14 @@ Euler’s constant and divergence of the reciprocal prime sum. The estimates
 prove 0.5772 < γ < 0.5773 and give the exact threshold m ≥ 44.
 The finite Euler product comparison in the hint is included.
 
+Exercises 11–14 cover the Laplace limit, pulse coefficients and series,
+the sinc-square integral and odd reciprocal squares, the sawtooth
+Parseval evaluation and the quadratic cosine series.
+
 ## Validation
 
 PowerShell and Git Bash cascades and 17 regression tests passed through Chapter 8 Exercise 4.
-The shared compiler audit checked 2,156 declarations and 4,312 constants
+The shared compiler audit checked 2,180 declarations and 4,360 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -439,5 +443,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Exercise 11, PDF 207 / printed 198.
+The next source position is Exercise 15, PDF 208 / printed 199.
 The PDF and OCR remain outside Git.

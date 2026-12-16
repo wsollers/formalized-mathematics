@@ -151679,11 +151679,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Small positive parameter limit of normalized Laplace integral for locally integrable functions tending to one.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_laplace_bounded"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_11",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LaplaceFinalValue",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises11.lean",
+      "formal_statement": "theorem exercise_8_11 {f : \u211d \u2192 \u211d} (M : AEStronglyMeasurable f \u03bc) (D : \u2200 A : \u211d, 0 < A \u2192 \u2203 B, \u2200 x \u2208 Ioc (0:\u211d) A, |f x| \u2264 B) (T : Tendsto f atTop (\ud835\udcdd 1)) : Tendsto (fun t : \u211d => t * \u222b x in Ioi (0:\u211d), exp (-t*x) * f x) (\ud835\udcdd[>] 0) (\ud835\udcdd 1)"
     },
     {
       "id": "P207L021.exercise_8_12",
@@ -151700,11 +151703,180 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Periodic pulse coefficients, sine sum, squared sine sum, sinc square integral and half-period specialization.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P191L009.trig_definitions",
+        "P194L038.definition_8_9_mode",
+        "P194L046.definition_8_9_primitive",
+        "P195L021.definition_8_9_coeff",
+        "support.ch08.helper_mode_circle",
+        "support.ch08.helper_pulse_integral",
+        "P207L021.exercise_8_12_function"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_12",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseSeries",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+      "formal_statement": "theorem exercise_8_12 (p : 0 < \u03b4) (h : \u03b4 < \u03c0) (n : \u2124) : FourierCoefficient (PeriodicPulse \u03b4) n = \u2191(if n = 0 then \u03b4/\u03c0 else sin (n*\u03b4)/(n*\u03c0))"
+    },
+    {
+      "id": "P207L021.exercise_8_12_function",
+      "kind": "definition",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 207,
+        "printed_page": "198",
+        "line_start": 21,
+        "line_end": 28
+      },
+      "original_identifier": "exercise 8 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Periodic pulse coefficients, sine sum, squared sine sum, sinc square integral and half-period specialization.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_12_function",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PeriodicPulse",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+      "formal_statement": "def exercise_8_12_function (\u03b4 x : \u211d) : \u2102 := if cos \u03b4 \u2264 cos x then 1 else 0"
+    },
+    {
+      "id": "P207L021.exercise_8_12_integral",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 207,
+        "printed_page": "198",
+        "line_start": 21,
+        "line_end": 28
+      },
+      "original_identifier": "exercise 8 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Periodic pulse coefficients, sine sum, squared sine sum, sinc square integral and half-period specialization.",
+      "status": "verified",
+      "dependencies": [
+        "P207L021.exercise_8_12_square",
+        "support.ch08.helper_step_limit",
+        "support.ch08.helper_step_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_12_integral",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincSquareIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/PulseConsequences.lean",
+      "formal_statement": "theorem exercise_8_12_integral : (\u222b x in Ioi (0:\u211d), (sin x / x)^2) = \u03c0/2"
+    },
+    {
+      "id": "P207L021.exercise_8_12_odd",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 207,
+        "printed_page": "198",
+        "line_start": 21,
+        "line_end": 28
+      },
+      "original_identifier": "exercise 8 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Periodic pulse coefficients, sine sum, squared sine sum, sinc square integral and half-period specialization.",
+      "status": "verified",
+      "dependencies": [
+        "P207L021.exercise_8_12_square"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_12_odd",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.OddReciprocalSquares",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/PulseConsequences.lean",
+      "formal_statement": "theorem exercise_8_12_odd : HasSum (fun k : \u2115 => (1:\u211d)/(2*k+1)^2) (\u03c0^2/8)"
+    },
+    {
+      "id": "P207L021.exercise_8_12_sine",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 207,
+        "printed_page": "198",
+        "line_start": 21,
+        "line_end": 28
+      },
+      "original_identifier": "exercise 8 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Periodic pulse coefficients, sine sum, squared sine sum, sinc square integral and half-period specialization.",
+      "status": "verified",
+      "dependencies": [
+        "P194L038.definition_8_9_mode",
+        "P198L041.theorem_8_14",
+        "P207L021.exercise_8_12",
+        "P207L021.exercise_8_12_values",
+        "support.ch08.helper_symmetric",
+        "support.ch08.helper_pulse_meas",
+        "support.ch08.helper_pulse_bound",
+        "P195L021.definition_8_9_coeff",
+        "P207L021.exercise_8_12_function"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_12_sine",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseSineSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+      "formal_statement": "theorem exercise_8_12_sine (p : 0 < \u03b4) (h : \u03b4 < \u03c0) : Tendsto (fun N : \u2115 => \u2211 k \u2208 Finset.range N, sin ((k+1)*\u03b4)/(k+1)) atTop (\ud835\udcdd ((\u03c0-\u03b4)/2))"
+    },
+    {
+      "id": "P207L021.exercise_8_12_square",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 207,
+        "printed_page": "198",
+        "line_start": 21,
+        "line_end": 28
+      },
+      "original_identifier": "exercise 8 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Periodic pulse coefficients, sine sum, squared sine sum, sinc square integral and half-period specialization.",
+      "status": "verified",
+      "dependencies": [
+        "P207L021.exercise_8_12",
+        "P200L003.theorem_8_16_square",
+        "P207L021.exercise_8_12_function",
+        "support.ch08.helper_band",
+        "support.ch08.helper_pulse_integral",
+        "support.ch08.helper_symmetric",
+        "support.ch08.helper_pulse_meas",
+        "support.ch08.helper_pulse_bound",
+        "P195L021.definition_8_9_coeff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_12_square",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseSquaredSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+      "formal_statement": "theorem exercise_8_12_square (p : 0 < \u03b4) (h : \u03b4 < \u03c0) : HasSum (fun k : \u2115 => sin ((k+1)*\u03b4)^2 / ((k+1)^2 * \u03b4)) ((\u03c0-\u03b4)/2)"
+    },
+    {
+      "id": "P207L021.exercise_8_12_values",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 207,
+        "printed_page": "198",
+        "line_start": 21,
+        "line_end": 28
+      },
+      "original_identifier": "exercise 8 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Periodic pulse coefficients, sine sum, squared sine sum, sinc square integral and half-period specialization.",
+      "status": "verified",
+      "dependencies": [
+        "P207L021.exercise_8_12_function"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_12_values",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PeriodicPulseValues",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+      "formal_statement": "theorem exercise_8_12_values (p : 0 < \u03b4) (h : \u03b4 < \u03c0) : Function.Periodic (PeriodicPulse \u03b4) (2*\u03c0) \u2227 \u2200 x : \u211d, |x| \u2264 \u03c0 \u2192 PeriodicPulse \u03b4 x = if |x| \u2264 \u03b4 then 1 else 0"
     },
     {
       "id": "P207L029.exercise_8_13",
@@ -151721,11 +151893,61 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Sawtooth Parseval evaluation of the sum of reciprocal squares.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P207L029.exercise_8_13_coeff",
+        "P207L029.exercise_8_13_mean",
+        "support.ch08.helper_band",
+        "support.ch08.helper_symmetric"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_13",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SawtoothBasel",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Sawtooth.lean",
+      "formal_statement": "theorem exercise_8_13 : HasSum (fun k : \u2115 => (1:\u211d)/(k+1)^2) (\u03c0^2/6)"
+    },
+    {
+      "id": "P207L029.exercise_8_13_coeff",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 207,
+        "printed_page": "198",
+        "line_start": 29,
+        "line_end": 34
+      },
+      "original_identifier": "exercise 8 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Sawtooth Parseval evaluation of the sum of reciprocal squares.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_13_coeff",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SawtoothCoefficients",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Sawtooth.lean",
+      "formal_statement": "theorem exercise_8_13_coeff {n : \u2124} (h : n \u2260 0) : fourierCoeffOn two_pi_pos (fun x => (x:\u2102)) n = Complex.I / n"
+    },
+    {
+      "id": "P207L029.exercise_8_13_mean",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 207,
+        "printed_page": "198",
+        "line_start": 29,
+        "line_end": 34
+      },
+      "original_identifier": "exercise 8 13",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Sawtooth Parseval evaluation of the sum of reciprocal squares.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_13_mean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SawtoothMean",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Sawtooth.lean",
+      "formal_statement": "theorem exercise_8_13_mean : fourierCoeffOn two_pi_pos (fun x => (x:\u2102)) 0 = \u03c0"
     },
     {
       "id": "P208L003.exercise_8_14",
@@ -151742,11 +151964,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Cosine expansion of the squared tent and reciprocal square and fourth power sums.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_14",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.QuadraticCosines",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Quadratic.lean",
+      "formal_statement": "theorem exercise_8_14 {x : \u211d} (h : |x| \u2264 \u03c0) : HasSum (fun k : \u2115 => 4/(k+1)^2 * cos ((k+1)*x)) ((\u03c0-|x|)^2-\u03c0^2/3)"
+    },
+    {
+      "id": "P208L003.exercise_8_14_sums",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 208,
+        "printed_page": "199",
+        "line_start": 3,
+        "line_end": 12
+      },
+      "original_identifier": "exercise 8 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Cosine expansion of the squared tent and reciprocal square and fourth power sums.",
+      "status": "verified",
+      "dependencies": [
+        "P208L003.exercise_8_14"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_14_sums",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ReciprocalEvenPowers",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Quadratic.lean",
+      "formal_statement": "theorem exercise_8_14_sums : HasSum (fun k : \u2115 => (1:\u211d)/(k+1)^2) (\u03c0^2/6) \u2227 HasSum (fun k : \u2115 => (1:\u211d)/(k+1)^4) (\u03c0^4/90)"
     },
     {
       "id": "P208L013.exercise_8_15",
@@ -225015,7 +225262,15 @@
         "P207L021.exercise_8_12",
         "P207L029.exercise_8_13",
         "P206L038.exercise_8_10_exp",
-        "P206L038.exercise_8_10_product"
+        "P206L038.exercise_8_10_product",
+        "P207L021.exercise_8_12_function",
+        "P207L021.exercise_8_12_values",
+        "P207L021.exercise_8_12_sine",
+        "P207L021.exercise_8_12_square",
+        "P207L021.exercise_8_12_integral",
+        "P207L021.exercise_8_12_odd",
+        "P207L029.exercise_8_13_coeff",
+        "P207L029.exercise_8_13_mean"
       ],
       "excluded_ids": [
         "P207L001",
@@ -225040,7 +225295,8 @@
       "item_ids": [
         "P208L003.exercise_8_14",
         "P208L013.exercise_8_15",
-        "P208L042.exercise_8_16"
+        "P208L042.exercise_8_16",
+        "P208L003.exercise_8_14_sums"
       ],
       "excluded_ids": [
         "P208L001",
@@ -231617,6 +231873,139 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises09.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ShiftedHarmonicIncrements",
       "purpose": "Shifted Harmonic Increments. Formal statement: theorem helper_shift_step {n : \u2115} (hn : 1 \u2264 n) : ShiftedHarmonic n \u2264 ShiftedHarmonic (n+1) \u2227 ShiftedHarmonic (n+1) + 1/(2*((n:\u211d)+1)^2) \u2264 ShiftedHarmonic n + 1/(2*(n:\u211d)^2)"
+    },
+    {
+      "id": "support.ch08.helper_laplace_bounded",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_laplace_bounded",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises11.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BoundedLaplaceLimit",
+      "purpose": "Bounded Laplace Limit. Formal statement: theorem helper_laplace_bounded {f : \u211d \u2192 \u211d} {B : \u211d} (M : AEStronglyMeasurable f volume) (D : \u2200 x, |f x| \u2264 B) (T : Tendsto f atTop (\ud835\udcdd 1)) : Tendsto (fun t : \u211d => t * \u222b x in Ioi (0:\u211d), exp (-t*x) * f x) (\ud835\udcdd[>] 0) (\ud835\udcdd 1)"
+    },
+    {
+      "id": "support.ch08.helper_pulse_integral",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P207L021.exercise_8_12_values",
+        "P207L021.exercise_8_12_function"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_pulse_integral",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseIntegralRestriction",
+      "purpose": "Pulse Integral Restriction. Formal statement: theorem helper_pulse_integral (p : 0 < \u03b4) (h : \u03b4 < \u03c0) (f : \u211d \u2192 \u2102) : (\u222b x in -\u03c0..\u03c0, PeriodicPulse \u03b4 x * f x) = \u222b x in -\u03b4..\u03b4, f x"
+    },
+    {
+      "id": "support.ch08.helper_symmetric",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_symmetric",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SymmetricFrequencyPairs",
+      "purpose": "Symmetric Frequency Pairs. Formal statement: theorem helper_symmetric {E : Type*} [AddCommMonoid E] (a : \u2124 \u2192 E) (b : \u2115 \u2192 E) (P : \u2200 n : \u2115, a (n+1:\u2124) + a (-(n+1:\u2124)) = b n) (N : \u2115) : (\u2211 m \u2208 Finset.Icc (-(N:\u2124)) N, a m) = a 0 + \u2211 n \u2208 Finset.range N, b n"
+    },
+    {
+      "id": "support.ch08.helper_pulse_meas",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P207L021.exercise_8_12_function"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_pulse_meas",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseMeasurable",
+      "purpose": "Pulse Measurable. Formal statement: theorem helper_pulse_meas : Measurable (PeriodicPulse \u03b4)"
+    },
+    {
+      "id": "support.ch08.helper_pulse_bound",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P207L021.exercise_8_12_function"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_pulse_bound",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseBound",
+      "purpose": "Pulse Bound. Formal statement: theorem helper_pulse_bound (x : \u211d) : \u2016PeriodicPulse \u03b4 x\u2016 \u2264 1"
+    },
+    {
+      "id": "support.ch08.helper_sample",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sample",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RightSample",
+      "purpose": "Right Sample. Formal statement: def helper_sample (\u03b4 x : \u211d) := ((\u230ax/\u03b4\u230b\u208a:\u211d)+1)*\u03b4"
+    },
+    {
+      "id": "support.ch08.helper_mesh",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_sample"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_mesh",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SampleMeshBounds",
+      "purpose": "Sample Mesh Bounds. Formal statement: theorem helper_mesh {\u03b4 x : \u211d} (p : 0 < \u03b4) (h : 0 \u2264 x) : x < RightSample \u03b4 x \u2227 RightSample \u03b4 x \u2264 x+\u03b4"
+    },
+    {
+      "id": "support.ch08.helper_sinc_majorant",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_mesh",
+        "support.ch08.helper_sample"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sinc_majorant",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincSquareMajorant",
+      "purpose": "Sinc Square Majorant. Formal statement: theorem helper_sinc_majorant {\u03b4 x : \u211d} (p : 0 < \u03b4) (h : 0 \u2264 x) : \u2016sinc (RightSample \u03b4 x)^2\u2016 \u2264 2*(1+x^2)\u207b\u00b9"
+    },
+    {
+      "id": "support.ch08.helper_step_integrable",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_sample",
+        "support.ch08.helper_sinc_majorant"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_step_integrable",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincStepsIntegrable",
+      "purpose": "Sinc Steps Integrable. Formal statement: theorem helper_step_integrable {\u03b4 : \u211d} (p : 0 < \u03b4) : Integrable (fun x => sinc (RightSample \u03b4 x)^2) \u03bc"
+    },
+    {
+      "id": "support.ch08.helper_step_limit",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_mesh",
+        "support.ch08.helper_sinc_majorant",
+        "support.ch08.helper_step_integrable",
+        "support.ch08.helper_sample"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_step_limit",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincStepsLimit",
+      "purpose": "Sinc Steps Limit. Formal statement: theorem helper_step_limit : Tendsto (fun \u03b4 => \u222b x, sinc (RightSample \u03b4 x)^2 \u2202\u03bc) (\ud835\udcdd[>] 0) (\ud835\udcdd (\u222b x : \u211d, sinc x^2 \u2202\u03bc))"
+    },
+    {
+      "id": "support.ch08.helper_step_sum",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_sample",
+        "support.ch08.helper_step_integrable"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_step_sum",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincStepIntegralSum",
+      "purpose": "Sinc Step Integral Sum. Formal statement: theorem helper_step_sum {\u03b4 : \u211d} (p : 0 < \u03b4) : HasSum (fun k : \u2115 => sin ((k+1)*\u03b4)^2 / ((k+1)^2 * \u03b4)) (\u222b x, sinc (RightSample \u03b4 x)^2 \u2202\u03bc)"
     }
   ],
   "source_issues": [

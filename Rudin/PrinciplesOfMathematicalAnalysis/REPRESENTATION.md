@@ -869,3 +869,13 @@ zero solution separately. Exercise 9 proves the printed digits using the
 exact 128th harmonic number and explicit logarithmic error bounds.
 Exercise 10 uses the sum over smooth numbers to recover the finite product
 bound for all primes at most N.
+
+Exercise 11 uses measurability on the positive half-line and boundedness
+on each initial finite interval, both consequences of local Riemann
+integrability. Exercise 12 uses the periodic indicator of cos x ≥ cos δ.
+The sine series is an ordered limit of partial sums. The squared series
+is summable without ordering. Right-endpoint step functions converge
+under the integrable majorant 2/(1+x²), giving the integral as δ tends
+to zero. Exercise 13 applies interval Parseval on [0,2π] to the identity,
+whose endpoint choice has no effect. Exercise 14 specializes Mathlib’s
+Bernoulli cosine series at |x|/(2π) and uses its fourth-power zeta sum.

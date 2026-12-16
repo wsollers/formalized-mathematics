@@ -6421,5 +6421,138 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises09.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ShiftedHarmonicIncrements",
     "purpose": "Shifted Harmonic Increments. Formal statement: theorem helper_shift_step {n : ℕ} (hn : 1 ≤ n) : ShiftedHarmonic n ≤ ShiftedHarmonic (n+1) ∧ ShiftedHarmonic (n+1) + 1/(2*((n:ℝ)+1)^2) ≤ ShiftedHarmonic n + 1/(2*(n:ℝ)^2)"
+  },
+  {
+    "id": "support.ch08.helper_laplace_bounded",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_laplace_bounded",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises11.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BoundedLaplaceLimit",
+    "purpose": "Bounded Laplace Limit. Formal statement: theorem helper_laplace_bounded {f : ℝ → ℝ} {B : ℝ} (M : AEStronglyMeasurable f volume) (D : ∀ x, |f x| ≤ B) (T : Tendsto f atTop (𝓝 1)) : Tendsto (fun t : ℝ => t * ∫ x in Ioi (0:ℝ), exp (-t*x) * f x) (𝓝[>] 0) (𝓝 1)"
+  },
+  {
+    "id": "support.ch08.helper_pulse_integral",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P207L021.exercise_8_12_values",
+      "P207L021.exercise_8_12_function"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_pulse_integral",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseIntegralRestriction",
+    "purpose": "Pulse Integral Restriction. Formal statement: theorem helper_pulse_integral (p : 0 < δ) (h : δ < π) (f : ℝ → ℂ) : (∫ x in -π..π, PeriodicPulse δ x * f x) = ∫ x in -δ..δ, f x"
+  },
+  {
+    "id": "support.ch08.helper_symmetric",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_symmetric",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SymmetricFrequencyPairs",
+    "purpose": "Symmetric Frequency Pairs. Formal statement: theorem helper_symmetric {E : Type*} [AddCommMonoid E] (a : ℤ → E) (b : ℕ → E) (P : ∀ n : ℕ, a (n+1:ℤ) + a (-(n+1:ℤ)) = b n) (N : ℕ) : (∑ m ∈ Finset.Icc (-(N:ℤ)) N, a m) = a 0 + ∑ n ∈ Finset.range N, b n"
+  },
+  {
+    "id": "support.ch08.helper_pulse_meas",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P207L021.exercise_8_12_function"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_pulse_meas",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseMeasurable",
+    "purpose": "Pulse Measurable. Formal statement: theorem helper_pulse_meas : Measurable (PeriodicPulse δ)"
+  },
+  {
+    "id": "support.ch08.helper_pulse_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P207L021.exercise_8_12_function"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_pulse_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Pulse.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseBound",
+    "purpose": "Pulse Bound. Formal statement: theorem helper_pulse_bound (x : ℝ) : ‖PeriodicPulse δ x‖ ≤ 1"
+  },
+  {
+    "id": "support.ch08.helper_sample",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sample",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RightSample",
+    "purpose": "Right Sample. Formal statement: def helper_sample (δ x : ℝ) := ((⌊x/δ⌋₊:ℝ)+1)*δ"
+  },
+  {
+    "id": "support.ch08.helper_mesh",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_sample"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_mesh",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SampleMeshBounds",
+    "purpose": "Sample Mesh Bounds. Formal statement: theorem helper_mesh {δ x : ℝ} (p : 0 < δ) (h : 0 ≤ x) : x < RightSample δ x ∧ RightSample δ x ≤ x+δ"
+  },
+  {
+    "id": "support.ch08.helper_sinc_majorant",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_mesh",
+      "support.ch08.helper_sample"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sinc_majorant",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincSquareMajorant",
+    "purpose": "Sinc Square Majorant. Formal statement: theorem helper_sinc_majorant {δ x : ℝ} (p : 0 < δ) (h : 0 ≤ x) : ‖sinc (RightSample δ x)^2‖ ≤ 2*(1+x^2)⁻¹"
+  },
+  {
+    "id": "support.ch08.helper_step_integrable",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_sample",
+      "support.ch08.helper_sinc_majorant"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_step_integrable",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincStepsIntegrable",
+    "purpose": "Sinc Steps Integrable. Formal statement: theorem helper_step_integrable {δ : ℝ} (p : 0 < δ) : Integrable (fun x => sinc (RightSample δ x)^2) μ"
+  },
+  {
+    "id": "support.ch08.helper_step_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_mesh",
+      "support.ch08.helper_sinc_majorant",
+      "support.ch08.helper_step_integrable",
+      "support.ch08.helper_sample"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_step_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincStepsLimit",
+    "purpose": "Sinc Steps Limit. Formal statement: theorem helper_step_limit : Tendsto (fun δ => ∫ x, sinc (RightSample δ x)^2 ∂μ) (𝓝[>] 0) (𝓝 (∫ x : ℝ, sinc x^2 ∂μ))"
+  },
+  {
+    "id": "support.ch08.helper_step_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_sample",
+      "support.ch08.helper_step_integrable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_step_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincStepIntegralSum",
+    "purpose": "Sinc Step Integral Sum. Formal statement: theorem helper_step_sum {δ : ℝ} (p : 0 < δ) : HasSum (fun k : ℕ => sin ((k+1)*δ)^2 / ((k+1)^2 * δ)) (∫ x, sinc (RightSample δ x)^2 ∂μ)"
   }
 ]
