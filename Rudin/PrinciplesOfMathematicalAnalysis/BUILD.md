@@ -153,3 +153,5 @@ FivePartials, Projections, RankChange, RankFiber, RankGraph and Rank cover the s
 TupleSign and Determinants cover 9.33–9.38. Rectangle, Mixed, Parameter, SmoothSlices, CosineError, Gaussian and GaussianError cover 9.39–9.43.
 
 Exercises01, Exercise06, Exercise07 and Exercises08 cover Chapter 9 Exercises 1–11.
+
+Torus and TorusCritical cover Exercise 12. UnitCurve covers Exercise 13.

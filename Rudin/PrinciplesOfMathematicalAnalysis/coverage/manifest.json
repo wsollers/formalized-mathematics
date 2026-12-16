@@ -154157,7 +154157,7 @@
       "status": "verified",
       "dependencies": [
         "P214L024.definition_9_1_standard",
-        "support.ch08.helper_entries"
+        "support.ch09.helper_entries"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9_estimate",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MatrixSchwarz",
@@ -154182,7 +154182,7 @@
       "status": "verified",
       "dependencies": [
         "P220L009.matrices_9_9_estimate",
-        "support.ch08.helper_entries"
+        "support.ch09.helper_entries"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9_norm",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MatrixNormBound",
@@ -154208,7 +154208,7 @@
       "dependencies": [
         "P066L038.squeeze_zero",
         "P220L014.matrices_9_9_norm",
-        "support.ch08.helper_entries"
+        "support.ch09.helper_entries"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9_continuous",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContinuousMatrixFamily",
@@ -154578,7 +154578,7 @@
       "summary": "Differentiability gives all component partials as the columns of the total derivative.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_entries"
+        "support.ch09.helper_entries"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_17",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DerivativeColumns",
@@ -154604,7 +154604,7 @@
       "dependencies": [
         "P214L024.definition_9_1_standard",
         "P224L040.theorem_9_17",
-        "support.ch08.helper_entries"
+        "support.ch09.helper_entries"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_17_action",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.JacobianAction",
@@ -154796,7 +154796,7 @@
         "P224L040.theorem_9_17",
         "P228L003.definition_9_20",
         "P229L003.theorem_9_21_scalar",
-        "support.ch08.helper_entries"
+        "support.ch09.helper_entries"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_21",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContinuousPartialCriterion",
@@ -154821,7 +154821,7 @@
       "summary": "Continuous partials control the linearization error along a single moving coordinate segment.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_line_at"
+        "support.ch09.helper_line_at"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_21_step",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CoordinateStepError",
@@ -155010,7 +155010,7 @@
       "summary": "The auxiliary map has fixed points exactly at solutions and is half-Lipschitz under the derivative bound.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_correction"
+        "support.ch09.helper_correction"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_24_contraction",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LocalInverseContraction",
@@ -155034,7 +155034,7 @@
       "summary": "The contraction maps the closed ball into itself for small target perturbations, giving openness.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_correction"
+        "support.ch09.helper_correction"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_24_ball",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LocalInverseBall",
@@ -155059,7 +155059,7 @@
       "summary": "The inverse increments satisfy the reciprocal Lipschitz bound.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_correction"
+        "support.ch09.helper_correction"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_24_bound",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LocalInverseBound",
@@ -155225,7 +155225,7 @@
         "P230L023.theorem_9_24",
         "P234L035.theorem_9_28_block",
         "P235L037.theorem_9_28_derivative",
-        "support.ch08.helper_augmented"
+        "support.ch09.helper_augmented"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_28",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ImplicitSolution",
@@ -155250,7 +155250,7 @@
       "summary": "The derivative of the augmented mapping has invertible block form.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_augmented"
+        "support.ch09.helper_augmented"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_28_block",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AugmentedDerivative",
@@ -155276,7 +155276,7 @@
       "status": "verified",
       "dependencies": [
         "P233L030.theorem_9_27",
-        "support.ch08.helper_augmented"
+        "support.ch09.helper_augmented"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_28_derivative",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ImplicitDerivative",
@@ -155615,7 +155615,7 @@
         "P238L041.theorem_9_32_change",
         "P239L033.theorem_9_32_fiber",
         "P240L003.theorem_9_32_graph",
-        "support.ch08.helper_rank_change"
+        "support.ch09.helper_rank_change"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_32",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ConstantRank",
@@ -155686,7 +155686,7 @@
       "summary": "The auxiliary coordinate map has identity derivative at the base point and its linear image is the projected map.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_rank_change"
+        "support.ch09.helper_rank_change"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_32_change",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RankCoordinateChange",
@@ -155711,7 +155711,7 @@
       "summary": "The derivative kills the linear kernel and the transformed map is constant along each convex fiber.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_kernel"
+        "support.ch09.helper_kernel"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_32_fiber",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ConstantRankFibers",
@@ -155824,7 +155824,7 @@
       "status": "verified",
       "dependencies": [
         "P241L003.definition_9_33",
-        "support.ch08.helper_sign_perm"
+        "support.ch09.helper_sign_perm"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_33_swap",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SwapSignature",
@@ -155874,7 +155874,7 @@
       "dependencies": [
         "P241L003.definition_9_33",
         "P241L041.definition_9_33_zero",
-        "support.ch08.helper_sign_perm"
+        "support.ch09.helper_sign_perm"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_33_det",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AllTupleDeterminant",
@@ -156215,7 +156215,7 @@
       "summary": "Rectangle increment equals the product of the signed side lengths and an interior mixed partial.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_segment_mean"
+        "support.ch09.helper_segment_mean"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_40",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RectangleMeanValue",
@@ -156242,7 +156242,7 @@
       "dependencies": [
         "P220L028.preliminaries_9_10",
         "P244L024.theorem_9_40",
-        "support.ch08.helper_segment_close"
+        "support.ch09.helper_segment_close"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_41",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedDerivativeSymmetry",
@@ -156367,8 +156367,8 @@
       "status": "verified",
       "dependencies": [
         "P245L038.parameter_slice",
-        "support.ch08.helper_segment_mean",
-        "support.ch08.helper_segment_close"
+        "support.ch09.helper_segment_mean",
+        "support.ch09.helper_segment_close"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_42_uniform",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.UniformParameterQuotients",
@@ -156465,7 +156465,7 @@
       "dependencies": [
         "P246L042.example_9_43_cos",
         "P247L003.example_9_43_sin",
-        "support.ch08.helper_gaussian_dom"
+        "support.ch09.helper_gaussian_dom"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43_derivative",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianParameterDerivative",
@@ -156511,7 +156511,7 @@
       "summary": "Quadratic Taylor remainder estimate including zero increment.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_segment_mean"
+        "support.ch09.helper_segment_mean"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43_error",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CosineRemainderBound",
@@ -156565,7 +156565,7 @@
         "P246L042.example_9_43_cos",
         "P247L003.example_9_43_sin",
         "P247L006.example_9_43_derivative",
-        "support.ch08.helper_gaussian_dom"
+        "support.ch09.helper_gaussian_dom"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43_ode",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianDifferentialEquation",
@@ -156794,7 +156794,7 @@
       "status": "verified",
       "dependencies": [
         "P214L024.definition_9_1_standard",
-        "support.ch08.helper_line_at"
+        "support.ch09.helper_line_at"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_7",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.BoundedPartialContinuity",
@@ -156862,7 +156862,7 @@
       "summary": "Zero first partial implies independence on convex coordinate slices. Give a weaker condition and an obstruction with disconnected slices.",
       "status": "verified",
       "dependencies": [
-        "support.ch08.helper_line_at"
+        "support.ch09.helper_line_at"
       ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_10",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FirstCoordinateIndependence",
@@ -156975,11 +156975,377 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_range",
+        "support.ch09.helper_torus",
+        "support.ch09.helper_torus_continuous"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TorusImage",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "formal_statement": "theorem exercise_9_12 (a b : \u211d) : IsCompact (range (Function.uncurry (T a b)))"
+    },
+    {
+      "id": "P248L057.exercise_9_12_circles",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_map",
+        "P248L057.exercise_9_12_stationary",
+        "P248L057.exercise_9_12_height",
+        "P248L057.exercise_9_12_extrema"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_circles",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.HeightExtremalCircles",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TorusCritical.lean",
+      "formal_statement": "theorem exercise_9_12_circles (ha : 0 < a) (hb : a < b) {s t : \u211d} (h : exercise_9_12_stationary (fun u v => (T a b u v).2.2) s t) : ((T a b s t) = (b*cos t,b*sin t,a) \u2227 \u2200 u v, (T a b u v).2.2 \u2264 a) \u2228 ((T a b s t) = (b*cos t,b*sin t,-a) \u2227 \u2200 u v, -a \u2264 (T a b u v).2.2)"
+    },
+    {
+      "id": "P248L057.exercise_9_12_classify",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_map",
+        "P248L057.exercise_9_12_extrema"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_classify",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OuterEquatorExtrema",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TorusCritical.lean",
+      "formal_statement": "theorem exercise_9_12_classify (ha : 0 < a) (hb : a < b) {s t : \u211d} (hs : cos s = 1) (ht : sin t = 0) : ((T a b s t).1 = b+a \u2227 \u2200 u v, (T a b u v).1 \u2264 (T a b s t).1) \u2228 ((T a b s t).1 = -(b+a) \u2227 \u2200 u v, (T a b s t).1 \u2264 (T a b u v).1)"
+    },
+    {
+      "id": "P248L057.exercise_9_12_dense",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12",
+        "support.ch09.helper_torus",
+        "support.ch09.helper_torus_continuous"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_dense",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DenseIrrationalWinding",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "formal_statement": "theorem exercise_9_12_dense (a b : \u211d) (hw : Irrational w) : closure (range (fun t => T a b t (w*t))) = range (Function.uncurry (T a b))"
+    },
+    {
+      "id": "P248L057.exercise_9_12_equation",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_map",
+        "support.ch09.helper_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_equation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TorusEquation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "formal_statement": "theorem exercise_9_12_equation (ha : 0 < a) (hb : a < b) (s t : \u211d) : let p := T a b s t (\u221a(p.1^2 + p.2.1^2) - b)^2 + p.2.2^2 = a^2"
+    },
+    {
+      "id": "P248L057.exercise_9_12_extrema",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_map",
+        "support.ch09.helper_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_extrema",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TorusExtremaBounds",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TorusCritical.lean",
+      "formal_statement": "theorem exercise_9_12_extrema (ha : 0 < a) (hb : a < b) (s t : \u211d) : (T a b s t).1 \u2208 Icc (-(b+a)) (b+a) \u2227 (T a b s t).2.2 \u2208 Icc (-a) a"
+    },
+    {
+      "id": "P248L057.exercise_9_12_first",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_map",
+        "P248L057.exercise_9_12_stationary",
+        "support.ch09.helper_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_first",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FirstCriticalAngles",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TorusCritical.lean",
+      "formal_statement": "theorem exercise_9_12_first (ha : 0 < a) (hb : a < b) (s t : \u211d) : exercise_9_12_stationary (fun u v => (T a b u v).1) s t \u2194 sin s = 0 \u2227 sin t = 0"
+    },
+    {
+      "id": "P248L057.exercise_9_12_height",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_map",
+        "P248L057.exercise_9_12_stationary"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_height",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.HeightCriticalAngles",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TorusCritical.lean",
+      "formal_statement": "theorem exercise_9_12_height (ha : 0 < a) (b s t : \u211d) : exercise_9_12_stationary (fun u v => (T a b u v).2.2) s t \u2194 sin s = 1 \u2228 sin s = -1"
+    },
+    {
+      "id": "P248L057.exercise_9_12_injective",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_map",
+        "support.ch09.helper_radius",
+        "support.ch09.helper_period"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_injective",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.IrrationalInjective",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "formal_statement": "theorem exercise_9_12_injective (ha : 0 < a) (hb : a < b) (hw : Irrational w) : Function.Injective (fun t => T a b t (w*t))"
+    },
+    {
+      "id": "P248L057.exercise_9_12_map",
+      "kind": "definition",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_map",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RingTorus",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "formal_statement": "def exercise_9_12_map (a b s t : \u211d) : P"
+    },
+    {
+      "id": "P248L057.exercise_9_12_points",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_map",
+        "P248L057.exercise_9_12_stationary",
+        "P248L057.exercise_9_12_first"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_points",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FourTorusPoints",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TorusCritical.lean",
+      "formal_statement": "theorem exercise_9_12_points (ha : 0 < a) (hb : a < b) : {p : P | \u2203 s t, T a b s t = p \u2227 exercise_9_12_stationary (fun u v => (T a b u v).1) s t} = {(b+a,0,0), (-(b+a),0,0), (b-a,0,0), (-(b-a),0,0)}"
+    },
+    {
+      "id": "P248L057.exercise_9_12_range",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch09.helper_torus"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_range",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TorusRange",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "formal_statement": "theorem exercise_9_12_range (a b : \u211d) : range (Function.uncurry (T a b)) = range (helper_torus a b)"
+    },
+    {
+      "id": "P248L057.exercise_9_12_saddle",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_saddle",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.InnerEquatorSaddles",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TorusCritical.lean",
+      "formal_statement": "theorem exercise_9_12_saddle (ha : 0 < a) (hb : a < b) {s t : \u211d} (hs : cos s = -1) (ht : sin t = 0) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 u \u2208 Ioo (0:\u211d) \u03b5, ((T a b (s+u) t).1 - (T a b s t).1) * ((T a b s (t+u)).1 - (T a b s t).1) < 0"
+    },
+    {
+      "id": "P248L057.exercise_9_12_speed",
+      "kind": "claim",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [
+        "P248L057.exercise_9_12_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_speed",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TorusWindingSpeed",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "formal_statement": "theorem exercise_9_12_speed (a b w t : \u211d) : let g := fun r => T a b r (w*r) DifferentiableAt \u211d g t \u2227 (deriv g t).1^2 + (deriv g t).2.1^2 + (deriv g t).2.2^2 = a^2 + w^2 * (b+a*cos t)^2"
+    },
+    {
+      "id": "P248L057.exercise_9_12_stationary",
+      "kind": "definition",
+      "chapter": 9,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 248,
+        "printed_page": "239",
+        "line_start": 57,
+        "line_end": 27,
+        "pdf_page_end": 249
+      },
+      "original_identifier": "exercise 9 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Describe the compact torus, classify component critical points and show injectivity, density and speed for an irrational winding.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_12_stationary",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ZeroCoordinateGradient",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TorusCritical.lean",
+      "formal_statement": "def exercise_9_12_stationary (f : \u211d \u2192 \u211d \u2192 \u211d) (s t : \u211d)"
     },
     {
       "id": "P249L029.exercise_9_13",
@@ -156996,11 +157362,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The velocity of a unit length curve is tangent to the sphere.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_13",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.UnitCurveOrthogonal",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/UnitCurve.lean",
+      "formal_statement": "theorem exercise_9_13 {f : \u211d \u2192 E 3} (hd : Differentiable \u211d f) (h : \u2200 t, \u2016f t\u2016 = 1) (t : \u211d) : \u27eaderiv f t, f t\u27eb = 0"
     },
     {
       "id": "P249L033.exercise_9_14",
@@ -223607,7 +223974,21 @@
         "P248L023.exercise_9_6_ratio",
         "P248L046.exercise_9_10_convex",
         "P248L046.exercise_9_10_obstruction",
-        "P248L053.exercise_9_11_inverse"
+        "P248L053.exercise_9_11_inverse",
+        "P248L057.exercise_9_12_map",
+        "P248L057.exercise_9_12_range",
+        "P248L057.exercise_9_12_equation",
+        "P248L057.exercise_9_12_injective",
+        "P248L057.exercise_9_12_dense",
+        "P248L057.exercise_9_12_speed",
+        "P248L057.exercise_9_12_stationary",
+        "P248L057.exercise_9_12_first",
+        "P248L057.exercise_9_12_points",
+        "P248L057.exercise_9_12_height",
+        "P248L057.exercise_9_12_extrema",
+        "P248L057.exercise_9_12_saddle",
+        "P248L057.exercise_9_12_classify",
+        "P248L057.exercise_9_12_circles"
       ],
       "excluded_ids": [
         "P248L001",
@@ -223643,7 +224024,21 @@
         "P248L057.exercise_9_12",
         "P249L029.exercise_9_13",
         "P249L033.exercise_9_14",
-        "P249L054.exercise_9_15"
+        "P249L054.exercise_9_15",
+        "P248L057.exercise_9_12_map",
+        "P248L057.exercise_9_12_range",
+        "P248L057.exercise_9_12_equation",
+        "P248L057.exercise_9_12_injective",
+        "P248L057.exercise_9_12_dense",
+        "P248L057.exercise_9_12_speed",
+        "P248L057.exercise_9_12_stationary",
+        "P248L057.exercise_9_12_first",
+        "P248L057.exercise_9_12_points",
+        "P248L057.exercise_9_12_height",
+        "P248L057.exercise_9_12_extrema",
+        "P248L057.exercise_9_12_saddle",
+        "P248L057.exercise_9_12_classify",
+        "P248L057.exercise_9_12_circles"
       ],
       "excluded_ids": [
         "P249L001",
@@ -230804,7 +231199,7 @@
       "purpose": "Radius Orbit Endpoints. Formal statement: theorem helper_orbit_end (r : \u211d) : helper_orbit r 0 = helper_orbit r (2 * \u03c0)"
     },
     {
-      "id": "support.ch08.helper_entries",
+      "id": "support.ch09.helper_entries",
       "kind": "supporting-lemma",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_entries",
@@ -230814,7 +231209,7 @@
       "purpose": "Standard Entries. Formal statement: def helper_entries (A : E n \u2192L[\u211d] E m) (i : Fin m) (j : Fin n)"
     },
     {
-      "id": "support.ch08.helper_line_at",
+      "id": "support.ch09.helper_line_at",
       "kind": "supporting-lemma",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_line_at",
@@ -230824,7 +231219,7 @@
       "purpose": "Shifted Line Derivative. Formal statement: theorem helper_line_at {p v : E n} {a t : \u211d} (h : HasLineDerivAt \u211d g a (p + t \u2022 v) v) : HasDerivAt (fun r : \u211d => g (p + r \u2022 v)) a t"
     },
     {
-      "id": "support.ch08.helper_empty_contraction",
+      "id": "support.ch09.helper_empty_contraction",
       "kind": "supporting-lemma",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_empty_contraction",
@@ -230834,7 +231229,7 @@
       "purpose": "Empty Contraction. Formal statement: theorem helper_empty_contraction (X : Type*) [MetricSpace X] [IsEmpty X] : CompleteSpace X \u2227 ContractingWith 0 (id : X \u2192 X) \u2227 \u00ac\u2203 x : X, id x = x"
     },
     {
-      "id": "support.ch08.helper_correction",
+      "id": "support.ch09.helper_correction",
       "kind": "supporting-lemma",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_correction",
@@ -230844,7 +231239,7 @@
       "purpose": "Inverse Correction. Formal statement: def helper_correction (A : X \u2243L[\u211d] Y) (f : X \u2192 Y) (y : Y) (x : X)"
     },
     {
-      "id": "support.ch08.helper_augmented",
+      "id": "support.ch09.helper_augmented",
       "kind": "supporting-lemma",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_augmented",
@@ -230854,7 +231249,7 @@
       "purpose": "Augmented Equivalence. Formal statement: def helper_augmented (A : X \u2243L[\u211d] X) (B : Y \u2192L[\u211d] X) : (X \u00d7 Y) \u2243L[\u211d] (X \u00d7 Y)"
     },
     {
-      "id": "support.ch08.helper_rank_change",
+      "id": "support.ch09.helper_rank_change",
       "kind": "supporting-lemma",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_rank_change",
@@ -230864,7 +231259,7 @@
       "purpose": "Rank Reparametrization. Formal statement: def helper_rank_change (A : X \u2192L[\u211d] Y) (S : Y \u2192L[\u211d] X) (f : X \u2192 Y) (x : X)"
     },
     {
-      "id": "support.ch08.helper_kernel",
+      "id": "support.ch09.helper_kernel",
       "kind": "supporting-lemma",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_kernel",
@@ -230874,7 +231269,7 @@
       "purpose": "Kernel By Rank Nullity. Formal statement: theorem helper_kernel (D : X \u2192L[\u211d] Y) (H : X \u2192L[\u211d] X) (r : finrank \u211d (LinearMap.range D.toLinearMap) = finrank \u211d (LinearMap.range A.toLinearMap)) (e : \u2200 x, P (D (H x)) = A x) {v : X} (z : A v = 0) : D (H v) = 0"
     },
     {
-      "id": "support.ch08.helper_sign_perm",
+      "id": "support.ch09.helper_sign_perm",
       "kind": "supporting-lemma",
       "dependencies": [
         "P241L003.definition_9_33"
@@ -230886,7 +231281,7 @@
       "purpose": "Permuted Signature. Formal statement: theorem helper_sign_perm (u : Fin n \u2192 \u2124) (\u03c3 : Perm (Fin n)) : definition_9_33 (u \u2218 \u03c3) = (\u03c3.sign : \u2124) * definition_9_33 u"
     },
     {
-      "id": "support.ch08.helper_segment_mean",
+      "id": "support.ch09.helper_segment_mean",
       "kind": "supporting-lemma",
       "dependencies": [
         "P117L010.theorem_5_10"
@@ -230898,7 +231293,7 @@
       "purpose": "Oriented Mean Value. Formal statement: theorem helper_segment_mean {u v : \u211d \u2192 \u211d} (h : a \u2260 b) (D : \u2200 t \u2208 uIcc a b, HasDerivAt u (v t) t) : \u2203 t \u2208 uIoo a b, u b - u a = (b-a) * v t"
     },
     {
-      "id": "support.ch08.helper_segment_close",
+      "id": "support.ch09.helper_segment_close",
       "kind": "supporting-lemma",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_segment_close",
@@ -230908,7 +231303,7 @@
       "purpose": "Segment Radius. Formal statement: theorem helper_segment_close {x : \u211d} (hx : x \u2208 uIcc a (a+h)) : dist x a \u2264 |h|"
     },
     {
-      "id": "support.ch08.helper_gaussian_dom",
+      "id": "support.ch09.helper_gaussian_dom",
       "kind": "supporting-lemma",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_gaussian_dom",
@@ -230916,6 +231311,48 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gaussian.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianDomination",
       "purpose": "Gaussian Domination. Formal statement: theorem helper_gaussian_dom (u : \u211d \u2192 \u211d) (C : Continuous u) (h : \u2200 x, |u x| \u2264 1) : Integrable fun x => exp (-x^2) * u x"
+    },
+    {
+      "id": "support.ch09.helper_torus",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_torus",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AngleTorus",
+      "purpose": "Angle Torus. Formal statement: def helper_torus (a b : \u211d) (p : Angle \u00d7 Angle) : P"
+    },
+    {
+      "id": "support.ch09.helper_torus_continuous",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch09.helper_torus"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_torus_continuous",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContinuousAngleTorus",
+      "purpose": "Continuous Angle Torus. Formal statement: theorem helper_torus_continuous : Continuous (helper_torus a b)"
+    },
+    {
+      "id": "support.ch09.helper_radius",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_radius",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TorusRadius",
+      "purpose": "Torus Radius. Formal statement: theorem helper_radius (ha : 0 < a) (hb : a < b) (s : \u211d) : 0 < b + a * cos s"
+    },
+    {
+      "id": "support.ch09.helper_period",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_period",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AnglePeriod",
+      "purpose": "Angle Period. Formal statement: theorem helper_period {s t : \u211d} (hc : cos s = cos t) (hs : sin s = sin t) : \u2203 k : \u2124, k * (2*\u03c0) = s-t"
     }
   ],
   "source_issues": [

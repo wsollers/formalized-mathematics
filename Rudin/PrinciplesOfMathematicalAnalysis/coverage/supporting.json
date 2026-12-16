@@ -6994,7 +6994,7 @@
     "purpose": "Radius Orbit Endpoints. Formal statement: theorem helper_orbit_end (r : ℝ) : helper_orbit r 0 = helper_orbit r (2 * π)"
   },
   {
-    "id": "support.ch08.helper_entries",
+    "id": "support.ch09.helper_entries",
     "kind": "supporting-lemma",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_entries",
@@ -7004,7 +7004,7 @@
     "purpose": "Standard Entries. Formal statement: def helper_entries (A : E n →L[ℝ] E m) (i : Fin m) (j : Fin n)"
   },
   {
-    "id": "support.ch08.helper_line_at",
+    "id": "support.ch09.helper_line_at",
     "kind": "supporting-lemma",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_line_at",
@@ -7014,7 +7014,7 @@
     "purpose": "Shifted Line Derivative. Formal statement: theorem helper_line_at {p v : E n} {a t : ℝ} (h : HasLineDerivAt ℝ g a (p + t • v) v) : HasDerivAt (fun r : ℝ => g (p + r • v)) a t"
   },
   {
-    "id": "support.ch08.helper_empty_contraction",
+    "id": "support.ch09.helper_empty_contraction",
     "kind": "supporting-lemma",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_empty_contraction",
@@ -7024,7 +7024,7 @@
     "purpose": "Empty Contraction. Formal statement: theorem helper_empty_contraction (X : Type*) [MetricSpace X] [IsEmpty X] : CompleteSpace X ∧ ContractingWith 0 (id : X → X) ∧ ¬∃ x : X, id x = x"
   },
   {
-    "id": "support.ch08.helper_correction",
+    "id": "support.ch09.helper_correction",
     "kind": "supporting-lemma",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_correction",
@@ -7034,7 +7034,7 @@
     "purpose": "Inverse Correction. Formal statement: def helper_correction (A : X ≃L[ℝ] Y) (f : X → Y) (y : Y) (x : X)"
   },
   {
-    "id": "support.ch08.helper_augmented",
+    "id": "support.ch09.helper_augmented",
     "kind": "supporting-lemma",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_augmented",
@@ -7044,7 +7044,7 @@
     "purpose": "Augmented Equivalence. Formal statement: def helper_augmented (A : X ≃L[ℝ] X) (B : Y →L[ℝ] X) : (X × Y) ≃L[ℝ] (X × Y)"
   },
   {
-    "id": "support.ch08.helper_rank_change",
+    "id": "support.ch09.helper_rank_change",
     "kind": "supporting-lemma",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_rank_change",
@@ -7054,7 +7054,7 @@
     "purpose": "Rank Reparametrization. Formal statement: def helper_rank_change (A : X →L[ℝ] Y) (S : Y →L[ℝ] X) (f : X → Y) (x : X)"
   },
   {
-    "id": "support.ch08.helper_kernel",
+    "id": "support.ch09.helper_kernel",
     "kind": "supporting-lemma",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_kernel",
@@ -7064,7 +7064,7 @@
     "purpose": "Kernel By Rank Nullity. Formal statement: theorem helper_kernel (D : X →L[ℝ] Y) (H : X →L[ℝ] X) (r : finrank ℝ (LinearMap.range D.toLinearMap) = finrank ℝ (LinearMap.range A.toLinearMap)) (e : ∀ x, P (D (H x)) = A x) {v : X} (z : A v = 0) : D (H v) = 0"
   },
   {
-    "id": "support.ch08.helper_sign_perm",
+    "id": "support.ch09.helper_sign_perm",
     "kind": "supporting-lemma",
     "dependencies": [
       "P241L003.definition_9_33"
@@ -7076,7 +7076,7 @@
     "purpose": "Permuted Signature. Formal statement: theorem helper_sign_perm (u : Fin n → ℤ) (σ : Perm (Fin n)) : definition_9_33 (u ∘ σ) = (σ.sign : ℤ) * definition_9_33 u"
   },
   {
-    "id": "support.ch08.helper_segment_mean",
+    "id": "support.ch09.helper_segment_mean",
     "kind": "supporting-lemma",
     "dependencies": [
       "P117L010.theorem_5_10"
@@ -7088,7 +7088,7 @@
     "purpose": "Oriented Mean Value. Formal statement: theorem helper_segment_mean {u v : ℝ → ℝ} (h : a ≠ b) (D : ∀ t ∈ uIcc a b, HasDerivAt u (v t) t) : ∃ t ∈ uIoo a b, u b - u a = (b-a) * v t"
   },
   {
-    "id": "support.ch08.helper_segment_close",
+    "id": "support.ch09.helper_segment_close",
     "kind": "supporting-lemma",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_segment_close",
@@ -7098,7 +7098,7 @@
     "purpose": "Segment Radius. Formal statement: theorem helper_segment_close {x : ℝ} (hx : x ∈ uIcc a (a+h)) : dist x a ≤ |h|"
   },
   {
-    "id": "support.ch08.helper_gaussian_dom",
+    "id": "support.ch09.helper_gaussian_dom",
     "kind": "supporting-lemma",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_gaussian_dom",
@@ -7106,5 +7106,47 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gaussian.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianDomination",
     "purpose": "Gaussian Domination. Formal statement: theorem helper_gaussian_dom (u : ℝ → ℝ) (C : Continuous u) (h : ∀ x, |u x| ≤ 1) : Integrable fun x => exp (-x^2) * u x"
+  },
+  {
+    "id": "support.ch09.helper_torus",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_torus",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AngleTorus",
+    "purpose": "Angle Torus. Formal statement: def helper_torus (a b : ℝ) (p : Angle × Angle) : P"
+  },
+  {
+    "id": "support.ch09.helper_torus_continuous",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch09.helper_torus"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_torus_continuous",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContinuousAngleTorus",
+    "purpose": "Continuous Angle Torus. Formal statement: theorem helper_torus_continuous : Continuous (helper_torus a b)"
+  },
+  {
+    "id": "support.ch09.helper_radius",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_radius",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TorusRadius",
+    "purpose": "Torus Radius. Formal statement: theorem helper_radius (ha : 0 < a) (hb : a < b) (s : ℝ) : 0 < b + a * cos s"
+  },
+  {
+    "id": "support.ch09.helper_period",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_period",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Torus.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AnglePeriod",
+    "purpose": "Angle Period. Formal statement: theorem helper_period {s t : ℝ} (hc : cos s = cos t) (hs : sin s = sin t) : ∃ k : ℤ, k * (2*π) = s-t"
   }
 ]

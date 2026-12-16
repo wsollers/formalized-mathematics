@@ -39,3 +39,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Exercises01
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Exercise06
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Exercise07
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Exercises08
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Torus
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TorusCritical
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.UnitCurve
