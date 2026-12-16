@@ -122,5 +122,12 @@
     "reason": "PDF 229, printed 220, lines 30–35. Definition 2.15 on PDF 39 permits the empty metric space. Its identity is a contraction on a complete space with no fixed point.",
     "resolution_required": "Keep the printed formulation open. Supply nonemptiness as used in choosing the starting point on line 40.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_empty_contraction"
+  },
+  {
+    "id": "DEGENERATE-HESSIAN",
+    "status": "open",
+    "reason": "PDF 253, printed 244, lines 36–41. The Hessian can be nonzero but singular. The sign of a fourth power in a null direction changes a minimum into a saddle without changing the Taylor polynomial of degree two.",
+    "resolution_required": "Retain the original as disputed. A classification from the quadratic term alone requires additional hypotheses, for example nonsingularity.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31"
   }
 ]

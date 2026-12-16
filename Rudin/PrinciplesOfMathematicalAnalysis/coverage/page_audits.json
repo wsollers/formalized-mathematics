@@ -8952,7 +8952,10 @@
       "P251L038.exercise_9_27_continuous",
       "P251L038.exercise_9_27_mixed",
       "P251L038.exercise_9_27_mixed_deriv",
-      "P251L038.exercise_9_27_regular"
+      "P251L038.exercise_9_27_regular",
+      "P251L049.exercise_9_28_tent",
+      "P251L049.exercise_9_28_map",
+      "P251L049.exercise_9_28_pieces"
     ],
     "excluded_ids": [
       "P251L001",
@@ -8985,7 +8988,20 @@
     "item_ids": [
       "P251L048.exercise_9_28",
       "P252L016.exercise_9_29",
-      "P252L032.exercise_9_30"
+      "P252L032.exercise_9_30",
+      "P252L007.exercise_9_28_continuous",
+      "P252L007.exercise_9_28_partial",
+      "P252L009.exercise_9_28_area",
+      "P252L009.exercise_9_28_integral",
+      "P252L016.exercise_9_29_partial",
+      "P252L016.exercise_9_29_iterated",
+      "P252L016.exercise_9_29_recursive",
+      "P252L026.exercise_9_29_example",
+      "P252L032.exercise_9_30_ordered",
+      "P252L032.exercise_9_30_line",
+      "P252L032.exercise_9_30_sum",
+      "P252L032.exercise_9_30_expansion",
+      "P252L046.exercise_9_30_remainder"
     ],
     "excluded_ids": [
       "P252L001",
@@ -9016,7 +9032,25 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P252L032.exercise_9_30",
-      "P253L036.exercise_9_31"
+      "P253L036.exercise_9_31_asPrinted",
+      "P253L036.exercise_9_31",
+      "P253L005.exercise_9_30_polynomial",
+      "P253L011.exercise_9_30_limit",
+      "P253L021.exercise_9_30_counts",
+      "P253L021.exercise_9_30_count",
+      "P253L021.exercise_9_30_total",
+      "P253L021.exercise_9_30_weight",
+      "P253L021.exercise_9_30_order",
+      "P253L021.exercise_9_30_card",
+      "P253L021.exercise_9_30_regroup",
+      "P253L021.exercise_9_30_multiindex",
+      "P253L021.exercise_9_30_triple",
+      "P253L036.exercise_9_31_family",
+      "P253L036.exercise_9_31_smooth",
+      "P253L036.exercise_9_31_first",
+      "P253L036.exercise_9_31_stationary",
+      "P253L036.exercise_9_31_second",
+      "P253L036.exercise_9_31_polynomial"
     ],
     "excluded_ids": [
       "P253L001",

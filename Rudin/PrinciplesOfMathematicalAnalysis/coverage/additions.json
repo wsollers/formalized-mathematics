@@ -47294,11 +47294,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Continuous triangular pulses with zero parameter partial at zero and integral derivative one.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P252L007.exercise_9_28_partial",
+      "P252L009.exercise_9_28_integral"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_28",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MovingTriangle",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Pulse.lean",
+    "formal_statement": "theorem exercise_9_28 : let f := fun t => ∫ x in (-1:ℝ)..1, F (x,t) HasDerivAt f 1 0 ∧ deriv f 0 ≠ ∫ x in (-1:ℝ)..1, deriv (fun t => F (x,t)) 0"
   },
   {
     "id": "P252L016.exercise_9_29",
@@ -47315,11 +47319,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Define higher regularity recursively and prove permutation symmetry of higher partials.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch09.helper_partial_order",
+      "support.ch09.helper_partial_swap"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_29",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PermutedPartials",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Higher.lean",
+    "formal_statement": "theorem exercise_9_29 (hs : IsOpen s) {l r : List (Fin n)} (p : l.Perm r) (C : ContDiffOn ℝ l.length g s) : EqOn (P l g) (P r g) s"
   },
   {
     "id": "P252L032.exercise_9_30",
@@ -47337,11 +47345,39 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P252L032.exercise_9_30_line",
+      "P252L032.exercise_9_30_sum",
+      "P252L032.exercise_9_30_expansion"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MultivariateTaylor",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorTuples.lean",
+    "formal_statement": "theorem exercise_9_30 {a v : E n} {t : ℝ} (hs : IsOpen s) (ht : a+t • v ∈ s) (C : ContDiffOn ℝ k g s) : iteratedDeriv k (fun u : ℝ => g (a+u • v)) t = exercise_9_30_sum k g (a+t • v) v"
+  },
+  {
+    "id": "P253L036.exercise_9_31_asPrinted",
+    "kind": "exercise",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 36,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 9 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A nonzero Hessian at a critical point suffices to determine the extremum type from the quadratic Taylor polynomial.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31_asPrinted",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.QuadraticClassificationAsPrinted",
+    "lean_file": null,
+    "statement_validity": "false-as-stated",
+    "issue_id": "DEGENERATE-HESSIAN"
   },
   {
     "id": "P253L036.exercise_9_31",
@@ -47357,12 +47393,19 @@
     "original_identifier": "exercise 9 31",
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
-    "summary": "Test the claimed sufficiency of the quadratic Taylor polynomial for classifying critical points in two and higher dimensions.",
-    "status": "inventoried",
-    "dependencies": [],
+    "summary": "Counterexample in every dimension with two distinct coordinates. Equal quadratic polynomials and nonzero Hessians allow a minimum or a saddle.",
+    "status": "verified",
+    "dependencies": [
+      "P252L016.exercise_9_29_partial",
+      "P253L005.exercise_9_30_polynomial",
+      "P253L036.exercise_9_31_family",
+      "P253L036.exercise_9_31_second",
+      "P253L036.exercise_9_31_polynomial"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.QuadraticClassification",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Degenerate.lean",
+    "formal_statement": "theorem exercise_9_31 (i j : Fin n) (h : i ≠ j) : IsLocalMin (Q i j 1) 0 ∧ ¬ IsLocalExtr (Q i j (-1)) 0 ∧ D i (D i (Q i j 1)) 0 = 2 ∧ D i (D i (Q i j (-1))) 0 = 2 ∧ exercise_9_30_polynomial 2 (Q i j 1) 0 = exercise_9_30_polynomial 2 (Q i j (-1)) 0"
   },
   {
     "id": "P248L015.exercise_9_2_inverse",
@@ -49612,5 +49655,811 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedDiscontinuity",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Unequal.lean",
     "formal_statement": "theorem exercise_9_27_regular (p : B) : (ContinuousAt M p ↔ p ≠ 0) ∧ (ContinuousAt (fun z : B => -M z.swap) p ↔ p ≠ 0)"
+  },
+  {
+    "id": "P251L049.exercise_9_28_tent",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 49,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 9 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous triangular pulses with zero parameter partial at zero and integral derivative one.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_28_tent",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TriangularPulse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Pulse.lean",
+    "formal_statement": "def exercise_9_28_tent (r x : ℝ) := max 0 (min x (2*r-x))"
+  },
+  {
+    "id": "P251L049.exercise_9_28_map",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 49,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 9 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous triangular pulses with zero parameter partial at zero and integral derivative one.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_28_map",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OddPulse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Pulse.lean",
+    "formal_statement": "def exercise_9_28_map (p : ℝ × ℝ) := T (√p.2) p.1 - T (√(-p.2)) p.1"
+  },
+  {
+    "id": "P251L049.exercise_9_28_pieces",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 49,
+      "line_end": 55
+    },
+    "original_identifier": "exercise 9 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous triangular pulses with zero parameter partial at zero and integral derivative one.",
+    "status": "verified",
+    "dependencies": [
+      "P251L049.exercise_9_28_tent",
+      "P251L049.exercise_9_28_map",
+      "support.ch09.helper_zero_tent"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_28_pieces",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PulseBranches",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Pulse.lean",
+    "formal_statement": "theorem exercise_9_28_pieces {t : ℝ} (ht : 0 ≤ t) (x : ℝ) : F (x,t) = (if x < 0 then 0 else if x ≤ √t then x else if x ≤ 2*√t then -x+2*√t else 0) ∧ F (x,-t) = -F (x,t)"
+  },
+  {
+    "id": "P252L007.exercise_9_28_continuous",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "original_identifier": "exercise 9 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous triangular pulses with zero parameter partial at zero and integral derivative one.",
+    "status": "verified",
+    "dependencies": [
+      "P251L049.exercise_9_28_tent",
+      "P251L049.exercise_9_28_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_28_continuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MovingPulseContinuity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Pulse.lean",
+    "formal_statement": "theorem exercise_9_28_continuous : Continuous F"
+  },
+  {
+    "id": "P252L007.exercise_9_28_partial",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "original_identifier": "exercise 9 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous triangular pulses with zero parameter partial at zero and integral derivative one.",
+    "status": "verified",
+    "dependencies": [
+      "P251L049.exercise_9_28_map",
+      "support.ch09.helper_zero_tent"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_28_partial",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PulseZeroPartial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Pulse.lean",
+    "formal_statement": "theorem exercise_9_28_partial (x : ℝ) : HasDerivAt (fun t => F (x,t)) 0 0"
+  },
+  {
+    "id": "P252L009.exercise_9_28_area",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 9,
+      "line_end": 14
+    },
+    "original_identifier": "exercise 9 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous triangular pulses with zero parameter partial at zero and integral derivative one.",
+    "status": "verified",
+    "dependencies": [
+      "P251L049.exercise_9_28_tent",
+      "support.ch09.helper_zero_tent"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_28_area",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TentArea",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Pulse.lean",
+    "formal_statement": "theorem exercise_9_28_area {r : ℝ} (hr : 0 ≤ r) (h : 2*r ≤ 1) : (∫ x in (-1:ℝ)..1, T r x) = r^2"
+  },
+  {
+    "id": "P252L009.exercise_9_28_integral",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 9,
+      "line_end": 14
+    },
+    "original_identifier": "exercise 9 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous triangular pulses with zero parameter partial at zero and integral derivative one.",
+    "status": "verified",
+    "dependencies": [
+      "P251L049.exercise_9_28_tent",
+      "P251L049.exercise_9_28_map",
+      "P252L009.exercise_9_28_area"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_28_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PulseIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Pulse.lean",
+    "formal_statement": "theorem exercise_9_28_integral {t : ℝ} (ht : |t| < 1/4) : (∫ x in (-1:ℝ)..1, F (x,t)) = t"
+  },
+  {
+    "id": "P252L016.exercise_9_29_partial",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 16,
+      "line_end": 18
+    },
+    "original_identifier": "exercise 9 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define higher regularity recursively and prove permutation symmetry of higher partials.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_29_partial",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CoordinateDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Higher.lean",
+    "formal_statement": "def exercise_9_29_partial (j : Fin n) (f : E n → ℝ) (z : E n)"
+  },
+  {
+    "id": "P252L016.exercise_9_29_iterated",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 16,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 9 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define higher regularity recursively and prove permutation symmetry of higher partials.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_29_iterated",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RepeatedPartial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Higher.lean",
+    "formal_statement": "def exercise_9_29_iterated (l : List (Fin n)) (f : E n → ℝ) := l.foldr D f"
+  },
+  {
+    "id": "P252L016.exercise_9_29_recursive",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 16,
+      "line_end": 18
+    },
+    "original_identifier": "exercise 9 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define higher regularity recursively and prove permutation symmetry of higher partials.",
+    "status": "verified",
+    "dependencies": [
+      "P214L024.definition_9_1_standard",
+      "P229L003.theorem_9_21_scalar",
+      "P252L016.exercise_9_29_partial"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_29_recursive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RecursiveSmoothness",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Higher.lean",
+    "formal_statement": "theorem exercise_9_29_recursive (hs : IsOpen s) (k : ℕ) : ContDiffOn ℝ (k+1 : ℕ) g s ↔ ∀ j : Fin n, (∀ z ∈ s, LineDifferentiableAt ℝ g z (vec j)) ∧ ContDiffOn ℝ k (D j g) s"
+  },
+  {
+    "id": "P252L026.exercise_9_29_example",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 26,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 9 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Define higher regularity recursively and prove permutation symmetry of higher partials.",
+    "status": "verified",
+    "dependencies": [
+      "P252L016.exercise_9_29"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_29_example",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FourthPartialPermutation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Higher.lean",
+    "formal_statement": "theorem exercise_9_29_example (hs : IsOpen s) (C : ContDiffOn ℝ 4 g s) (i j k : Fin n) : EqOn (P [i,j,i,k] g) (P [k,i,i,j] g) s"
+  },
+  {
+    "id": "P252L032.exercise_9_30_ordered",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 32,
+      "line_end": 45
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P252L016.exercise_9_29_iterated"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_ordered",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OrderedPartialEvaluation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorTuples.lean",
+    "formal_statement": "theorem exercise_9_30_ordered (hs : IsOpen s) (hx : x ∈ s) (C : ContDiffOn ℝ k g s) (j : Fin k → Fin n) : iteratedFDeriv ℝ k g x (fun i => vec (j i)) = P (List.ofFn j) g x"
+  },
+  {
+    "id": "P252L032.exercise_9_30_line",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 32,
+      "line_end": 45
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch09.helper_line_at"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_line",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DerivativeOnSegment",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorTuples.lean",
+    "formal_statement": "theorem exercise_9_30_line {a v : E n} {t : ℝ} (hs : IsOpen s) (ht : a+t • v ∈ s) (C : ContDiffOn ℝ k g s) : iteratedDeriv k (fun u : ℝ => g (a+u • v)) t = iteratedFDeriv ℝ k g (a+t • v) (fun _ => v)"
+  },
+  {
+    "id": "P252L032.exercise_9_30_sum",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 32,
+      "line_end": 45
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_sum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OrderedTaylorSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorTuples.lean",
+    "formal_statement": "def exercise_9_30_sum (k : ℕ) (f : E n → ℝ) (a v : E n)"
+  },
+  {
+    "id": "P252L032.exercise_9_30_expansion",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 32,
+      "line_end": 45
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P214L024.definition_9_1_standard",
+      "P252L032.exercise_9_30_ordered",
+      "P252L032.exercise_9_30_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_expansion",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MultilinearExpansion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorTuples.lean",
+    "formal_statement": "theorem exercise_9_30_expansion (hs : IsOpen s) (hx : x ∈ s) (C : ContDiffOn ℝ k g s) (v : E n) : iteratedFDeriv ℝ k g x (fun _ => v) = exercise_9_30_sum k g x v"
+  },
+  {
+    "id": "P253L005.exercise_9_30_polynomial",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 5,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P252L032.exercise_9_30_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_polynomial",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TaylorTuplePolynomial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorSegment.lean",
+    "formal_statement": "def exercise_9_30_polynomial (m : ℕ) (f : E n → ℝ) (a v : E n)"
+  },
+  {
+    "id": "P252L046.exercise_9_30_remainder",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 252,
+      "printed_page": "243",
+      "line_start": 46,
+      "line_end": 53
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P119L045.theorem_5_15_polynomial",
+      "P252L032.exercise_9_30",
+      "P252L032.exercise_9_30_line",
+      "P253L005.exercise_9_30_polynomial"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_remainder",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SegmentTaylorRemainder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorSegment.lean",
+    "formal_statement": "theorem exercise_9_30_remainder (hs : IsOpen s) (C : ContDiffOn ℝ (m+1 : ℕ) g s) (v : E n) (h : ∀ t ∈ Icc (0:ℝ) 1, x+t • v ∈ s) : ∃ t ∈ Ioo (0:ℝ) 1, g (x+v) - exercise_9_30_polynomial m g x v = iteratedFDeriv ℝ (m+1) g (x+t • v) (fun _ => v) / (m+1).factorial"
+  },
+  {
+    "id": "P253L011.exercise_9_30_limit",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 11,
+      "line_end": 15
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P253L005.exercise_9_30_polynomial",
+      "P252L046.exercise_9_30_remainder"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_limit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.NormalizedTaylorError",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorSegment.lean",
+    "formal_statement": "theorem exercise_9_30_limit (hs : IsOpen s) (hx : x ∈ s) (C : ContDiffOn ℝ (m+1 : ℕ) g s) : Tendsto (fun v => (g (x+v) - exercise_9_30_polynomial m g x v) / ‖v‖^m) (𝓝[≠] (0:E n)) (𝓝 0)"
+  },
+  {
+    "id": "P253L021.exercise_9_30_counts",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 21,
+      "line_end": 35
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_counts",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TupleMultiplicities",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Multiplicity.lean",
+    "formal_statement": "def exercise_9_30_counts (j : Fin k → Fin n) : Fin n → ℕ"
+  },
+  {
+    "id": "P253L021.exercise_9_30_count",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 21,
+      "line_end": 35
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P253L021.exercise_9_30_counts"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_count",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CountInTuple",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Multiplicity.lean",
+    "formal_statement": "theorem exercise_9_30_count (j : Fin k → Fin n) (a : Fin n) : exercise_9_30_counts j a = (List.ofFn j).count a"
+  },
+  {
+    "id": "P253L021.exercise_9_30_total",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 21,
+      "line_end": 35
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P253L021.exercise_9_30_counts"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_total",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TotalMultiplicity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Multiplicity.lean",
+    "formal_statement": "theorem exercise_9_30_total (j : Fin k → Fin n) : ∑ i, exercise_9_30_counts j i = k"
+  },
+  {
+    "id": "P253L021.exercise_9_30_weight",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 21,
+      "line_end": 35
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P253L021.exercise_9_30_counts"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_weight",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.WeightedMultiplicity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Multiplicity.lean",
+    "formal_statement": "theorem exercise_9_30_weight (v : Fin n → ℝ) (r : Fin n → ℕ) (hr : ∑ i, r i = k) : (∑ j : Fin k → Fin n, if exercise_9_30_counts j = r then ∏ i, v (j i) else 0) = (Nat.multinomial univ r : ℝ) * ∏ i, v i ^ r i"
+  },
+  {
+    "id": "P253L021.exercise_9_30_order",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 21,
+      "line_end": 35
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_order",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SortedDerivativeIndices",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorGrouped.lean",
+    "formal_statement": "def exercise_9_30_order (r : Fin n → ℕ)"
+  },
+  {
+    "id": "P253L021.exercise_9_30_card",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 21,
+      "line_end": 35
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P253L021.exercise_9_30_counts",
+      "P253L021.exercise_9_30_weight"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_card",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MultiplicityFactorial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorGrouped.lean",
+    "formal_statement": "theorem exercise_9_30_card (r : Fin n → ℕ) (h : ∑ i, r i = k) : ((univ.filter (fun j : Fin k → Fin n => exercise_9_30_counts j = r)).card : ℝ) * ∏ i, ((r i).factorial : ℝ) = (k.factorial : ℝ)"
+  },
+  {
+    "id": "P253L021.exercise_9_30_regroup",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 21,
+      "line_end": 35
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P252L016.exercise_9_29",
+      "P252L032.exercise_9_30_sum",
+      "P253L021.exercise_9_30_counts",
+      "P253L021.exercise_9_30_count",
+      "P253L021.exercise_9_30_total",
+      "P253L021.exercise_9_30_weight",
+      "P253L021.exercise_9_30_order",
+      "support.ch09.helper_sorted_count"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_regroup",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RegroupMultiplicity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorGrouped.lean",
+    "formal_statement": "theorem exercise_9_30_regroup (hs : IsOpen s) (hx : x ∈ s) (C : ContDiffOn ℝ k g s) (v : E n) : (k.factorial : ℝ)⁻¹ * exercise_9_30_sum k g x v = ∑ r ∈ piAntidiag (univ : Finset (Fin n)) k, (P (exercise_9_30_order r) g x / ∏ i, ((r i).factorial : ℝ)) * ∏ i, v i ^ r i"
+  },
+  {
+    "id": "P253L021.exercise_9_30_multiindex",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 21,
+      "line_end": 35
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P253L005.exercise_9_30_polynomial",
+      "P253L021.exercise_9_30_order",
+      "P253L021.exercise_9_30_regroup"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_multiindex",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TaylorMultiIndex",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorGrouped.lean",
+    "formal_statement": "theorem exercise_9_30_multiindex (hs : IsOpen s) (hx : x ∈ s) (C : ContDiffOn ℝ m g s) (v : E n) : exercise_9_30_polynomial m g x v = ∑ k ∈ Finset.range (m+1), ∑ r ∈ piAntidiag (univ : Finset (Fin n)) k, (P (exercise_9_30_order r) g x / ∏ i, ((r i).factorial : ℝ)) * ∏ i, v i ^ r i"
+  },
+  {
+    "id": "P253L021.exercise_9_30_triple",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 21,
+      "line_end": 26
+    },
+    "original_identifier": "exercise 9 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterated line derivatives, Taylor remainder, tuple expansion and regrouping by multiplicities.",
+    "status": "verified",
+    "dependencies": [
+      "P252L016.exercise_9_29"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_30_triple",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ThreeRepeatedTerms",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorGrouped.lean",
+    "formal_statement": "theorem exercise_9_30_triple (hs : IsOpen s) (hx : x ∈ s) (C : ContDiffOn ℝ 3 g s) (v : E n) (i j : Fin n) : P [i,i,j] g x * v i * v i * v j + P [i,j,i] g x * v i * v j * v i + P [j,i,i] g x * v j * v i * v i = 3 * P [i,i,j] g x * v i ^ 2 * v j"
+  },
+  {
+    "id": "P253L036.exercise_9_31_family",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 36,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 9 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Counterexample in every dimension with two distinct coordinates. Equal quadratic polynomials and nonzero Hessians allow a minimum or a saddle.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31_family",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DegenerateQuartics",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Degenerate.lean",
+    "formal_statement": "def exercise_9_31_family (i j : Fin n) (c : ℝ) (p : E n) := p i ^ 2 + c * p j ^ 4"
+  },
+  {
+    "id": "P253L036.exercise_9_31_smooth",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 36,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 9 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Counterexample in every dimension with two distinct coordinates. Equal quadratic polynomials and nonzero Hessians allow a minimum or a saddle.",
+    "status": "verified",
+    "dependencies": [
+      "P253L036.exercise_9_31_family"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31_smooth",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SmoothQuartics",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Degenerate.lean",
+    "formal_statement": "theorem exercise_9_31_smooth (i j : Fin n) (c : ℝ) : ContDiff ℝ 3 (Q i j c)"
+  },
+  {
+    "id": "P253L036.exercise_9_31_first",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 36,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 9 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Counterexample in every dimension with two distinct coordinates. Equal quadratic polynomials and nonzero Hessians allow a minimum or a saddle.",
+    "status": "verified",
+    "dependencies": [
+      "P253L036.exercise_9_31_family"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31_first",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.QuarticDirectional",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Degenerate.lean",
+    "formal_statement": "theorem exercise_9_31_first (i j : Fin n) (c : ℝ) (p v : E n) : HasLineDerivAt ℝ (Q i j c) (2*p i*v i + c*(4*p j^3*v j)) p v"
+  },
+  {
+    "id": "P253L036.exercise_9_31_stationary",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 36,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 9 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Counterexample in every dimension with two distinct coordinates. Equal quadratic polynomials and nonzero Hessians allow a minimum or a saddle.",
+    "status": "verified",
+    "dependencies": [
+      "P253L036.exercise_9_31_smooth",
+      "P253L036.exercise_9_31_first"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31_stationary",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ZeroQuarticGradient",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Degenerate.lean",
+    "formal_statement": "theorem exercise_9_31_stationary (i j : Fin n) (c : ℝ) : fderiv ℝ (Q i j c) 0 = 0"
+  },
+  {
+    "id": "P253L036.exercise_9_31_second",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 36,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 9 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Counterexample in every dimension with two distinct coordinates. Equal quadratic polynomials and nonzero Hessians allow a minimum or a saddle.",
+    "status": "verified",
+    "dependencies": [
+      "P253L036.exercise_9_31_first"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31_second",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CommonQuarticHessian",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Degenerate.lean",
+    "formal_statement": "theorem exercise_9_31_second (i j : Fin n) (c : ℝ) (v w : E n) : lineDeriv ℝ (fun p => lineDeriv ℝ (Q i j c) p v) 0 w = 2*w i*v i"
+  },
+  {
+    "id": "P253L036.exercise_9_31_polynomial",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 253,
+      "printed_page": "244",
+      "line_start": 36,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 9 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Counterexample in every dimension with two distinct coordinates. Equal quadratic polynomials and nonzero Hessians allow a minimum or a saddle.",
+    "status": "verified",
+    "dependencies": [
+      "P252L032.exercise_9_30",
+      "P252L032.exercise_9_30_sum",
+      "P253L005.exercise_9_30_polynomial",
+      "P253L036.exercise_9_31_family",
+      "P253L036.exercise_9_31_smooth"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31_polynomial",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CommonQuadraticPolynomial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Degenerate.lean",
+    "formal_statement": "theorem exercise_9_31_polynomial (i j : Fin n) (c : ℝ) (v : E n) : exercise_9_30_polynomial 2 (Q i j c) 0 v = v i ^ 2"
   }
 ]

@@ -7343,5 +7343,54 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MixedGraphs.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CrossingByIntermediateValues",
     "purpose": "Crossing By Intermediate Values. Formal statement: theorem helper_crossing {f : ℝ × ℝ → ℝ} (c : Continuous f) (h : ∀ t : ℝ, 0 < t → t < 1/10 → f (-2*t,t) < 0 ∧ 0 < f (0,t) ∧ f (2*t,t) < 0) : ¬ G f 0 0"
+  },
+  {
+    "id": "support.ch09.helper_zero_tent",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_zero_tent",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Pulse.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PulseSupport",
+    "purpose": "Pulse Support. Formal statement: theorem helper_zero_tent (r x : ℝ) (h : x ≤ 0 ∨ 2*r ≤ x) : T r x = 0"
+  },
+  {
+    "id": "support.ch09.helper_partial_order",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P252L016.exercise_9_29_iterated",
+      "P252L016.exercise_9_29_recursive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_partial_order",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Higher.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OrderOfPartial",
+    "purpose": "Order Of Partial. Formal statement: theorem helper_partial_order (hs : IsOpen s) (l : List (Fin n)) (C : ContDiffOn ℝ (k+l.length : ℕ) g s) : ContDiffOn ℝ k (P l g) s"
+  },
+  {
+    "id": "support.ch09.helper_partial_swap",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P244L042.theorem_9_41",
+      "P252L016.exercise_9_29_recursive",
+      "support.ch09.helper_line_at"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_partial_swap",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Higher.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SwapPartials",
+    "purpose": "Swap Partials. Formal statement: theorem helper_partial_swap (hs : IsOpen s) (C : ContDiffOn ℝ 2 g s) (hx : x ∈ s) (i j : Fin n) : D i (D j g) x = D j (D i g) x"
+  },
+  {
+    "id": "support.ch09.helper_sorted_count",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P253L021.exercise_9_30_order"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_sorted_count",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorGrouped.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SortedCount",
+    "purpose": "Sorted Count. Formal statement: theorem helper_sorted_count (r : Fin n → ℕ) (i : Fin n) : (exercise_9_30_order r).count i = r i"
   }
 ]

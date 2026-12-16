@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 9 through PDF 253.
-Verified through Chapter 9 Exercise 27. Eighteen disputed originals
+Verified through Chapter 9 Exercise 31 (counterexample). Nineteen disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,13 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 253 (PDF 1–253) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,980 |
-| Inventoried disputed source statements | 18 |
-| Total inventoried unverified source entries | 22 (18 disputed, 4 pending) |
-| Direct aliases checked | 2,555 |
-| Verified supporting declarations counted separately | 575 |
-| Chapter 9 verified source / supporting declarations | 260 / 31 |
+| Verified source declarations | 2,017 |
+| Inventoried disputed source statements | 19 |
+| Total inventoried unverified source entries | 19 (19 disputed, 0 pending) |
+| Direct aliases checked | 2,596 |
+| Verified supporting declarations counted separately | 579 |
+| Chapter 9 verified source / supporting declarations | 297 / 35 |
+| Chapter 9 disputed originals | 2 |
 | Chapter 8 verified source / supporting declarations | 202 / 98 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
@@ -39,7 +40,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,980 verified entries include definitions, examples, identities, claims,
+2,017 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -495,10 +496,12 @@ Exercises 17 and 18 identify the real plane with the complex numbers. Restrictio
 
 Exercises 21 and 22 characterize both coordinate graphs locally, proving failure at crossings and folds independently of the implicit function criterion. Exercise 24 has elliptical range because the second component lacks the factor two. Exercise 25 uses a section defined on the range itself. Exercise 26 reuses Theorem 7.18. Exercise 27 distinguishes the order of the mixed partials at zero and proves discontinuity there.
 
+Exercise 28 uses the interval integral of continuous triangular slices. Exercise 29 gives the recursive characterization of higher regularity, then proves invariance under list permutations by adjacent swaps using 9.41. Exercise 30 expands the multilinear derivative, controls the normalized remainder using a local operator norm bound and counts tuples by taking coefficients in an additive monoid algebra. Exercise 31 is false as printed. In every dimension with two distinct coordinates, the polynomials xᵢ² ± xⱼ⁴ have zero gradient, the same quadratic Taylor polynomial and a nonzero second partial. One has a minimum and the other has no local extremum at zero.
+
 ## Validation
 
-Both build cascades and all 17 checker regression tests passed through Chapter 9 Exercise 13.
-The shared compiler audit checked 2,555 declarations and 5,110 constants
+Both build cascades and all 17 checker regression tests passed through Chapter 9 Exercise 31 (counterexample).
+The shared compiler audit checked 2,596 declarations and 5,192 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -508,5 +511,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 9 Exercise 28, PDF 251–252 / printed 242–243.
+The next source position is Chapter 10 Definition 10.1, PDF 254 / printed 245.
 The PDF and OCR remain outside Git.
