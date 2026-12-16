@@ -6,3 +6,8 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Simplex
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Cutoff
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexApprox
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Primitive
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Flips
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Pivot
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Columns
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Factorization
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Cover

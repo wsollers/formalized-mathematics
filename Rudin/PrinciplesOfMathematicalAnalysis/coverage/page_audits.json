@@ -9212,5 +9212,108 @@
       "P257L046",
       "P257L049"
     ]
+  },
+  "258": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "7319eefb1349e562df227b7231ccf0c360ce531f7d0557009286a4cd0715c3c0",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P258L003.definition_10_6",
+      "P258L003.definition_10_6_basis",
+      "P258L005.definition_10_6_coordinates",
+      "P258L005.definition_10_6_four",
+      "P258L014.definition_10_6_projection",
+      "P258L014.definition_10_6_sum",
+      "P258L019.definition_10_6_spaces",
+      "P258L022.theorem_10_7",
+      "P258L022.theorem_10_7_regular",
+      "P258L035.theorem_10_7_prefix",
+      "P258L042.theorem_10_7_pivot",
+      "P258L042.theorem_10_7_expansion",
+      "P258L047.theorem_10_7_column"
+    ],
+    "excluded_ids": [
+      "P258L001",
+      "P258L003",
+      "P258L007",
+      "P258L011",
+      "P258L014",
+      "P258L017",
+      "P258L019",
+      "P258L022",
+      "P258L026",
+      "P258L028",
+      "P258L032",
+      "P258L035",
+      "P258L038",
+      "P258L041",
+      "P258L044",
+      "P258L049"
+    ]
+  },
+  "259": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "64778a85e4154c7ddebf7a903e34e37bcbdce000ba0fc648bfdd2c11d7147ff4",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P259L019.theorem_10_7_chain",
+      "P258L042.theorem_10_7_pivot",
+      "P259L006.theorem_10_7_primitive",
+      "P259L014.theorem_10_7_inverse",
+      "P259L017.theorem_10_7_step",
+      "P259L037.theorem_10_7_induction"
+    ],
+    "excluded_ids": [
+      "P259L001",
+      "P259L003",
+      "P259L006",
+      "P259L009",
+      "P259L011",
+      "P259L014",
+      "P259L019",
+      "P259L029",
+      "P259L031",
+      "P259L034",
+      "P259L036",
+      "P259L039",
+      "P259L043"
+    ]
+  },
+  "260": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "2f826a09aafb307558b7e7c51c93d539cc8e55d5979aa175ccb0b49a44033c3c",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P260L004.theorem_10_8",
+      "P260L016.theorem_10_8_corollary",
+      "P260L025.theorem_10_8_balls",
+      "P260L029.theorem_10_8_finite",
+      "P260L032.theorem_10_8_cutoff",
+      "P260L033.theorem_10_8_weight",
+      "P260L038.theorem_10_8_sum",
+      "P260L046.theorem_10_8_one"
+    ],
+    "excluded_ids": [
+      "P260L001",
+      "P260L003",
+      "P260L007",
+      "P260L009",
+      "P260L011",
+      "P260L013",
+      "P260L016",
+      "P260L018",
+      "P260L020",
+      "P260L022",
+      "P260L025",
+      "P260L028",
+      "P260L032",
+      "P260L035",
+      "P260L041",
+      "P260L044",
+      "P260L046"
+    ]
   }
 }

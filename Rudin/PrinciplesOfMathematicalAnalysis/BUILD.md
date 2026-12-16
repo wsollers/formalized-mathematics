@@ -167,3 +167,5 @@ Pulse, Higher, TaylorTuples, TaylorSegment, Multiplicity, TaylorGrouped and Dege
 Chapter10 uses Cells, CellBounds, Separated and CellMeasure through Definition 10.3.
 
 Simplex, Cutoff, SimplexApprox and Primitive cover 10.4–10.5.
+
+Flips, Pivot, Columns, Factorization and Cover cover 10.6–10.8.

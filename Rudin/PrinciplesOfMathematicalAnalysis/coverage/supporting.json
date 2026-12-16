@@ -7509,5 +7509,15 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexApprox.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ContinuityAfterFirstIntegration",
     "purpose": "Continuity After First Integration. Formal statement: theorem helper_slice_tail (C : ContinuousOn f (Q n)) {l : List (Fin n)} (hl : l ≠ []) : ContinuousOn (J 0 1 l (Z f)) (I n)"
+  },
+  {
+    "id": "support.ch10.helper_prod_bounds",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_prod_bounds",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ComplementProductBounds",
+    "purpose": "Complement Product Bounds. Formal statement: theorem helper_prod_bounds (s : Finset ℕ) (f : ℕ → ℝ) (h : ∀ i, f i ∈ Icc (0:ℝ) 1) : (∏ i ∈ s, (1 - f i)) ∈ Icc (0:ℝ) 1"
   }
 ]

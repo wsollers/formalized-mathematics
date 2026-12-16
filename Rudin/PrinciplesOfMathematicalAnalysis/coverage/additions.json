@@ -51674,5 +51674,640 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveMatrixRow",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Primitive.lean",
     "formal_statement": "theorem definition_10_5_matrix (i : Fin n) (h : DifferentiableAt ℝ g x) : LinearMap.toMatrix' (fderiv ℝ (G i g) x).toLinearMap = (1 : Matrix (Fin n) (Fin n) ℝ).updateRow i (fun j => lineDeriv ℝ g x (e j))"
+  },
+  {
+    "id": "P258L003.definition_10_6",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 3,
+      "line_end": 4
+    },
+    "original_identifier": "definition 10 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A swap exchanges two basis vectors, with equal indices giving the identity used in 10.7.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasisFlip",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flips.lean",
+    "formal_statement": "def definition_10_6 (i j : Fin n) : (R n) ≃L[ℝ] (R n) where toFun x k := x (Equiv.swap i j k) invFun x k := x (Equiv.swap i j k) left_inv x := funext fun k => by simp right_inv x := funext fun k => by simp map_add' _ _ := rfl map_smul' _ _ := rfl continuous_toFun := continuous_pi fun _ => continuous_apply _ continuous_invFun := continuous_pi fun _ => continuous_apply _"
+  },
+  {
+    "id": "P258L003.definition_10_6_basis",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 3,
+      "line_end": 4
+    },
+    "original_identifier": "definition 10 6 basis",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Evaluate the swap on each standard basis vector.",
+    "status": "verified",
+    "dependencies": [
+      "P258L003.definition_10_6"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_6_basis",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FlipBasisAction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flips.lean",
+    "formal_statement": "theorem definition_10_6_basis (i j k : Fin n) : definition_10_6 i j (vec k) = vec (Equiv.swap i j k)"
+  },
+  {
+    "id": "P258L005.definition_10_6_coordinates",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 5,
+      "line_end": 12
+    },
+    "original_identifier": "definition 10 6 coordinates",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Swapping basis vectors acts by the same coordinate swap.",
+    "status": "verified",
+    "dependencies": [
+      "P258L003.definition_10_6",
+      "P258L003.definition_10_6_basis"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_6_coordinates",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FlipCoordinates",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flips.lean",
+    "formal_statement": "theorem definition_10_6_coordinates (i j : Fin n) (x : R n) : definition_10_6 i j x = ∑ k, x k • vec (Equiv.swap i j k)"
+  },
+  {
+    "id": "P258L005.definition_10_6_four",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 5,
+      "line_end": 9
+    },
+    "original_identifier": "definition 10 6 four",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "In dimension four interchange coordinates two and four.",
+    "status": "verified",
+    "dependencies": [
+      "P258L003.definition_10_6"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_6_four",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FlipSecondFourth",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flips.lean",
+    "formal_statement": "theorem definition_10_6_four (a b c d : ℝ) : definition_10_6 (1 : Fin 4) 3 ![a,b,c,d] = ![a,d,c,b]"
+  },
+  {
+    "id": "P258L014.definition_10_6_projection",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 14,
+      "line_end": 17
+    },
+    "original_identifier": "definition 10 6 projection",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Project to the first m coordinates, including m zero.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_6_projection",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.InitialProjection",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flips.lean",
+    "formal_statement": "def definition_10_6_projection (n m : ℕ) : (R n) →ₗ[ℝ] (R n) where toFun x i := if i.val < m then x i else 0 map_add'"
+  },
+  {
+    "id": "P258L014.definition_10_6_sum",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 14,
+      "line_end": 17
+    },
+    "original_identifier": "definition 10 6 sum",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Expand the projection in standard basis vectors.",
+    "status": "verified",
+    "dependencies": [
+      "P258L014.definition_10_6_projection"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_6_sum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.InitialCoordinateSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flips.lean",
+    "formal_statement": "theorem definition_10_6_sum (m : ℕ) (x : R n) : definition_10_6_projection n m x = ∑ i : Fin n with i.val < m, x i • vec i"
+  },
+  {
+    "id": "P258L019.definition_10_6_spaces",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 19,
+      "line_end": 20
+    },
+    "original_identifier": "definition 10 6 spaces",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Identify the two complementary coordinate spans.",
+    "status": "verified",
+    "dependencies": [
+      "P258L014.definition_10_6_projection",
+      "P258L014.definition_10_6_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_6_spaces",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProjectionRangeKernel",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Flips.lean",
+    "formal_statement": "theorem definition_10_6_spaces (n m : ℕ) : let P := definition_10_6_projection n m P.comp P = P ∧ LinearMap.range P = span ℝ {v | ∃ i : Fin n, i.val < m ∧ v = vec i} ∧ LinearMap.ker P = span ℝ {v | ∃ i : Fin n, m ≤ i.val ∧ v = vec i}"
+  },
+  {
+    "id": "P258L022.theorem_10_7",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 22,
+      "line_end": 33
+    },
+    "original_identifier": "theorem 10 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Locally factor a regular map fixing zero into n primitive maps and n minus one flips or identities.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P258L003.definition_10_6",
+      "P258L022.theorem_10_7_regular",
+      "P259L037.theorem_10_7_induction"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LocalPrimitiveFactorization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Factorization.lean",
+    "formal_statement": "theorem theorem_10_7 {E : Set (R n)} (o : IsOpen E) (z : 0 ∈ E) (c : ContDiffOn ℝ 1 F E) (a : F 0 = 0) (d : Bijective (fderiv ℝ F 0)) : ∃ B G : List ((R n) → R n), B.length = n - 1 ∧ G.length = n ∧ (∀ b ∈ B, ∃ i j : Fin n, b = ⇑(definition_10_6 i j)) ∧ (∀ g ∈ G, theorem_10_7_regular g ∧ ∃ i u, g = definition_10_5 i u) ∧ ∀ᶠ x in 𝓝 0, F x = B.foldr (fun b y => b y) (G.foldl (fun y g => g y) x)"
+  },
+  {
+    "id": "P258L022.theorem_10_7_regular",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 22,
+      "line_end": 23
+    },
+    "original_identifier": "theorem 10 7 regular",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Package the hypotheses of local C1 regularity, zero value and invertible differential.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7_regular",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RegularAtOrigin",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pivot.lean",
+    "formal_statement": "def theorem_10_7_regular (F : (R n) → R n) : Prop"
+  },
+  {
+    "id": "P258L035.theorem_10_7_prefix",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 35,
+      "line_end": 41
+    },
+    "original_identifier": "theorem 10 7 prefix",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Induction invariant (17) fixes the initial block near zero.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7_prefix",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FixesInitialCoordinates",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pivot.lean",
+    "formal_statement": "def theorem_10_7_prefix (m : ℕ) (F : (R n) → R n) : Prop"
+  },
+  {
+    "id": "P259L019.theorem_10_7_chain",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 259,
+      "printed_page": "250",
+      "line_start": 19,
+      "line_end": 20
+    },
+    "original_identifier": "theorem 10 7 chain",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Regularity is preserved under composition by the chain rule.",
+    "status": "verified",
+    "dependencies": [
+      "P258L022.theorem_10_7_regular"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7_chain",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RegularComposition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pivot.lean",
+    "formal_statement": "theorem theorem_10_7_chain (f : theorem_10_7_regular F) (h : theorem_10_7_regular H) : theorem_10_7_regular (F ∘ H)"
+  },
+  {
+    "id": "P258L042.theorem_10_7_pivot",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 42,
+      "line_end": 4,
+      "pdf_page_end": 259
+    },
+    "original_identifier": "theorem 10 7 pivot",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The differential column vanishes on the fixed block and some remaining partial derivative is nonzero.",
+    "status": "verified",
+    "dependencies": [
+      "P258L022.theorem_10_7_regular",
+      "P258L035.theorem_10_7_prefix"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7_pivot",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NonzeroPivot",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pivot.lean",
+    "formal_statement": "theorem theorem_10_7_pivot (f : theorem_10_7_regular F) (i : Fin n) (p : theorem_10_7_prefix i.val F) : ∃ k : Fin n, i ≤ k ∧ lineDeriv ℝ (fun x => F x k) 0 (vec i) ≠ 0"
+  },
+  {
+    "id": "P259L006.theorem_10_7_primitive",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 259,
+      "printed_page": "250",
+      "line_start": 6,
+      "line_end": 12
+    },
+    "original_identifier": "theorem 10 7 primitive",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The pivot gives a regular primitive map (20).",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P257L049.definition_10_5_invertible",
+      "P258L022.theorem_10_7_regular"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7_primitive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PivotPrimitive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pivot.lean",
+    "formal_statement": "theorem theorem_10_7_primitive (f : theorem_10_7_regular F) (i k : Fin n) (h : lineDeriv ℝ (fun x => F x k) 0 (vec i) ≠ 0) : theorem_10_7_regular (definition_10_5 i (fun x => F x k))"
+  },
+  {
+    "id": "P259L014.theorem_10_7_inverse",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 259,
+      "printed_page": "250",
+      "line_start": 14,
+      "line_end": 16
+    },
+    "original_identifier": "theorem 10 7 inverse",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Obtain a regular two-sided local inverse.",
+    "status": "verified",
+    "dependencies": [
+      "P230L023.theorem_9_24",
+      "P258L022.theorem_10_7_regular"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RegularLocalInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pivot.lean",
+    "formal_statement": "theorem theorem_10_7_inverse (f : theorem_10_7_regular F) : ∃ H, theorem_10_7_regular H ∧ (∀ᶠ x in 𝓝 0, H (F x) = x) ∧ ∀ᶠ y in 𝓝 0, F (H y) = y"
+  },
+  {
+    "id": "P259L017.theorem_10_7_step",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 259,
+      "printed_page": "250",
+      "line_start": 17,
+      "line_end": 36
+    },
+    "original_identifier": "theorem 10 7 step",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "In (21)–(24), conjugating by a flip on the left and the inverse on the right extends the fixed block and recovers the old map.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P258L003.definition_10_6",
+      "P258L022.theorem_10_7_regular",
+      "P258L035.theorem_10_7_prefix",
+      "P259L019.theorem_10_7_chain",
+      "P258L042.theorem_10_7_pivot",
+      "P259L006.theorem_10_7_primitive",
+      "P259L014.theorem_10_7_inverse"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7_step",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExtendFixedPrefix",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pivot.lean",
+    "formal_statement": "theorem theorem_10_7_step (f : theorem_10_7_regular F) (i : Fin n) (p : theorem_10_7_prefix i.val F) : ∃ (k : Fin n) (G T : (R n) → R n), G = definition_10_5 i (fun x => F x k) ∧ theorem_10_7_regular G ∧ theorem_10_7_regular T ∧ theorem_10_7_prefix (i.val + 1) T ∧ ∀ᶠ x in 𝓝 0, F x = definition_10_6 i k (T (G x))"
+  },
+  {
+    "id": "P259L037.theorem_10_7_induction",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 259,
+      "printed_page": "250",
+      "line_start": 37,
+      "line_end": 44
+    },
+    "original_identifier": "theorem 10 7 induction",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Iterate to the final coordinate, where the map is already locally primitive.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P258L003.definition_10_6",
+      "P258L022.theorem_10_7_regular",
+      "P258L035.theorem_10_7_prefix",
+      "P259L017.theorem_10_7_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7_induction",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IteratePrimitiveSplitting",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Factorization.lean",
+    "formal_statement": "theorem theorem_10_7_induction {m : ℕ} {F : (R n) → R n} (hm : m < n) (f : theorem_10_7_regular F) (p : theorem_10_7_prefix m F) : ∃ B G : List ((R n) → R n), B.length = n - m - 1 ∧ G.length = n - m ∧ (∀ b ∈ B, ∃ i j : Fin n, b = ⇑(definition_10_6 i j)) ∧ (∀ g ∈ G, theorem_10_7_regular g ∧ ∃ i u, g = definition_10_5 i u) ∧ ∀ᶠ x in 𝓝 0, F x = B.foldr (fun b y => b y) (G.foldl (fun y g => g y) x)"
+  },
+  {
+    "id": "P260L004.theorem_10_8",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 260,
+      "printed_page": "251",
+      "line_start": 4,
+      "line_end": 14
+    },
+    "original_identifier": "theorem 10 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous subordinate functions with values between zero and one sum to one on the compact set.",
+    "status": "verified",
+    "dependencies": [
+      "P260L025.theorem_10_8_balls",
+      "P260L029.theorem_10_8_finite",
+      "P260L032.theorem_10_8_cutoff",
+      "P260L033.theorem_10_8_weight",
+      "P260L046.theorem_10_8_one",
+      "support.ch10.helper_prod_bounds"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SubordinatePartition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
+    "formal_statement": "theorem theorem_10_8 (h : IsCompact K) (o : ∀ i, IsOpen (V i)) (v : K ⊆ ⋃ i, V i) : ∃ (s : ℕ) (ψ : ℕ → X → ℝ), (∀ i < s, Continuous (ψ i) ∧ (∀ x, ψ i x ∈ Icc (0:ℝ) 1) ∧ ∃ a, tsupport (ψ i) ⊆ V a) ∧ ∀ x ∈ K, ∑ i ∈ Finset.range s, ψ i x = 1"
+  },
+  {
+    "id": "P260L016.theorem_10_8_corollary",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 260,
+      "printed_page": "251",
+      "line_start": 16,
+      "line_end": 23
+    },
+    "original_identifier": "theorem 10 8 corollary",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Decompose a continuous function supported on K by multiplication with partition elements.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_8_corollary",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmallSupportDecomposition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
+    "formal_statement": "theorem theorem_10_8_corollary {s : ℕ} {ψ : ℕ → X → ℝ} (g : ∀ i < s, Continuous (ψ i) ∧ (∀ x, ψ i x ∈ Icc (0:ℝ) 1) ∧ ∃ a, tsupport (ψ i) ⊆ V a) (u : ∀ x ∈ K, ∑ i ∈ Finset.range s, ψ i x = 1) {f : X → ℝ} (c : Continuous f) (t : tsupport f ⊆ K) : (∀ x, f x = ∑ i ∈ Finset.range s, ψ i x * f x) ∧ ∀ i < s, Continuous (fun x => ψ i x * f x) ∧ ∃ a, tsupport (fun x => ψ i x * f x) ⊆ V a"
+  },
+  {
+    "id": "P260L025.theorem_10_8_balls",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 260,
+      "printed_page": "251",
+      "line_start": 25,
+      "line_end": 28
+    },
+    "original_identifier": "theorem 10 8 balls",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Choose concentric balls with nested closures in one cover member.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_8_balls",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NestedCoverBalls",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
+    "formal_statement": "theorem theorem_10_8_balls {x : X} {U : Set X} (o : IsOpen U) (h : x ∈ U) : ∃ r R : ℝ, 0 < r ∧ r < R ∧ closure (ball x r) ⊆ ball x R ∧ closure (ball x R) ⊆ U"
+  },
+  {
+    "id": "P260L029.theorem_10_8_finite",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 260,
+      "printed_page": "251",
+      "line_start": 29,
+      "line_end": 30
+    },
+    "original_identifier": "theorem 10 8 finite",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Compactness selects finitely many inner balls covering K.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_8_finite",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FiniteInnerCover",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
+    "formal_statement": "theorem theorem_10_8_finite (h : IsCompact K) (r : K → ℝ) (hr : ∀ x, 0 < r x) : ∃ s : Finset K, ∀ y ∈ K, ∃ x ∈ s, y ∈ ball x.val (r x)"
+  },
+  {
+    "id": "P260L032.theorem_10_8_cutoff",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 260,
+      "printed_page": "251",
+      "line_start": 32,
+      "line_end": 33
+    },
+    "original_identifier": "theorem 10 8 cutoff",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous unit cutoffs are one on the inner ball and zero outside the outer ball.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_8_cutoff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoverCutoff",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
+    "formal_statement": "theorem theorem_10_8_cutoff {x : X} {r R : ℝ} (a : closure (ball x r) ⊆ ball x R) : ∃ φ : X → ℝ, Continuous φ ∧ (∀ y, φ y ∈ Icc (0:ℝ) 1) ∧ EqOn φ 1 (ball x r) ∧ EqOn φ 0 (ball x R)ᶜ ∧ tsupport φ ⊆ closure (ball x R)"
+  },
+  {
+    "id": "P260L033.theorem_10_8_weight",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 260,
+      "printed_page": "251",
+      "line_start": 33,
+      "line_end": 37
+    },
+    "original_identifier": "theorem 10 8 weight",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Multiply a cutoff by the preceding complementary factors.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_8_weight",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PartitionWeight",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
+    "formal_statement": "def theorem_10_8_weight (φ : ℕ → X → ℝ) (i : ℕ) (x : X)"
+  },
+  {
+    "id": "P260L038.theorem_10_8_sum",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 260,
+      "printed_page": "251",
+      "line_start": 38,
+      "line_end": 44
+    },
+    "original_identifier": "theorem 10 8 sum",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Partial sums equal one minus the product of the complementary factors.",
+    "status": "verified",
+    "dependencies": [
+      "P260L033.theorem_10_8_weight"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_8_sum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PartitionPartialSums",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
+    "formal_statement": "theorem theorem_10_8_sum (φ : ℕ → X → ℝ) (s : ℕ) (x : X) : ∑ i ∈ Finset.range s, theorem_10_8_weight φ i x = 1 - ∏ i ∈ Finset.range s, (1 - φ i x)"
+  },
+  {
+    "id": "P260L046.theorem_10_8_one",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 260,
+      "printed_page": "251",
+      "line_start": 46,
+      "line_end": 47
+    },
+    "original_identifier": "theorem 10 8 one",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The product vanishes wherever one cutoff is one.",
+    "status": "verified",
+    "dependencies": [
+      "P260L033.theorem_10_8_weight",
+      "P260L038.theorem_10_8_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_8_one",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PartitionOnCover",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
+    "formal_statement": "theorem theorem_10_8_one (φ : ℕ → X → ℝ) (s : ℕ) (x : X) (h : ∃ i < s, φ i x = 1) : ∑ i ∈ Finset.range s, theorem_10_8_weight φ i x = 1"
+  },
+  {
+    "id": "P258L042.theorem_10_7_expansion",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 42,
+      "line_end": 47
+    },
+    "original_identifier": "theorem 10 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Locally factor a regular map fixing zero into n primitive maps and n minus one flips or identities.",
+    "status": "verified",
+    "dependencies": [
+      "P258L014.definition_10_6_projection",
+      "P258L035.theorem_10_7_prefix"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7_expansion",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FixedBlockExpansion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Columns.lean",
+    "formal_statement": "theorem theorem_10_7_expansion (p : theorem_10_7_prefix m F) : ∀ᶠ x in 𝓝 0, F x = definition_10_6_projection n m x + ∑ j : Fin n with m ≤ j.val, F x j • vec j"
+  },
+  {
+    "id": "P258L047.theorem_10_7_column",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 258,
+      "printed_page": "249",
+      "line_start": 47,
+      "line_end": 49
+    },
+    "original_identifier": "theorem 10 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Locally factor a regular map fixing zero into n primitive maps and n minus one flips or identities.",
+    "status": "verified",
+    "dependencies": [
+      "P258L022.theorem_10_7_regular",
+      "P258L035.theorem_10_7_prefix"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_7_column",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FixedBlockDifferential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Columns.lean",
+    "formal_statement": "theorem theorem_10_7_column (f : theorem_10_7_regular F) (i : Fin n) (p : theorem_10_7_prefix i.val F) : fderiv ℝ F 0 (vec i) = ∑ j : Fin n with i.val ≤ j.val, lineDeriv ℝ (fun x => F x j) 0 (vec i) • vec j"
   }
 ]
