@@ -46,3 +46,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Cubic
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicCurve
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LineMinimum
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Oscillating
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Polar
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Square
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ImplicitExercises

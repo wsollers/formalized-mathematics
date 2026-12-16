@@ -7265,5 +7265,27 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicCurve.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.VelocityFormula",
     "purpose": "Velocity Formula. Formal statement: theorem helper_velocity_curve {γ : ℝ → B} (hd : Differentiable ℝ γ) (t : ℝ) : deriv (fun x => Q (γ x)) t = V (γ t) (deriv γ t)"
+  },
+  {
+    "id": "support.ch09.helper_complex_jacobian",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P250L032.exercise_9_17_jacobian"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_complex_jacobian",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Polar.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RealDifferentialOfHolomorphic",
+    "purpose": "Real Differential Of Holomorphic. Formal statement: theorem helper_complex_jacobian {f : ℂ → ℂ} {c z : ℂ} (h : HasDerivAt f c z) : (∀ v, fderiv ℝ f z v = v*c) ∧ exercise_9_17_jacobian f z = ‖c‖^2"
+  },
+  {
+    "id": "support.ch09.helper_half_exp",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_half_exp",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.HalfLogSquare",
+    "purpose": "Half Log Square. Formal statement: theorem helper_half_exp {w : ℂ} (h : w ≠ 0) : exp (log w / 2)^2 = w"
   }
 ]

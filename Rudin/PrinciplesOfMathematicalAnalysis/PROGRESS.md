@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 9 through PDF 253.
-Verified through Chapter 9 Exercise 16. Eighteen disputed originals
+Verified through Chapter 9 Exercise 20. Eighteen disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 253 (PDF 1–253) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,917 |
+| Verified source declarations | 1,943 |
 | Inventoried disputed source statements | 18 |
-| Total inventoried unverified source entries | 33 (18 disputed, 15 pending) |
-| Direct aliases checked | 2,485 |
-| Verified supporting declarations counted separately | 568 |
-| Chapter 9 verified source / supporting declarations | 197 / 24 |
+| Total inventoried unverified source entries | 29 (18 disputed, 11 pending) |
+| Direct aliases checked | 2,513 |
+| Verified supporting declarations counted separately | 570 |
+| Chapter 9 verified source / supporting declarations | 223 / 26 |
 | Chapter 8 verified source / supporting declarations | 202 / 98 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
@@ -39,7 +39,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,917 verified entries include definitions, examples, identities, claims,
+1,943 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -491,10 +491,12 @@ Exercise 12 uses real triples for points and pairs of angles for the compact par
 
 In Exercise 14 the quotient is homogeneous. Its restriction to every differentiable curve is differentiable and preserves continuous differentiability, even at zero velocity. Exercise 15 separates line minima from planar minima via a smooth factor along each line and an explicit parabola. Exercise 16 uses negative derivatives arbitrarily near zero and the intermediate value theorem to refute local injectivity.
 
+Exercises 17 and 18 identify the real plane with the complex numbers. Restriction of scalars yields the two real columns of each differential and hence the Jacobian. The square map has a local inverse centered at every nonzero input, including the specified imaginary point. Exercise 19 isolates the affine branches u = 0 and u = 3. Exercise 20 expresses the graphical interpretation as the image of the zero curve under (x,y) ↦ (f(x,y),y).
+
 ## Validation
 
 Both build cascades and all 17 checker regression tests passed through Chapter 9 Exercise 13.
-The shared compiler audit checked 2,485 declarations and 4,970 constants
+The shared compiler audit checked 2,513 declarations and 5,026 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -504,5 +506,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 9 Exercise 17, PDF 250 / printed 241.
+The next source position is Chapter 9 Exercise 21, PDF 250–251 / printed 241–242.
 The PDF and OCR remain outside Git.

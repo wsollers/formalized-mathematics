@@ -47026,11 +47026,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Determine range, Jacobian, local inverse and derivatives, failure of injectivity and images of coordinate lines for the exponential polar map.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_17",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PolarMap",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Polar.lean",
+    "formal_statement": "theorem exercise_9_17 (z : ℂ) : (exp z).re = Real.exp z.re * Real.cos z.im ∧ (exp z).im = Real.exp z.re * Real.sin z.im ∧ range exp = {0}ᶜ"
   },
   {
     "id": "P250L048.exercise_9_18",
@@ -47047,11 +47048,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Analogous analysis of the complex square map.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ComplexSquareMap",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "theorem exercise_9_18 (z : ℂ) : (z^2).re = z.re^2-z.im^2 ∧ (z^2).im = 2*z.re*z.im"
   },
   {
     "id": "P250L051.exercise_9_19",
@@ -47068,11 +47070,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Determine which variables serve as local parameters for the three equation system.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P250L051.exercise_9_19_system"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_19",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ImplicitSystem",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ImplicitExercises.lean",
+    "formal_statement": "theorem exercise_9_19 (x y z u : ℝ) : S x y z u ↔ (u = 0 ∨ u = 3) ∧ x = -(z+u^2+u)/4 ∧ y = (7*z+3*u-u^2)/4"
   },
   {
     "id": "P250L059.exercise_9_20",
@@ -47089,11 +47094,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Graph interpretation of the scalar implicit theorem and its proof.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P233L044.theorem_9_28"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_20",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ImplicitGraph",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ImplicitExercises.lean",
+    "formal_statement": "theorem exercise_9_20 {s : Set (ℝ × ℝ)} {a b : ℝ} {f : ℝ × ℝ → ℝ} (hs : IsOpen s) (ha : (a,b) ∈ s) (C : ContDiffOn ℝ 1 f s) (z : f (a,b) = 0) (A : ℝ ≃L[ℝ] ℝ) (B : ℝ →L[ℝ] ℝ) (D : HasFDerivAt f ((A : ℝ →L[ℝ] ℝ).coprod B) (a,b)) : ∃ (U : Set (ℝ × ℝ)) (W : Set ℝ) (g : ℝ → ℝ), IsOpen U ∧ (a,b) ∈ U ∧ U ⊆ s ∧ IsOpen W ∧ b ∈ W ∧ ContDiffOn ℝ 1 g W ∧ g b = a ∧ {p ∈ U | p.2 ∈ W ∧ f p = 0} = (fun y => (g y,y)) '' W ∧ (fun p => (f p,p.2)) '' ((fun y => (g y,y)) '' W) = (fun y => (0,y)) '' W ∧ HasDerivAt g (-(A.symm (B 1))) b"
   },
   {
     "id": "P250L062.exercise_9_21",
@@ -48319,5 +48327,528 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OscillatoryBound",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Oscillating.lean",
     "formal_statement": "theorem exercise_9_16_bound {t : ℝ} (ht : |t| < 1) : DifferentiableAt ℝ F t ∧ |deriv F t| ≤ 7"
+  },
+  {
+    "id": "P250L032.exercise_9_17_jacobian",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 32,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 9 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine range, Jacobian, local inverse and derivatives, failure of injectivity and images of coordinate lines for the exponential polar map.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_17_jacobian",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PlaneJacobian",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Polar.lean",
+    "formal_statement": "def exercise_9_17_jacobian (f : ℂ → ℂ) (z : ℂ)"
+  },
+  {
+    "id": "P250L032.exercise_9_17_regular",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 32,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 9 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine range, Jacobian, local inverse and derivatives, failure of injectivity and images of coordinate lines for the exponential polar map.",
+    "status": "verified",
+    "dependencies": [
+      "P250L032.exercise_9_17_jacobian",
+      "support.ch09.helper_complex_jacobian"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_17_regular",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ExponentialJacobian",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Polar.lean",
+    "formal_statement": "theorem exercise_9_17_regular (z : ℂ) : 0 < exercise_9_17_jacobian exp z"
+  },
+  {
+    "id": "P250L032.exercise_9_17_local",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 32,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 9 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine range, Jacobian, local inverse and derivatives, failure of injectivity and images of coordinate lines for the exponential polar map.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_17_local",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LocalPolarInjection",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Polar.lean",
+    "formal_statement": "theorem exercise_9_17_local (z : ℂ) : ∃ U ∈ 𝓝 z, InjOn exp U"
+  },
+  {
+    "id": "P250L032.exercise_9_17_period",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 32,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 9 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine range, Jacobian, local inverse and derivatives, failure of injectivity and images of coordinate lines for the exponential polar map.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_17_period",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PolarPeriod",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Polar.lean",
+    "formal_statement": "theorem exercise_9_17_period : ¬ Function.Injective exp"
+  },
+  {
+    "id": "P250L032.exercise_9_17_inverse",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 32,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 9 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine range, Jacobian, local inverse and derivatives, failure of injectivity and images of coordinate lines for the exponential polar map.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch09.helper_complex_jacobian"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_17_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LogarithmicInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Polar.lean",
+    "formal_statement": "theorem exercise_9_17_inverse (z : ℂ) (hz : z.im ∈ Ioo (-π) π) : log (exp z) = z ∧ (∀ᶠ y in 𝓝 (exp z), exp (log y) = y) ∧ ContinuousAt log (exp z) ∧ (∀ v, fderiv ℝ exp z v = v * exp z) ∧ (∀ v, fderiv ℝ log (exp z) v = v * (exp z)⁻¹) ∧ (∀ v, fderiv ℝ log (exp z) (fderiv ℝ exp z v) = v)"
+  },
+  {
+    "id": "P250L032.exercise_9_17_point",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 32,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 9 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine range, Jacobian, local inverse and derivatives, failure of injectivity and images of coordinate lines for the exponential polar map.",
+    "status": "verified",
+    "dependencies": [
+      "P250L032.exercise_9_17_inverse"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_17_point",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PolarInverseAtSixtyDegrees",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Polar.lean",
+    "formal_statement": "theorem exercise_9_17_point : let a : ℂ := ⟨0,π/3⟩ let b := exp a b.re = 1/2 ∧ b.im = Real.sqrt 3/2 ∧ log b = a ∧ (∀ v, fderiv ℝ exp a v = v*b) ∧ (∀ v, fderiv ℝ log b v = v*b⁻¹) ∧ (∀ v, fderiv ℝ log b (fderiv ℝ exp a v) = v)"
+  },
+  {
+    "id": "P250L032.exercise_9_17_vertical",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 32,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 9 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine range, Jacobian, local inverse and derivatives, failure of injectivity and images of coordinate lines for the exponential polar map.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_17_vertical",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ExponentialCircles",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Polar.lean",
+    "formal_statement": "theorem exercise_9_17_vertical (x : ℝ) : exp '' {z | z.re = x} = {w | ‖w‖ = Real.exp x}"
+  },
+  {
+    "id": "P250L032.exercise_9_17_horizontal",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 32,
+      "line_end": 46
+    },
+    "original_identifier": "exercise 9 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine range, Jacobian, local inverse and derivatives, failure of injectivity and images of coordinate lines for the exponential polar map.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_17_horizontal",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ExponentialRays",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Polar.lean",
+    "formal_statement": "theorem exercise_9_17_horizontal (y : ℝ) : exp '' {z | z.im = y} = {w | ∃ r : ℝ, 0 < r ∧ w = r * exp (y*I)}"
+  },
+  {
+    "id": "P250L048.exercise_9_18_range",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analogous analysis of the complex square map.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch09.helper_half_exp"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18_range",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SquareSurjective",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "theorem exercise_9_18_range : Function.Surjective (fun z : ℂ => z^2)"
+  },
+  {
+    "id": "P250L048.exercise_9_18_derivative",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analogous analysis of the complex square map.",
+    "status": "verified",
+    "dependencies": [
+      "P250L032.exercise_9_17_jacobian",
+      "support.ch09.helper_complex_jacobian"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18_derivative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SquareJacobian",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "theorem exercise_9_18_derivative (z : ℂ) : (∀ v, fderiv ℝ (fun u : ℂ => u^2) z v = v*(2*z)) ∧ exercise_9_17_jacobian (fun u : ℂ => u^2) z = 4*‖z‖^2"
+  },
+  {
+    "id": "P250L048.exercise_9_18_origin",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analogous analysis of the complex square map.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18_origin",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.BranchPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "theorem exercise_9_18_origin (s : Set ℂ) (hs : s ∈ 𝓝 0) : ¬ InjOn (fun z : ℂ => z^2) s"
+  },
+  {
+    "id": "P250L048.exercise_9_18_inverse",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analogous analysis of the complex square map.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LocalSquareRoot",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "def exercise_9_18_inverse (a w : ℂ) := a * exp (log (w/a^2)/2)"
+  },
+  {
+    "id": "P250L048.exercise_9_18_right",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analogous analysis of the complex square map.",
+    "status": "verified",
+    "dependencies": [
+      "P250L048.exercise_9_18_inverse",
+      "support.ch09.helper_half_exp"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18_right",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SquareRightInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "theorem exercise_9_18_right {a w : ℂ} (ha : a ≠ 0) (hw : w ≠ 0) : exercise_9_18_inverse a w ^ 2 = w"
+  },
+  {
+    "id": "P250L048.exercise_9_18_branch",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analogous analysis of the complex square map.",
+    "status": "verified",
+    "dependencies": [
+      "P250L048.exercise_9_18_inverse",
+      "P250L048.exercise_9_18_right"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18_branch",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SquareRootDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "theorem exercise_9_18_branch {a : ℂ} (ha : a ≠ 0) : exercise_9_18_inverse a (a^2) = a ∧ HasDerivAt (exercise_9_18_inverse a) (2*a)⁻¹ (a^2)"
+  },
+  {
+    "id": "P250L048.exercise_9_18_left",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analogous analysis of the complex square map.",
+    "status": "verified",
+    "dependencies": [
+      "P250L048.exercise_9_18_inverse",
+      "P250L048.exercise_9_18_right",
+      "P250L048.exercise_9_18_branch"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18_left",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SquareLeftInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "theorem exercise_9_18_left {a : ℂ} (ha : a ≠ 0) : ∀ᶠ z in 𝓝 a, exercise_9_18_inverse a (z^2) = z"
+  },
+  {
+    "id": "P250L048.exercise_9_18_local",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analogous analysis of the complex square map.",
+    "status": "verified",
+    "dependencies": [
+      "P250L048.exercise_9_18_derivative",
+      "P250L048.exercise_9_18_inverse",
+      "P250L048.exercise_9_18_branch",
+      "P250L048.exercise_9_18_left",
+      "support.ch09.helper_complex_jacobian"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18_local",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RegularSquareInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "theorem exercise_9_18_local {a : ℂ} (ha : a ≠ 0) : (∃ U ∈ 𝓝 a, InjOn (fun z : ℂ => z^2) U) ∧ ContinuousAt (exercise_9_18_inverse a) (a^2) ∧ (∀ v, fderiv ℝ (exercise_9_18_inverse a) (a^2) (fderiv ℝ (fun z : ℂ => z^2) a v) = v)"
+  },
+  {
+    "id": "P250L048.exercise_9_18_point",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analogous analysis of the complex square map.",
+    "status": "verified",
+    "dependencies": [
+      "P250L048.exercise_9_18_inverse",
+      "P250L048.exercise_9_18_branch"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18_point",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SquareAtImaginaryPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "theorem exercise_9_18_point : let a : ℂ := ⟨0,π/3⟩ (a^2).re = -(π/3)^2 ∧ (a^2).im = 0 ∧ exercise_9_18_inverse a (a^2) = a ∧ HasDerivAt (exercise_9_18_inverse a) (2*a)⁻¹ (a^2)"
+  },
+  {
+    "id": "P250L048.exercise_9_18_lines",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "exercise 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analogous analysis of the complex square map.",
+    "status": "verified",
+    "dependencies": [
+      "P250L048.exercise_9_18"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_18_lines",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ParabolicLineImages",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
+    "formal_statement": "theorem exercise_9_18_lines (c : ℝ) : (fun z : ℂ => z^2) '' {z | z.re = c} = range (fun t : ℝ => (⟨c^2-t^2,2*c*t⟩ : ℂ)) ∧ (fun z : ℂ => z^2) '' {z | z.im = c} = range (fun t : ℝ => (⟨t^2-c^2,2*t*c⟩ : ℂ))"
+  },
+  {
+    "id": "P250L051.exercise_9_19_system",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 51,
+      "line_end": 58
+    },
+    "original_identifier": "exercise 9 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine which variables serve as local parameters for the three equation system.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_19_system",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ThreeEquationSystem",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ImplicitExercises.lean",
+    "formal_statement": "def exercise_9_19_system (x y z u : ℝ)"
+  },
+  {
+    "id": "P250L051.exercise_9_19_parameters",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 51,
+      "line_end": 58
+    },
+    "original_identifier": "exercise 9 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine which variables serve as local parameters for the three equation system.",
+    "status": "verified",
+    "dependencies": [
+      "P250L051.exercise_9_19"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_19_parameters",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AffineParameters",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ImplicitExercises.lean",
+    "formal_statement": "theorem exercise_9_19_parameters (x y z u : ℝ) (h : u = 0 ∨ u = 3) : (S x y z u ↔ z = -4*x-u^2-u ∧ y = (7*z+3*u-u^2)/4) ∧ (S x y z u ↔ z = (4*y-3*u+u^2)/7 ∧ x = -(z+u^2+u)/4)"
+  },
+  {
+    "id": "P250L051.exercise_9_19_isolated",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 51,
+      "line_end": 58
+    },
+    "original_identifier": "exercise 9 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine which variables serve as local parameters for the three equation system.",
+    "status": "verified",
+    "dependencies": [
+      "P250L051.exercise_9_19"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_19_isolated",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SeparatedBranches",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ImplicitExercises.lean",
+    "formal_statement": "theorem exercise_9_19_isolated {x y z u : ℝ} (h : S x y z u) : ∀ v : ℝ, |v-u| < 1 → ∀ X Y Z, S X Y Z v → v = u"
+  },
+  {
+    "id": "P250L051.exercise_9_19_no_parameter",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 51,
+      "line_end": 58
+    },
+    "original_identifier": "exercise 9 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine which variables serve as local parameters for the three equation system.",
+    "status": "verified",
+    "dependencies": [
+      "P250L051.exercise_9_19_isolated"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_19_no_parameter",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FourthParameterImpossible",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ImplicitExercises.lean",
+    "formal_statement": "theorem exercise_9_19_no_parameter {x y z u : ℝ} (h : S x y z u) : ¬ ∀ᶠ v in 𝓝 u, ∃ X Y Z, S X Y Z v"
   }
 ]

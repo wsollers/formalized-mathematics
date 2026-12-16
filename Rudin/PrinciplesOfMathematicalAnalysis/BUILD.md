@@ -157,3 +157,5 @@ Exercises01, Exercise06, Exercise07 and Exercises08 cover Chapter 9 Exercises 1�
 Torus and TorusCritical cover Exercise 12. UnitCurve covers Exercise 13.
 
 Cubic, CubicCurve, LineMinimum and Oscillating cover Exercises 14–16.
+
+Polar, Square and ImplicitExercises cover Chapter 9 Exercises 17–20.
