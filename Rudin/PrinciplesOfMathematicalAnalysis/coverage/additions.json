@@ -66118,11 +66118,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Integrate a nonnegative measurable simple function by summing positive values times level measures.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleIntegral",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "formal_statement": "def definition_11_21 (μ : Measure X) (s : SimpleFunc X ℝ≥0)"
   },
   {
     "id": "P323L027.definition_11_21_sup",
@@ -66139,11 +66140,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Take the supremum over dominated nonnegative measurable simple functions allowing infinity.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L023.definition_11_21"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21_sup",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonnegativeIntegral",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "formal_statement": "def definition_11_21_sup (μ : Measure X) (f : X → ℝ≥0∞)"
   },
   {
     "id": "P323L035.definition_11_21_agree",
@@ -66160,11 +66164,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The two integral prescriptions agree for simple functions.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L023.definition_11_21",
+      "P323L027.definition_11_21_sup",
+      "P323L023.definition_11_21_bridge"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21_agree",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleAgreement",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "formal_statement": "theorem definition_11_21_agree (μ : Measure X) (s : SimpleFunc X ℝ≥0) : definition_11_21_sup μ (fun x => s x) = definition_11_21 μ s"
   },
   {
     "id": "P323L040.definition_11_22",
@@ -66182,11 +66191,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Subtract integrals of negative parts from positive parts when at least one is finite. Integrability requires both finite.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_22",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedIntegral",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "formal_statement": "def definition_11_22 (μ : Measure X) (f : X → EReal) : EReal"
   },
   {
     "id": "P324L019.remarks_11_23_a",
@@ -66203,11 +66213,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Bounded measurable functions on finite measure domains are integrable.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22_integrable",
+      "support.ch11.helper_bounded"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_a",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedIntegrable",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+    "formal_statement": "theorem remarks_11_23_a [IsFiniteMeasure μ] (m : Measurable f) {a b : ℝ} (h : ∀ᵐ x ∂μ, (a:EReal) ≤ f x ∧ f x ≤ (b:EReal)) : L μ f"
   },
   {
     "id": "P324L022.remarks_11_23_b",
@@ -66224,11 +66238,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Constant bounds give bounds scaled by finite measure.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22",
+      "support.ch11.helper_bounded"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_b",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralBounds",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+    "formal_statement": "theorem remarks_11_23_b [IsFiniteMeasure μ] (m : Measurable f) {a b : ℝ} (h : ∀ᵐ x ∂μ, (a:EReal) ≤ f x ∧ f x ≤ (b:EReal)) : (a:EReal) * ↑(μ.real univ) ≤ J μ f ∧ J μ f ≤ (b:EReal) * ↑(μ.real univ)"
   },
   {
     "id": "P324L024.remarks_11_23_c",
@@ -66245,11 +66263,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Compare integrals of ordered integrable functions.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22",
+      "P323L040.definition_11_22_integrable",
+      "P323L040.definition_11_22_bridge",
+      "support.ch11.helper_signed_real"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_c",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralMonotone",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+    "formal_statement": "theorem remarks_11_23_c (a : L μ f) (b : L μ g) (h : f ≤ᵐ[μ] g) : J μ f ≤ J μ g"
   },
   {
     "id": "P324L027.remarks_11_23_d",
@@ -66266,11 +66290,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Multiplying the integrand by a real constant scales the integral.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22",
+      "P323L040.definition_11_22_integrable",
+      "P323L040.definition_11_22_bridge",
+      "support.ch11.helper_signed_real"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_d",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralScalar",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+    "formal_statement": "theorem remarks_11_23_d (a : L μ f) (c : ℝ) : L μ (fun x => (c:EReal) * f x) ∧ J μ (fun x => (c:EReal) * f x) = (c:EReal) * J μ f"
   },
   {
     "id": "P324L030.remarks_11_23_e",
@@ -66287,11 +66317,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The integral on a null set vanishes.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_e",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralNull",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+    "formal_statement": "theorem remarks_11_23_e (S : Set X) (z : μ S = 0) (f : X → EReal) : J (μ.restrict S) f = 0"
   },
   {
     "id": "P324L033.remarks_11_23_f",
@@ -66308,11 +66341,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Integrability passes to measurable subsets.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22_integrable",
+      "P323L040.definition_11_22_bridge"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_f",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegrableSubset",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+    "formal_statement": "theorem remarks_11_23_f {A E : Set X} (h : L (μ.restrict E) f) (a : A ⊆ E) : L (μ.restrict A) f"
   },
   {
     "id": "P324L035.theorem_11_24_a",
@@ -66330,11 +66367,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The integral of a nonnegative measurable function is a countably additive set function.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P319L005.definition_11_12",
+      "support.ch11.helper_rudin_measure"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_a",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonnegativeSetIntegral",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem theorem_11_24_a (μ : Measure X) (u : X → ℝ≥0∞) : definition_11_12 {A : Set X | MeasurableSet A} (fun A => ∫⁻ x in A, u x ∂μ)"
   },
   {
     "id": "P325L010.theorem_11_24_b",
@@ -66351,11 +66392,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Integrable functions also give countably additive indefinite integrals.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P310L021.definition_11_2_countable",
+      "P323L040.definition_11_22",
+      "P323L040.definition_11_22_integrable",
+      "P323L040.definition_11_22_bridge",
+      "support.ch11.helper_signed_real"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_b",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedSetIntegral",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem theorem_11_24_b (h : L μ f) : definition_11_2_countable {A : Set X | MeasurableSet A} (fun A => J (μ.restrict A) f)"
   },
   {
     "id": "P325L019.theorem_11_24_bounds",
@@ -66373,11 +66421,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Simple lower approximations give both countable upper and finite lower estimates for disjoint unions.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_bounds",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralUnionBounds",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem theorem_11_24_bounds (μ : Measure X) (u : X → ℝ≥0∞) {s : ℕ → Set X} (m : ∀ n, MeasurableSet (s n)) (d : Pairwise (Disjoint on s)) (n : ℕ) : (∫⁻ x in ⋃ j, s j, u x ∂μ) ≤ ∑' j, ∫⁻ x in s j, u x ∂μ ∧ (∑ j ∈ Finset.range n, ∫⁻ x in s j, u x ∂μ) ≤ ∫⁻ x in ⋃ j, s j, u x ∂μ"
   },
   {
     "id": "P326L010.theorem_11_24_null",
@@ -66394,11 +66443,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Removing a null difference preserves the integral.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_null",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralRemoveNull",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem theorem_11_24_null {A B : Set X} (a : B ⊆ A) (z : μ (A \\ B) = 0) : J (μ.restrict A) f = J (μ.restrict B) f"
   },
   {
     "id": "P326L016.remarks_11_25",
@@ -66415,11 +66467,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Equality outside a null subset is an equivalence relation.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EqualAlmostEverywhere",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem remarks_11_25 (μ : Measure X) (E : Set X) (m : MeasurableSet E) : Equivalence (fun f g : X → EReal => μ ({x | f x ≠ g x} ∩ E) = 0)"
   },
   {
     "id": "P326L027.remarks_11_25_integrals",
@@ -66436,11 +66489,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Equivalent functions have equal integrals on each measurable subset whenever defined.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25_integrals",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EqualIntegrals",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem remarks_11_25_integrals {E A : Set X} (a : A ⊆ E) (h : f =ᵐ[μ.restrict E] g) : J (μ.restrict A) f = J (μ.restrict A) g"
   },
   {
     "id": "P326L033.remarks_11_25_ae",
@@ -66457,11 +66513,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "A property holds almost everywhere if its exceptional set is null for the specified measure.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25_ae",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AlmostEverywhere",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem remarks_11_25_ae (P : X → Prop) : (∀ᵐ x ∂μ, P x) ↔ μ {x | ¬ P x} = 0 := ae_iff"
   },
   {
     "id": "P326L039.remarks_11_25_finite",
@@ -66478,11 +66535,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Integrable functions are finite almost everywhere.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22_integrable",
+      "support.ch11.helper_integrable_finite"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25_finite",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteAlmostEverywhere",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem remarks_11_25_finite (h : L μ f) : ∀ᵐ x ∂μ, ∃ y : ℝ, f x = y"
   },
   {
     "id": "P326L043.theorem_11_26",
@@ -66499,11 +66560,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Absolute value preserves integrability and bounds the absolute integral.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P320L028.theorem_11_16",
+      "P323L040.definition_11_22",
+      "P323L040.definition_11_22_integrable",
+      "P323L040.definition_11_22_bridge",
+      "support.ch11.helper_signed_real"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_26",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AbsoluteIntegral",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem theorem_11_26 (h : L μ f) : L μ (fun x => max (f x) (-f x)) ∧ max (J μ f) (-J μ f) ≤ J μ (fun x => max (f x) (-f x))"
   },
   {
     "id": "P317L046.remarks_11_11_volume",
@@ -66689,5 +66757,603 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedDyadics",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
     "formal_statement": "def theorem_11_20_sequence (f : X → ℝ) (n : ℕ) (x : X)"
+  },
+  {
+    "id": "P327L019.theorem_11_27",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 327,
+      "printed_page": "318",
+      "line_start": 19,
+      "line_end": 22
+    },
+    "original_identifier": "theorem 11 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A measurable function dominated in absolute value by an integrable function is integrable.",
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22_integrable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_27",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DominatedIntegrable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+    "formal_statement": "theorem theorem_11_27 (m : Measurable f) (i : L μ g) (h : ∀ᵐ x ∂μ, max (f x) (-f x) ≤ g x) : L μ f"
+  },
+  {
+    "id": "P327L024.theorem_11_28",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 327,
+      "printed_page": "318",
+      "line_start": 24,
+      "line_end": 33,
+      "pdf_page_end": 328
+    },
+    "original_identifier": "theorem 11 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nonnegative increasing measurable sequences have convergent integrals with the integral of their limit as limit.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_28",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IncreasingConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+    "formal_statement": "theorem theorem_11_28 (μ : Measure X) (m : ∀ n, Measurable (u n)) (h : Monotone u) : Tendsto (fun n => ∫⁻ x, u n x ∂μ) atTop (𝓝 (∫⁻ x, ⨆ n, u n x ∂μ))"
+  },
+  {
+    "id": "P328L011.theorem_11_28_lower",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 328,
+      "printed_page": "319",
+      "line_start": 11,
+      "line_end": 31
+    },
+    "original_identifier": "theorem 11 28 lower",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Scaled simple minorants are passed on increasing sets exhausting the domain, giving lower bounds on the limiting integral.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_28_lower",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleLowerLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+    "formal_statement": "theorem theorem_11_28_lower (μ : Measure X) (m : ∀ n, Measurable (u n)) (h : Monotone u) {s : X → ℝ≥0∞} (b : ∀ x, s x ≠ ∞) (l : ∀ x, s x ≤ ⨆ n, u n x) {c : ℝ≥0∞} (p : c < 1) : (Monotone fun n => {x | c*s x ≤ u n x}) ∧ (⋃ n, {x | c*s x ≤ u n x}) = univ ∧ (∫⁻ x, s x ∂μ) ≤ ⨆ n, ∫⁻ x, u n x ∂μ"
+  },
+  {
+    "id": "P328L035.theorem_11_29",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 328,
+      "printed_page": "319",
+      "line_start": 35,
+      "line_end": 24,
+      "pdf_page_end": 329
+    },
+    "original_identifier": "theorem 11 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrability and integrals are additive.",
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22",
+      "P323L040.definition_11_22_integrable",
+      "P323L040.definition_11_22_bridge",
+      "support.ch11.helper_signed_real"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_29",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AddIntegrals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+    "formal_statement": "theorem theorem_11_29 (a : L μ f) (b : L μ g) : L μ (f + g) ∧ J μ (f + g) = J μ f + J μ g"
+  },
+  {
+    "id": "P329L028.theorem_11_30",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 329,
+      "printed_page": "320",
+      "line_start": 28,
+      "line_end": 38
+    },
+    "original_identifier": "theorem 11 30",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrate a nonnegative measurable series term by term.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_30",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegrateSeries",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+    "formal_statement": "theorem theorem_11_30 (μ : Measure X) (m : ∀ n, Measurable (u n)) : (∫⁻ x, ∑' n, u n x ∂μ) = ∑' n, ∫⁻ x, u n x ∂μ"
+  },
+  {
+    "id": "P329L040.theorem_11_31",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 329,
+      "printed_page": "320",
+      "line_start": 40,
+      "line_end": 17,
+      "pdf_page_end": 330
+    },
+    "original_identifier": "theorem 11 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integral of a nonnegative lower limit is bounded by the lower limit of the integrals.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_31",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FatouInequality",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+    "formal_statement": "theorem theorem_11_31 (μ : Measure X) (m : ∀ n, Measurable (u n)) : (∫⁻ x, liminf (fun n => u n x) atTop ∂μ) ≤ liminf (fun n => ∫⁻ x, u n x ∂μ) atTop := lintegral_liminf_le m"
+  },
+  {
+    "id": "P330L003.theorem_11_31_strict",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 330,
+      "printed_page": "321",
+      "line_start": 3,
+      "line_end": 3
+    },
+    "original_identifier": "theorem 11 31 strict",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Strict inequality is possible in Fatou's theorem.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_31_strict",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.StrictFatou",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+    "formal_statement": "theorem theorem_11_31_strict : ∃ v : ℕ → ℕ → ℝ≥0∞, (∀ n, Measurable (v n)) ∧ (∫⁻ x, liminf (fun n => v n x) atTop ∂Measure.count) < liminf (fun n => ∫⁻ x, v n x ∂Measure.count) atTop"
+  },
+  {
+    "id": "P330L004.theorem_11_31_tails",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 330,
+      "printed_page": "321",
+      "line_start": 4,
+      "line_end": 17
+    },
+    "original_identifier": "theorem 11 31 tails",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Measurable infima over tails increase to the lower limit from below the corresponding terms.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_31_tails",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FatouTails",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+    "formal_statement": "theorem theorem_11_31_tails (m : ∀ n, Measurable (u n)) : let v := fun n x => ⨅ j ≥ n, u j x (∀ n, Measurable (v n)) ∧ Monotone v ∧ (∀ n, v n ≤ u n) ∧ ∀ x, Tendsto (fun n => v n x) atTop (𝓝 (liminf (fun j => u j x) atTop))"
+  },
+  {
+    "id": "P330L019.theorem_11_32",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 330,
+      "printed_page": "321",
+      "line_start": 19,
+      "line_end": 23,
+      "pdf_page_end": 331
+    },
+    "original_identifier": "theorem 11 32",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "An integrable bound permits interchange of limits and integrals, also under almost everywhere convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22",
+      "P327L019.theorem_11_27",
+      "P323L040.definition_11_22_integrable",
+      "P323L040.definition_11_22_bridge",
+      "support.ch11.helper_signed_real"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_32",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DominatedConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Domination.lean",
+    "formal_statement": "theorem theorem_11_32 {v : ℕ → X → EReal} (m : ∀ n, Measurable (v n)) (i : L μ g) (d : ∀ n, ∀ᵐ x ∂μ, max (v n x) (-v n x) ≤ g x) (l : ∀ᵐ x ∂μ, Tendsto (fun n => v n x) atTop (𝓝 (f x))) : (∀ n, L μ (v n)) ∧ (Measurable f → L μ f) ∧ Tendsto (fun n => J μ (v n)) atTop (𝓝 (J μ f))"
+  },
+  {
+    "id": "P331L025.theorem_11_32_bounded",
+    "kind": "corollary",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 331,
+      "printed_page": "322",
+      "line_start": 25,
+      "line_end": 29
+    },
+    "original_identifier": "theorem 11 32 bounded",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "On a finite measure space uniform boundedness suffices.",
+    "status": "verified",
+    "dependencies": [
+      "P321L010.theorem_11_17_limit",
+      "P323L040.definition_11_22",
+      "P330L019.theorem_11_32",
+      "P323L040.definition_11_22_integrable",
+      "P323L040.definition_11_22_bridge"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_32_bounded",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Domination.lean",
+    "formal_statement": "theorem theorem_11_32_bounded [IsFiniteMeasure μ] {v : ℕ → X → EReal} (m : ∀ n, Measurable (v n)) {M : ℝ} (d : ∀ n x, max (v n x) (-v n x) ≤ (M:EReal)) (l : ∀ x, Tendsto (fun n => v n x) atTop (𝓝 (f x))) : L μ f ∧ Tendsto (fun n => J μ (v n)) atTop (𝓝 (J μ f))"
+  },
+  {
+    "id": "P331L041.theorem_11_33_limit",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 331,
+      "printed_page": "322",
+      "line_start": 41,
+      "line_end": 44
+    },
+    "original_identifier": "theorem 11 33 limit",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A pointwise limit of continuous functions can fail to be Riemann integrable.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_limit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ContinuousLimitFailure",
+    "lean_file": null
+  },
+  {
+    "id": "P331L046.theorem_11_33_notation",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 331,
+      "printed_page": "322",
+      "line_start": 46,
+      "line_end": 6,
+      "pdf_page_end": 332
+    },
+    "original_identifier": "theorem 11 33 notation",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Use the ordinary integral sign for the Lebesgue integral over a closed real interval.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_notation",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.LebesgueIntervalNotation",
+    "lean_file": null
+  },
+  {
+    "id": "P332L008.theorem_11_33_a",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 332,
+      "printed_page": "323",
+      "line_start": 8,
+      "line_end": 11
+    },
+    "original_identifier": "theorem 11 33 a",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every Riemann integrable function is Lebesgue integrable with the same integral.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RiemannAgreement",
+    "lean_file": null
+  },
+  {
+    "id": "P332L013.theorem_11_33_b",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 332,
+      "printed_page": "323",
+      "line_start": 13,
+      "line_end": 14
+    },
+    "original_identifier": "theorem 11 33 b",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A bounded function on a closed interval is Riemann integrable exactly when continuous almost everywhere.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RiemannCriterion",
+    "lean_file": null
+  },
+  {
+    "id": "P332L016.theorem_11_33_partitions",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 332,
+      "printed_page": "323",
+      "line_start": 16,
+      "line_end": 28
+    },
+    "original_identifier": "theorem 11 33 partitions",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Refining partitions with vanishing mesh approximate both Darboux integrals.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_partitions",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ApproachingPartitions",
+    "lean_file": null
+  },
+  {
+    "id": "P332L030.theorem_11_33_steps",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 332,
+      "printed_page": "323",
+      "line_start": 30,
+      "line_end": 41
+    },
+    "original_identifier": "theorem 11 33 steps",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Lower and upper step integrals are Darboux sums, squeezing the function monotonically under refinement.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_steps",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DarbouxSteps",
+    "lean_file": null
+  },
+  {
+    "id": "P332L042.theorem_11_33_limits",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 332,
+      "printed_page": "323",
+      "line_start": 42,
+      "line_end": 15,
+      "pdf_page_end": 333
+    },
+    "original_identifier": "theorem 11 33 limits",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded measurable limiting envelopes bracket the integrand and integrate to lower and upper integrals.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_limits",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DarbouxLimits",
+    "lean_file": null
+  },
+  {
+    "id": "P333L018.theorem_11_33_equality",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 333,
+      "printed_page": "324",
+      "line_start": 18,
+      "line_end": 38
+    },
+    "original_identifier": "theorem 11 33 equality",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Envelope equality almost everywhere characterizes equality of integrals. Away from partition points equality is equivalent to continuity.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_equality",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DarbouxEquality",
+    "lean_file": null
+  },
+  {
+    "id": "P333L040.theorem_11_33_derivative",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 333,
+      "printed_page": "324",
+      "line_start": 40,
+      "line_end": 48
+    },
+    "original_identifier": "theorem 11 33 derivative",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The indefinite integral of an integrable function has that function as derivative almost everywhere.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_derivative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.PrimitiveDerivative",
+    "lean_file": null
+  },
+  {
+    "id": "P333L049.theorem_11_33_primitive",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 333,
+      "printed_page": "324",
+      "line_start": 49,
+      "line_end": 57
+    },
+    "original_identifier": "theorem 11 33 primitive",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "An everywhere differentiable function with integrable derivative is recovered up to a constant by integration.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_primitive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegrableDerivative",
+    "lean_file": null
+  },
+  {
+    "id": "P323L023.definition_11_21_bridge",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 323,
+      "printed_page": "314",
+      "line_start": 23,
+      "line_end": 26
+    },
+    "original_identifier": "definition 11 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrate a nonnegative measurable simple function by summing positive values times level measures.",
+    "status": "verified",
+    "dependencies": [
+      "P323L027.definition_11_21_sup"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21_bridge",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonnegativeIntegralBridge",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "formal_statement": "theorem definition_11_21_bridge (μ : Measure X) (f : X → ℝ≥0∞) : definition_11_21_sup μ f = ∫⁻ x, f x ∂μ := (lintegral_eq_nnreal f μ).symm"
+  },
+  {
+    "id": "P323L040.definition_11_22_defined",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 323,
+      "printed_page": "314",
+      "line_start": 40,
+      "line_end": 14,
+      "pdf_page_end": 324
+    },
+    "original_identifier": "definition 11 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Subtract integrals of negative parts from positive parts when at least one is finite. Integrability requires both finite.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_22_defined",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralExists",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "formal_statement": "def definition_11_22_defined (μ : Measure X) (f : X → EReal)"
+  },
+  {
+    "id": "P323L040.definition_11_22_integrable",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 323,
+      "printed_page": "314",
+      "line_start": 40,
+      "line_end": 14,
+      "pdf_page_end": 324
+    },
+    "original_identifier": "definition 11 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Subtract integrals of negative parts from positive parts when at least one is finite. Integrability requires both finite.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_22_integrable",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RudinIntegrable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "formal_statement": "def definition_11_22_integrable (μ : Measure X) (f : X → EReal)"
+  },
+  {
+    "id": "P323L040.definition_11_22_bridge",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 323,
+      "printed_page": "314",
+      "line_start": 40,
+      "line_end": 14,
+      "pdf_page_end": 324
+    },
+    "original_identifier": "definition 11 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Subtract integrals of negative parts from positive parts when at least one is finite. Integrability requires both finite.",
+    "status": "verified",
+    "dependencies": [
+      "P323L040.definition_11_22_integrable",
+      "support.ch11.helper_integrable_finite",
+      "support.ch11.helper_real_parts"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_22_bridge",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegrabilityBridge",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "formal_statement": "theorem definition_11_22_bridge : L μ f ↔ Measurable f ∧ ∃ u : X → ℝ, Integrable u μ ∧ f =ᵐ[μ] fun x => (u x:EReal)"
+  },
+  {
+    "id": "P325L019.theorem_11_24_characteristic",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 325,
+      "printed_page": "316",
+      "line_start": 19,
+      "line_end": 22,
+      "pdf_page_end": 326
+    },
+    "original_identifier": "theorem 11 24 bounds",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integral Characteristic.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_characteristic",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralCharacteristic",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem theorem_11_24_characteristic {E : Set X} (m : MeasurableSet E) (A : Set X) : (∫⁻ x in A, E.indicator (fun _ => (1:ℝ≥0∞)) x ∂μ) = μ (A ∩ E)"
+  },
+  {
+    "id": "P325L037.theorem_11_24_approx",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 325,
+      "printed_page": "316",
+      "line_start": 37,
+      "line_end": 45,
+      "pdf_page_end": 326
+    },
+    "original_identifier": "theorem 11 24 bounds",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Simultaneous Approximation.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_approx",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimultaneousApproximation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+    "formal_statement": "theorem theorem_11_24_approx (μ : Measure X) (f : X → ℝ≥0∞) (A B : Set X) (a : (∫⁻ x in A, f x ∂μ) ≠ ∞) (b : (∫⁻ x in B, f x ∂μ) ≠ ∞) {ε : ℝ≥0∞} (p : 0 < ε) : ∃ s : SimpleFunc X ℝ≥0, (∀ x, ↑(s x) ≤ f x) ∧ (∫⁻ x in A, f x ∂μ) ≤ (∫⁻ x in A, ↑(s x) ∂μ) + ε ∧ (∫⁻ x in B, f x ∂μ) ≤ (∫⁻ x in B, ↑(s x) ∂μ) + ε"
   }
 ]

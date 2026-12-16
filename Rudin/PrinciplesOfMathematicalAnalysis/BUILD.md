@@ -233,3 +233,5 @@ Outer, MeasureDistance, SetLimits, Splitting, Approximation and Extension prove 
 OpenBoxes, OuterRegular, Borel and MeasureSpaces cover the volume identification, Remarks 11.11 and measure spaces through Example 11.14.
 
 Thresholds, Vitali and Simple cover 11.15–11.20 and the unnumbered composition counterexample.
+
+Lebesgue, Bounds, Indefinite, Convergence and Domination cover 11.21–11.32 including the bounded convergence corollary.

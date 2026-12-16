@@ -2374,49 +2374,49 @@
       "printed_page": "318",
       "source_text_sha256": "250e09226d8398f69625d6e731d75cc9fd3277ec8e468cc253b44b41e9cb73b3",
       "line_count": 39,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 328,
       "printed_page": "319",
       "source_text_sha256": "c08ac7d109c733fbc986e5bc98e8aa1e8efcaacd579b7d07278be2f859354617",
       "line_count": 50,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 329,
       "printed_page": "320",
       "source_text_sha256": "7872f7805a26fc179e30c0df75735208fc827e9453a250c6cded945f10b392c2",
       "line_count": 47,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 330,
       "printed_page": "321",
       "source_text_sha256": "c9c690736fa7b9adeb0ab5a2921cf10e522300f8dd279e1da7dc7a7cf008a7ce",
       "line_count": 43,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 331,
       "printed_page": "322",
       "source_text_sha256": "bf59561af1e3d3446e8ce04c3939e2965635acb66507ebd90a447a294ed1db9b",
       "line_count": 54,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 332,
       "printed_page": "323",
       "source_text_sha256": "b9630d860f0dc3c91f5cd0399ffe8793bc757dd470d2407b5e1ab8056fe89f1b",
       "line_count": 49,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 333,
       "printed_page": "324",
       "source_text_sha256": "5fca1a0bdd45b5100001e03056067f39ec5e70e006730365a3accb111f19ee4c",
       "line_count": 58,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 334,
@@ -176240,11 +176240,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Integrate a nonnegative measurable simple function by summing positive values times level measures.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleIntegral",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "formal_statement": "def definition_11_21 (\u03bc : Measure X) (s : SimpleFunc X \u211d\u22650)"
+    },
+    {
+      "id": "P323L023.definition_11_21_bridge",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 323,
+        "printed_page": "314",
+        "line_start": 23,
+        "line_end": 26
+      },
+      "original_identifier": "definition 11 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate a nonnegative measurable simple function by summing positive values times level measures.",
+      "status": "verified",
+      "dependencies": [
+        "P323L027.definition_11_21_sup"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21_bridge",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonnegativeIntegralBridge",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "formal_statement": "theorem definition_11_21_bridge (\u03bc : Measure X) (f : X \u2192 \u211d\u22650\u221e) : definition_11_21_sup \u03bc f = \u222b\u207b x, f x \u2202\u03bc := (lintegral_eq_nnreal f \u03bc).symm"
     },
     {
       "id": "P323L027.definition_11_21_sup",
@@ -176261,11 +176286,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Take the supremum over dominated nonnegative measurable simple functions allowing infinity.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L023.definition_11_21"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21_sup",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonnegativeIntegral",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "formal_statement": "def definition_11_21_sup (\u03bc : Measure X) (f : X \u2192 \u211d\u22650\u221e)"
     },
     {
       "id": "P323L035.definition_11_21_agree",
@@ -176282,11 +176310,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The two integral prescriptions agree for simple functions.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L023.definition_11_21",
+        "P323L027.definition_11_21_sup",
+        "P323L023.definition_11_21_bridge"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21_agree",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleAgreement",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "formal_statement": "theorem definition_11_21_agree (\u03bc : Measure X) (s : SimpleFunc X \u211d\u22650) : definition_11_21_sup \u03bc (fun x => s x) = definition_11_21 \u03bc s"
     },
     {
       "id": "P323L040.definition_11_22",
@@ -176304,11 +176337,85 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Subtract integrals of negative parts from positive parts when at least one is finite. Integrability requires both finite.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_22",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedIntegral",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "formal_statement": "def definition_11_22 (\u03bc : Measure X) (f : X \u2192 EReal) : EReal"
+    },
+    {
+      "id": "P323L040.definition_11_22_bridge",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 323,
+        "printed_page": "314",
+        "line_start": 40,
+        "line_end": 14,
+        "pdf_page_end": 324
+      },
+      "original_identifier": "definition 11 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Subtract integrals of negative parts from positive parts when at least one is finite. Integrability requires both finite.",
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22_integrable",
+        "support.ch11.helper_integrable_finite",
+        "support.ch11.helper_real_parts"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_22_bridge",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegrabilityBridge",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "formal_statement": "theorem definition_11_22_bridge : L \u03bc f \u2194 Measurable f \u2227 \u2203 u : X \u2192 \u211d, Integrable u \u03bc \u2227 f =\u1d50[\u03bc] fun x => (u x:EReal)"
+    },
+    {
+      "id": "P323L040.definition_11_22_defined",
+      "kind": "definition",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 323,
+        "printed_page": "314",
+        "line_start": 40,
+        "line_end": 14,
+        "pdf_page_end": 324
+      },
+      "original_identifier": "definition 11 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Subtract integrals of negative parts from positive parts when at least one is finite. Integrability requires both finite.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_22_defined",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralExists",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "formal_statement": "def definition_11_22_defined (\u03bc : Measure X) (f : X \u2192 EReal)"
+    },
+    {
+      "id": "P323L040.definition_11_22_integrable",
+      "kind": "definition",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 323,
+        "printed_page": "314",
+        "line_start": 40,
+        "line_end": 14,
+        "pdf_page_end": 324
+      },
+      "original_identifier": "definition 11 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Subtract integrals of negative parts from positive parts when at least one is finite. Integrability requires both finite.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_22_integrable",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RudinIntegrable",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "formal_statement": "def definition_11_22_integrable (\u03bc : Measure X) (f : X \u2192 EReal)"
     },
     {
       "id": "P324L019.remarks_11_23_a",
@@ -176325,11 +176432,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Bounded measurable functions on finite measure domains are integrable.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22_integrable",
+        "support.ch11.helper_bounded"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_a",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedIntegrable",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+      "formal_statement": "theorem remarks_11_23_a [IsFiniteMeasure \u03bc] (m : Measurable f) {a b : \u211d} (h : \u2200\u1d50 x \u2202\u03bc, (a:EReal) \u2264 f x \u2227 f x \u2264 (b:EReal)) : L \u03bc f"
     },
     {
       "id": "P324L022.remarks_11_23_b",
@@ -176346,11 +176457,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Constant bounds give bounds scaled by finite measure.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22",
+        "support.ch11.helper_bounded"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_b",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralBounds",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+      "formal_statement": "theorem remarks_11_23_b [IsFiniteMeasure \u03bc] (m : Measurable f) {a b : \u211d} (h : \u2200\u1d50 x \u2202\u03bc, (a:EReal) \u2264 f x \u2227 f x \u2264 (b:EReal)) : (a:EReal) * \u2191(\u03bc.real univ) \u2264 J \u03bc f \u2227 J \u03bc f \u2264 (b:EReal) * \u2191(\u03bc.real univ)"
     },
     {
       "id": "P324L024.remarks_11_23_c",
@@ -176367,11 +176482,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Compare integrals of ordered integrable functions.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22",
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge",
+        "support.ch11.helper_signed_real"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_c",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralMonotone",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+      "formal_statement": "theorem remarks_11_23_c (a : L \u03bc f) (b : L \u03bc g) (h : f \u2264\u1d50[\u03bc] g) : J \u03bc f \u2264 J \u03bc g"
     },
     {
       "id": "P324L027.remarks_11_23_d",
@@ -176388,11 +176509,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Multiplying the integrand by a real constant scales the integral.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22",
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge",
+        "support.ch11.helper_signed_real"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_d",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralScalar",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+      "formal_statement": "theorem remarks_11_23_d (a : L \u03bc f) (c : \u211d) : L \u03bc (fun x => (c:EReal) * f x) \u2227 J \u03bc (fun x => (c:EReal) * f x) = (c:EReal) * J \u03bc f"
     },
     {
       "id": "P324L030.remarks_11_23_e",
@@ -176409,11 +176536,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The integral on a null set vanishes.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_e",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralNull",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+      "formal_statement": "theorem remarks_11_23_e (S : Set X) (z : \u03bc S = 0) (f : X \u2192 EReal) : J (\u03bc.restrict S) f = 0"
     },
     {
       "id": "P324L033.remarks_11_23_f",
@@ -176430,11 +176560,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Integrability passes to measurable subsets.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_f",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegrableSubset",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+      "formal_statement": "theorem remarks_11_23_f {A E : Set X} (h : L (\u03bc.restrict E) f) (a : A \u2286 E) : L (\u03bc.restrict A) f"
     },
     {
       "id": "P324L035.theorem_11_24_a",
@@ -176452,11 +176586,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "The integral of a nonnegative measurable function is a countably additive set function.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P319L005.definition_11_12",
+        "support.ch11.helper_rudin_measure"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_a",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonnegativeSetIntegral",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem theorem_11_24_a (\u03bc : Measure X) (u : X \u2192 \u211d\u22650\u221e) : definition_11_12 {A : Set X | MeasurableSet A} (fun A => \u222b\u207b x in A, u x \u2202\u03bc)"
     },
     {
       "id": "P325L010.theorem_11_24_b",
@@ -176473,11 +176611,18 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Integrable functions also give countably additive indefinite integrals.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P310L021.definition_11_2_countable",
+        "P323L040.definition_11_22",
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge",
+        "support.ch11.helper_signed_real"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_b",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedSetIntegral",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem theorem_11_24_b (h : L \u03bc f) : definition_11_2_countable {A : Set X | MeasurableSet A} (fun A => J (\u03bc.restrict A) f)"
     },
     {
       "id": "P325L019.theorem_11_24_bounds",
@@ -176495,11 +176640,58 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Simple lower approximations give both countable upper and finite lower estimates for disjoint unions.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_bounds",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralUnionBounds",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem theorem_11_24_bounds (\u03bc : Measure X) (u : X \u2192 \u211d\u22650\u221e) {s : \u2115 \u2192 Set X} (m : \u2200 n, MeasurableSet (s n)) (d : Pairwise (Disjoint on s)) (n : \u2115) : (\u222b\u207b x in \u22c3 j, s j, u x \u2202\u03bc) \u2264 \u2211' j, \u222b\u207b x in s j, u x \u2202\u03bc \u2227 (\u2211 j \u2208 Finset.range n, \u222b\u207b x in s j, u x \u2202\u03bc) \u2264 \u222b\u207b x in \u22c3 j, s j, u x \u2202\u03bc"
+    },
+    {
+      "id": "P325L019.theorem_11_24_characteristic",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 325,
+        "printed_page": "316",
+        "line_start": 19,
+        "line_end": 22,
+        "pdf_page_end": 326
+      },
+      "original_identifier": "theorem 11 24 bounds",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integral Characteristic.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_characteristic",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralCharacteristic",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem theorem_11_24_characteristic {E : Set X} (m : MeasurableSet E) (A : Set X) : (\u222b\u207b x in A, E.indicator (fun _ => (1:\u211d\u22650\u221e)) x \u2202\u03bc) = \u03bc (A \u2229 E)"
+    },
+    {
+      "id": "P325L037.theorem_11_24_approx",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 325,
+        "printed_page": "316",
+        "line_start": 37,
+        "line_end": 45,
+        "pdf_page_end": 326
+      },
+      "original_identifier": "theorem 11 24 bounds",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Simultaneous Approximation.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_approx",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimultaneousApproximation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem theorem_11_24_approx (\u03bc : Measure X) (f : X \u2192 \u211d\u22650\u221e) (A B : Set X) (a : (\u222b\u207b x in A, f x \u2202\u03bc) \u2260 \u221e) (b : (\u222b\u207b x in B, f x \u2202\u03bc) \u2260 \u221e) {\u03b5 : \u211d\u22650\u221e} (p : 0 < \u03b5) : \u2203 s : SimpleFunc X \u211d\u22650, (\u2200 x, \u2191(s x) \u2264 f x) \u2227 (\u222b\u207b x in A, f x \u2202\u03bc) \u2264 (\u222b\u207b x in A, \u2191(s x) \u2202\u03bc) + \u03b5 \u2227 (\u222b\u207b x in B, f x \u2202\u03bc) \u2264 (\u222b\u207b x in B, \u2191(s x) \u2202\u03bc) + \u03b5"
     },
     {
       "id": "P326L010.theorem_11_24_null",
@@ -176516,11 +176708,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Removing a null difference preserves the integral.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_null",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralRemoveNull",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem theorem_11_24_null {A B : Set X} (a : B \u2286 A) (z : \u03bc (A \\ B) = 0) : J (\u03bc.restrict A) f = J (\u03bc.restrict B) f"
     },
     {
       "id": "P326L016.remarks_11_25",
@@ -176537,11 +176732,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Equality outside a null subset is an equivalence relation.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EqualAlmostEverywhere",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem remarks_11_25 (\u03bc : Measure X) (E : Set X) (m : MeasurableSet E) : Equivalence (fun f g : X \u2192 EReal => \u03bc ({x | f x \u2260 g x} \u2229 E) = 0)"
     },
     {
       "id": "P326L027.remarks_11_25_integrals",
@@ -176558,11 +176754,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Equivalent functions have equal integrals on each measurable subset whenever defined.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25_integrals",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EqualIntegrals",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem remarks_11_25_integrals {E A : Set X} (a : A \u2286 E) (h : f =\u1d50[\u03bc.restrict E] g) : J (\u03bc.restrict A) f = J (\u03bc.restrict A) g"
     },
     {
       "id": "P326L033.remarks_11_25_ae",
@@ -176579,11 +176778,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A property holds almost everywhere if its exceptional set is null for the specified measure.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25_ae",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AlmostEverywhere",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem remarks_11_25_ae (P : X \u2192 Prop) : (\u2200\u1d50 x \u2202\u03bc, P x) \u2194 \u03bc {x | \u00ac P x} = 0 := ae_iff"
     },
     {
       "id": "P326L039.remarks_11_25_finite",
@@ -176600,11 +176800,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Integrable functions are finite almost everywhere.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22_integrable",
+        "support.ch11.helper_integrable_finite"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25_finite",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteAlmostEverywhere",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem remarks_11_25_finite (h : L \u03bc f) : \u2200\u1d50 x \u2202\u03bc, \u2203 y : \u211d, f x = y"
     },
     {
       "id": "P326L043.theorem_11_26",
@@ -176621,1421 +176825,265 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Absolute value preserves integrability and bounds the absolute integral.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P320L028.theorem_11_16",
+        "P323L040.definition_11_22",
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge",
+        "support.ch11.helper_signed_real"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_26",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AbsoluteIntegral",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
+      "formal_statement": "theorem theorem_11_26 (h : L \u03bc f) : L \u03bc (fun x => max (f x) (-f x)) \u2227 max (J \u03bc f) (-J \u03bc f) \u2264 J \u03bc (fun x => max (f x) (-f x))"
     },
     {
-      "id": "P327L001",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 327,
-        "printed_page": "318",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P327L003",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 327,
-        "printed_page": "318",
-        "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P327L006",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 327,
-        "printed_page": "318",
-        "line_start": 6,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P327L016",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 327,
-        "printed_page": "318",
-        "line_start": 16,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P327L019",
-      "kind": "source-candidate",
+      "id": "P327L019.theorem_11_27",
+      "kind": "theorem",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 327,
         "printed_page": "318",
         "line_start": 19,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P327L022",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 327,
-        "printed_page": "318",
-        "line_start": 22,
         "line_end": 22
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 11 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A measurable function dominated in absolute value by an integrable function is integrable.",
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22_integrable"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_27",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DominatedIntegrable",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+      "formal_statement": "theorem theorem_11_27 (m : Measurable f) (i : L \u03bc g) (h : \u2200\u1d50 x \u2202\u03bc, max (f x) (-f x) \u2264 g x) : L \u03bc f"
     },
     {
-      "id": "P327L024",
-      "kind": "source-candidate",
+      "id": "P327L024.theorem_11_28",
+      "kind": "theorem",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 327,
         "printed_page": "318",
         "line_start": 24,
-        "line_end": 25
+        "line_end": 33,
+        "pdf_page_end": 328
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 11 28",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nonnegative increasing measurable sequences have convergent integrals with the integral of their limit as limit.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_28",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IncreasingConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+      "formal_statement": "theorem theorem_11_28 (\u03bc : Measure X) (m : \u2200 n, Measurable (u n)) (h : Monotone u) : Tendsto (fun n => \u222b\u207b x, u n x \u2202\u03bc) atTop (\ud835\udcdd (\u222b\u207b x, \u2a06 n, u n x \u2202\u03bc))"
     },
     {
-      "id": "P327L027",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 327,
-        "printed_page": "318",
-        "line_start": 27,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P327L031",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 327,
-        "printed_page": "318",
-        "line_start": 31,
-        "line_end": 37
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P327L039",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 327,
-        "printed_page": "318",
-        "line_start": 39,
-        "line_end": 39
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L001",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L003",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L005",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L007",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L009",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L011",
-      "kind": "source-candidate",
+      "id": "P328L011.theorem_11_28_lower",
+      "kind": "claim",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 328,
         "printed_page": "319",
         "line_start": 11,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L014",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 14,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L017",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 17,
-        "line_end": 21
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L023",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 23,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L027",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 27,
         "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 11 28 lower",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Scaled simple minorants are passed on increasing sets exhausting the domain, giving lower bounds on the limiting integral.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_28_lower",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleLowerLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+      "formal_statement": "theorem theorem_11_28_lower (\u03bc : Measure X) (m : \u2200 n, Measurable (u n)) (h : Monotone u) {s : X \u2192 \u211d\u22650\u221e} (b : \u2200 x, s x \u2260 \u221e) (l : \u2200 x, s x \u2264 \u2a06 n, u n x) {c : \u211d\u22650\u221e} (p : c < 1) : (Monotone fun n => {x | c*s x \u2264 u n x}) \u2227 (\u22c3 n, {x | c*s x \u2264 u n x}) = univ \u2227 (\u222b\u207b x, s x \u2202\u03bc) \u2264 \u2a06 n, \u222b\u207b x, u n x \u2202\u03bc"
     },
     {
-      "id": "P328L033",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 33,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L035",
-      "kind": "source-candidate",
+      "id": "P328L035.theorem_11_29",
+      "kind": "theorem",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 328,
         "printed_page": "319",
         "line_start": 35,
-        "line_end": 36
+        "line_end": 24,
+        "pdf_page_end": 329
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 11 29",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrability and integrals are additive.",
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22",
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge",
+        "support.ch11.helper_signed_real"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_29",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AddIntegrals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+      "formal_statement": "theorem theorem_11_29 (a : L \u03bc f) (b : L \u03bc g) : L \u03bc (f + g) \u2227 J \u03bc (f + g) = J \u03bc f + J \u03bc g"
     },
     {
-      "id": "P328L038",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 38,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L040",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 40,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L042",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 42,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L048",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 48,
-        "line_end": 48
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P328L050",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 328,
-        "printed_page": "319",
-        "line_start": 50,
-        "line_end": 50
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L001",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L003",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L006",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 6,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L008",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 8,
-        "line_end": 8
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L010",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 10,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L012",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 12,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L015",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 15,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L017",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 17,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L021",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 21,
-        "line_end": 24
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L026",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 26,
-        "line_end": 26
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L028",
-      "kind": "source-candidate",
+      "id": "P329L028.theorem_11_30",
+      "kind": "theorem",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 329,
         "printed_page": "320",
         "line_start": 28,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L031",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 31,
-        "line_end": 32
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L034",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 34,
-        "line_end": 34
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L036",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 36,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L038",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 38,
         "line_end": 38
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 11 30",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate a nonnegative measurable series term by term.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_30",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegrateSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+      "formal_statement": "theorem theorem_11_30 (\u03bc : Measure X) (m : \u2200 n, Measurable (u n)) : (\u222b\u207b x, \u2211' n, u n x \u2202\u03bc) = \u2211' n, \u222b\u207b x, u n x \u2202\u03bc"
     },
     {
-      "id": "P329L040",
-      "kind": "source-candidate",
+      "id": "P329L040.theorem_11_31",
+      "kind": "theorem",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 329,
         "printed_page": "320",
         "line_start": 40,
-        "line_end": 41
+        "line_end": 17,
+        "pdf_page_end": 330
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 11 31",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integral of a nonnegative lower limit is bounded by the lower limit of the integrals.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_31",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FatouInequality",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+      "formal_statement": "theorem theorem_11_31 (\u03bc : Measure X) (m : \u2200 n, Measurable (u n)) : (\u222b\u207b x, liminf (fun n => u n x) atTop \u2202\u03bc) \u2264 liminf (fun n => \u222b\u207b x, u n x \u2202\u03bc) atTop := lintegral_liminf_le m"
     },
     {
-      "id": "P329L043",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 43,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P329L047",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 329,
-        "printed_page": "320",
-        "line_start": 47,
-        "line_end": 47
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L001",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L003",
-      "kind": "source-candidate",
+      "id": "P330L003.theorem_11_31_strict",
+      "kind": "claim",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 330,
         "printed_page": "321",
         "line_start": 3,
-        "line_end": 5
+        "line_end": 3
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 11 31 strict",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Strict inequality is possible in Fatou's theorem.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_31_strict",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.StrictFatou",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+      "formal_statement": "theorem theorem_11_31_strict : \u2203 v : \u2115 \u2192 \u2115 \u2192 \u211d\u22650\u221e, (\u2200 n, Measurable (v n)) \u2227 (\u222b\u207b x, liminf (fun n => v n x) atTop \u2202Measure.count) < liminf (fun n => \u222b\u207b x, v n x \u2202Measure.count) atTop"
     },
     {
-      "id": "P330L007",
-      "kind": "source-candidate",
+      "id": "P330L004.theorem_11_31_tails",
+      "kind": "claim",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 330,
         "printed_page": "321",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L009",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 9,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L013",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 13,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L017",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 17,
+        "line_start": 4,
         "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 11 31 tails",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Measurable infima over tails increase to the lower limit from below the corresponding terms.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_31_tails",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FatouTails",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Convergence.lean",
+      "formal_statement": "theorem theorem_11_31_tails (m : \u2200 n, Measurable (u n)) : let v := fun n x => \u2a05 j \u2265 n, u j x (\u2200 n, Measurable (v n)) \u2227 Monotone v \u2227 (\u2200 n, v n \u2264 u n) \u2227 \u2200 x, Tendsto (fun n => v n x) atTop (\ud835\udcdd (liminf (fun j => u j x) atTop))"
     },
     {
-      "id": "P330L019",
-      "kind": "source-candidate",
+      "id": "P330L019.theorem_11_32",
+      "kind": "theorem",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 330,
         "printed_page": "321",
         "line_start": 19,
-        "line_end": 20
+        "line_end": 23,
+        "pdf_page_end": 331
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 11 32",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "An integrable bound permits interchange of limits and integrals, also under almost everywhere convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P323L040.definition_11_22",
+        "P327L019.theorem_11_27",
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge",
+        "support.ch11.helper_signed_real"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_32",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DominatedConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Domination.lean",
+      "formal_statement": "theorem theorem_11_32 {v : \u2115 \u2192 X \u2192 EReal} (m : \u2200 n, Measurable (v n)) (i : L \u03bc g) (d : \u2200 n, \u2200\u1d50 x \u2202\u03bc, max (v n x) (-v n x) \u2264 g x) (l : \u2200\u1d50 x \u2202\u03bc, Tendsto (fun n => v n x) atTop (\ud835\udcdd (f x))) : (\u2200 n, L \u03bc (v n)) \u2227 (Measurable f \u2192 L \u03bc f) \u2227 Tendsto (fun n => J \u03bc (v n)) atTop (\ud835\udcdd (J \u03bc f))"
     },
     {
-      "id": "P330L022",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 22,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L024",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 24,
-        "line_end": 26
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L028",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 28,
-        "line_end": 28
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L030",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 30,
-        "line_end": 32
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L034",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 34,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L038",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 38,
-        "line_end": 39
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L041",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 41,
-        "line_end": 41
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P330L043",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 330,
-        "printed_page": "321",
-        "line_start": 43,
-        "line_end": 43
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L001",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L003",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L005",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 5,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L008",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 8,
-        "line_end": 8
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L010",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 10,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L014",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 14,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L016",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 16,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L018",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 18,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L020",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 20,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L022",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 22,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L025",
-      "kind": "source-candidate",
+      "id": "P331L025.theorem_11_32_bounded",
+      "kind": "corollary",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 331,
         "printed_page": "322",
         "line_start": 25,
-        "line_end": 26
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L028",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 28,
         "line_end": 29
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 11 32 bounded",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "On a finite measure space uniform boundedness suffices.",
+      "status": "verified",
+      "dependencies": [
+        "P321L010.theorem_11_17_limit",
+        "P323L040.definition_11_22",
+        "P330L019.theorem_11_32",
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_32_bounded",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Domination.lean",
+      "formal_statement": "theorem theorem_11_32_bounded [IsFiniteMeasure \u03bc] {v : \u2115 \u2192 X \u2192 EReal} (m : \u2200 n, Measurable (v n)) {M : \u211d} (d : \u2200 n x, max (v n x) (-v n x) \u2264 (M:EReal)) (l : \u2200 x, Tendsto (fun n => v n x) atTop (\ud835\udcdd (f x))) : L \u03bc f \u2227 Tendsto (fun n => J \u03bc (v n)) atTop (\ud835\udcdd (J \u03bc f))"
     },
     {
-      "id": "P331L031",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 31,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L033",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 33,
-        "line_end": 39
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L041",
-      "kind": "source-candidate",
+      "id": "P331L041.theorem_11_33_limit",
+      "kind": "claim",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
@@ -178044,169 +177092,62 @@
         "line_start": 41,
         "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 11 33 limit",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A pointwise limit of continuous functions can fail to be Riemann integrable.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_limit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ContinuousLimitFailure",
       "lean_file": null
     },
     {
-      "id": "P331L046",
-      "kind": "source-candidate",
+      "id": "P331L046.theorem_11_33_notation",
+      "kind": "definition",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 331,
         "printed_page": "322",
         "line_start": 46,
-        "line_end": 48
+        "line_end": 6,
+        "pdf_page_end": 332
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 11 33 notation",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Use the ordinary integral sign for the Lebesgue integral over a closed real interval.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_notation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.LebesgueIntervalNotation",
       "lean_file": null
     },
     {
-      "id": "P331L050",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 50,
-        "line_end": 52
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P331L054",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 331,
-        "printed_page": "322",
-        "line_start": 54,
-        "line_end": 54
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L001",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L003",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L006",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 6,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L008",
-      "kind": "source-candidate",
+      "id": "P332L008.theorem_11_33_a",
+      "kind": "theorem",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 332,
         "printed_page": "323",
         "line_start": 8,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L011",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 11,
         "line_end": 11
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 11 33 a",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Every Riemann integrable function is Lebesgue integrable with the same integral.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RiemannAgreement",
       "lean_file": null
     },
     {
-      "id": "P332L013",
-      "kind": "source-candidate",
+      "id": "P332L013.theorem_11_33_b",
+      "kind": "theorem",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
@@ -178215,753 +177156,141 @@
         "line_start": 13,
         "line_end": 14
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 11 33 b",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A bounded function on a closed interval is Riemann integrable exactly when continuous almost everywhere.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RiemannCriterion",
       "lean_file": null
     },
     {
-      "id": "P332L016",
-      "kind": "source-candidate",
+      "id": "P332L016.theorem_11_33_partitions",
+      "kind": "claim",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 332,
         "printed_page": "323",
         "line_start": 16,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L020",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 20,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L022",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 22,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L024",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 24,
-        "line_end": 24
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L026",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 26,
-        "line_end": 26
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L028",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 28,
         "line_end": 28
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 11 33 partitions",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Refining partitions with vanishing mesh approximate both Darboux integrals.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_partitions",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ApproachingPartitions",
       "lean_file": null
     },
     {
-      "id": "P332L030",
-      "kind": "source-candidate",
+      "id": "P332L030.theorem_11_33_steps",
+      "kind": "claim",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 332,
         "printed_page": "323",
         "line_start": 30,
-        "line_end": 31
+        "line_end": 41
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 11 33 steps",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Lower and upper step integrals are Darboux sums, squeezing the function monotonically under refinement.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_steps",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DarbouxSteps",
       "lean_file": null
     },
     {
-      "id": "P332L033",
-      "kind": "source-candidate",
+      "id": "P332L042.theorem_11_33_limits",
+      "kind": "claim",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 332,
         "printed_page": "323",
-        "line_start": 33,
-        "line_end": 33
+        "line_start": 42,
+        "line_end": 15,
+        "pdf_page_end": 333
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 11 33 limits",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Bounded measurable limiting envelopes bracket the integrand and integrate to lower and upper integrals.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_limits",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DarbouxLimits",
       "lean_file": null
     },
     {
-      "id": "P332L035",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 35,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L038",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 38,
-        "line_end": 39
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L041",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 41,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L044",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 44,
-        "line_end": 44
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L046",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 46,
-        "line_end": 47
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P332L049",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 332,
-        "printed_page": "323",
-        "line_start": 49,
-        "line_end": 49
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L001",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L003",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L005",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L007",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L009",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L011",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 11,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L013",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 13,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L015",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 15,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L018",
-      "kind": "source-candidate",
+      "id": "P333L018.theorem_11_33_equality",
+      "kind": "claim",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 333,
         "printed_page": "324",
         "line_start": 18,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L021",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 21,
-        "line_end": 21
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L023",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 23,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L027",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 27,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L029",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 29,
-        "line_end": 30
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L032",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 32,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L038",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 38,
         "line_end": 38
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 11 33 equality",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Envelope equality almost everywhere characterizes equality of integrals. Away from partition points equality is equivalent to continuity.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_equality",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DarbouxEquality",
       "lean_file": null
     },
     {
-      "id": "P333L040",
-      "kind": "source-candidate",
+      "id": "P333L040.theorem_11_33_derivative",
+      "kind": "claim",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 333,
         "printed_page": "324",
         "line_start": 40,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L042",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 42,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L044",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 44,
-        "line_end": 44
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L046",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 46,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L048",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 48,
         "line_end": 48
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 11 33 derivative",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The indefinite integral of an integrable function has that function as derivative almost everywhere.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_derivative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.PrimitiveDerivative",
       "lean_file": null
     },
     {
-      "id": "P333L050",
-      "kind": "source-candidate",
+      "id": "P333L049.theorem_11_33_primitive",
+      "kind": "claim",
       "chapter": 11,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 333,
         "printed_page": "324",
-        "line_start": 50,
-        "line_end": 50
+        "line_start": 49,
+        "line_end": 57
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L052",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 52,
-        "line_end": 52
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L054",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 54,
-        "line_end": 54
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L056",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 56,
-        "line_end": 56
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P333L058",
-      "kind": "source-candidate",
-      "chapter": 11,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 333,
-        "printed_page": "324",
-        "line_start": 58,
-        "line_end": 58
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 11 33 primitive",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "An everywhere differentiable function with integrable derivative is recovered up to a constant by integration.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_primitive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegrableDerivative",
       "lean_file": null
     },
     {
@@ -220071,6 +218400,863 @@
       "covered_by": [
         "P326L043.theorem_11_26"
       ]
+    },
+    "P327L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P327L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P327L006": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P327L016": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P327L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L019.theorem_11_27"
+      ]
+    },
+    "P327L022": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L019.theorem_11_27"
+      ]
+    },
+    "P327L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28"
+      ]
+    },
+    "P327L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28"
+      ]
+    },
+    "P327L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28"
+      ]
+    },
+    "P327L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28"
+      ]
+    },
+    "P328L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28"
+      ]
+    },
+    "P328L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28"
+      ]
+    },
+    "P328L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28"
+      ]
+    },
+    "P328L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28"
+      ]
+    },
+    "P328L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28"
+      ]
+    },
+    "P328L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28",
+        "P328L011.theorem_11_28_lower"
+      ]
+    },
+    "P328L014": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28",
+        "P328L011.theorem_11_28_lower"
+      ]
+    },
+    "P328L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28",
+        "P328L011.theorem_11_28_lower"
+      ]
+    },
+    "P328L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28",
+        "P328L011.theorem_11_28_lower"
+      ]
+    },
+    "P328L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28",
+        "P328L011.theorem_11_28_lower"
+      ]
+    },
+    "P328L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P327L024.theorem_11_28"
+      ]
+    },
+    "P328L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P328L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P328L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P328L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P328L048": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P328L050": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P329L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P329L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P329L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P329L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P329L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P329L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P329L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P329L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P329L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P328L035.theorem_11_29"
+      ]
+    },
+    "P329L026": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P329L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L028.theorem_11_30"
+      ]
+    },
+    "P329L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L028.theorem_11_30"
+      ]
+    },
+    "P329L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L028.theorem_11_30"
+      ]
+    },
+    "P329L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L028.theorem_11_30"
+      ]
+    },
+    "P329L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L028.theorem_11_30"
+      ]
+    },
+    "P329L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L040.theorem_11_31"
+      ]
+    },
+    "P329L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L040.theorem_11_31"
+      ]
+    },
+    "P329L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L040.theorem_11_31"
+      ]
+    },
+    "P330L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L040.theorem_11_31"
+      ]
+    },
+    "P330L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L040.theorem_11_31",
+        "P330L003.theorem_11_31_strict",
+        "P330L004.theorem_11_31_tails"
+      ]
+    },
+    "P330L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L040.theorem_11_31",
+        "P330L004.theorem_11_31_tails"
+      ]
+    },
+    "P330L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L040.theorem_11_31",
+        "P330L004.theorem_11_31_tails"
+      ]
+    },
+    "P330L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L040.theorem_11_31",
+        "P330L004.theorem_11_31_tails"
+      ]
+    },
+    "P330L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P329L040.theorem_11_31",
+        "P330L004.theorem_11_31_tails"
+      ]
+    },
+    "P330L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P330L022": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P330L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P330L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P330L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P330L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P330L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P330L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P330L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L014": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L022": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P330L019.theorem_11_32"
+      ]
+    },
+    "P331L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P331L025.theorem_11_32_bounded"
+      ]
+    },
+    "P331L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P331L025.theorem_11_32_bounded"
+      ]
+    },
+    "P331L031": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P331L033": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P331L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P331L041.theorem_11_33_limit"
+      ]
+    },
+    "P331L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P331L046.theorem_11_33_notation"
+      ]
+    },
+    "P331L050": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P331L046.theorem_11_33_notation"
+      ]
+    },
+    "P331L054": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P331L046.theorem_11_33_notation"
+      ]
+    },
+    "P332L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P331L046.theorem_11_33_notation"
+      ]
+    },
+    "P332L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P331L046.theorem_11_33_notation"
+      ]
+    },
+    "P332L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P331L046.theorem_11_33_notation"
+      ]
+    },
+    "P332L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L008.theorem_11_33_a"
+      ]
+    },
+    "P332L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L008.theorem_11_33_a"
+      ]
+    },
+    "P332L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L013.theorem_11_33_b"
+      ]
+    },
+    "P332L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L016.theorem_11_33_partitions"
+      ]
+    },
+    "P332L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L016.theorem_11_33_partitions"
+      ]
+    },
+    "P332L022": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L016.theorem_11_33_partitions"
+      ]
+    },
+    "P332L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L016.theorem_11_33_partitions"
+      ]
+    },
+    "P332L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L016.theorem_11_33_partitions"
+      ]
+    },
+    "P332L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L016.theorem_11_33_partitions"
+      ]
+    },
+    "P332L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L030.theorem_11_33_steps"
+      ]
+    },
+    "P332L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L030.theorem_11_33_steps"
+      ]
+    },
+    "P332L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L030.theorem_11_33_steps"
+      ]
+    },
+    "P332L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L030.theorem_11_33_steps"
+      ]
+    },
+    "P332L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L030.theorem_11_33_steps",
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P332L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P332L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P332L049": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P333L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P333L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P333L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P333L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P333L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P333L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P333L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P333L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P332L042.theorem_11_33_limits"
+      ]
+    },
+    "P333L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L018.theorem_11_33_equality"
+      ]
+    },
+    "P333L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L018.theorem_11_33_equality"
+      ]
+    },
+    "P333L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L018.theorem_11_33_equality"
+      ]
+    },
+    "P333L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L018.theorem_11_33_equality"
+      ]
+    },
+    "P333L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L018.theorem_11_33_equality"
+      ]
+    },
+    "P333L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L018.theorem_11_33_equality"
+      ]
+    },
+    "P333L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L018.theorem_11_33_equality"
+      ]
+    },
+    "P333L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L040.theorem_11_33_derivative"
+      ]
+    },
+    "P333L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L040.theorem_11_33_derivative"
+      ]
+    },
+    "P333L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L040.theorem_11_33_derivative"
+      ]
+    },
+    "P333L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L040.theorem_11_33_derivative"
+      ]
+    },
+    "P333L048": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L040.theorem_11_33_derivative"
+      ]
+    },
+    "P333L050": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L049.theorem_11_33_primitive"
+      ]
+    },
+    "P333L052": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L049.theorem_11_33_primitive"
+      ]
+    },
+    "P333L054": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L049.theorem_11_33_primitive"
+      ]
+    },
+    "P333L056": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P333L049.theorem_11_33_primitive"
+      ]
+    },
+    "P333L058": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
     }
   },
   "page_audits": {
@@ -231615,7 +230801,11 @@
         "P323L027.definition_11_21_sup",
         "P323L035.definition_11_21_agree",
         "P323L040.definition_11_22",
-        "P322L040.theorem_11_20_sequence"
+        "P322L040.theorem_11_20_sequence",
+        "P323L023.definition_11_21_bridge",
+        "P323L040.definition_11_22_defined",
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge"
       ],
       "excluded_ids": [
         "P323L001",
@@ -231646,7 +230836,10 @@
         "P324L027.remarks_11_23_d",
         "P324L030.remarks_11_23_e",
         "P324L033.remarks_11_23_f",
-        "P324L035.theorem_11_24_a"
+        "P324L035.theorem_11_24_a",
+        "P323L040.definition_11_22_defined",
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge"
       ],
       "excluded_ids": [
         "P324L001",
@@ -231670,7 +230863,9 @@
       "item_ids": [
         "P324L035.theorem_11_24_a",
         "P325L010.theorem_11_24_b",
-        "P325L019.theorem_11_24_bounds"
+        "P325L019.theorem_11_24_bounds",
+        "P325L019.theorem_11_24_characteristic",
+        "P325L037.theorem_11_24_approx"
       ],
       "excluded_ids": [
         "P325L001",
@@ -231705,7 +230900,9 @@
         "P326L027.remarks_11_25_integrals",
         "P326L033.remarks_11_25_ae",
         "P326L039.remarks_11_25_finite",
-        "P326L043.theorem_11_26"
+        "P326L043.theorem_11_26",
+        "P325L019.theorem_11_24_characteristic",
+        "P325L037.theorem_11_24_approx"
       ],
       "excluded_ids": [
         "P326L001",
@@ -231725,6 +230922,225 @@
         "P326L039",
         "P326L043",
         "P326L045"
+      ]
+    },
+    "327": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "250e09226d8398f69625d6e731d75cc9fd3277ec8e468cc253b44b41e9cb73b3",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P327L019.theorem_11_27",
+        "P327L024.theorem_11_28"
+      ],
+      "excluded_ids": [
+        "P327L001",
+        "P327L003",
+        "P327L006",
+        "P327L016",
+        "P327L019",
+        "P327L022",
+        "P327L024",
+        "P327L027",
+        "P327L031",
+        "P327L039"
+      ]
+    },
+    "328": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "c08ac7d109c733fbc986e5bc98e8aa1e8efcaacd579b7d07278be2f859354617",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P327L024.theorem_11_28",
+        "P328L011.theorem_11_28_lower",
+        "P328L035.theorem_11_29"
+      ],
+      "excluded_ids": [
+        "P328L001",
+        "P328L003",
+        "P328L005",
+        "P328L007",
+        "P328L009",
+        "P328L011",
+        "P328L014",
+        "P328L017",
+        "P328L023",
+        "P328L027",
+        "P328L033",
+        "P328L035",
+        "P328L038",
+        "P328L040",
+        "P328L042",
+        "P328L048",
+        "P328L050"
+      ]
+    },
+    "329": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "7872f7805a26fc179e30c0df75735208fc827e9453a250c6cded945f10b392c2",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P328L035.theorem_11_29",
+        "P329L028.theorem_11_30",
+        "P329L040.theorem_11_31"
+      ],
+      "excluded_ids": [
+        "P329L001",
+        "P329L003",
+        "P329L006",
+        "P329L008",
+        "P329L010",
+        "P329L012",
+        "P329L015",
+        "P329L017",
+        "P329L021",
+        "P329L026",
+        "P329L028",
+        "P329L031",
+        "P329L034",
+        "P329L036",
+        "P329L038",
+        "P329L040",
+        "P329L043",
+        "P329L047"
+      ]
+    },
+    "330": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "c9c690736fa7b9adeb0ab5a2921cf10e522300f8dd279e1da7dc7a7cf008a7ce",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P329L040.theorem_11_31",
+        "P330L003.theorem_11_31_strict",
+        "P330L004.theorem_11_31_tails",
+        "P330L019.theorem_11_32"
+      ],
+      "excluded_ids": [
+        "P330L001",
+        "P330L003",
+        "P330L007",
+        "P330L009",
+        "P330L013",
+        "P330L017",
+        "P330L019",
+        "P330L022",
+        "P330L024",
+        "P330L028",
+        "P330L030",
+        "P330L034",
+        "P330L038",
+        "P330L041",
+        "P330L043"
+      ]
+    },
+    "331": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "bf59561af1e3d3446e8ce04c3939e2965635acb66507ebd90a447a294ed1db9b",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P330L019.theorem_11_32",
+        "P331L025.theorem_11_32_bounded",
+        "P331L041.theorem_11_33_limit",
+        "P331L046.theorem_11_33_notation"
+      ],
+      "excluded_ids": [
+        "P331L001",
+        "P331L003",
+        "P331L005",
+        "P331L008",
+        "P331L010",
+        "P331L014",
+        "P331L016",
+        "P331L018",
+        "P331L020",
+        "P331L022",
+        "P331L025",
+        "P331L028",
+        "P331L031",
+        "P331L033",
+        "P331L041",
+        "P331L046",
+        "P331L050",
+        "P331L054"
+      ]
+    },
+    "332": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "b9630d860f0dc3c91f5cd0399ffe8793bc757dd470d2407b5e1ab8056fe89f1b",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P331L046.theorem_11_33_notation",
+        "P332L008.theorem_11_33_a",
+        "P332L013.theorem_11_33_b",
+        "P332L016.theorem_11_33_partitions",
+        "P332L030.theorem_11_33_steps",
+        "P332L042.theorem_11_33_limits"
+      ],
+      "excluded_ids": [
+        "P332L001",
+        "P332L003",
+        "P332L006",
+        "P332L008",
+        "P332L011",
+        "P332L013",
+        "P332L016",
+        "P332L020",
+        "P332L022",
+        "P332L024",
+        "P332L026",
+        "P332L028",
+        "P332L030",
+        "P332L033",
+        "P332L035",
+        "P332L038",
+        "P332L041",
+        "P332L044",
+        "P332L046",
+        "P332L049"
+      ]
+    },
+    "333": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "5fca1a0bdd45b5100001e03056067f39ec5e70e006730365a3accb111f19ee4c",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P332L042.theorem_11_33_limits",
+        "P333L018.theorem_11_33_equality",
+        "P333L040.theorem_11_33_derivative",
+        "P333L049.theorem_11_33_primitive"
+      ],
+      "excluded_ids": [
+        "P333L001",
+        "P333L003",
+        "P333L005",
+        "P333L007",
+        "P333L009",
+        "P333L011",
+        "P333L013",
+        "P333L015",
+        "P333L018",
+        "P333L021",
+        "P333L023",
+        "P333L027",
+        "P333L029",
+        "P333L032",
+        "P333L038",
+        "P333L040",
+        "P333L042",
+        "P333L044",
+        "P333L046",
+        "P333L048",
+        "P333L050",
+        "P333L052",
+        "P333L054",
+        "P333L056",
+        "P333L058"
       ]
     }
   },
@@ -243805,6 +243221,56 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedDyadicError",
       "purpose": "Signed Dyadic Error. Formal statement: theorem helper_signed_error {f : X \u2192 \u211d} {n : \u2115} {x : X} (l : |f x| \u2264 n) : dist (f x) (theorem_11_20_sequence f n x) < ((2:\u211d)^n)\u207b\u00b9"
+    },
+    {
+      "id": "support.ch11.helper_integrable_finite",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P323L040.definition_11_22_integrable"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_integrable_finite",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteIntegrand",
+      "purpose": "Finite Integrand. Formal statement: theorem helper_integrable_finite (h : L \u03bc f) : \u2200\u1d50 x \u2202\u03bc, f x \u2260 \u22a4 \u2227 f x \u2260 \u22a5"
+    },
+    {
+      "id": "support.ch11.helper_real_parts",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_real_parts",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RealPartFinite",
+      "purpose": "Real Part Finite. Formal statement: theorem helper_real_parts {u : X \u2192 \u211d} (h : Integrable u \u03bc) : (\u222b\u207b x, ENNReal.ofReal (u x) \u2202\u03bc) \u2260 \u221e"
+    },
+    {
+      "id": "support.ch11.helper_signed_real",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P323L040.definition_11_22",
+        "support.ch11.helper_real_parts"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_signed_real",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedRealBridge",
+      "purpose": "Signed Real Bridge. Formal statement: theorem helper_signed_real {u : X \u2192 \u211d} (i : Integrable u \u03bc) (e : f =\u1d50[\u03bc] fun x => (u x:EReal)) : J \u03bc f = \u2191(\u222b x, u x \u2202\u03bc)"
+    },
+    {
+      "id": "support.ch11.helper_bounded",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P323L040.definition_11_22",
+        "P323L040.definition_11_22_integrable",
+        "P323L040.definition_11_22_bridge",
+        "support.ch11.helper_signed_real"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_bounded",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedIntegralBridge",
+      "purpose": "Bounded Integral Bridge. Formal statement: theorem helper_bounded [IsFiniteMeasure \u03bc] (m : Measurable f) {a b : \u211d} (h : \u2200\u1d50 x \u2202\u03bc, (a:EReal) \u2264 f x \u2227 f x \u2264 (b:EReal)) : L \u03bc f \u2227 (a:EReal) * \u2191(\u03bc.real univ) \u2264 J \u03bc f \u2227 J \u03bc f \u2264 (b:EReal) * \u2191(\u03bc.real univ)"
     }
   ],
   "source_issues": [

@@ -12075,5 +12075,55 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedDyadicError",
     "purpose": "Signed Dyadic Error. Formal statement: theorem helper_signed_error {f : X → ℝ} {n : ℕ} {x : X} (l : |f x| ≤ n) : dist (f x) (theorem_11_20_sequence f n x) < ((2:ℝ)^n)⁻¹"
+  },
+  {
+    "id": "support.ch11.helper_integrable_finite",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P323L040.definition_11_22_integrable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_integrable_finite",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteIntegrand",
+    "purpose": "Finite Integrand. Formal statement: theorem helper_integrable_finite (h : L μ f) : ∀ᵐ x ∂μ, f x ≠ ⊤ ∧ f x ≠ ⊥"
+  },
+  {
+    "id": "support.ch11.helper_real_parts",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_real_parts",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RealPartFinite",
+    "purpose": "Real Part Finite. Formal statement: theorem helper_real_parts {u : X → ℝ} (h : Integrable u μ) : (∫⁻ x, ENNReal.ofReal (u x) ∂μ) ≠ ∞"
+  },
+  {
+    "id": "support.ch11.helper_signed_real",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P323L040.definition_11_22",
+      "support.ch11.helper_real_parts"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_signed_real",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Lebesgue.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedRealBridge",
+    "purpose": "Signed Real Bridge. Formal statement: theorem helper_signed_real {u : X → ℝ} (i : Integrable u μ) (e : f =ᵐ[μ] fun x => (u x:EReal)) : J μ f = ↑(∫ x, u x ∂μ)"
+  },
+  {
+    "id": "support.ch11.helper_bounded",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P323L040.definition_11_22",
+      "P323L040.definition_11_22_integrable",
+      "P323L040.definition_11_22_bridge",
+      "support.ch11.helper_signed_real"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_bounded",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedIntegralBridge",
+    "purpose": "Bounded Integral Bridge. Formal statement: theorem helper_bounded [IsFiniteMeasure μ] (m : Measurable f) {a b : ℝ} (h : ∀ᵐ x ∂μ, (a:EReal) ≤ f x ∧ f x ≤ (b:EReal)) : L μ f ∧ (a:EReal) * ↑(μ.real univ) ≤ J μ f ∧ J μ f ≤ (b:EReal) * ↑(μ.real univ)"
   }
 ]

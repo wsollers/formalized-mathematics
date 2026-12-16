@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 11 through PDF 326.
-Verified through Theorem 11.20 with the exceptions below. The C² assertion
+Updated 2026-12-16. Reviewed Chapter 11 through PDF 333.
+Verified through Theorem 11.32 and its corollary with the exceptions below. The C² assertion
 of 10.43(b′) is pending. Twenty-two disputed originals
 remain open. Full-book completion is pending.
 
@@ -16,14 +16,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 326 (PDF 1–326) |
+| Fully image-audited pages | 333 (PDF 1–333) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,616 |
+| Verified source declarations | 2,651 |
 | Inventoried disputed source statements | 22 |
-| Total inventoried unverified source entries | 42 (22 disputed, 20 pending) |
-| Direct aliases checked | 3,539 |
-| Verified supporting declarations counted separately | 923 |
-| Chapter 11 verified source / supporting declarations | 84 / 51 |
+| Total inventoried unverified source entries | 33 (22 disputed, 11 pending) |
+| Direct aliases checked | 3,578 |
+| Verified supporting declarations counted separately | 927 |
+| Chapter 11 verified source / supporting declarations | 119 / 55 |
 | Chapter 11 disputed originals | 2 |
 | Chapter 10 verified source / supporting declarations | 515 / 293 |
 | Chapter 10 disputed originals | 1 |
@@ -38,14 +38,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 294 |
-| Reviewed candidate dispositions | 5,358 |
+| Remaining unreviewed OCR paragraph candidates | 171 |
+| Reviewed candidate dispositions | 5,481 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,616 verified entries include definitions, examples, identities, claims,
+2,651 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -573,10 +573,12 @@ Volume agrees on arbitrary subsets with the outer content from elementary boxes.
 
 Strict and weak real tests recover Borel measurability into EReal by rational density. For 11.18 a rational-translation transversal inside a positive compact set of irrationals is not Lebesgue measurable. A continuous binary coding on that compact set embeds it into the null Cantor set. Tietze extension and the indicator of the coded transversal give the composite on the real line with the completed measure. Simple means finite range even without measurability. The signed dyadic truncations in (50) have error below 2⁻ⁿ once the cutoff covers the absolute value.
 
+Definitions 11.21–22 use restriction of measure for integration over a set. The nonnegative integral is the supremum over finite-valued nonnegative simple minorants. The signed expression has separate predicates for defined and integrable. Only under the latter condition is the real representative used to evaluate it. Almost everywhere convergence in 11.32 gives a measurable representative via limsup. On incomplete spaces the proof asserts measurability-dependent integrability of the actual limit when measurable.
+
 ## Validation
 
 Both build cascades passed through Exercise 32 on PDF 308. All 17 checker regression tests passed.
-The shared compiler audit checked 3,539 declarations and 7,078 constants
+The shared compiler audit checked 3,578 declarations and 7,156 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -586,5 +588,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Definition 11.21.
+The next source position is the comparison with the Riemann integral, Theorem 11.33.
 The PDF and OCR remain outside Git.
