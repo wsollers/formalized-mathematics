@@ -7698,5 +7698,175 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackDerivative.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackProductExpansion",
     "purpose": "Pullback Product Expansion. Formal statement: theorem helper_pullback_expansion (c : ContDiffAt ℝ 2 T x) (b : ∀ I, DifferentiableAt ℝ (a I) (T x)) (L : Fin (k+1) → Fin n) : d (pb T a) L x = pb T (d a) L x + ∑ I, a I (T x) * ∑ i, helper_second T I L i x"
+  },
+  {
+    "id": "support.ch10.helper_weights",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weights",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Barycentric.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BarycentricWeights",
+    "purpose": "Barycentric Weights. Formal statement: def helper_weights (x : R k) : R (k+1) := Fin.cons (1 - ∑ i, x i) x"
+  },
+  {
+    "id": "support.ch10.helper_weights_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_weights"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weights_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Barycentric.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BarycentricSum",
+    "purpose": "Barycentric Sum. Formal statement: theorem helper_weights_sum (x : R k) : ∑ i, B x i = 1"
+  },
+  {
+    "id": "support.ch10.helper_weights_nonneg",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "support.ch10.helper_weights"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weights_nonneg",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Barycentric.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BarycentricSimplexCriterion",
+    "purpose": "Barycentric Simplex Criterion. Formal statement: theorem helper_weights_nonneg (x : R k) : x ∈ Q k ↔ ∀ i, 0 ≤ B x i"
+  },
+  {
+    "id": "support.ch10.helper_weights_affine",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "support.ch10.helper_weights"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weights_affine",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Barycentric.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BarycentricParametrization",
+    "purpose": "Barycentric Parametrization. Formal statement: theorem helper_weights_affine (p : Fin (k+1) → R n) (x : R k) : S p x = ∑ i, B x i • p i"
+  },
+  {
+    "id": "support.ch10.helper_vertices",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_vertices",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Barycentric.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StandardVertices",
+    "purpose": "Standard Vertices. Formal statement: def helper_vertices (k : ℕ) : Fin (k+1) → R k := Fin.cons 0 (fun i => vec i)"
+  },
+  {
+    "id": "support.ch10.helper_reparam",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "support.ch10.helper_vertices"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_reparam",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Barycentric.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexReparametrization",
+    "purpose": "Simplex Reparametrization. Formal statement: def helper_reparam (σ : Equiv.Perm (Fin (k+1))) := S (helper_vertices k ∘ σ)"
+  },
+  {
+    "id": "support.ch10.helper_reparam_weights",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_weights",
+      "support.ch10.helper_weights_sum",
+      "support.ch10.helper_weights_affine",
+      "support.ch10.helper_vertices",
+      "support.ch10.helper_reparam"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_reparam_weights",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Barycentric.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ReorderedWeights",
+    "purpose": "Reordered Weights. Formal statement: theorem helper_reparam_weights (σ : Equiv.Perm (Fin (k+1))) (x : R k) : B (P σ x) = B x ∘ σ.symm"
+  },
+  {
+    "id": "support.ch10.helper_augmented",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_augmented",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/OrientedMinor.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AugmentedVertices",
+    "purpose": "Augmented Vertices. Formal statement: def helper_augmented (p : Fin (k+1) → R n) (I : Fin k → Fin n) : Matrix (Fin (k+1)) (Fin (k+1)) ℝ"
+  },
+  {
+    "id": "support.ch10.helper_augmented_det",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_augmented"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_augmented_det",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/OrientedMinor.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EdgeDeterminant",
+    "purpose": "Edge Determinant. Formal statement: theorem helper_augmented_det (p : Fin (k+1) → R n) (I : Fin k → Fin n) : (helper_augmented p I).det = (Matrix.of fun i j : Fin k => p j.succ (I i) - p 0 (I i)).det"
+  },
+  {
+    "id": "support.ch10.helper_reparam_bijective",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "support.ch10.helper_weights",
+      "support.ch10.helper_weights_nonneg",
+      "support.ch10.helper_reparam",
+      "support.ch10.helper_reparam_weights"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_reparam_bijective",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Reorder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexPermutationBijection",
+    "purpose": "Simplex Permutation Bijection. Formal statement: theorem helper_reparam_bijective : BijOn (P σ) (Q k) (Q k)"
+  },
+  {
+    "id": "support.ch10.helper_reparam_det",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "P276L030.definition_10_26_positive",
+      "P277L014.theorem_10_27_reorder",
+      "support.ch10.helper_vertices",
+      "support.ch10.helper_reparam"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_reparam_det",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Reorder.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexPermutationDeterminant",
+    "purpose": "Simplex Permutation Determinant. Formal statement: theorem helper_reparam_det (x : R k) : (fderiv ℝ (P σ) x).det = ((σ.sign : ℤ) : ℝ)"
+  },
+  {
+    "id": "support.ch10.helper_affine_compose",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P275L015.definition_10_26",
+      "P275L032.definition_10_26_simplex",
+      "support.ch10.helper_weights_sum",
+      "support.ch10.helper_weights_affine"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_affine_compose",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothChains.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ComposeAffineSimplex",
+    "purpose": "Compose Affine Simplex. Formal statement: theorem helper_affine_compose (a : definition_10_26 T) (p : Fin (k+1) → R n) : T ∘ S p = S (T ∘ p)"
+  },
+  {
+    "id": "support.ch10.helper_simplex_dense",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L020.example_10_4_tetrahedron",
+      "P256L019.example_10_4_closed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_simplex_dense",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PositiveBoundary.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DenseSimplexInterior",
+    "purpose": "Dense Simplex Interior. Formal statement: theorem helper_simplex_dense (k : ℕ) : closure (interior (Q k)) = Q k"
   }
 ]

@@ -9841,5 +9841,145 @@
       "P275L046",
       "P275L048"
     ]
+  },
+  "276": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "59f86da20644faa9c7d4194540a6ae60d17eca4b986d70c816dd484f9f851e0b",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P276L003.definition_10_26_orientation",
+      "P276L025.definition_10_26_independent",
+      "P276L030.definition_10_26_identity",
+      "P276L030.definition_10_26_positive",
+      "P276L033.definition_10_26_zero",
+      "P276L039.theorem_10_27",
+      "P276L046.theorem_10_27_zero"
+    ],
+    "excluded_ids": [
+      "P276L001",
+      "P276L003",
+      "P276L006",
+      "P276L008",
+      "P276L011",
+      "P276L013",
+      "P276L019",
+      "P276L025",
+      "P276L033",
+      "P276L037",
+      "P276L039",
+      "P276L042",
+      "P276L044",
+      "P276L046"
+    ]
+  },
+  "277": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "6fc465e4fb109af538a4f76878a2dae9a273a872d8174ddb4e1f5e3411ea4816",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P277L003.theorem_10_27_minor",
+      "P277L014.theorem_10_27_reorder",
+      "P277L003.theorem_10_27_reparam",
+      "P277L014.theorem_10_27_substitution",
+      "P277L028.definition_10_28",
+      "P277L032.definition_10_28_integral",
+      "P277L036.definition_10_28_add",
+      "P277L050.definition_10_28_pointwise"
+    ],
+    "excluded_ids": [
+      "P277L001",
+      "P277L003",
+      "P277L006",
+      "P277L008",
+      "P277L012",
+      "P277L014",
+      "P277L019",
+      "P277L024",
+      "P277L026",
+      "P277L028",
+      "P277L032",
+      "P277L034",
+      "P277L036",
+      "P277L041",
+      "P277L043",
+      "P277L045",
+      "P277L048",
+      "P277L050"
+    ]
+  },
+  "278": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "e187803ce8419fbad3ee2a94da8b3229a087bea46da23756bca77c5e12c71660",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P277L050.definition_10_28_pointwise",
+      "P278L008.definition_10_28_cancel",
+      "P278L013.definition_10_29",
+      "P278L013.definition_10_29_integral",
+      "P278L022.definition_10_29_triangle",
+      "P278L027.definition_10_29_faces",
+      "P278L034.definition_10_29_first",
+      "P278L008.definition_10_28_example",
+      "P278L022.definition_10_29_cycle",
+      "P278L041.definition_10_30",
+      "P278L041.definition_10_30_image"
+    ],
+    "excluded_ids": [
+      "P278L001",
+      "P278L003",
+      "P278L008",
+      "P278L013",
+      "P278L015",
+      "P278L018",
+      "P278L022",
+      "P278L025",
+      "P278L027",
+      "P278L031",
+      "P278L039",
+      "P278L041"
+    ]
+  },
+  "279": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "17690e68ce499516ca5cece257bd8e542ab02b54789338b14f150025000028b1",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P279L009.definition_10_30_transform",
+      "P279L014.definition_10_30_face",
+      "P279L014.definition_10_30_boundary",
+      "P279L019.definition_10_30_restrict",
+      "P279L014.definition_10_30_compat",
+      "P279L023.definition_10_30_maps",
+      "P279L023.definition_10_30_regular",
+      "P279L025.definition_10_30_total",
+      "P279L037.definition_10_31",
+      "P279L042.definition_10_31_three",
+      "P279L046.definition_10_31_closure",
+      "P279L049.definition_10_31_image"
+    ],
+    "excluded_ids": [
+      "P279L001",
+      "P279L003",
+      "P279L008",
+      "P279L012",
+      "P279L014",
+      "P279L017",
+      "P279L019",
+      "P279L023",
+      "P279L025",
+      "P279L028",
+      "P279L030",
+      "P279L037",
+      "P279L042",
+      "P279L044",
+      "P279L046",
+      "P279L051"
+    ]
   }
 }
