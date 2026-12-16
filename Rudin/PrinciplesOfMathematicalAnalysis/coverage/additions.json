@@ -44815,5 +44815,653 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ConvexConstant",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ConvexBound.lean",
     "formal_statement": "theorem corollary_9_19 {s : Set V} (hs : Convex ℝ s) (hf : ∀ z ∈ s, DifferentiableAt ℝ f z) (h : ∀ z ∈ s, fderiv ℝ f z = 0) {a b : V} (ha : a ∈ s) (hb : b ∈ s) : f b = f a"
+  },
+  {
+    "id": "P228L003.definition_9_20",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 228,
+      "printed_page": "219",
+      "line_start": 3,
+      "line_end": 13
+    },
+    "original_identifier": "definition 9 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous differentiability on an open set is differentiability and continuity of the differential in operator norm.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_20",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContinuousDifferential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/PartialStep.lean",
+    "formal_statement": "theorem definition_9_20 {f : E n → E m} (hs : IsOpen s) : ContDiffOn ℝ 1 f s ↔ DifferentiableOn ℝ f s ∧ ContinuousOn (fderiv ℝ f) s"
+  },
+  {
+    "id": "P228L015.theorem_9_21",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 228,
+      "printed_page": "219",
+      "line_start": 15,
+      "line_end": 16,
+      "pdf_page_end": 229
+    },
+    "original_identifier": "theorem 9 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous differentiability is equivalent to existence and continuity of every scalar coordinate partial.",
+    "status": "verified",
+    "dependencies": [
+      "P224L040.theorem_9_17",
+      "P228L003.definition_9_20",
+      "P229L003.theorem_9_21_scalar",
+      "support.ch08.helper_entries"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_21",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContinuousPartialCriterion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/PartialSum.lean",
+    "formal_statement": "theorem theorem_9_21 (hs : IsOpen s) (f : E n → E m) : ContDiffOn ℝ 1 f s ↔ ∀ (i : Fin m) (j : Fin n), (∀ z ∈ s, LineDifferentiableAt ℝ (fun y => f y i) z (vec j)) ∧ ContinuousOn (fun z => lineDeriv ℝ (fun y => f y i) z (vec j)) s"
+  },
+  {
+    "id": "P228L029.theorem_9_21_step",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 228,
+      "printed_page": "219",
+      "line_start": 29,
+      "line_end": 5,
+      "pdf_page_end": 229
+    },
+    "original_identifier": "theorem 9 21 step",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous partials control the linearization error along a single moving coordinate segment.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_line_at"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_21_step",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CoordinateStepError",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/PartialStep.lean",
+    "formal_statement": "theorem theorem_9_21_step (hs : IsOpen s) (hx : x ∈ s) (j : Fin n) (d : E n → ℝ) (hd : ∀ z ∈ s, HasLineDerivAt ℝ g (d z) z (vec j)) (hc : ContinuousOn d s) (p : E n → E n) (cp : Continuous p) (hp : p 0 = x) : (fun h : E n => g (p h + h j • vec j) - g (p h) - h j * d x) =o[𝓝 0] id"
+  },
+  {
+    "id": "P228L036.theorem_9_21_sum",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 228,
+      "printed_page": "219",
+      "line_start": 36,
+      "line_end": 11,
+      "pdf_page_end": 229
+    },
+    "original_identifier": "theorem 9 21 sum",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Summing coordinate steps gives a remainder small relative to the full increment.",
+    "status": "verified",
+    "dependencies": [
+      "P228L029.theorem_9_21_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_21_sum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CoordinateTelescoping",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/PartialSum.lean",
+    "formal_statement": "theorem theorem_9_21_sum (hs : IsOpen s) (hx : x ∈ s) (d : Fin n → E n → ℝ) (hd : ∀ j z, z ∈ s → HasLineDerivAt ℝ g (d j z) z (vec j)) (hc : ∀ j, ContinuousOn (d j) s) (I : Finset (Fin n)) : (fun h : E n => g (x + ∑ j ∈ I, h j • vec j) - g x - ∑ j ∈ I, h j * d j x) =o[𝓝 0] id"
+  },
+  {
+    "id": "P229L003.theorem_9_21_scalar",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 229,
+      "printed_page": "220",
+      "line_start": 3,
+      "line_end": 16
+    },
+    "original_identifier": "theorem 9 21 scalar",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The scalar derivative is the sum of the partials times the coordinate projections and varies continuously.",
+    "status": "verified",
+    "dependencies": [
+      "P214L024.definition_9_1_standard",
+      "P228L036.theorem_9_21_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_21_scalar",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ScalarContinuousPartials",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/PartialSum.lean",
+    "formal_statement": "theorem theorem_9_21_scalar (hs : IsOpen s) (d : Fin n → E n → ℝ) (hd : ∀ j z, z ∈ s → HasLineDerivAt ℝ g (d j z) z (vec j)) (hc : ∀ j, ContinuousOn (d j) s) : ContDiffOn ℝ 1 g s"
+  },
+  {
+    "id": "P229L024.definition_9_22",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 229,
+      "printed_page": "220",
+      "line_start": 24,
+      "line_end": 28
+    },
+    "original_identifier": "definition 9 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A self-map satisfies a distance inequality with a real constant less than one exactly when it is contracting.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_22",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContractionCriterion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Contraction.lean",
+    "formal_statement": "theorem definition_9_22 (f : X → X) : (∃ c : ℝ, c < 1 ∧ ∀ x y, dist (f x) (f y) ≤ c * dist x y) ↔ ∃ K : ℝ≥0, ContractingWith K f"
+  },
+  {
+    "id": "P229L030.contraction_asPrinted",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 229,
+      "printed_page": "220",
+      "line_start": 30,
+      "line_end": 35
+    },
+    "original_identifier": "contraction asPrinted",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The literal theorem does not exclude the empty metric space.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.contraction_asPrinted",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.UnrestrictedContractionAsPrinted",
+    "lean_file": null,
+    "statement_validity": "false-as-stated",
+    "issue_id": "CONTRACTION-EMPTY-SPACE"
+  },
+  {
+    "id": "P229L030.theorem_9_23",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 229,
+      "printed_page": "220",
+      "line_start": 30,
+      "line_end": 17,
+      "pdf_page_end": 230
+    },
+    "original_identifier": "theorem 9 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A contraction on a nonempty complete metric space has a unique fixed point.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_23",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContractionFixedPoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Contraction.lean",
+    "formal_statement": "theorem theorem_9_23 [CompleteSpace X] [Nonempty X] (h : ContractingWith K f) : ∃! x, f x = x := ⟨_, h.fixedPoint_isFixedPt, fun _ hx => h.fixedPoint_unique hx⟩"
+  },
+  {
+    "id": "P229L037.theorem_9_23_iteration",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 229,
+      "printed_page": "220",
+      "line_start": 37,
+      "line_end": 17,
+      "pdf_page_end": 230
+    },
+    "original_identifier": "theorem 9 23 iteration",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Uniform continuity, geometric bounds on steps and convergence of iteration to the fixed point.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_23_iteration",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContractionIteration",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Contraction.lean",
+    "formal_statement": "theorem theorem_9_23_iteration [CompleteSpace X] [Nonempty X] (h : ContractingWith K f) (x : X) : UniformContinuous f ∧ CauchySeq (fun n => f^[n] x) ∧ Tendsto (fun n => f^[n] x) atTop (𝓝 (h.fixedPoint f)) ∧ ∀ n : ℕ, dist (f^[n] x) (f^[n+1] x) ≤ dist x (f x) * (K:ℝ)^n ∧ dist (f^[n] x) (h.fixedPoint f) ≤ dist x (f x) * (K:ℝ)^n / (1 - K)"
+  },
+  {
+    "id": "P230L023.theorem_9_24",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 230,
+      "printed_page": "221",
+      "line_start": 23,
+      "line_end": 22,
+      "pdf_page_end": 232
+    },
+    "original_identifier": "theorem 9 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Invertible differential of a continuously differentiable map gives an open local bijection with continuously differentiable inverse and the inverse derivative formula.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_24",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LocalInverseFunction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LocalInverse.lean",
+    "formal_statement": "theorem theorem_9_24 (hs : IsOpen s) (ha : a ∈ s) (C : ContDiffOn ℝ 1 f s) (D : HasFDerivAt f (A : X →L[ℝ] Y) a) : ∃ (U : Set X) (V : Set Y) (g : Y → X), IsOpen U ∧ a ∈ U ∧ U ⊆ s ∧ IsOpen V ∧ f a ∈ V ∧ MapsTo f U V ∧ MapsTo g V U ∧ LeftInvOn g f U ∧ RightInvOn g f V ∧ ContDiffOn ℝ 1 g V ∧ HasFDerivAt g (A.symm : Y →L[ℝ] X) (f a) ∧ ∀ y ∈ V, ∀ B : X ≃L[ℝ] Y, HasFDerivAt f (B : X →L[ℝ] Y) (g y) → HasFDerivAt g (B.symm : Y →L[ℝ] X) y"
+  },
+  {
+    "id": "P230L046.theorem_9_24_contraction",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 230,
+      "printed_page": "221",
+      "line_start": 46,
+      "line_end": 32,
+      "pdf_page_end": 231
+    },
+    "original_identifier": "theorem 9 24 contraction",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The auxiliary map has fixed points exactly at solutions and is half-Lipschitz under the derivative bound.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_correction"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_24_contraction",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LocalInverseContraction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/InverseBall.lean",
+    "formal_statement": "theorem theorem_9_24_contraction (D : ∀ x ∈ s, DifferentiableAt ℝ f x) (S : Convex ℝ s) (L : ∀ x ∈ s, ‖fderiv ℝ f x - (A : X →L[ℝ] Y)‖ ≤ c) (b : ‖(A.symm : Y →L[ℝ] X)‖ * c ≤ 1/2) (y : Y) : (∀ x, helper_correction A f y x = x ↔ f x = y) ∧ ∀ x ∈ s, ∀ z ∈ s, dist (helper_correction A f y x) (helper_correction A f y z) ≤ 1/2 * dist x z"
+  },
+  {
+    "id": "P231L033.theorem_9_24_ball",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 231,
+      "printed_page": "222",
+      "line_start": 33,
+      "line_end": 51
+    },
+    "original_identifier": "theorem 9 24 ball",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The contraction maps the closed ball into itself for small target perturbations, giving openness.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_correction"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_24_ball",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LocalInverseBall",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/InverseBall.lean",
+    "formal_statement": "theorem theorem_9_24_ball (p : 0 < r) {y : Y} (h : ∀ x ∈ closedBall a r, ∀ z ∈ closedBall a r, dist (helper_correction A f y x) (helper_correction A f y z) ≤ 1/2 * dist x z) (q : ‖(A.symm : Y →L[ℝ] X)‖ * dist y (f a) < r/2) : ∃ x ∈ closedBall a r, f x = y"
+  },
+  {
+    "id": "P231L053.theorem_9_24_bound",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 231,
+      "printed_page": "222",
+      "line_start": 53,
+      "line_end": 14,
+      "pdf_page_end": 232
+    },
+    "original_identifier": "theorem 9 24 bound",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The inverse increments satisfy the reciprocal Lipschitz bound.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_correction"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_24_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LocalInverseBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/InverseBall.lean",
+    "formal_statement": "theorem theorem_9_24_bound {x z : X} (y : Y) (h : dist (helper_correction A f y x) (helper_correction A f y z) ≤ 1/2 * dist x z) : dist x z ≤ 2 * ‖(A.symm : Y →L[ℝ] X)‖ * dist (f x) (f z)"
+  },
+  {
+    "id": "P232L024.remark_9_24",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 24,
+      "line_end": 29
+    },
+    "original_identifier": "remark 9 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Local inversion and pointwise inverse differentiability under continuity of the differential at the base point.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.remark_9_24",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PointwiseInverseRegularity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LocalInverse.lean",
+    "formal_statement": "theorem remark_9_24 (D : ∀ᶠ z in 𝓝 a, DifferentiableAt ℝ f z) (C : ContinuousAt (fderiv ℝ f) a) (h : fderiv ℝ f a = (A : X →L[ℝ] Y)) : ∃ e : OpenPartialHomeomorph X Y, ⇑e = f ∧ a ∈ e.source ∧ HasFDerivAt e.symm (A.symm : Y →L[ℝ] X) (f a)"
+  },
+  {
+    "id": "P232L033.theorem_9_25",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 33,
+      "line_end": 42
+    },
+    "original_identifier": "theorem 9 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Invertible differentials throughout give an open map and local injectivity, with global injectivity addressed in Exercise 17.",
+    "status": "verified",
+    "dependencies": [
+      "P230L023.theorem_9_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_25",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OpenMapping",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LocalInverse.lean",
+    "formal_statement": "theorem theorem_9_25 (C : ContDiffOn ℝ 1 f s) (D : ∀ x ∈ s, ∃ A : X ≃L[ℝ] Y, HasFDerivAt f (A : X →L[ℝ] Y) x) {W : Set X} (hw : IsOpen W) (h : W ⊆ s) : IsOpen (f '' W) ∧ ∀ a ∈ W, ∃ U ∈ 𝓝 a, InjOn f U"
+  },
+  {
+    "id": "P232L046.implicit_plane",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 46,
+      "line_end": 11,
+      "pdf_page_end": 233
+    },
+    "original_identifier": "implicit plane",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A nonzero corresponding partial permits solving locally for either variable, with a circle illustrating degeneracy.",
+    "status": "verified",
+    "dependencies": [
+      "P233L044.theorem_9_28"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.implicit_plane",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PlaneImplicitFunction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/PlaneImplicit.lean",
+    "formal_statement": "theorem implicit_plane (f : ℝ × ℝ → ℝ) {s : Set (ℝ × ℝ)} (hs : IsOpen s) (C : ContDiffOn ℝ 1 f s) {a b : ℝ} (h : (a,b) ∈ s) (z : f (a,b) = 0) (p : lineDeriv ℝ f (a,b) (1,0) ≠ 0) : ∃ (U : Set (ℝ × ℝ)) (W : Set ℝ) (g : ℝ → ℝ), IsOpen U ∧ (a,b) ∈ U ∧ U ⊆ s ∧ IsOpen W ∧ b ∈ W ∧ ContDiffOn ℝ 1 g W ∧ g b = a ∧ ∀ y ∈ W, ∀ x, ((x,y) ∈ U ∧ f (x,y) = 0) ↔ x = g y"
+  },
+  {
+    "id": "P233L013.notation_9_26",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 233,
+      "printed_page": "224",
+      "line_start": 13,
+      "line_end": 26
+    },
+    "original_identifier": "notation 9 26",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Split the product domain operator into its two restrictions and recover its action by addition.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.notation_9_26",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SplitOperator",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Blocks.lean",
+    "formal_statement": "theorem notation_9_26 (D : X × Y →L[ℝ] X) (h : X) (k : Y) : D (h,k) = (D.comp (.inl ℝ X Y)) h + (D.comp (.inr ℝ X Y)) k"
+  },
+  {
+    "id": "P233L030.theorem_9_27",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 233,
+      "printed_page": "224",
+      "line_start": 30,
+      "line_end": 42
+    },
+    "original_identifier": "theorem 9 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The linear equation has the indicated unique linear solution when its first block is invertible.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_27",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LinearImplicitSolution",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Blocks.lean",
+    "formal_statement": "theorem theorem_9_27 (A : X ≃L[ℝ] X) (B : Y →L[ℝ] X) (k : Y) : ∀ h, A h + B k = 0 ↔ h = -A.symm (B k)"
+  },
+  {
+    "id": "P233L044.theorem_9_28",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 233,
+      "printed_page": "224",
+      "line_start": 44,
+      "line_end": 13,
+      "pdf_page_end": 236
+    },
+    "original_identifier": "theorem 9 28",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The nonlinear equation has a unique local continuously differentiable solution with the specified derivative.",
+    "status": "verified",
+    "dependencies": [
+      "P230L023.theorem_9_24",
+      "P234L035.theorem_9_28_block",
+      "P235L037.theorem_9_28_derivative",
+      "support.ch08.helper_augmented"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_28",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ImplicitSolution",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Implicit.lean",
+    "formal_statement": "theorem theorem_9_28 [CompleteSpace X] [CompleteSpace Y] (hs : IsOpen s) (ha : (a,b) ∈ s) (C : ContDiffOn ℝ 1 f s) (z : f (a,b) = 0) (D : HasFDerivAt f ((A : X →L[ℝ] X).coprod B) (a,b)) : ∃ (U : Set (X × Y)) (W : Set Y) (g : Y → X), IsOpen U ∧ (a,b) ∈ U ∧ U ⊆ s ∧ IsOpen W ∧ b ∈ W ∧ ContDiffOn ℝ 1 g W ∧ g b = a ∧ (∀ y ∈ W, ∀ x, ((x,y) ∈ U ∧ f (x,y) = 0) ↔ x = g y) ∧ HasFDerivAt g (-(A.symm : X →L[ℝ] X).comp B) b"
+  },
+  {
+    "id": "P234L035.theorem_9_28_block",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 234,
+      "printed_page": "225",
+      "line_start": 35,
+      "line_end": 17,
+      "pdf_page_end": 235
+    },
+    "original_identifier": "theorem 9 28 block",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The derivative of the augmented mapping has invertible block form.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_augmented"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_28_block",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AugmentedDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Blocks.lean",
+    "formal_statement": "theorem theorem_9_28_block (h : HasFDerivAt f ((A : X →L[ℝ] X).coprod B) (a,b)) : HasFDerivAt (fun z => (f z, z.2)) (helper_augmented A B : X × Y →L[ℝ] X × Y) (a,b)"
+  },
+  {
+    "id": "P235L037.theorem_9_28_derivative",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 235,
+      "printed_page": "226",
+      "line_start": 37,
+      "line_end": 13,
+      "pdf_page_end": 236
+    },
+    "original_identifier": "theorem 9 28 derivative",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The graph derivative lies in the kernel, yielding the equation for the partial derivative matrix.",
+    "status": "verified",
+    "dependencies": [
+      "P233L030.theorem_9_27",
+      "support.ch08.helper_augmented"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_28_derivative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ImplicitDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Blocks.lean",
+    "formal_statement": "theorem theorem_9_28_derivative (A : X ≃L[ℝ] X) (B : Y →L[ℝ] X) (v : Y) : let L := -(A.symm : X →L[ℝ] X).comp B (helper_augmented A B).symm (0,v) = (L v,v) ∧ A (L v) + B v = 0"
+  },
+  {
+    "id": "P236L018.example_9_29",
+    "kind": "example",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 18,
+      "line_end": 44
+    },
+    "original_identifier": "example 9 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The explicit system vanishes at the given base point and its block matrices determine six partial derivatives.",
+    "status": "verified",
+    "dependencies": [
+      "P233L044.theorem_9_28",
+      "P236L018.example_9_29_system",
+      "P236L018.example_9_29_differential"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_29",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FiveVariableSystem",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Five.lean",
+    "formal_statement": "theorem example_9_29 : ∃ (W : Set T) (g : T → P), IsOpen W ∧ (3,2,7) ∈ W ∧ ContDiffOn ℝ 1 g W ∧ g (3,2,7) = (0,1) ∧ (∀ y ∈ W, example_9_29_system (g y,y) = 0) ∧ ∀ u v w : ℝ, fderiv ℝ g (3,2,7) (u,v,w) = (u/4 + v/5 - 3*w/20, -u/2 + 6*v/5 + w/10)"
+  },
+  {
+    "id": "P232L046.implicit_plane_circle",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 232,
+      "printed_page": "223",
+      "line_start": 46,
+      "line_end": 11,
+      "pdf_page_end": 233
+    },
+    "original_identifier": "implicit plane",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A nonzero corresponding partial permits solving locally for either variable, with a circle illustrating degeneracy.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.implicit_plane_circle",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CircleImplicitObstruction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/PlaneImplicit.lean",
+    "formal_statement": "theorem implicit_plane_circle : ¬ ∃ g : ℝ → ℝ, ∀ᶠ x in 𝓝 (1:ℝ), x^2 + (g x)^2 - 1 = 0"
+  },
+  {
+    "id": "P236L018.example_9_29_system",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 18,
+      "line_end": 44
+    },
+    "original_identifier": "example 9 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The explicit system vanishes at the given base point and its block matrices determine six partial derivatives.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_29_system",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RudinFiveSystem",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Five.lean",
+    "formal_statement": "def example_9_29_system (z : Z) : P"
+  },
+  {
+    "id": "P236L018.example_9_29_first",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 18,
+      "line_end": 44
+    },
+    "original_identifier": "example 9 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The explicit system vanishes at the given base point and its block matrices determine six partial derivatives.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_29_first",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FirstBlockInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Five.lean",
+    "formal_statement": "def example_9_29_first : P ≃L[ℝ] P where toFun x := (2*x.1 + 3*x.2, -6*x.1 + x.2) invFun x := ((x.1 - 3*x.2)/20, (6*x.1 + 2*x.2)/20) map_add'"
+  },
+  {
+    "id": "P236L018.example_9_29_second",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 18,
+      "line_end": 44
+    },
+    "original_identifier": "example 9 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The explicit system vanishes at the given base point and its block matrices determine six partial derivatives.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_29_second",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SecondBlock",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Five.lean",
+    "formal_statement": "def example_9_29_second : T →L[ℝ] P where toFun x := (x.1 - 4*x.2.1, 2*x.1 - x.2.2) map_add'"
+  },
+  {
+    "id": "P236L018.example_9_29_differential",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 236,
+      "printed_page": "227",
+      "line_start": 18,
+      "line_end": 44
+    },
+    "original_identifier": "example 9 29",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The explicit system vanishes at the given base point and its block matrices determine six partial derivatives.",
+    "status": "verified",
+    "dependencies": [
+      "P236L018.example_9_29_system",
+      "P236L018.example_9_29_first",
+      "P236L018.example_9_29_second"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_29_differential",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FiveSystemDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Five.lean",
+    "formal_statement": "theorem example_9_29_differential : HasFDerivAt example_9_29_system ((example_9_29_first : P →L[ℝ] P).coprod example_9_29_second) ((0,1),3,2,7)"
   }
 ]

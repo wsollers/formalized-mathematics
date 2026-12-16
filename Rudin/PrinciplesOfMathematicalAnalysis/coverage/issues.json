@@ -115,5 +115,12 @@
     "reason": "PDF 204, printed 195, lines 23–24 and 31. Part (c) claims strict positivity for every negative argument, but the preceding cutoff gives zero at x = 2 and s = -1.",
     "resolution_required": "Keep the printed lower bound disputed. Use nonnegativity on the negative half-line and strict positivity only above the cutoff.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cutoff"
+  },
+  {
+    "id": "CONTRACTION-EMPTY-SPACE",
+    "status": "open",
+    "reason": "PDF 229, printed 220, lines 30–35. Definition 2.15 on PDF 39 permits the empty metric space. Its identity is a contraction on a complete space with no fixed point.",
+    "resolution_required": "Keep the printed formulation open. Supply nonemptiness as used in choosing the starting point on line 40.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_empty_contraction"
   }
 ]

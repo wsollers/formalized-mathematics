@@ -7002,5 +7002,45 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MatrixNorm.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.StandardEntries",
     "purpose": "Standard Entries. Formal statement: def helper_entries (A : E n →L[ℝ] E m) (i : Fin m) (j : Fin n)"
+  },
+  {
+    "id": "support.ch08.helper_line_at",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_line_at",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/PartialStep.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ShiftedLineDerivative",
+    "purpose": "Shifted Line Derivative. Formal statement: theorem helper_line_at {p v : E n} {a t : ℝ} (h : HasLineDerivAt ℝ g a (p + t • v) v) : HasDerivAt (fun r : ℝ => g (p + r • v)) a t"
+  },
+  {
+    "id": "support.ch08.helper_empty_contraction",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_empty_contraction",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Contraction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.EmptyContraction",
+    "purpose": "Empty Contraction. Formal statement: theorem helper_empty_contraction (X : Type*) [MetricSpace X] [IsEmpty X] : CompleteSpace X ∧ ContractingWith 0 (id : X → X) ∧ ¬∃ x : X, id x = x"
+  },
+  {
+    "id": "support.ch08.helper_correction",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_correction",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/InverseBall.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.InverseCorrection",
+    "purpose": "Inverse Correction. Formal statement: def helper_correction (A : X ≃L[ℝ] Y) (f : X → Y) (y : Y) (x : X)"
+  },
+  {
+    "id": "support.ch08.helper_augmented",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_augmented",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Blocks.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AugmentedEquivalence",
+    "purpose": "Augmented Equivalence. Formal statement: def helper_augmented (A : X ≃L[ℝ] X) (B : Y →L[ℝ] X) : (X × Y) ≃L[ℝ] (X × Y)"
   }
 ]

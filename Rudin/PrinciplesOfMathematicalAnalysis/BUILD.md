@@ -145,3 +145,5 @@ Index, Stability, ApproxIndex, Degree, Disk, Ratio and Mass cover Exercises 23�
 Spaces, Dimension, Operators, OperatorNorm and Inversion cover 9.1–9.8.
 
 Matrices, MatrixNorm, Differential, Chain, Partials, PartialExamples, Gradient and ConvexBound cover 9.9–9.19.
+
+PartialStep, PartialSum, Contraction, LocalInverse, InverseBall, Blocks, Implicit, PlaneImplicit and Five cover 9.20–9.29.

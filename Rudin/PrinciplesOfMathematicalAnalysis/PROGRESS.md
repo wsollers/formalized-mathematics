@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 9 through PDF 227.
-Verified through Theorem 9.19 and its corollary. Seventeen disputed originals
+Updated 2026-12-16. Reviewed Chapter 9 through PDF 236.
+Verified through Example 9.29, formula (58) applied to the system. Eighteen disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,14 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 227 (PDF 1–227) |
+| Fully image-audited pages | 236 (PDF 1–236) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,786 |
-| Inventoried disputed source statements | 17 |
-| Total inventoried unverified source entries | 17 (17 disputed, 0 pending) |
-| Direct aliases checked | 2,331 |
-| Verified supporting declarations counted separately | 545 |
-| Chapter 9 verified source / supporting declarations | 66 / 1 |
+| Verified source declarations | 1,812 |
+| Inventoried disputed source statements | 18 |
+| Total inventoried unverified source entries | 18 (18 disputed, 0 pending) |
+| Direct aliases checked | 2,361 |
+| Verified supporting declarations counted separately | 549 |
+| Chapter 9 verified source / supporting declarations | 92 / 5 |
 | Chapter 8 verified source / supporting declarations | 202 / 98 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
@@ -32,14 +32,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 1,933 |
-| Reviewed candidate dispositions | 3,719 |
+| Remaining unreviewed OCR paragraph candidates | 1,786 |
+| Reviewed candidate dispositions | 3,866 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,786 verified entries include definitions, examples, identities, claims,
+1,812 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -465,10 +465,21 @@ counterexample uses the minimum of absolute coordinates, whose
 restriction to the diagonal is absolute value. Gradient and convex
 increment bounds use the Euclidean and operator norms.
 
+Sections 9.20–9.29 use coordinate segments and a telescoping sum
+for the continuous-partials criterion. Theorem 9.23 uses nonemptiness
+when choosing a starting point. The empty metric space refutes the
+literal statement under Definition 2.15. The correction and counterexample
+are separately checked. Inverse function neighborhoods are restricted
+to the open domain. The implicit function proof inverts the augmented
+map on a product, whose product norm induces the same topology as
+the finite Euclidean norm. Either plane variable can be placed first.
+The five-variable example computes the two blocks and all six entries
+of the solution derivative.
+
 ## Validation
 
-PowerShell and Git Bash cascades and 17 regression tests passed through Chapter 8 Exercise 31.
-The shared compiler audit checked 2,331 declarations and 4,662 constants
+Both build cascades passed through Example 9.29. All 17 checker regression tests passed at the Chapter 8 checkpoint.
+The shared compiler audit checked 2,361 declarations and 4,722 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -478,5 +489,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Definition 9.20, PDF 228 / printed 219.
+The next source position is the coordinate restatement of Example 9.29, PDF 237 / printed 228.
 The PDF and OCR remain outside Git.

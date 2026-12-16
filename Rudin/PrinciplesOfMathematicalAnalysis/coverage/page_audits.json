@@ -8061,5 +8061,285 @@
       "P227L036",
       "P227L038"
     ]
+  },
+  "228": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "c47bf7327380d6fdf3f5d37bf9abfc5f416f5cedcdb815994fa2814412048adf",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P228L003.definition_9_20",
+      "P228L015.theorem_9_21",
+      "P228L029.theorem_9_21_step",
+      "P228L036.theorem_9_21_sum"
+    ],
+    "excluded_ids": [
+      "P228L001",
+      "P228L003",
+      "P228L007",
+      "P228L010",
+      "P228L012",
+      "P228L015",
+      "P228L019",
+      "P228L027",
+      "P228L029",
+      "P228L034",
+      "P228L036",
+      "P228L039",
+      "P228L041",
+      "P228L045"
+    ]
+  },
+  "229": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "c635e9d1568c25c9efdd46a22455a156e5310529f654276408a4faa9d73a23e2",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P228L015.theorem_9_21",
+      "P228L029.theorem_9_21_step",
+      "P228L036.theorem_9_21_sum",
+      "P229L003.theorem_9_21_scalar",
+      "P229L024.definition_9_22",
+      "P229L030.contraction_asPrinted",
+      "P229L030.theorem_9_23",
+      "P229L037.theorem_9_23_iteration"
+    ],
+    "excluded_ids": [
+      "P229L001",
+      "P229L003",
+      "P229L006",
+      "P229L010",
+      "P229L012",
+      "P229L018",
+      "P229L020",
+      "P229L024",
+      "P229L027",
+      "P229L030",
+      "P229L033",
+      "P229L037",
+      "P229L040",
+      "P229L046"
+    ]
+  },
+  "230": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "132e45594c8b4145933d902bf9dcd1444ad53bd6e15a08e340e695b67fce37b1",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P229L030.theorem_9_23",
+      "P229L037.theorem_9_23_iteration",
+      "P230L023.theorem_9_24",
+      "P230L046.theorem_9_24_contraction"
+    ],
+    "excluded_ids": [
+      "P230L001",
+      "P230L003",
+      "P230L005",
+      "P230L007",
+      "P230L011",
+      "P230L014",
+      "P230L017",
+      "P230L019",
+      "P230L021",
+      "P230L023",
+      "P230L027",
+      "P230L030",
+      "P230L034",
+      "P230L037",
+      "P230L040",
+      "P230L042",
+      "P230L046"
+    ]
+  },
+  "231": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "3327fd189b7d521214b7885184441621e860ccbdc2899411421e40c93b2e3dc9",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P230L023.theorem_9_24",
+      "P230L046.theorem_9_24_contraction",
+      "P231L033.theorem_9_24_ball",
+      "P231L053.theorem_9_24_bound"
+    ],
+    "excluded_ids": [
+      "P231L001",
+      "P231L003",
+      "P231L005",
+      "P231L007",
+      "P231L009",
+      "P231L011",
+      "P231L013",
+      "P231L016",
+      "P231L020",
+      "P231L022",
+      "P231L025",
+      "P231L029",
+      "P231L031",
+      "P231L034",
+      "P231L038",
+      "P231L043",
+      "P231L053",
+      "P231L056"
+    ]
+  },
+  "232": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "05be7cfb7c0fdc30e9ac48a54bf79cfdeb213408433297ee7f071a4ffbe75a87",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P230L023.theorem_9_24",
+      "P231L053.theorem_9_24_bound",
+      "P232L024.remark_9_24",
+      "P232L033.theorem_9_25",
+      "P232L046.implicit_plane",
+      "P232L046.implicit_plane_circle"
+    ],
+    "excluded_ids": [
+      "P232L001",
+      "P232L003",
+      "P232L007",
+      "P232L010",
+      "P232L014",
+      "P232L016",
+      "P232L022",
+      "P232L024",
+      "P232L030",
+      "P232L033",
+      "P232L037",
+      "P232L039",
+      "P232L044",
+      "P232L046"
+    ]
+  },
+  "233": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "8dd374e3987fe6b0a9be1d01eddc7762c846f642dfe2741515b69dcebf532c8c",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P232L046.implicit_plane",
+      "P233L013.notation_9_26",
+      "P233L030.theorem_9_27",
+      "P233L044.theorem_9_28",
+      "P232L046.implicit_plane_circle"
+    ],
+    "excluded_ids": [
+      "P233L001",
+      "P233L003",
+      "P233L007",
+      "P233L013",
+      "P233L016",
+      "P233L018",
+      "P233L022",
+      "P233L024",
+      "P233L028",
+      "P233L030",
+      "P233L037",
+      "P233L039",
+      "P233L044"
+    ]
+  },
+  "234": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "1d72041f68b19e4e2f7b77e2283ae5080ef400291a988c5ce992ac6bf870ac95",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P233L044.theorem_9_28",
+      "P234L035.theorem_9_28_block"
+    ],
+    "excluded_ids": [
+      "P234L001",
+      "P234L003",
+      "P234L007",
+      "P234L013",
+      "P234L015",
+      "P234L018",
+      "P234L020",
+      "P234L023",
+      "P234L025",
+      "P234L028",
+      "P234L034",
+      "P234L037",
+      "P234L039",
+      "P234L043",
+      "P234L046"
+    ]
+  },
+  "235": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "48fbf98edd1c348ad9528c87745a6a93358d9ccb6cbf78d3ccdb4e531eac0fe5",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P233L044.theorem_9_28",
+      "P234L035.theorem_9_28_block",
+      "P235L037.theorem_9_28_derivative"
+    ],
+    "excluded_ids": [
+      "P235L001",
+      "P235L003",
+      "P235L005",
+      "P235L007",
+      "P235L009",
+      "P235L011",
+      "P235L013",
+      "P235L018",
+      "P235L022",
+      "P235L025",
+      "P235L027",
+      "P235L030",
+      "P235L032",
+      "P235L034",
+      "P235L037",
+      "P235L040",
+      "P235L042",
+      "P235L045",
+      "P235L047",
+      "P235L050",
+      "P235L052",
+      "P235L054",
+      "P235L057",
+      "P235L061",
+      "P235L063"
+    ]
+  },
+  "236": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "eb0038bba5795302ced19ee1c1d0a4efdae83487347b7e3d2420f31519c4f41e",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P233L044.theorem_9_28",
+      "P235L037.theorem_9_28_derivative",
+      "P236L018.example_9_29",
+      "P236L018.example_9_29_system",
+      "P236L018.example_9_29_first",
+      "P236L018.example_9_29_second",
+      "P236L018.example_9_29_differential"
+    ],
+    "excluded_ids": [
+      "P236L001",
+      "P236L003",
+      "P236L005",
+      "P236L007",
+      "P236L009",
+      "P236L014",
+      "P236L016",
+      "P236L018",
+      "P236L026",
+      "P236L029",
+      "P236L031",
+      "P236L033",
+      "P236L035",
+      "P236L038",
+      "P236L040",
+      "P236L042",
+      "P236L044"
+    ]
   }
 }

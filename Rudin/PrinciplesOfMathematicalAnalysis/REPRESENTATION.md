@@ -930,3 +930,14 @@ The two discontinuous examples reuse Chapter 4. The continuous
 counterexample uses the minimum of absolute coordinates, whose
 restriction to the diagonal is absolute value. Gradient and convex
 increment bounds use the Euclidean and operator norms.
+
+Sections 9.20–9.29 use coordinate segments and a telescoping sum
+for the continuous-partials criterion. Theorem 9.23 uses nonemptiness
+when choosing a starting point. The empty metric space refutes the
+literal statement under Definition 2.15. The correction and counterexample
+are separately checked. Inverse function neighborhoods are restricted
+to the open domain. The implicit function proof inverts the augmented
+map on a product, whose product norm induces the same topology as
+the finite Euclidean norm. Either plane variable can be placed first.
+The five-variable example computes the two blocks and all six entries
+of the solution derivative.
