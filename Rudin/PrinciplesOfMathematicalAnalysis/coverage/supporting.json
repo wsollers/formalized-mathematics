@@ -6048,5 +6048,224 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/DirichletKernel.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TranslatedMode",
     "purpose": "Translated Mode. Formal statement: theorem helper_mode_shift (n : ℤ) (x t : ℝ) : Mode n (x-t) = Mode (-n) t * Mode n x"
+  },
+  {
+    "id": "support.ch08.helper_decay",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P195L021.definition_8_9_coeff",
+      "P196L008.definition_8_10_modes",
+      "P196L008.definition_8_10_complex",
+      "P196L014.definition_8_10_coeff",
+      "P197L023.theorem_8_12",
+      "support.ch08.helper_inner_mode",
+      "support.ch08.helper_root_square"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_decay",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DecayAlongDistinctModes",
+    "purpose": "Decay Along Distinct Modes. Formal statement: theorem helper_decay (hf : MemLp f 2 μ) {k : ℕ → ℤ} (K : Function.Injective k) : Tendsto (fun n => FourierCoefficient f (k n)) atTop (𝓝 0)"
+  },
+  {
+    "id": "support.ch08.helper_mode_lower",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_mode_lower",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModeDenominatorEstimate",
+    "purpose": "Mode Denominator Estimate. Formal statement: theorem helper_mode_lower {t : ℝ} (ht : |t| ≤ π) : 2/π * |t| ≤ ‖Mode 1 t - 1‖"
+  },
+  {
+    "id": "support.ch08.helper_quotient",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_quotient",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierQuotient",
+    "purpose": "Fourier Quotient. Formal statement: def helper_quotient (f : ℝ → ℂ) (x t : ℝ)"
+  },
+  {
+    "id": "support.ch08.helper_quotient_mem",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "support.ch08.helper_quotient",
+      "support.ch08.helper_mode_lower"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_quotient_mem",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierQuotientSquareIntegrable",
+    "purpose": "Fourier Quotient Square Integrable. Formal statement: theorem helper_quotient_mem (C : AEMeasurable f volume) {B : ℝ} (D : ∀ t, ‖f t‖ ≤ B) (p : 0 < δ) (L : ∀ t : ℝ, |t| < δ → ‖f (x+t)-f x‖ ≤ M*|t|) : MemLp (FourierQuotient f x) 2 μ"
+  },
+  {
+    "id": "support.ch08.helper_kernel_product",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P198L009.definition_8_13_kernel",
+      "support.ch08.helper_modes",
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_kernel_product",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.KernelTelescopingIdentity",
+    "purpose": "Kernel Telescoping Identity. Formal statement: theorem helper_kernel_product (N : ℕ) (t : ℝ) : (Mode 1 t - 1)*DirichletKernel N t = Mode (N+1:ℕ) t - Mode (-(N:ℤ)) t"
+  },
+  {
+    "id": "support.ch08.helper_bounded_interval",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_bounded_interval",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BoundedPeriodIntegrability",
+    "purpose": "Bounded Period Integrability. Formal statement: theorem helper_bounded_interval (C : AEMeasurable f volume) {B : ℝ} (D : ∀ t, ‖f t‖ ≤ B) : IntervalIntegrable f volume (-π) π"
+  },
+  {
+    "id": "support.ch08.helper_fourier_mode",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_fourier_mode",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Density.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CircleCharacterAsMode",
+    "purpose": "Circle Character As Mode. Formal statement: theorem helper_fourier_mode (i : ℤ) (x : ℝ) : fourier i (x : AddCircle (2*π)) = Mode i x"
+  },
+  {
+    "id": "support.ch08.helper_trig_reverse",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P195L014.definition_8_9_partial",
+      "support.ch08.helper_pair",
+      "P194L031.definition_8_9"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_trig_reverse",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Density.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialToTrigonometric",
+    "purpose": "Exponential To Trigonometric. Formal statement: theorem helper_trig_reverse (c : ℤ → ℂ) (N : ℕ) : TrigonometricPolynomial (TrigPartial c N)"
+  },
+  {
+    "id": "support.ch08.helper_band",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_band",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExhaustIntegerFrequencies",
+    "purpose": "Exhaust Integer Frequencies. Formal statement: theorem helper_band : Tendsto (fun n : ℕ => Finset.Icc (-(n:ℤ)) n) atTop atTop"
+  },
+  {
+    "id": "support.ch08.helper_coeff_match",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P195L021.definition_8_9_coeff",
+      "support.ch08.helper_fourier_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_coeff_match",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IntervalCoefficientNormalization",
+    "purpose": "Interval Coefficient Normalization. Formal statement: theorem helper_coeff_match (f : ℝ → ℂ) (n : ℤ) : fourierCoeffOn (show -π < π by linarith [pi_pos]) f n = FourierCoefficient f n"
+  },
+  {
+    "id": "support.ch08.helper_section",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P195L021.definition_8_9_coeff",
+      "support.ch08.helper_vector"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_section",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierSection",
+    "purpose": "Fourier Section. Formal statement: def helper_section (f : ℝ → ℂ) (s : Finset ℤ) : H"
+  },
+  {
+    "id": "support.ch08.helper_projection",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P195L021.definition_8_9_coeff",
+      "P196L008.definition_8_10_modes",
+      "P196L014.definition_8_10_coeff",
+      "support.ch08.helper_inner_mode",
+      "support.ch08.helper_root_square",
+      "P196L020.definition_8_10_sum",
+      "support.ch08.helper_section"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_projection",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierOrthogonalProjection",
+    "purpose": "Fourier Orthogonal Projection. Formal statement: theorem helper_projection (hf : MemLp f 2 μ) (s : Finset ℤ) : OrthogonalPartialSum NormalizedMode (hf.toLp f) s = FourierSection f s"
+  },
+  {
+    "id": "support.ch08.helper_section_norm",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P195L021.definition_8_9_coeff",
+      "P196L008.definition_8_10_modes",
+      "P196L008.definition_8_10_complex",
+      "P196L014.definition_8_10_coeff",
+      "P197L017.theorem_8_11_finite",
+      "support.ch08.helper_inner_mode",
+      "support.ch08.helper_root_square",
+      "support.ch08.helper_projection",
+      "support.ch08.helper_section"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_section_norm",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SectionEnergy",
+    "purpose": "Section Energy. Formal statement: theorem helper_section_norm (hf : MemLp f 2 μ) (s : Finset ℤ) : ‖FourierSection f s‖^2 = (∑ i ∈ s, ‖FourierCoefficient f i‖^2) * (2*π)"
+  },
+  {
+    "id": "support.ch08.helper_section_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P196L008.definition_8_10_complex",
+      "P196L031.theorem_8_11_identity",
+      "P200L003.theorem_8_16_square",
+      "support.ch08.helper_interval_energy",
+      "support.ch08.helper_projection",
+      "support.ch08.helper_section_norm",
+      "support.ch08.helper_section"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_section_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierSectionsConvergeInMean",
+    "purpose": "Fourier Sections Converge In Mean. Formal statement: theorem helper_section_limit (hf : MemLp f 2 μ) : Tendsto (FourierSection f) atTop (𝓝 (hf.toLp f))"
+  },
+  {
+    "id": "support.ch08.helper_beta",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_beta",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Beta.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaValue",
+    "purpose": "Beta Value. Formal statement: def helper_beta (x y : ℝ) := ∫ t in (0:ℝ)..1, t^(x-1)*(1-t)^(y-1)"
+  },
+  {
+    "id": "support.ch08.helper_beta_cast",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_beta_cast",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Beta.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaIntegrandCast",
+    "purpose": "Beta Integrand Cast. Formal statement: theorem helper_beta_cast (x y t : ℝ) (ht : t ∈ Ioc (0:ℝ) 1) : ((t^(x-1)*(1-t)^(y-1) : ℝ) : ℂ) = (t:ℂ)^((x:ℂ)-1)*(1-(t:ℂ))^((y:ℂ)-1)"
   }
 ]

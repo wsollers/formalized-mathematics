@@ -13,3 +13,9 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IntervalModes
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealModes
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PartialEnergy
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DirichletKernel
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LocalFourier
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Density
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Parseval
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Gamma
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Beta
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Gaussian

@@ -835,3 +835,19 @@ for 8.11 and symmetric integer intervals in 8.13. The sine quotient is
 asserted only where its denominator is nonzero. The finite sum defines
 the kernel everywhere. The convolution formulas need interval integrability
 and periodicity, without any pointwise convergence assumption.
+
+For 8.14 the pointwise representative is bounded, periodic and measurable
+almost everywhere for Lebesgue measure. The local estimate refers to actual
+values. The quotient uses a complex exponential denominator and two
+integer frequencies. Its value at the singular point does not affect
+integration. For 8.15 continuous periodic functions descend to AddCircle.
+For 8.16 the squared norm on the period is divided by 2π. Finite subsets
+of the integers give unconditional convergence, then symmetric frequency
+bands recover the printed partial sums. The L² formulation applies to
+bounded Riemann integrable functions on the interval.
+
+The positive real gamma function in 8.17–8.21 uses Mathlib's Gamma.
+The real beta integral agrees with Mathlib's complex integral by casting
+on the integration interval. Weighted AM–GM on normalized densities gives
+log convexity. The sine-squared change of variable compares integrals on
+open intervals so that singular endpoint values have no effect.

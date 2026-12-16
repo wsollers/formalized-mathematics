@@ -150015,11 +150015,51 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Pointwise convergence under a local linear bound on increments.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P198L041.theorem_8_14_error",
+        "support.ch08.helper_decay",
+        "support.ch08.helper_quotient_mem",
+        "P195L021.definition_8_9_fourier"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_14",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LocalFourierConvergence",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "formal_statement": "theorem theorem_8_14 (P : Function.Periodic f (2*\u03c0)) (C : AEMeasurable f volume) {B : \u211d} (D : \u2200 t, \u2016f t\u2016 \u2264 B) (p : 0 < \u03b4) (L : \u2200 t : \u211d, |t| < \u03b4 \u2192 \u2016f (x+t)-f x\u2016 \u2264 M*|t|) : Tendsto (fun n => FourierPartialSum f n x) atTop (\ud835\udcdd (f x))"
+    },
+    {
+      "id": "P198L041.theorem_8_14_error",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 198,
+        "printed_page": "189",
+        "line_start": 41,
+        "line_end": 24,
+        "pdf_page_end": 199
+      },
+      "original_identifier": "theorem 8 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Oscillatory integral formula for the Fourier error using the square integrable quotient.",
+      "status": "verified",
+      "dependencies": [
+        "P194L038.definition_8_9_mode",
+        "P195L021.definition_8_9_coeff",
+        "P198L009.definition_8_13_kernel",
+        "P198L022.definition_8_13_convolution",
+        "P198L047.dirichlet_error",
+        "support.ch08.helper_quotient",
+        "support.ch08.helper_mode_lower",
+        "support.ch08.helper_kernel_product",
+        "support.ch08.helper_bounded_interval",
+        "P195L021.definition_8_9_fourier"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_14_error",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierErrorFormula",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "formal_statement": "theorem theorem_8_14_error (P : Function.Periodic f (2*\u03c0)) (C : AEMeasurable f volume) {B : \u211d} (D : \u2200 t, \u2016f t\u2016 \u2264 B) (V : MemLp (FourierQuotient f x) 2 \u03bc) (N : \u2115) : FourierPartialSum f N x - f x = FourierCoefficient (FourierQuotient f x) (-(\u2191(N+1:\u2115):\u2124)) - FourierCoefficient (FourierQuotient f x) N"
     },
     {
       "id": "P198L047.dirichlet_error",
@@ -150036,12 +150076,17 @@
       "original_identifier": "dirichlet error",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Normalized kernel mass, bounded auxiliary function and oscillatory integral formula.",
-      "status": "inventoried",
-      "dependencies": [],
+      "summary": "The Dirichlet kernel has integral 2\u03c0 over a full period.",
+      "status": "verified",
+      "dependencies": [
+        "P194L038.definition_8_9_mode",
+        "P194L046.definition_8_9_mean",
+        "P198L009.definition_8_13_kernel"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.dirichlet_error",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierErrorFormula",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DirichletMass",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "formal_statement": "theorem dirichlet_error (N : \u2115) : (\u222b t in -\u03c0..\u03c0, DirichletKernel N t) = (2*\u03c0:\u2102)"
     },
     {
       "id": "P199L026.localization",
@@ -150058,11 +150103,44 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Vanishing on an open interval gives zero limit there and local agreement gives asymptotically equal sums.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P194L038.definition_8_9_mode",
+        "P195L014.definition_8_9_partial",
+        "P195L021.definition_8_9_coeff",
+        "P195L021.definition_8_9_fourier",
+        "P199L026.localization_zero",
+        "support.ch08.helper_bounded_interval"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.localization",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierLocalization",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "formal_statement": "theorem localization {g : \u211d \u2192 \u2102} (P : Function.Periodic f (2*\u03c0)) (Q : Function.Periodic g (2*\u03c0)) (C : AEMeasurable f volume) (E : AEMeasurable g volume) {B K : \u211d} (D : \u2200 t, \u2016f t\u2016 \u2264 B) (J : \u2200 t, \u2016g t\u2016 \u2264 K) (Z : f =\u1da0[\ud835\udcdd x] g) : Tendsto (fun n => FourierPartialSum f n x - FourierPartialSum g n x) atTop (\ud835\udcdd 0)"
+    },
+    {
+      "id": "P199L026.localization_zero",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 199,
+        "printed_page": "190",
+        "line_start": 26,
+        "line_end": 42
+      },
+      "original_identifier": "localization",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Vanishing on an open interval gives zero limit there and local agreement gives asymptotically equal sums.",
+      "status": "verified",
+      "dependencies": [
+        "P198L041.theorem_8_14",
+        "P195L021.definition_8_9_fourier"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.localization_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LocalVanishing",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "formal_statement": "theorem localization_zero (P : Function.Periodic f (2*\u03c0)) (C : AEMeasurable f volume) {B : \u211d} (D : \u2200 t, \u2016f t\u2016 \u2264 B) (Z : \u2200\u1da0 y in \ud835\udcdd x, f y = 0) : Tendsto (fun n => FourierPartialSum f n x) atTop (\ud835\udcdd 0)"
     },
     {
       "id": "P199L043.theorem_8_15",
@@ -150079,11 +150157,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Continuous periodic functions admit uniform approximation by trigonometric polynomials.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P195L014.definition_8_9_partial",
+        "support.ch08.helper_fourier_mode",
+        "support.ch08.helper_trig_reverse",
+        "P194L031.definition_8_9"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_15",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigonometricApproximation",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Density.lean",
+      "formal_statement": "theorem theorem_8_15 {f : \u211d \u2192 \u2102} (Cf : Continuous f) (P : Function.Periodic f (2*\u03c0)) {\u03b5 : \u211d} (p : 0 < \u03b5) : \u2203 g, TrigonometricPolynomial g \u2227 \u2200 t, \u2016g t - f t\u2016 < \u03b5"
     },
     {
       "id": "P200L003.theorem_8_16",
@@ -150101,11 +150185,99 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Mean square convergence, mixed integral formula and energy identity for periodic integrable functions.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_interval_energy",
+        "support.ch08.helper_l2_sum",
+        "support.ch08.helper_band",
+        "support.ch08.helper_section_limit",
+        "P195L021.definition_8_9_coeff",
+        "P195L021.definition_8_9_fourier",
+        "support.ch08.helper_section"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_16",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ParsevalIdentity",
-      "lean_file": null
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MeanSquareConvergence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "formal_statement": "theorem theorem_8_16 (hf : MemLp f 2 \u03bc) : Tendsto (fun n => (\u222b t in -\u03c0..\u03c0, \u2016f t - FourierPartialSum f n t\u2016^2)/(2*\u03c0)) atTop (\ud835\udcdd 0)"
+    },
+    {
+      "id": "P200L003.theorem_8_16_error",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 200,
+        "printed_page": "191",
+        "line_start": 3,
+        "line_end": 6,
+        "pdf_page_end": 201
+      },
+      "original_identifier": "theorem 8 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Mean square convergence, mixed integral formula and energy identity for periodic integrable functions.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_section"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_16_error",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ParsevalPairingError",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "formal_statement": "theorem theorem_8_16_error (u v : H) (s : Finset \u2124) (f : \u211d \u2192 \u2102) : \u2016inner \u2102 v u - inner \u2102 v (FourierSection f s)\u2016 \u2264 \u2016v\u2016 * \u2016u - FourierSection f s\u2016"
+    },
+    {
+      "id": "P200L003.theorem_8_16_mixed",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 200,
+        "printed_page": "191",
+        "line_start": 3,
+        "line_end": 6,
+        "pdf_page_end": 201
+      },
+      "original_identifier": "theorem 8 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Mean square convergence, mixed integral formula and energy identity for periodic integrable functions.",
+      "status": "verified",
+      "dependencies": [
+        "P196L014.definition_8_10_integral",
+        "P200L041.parseval_finite",
+        "support.ch08.helper_section_limit",
+        "P195L021.definition_8_9_coeff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_16_mixed",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MixedParsevalIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "formal_statement": "theorem theorem_8_16_mixed (hf : MemLp f 2 \u03bc) (hg : MemLp g 2 \u03bc) : HasSum (fun n => FourierCoefficient f n * conj (FourierCoefficient g n)) ((\u222b t in -\u03c0..\u03c0, f t * conj (g t))/(2*\u03c0:\u2102))"
+    },
+    {
+      "id": "P200L003.theorem_8_16_square",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 200,
+        "printed_page": "191",
+        "line_start": 3,
+        "line_end": 6,
+        "pdf_page_end": 201
+      },
+      "original_identifier": "theorem 8 16",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Mean square convergence, mixed integral formula and energy identity for periodic integrable functions.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_coeff_match",
+        "P195L021.definition_8_9_coeff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_16_square",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ParsevalSquareSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "formal_statement": "theorem theorem_8_16_square (hf : MemLp f 2 \u03bc) : HasSum (fun n => \u2016FourierCoefficient f n\u2016^2) ((\u222b t in -\u03c0..\u03c0, \u2016f t\u2016^2)/(2*\u03c0))"
     },
     {
       "id": "P200L018.quadratic_mean",
@@ -150122,11 +150294,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Normalized integral square norm.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.quadratic_mean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.QuadraticMean",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "formal_statement": "def quadratic_mean (f : \u211d \u2192 \u2102) := \u221a((\u222b t in -\u03c0..\u03c0, \u2016f t\u2016^2)/(2*\u03c0))"
     },
     {
       "id": "P200L023.periodic_density",
@@ -150143,11 +150316,23 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Continuous periodic approximation and mean-square contraction of Fourier partial sums.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P194L038.definition_8_9_mode",
+        "P194L043.definition_8_9_periodic",
+        "P195L014.definition_8_9_partial",
+        "P195L021.definition_8_9_fourier",
+        "P197L041.definition_8_13_bound",
+        "P198L003.definition_8_13_energy",
+        "P200L003.theorem_8_16",
+        "support.ch08.helper_trig_reverse",
+        "P195L021.definition_8_9_coeff",
+        "P200L018.quadratic_mean"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.periodic_density",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PeriodicMeanApproximation",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "formal_statement": "theorem periodic_density (hf : MemLp f 2 \u03bc) {\u03b5 : \u211d} (p : 0 < \u03b5) : (\u2203 g : \u211d \u2192 \u2102, Continuous g \u2227 Function.Periodic g (2*\u03c0) \u2227 QuadraticMean (fun t => f t - g t) < \u03b5) \u2227 \u2200 n, QuadraticMean (FourierPartialSum f n) \u2264 QuadraticMean f"
     },
     {
       "id": "P200L041.parseval_finite",
@@ -150165,11 +150350,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Pairing of a partial sum and a function equals the finite coefficient pairing, with Schwarz error bound.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P195L021.definition_8_9_coeff",
+        "support.ch08.helper_inner_mode",
+        "support.ch08.helper_section"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.parseval_finite",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ParsevalFinitePairing",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "formal_statement": "theorem parseval_finite (hg : MemLp g 2 \u03bc) (f : \u211d \u2192 \u2102) (s : Finset \u2124) : inner \u2102 (hg.toLp g) (FourierSection f s) = (\u2211 n \u2208 s, FourierCoefficient f n * conj (FourierCoefficient g n)) * (2*\u03c0:\u2102)"
     },
     {
       "id": "P201L020.definition_8_17",
@@ -150186,11 +150376,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Convergent positive-axis integral defining the gamma function for positive arguments.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_17",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaIntegral",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Gamma.lean",
+      "formal_statement": "theorem definition_8_17 {s : \u211d} (hs : 0 < s) : IntegrableOn (fun x : \u211d => exp (-x)*x^(s-1)) (Ioi 0) \u2227 Gamma s = \u222b x in Ioi 0, exp (-x)*x^(s-1)"
     },
     {
       "id": "P201L029.theorem_8_18",
@@ -150207,11 +150398,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Recurrence, factorial values, logarithmic convexity and the Holder estimate.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_18",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaProperties",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Gamma.lean",
+      "formal_statement": "theorem theorem_8_18 : (\u2200 s : \u211d, 0 < s \u2192 Gamma (s+1) = s * Gamma s) \u2227 (\u2200 n : \u2115, Gamma (n+1) = n.factorial) \u2227 ConvexOn \u211d (Ioi 0) (log \u2218 Gamma) \u2227 \u2200 s t a b : \u211d, 0 < s \u2192 0 < t \u2192 0 < a \u2192 0 < b \u2192 a+b = 1 \u2192 Gamma (a*s+b*t) \u2264 Gamma s ^ a * Gamma t ^ b"
     },
     {
       "id": "P202L003.theorem_8_19",
@@ -150228,11 +150420,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Positive normalized log-convex solutions of the recurrence coincide with gamma.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_19",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BohrMollerup",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Gamma.lean",
+      "formal_statement": "theorem theorem_8_19 {f : \u211d \u2192 \u211d} (C : ConvexOn \u211d (Ioi 0) (log \u2218 f)) (R : \u2200 {x : \u211d}, 0 < x \u2192 f (x+1) = x*f x) (P : \u2200 {x : \u211d}, 0 < x \u2192 0 < f x) (N : f 1 = 1) : EqOn f Gamma (Ioi 0)"
     },
     {
       "id": "P202L010.gamma_log_bounds",
@@ -150249,11 +150442,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Logarithmic difference quotient inequalities and finite-product error estimate for arguments in the unit interval.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.gamma_log_bounds",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaLogBounds",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Gamma.lean",
+      "formal_statement": "theorem gamma_log_bounds {g : \u211d \u2192 \u211d} (C : ConvexOn \u211d (Ioi 0) g) (R : \u2200 {y : \u211d}, 0 < y \u2192 g (y+1) = g y + log y) {x : \u211d} (hx : 0 < x) (h : x \u2264 1) {n : \u2115} (hn : 2 \u2264 n) : g n + x*log (n-1) \u2264 g (n+x) \u2227 g (n+x) \u2264 g n + x*log n \u2227 g 1 + logGammaSeq x n \u2264 g x \u2227 g x \u2264 g 1 + x*log (n+1) - x*log n + logGammaSeq x n"
     },
     {
       "id": "P202L034.gamma_limit",
@@ -150270,11 +150464,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Finite product limit for every positive argument.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.gamma_limit",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.EulerGammaLimit",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Gamma.lean",
+      "formal_statement": "theorem gamma_limit {x : \u211d} (hx : 0 < x) : Tendsto (fun n : \u2115 => (n:\u211d)^x * n.factorial / \u220f k \u2208 Finset.range (n+1), (x+k)) atTop (\ud835\udcdd (Gamma x))"
     },
     {
       "id": "P202L042.theorem_8_20",
@@ -150292,11 +150487,41 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Integral of the beta density equals the gamma quotient for positive arguments.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_beta",
+        "support.ch08.helper_beta_cast"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_20",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaIntegral",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Beta.lean",
+      "formal_statement": "theorem theorem_8_20 {x y : \u211d} (hx : 0 < x) (hy : 0 < y) : IntervalIntegrable (fun t : \u211d => t^(x-1)*(1-t)^(y-1)) volume 0 1 \u2227 BetaValue x y = Gamma x * Gamma y / Gamma (x+y)"
+    },
+    {
+      "id": "P202L042.theorem_8_20_convex",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 202,
+        "printed_page": "193",
+        "line_start": 42,
+        "line_end": 21,
+        "pdf_page_end": 203
+      },
+      "original_identifier": "theorem 8 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integral of the beta density equals the gamma quotient for positive arguments.",
+      "status": "verified",
+      "dependencies": [
+        "P202L042.theorem_8_20",
+        "support.ch08.helper_beta"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_20_convex",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaLogConvexity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Beta.lean",
+      "formal_statement": "theorem theorem_8_20_convex {y : \u211d} (hy : 0 < y) : ConvexOn \u211d (Ioi 0) (fun x => log (BetaValue x y))"
     },
     {
       "id": "P203L003.beta_properties",
@@ -150313,11 +150538,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Unit argument value, log convexity, recurrence and normalization in the first variable.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P202L042.theorem_8_20",
+        "support.ch08.helper_beta"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.beta_properties",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaProperties",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Beta.lean",
+      "formal_statement": "theorem beta_properties {y : \u211d} (hy : 0 < y) : BetaValue 1 y = 1/y \u2227 (\u2200 x : \u211d, 0 < x \u2192 BetaValue (x+1) y = x/(x+y)*BetaValue x y) \u2227 \u2200 x : \u211d, 0 < x \u2192 Gamma (x+y)/Gamma y * BetaValue x y = Gamma x"
     },
     {
       "id": "P203L022.theorem_8_21",
@@ -150334,11 +150563,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Beta integral under the sine squared substitution.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P202L042.theorem_8_20",
+        "support.ch08.helper_beta"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_21",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigonometricBeta",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Beta.lean",
+      "formal_statement": "theorem theorem_8_21 {x y : \u211d} (hx : 0 < x) (hy : 0 < y) : 2 * (\u222b t in (0:\u211d)..\u03c0/2, sin t ^ (2*x-1) * cos t ^ (2*y-1)) = Gamma x * Gamma y / Gamma (x+y)"
     },
     {
       "id": "P203L027.gamma_half",
@@ -150355,11 +150588,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Gamma at one half equals the square root of pi.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.gamma_half",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaHalfValue",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Gaussian.lean",
+      "formal_statement": "theorem gamma_half : Gamma (1/2) = \u221a\u03c0 := Gamma_one_half_eq"
     },
     {
       "id": "P203L029.gamma_square",
@@ -150376,11 +150610,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Gamma integral after squaring the integration variable.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.gamma_square",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GaussianGammaSubstitution",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Gaussian.lean",
+      "formal_statement": "theorem gamma_square {x : \u211d} (hx : 0 < x) : Gamma x = 2 * \u222b t in Ioi (0:\u211d), t^(2*x-1)*exp (-(t^2))"
     },
     {
       "id": "P203L032.gaussian",
@@ -150397,11 +150632,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Full real Gaussian integral.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.gaussian",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GaussianIntegral",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Gaussian.lean",
+      "formal_statement": "theorem gaussian : (\u222b t : \u211d, exp (-(t^2))) = \u221a\u03c0"
     },
     {
       "id": "P203L036.duplication",
@@ -150418,11 +150654,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Gamma duplication formula for positive arguments.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.duplication",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaDuplication",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Gaussian.lean",
+      "formal_statement": "theorem duplication {x : \u211d} (hx : 0 < x) : Gamma x = 2^(x-1)/\u221a\u03c0 * (Gamma (x/2) * Gamma ((x+1)/2))"
     },
     {
       "id": "P203L041.theorem_8_22",
@@ -223731,7 +223968,8 @@
         "P198L022.definition_8_13_convolution",
         "P198L034.period_integral",
         "P198L041.theorem_8_14",
-        "P198L047.dirichlet_error"
+        "P198L047.dirichlet_error",
+        "P198L041.theorem_8_14_error"
       ],
       "excluded_ids": [
         "P198L001",
@@ -223762,7 +224000,9 @@
         "P198L041.theorem_8_14",
         "P198L047.dirichlet_error",
         "P199L026.localization",
-        "P199L043.theorem_8_15"
+        "P199L043.theorem_8_15",
+        "P198L041.theorem_8_14_error",
+        "P199L026.localization_zero"
       ],
       "excluded_ids": [
         "P199L001",
@@ -223797,7 +224037,10 @@
         "P200L003.theorem_8_16",
         "P200L018.quadratic_mean",
         "P200L023.periodic_density",
-        "P200L041.parseval_finite"
+        "P200L041.parseval_finite",
+        "P200L003.theorem_8_16_square",
+        "P200L003.theorem_8_16_mixed",
+        "P200L003.theorem_8_16_error"
       ],
       "excluded_ids": [
         "P200L001",
@@ -223830,7 +224073,10 @@
         "P200L003.theorem_8_16",
         "P200L041.parseval_finite",
         "P201L020.definition_8_17",
-        "P201L029.theorem_8_18"
+        "P201L029.theorem_8_18",
+        "P200L003.theorem_8_16_square",
+        "P200L003.theorem_8_16_mixed",
+        "P200L003.theorem_8_16_error"
       ],
       "excluded_ids": [
         "P201L001",
@@ -223860,7 +224106,8 @@
         "P202L003.theorem_8_19",
         "P202L010.gamma_log_bounds",
         "P202L034.gamma_limit",
-        "P202L042.theorem_8_20"
+        "P202L042.theorem_8_20",
+        "P202L042.theorem_8_20_convex"
       ],
       "excluded_ids": [
         "P202L001",
@@ -223896,7 +224143,8 @@
         "P203L029.gamma_square",
         "P203L032.gaussian",
         "P203L036.duplication",
-        "P203L041.theorem_8_22"
+        "P203L041.theorem_8_22",
+        "P202L042.theorem_8_20_convex"
       ],
       "excluded_ids": [
         "P203L001",
@@ -230238,6 +230486,225 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/DirichletKernel.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TranslatedMode",
       "purpose": "Translated Mode. Formal statement: theorem helper_mode_shift (n : \u2124) (x t : \u211d) : Mode n (x-t) = Mode (-n) t * Mode n x"
+    },
+    {
+      "id": "support.ch08.helper_decay",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P195L021.definition_8_9_coeff",
+        "P196L008.definition_8_10_modes",
+        "P196L008.definition_8_10_complex",
+        "P196L014.definition_8_10_coeff",
+        "P197L023.theorem_8_12",
+        "support.ch08.helper_inner_mode",
+        "support.ch08.helper_root_square"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_decay",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DecayAlongDistinctModes",
+      "purpose": "Decay Along Distinct Modes. Formal statement: theorem helper_decay (hf : MemLp f 2 \u03bc) {k : \u2115 \u2192 \u2124} (K : Function.Injective k) : Tendsto (fun n => FourierCoefficient f (k n)) atTop (\ud835\udcdd 0)"
+    },
+    {
+      "id": "support.ch08.helper_mode_lower",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P194L038.definition_8_9_mode"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_mode_lower",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModeDenominatorEstimate",
+      "purpose": "Mode Denominator Estimate. Formal statement: theorem helper_mode_lower {t : \u211d} (ht : |t| \u2264 \u03c0) : 2/\u03c0 * |t| \u2264 \u2016Mode 1 t - 1\u2016"
+    },
+    {
+      "id": "support.ch08.helper_quotient",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P194L038.definition_8_9_mode"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_quotient",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierQuotient",
+      "purpose": "Fourier Quotient. Formal statement: def helper_quotient (f : \u211d \u2192 \u2102) (x t : \u211d)"
+    },
+    {
+      "id": "support.ch08.helper_quotient_mem",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P194L038.definition_8_9_mode",
+        "support.ch08.helper_quotient",
+        "support.ch08.helper_mode_lower"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_quotient_mem",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierQuotientSquareIntegrable",
+      "purpose": "Fourier Quotient Square Integrable. Formal statement: theorem helper_quotient_mem (C : AEMeasurable f volume) {B : \u211d} (D : \u2200 t, \u2016f t\u2016 \u2264 B) (p : 0 < \u03b4) (L : \u2200 t : \u211d, |t| < \u03b4 \u2192 \u2016f (x+t)-f x\u2016 \u2264 M*|t|) : MemLp (FourierQuotient f x) 2 \u03bc"
+    },
+    {
+      "id": "support.ch08.helper_kernel_product",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P198L009.definition_8_13_kernel",
+        "support.ch08.helper_modes",
+        "P194L038.definition_8_9_mode"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_kernel_product",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.KernelTelescopingIdentity",
+      "purpose": "Kernel Telescoping Identity. Formal statement: theorem helper_kernel_product (N : \u2115) (t : \u211d) : (Mode 1 t - 1)*DirichletKernel N t = Mode (N+1:\u2115) t - Mode (-(N:\u2124)) t"
+    },
+    {
+      "id": "support.ch08.helper_bounded_interval",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_bounded_interval",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LocalFourier.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BoundedPeriodIntegrability",
+      "purpose": "Bounded Period Integrability. Formal statement: theorem helper_bounded_interval (C : AEMeasurable f volume) {B : \u211d} (D : \u2200 t, \u2016f t\u2016 \u2264 B) : IntervalIntegrable f volume (-\u03c0) \u03c0"
+    },
+    {
+      "id": "support.ch08.helper_fourier_mode",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P194L038.definition_8_9_mode"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_fourier_mode",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Density.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CircleCharacterAsMode",
+      "purpose": "Circle Character As Mode. Formal statement: theorem helper_fourier_mode (i : \u2124) (x : \u211d) : fourier i (x : AddCircle (2*\u03c0)) = Mode i x"
+    },
+    {
+      "id": "support.ch08.helper_trig_reverse",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P194L038.definition_8_9_mode",
+        "P195L014.definition_8_9_partial",
+        "support.ch08.helper_pair",
+        "P194L031.definition_8_9"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_trig_reverse",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Density.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialToTrigonometric",
+      "purpose": "Exponential To Trigonometric. Formal statement: theorem helper_trig_reverse (c : \u2124 \u2192 \u2102) (N : \u2115) : TrigonometricPolynomial (TrigPartial c N)"
+    },
+    {
+      "id": "support.ch08.helper_band",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_band",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExhaustIntegerFrequencies",
+      "purpose": "Exhaust Integer Frequencies. Formal statement: theorem helper_band : Tendsto (fun n : \u2115 => Finset.Icc (-(n:\u2124)) n) atTop atTop"
+    },
+    {
+      "id": "support.ch08.helper_coeff_match",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P195L021.definition_8_9_coeff",
+        "support.ch08.helper_fourier_mode"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_coeff_match",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IntervalCoefficientNormalization",
+      "purpose": "Interval Coefficient Normalization. Formal statement: theorem helper_coeff_match (f : \u211d \u2192 \u2102) (n : \u2124) : fourierCoeffOn (show -\u03c0 < \u03c0 by linarith [pi_pos]) f n = FourierCoefficient f n"
+    },
+    {
+      "id": "support.ch08.helper_section",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P195L021.definition_8_9_coeff",
+        "support.ch08.helper_vector"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_section",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierSection",
+      "purpose": "Fourier Section. Formal statement: def helper_section (f : \u211d \u2192 \u2102) (s : Finset \u2124) : H"
+    },
+    {
+      "id": "support.ch08.helper_projection",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P195L021.definition_8_9_coeff",
+        "P196L008.definition_8_10_modes",
+        "P196L014.definition_8_10_coeff",
+        "support.ch08.helper_inner_mode",
+        "support.ch08.helper_root_square",
+        "P196L020.definition_8_10_sum",
+        "support.ch08.helper_section"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_projection",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierOrthogonalProjection",
+      "purpose": "Fourier Orthogonal Projection. Formal statement: theorem helper_projection (hf : MemLp f 2 \u03bc) (s : Finset \u2124) : OrthogonalPartialSum NormalizedMode (hf.toLp f) s = FourierSection f s"
+    },
+    {
+      "id": "support.ch08.helper_section_norm",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P195L021.definition_8_9_coeff",
+        "P196L008.definition_8_10_modes",
+        "P196L008.definition_8_10_complex",
+        "P196L014.definition_8_10_coeff",
+        "P197L017.theorem_8_11_finite",
+        "support.ch08.helper_inner_mode",
+        "support.ch08.helper_root_square",
+        "support.ch08.helper_projection",
+        "support.ch08.helper_section"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_section_norm",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SectionEnergy",
+      "purpose": "Section Energy. Formal statement: theorem helper_section_norm (hf : MemLp f 2 \u03bc) (s : Finset \u2124) : \u2016FourierSection f s\u2016^2 = (\u2211 i \u2208 s, \u2016FourierCoefficient f i\u2016^2) * (2*\u03c0)"
+    },
+    {
+      "id": "support.ch08.helper_section_limit",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P196L008.definition_8_10_complex",
+        "P196L031.theorem_8_11_identity",
+        "P200L003.theorem_8_16_square",
+        "support.ch08.helper_interval_energy",
+        "support.ch08.helper_projection",
+        "support.ch08.helper_section_norm",
+        "support.ch08.helper_section"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_section_limit",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Parseval.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierSectionsConvergeInMean",
+      "purpose": "Fourier Sections Converge In Mean. Formal statement: theorem helper_section_limit (hf : MemLp f 2 \u03bc) : Tendsto (FourierSection f) atTop (\ud835\udcdd (hf.toLp f))"
+    },
+    {
+      "id": "support.ch08.helper_beta",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_beta",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Beta.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaValue",
+      "purpose": "Beta Value. Formal statement: def helper_beta (x y : \u211d) := \u222b t in (0:\u211d)..1, t^(x-1)*(1-t)^(y-1)"
+    },
+    {
+      "id": "support.ch08.helper_beta_cast",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_beta_cast",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Beta.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaIntegrandCast",
+      "purpose": "Beta Integrand Cast. Formal statement: theorem helper_beta_cast (x y t : \u211d) (ht : t \u2208 Ioc (0:\u211d) 1) : ((t^(x-1)*(1-t)^(y-1) : \u211d) : \u2102) = (t:\u2102)^((x:\u2102)-1)*(1-(t:\u2102))^((y:\u2102)-1)"
     }
   ],
   "source_issues": [

@@ -123,3 +123,5 @@ Logarithms, Trigonometry and Roots cover 8.6–8.8. Modes and
 TrigPolynomials cover Definition 8.9 and equations (59)–(63).
 Projection, IntervalModes, RealModes, PartialEnergy and DirichletKernel
 cover 8.10–8.13.
+
+The modules LocalFourier, Density, Parseval, Gamma, Beta and Gaussian cover 8.14–8.21.

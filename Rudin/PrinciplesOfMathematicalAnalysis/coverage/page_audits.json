@@ -7066,7 +7066,8 @@
       "P198L022.definition_8_13_convolution",
       "P198L034.period_integral",
       "P198L041.theorem_8_14",
-      "P198L047.dirichlet_error"
+      "P198L047.dirichlet_error",
+      "P198L041.theorem_8_14_error"
     ],
     "excluded_ids": [
       "P198L001",
@@ -7097,7 +7098,9 @@
       "P198L041.theorem_8_14",
       "P198L047.dirichlet_error",
       "P199L026.localization",
-      "P199L043.theorem_8_15"
+      "P199L043.theorem_8_15",
+      "P198L041.theorem_8_14_error",
+      "P199L026.localization_zero"
     ],
     "excluded_ids": [
       "P199L001",
@@ -7132,7 +7135,10 @@
       "P200L003.theorem_8_16",
       "P200L018.quadratic_mean",
       "P200L023.periodic_density",
-      "P200L041.parseval_finite"
+      "P200L041.parseval_finite",
+      "P200L003.theorem_8_16_square",
+      "P200L003.theorem_8_16_mixed",
+      "P200L003.theorem_8_16_error"
     ],
     "excluded_ids": [
       "P200L001",
@@ -7165,7 +7171,10 @@
       "P200L003.theorem_8_16",
       "P200L041.parseval_finite",
       "P201L020.definition_8_17",
-      "P201L029.theorem_8_18"
+      "P201L029.theorem_8_18",
+      "P200L003.theorem_8_16_square",
+      "P200L003.theorem_8_16_mixed",
+      "P200L003.theorem_8_16_error"
     ],
     "excluded_ids": [
       "P201L001",
@@ -7195,7 +7204,8 @@
       "P202L003.theorem_8_19",
       "P202L010.gamma_log_bounds",
       "P202L034.gamma_limit",
-      "P202L042.theorem_8_20"
+      "P202L042.theorem_8_20",
+      "P202L042.theorem_8_20_convex"
     ],
     "excluded_ids": [
       "P202L001",
@@ -7231,7 +7241,8 @@
       "P203L029.gamma_square",
       "P203L032.gaussian",
       "P203L036.duplication",
-      "P203L041.theorem_8_22"
+      "P203L041.theorem_8_22",
+      "P202L042.theorem_8_20_convex"
     ],
     "excluded_ids": [
       "P203L001",
