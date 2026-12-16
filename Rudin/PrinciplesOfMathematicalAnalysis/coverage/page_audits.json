@@ -10592,5 +10592,44 @@
       "P296L046",
       "P296L048"
     ]
+  },
+  "297": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "3e5395fbb604eadf111282b5eb324670eb49c32d5cdc70d388447159568245c2",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P297L003.theorem_10_50_chain",
+      "P297L014.theorem_10_51",
+      "P297L021.theorem_10_51_density",
+      "P297L031.exercise_10_1",
+      "P297L040.exercise_10_2",
+      "P297L040.exercise_10_2_series",
+      "P297L040.exercise_10_2_x",
+      "P297L040.exercise_10_2_y",
+      "P297L040.exercise_10_2_support",
+      "P297L040.exercise_10_2_continuous",
+      "P297L040.exercise_10_2_unbounded"
+    ],
+    "excluded_ids": [
+      "P297L001",
+      "P297L003",
+      "P297L005",
+      "P297L007",
+      "P297L010",
+      "P297L014",
+      "P297L017",
+      "P297L021",
+      "P297L025",
+      "P297L027",
+      "P297L029",
+      "P297L031",
+      "P297L033",
+      "P297L036",
+      "P297L039",
+      "P297L042",
+      "P297L045",
+      "P297L048"
+    ]
   }
 }

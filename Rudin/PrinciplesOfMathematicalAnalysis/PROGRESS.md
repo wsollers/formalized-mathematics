@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 10 through PDF 296.
-Verified through Example 10.47 except for the C² regularity in 10.43(b′). Twenty disputed originals
+Updated 2026-12-16. Reviewed Chapter 10 through PDF 297.
+Verified through Chapter 10 Exercise 2 except for the C² regularity in 10.43(b′). Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,14 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 296 (PDF 1–296) |
+| Fully image-audited pages | 297 (PDF 1–297) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,397 |
+| Verified source declarations | 2,419 |
 | Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 32 (20 disputed, 12 pending) |
-| Direct aliases checked | 3,123 |
-| Verified supporting declarations counted separately | 726 |
-| Chapter 10 verified source / supporting declarations | 380 / 147 |
+| Total inventoried unverified source entries | 21 (20 disputed, 1 pending) |
+| Direct aliases checked | 3,158 |
+| Verified supporting declarations counted separately | 739 |
+| Chapter 10 verified source / supporting declarations | 402 / 160 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -35,14 +35,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 799 |
-| Reviewed candidate dispositions | 4,853 |
+| Remaining unreviewed OCR paragraph candidates | 781 |
+| Reviewed candidate dispositions | 4,871 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,397 verified entries include definitions, examples, identities, claims,
+2,419 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -538,10 +538,12 @@ For 10.39, the proof uses radial averaging and contraction so it never assumes t
 
 The scan on PDF 290, line 45, requires a C² vector potential in 10.43(b′). Exactness directly supplies a C¹ potential, proved as a separate consequence. The stronger regularity is pending. For 10.43(a′), the specified gradient determines all first derivatives, so the scalar potential gains the required derivative. Surface area uses Euclidean length, and tagged box convergence justifies weighted tangent-plane approximation. The torus change of variables uses interior injectivity with a null boundary.
 
+Vector Stokes uses signed surface chains with the boundary convention of 10.30. Divergence uses the positive decomposition of 10.31. Exercise 1 works for compact sets via bounded measurable slices. Exercise 2 indexes the first bump by zero and derives local unboundedness from Fubini and the unequal iterated integrals.
+
 ## Validation
 
 Both build cascades passed through Theorem 10.38 on PDF 287. All 17 checker regression tests passed.
-The shared compiler audit checked 3,123 declarations and 6,246 constants
+The shared compiler audit checked 3,158 declarations and 6,316 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -551,5 +553,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Section 10.48, PDF 295 / printed 286.
+The next source position is Chapter 10 Exercise 3, PDF 298 / printed 289.
 The PDF and OCR remain outside Git.

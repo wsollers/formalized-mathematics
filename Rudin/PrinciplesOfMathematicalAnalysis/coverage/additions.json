@@ -60390,11 +60390,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The tangent is the derivative vector.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CurveTangent",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorIntegral.lean",
+    "formal_statement": "def definition_10_48 (γ : ℝ → R 3) := deriv γ"
   },
   {
     "id": "P295L026.definition_10_48_unit",
@@ -60411,11 +60412,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Normalize a vector using the first coordinate unit vector at zero.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch10.helper_length"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_unit",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChosenDirection",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorIntegral.lean",
+    "formal_statement": "def definition_10_48_unit (x : R 3) : R 3"
   },
   {
     "id": "P295L026.definition_10_48_length",
@@ -60432,11 +60436,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The chosen direction has length one even at zero.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P295L026.definition_10_48_unit",
+      "support.ch10.helper_length",
+      "support.ch10.helper_length_pos"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_length",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionUnit",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorIntegral.lean",
+    "formal_statement": "theorem definition_10_48_length (x : R 3) : len (dir x) = 1"
   },
   {
     "id": "P295L027.definition_10_48_factor",
@@ -60453,11 +60462,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "A vector equals its Euclidean length times its chosen unit direction.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P295L026.definition_10_48_unit",
+      "support.ch10.helper_length",
+      "support.ch10.helper_length_pos"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_factor",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionFactorization",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorIntegral.lean",
+    "formal_statement": "theorem definition_10_48_factor (x : R 3) : len x • dir x = x"
   },
   {
     "id": "P295L032.definition_10_48_dot",
@@ -60474,11 +60488,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The circulation integral integrates the field dotted with the velocity.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P263L026.definition_10_11_line",
+      "P290L006.definition_10_42_line",
+      "P295L017.definition_10_48"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_dot",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CirculationDotProduct",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorIntegral.lean",
+    "formal_statement": "theorem definition_10_48_dot (F : (R 3) → R 3) (h : ∀ t ∈ Icc (0:ℝ) 1, DifferentiableAt ℝ γ t) : IntF (lf F) ((fun u : R 1 => u 0) ⁻¹' Icc 0 1) (fun u => γ (u 0)) = ∫ t in (0:ℝ)..1, F (γ t) ⬝ᵥ definition_10_48 γ t"
   },
   {
     "id": "P295L041.definition_10_48_integral",
@@ -60495,11 +60515,19 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Integrate the tangential component against speed.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P290L006.definition_10_42_line",
+      "P295L026.definition_10_48_unit",
+      "P295L032.definition_10_48_dot",
+      "support.ch10.helper_length",
+      "support.ch10.helper_direction_dot"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_integral",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TangentialIntegral",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorIntegral.lean",
+    "formal_statement": "theorem definition_10_48_integral (F : (R 3) → R 3) (h : ∀ t ∈ Icc (0:ℝ) 1, DifferentiableAt ℝ γ t) : IntF (lf F) ((fun u : R 1 => u 0) ⁻¹' Icc 0 1) (fun u => γ (u 0)) = ∫ t in (0:ℝ)..1, (F (γ t) ⬝ᵥ dir (deriv γ t)) * len (deriv γ t)"
   },
   {
     "id": "P296L003.definition_10_48_image",
@@ -60516,11 +60544,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "An injective parametrization lets a direction descend to the image.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_48_image",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionOnImage",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorIntegral.lean",
+    "formal_statement": "theorem definition_10_48_image {X : Type*} {D : Set X} {g : X → R 3} (h : InjOn g D) (v : X → R 3) : ∃ t : (R 3) → R 3, ∀ x ∈ D, t (g x) = v x"
   },
   {
     "id": "P296L008.definition_10_49",
@@ -60537,11 +60566,19 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Integrating the flux form gives the integral of the dot product with the oriented normal.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P263L032.definition_10_11_matrix",
+      "P290L009.definition_10_42_flux",
+      "P292L021.definition_10_46",
+      "support.ch10.helper_axial_eval",
+      "support.ch10.helper_axial_flux"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_49",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FluxDotProduct",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorIntegral.lean",
+    "formal_statement": "theorem definition_10_49 (F : (R 3) → R 3) (m : MeasurableSet D) (h : ∀ p ∈ D, DifferentiableAt ℝ Φ p) : IntF (ff F) D Φ = ∫ p in D, F (Φ p) ⬝ᵥ N Φ p"
   },
   {
     "id": "P296L023.definition_10_49_normal",
@@ -60558,11 +60595,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Use the same normalization convention at singular points.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P292L021.definition_10_46",
+      "P295L026.definition_10_48_unit"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_49_normal",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnitNormal",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorIntegral.lean",
+    "formal_statement": "def definition_10_49_normal (Φ : (R 2) → R 3) (p : R 2) := dir (N Φ p)"
   },
   {
     "id": "P296L028.definition_10_49_integral",
@@ -60579,11 +60620,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Integrate the normal component with respect to area.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P290L009.definition_10_42_flux",
+      "P292L021.definition_10_46",
+      "P296L008.definition_10_49",
+      "P296L023.definition_10_49_normal",
+      "support.ch10.helper_length",
+      "support.ch10.helper_direction_dot"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_49_integral",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NormalAreaIntegral",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorIntegral.lean",
+    "formal_statement": "theorem definition_10_49_integral (F : (R 3) → R 3) (m : MeasurableSet D) (h : ∀ p ∈ D, DifferentiableAt ℝ Φ p) : IntF (ff F) D Φ = ∫ p in D, (F (Φ p) ⬝ᵥ definition_10_49_normal Φ p) * len (N Φ p)"
   },
   {
     "id": "P296L043.theorem_10_50",
@@ -60600,10 +60650,325 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The flux of curl equals boundary circulation.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P279L003.definition_10_30_chain",
+      "P279L025.definition_10_30_total",
+      "P281L039.theorem_10_33",
+      "P290L024.definition_10_42_curl",
+      "P291L006.theorem_10_43_curl_form",
+      "P297L003.theorem_10_50_chain",
+      "support.ch10.helper_boundary_chain",
+      "support.ch10.helper_equal_integrals",
+      "support.ch10.helper_field_smooth",
+      "support.ch10.helper_circulation",
+      "support.ch10.helper_flux_integral",
+      "support.ch10.helper_flux_eq"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_50",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VectorStokes",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorStokes.lean",
+    "formal_statement": "theorem theorem_10_50 {C : List (ℤˣ × ((R 2) → R 3))} (o : IsOpen E) (h : definition_10_30_chain E C) (c : ContDiffOn ℝ 1 F E) : helper_flux_integral (curl F) C = helper_circulation F (bd C)"
+  },
+  {
+    "id": "P297L003.theorem_10_50_chain",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 3,
+      "line_end": 12
+    },
+    "original_identifier": "theorem 10 50 chain",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Tangential line integration extends to signed one-chains by adding with orientation.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_closed",
+      "P263L032.definition_10_11_matrix",
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P290L006.definition_10_42_line",
+      "support.ch10.helper_direction_dot",
+      "support.ch10.helper_circulation"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_50_chain",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChainTangentialIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorStokes.lean",
+    "formal_statement": "theorem theorem_10_50_chain {C : List (ℤˣ × ((R 1) → R 3))} (h : definition_10_30_chain E C) (F : (R 3) → R 3) : Cint C (lf F) = helper_circulation F C"
+  },
+  {
+    "id": "P297L014.theorem_10_51",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 14,
+      "line_end": 19
+    },
+    "original_identifier": "theorem 10 51",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For a positively bounded closed region the integrated divergence equals the outward flux.",
+    "status": "verified",
+    "dependencies": [
+      "P280L012.definition_10_31_union",
+      "P290L028.definition_10_42_div",
+      "P297L021.theorem_10_51_density",
+      "support.ch10.helper_field_flux",
+      "support.ch10.helper_region",
+      "support.ch10.helper_decomposition",
+      "support.ch10.helper_region_stokes",
+      "support.ch10.helper_flux_integral",
+      "support.ch10.helper_flux_eq",
+      "support.ch10.helper_positive_boundary"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_51",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceTheorem",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorStokes.lean",
+    "formal_statement": "theorem theorem_10_51 (o : IsOpen E) (c : ContDiffOn ℝ 1 F E) {t : List ((R 3) → R 3)} (h : helper_decomposition E t) : (∫ x in helper_region t, divg F x) = helper_flux_integral F (posbd t)"
+  },
+  {
+    "id": "P297L021.theorem_10_51_density",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 21,
+      "line_end": 27
+    },
+    "original_identifier": "theorem 10 51 density",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The exterior derivative of the flux form has divergence as its volume density.",
+    "status": "verified",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix",
+      "P269L037.definition_10_18",
+      "P290L009.definition_10_42_flux",
+      "P290L028.definition_10_42_div",
+      "support.ch10.helper_minor",
+      "support.ch10.helper_divergence_eval"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_51_density",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceVolumeDensity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/VectorStokes.lean",
+    "formal_statement": "theorem theorem_10_51_density (F : (R 3) → R 3) (x : R 3) : (∑ I, d (ff F) I x * J I id x) = divg F x"
+  },
+  {
+    "id": "P297L031.exercise_10_1",
+    "kind": "exercise",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 31,
+      "line_end": 39
+    },
+    "original_identifier": "exercise 10 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The integral of the zero extension of a continuous function on a compact convex set is invariant under permutation of the integrations.",
+    "status": "verified",
+    "dependencies": [
+      "P255L005.definition_10_1_slice",
+      "P255L012.definition_10_1_iterated",
+      "support.ch10.helper_bounded_stages",
+      "support.ch10.helper_bounded_swap"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CompactIntegralOrder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CompactOrder.lean",
+    "formal_statement": "theorem exercise_10_1 {K : Set (R n)} (k : IsCompact K) (c : ContinuousOn f K) {l r : List (Fin n)} (p : l.Perm r) : J a b l (K.indicator f) = J a b r (K.indicator f)"
+  },
+  {
+    "id": "P297L040.exercise_10_2",
+    "kind": "exercise",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 40,
+      "line_end": 48
+    },
+    "original_identifier": "exercise 10 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The dyadic sum has compact support and is continuous away from the origin. Its iterated integrals differ and it is unbounded near the origin.",
+    "status": "verified",
+    "dependencies": [
+      "P297L040.exercise_10_2_series",
+      "P297L040.exercise_10_2_x",
+      "P297L040.exercise_10_2_y"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicIteratedIntegrals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DyadicSum.lean",
+    "formal_statement": "theorem exercise_10_2 : (∫ y, ∫ x, D φ (x,y)) = 0 ∧ (∫ x, ∫ y, D φ (x,y)) = 1"
+  },
+  {
+    "id": "P297L040.exercise_10_2_series",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 40,
+      "line_end": 48
+    },
+    "original_identifier": "exercise 10 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The dyadic sum has compact support and is continuous away from the origin. Its iterated integrals differ and it is unbounded near the origin.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_2_series",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicSeries",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DyadicSum.lean",
+    "formal_statement": "def exercise_10_2_series (φ : ℕ → ℝ → ℝ) (p : ℝ × ℝ)"
+  },
+  {
+    "id": "P297L040.exercise_10_2_x",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 40,
+      "line_end": 48
+    },
+    "original_identifier": "exercise 10 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The dyadic sum has compact support and is continuous away from the origin. Its iterated integrals differ and it is unbounded near the origin.",
+    "status": "verified",
+    "dependencies": [
+      "P297L040.exercise_10_2_series",
+      "support.ch10.helper_dyadic_cut",
+      "support.ch10.helper_dyadic_sum",
+      "support.ch10.helper_dyadic_integrable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_2_x",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicHorizontalIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DyadicSum.lean",
+    "formal_statement": "theorem exercise_10_2_x (y : ℝ) : (∫ x, D φ (x,y)) = 0"
+  },
+  {
+    "id": "P297L040.exercise_10_2_y",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 40,
+      "line_end": 48
+    },
+    "original_identifier": "exercise 10 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The dyadic sum has compact support and is continuous away from the origin. Its iterated integrals differ and it is unbounded near the origin.",
+    "status": "verified",
+    "dependencies": [
+      "P297L040.exercise_10_2_series",
+      "support.ch10.helper_dyadic_cut",
+      "support.ch10.helper_dyadic_sum",
+      "support.ch10.helper_dyadic_integrable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_2_y",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicVerticalIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DyadicSum.lean",
+    "formal_statement": "theorem exercise_10_2_y (x : ℝ) : (∫ y, D φ (x,y)) = φ 0 x"
+  },
+  {
+    "id": "P297L040.exercise_10_2_support",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 40,
+      "line_end": 48
+    },
+    "original_identifier": "exercise 10 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The dyadic sum has compact support and is continuous away from the origin. Its iterated integrals differ and it is unbounded near the origin.",
+    "status": "verified",
+    "dependencies": [
+      "P297L040.exercise_10_2_series",
+      "support.ch10.helper_dyadic_sum",
+      "support.ch10.helper_dyadic_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_2_support",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicCompactSupport",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DyadicSum.lean",
+    "formal_statement": "theorem exercise_10_2_support : HasCompactSupport (D φ)"
+  },
+  {
+    "id": "P297L040.exercise_10_2_continuous",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 40,
+      "line_end": 48
+    },
+    "original_identifier": "exercise 10 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The dyadic sum has compact support and is continuous away from the origin. Its iterated integrals differ and it is unbounded near the origin.",
+    "status": "verified",
+    "dependencies": [
+      "P297L040.exercise_10_2_series",
+      "support.ch10.helper_dyadic_sum",
+      "support.ch10.helper_dyadic_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_2_continuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicContinuity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DyadicSum.lean",
+    "formal_statement": "theorem exercise_10_2_continuous {p : ℝ × ℝ} (hp : p ≠ 0) : ContinuousAt (D φ) p"
+  },
+  {
+    "id": "P297L040.exercise_10_2_unbounded",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 297,
+      "printed_page": "288",
+      "line_start": 40,
+      "line_end": 48
+    },
+    "original_identifier": "exercise 10 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The dyadic sum has compact support and is continuous away from the origin. Its iterated integrals differ and it is unbounded near the origin.",
+    "status": "verified",
+    "dependencies": [
+      "P297L040.exercise_10_2",
+      "P297L040.exercise_10_2_series",
+      "P297L040.exercise_10_2_support",
+      "P297L040.exercise_10_2_continuous"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_2_unbounded",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicLocalUnboundedness",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DyadicSum.lean",
+    "formal_statement": "theorem exercise_10_2_unbounded {V : Set (ℝ × ℝ)} (v : V ∈ 𝓝 0) (M : ℝ) : ∃ p ∈ V, M < ‖D φ p‖"
   }
 ]

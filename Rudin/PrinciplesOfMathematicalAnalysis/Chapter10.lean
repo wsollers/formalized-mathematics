@@ -78,3 +78,7 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AreaElement
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SolidTorus
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TubeVolume
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TubeSurface
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VectorIntegral
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VectorStokes
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CompactOrder
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicSum
