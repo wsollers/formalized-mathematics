@@ -7626,5 +7626,77 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Rotation.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RotateLeadingBlock",
     "purpose": "Rotate Leading Block. Formal statement: def helper_rotate (p q : ℕ) : Equiv.Perm (Fin (p+q+1))"
+  },
+  {
+    "id": "support.ch10.helper_second",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L029.definition_10_18_df"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_second",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackHessian.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackSecondTerm",
+    "purpose": "Pullback Second Term. Formal statement: def helper_second (T : (R n) → R m) (I : Fin k → Fin m) (L : Fin (k+1) → Fin n) (i : Fin k) (x : R n)"
+  },
+  {
+    "id": "support.ch10.helper_second_symmetry",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L029.definition_10_18_df",
+      "P271L009.theorem_10_20_mixed",
+      "support.ch10.helper_second"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_second_symmetry",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackHessian.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackSecondSymmetry",
+    "purpose": "Pullback Second Symmetry. Formal statement: theorem helper_second_symmetry (c : ContDiffAt ℝ 2 T x) (I : Fin k → Fin m) (L : Fin (k+1) → Fin n) (i : Fin k) : helper_second T I (L ∘ Equiv.swap 0 i.succ) i x = helper_second T I L i x"
+  },
+  {
+    "id": "support.ch10.helper_second_cancels",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P265L020.definition_10_13_permute",
+      "support.ch10.helper_second",
+      "support.ch10.helper_second_symmetry"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_second_cancels",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackHessian.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CancelPullbackHessians",
+    "purpose": "Cancel Pullback Hessians. Formal statement: theorem helper_second_cancels (c : ContDiffAt ℝ 2 T x) (I : Fin k → Fin m) {P : (R (k+1)) → R n} {u : R (k+1)} (h : DifferentiableAt ℝ P u) (i : Fin k) : ∑ L : Fin (k+1) → Fin n, helper_second T I L i x * J L P u = 0"
+  },
+  {
+    "id": "support.ch10.helper_pullback_leading",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L029.definition_10_18_df",
+      "P269L037.definition_10_18",
+      "P271L026.definition_10_21"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pullback_leading",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackDerivative.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackLeadingTerms",
+    "purpose": "Pullback Leading Terms. Formal statement: theorem helper_pullback_leading (T : (R n) → R m) (a : (Fin k → Fin m) → (R m) → ℝ) (x : R n) (L : Fin (k+1) → Fin n) : pb T (d a) L x = ∑ I : Fin k → Fin m, pb T (df (a I)) (fun _ => L 0) x * ∏ i, df (fun y => T y (I i)) (fun _ => L i.succ) x"
+  },
+  {
+    "id": "support.ch10.helper_pullback_expansion",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L029.definition_10_18_df",
+      "P269L037.definition_10_18",
+      "P271L026.definition_10_21",
+      "P272L025.theorem_10_22_df",
+      "support.ch10.helper_second",
+      "support.ch10.helper_pullback_leading"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pullback_expansion",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackDerivative.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackProductExpansion",
+    "purpose": "Pullback Product Expansion. Formal statement: theorem helper_pullback_expansion (c : ContDiffAt ℝ 2 T x) (b : ∀ I, DifferentiableAt ℝ (a I) (T x)) (L : Fin (k+1) → Fin n) : d (pb T a) L x = pb T (d a) L x + ∑ I, a I (T x) * ∑ i, helper_second T I L i x"
   }
 ]

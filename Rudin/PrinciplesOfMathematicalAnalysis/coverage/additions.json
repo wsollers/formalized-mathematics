@@ -54925,5 +54925,494 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackContinuity",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Pullback.lean",
     "formal_statement": "theorem definition_10_21_continuous {V : Set (R m)} (o : IsOpen E) (c : ContDiffOn ℝ 1 T E) (t : MapsTo T E V) (g : ∀ I, ContinuousOn (a I) V) (L : Fin k → Fin n) : ContinuousOn (pb T a L) E"
+  },
+  {
+    "id": "P272L003.theorem_10_22_a",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 272,
+      "printed_page": "263",
+      "line_start": 3,
+      "line_end": 12
+    },
+    "original_identifier": "theorem 10 22 a",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pullback respects addition in a fixed degree.",
+    "status": "verified",
+    "dependencies": [
+      "P271L026.definition_10_21"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackAddition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackProduct.lean",
+    "formal_statement": "theorem theorem_10_22_a (T : (R n) → R m) (a b : (Fin k → Fin m) → (R m) → ℝ) : pb T (a+b) = pb T a + pb T b"
+  },
+  {
+    "id": "P272L013.theorem_10_22_b",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 272,
+      "printed_page": "263",
+      "line_start": 13,
+      "line_end": 24
+    },
+    "original_identifier": "theorem 10 22 b",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pullback distributes over wedge products.",
+    "status": "verified",
+    "dependencies": [
+      "P268L046.definition_10_17",
+      "P269L003.definition_10_17_pair",
+      "P271L026.definition_10_21"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackProduct",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackProduct.lean",
+    "formal_statement": "theorem theorem_10_22_b (T : (R n) → R m) (a : (Fin p → Fin m) → (R m) → ℝ) (b : (Fin q → Fin m) → (R m) → ℝ) : pb T (wedge a b) = wedge (pb T a) (pb T b)"
+  },
+  {
+    "id": "P272L016.theorem_10_22_basic",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 272,
+      "printed_page": "263",
+      "line_start": 16,
+      "line_end": 24
+    },
+    "original_identifier": "theorem 10 22 basic",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pulling back a coordinate term gives the product of the indicated component differentials in the given order.",
+    "status": "verified",
+    "dependencies": [
+      "P265L017.definition_10_13_term",
+      "P269L029.definition_10_18_df",
+      "P271L026.definition_10_21"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_basic",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasicPullback",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackProduct.lean",
+    "formal_statement": "theorem theorem_10_22_basic (T : (R n) → R m) (I : Fin k → Fin m) (L : Fin k → Fin n) (x : R n) : pb T (definition_10_13_term I 1) L x = ∏ i, df (fun y => T y (I i)) (fun _ => L i) x"
+  },
+  {
+    "id": "P272L014.theorem_10_22_c",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 272,
+      "printed_page": "263",
+      "line_start": 14,
+      "line_end": 51
+    },
+    "original_identifier": "theorem 10 22 c",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pullback commutes with differentiation for C1 coefficients and a C2 transformation.",
+    "status": "verified",
+    "dependencies": [
+      "P263L003.definition_10_10_compact",
+      "P265L003.definition_10_13",
+      "P269L037.definition_10_18",
+      "P271L026.definition_10_21",
+      "support.ch10.helper_second_cancels",
+      "support.ch10.helper_pullback_expansion"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackExteriorDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackDerivative.lean",
+    "formal_statement": "theorem theorem_10_22_c {V : Set (R m)} (o : IsOpen E) (v : IsOpen V) (t : MapsTo T E V) (c : ContDiffOn ℝ 2 T E) (b : ∀ I, ContDiffOn ℝ 1 (a I) V) : definition_10_13 E (d (pb T a)) (pb T (d a))"
+  },
+  {
+    "id": "P272L025.theorem_10_22_df",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 272,
+      "printed_page": "263",
+      "line_start": 25,
+      "line_end": 33
+    },
+    "original_identifier": "theorem 10 22 df",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Formula (69) follows by the coordinate chain rule.",
+    "status": "verified",
+    "dependencies": [
+      "P269L029.definition_10_18_df",
+      "P271L026.definition_10_21"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_df",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackDifferential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackProduct.lean",
+    "formal_statement": "theorem theorem_10_22_df {f : (R m) → ℝ} {x : R n} (c : DifferentiableAt ℝ f (T x)) (h : DifferentiableAt ℝ T x) (L : Fin 1 → Fin n) : df (f ∘ T) L x = pb T (df f) L x"
+  },
+  {
+    "id": "P272L035.theorem_10_22_closed",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 272,
+      "printed_page": "263",
+      "line_start": 35,
+      "line_end": 40
+    },
+    "original_identifier": "theorem 10 22 closed",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The pullback of a coordinate product is closed.",
+    "status": "verified",
+    "dependencies": [
+      "P265L003.definition_10_13",
+      "P265L017.definition_10_13_term",
+      "P269L037.definition_10_18",
+      "P271L026.definition_10_21",
+      "P272L014.theorem_10_22_c"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_closed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PulledCoordinateClosed",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Transport.lean",
+    "formal_statement": "theorem theorem_10_22_closed (o : IsOpen E) (c : ContDiffOn ℝ 2 T E) (I : Fin k → Fin m) : definition_10_13 E (d (pb T (definition_10_13_term I 1))) 0"
+  },
+  {
+    "id": "P273L009.theorem_10_23",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 273,
+      "printed_page": "264",
+      "line_start": 9,
+      "line_end": 35
+    },
+    "original_identifier": "theorem 10 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Two successive pullbacks equal pullback along the composite in (71).",
+    "status": "verified",
+    "dependencies": [
+      "P271L026.definition_10_21",
+      "P273L028.theorem_10_23_component"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_23",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackComposition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackComposition.lean",
+    "formal_statement": "theorem theorem_10_23 (s : DifferentiableAt ℝ S (T x)) (t : DifferentiableAt ℝ T x) (b : (Fin k → Fin r) → (R r) → ℝ) (L : Fin k → Fin n) : pb T (pb S b) L x = pb (S ∘ T) b L x"
+  },
+  {
+    "id": "P273L028.theorem_10_23_component",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 273,
+      "printed_page": "264",
+      "line_start": 28,
+      "line_end": 35
+    },
+    "original_identifier": "theorem 10 23 component",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Component derivatives of the composite expand via the intermediate coordinates.",
+    "status": "verified",
+    "dependencies": [
+      "P269L029.definition_10_18_df",
+      "P271L026.definition_10_21",
+      "P272L025.theorem_10_22_df"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_23_component",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackComponentChain",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackComposition.lean",
+    "formal_statement": "theorem theorem_10_23_component (s : DifferentiableAt ℝ S (T x)) (t : DifferentiableAt ℝ T x) (i : Fin r) (j : Fin n) : df (fun y => S (T y) i) (fun _ => j) x = ∑ l : Fin m, df (fun z => S z i) (fun _ => l) (T x) * df (fun y => T y l) (fun _ => j) x"
+  },
+  {
+    "id": "P273L037.theorem_10_24",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 273,
+      "printed_page": "264",
+      "line_start": 37,
+      "line_end": 18,
+      "pdf_page_end": 274
+    },
+    "original_identifier": "theorem 10 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Evaluate a form on a surface by integrating the pulled form on the parameter domain with its identity parametrization.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P271L026.definition_10_21",
+      "P274L003.theorem_10_24_minor"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_24",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IntegralOnIdentitySurface",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Transport.lean",
+    "formal_statement": "theorem theorem_10_24 (h : ∀ u ∈ D, DifferentiableAt ℝ Φ u) (s : MeasurableSet D) (A : (Fin k → Fin n) → (R n) → ℝ) : F A D Φ = F (pb Φ A) D id"
+  },
+  {
+    "id": "P274L003.theorem_10_24_minor",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 274,
+      "printed_page": "265",
+      "line_start": 3,
+      "line_end": 33
+    },
+    "original_identifier": "theorem 10 24 minor",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The coefficient on the identity domain in (72) is the signed minor.",
+    "status": "verified",
+    "dependencies": [
+      "P241L012.definition_9_33_det",
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix",
+      "P269L029.definition_10_18_df",
+      "P274L027.theorem_10_24_identity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_24_minor",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PulledCoordinateVolume",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Transport.lean",
+    "formal_statement": "theorem theorem_10_24_minor (I : Fin k → Fin n) {u : R k} (h : DifferentiableAt ℝ Φ u) : J I Φ u = ∑ L : Fin k → Fin k, (∏ i, df (fun y => Φ y (I i)) (fun _ => L i) u) * J L id u"
+  },
+  {
+    "id": "P274L027.theorem_10_24_identity",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 274,
+      "printed_page": "265",
+      "line_start": 27,
+      "line_end": 31
+    },
+    "original_identifier": "theorem 10 24 identity",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Coordinate Jacobians of the identity are tuple signatures.",
+    "status": "verified",
+    "dependencies": [
+      "P241L041.definition_9_33_zero",
+      "P263L032.definition_10_11_jacobian",
+      "P265L020.definition_10_13_permute",
+      "P265L030.definition_10_13_repeated",
+      "P266L020.definition_10_14_sign",
+      "P266L020.definition_10_14_positive",
+      "support.ch09.helper_sign_perm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_24_identity",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IdentitySurfaceSignature",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Transport.lean",
+    "formal_statement": "theorem theorem_10_24_identity (L : Fin k → Fin k) (u : R k) : J L id u = (definition_10_14_sign L : ℝ)"
+  },
+  {
+    "id": "P274L036.theorem_10_25",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 274,
+      "printed_page": "265",
+      "line_start": 36,
+      "line_end": 11,
+      "pdf_page_end": 275
+    },
+    "original_identifier": "theorem 10 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Transforming the surface gives the same integral as pulling the form back along the transformation.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P271L026.definition_10_21",
+      "P273L009.theorem_10_23",
+      "P273L037.theorem_10_24"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_25",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TransformSurfaceIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Transport.lean",
+    "formal_statement": "theorem theorem_10_25 (h : ∀ u ∈ D, DifferentiableAt ℝ Φ u) (c : ∀ u ∈ D, DifferentiableAt ℝ T (Φ u)) (s : MeasurableSet D) (a : (Fin k → Fin m) → (R m) → ℝ) : F a D (T ∘ Φ) = F (pb T a) D Φ"
+  },
+  {
+    "id": "P275L015.definition_10_26",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 275,
+      "printed_page": "266",
+      "line_start": 15,
+      "line_end": 21
+    },
+    "original_identifier": "definition 10 26",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The difference from the value at zero is a linear map.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineMapping",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+    "formal_statement": "def definition_10_26 {X Y : Type*} [AddCommGroup X] [AddCommGroup Y] [Module ℝ X] [Module ℝ Y] (f : X → Y) : Prop"
+  },
+  {
+    "id": "P275L023.definition_10_26_unique",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 275,
+      "printed_page": "266",
+      "line_start": 23,
+      "line_end": 24
+    },
+    "original_identifier": "definition 10 26 unique",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The values at zero and on all standard basis vectors determine an affine map.",
+    "status": "verified",
+    "dependencies": [
+      "P275L015.definition_10_26"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_unique",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineDetermination",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+    "formal_statement": "theorem definition_10_26_unique {f g : (R k) → R n} (a : definition_10_26 f) (b : definition_10_26 g) (z : f 0 = g 0) (h : ∀ i : Fin k, f (vec i) = g (vec i)) : f = g"
+  },
+  {
+    "id": "P275L026.definition_10_26_domain",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 275,
+      "printed_page": "266",
+      "line_start": 26,
+      "line_end": 31
+    },
+    "original_identifier": "definition 10 26 domain",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Standard simplex coordinates are nonnegative and sum to at most one.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_domain",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StandardSimplexCoordinates",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+    "formal_statement": "theorem definition_10_26_domain (x : R k) : x ∈ Q k ↔ ∃ a : R k, 0 ≤ a ∧ ∑ i, a i ≤ 1 ∧ x = ∑ i, a i • vec i"
+  },
+  {
+    "id": "P275L032.definition_10_26_simplex",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 275,
+      "printed_page": "266",
+      "line_start": 32,
+      "line_end": 40
+    },
+    "original_identifier": "definition 10 26 simplex",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Parametrize the ordered vertices by (76) on the standard simplex.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_simplex",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OrientedAffineSimplex",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+    "formal_statement": "def definition_10_26_simplex (p : Fin (k+1) → R n) (x : R k) : R n"
+  },
+  {
+    "id": "P275L041.definition_10_26_vertices",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 275,
+      "printed_page": "266",
+      "line_start": 41,
+      "line_end": 43
+    },
+    "original_identifier": "definition 10 26 vertices",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The affine parametrization has the required vertex values.",
+    "status": "verified",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_vertices",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexVertexValues",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+    "formal_statement": "theorem definition_10_26_vertices (p : Fin (k+1) → R n) : S p 0 = p 0 ∧ ∀ i : Fin k, S p (vec i) = p i.succ"
+  },
+  {
+    "id": "P275L044.definition_10_26_linear",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 275,
+      "printed_page": "266",
+      "line_start": 44,
+      "line_end": 48
+    },
+    "original_identifier": "definition 10 26 linear",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Its linear part sends the coordinate vectors to the edge differences.",
+    "status": "verified",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_linear",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexLinearPart",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+    "formal_statement": "theorem definition_10_26_linear (p : Fin (k+1) → R n) : ∃ A : (R k) →ₗ[ℝ] (R n), (∀ x, S p x = p 0 + A x) ∧ ∀ i, A (vec i) = p i.succ - p 0"
+  },
+  {
+    "id": "P275L032.definition_10_26_surface",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 275,
+      "printed_page": "266",
+      "line_start": 32,
+      "line_end": 40
+    },
+    "original_identifier": "definition 10 26 surface",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The parametrization defines a surface on the compact standard simplex.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_compact",
+      "P263L003.definition_10_10",
+      "P275L032.definition_10_26_simplex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_surface",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineSimplexSurface",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+    "formal_statement": "theorem definition_10_26_surface (p : Fin (k+1) → R n) : definition_10_10 (Q k) univ (S p)"
   }
 ]

@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 10 through PDF 271.
-Verified through Change of variables 10.21. Twenty disputed originals
+Updated 2026-12-16. Reviewed Chapter 10 through PDF 275.
+Verified through Formula (78) in 10.26. Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,14 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 271 (PDF 1–271) |
+| Fully image-audited pages | 275 (PDF 1–275) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,195 |
+| Verified source declarations | 2,214 |
 | Inventoried disputed source statements | 20 |
 | Total inventoried unverified source entries | 20 (20 disputed, 0 pending) |
-| Direct aliases checked | 2,793 |
-| Verified supporting declarations counted separately | 598 |
-| Chapter 10 verified source / supporting declarations | 178 / 19 |
+| Direct aliases checked | 2,817 |
+| Verified supporting declarations counted separately | 603 |
+| Chapter 10 verified source / supporting declarations | 197 / 24 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -35,14 +35,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 1,197 |
-| Reviewed candidate dispositions | 4,455 |
+| Remaining unreviewed OCR paragraph candidates | 1,139 |
+| Reviewed candidate dispositions | 4,513 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,195 verified entries include definitions, examples, identities, claims,
+2,214 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -518,10 +518,12 @@ The uniqueness proof integrates on a small closed ball for the maximum norm, hen
 
 The wedge concatenates ordered indices, splitting a result tuple at the degree of the first factor. This realizes (57) before collection. A leading partial derivative implements (60) on a standard presentation and extends linearly to ordered arrays. The graded rule uses a cyclic permutation of the leading block. For the second derivative, terms paired by swapping the first two indices cancel by Hessian symmetry. The pullback expands products of component partial derivatives.
 
+Pullback respects addition and concatenation. In commuting it with differentiation the terms containing second derivatives cancel under an index transposition. Chapter 9's determinant sum over all tuples identifies the pulled coordinate volume, giving the formula for a transformed surface integral on a measurable parameter domain. Affine simplexes use ordered vertices and the standard simplex from 10.4.
+
 ## Validation
 
-Both build cascades and all 17 checker regression tests passed through 10.13.
-The shared compiler audit checked 2,793 declarations and 5,586 constants
+Both build cascades passed through formula (78). All 17 checker regression tests passed.
+The shared compiler audit checked 2,817 declarations and 5,634 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -531,5 +533,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Theorem 10.22, PDF 272 / printed 263.
+The next source position is Orientation in 10.26, PDF 276 / printed 267.
 The PDF and OCR remain outside Git.

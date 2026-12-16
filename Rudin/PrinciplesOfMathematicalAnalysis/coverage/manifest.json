@@ -1989,28 +1989,28 @@
       "printed_page": "263",
       "source_text_sha256": "279003d4f70e912a5daf0c23288cbd671a27a0a2d5b2090e43a3e841678cc42e",
       "line_count": 51,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 273,
       "printed_page": "264",
       "source_text_sha256": "9597f0da3f5ec5170ea520b65643ebbb34566813f611dfb7bbada7ebcb185337",
       "line_count": 45,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 274,
       "printed_page": "265",
       "source_text_sha256": "015ae8523e9289c166b645b4f193ee12c3afd348db5aa22a4e92bb0807d348da",
       "line_count": 40,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 275,
       "printed_page": "266",
       "source_text_sha256": "f0cba4a38730f32c0870dd38986dc715f4bfbd97963ab468d9fd3842207803ec",
       "line_count": 48,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 276,
@@ -164864,958 +164864,352 @@
       "formal_statement": "theorem definition_10_21_component (o : IsOpen E) (c : ContDiffOn \u211d 1 T E) (i : Fin m) : definition_10_11 1 E (df (fun y => T y i))"
     },
     {
-      "id": "P272L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P272L003",
-      "kind": "source-candidate",
+      "id": "P272L003.theorem_10_22_a",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 272,
         "printed_page": "263",
         "line_start": 3,
-        "line_end": 4
+        "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 22 a",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Pullback respects addition in a fixed degree.",
+      "status": "verified",
+      "dependencies": [
+        "P271L026.definition_10_21"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackProduct.lean",
+      "formal_statement": "theorem theorem_10_22_a (T : (R n) \u2192 R m) (a b : (Fin k \u2192 Fin m) \u2192 (R m) \u2192 \u211d) : pb T (a+b) = pb T a + pb T b"
     },
     {
-      "id": "P272L006",
-      "kind": "source-candidate",
+      "id": "P272L013.theorem_10_22_b",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 272,
         "printed_page": "263",
-        "line_start": 6,
-        "line_end": 6
+        "line_start": 13,
+        "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 22 b",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Pullback distributes over wedge products.",
+      "status": "verified",
+      "dependencies": [
+        "P268L046.definition_10_17",
+        "P269L003.definition_10_17_pair",
+        "P271L026.definition_10_21"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackProduct",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackProduct.lean",
+      "formal_statement": "theorem theorem_10_22_b (T : (R n) \u2192 R m) (a : (Fin p \u2192 Fin m) \u2192 (R m) \u2192 \u211d) (b : (Fin q \u2192 Fin m) \u2192 (R m) \u2192 \u211d) : pb T (wedge a b) = wedge (pb T a) (pb T b)"
     },
     {
-      "id": "P272L008",
-      "kind": "source-candidate",
+      "id": "P272L014.theorem_10_22_c",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 272,
         "printed_page": "263",
-        "line_start": 8,
-        "line_end": 8
+        "line_start": 14,
+        "line_end": 51
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 22 c",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Pullback commutes with differentiation for C1 coefficients and a C2 transformation.",
+      "status": "verified",
+      "dependencies": [
+        "P263L003.definition_10_10_compact",
+        "P265L003.definition_10_13",
+        "P269L037.definition_10_18",
+        "P271L026.definition_10_21",
+        "support.ch10.helper_second_cancels",
+        "support.ch10.helper_pullback_expansion"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackExteriorDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackDerivative.lean",
+      "formal_statement": "theorem theorem_10_22_c {V : Set (R m)} (o : IsOpen E) (v : IsOpen V) (t : MapsTo T E V) (c : ContDiffOn \u211d 2 T E) (b : \u2200 I, ContDiffOn \u211d 1 (a I) V) : definition_10_13 E (d (pb T a)) (pb T (d a))"
     },
     {
-      "id": "P272L010",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 10,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P272L012",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 12,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P272L016",
-      "kind": "source-candidate",
+      "id": "P272L016.theorem_10_22_basic",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 272,
         "printed_page": "263",
         "line_start": 16,
-        "line_end": 17
+        "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 22 basic",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Pulling back a coordinate term gives the product of the indicated component differentials in the given order.",
+      "status": "verified",
+      "dependencies": [
+        "P265L017.definition_10_13_term",
+        "P269L029.definition_10_18_df",
+        "P271L026.definition_10_21"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_basic",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasicPullback",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackProduct.lean",
+      "formal_statement": "theorem theorem_10_22_basic (T : (R n) \u2192 R m) (I : Fin k \u2192 Fin m) (L : Fin k \u2192 Fin n) (x : R n) : pb T (definition_10_13_term I 1) L x = \u220f i, df (fun y => T y (I i)) (fun _ => L i) x"
     },
     {
-      "id": "P272L019",
-      "kind": "source-candidate",
+      "id": "P272L025.theorem_10_22_df",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 272,
         "printed_page": "263",
-        "line_start": 19,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P272L021",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 21,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P272L024",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 24,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P272L027",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 27,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P272L033",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 33,
+        "line_start": 25,
         "line_end": 33
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 22 df",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Formula (69) follows by the coordinate chain rule.",
+      "status": "verified",
+      "dependencies": [
+        "P269L029.definition_10_18_df",
+        "P271L026.definition_10_21"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_df",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackDifferential",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackProduct.lean",
+      "formal_statement": "theorem theorem_10_22_df {f : (R m) \u2192 \u211d} {x : R n} (c : DifferentiableAt \u211d f (T x)) (h : DifferentiableAt \u211d T x) (L : Fin 1 \u2192 Fin n) : df (f \u2218 T) L x = pb T (df f) L x"
     },
     {
-      "id": "P272L035",
-      "kind": "source-candidate",
+      "id": "P272L035.theorem_10_22_closed",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 272,
         "printed_page": "263",
         "line_start": 35,
-        "line_end": 36
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 22 closed",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The pullback of a coordinate product is closed.",
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P265L017.definition_10_13_term",
+        "P269L037.definition_10_18",
+        "P271L026.definition_10_21",
+        "P272L014.theorem_10_22_c"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_22_closed",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PulledCoordinateClosed",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Transport.lean",
+      "formal_statement": "theorem theorem_10_22_closed (o : IsOpen E) (c : ContDiffOn \u211d 2 T E) (I : Fin k \u2192 Fin m) : definition_10_13 E (d (pb T (definition_10_13_term I 1))) 0"
     },
     {
-      "id": "P272L038",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 38,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P272L040",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 40,
-        "line_end": 41
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P272L043",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 43,
-        "line_end": 48
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P272L050",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 272,
-        "printed_page": "263",
-        "line_start": 50,
-        "line_end": 51
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L003",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L005",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L007",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L009",
-      "kind": "source-candidate",
+      "id": "P273L009.theorem_10_23",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 273,
         "printed_page": "264",
         "line_start": 9,
-        "line_end": 12
+        "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Two successive pullbacks equal pullback along the composite in (71).",
+      "status": "verified",
+      "dependencies": [
+        "P271L026.definition_10_21",
+        "P273L028.theorem_10_23_component"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_23",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackComposition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackComposition.lean",
+      "formal_statement": "theorem theorem_10_23 (s : DifferentiableAt \u211d S (T x)) (t : DifferentiableAt \u211d T x) (b : (Fin k \u2192 Fin r) \u2192 (R r) \u2192 \u211d) (L : Fin k \u2192 Fin n) : pb T (pb S b) L x = pb (S \u2218 T) b L x"
     },
     {
-      "id": "P273L014",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 14,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L016",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 16,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L022",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 22,
-        "line_end": 26
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L028",
-      "kind": "source-candidate",
+      "id": "P273L028.theorem_10_23_component",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 273,
         "printed_page": "264",
         "line_start": 28,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L031",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 31,
         "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 23 component",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Component derivatives of the composite expand via the intermediate coordinates.",
+      "status": "verified",
+      "dependencies": [
+        "P269L029.definition_10_18_df",
+        "P271L026.definition_10_21",
+        "P272L025.theorem_10_22_df"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_23_component",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackComponentChain",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackComposition.lean",
+      "formal_statement": "theorem theorem_10_23_component (s : DifferentiableAt \u211d S (T x)) (t : DifferentiableAt \u211d T x) (i : Fin r) (j : Fin n) : df (fun y => S (T y) i) (fun _ => j) x = \u2211 l : Fin m, df (fun z => S z i) (fun _ => l) (T x) * df (fun y => T y l) (fun _ => j) x"
     },
     {
-      "id": "P273L037",
-      "kind": "source-candidate",
+      "id": "P273L037.theorem_10_24",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 273,
         "printed_page": "264",
         "line_start": 37,
-        "line_end": 39
+        "line_end": 18,
+        "pdf_page_end": 274
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Evaluate a form on a surface by integrating the pulled form on the parameter domain with its identity parametrization.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P271L026.definition_10_21",
+        "P274L003.theorem_10_24_minor"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_24",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IntegralOnIdentitySurface",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Transport.lean",
+      "formal_statement": "theorem theorem_10_24 (h : \u2200 u \u2208 D, DifferentiableAt \u211d \u03a6 u) (s : MeasurableSet D) (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d) : F A D \u03a6 = F (pb \u03a6 A) D id"
     },
     {
-      "id": "P273L041",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 41,
-        "line_end": 41
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L043",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 43,
-        "line_end": 43
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P273L045",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 273,
-        "printed_page": "264",
-        "line_start": 45,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P274L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 274,
-        "printed_page": "265",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P274L003",
-      "kind": "source-candidate",
+      "id": "P274L003.theorem_10_24_minor",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 274,
         "printed_page": "265",
         "line_start": 3,
-        "line_end": 7
+        "line_end": 33
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 24 minor",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The coefficient on the identity domain in (72) is the signed minor.",
+      "status": "verified",
+      "dependencies": [
+        "P241L012.definition_9_33_det",
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P269L029.definition_10_18_df",
+        "P274L027.theorem_10_24_identity"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_24_minor",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PulledCoordinateVolume",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Transport.lean",
+      "formal_statement": "theorem theorem_10_24_minor (I : Fin k \u2192 Fin n) {u : R k} (h : DifferentiableAt \u211d \u03a6 u) : J I \u03a6 u = \u2211 L : Fin k \u2192 Fin k, (\u220f i, df (fun y => \u03a6 y (I i)) (fun _ => L i) u) * J L id u"
     },
     {
-      "id": "P274L009",
-      "kind": "source-candidate",
+      "id": "P274L027.theorem_10_24_identity",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 274,
         "printed_page": "265",
-        "line_start": 9,
-        "line_end": 9
+        "line_start": 27,
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 24 identity",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Coordinate Jacobians of the identity are tuple signatures.",
+      "status": "verified",
+      "dependencies": [
+        "P241L041.definition_9_33_zero",
+        "P263L032.definition_10_11_jacobian",
+        "P265L020.definition_10_13_permute",
+        "P265L030.definition_10_13_repeated",
+        "P266L020.definition_10_14_sign",
+        "P266L020.definition_10_14_positive",
+        "support.ch09.helper_sign_perm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_24_identity",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IdentitySurfaceSignature",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Transport.lean",
+      "formal_statement": "theorem theorem_10_24_identity (L : Fin k \u2192 Fin k) (u : R k) : J L id u = (definition_10_14_sign L : \u211d)"
     },
     {
-      "id": "P274L011",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 274,
-        "printed_page": "265",
-        "line_start": 11,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P274L013",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 274,
-        "printed_page": "265",
-        "line_start": 13,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P274L017",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 274,
-        "printed_page": "265",
-        "line_start": 17,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P274L020",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 274,
-        "printed_page": "265",
-        "line_start": 20,
-        "line_end": 21
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P274L023",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 274,
-        "printed_page": "265",
-        "line_start": 23,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P274L029",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 274,
-        "printed_page": "265",
-        "line_start": 29,
-        "line_end": 34
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P274L036",
-      "kind": "source-candidate",
+      "id": "P274L036.theorem_10_25",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 274,
         "printed_page": "265",
         "line_start": 36,
-        "line_end": 37
+        "line_end": 11,
+        "pdf_page_end": 275
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 25",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Transforming the surface gives the same integral as pulling the form back along the transformation.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P271L026.definition_10_21",
+        "P273L009.theorem_10_23",
+        "P273L037.theorem_10_24"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_25",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TransformSurfaceIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Transport.lean",
+      "formal_statement": "theorem theorem_10_25 (h : \u2200 u \u2208 D, DifferentiableAt \u211d \u03a6 u) (c : \u2200 u \u2208 D, DifferentiableAt \u211d T (\u03a6 u)) (s : MeasurableSet D) (a : (Fin k \u2192 Fin m) \u2192 (R m) \u2192 \u211d) : F a D (T \u2218 \u03a6) = F (pb T a) D \u03a6"
     },
     {
-      "id": "P274L039",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 274,
-        "printed_page": "265",
-        "line_start": 39,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P275L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 275,
-        "printed_page": "266",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P275L003",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 275,
-        "printed_page": "266",
-        "line_start": 3,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P275L007",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 275,
-        "printed_page": "266",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P275L009",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 275,
-        "printed_page": "266",
-        "line_start": 9,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P275L013",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 275,
-        "printed_page": "266",
-        "line_start": 13,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P275L015",
-      "kind": "source-candidate",
+      "id": "P275L015.definition_10_26",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 275,
         "printed_page": "266",
         "line_start": 15,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P275L019",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 275,
-        "printed_page": "266",
-        "line_start": 19,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P275L021",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 275,
-        "printed_page": "266",
-        "line_start": 21,
         "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The difference from the value at zero is a linear map.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineMapping",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+      "formal_statement": "def definition_10_26 {X Y : Type*} [AddCommGroup X] [AddCommGroup Y] [Module \u211d X] [Module \u211d Y] (f : X \u2192 Y) : Prop"
     },
     {
-      "id": "P275L023",
-      "kind": "source-candidate",
+      "id": "P275L023.definition_10_26_unique",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -165824,146 +165218,139 @@
         "line_start": 23,
         "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 26 unique",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The values at zero and on all standard basis vectors determine an affine map.",
+      "status": "verified",
+      "dependencies": [
+        "P275L015.definition_10_26"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_unique",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineDetermination",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+      "formal_statement": "theorem definition_10_26_unique {f g : (R k) \u2192 R n} (a : definition_10_26 f) (b : definition_10_26 g) (z : f 0 = g 0) (h : \u2200 i : Fin k, f (vec i) = g (vec i)) : f = g"
     },
     {
-      "id": "P275L026",
-      "kind": "source-candidate",
+      "id": "P275L026.definition_10_26_domain",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 275,
         "printed_page": "266",
         "line_start": 26,
-        "line_end": 26
+        "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 26 domain",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Standard simplex coordinates are nonnegative and sum to at most one.",
+      "status": "verified",
+      "dependencies": [
+        "P256L019.example_10_4_simplex"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_domain",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StandardSimplexCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+      "formal_statement": "theorem definition_10_26_domain (x : R k) : x \u2208 Q k \u2194 \u2203 a : R k, 0 \u2264 a \u2227 \u2211 i, a i \u2264 1 \u2227 x = \u2211 i, a i \u2022 vec i"
     },
     {
-      "id": "P275L028",
-      "kind": "source-candidate",
+      "id": "P275L032.definition_10_26_simplex",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 275,
         "printed_page": "266",
-        "line_start": 28,
-        "line_end": 34
+        "line_start": 32,
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 26 simplex",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Parametrize the ordered vertices by (76) on the standard simplex.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_simplex",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OrientedAffineSimplex",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+      "formal_statement": "def definition_10_26_simplex (p : Fin (k+1) \u2192 R n) (x : R k) : R n"
     },
     {
-      "id": "P275L036",
-      "kind": "source-candidate",
+      "id": "P275L032.definition_10_26_surface",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 275,
         "printed_page": "266",
-        "line_start": 36,
-        "line_end": 37
+        "line_start": 32,
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 26 surface",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The parametrization defines a surface on the compact standard simplex.",
+      "status": "verified",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "P256L019.example_10_4_compact",
+        "P263L003.definition_10_10",
+        "P275L032.definition_10_26_simplex"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_surface",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineSimplexSurface",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+      "formal_statement": "theorem definition_10_26_surface (p : Fin (k+1) \u2192 R n) : definition_10_10 (Q k) univ (S p)"
     },
     {
-      "id": "P275L039",
-      "kind": "source-candidate",
+      "id": "P275L041.definition_10_26_vertices",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 275,
         "printed_page": "266",
-        "line_start": 39,
-        "line_end": 41
+        "line_start": 41,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 26 vertices",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The affine parametrization has the required vertex values.",
+      "status": "verified",
+      "dependencies": [
+        "P275L032.definition_10_26_simplex"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_vertices",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexVertexValues",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+      "formal_statement": "theorem definition_10_26_vertices (p : Fin (k+1) \u2192 R n) : S p 0 = p 0 \u2227 \u2200 i : Fin k, S p (vec i) = p i.succ"
     },
     {
-      "id": "P275L043",
-      "kind": "source-candidate",
+      "id": "P275L044.definition_10_26_linear",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 275,
         "printed_page": "266",
-        "line_start": 43,
-        "line_end": 44
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P275L046",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 275,
-        "printed_page": "266",
-        "line_start": 46,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P275L048",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 275,
-        "printed_page": "266",
-        "line_start": 48,
+        "line_start": 44,
         "line_end": 48
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 26 linear",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Its linear part sends the coordinate vectors to the edge differences.",
+      "status": "verified",
+      "dependencies": [
+        "P275L032.definition_10_26_simplex"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_26_linear",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexLinearPart",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AffineSimplex.lean",
+      "formal_statement": "theorem definition_10_26_linear (p : Fin (k+1) \u2192 R n) : \u2203 A : (R k) \u2192\u2097[\u211d] (R n), (\u2200 x, S p x = p 0 + A x) \u2227 \u2200 i, A (vec i) = p i.succ - p 0"
     },
     {
       "id": "P276L001",
@@ -219112,6 +218499,431 @@
       "covered_by": [
         "P271L026.definition_10_21"
       ]
+    },
+    "P272L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P272L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L003.theorem_10_22_a"
+      ]
+    },
+    "P272L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L003.theorem_10_22_a"
+      ]
+    },
+    "P272L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L003.theorem_10_22_a"
+      ]
+    },
+    "P272L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L003.theorem_10_22_a"
+      ]
+    },
+    "P272L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L003.theorem_10_22_a",
+        "P272L013.theorem_10_22_b",
+        "P272L014.theorem_10_22_c"
+      ]
+    },
+    "P272L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L013.theorem_10_22_b",
+        "P272L016.theorem_10_22_basic",
+        "P272L014.theorem_10_22_c"
+      ]
+    },
+    "P272L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L013.theorem_10_22_b",
+        "P272L016.theorem_10_22_basic",
+        "P272L014.theorem_10_22_c"
+      ]
+    },
+    "P272L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L013.theorem_10_22_b",
+        "P272L016.theorem_10_22_basic",
+        "P272L014.theorem_10_22_c"
+      ]
+    },
+    "P272L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L013.theorem_10_22_b",
+        "P272L016.theorem_10_22_basic",
+        "P272L014.theorem_10_22_c",
+        "P272L025.theorem_10_22_df"
+      ]
+    },
+    "P272L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L014.theorem_10_22_c",
+        "P272L025.theorem_10_22_df"
+      ]
+    },
+    "P272L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L014.theorem_10_22_c",
+        "P272L025.theorem_10_22_df"
+      ]
+    },
+    "P272L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L014.theorem_10_22_c",
+        "P272L035.theorem_10_22_closed"
+      ]
+    },
+    "P272L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L014.theorem_10_22_c",
+        "P272L035.theorem_10_22_closed"
+      ]
+    },
+    "P272L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L014.theorem_10_22_c",
+        "P272L035.theorem_10_22_closed"
+      ]
+    },
+    "P272L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L014.theorem_10_22_c"
+      ]
+    },
+    "P272L050": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P272L014.theorem_10_22_c"
+      ]
+    },
+    "P273L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P273L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P273L005": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P273L007": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P273L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L009.theorem_10_23"
+      ]
+    },
+    "P273L014": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L009.theorem_10_23"
+      ]
+    },
+    "P273L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L009.theorem_10_23"
+      ]
+    },
+    "P273L022": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L009.theorem_10_23"
+      ]
+    },
+    "P273L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L009.theorem_10_23",
+        "P273L028.theorem_10_23_component"
+      ]
+    },
+    "P273L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L009.theorem_10_23",
+        "P273L028.theorem_10_23_component"
+      ]
+    },
+    "P273L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L037.theorem_10_24"
+      ]
+    },
+    "P273L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L037.theorem_10_24"
+      ]
+    },
+    "P273L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L037.theorem_10_24"
+      ]
+    },
+    "P273L045": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L037.theorem_10_24"
+      ]
+    },
+    "P274L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L037.theorem_10_24"
+      ]
+    },
+    "P274L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L037.theorem_10_24",
+        "P274L003.theorem_10_24_minor"
+      ]
+    },
+    "P274L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L037.theorem_10_24",
+        "P274L003.theorem_10_24_minor"
+      ]
+    },
+    "P274L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L037.theorem_10_24",
+        "P274L003.theorem_10_24_minor"
+      ]
+    },
+    "P274L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L037.theorem_10_24",
+        "P274L003.theorem_10_24_minor"
+      ]
+    },
+    "P274L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P273L037.theorem_10_24",
+        "P274L003.theorem_10_24_minor"
+      ]
+    },
+    "P274L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P274L003.theorem_10_24_minor"
+      ]
+    },
+    "P274L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P274L003.theorem_10_24_minor",
+        "P274L027.theorem_10_24_identity"
+      ]
+    },
+    "P274L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P274L003.theorem_10_24_minor",
+        "P274L027.theorem_10_24_identity"
+      ]
+    },
+    "P274L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P274L036.theorem_10_25"
+      ]
+    },
+    "P274L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P274L036.theorem_10_25"
+      ]
+    },
+    "P275L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P274L036.theorem_10_25"
+      ]
+    },
+    "P275L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P274L036.theorem_10_25"
+      ]
+    },
+    "P275L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P274L036.theorem_10_25"
+      ]
+    },
+    "P275L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P274L036.theorem_10_25"
+      ]
+    },
+    "P275L013": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P275L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L015.definition_10_26"
+      ]
+    },
+    "P275L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L015.definition_10_26"
+      ]
+    },
+    "P275L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L015.definition_10_26"
+      ]
+    },
+    "P275L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L023.definition_10_26_unique"
+      ]
+    },
+    "P275L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L026.definition_10_26_domain"
+      ]
+    },
+    "P275L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L026.definition_10_26_domain",
+        "P275L032.definition_10_26_simplex",
+        "P275L032.definition_10_26_surface"
+      ]
+    },
+    "P275L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L032.definition_10_26_simplex",
+        "P275L032.definition_10_26_surface"
+      ]
+    },
+    "P275L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L032.definition_10_26_simplex",
+        "P275L041.definition_10_26_vertices",
+        "P275L032.definition_10_26_surface"
+      ]
+    },
+    "P275L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L041.definition_10_26_vertices",
+        "P275L044.definition_10_26_linear"
+      ]
+    },
+    "P275L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L044.definition_10_26_linear"
+      ]
+    },
+    "P275L048": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P275L044.definition_10_26_linear"
+      ]
     }
   },
   "page_audits": {
@@ -228838,6 +228650,125 @@
         "P271L044",
         "P271L047"
       ]
+    },
+    "272": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "279003d4f70e912a5daf0c23288cbd671a27a0a2d5b2090e43a3e841678cc42e",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P272L003.theorem_10_22_a",
+        "P272L013.theorem_10_22_b",
+        "P272L016.theorem_10_22_basic",
+        "P272L014.theorem_10_22_c",
+        "P272L025.theorem_10_22_df",
+        "P272L035.theorem_10_22_closed"
+      ],
+      "excluded_ids": [
+        "P272L001",
+        "P272L003",
+        "P272L006",
+        "P272L008",
+        "P272L010",
+        "P272L012",
+        "P272L016",
+        "P272L019",
+        "P272L021",
+        "P272L024",
+        "P272L027",
+        "P272L033",
+        "P272L035",
+        "P272L038",
+        "P272L040",
+        "P272L043",
+        "P272L050"
+      ]
+    },
+    "273": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "9597f0da3f5ec5170ea520b65643ebbb34566813f611dfb7bbada7ebcb185337",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P273L009.theorem_10_23",
+        "P273L028.theorem_10_23_component",
+        "P273L037.theorem_10_24"
+      ],
+      "excluded_ids": [
+        "P273L001",
+        "P273L003",
+        "P273L005",
+        "P273L007",
+        "P273L009",
+        "P273L014",
+        "P273L016",
+        "P273L022",
+        "P273L028",
+        "P273L031",
+        "P273L037",
+        "P273L041",
+        "P273L043",
+        "P273L045"
+      ]
+    },
+    "274": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "015ae8523e9289c166b645b4f193ee12c3afd348db5aa22a4e92bb0807d348da",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P273L037.theorem_10_24",
+        "P274L003.theorem_10_24_minor",
+        "P274L027.theorem_10_24_identity",
+        "P274L036.theorem_10_25"
+      ],
+      "excluded_ids": [
+        "P274L001",
+        "P274L003",
+        "P274L009",
+        "P274L011",
+        "P274L013",
+        "P274L017",
+        "P274L020",
+        "P274L023",
+        "P274L029",
+        "P274L036",
+        "P274L039"
+      ]
+    },
+    "275": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "f0cba4a38730f32c0870dd38986dc715f4bfbd97963ab468d9fd3842207803ec",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P274L036.theorem_10_25",
+        "P275L015.definition_10_26",
+        "P275L023.definition_10_26_unique",
+        "P275L026.definition_10_26_domain",
+        "P275L032.definition_10_26_simplex",
+        "P275L041.definition_10_26_vertices",
+        "P275L044.definition_10_26_linear",
+        "P275L032.definition_10_26_surface"
+      ],
+      "excluded_ids": [
+        "P275L001",
+        "P275L003",
+        "P275L007",
+        "P275L009",
+        "P275L013",
+        "P275L015",
+        "P275L019",
+        "P275L021",
+        "P275L023",
+        "P275L026",
+        "P275L028",
+        "P275L036",
+        "P275L039",
+        "P275L043",
+        "P275L046",
+        "P275L048"
+      ]
     }
   },
   "supporting_declarations": [
@@ -236468,6 +236399,78 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Rotation.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RotateLeadingBlock",
       "purpose": "Rotate Leading Block. Formal statement: def helper_rotate (p q : \u2115) : Equiv.Perm (Fin (p+q+1))"
+    },
+    {
+      "id": "support.ch10.helper_second",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P269L029.definition_10_18_df"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_second",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackHessian.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackSecondTerm",
+      "purpose": "Pullback Second Term. Formal statement: def helper_second (T : (R n) \u2192 R m) (I : Fin k \u2192 Fin m) (L : Fin (k+1) \u2192 Fin n) (i : Fin k) (x : R n)"
+    },
+    {
+      "id": "support.ch10.helper_second_symmetry",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P269L029.definition_10_18_df",
+        "P271L009.theorem_10_20_mixed",
+        "support.ch10.helper_second"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_second_symmetry",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackHessian.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackSecondSymmetry",
+      "purpose": "Pullback Second Symmetry. Formal statement: theorem helper_second_symmetry (c : ContDiffAt \u211d 2 T x) (I : Fin k \u2192 Fin m) (L : Fin (k+1) \u2192 Fin n) (i : Fin k) : helper_second T I (L \u2218 Equiv.swap 0 i.succ) i x = helper_second T I L i x"
+    },
+    {
+      "id": "support.ch10.helper_second_cancels",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P265L020.definition_10_13_permute",
+        "support.ch10.helper_second",
+        "support.ch10.helper_second_symmetry"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_second_cancels",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackHessian.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CancelPullbackHessians",
+      "purpose": "Cancel Pullback Hessians. Formal statement: theorem helper_second_cancels (c : ContDiffAt \u211d 2 T x) (I : Fin k \u2192 Fin m) {P : (R (k+1)) \u2192 R n} {u : R (k+1)} (h : DifferentiableAt \u211d P u) (i : Fin k) : \u2211 L : Fin (k+1) \u2192 Fin n, helper_second T I L i x * J L P u = 0"
+    },
+    {
+      "id": "support.ch10.helper_pullback_leading",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P269L029.definition_10_18_df",
+        "P269L037.definition_10_18",
+        "P271L026.definition_10_21"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pullback_leading",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackDerivative.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackLeadingTerms",
+      "purpose": "Pullback Leading Terms. Formal statement: theorem helper_pullback_leading (T : (R n) \u2192 R m) (a : (Fin k \u2192 Fin m) \u2192 (R m) \u2192 \u211d) (x : R n) (L : Fin (k+1) \u2192 Fin n) : pb T (d a) L x = \u2211 I : Fin k \u2192 Fin m, pb T (df (a I)) (fun _ => L 0) x * \u220f i, df (fun y => T y (I i)) (fun _ => L i.succ) x"
+    },
+    {
+      "id": "support.ch10.helper_pullback_expansion",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P269L029.definition_10_18_df",
+        "P269L037.definition_10_18",
+        "P271L026.definition_10_21",
+        "P272L025.theorem_10_22_df",
+        "support.ch10.helper_second",
+        "support.ch10.helper_pullback_leading"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pullback_expansion",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PullbackDerivative.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackProductExpansion",
+      "purpose": "Pullback Product Expansion. Formal statement: theorem helper_pullback_expansion (c : ContDiffAt \u211d 2 T x) (b : \u2200 I, DifferentiableAt \u211d (a I) (T x)) (L : Fin (k+1) \u2192 Fin n) : d (pb T a) L x = pb T (d a) L x + \u2211 I, a I (T x) * \u2211 i, helper_second T I L i x"
     }
   ],
   "source_issues": [

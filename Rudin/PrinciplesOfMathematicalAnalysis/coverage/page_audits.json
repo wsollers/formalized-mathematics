@@ -9722,5 +9722,124 @@
       "P271L044",
       "P271L047"
     ]
+  },
+  "272": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "279003d4f70e912a5daf0c23288cbd671a27a0a2d5b2090e43a3e841678cc42e",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P272L003.theorem_10_22_a",
+      "P272L013.theorem_10_22_b",
+      "P272L016.theorem_10_22_basic",
+      "P272L014.theorem_10_22_c",
+      "P272L025.theorem_10_22_df",
+      "P272L035.theorem_10_22_closed"
+    ],
+    "excluded_ids": [
+      "P272L001",
+      "P272L003",
+      "P272L006",
+      "P272L008",
+      "P272L010",
+      "P272L012",
+      "P272L016",
+      "P272L019",
+      "P272L021",
+      "P272L024",
+      "P272L027",
+      "P272L033",
+      "P272L035",
+      "P272L038",
+      "P272L040",
+      "P272L043",
+      "P272L050"
+    ]
+  },
+  "273": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "9597f0da3f5ec5170ea520b65643ebbb34566813f611dfb7bbada7ebcb185337",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P273L009.theorem_10_23",
+      "P273L028.theorem_10_23_component",
+      "P273L037.theorem_10_24"
+    ],
+    "excluded_ids": [
+      "P273L001",
+      "P273L003",
+      "P273L005",
+      "P273L007",
+      "P273L009",
+      "P273L014",
+      "P273L016",
+      "P273L022",
+      "P273L028",
+      "P273L031",
+      "P273L037",
+      "P273L041",
+      "P273L043",
+      "P273L045"
+    ]
+  },
+  "274": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "015ae8523e9289c166b645b4f193ee12c3afd348db5aa22a4e92bb0807d348da",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P273L037.theorem_10_24",
+      "P274L003.theorem_10_24_minor",
+      "P274L027.theorem_10_24_identity",
+      "P274L036.theorem_10_25"
+    ],
+    "excluded_ids": [
+      "P274L001",
+      "P274L003",
+      "P274L009",
+      "P274L011",
+      "P274L013",
+      "P274L017",
+      "P274L020",
+      "P274L023",
+      "P274L029",
+      "P274L036",
+      "P274L039"
+    ]
+  },
+  "275": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "f0cba4a38730f32c0870dd38986dc715f4bfbd97963ab468d9fd3842207803ec",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P274L036.theorem_10_25",
+      "P275L015.definition_10_26",
+      "P275L023.definition_10_26_unique",
+      "P275L026.definition_10_26_domain",
+      "P275L032.definition_10_26_simplex",
+      "P275L041.definition_10_26_vertices",
+      "P275L044.definition_10_26_linear",
+      "P275L032.definition_10_26_surface"
+    ],
+    "excluded_ids": [
+      "P275L001",
+      "P275L003",
+      "P275L007",
+      "P275L009",
+      "P275L013",
+      "P275L015",
+      "P275L019",
+      "P275L021",
+      "P275L023",
+      "P275L026",
+      "P275L028",
+      "P275L036",
+      "P275L039",
+      "P275L043",
+      "P275L046",
+      "P275L048"
+    ]
   }
 }
