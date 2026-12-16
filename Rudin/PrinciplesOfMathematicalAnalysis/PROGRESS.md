@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 8 through PDF 212.
-Verified through 8.21. Sixteen disputed originals from earlier
-chapters remain open. Full-book completion is pending.
+Verified through Theorem 8.22. Seventeen disputed originals
+remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 212 (PDF 1–212) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,619 |
-| Inventoried disputed source statements | 16 |
-| Total inventoried unverified source entries | 50 (16 disputed, 34 pending) |
-| Direct aliases checked | 2,103 |
-| Verified supporting declarations counted separately | 484 |
-| Chapter 8 verified source / supporting declarations | 101 / 38 |
+| Verified source declarations | 1,637 |
+| Inventoried disputed source statements | 17 |
+| Total inventoried unverified source entries | 48 (17 disputed, 31 pending) |
+| Direct aliases checked | 2,126 |
+| Verified supporting declarations counted separately | 489 |
+| Chapter 8 verified source / supporting declarations | 119 / 43 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
 | Chapter 5 verified source / supporting declarations | 119 / 24 |
@@ -38,7 +38,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,619 verified entries include definitions, examples, identities, claims,
+1,637 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -415,10 +415,15 @@ The fourth checkpoint covers local Fourier convergence, periodic
 approximation, Parseval, the gamma and beta integrals, Bohr–Mollerup,
 the trigonometric substitution, Gaussian integral and duplication formula.
 
+The fifth covers Stirling’s formula for real arguments and factorials,
+including the logarithmic correction, two substitutions, uniform Gaussian
+limit on compact intervals and domination. The printed strict lower bound
+in 8.22(c) remains disputed. Its corrected form and counterexample compile.
+
 ## Validation
 
 PowerShell and Git Bash cascades and 17 regression tests passed through 8.9.
-The shared compiler audit checked 2,103 declarations and 4,206 constants
+The shared compiler audit checked 2,126 declarations and 4,252 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -428,5 +433,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Theorem 8.22, PDF 203 / printed 194.
+The next source position is Exercise 1, PDF 205 / printed 196.
 The PDF and OCR remain outside Git.

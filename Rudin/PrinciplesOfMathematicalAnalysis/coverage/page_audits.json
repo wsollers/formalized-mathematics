@@ -7269,7 +7269,23 @@
     "item_ids": [
       "P203L041.theorem_8_22",
       "P204L003.stirling_aux",
-      "P204L016.stirling_dominance"
+      "P204L016.stirling_dominance",
+      "P204L031.stirling_negative_asPrinted",
+      "P204L013.theorem_8_22_strict",
+      "P204L006.theorem_8_22_zero",
+      "P204L006.theorem_8_22_formula",
+      "P204L013.theorem_8_22_continuous",
+      "P204L013.theorem_8_22_infty",
+      "P204L013.theorem_8_22_left",
+      "P204L003.theorem_8_22_substitution",
+      "P204L016.theorem_8_22_rescale",
+      "P204L035.theorem_8_22_integrable",
+      "P204L021.theorem_8_22_kernel",
+      "P204L028.theorem_8_22_uniform",
+      "P204L031.theorem_8_22_negative",
+      "P204L033.theorem_8_22_positive",
+      "P204L037.theorem_8_22_limit",
+      "P204L040.theorem_8_22_factorial"
     ],
     "excluded_ids": [
       "P204L001",

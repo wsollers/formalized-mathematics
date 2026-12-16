@@ -125,3 +125,5 @@ Projection, IntervalModes, RealModes, PartialEnergy and DirichletKernel
 cover 8.10–8.13.
 
 The modules LocalFourier, Density, Parseval, Gamma, Beta and Gaussian cover 8.14–8.21.
+
+Correction, Rescaling and Stirling cover 8.22.

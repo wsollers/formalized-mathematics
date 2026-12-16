@@ -851,3 +851,12 @@ The real beta integral agrees with Mathlib's complex integral by casting
 on the integration interval. Weighted AM–GM on normalized densities gives
 log convexity. The sine-squared change of variable compares integrals on
 open intervals so that singular endpoint values have no effect.
+
+For 8.22 the correction h is the integral from zero to one of
+2t/(1+ut), giving value one at zero without a division by zero.
+The rescaled integrand uses the equivalent cutoff -1 < √(2/x)s.
+The issue STIRLING-ZERO-CUTOFF tracks part (c) on printed page 195.
+At x = 2 and s = -1 the integrand is zero by definition. The proof
+uses the nonnegative lower bound and the strict Gaussian upper bound.
+The real limit uses dominated convergence. The factorial form follows
+by restricting the argument to the natural numbers.

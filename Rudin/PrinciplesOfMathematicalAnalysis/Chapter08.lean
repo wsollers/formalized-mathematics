@@ -19,3 +19,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Parseval
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Gamma
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Beta
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Gaussian
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Correction
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Rescaling
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Stirling

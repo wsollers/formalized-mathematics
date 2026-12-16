@@ -108,5 +108,12 @@
     "reason": "PDF 127, printed 118, Exercise 25(b) claims strict descent for every iterate. The identity function on [-1,1] reaches zero at the first step and then stays there. In part (d), M=0 also permits A=0, so the printed reciprocal need not exist.",
     "resolution_required": "Keep the original disputed. Use nonincrease, strict descent above the root, and A positive for the reciprocal estimate. The one-step estimate holds for M=0 as well.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_newton_linear"
+  },
+  {
+    "id": "STIRLING-ZERO-CUTOFF",
+    "status": "open",
+    "reason": "PDF 204, printed 195, lines 23–24 and 31. Part (c) claims strict positivity for every negative argument, but the preceding cutoff gives zero at x = 2 and s = -1.",
+    "resolution_required": "Keep the printed lower bound disputed. Use nonnegativity on the negative half-line and strict positivity only above the cutoff.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cutoff"
   }
 ]

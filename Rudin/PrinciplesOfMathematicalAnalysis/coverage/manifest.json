@@ -150677,11 +150677,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Asymptotic ratio for gamma at a continuous positive argument, with factorial specialization.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P204L016.theorem_8_22_rescale",
+        "P204L037.theorem_8_22_limit"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealStirling",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
+      "formal_statement": "theorem theorem_8_22 : Tendsto (fun x : \u211d => Gamma (x+1) / ((x/exp 1)^x * \u221a(2*\u03c0*x))) atTop (\ud835\udcdd 1)"
     },
     {
       "id": "P204L003.stirling_aux",
@@ -150698,11 +150702,187 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Transformed gamma integral and continuous monotone logarithmic correction with endpoint limits.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.stirling_aux",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingAuxiliary",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+      "formal_statement": "def stirling_aux (u : \u211d) := \u222b t in (0:\u211d)..1, 2*t/(1+u*t)"
+    },
+    {
+      "id": "P204L003.theorem_8_22_substitution",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 3,
+        "line_end": 5
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling First Substitution.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_base"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_substitution",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingFirstSubstitution",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rescaling.lean",
+      "formal_statement": "theorem theorem_8_22_substitution {x : \u211d} (hx : 0 < x) : Gamma (x+1) = x^(x+1)*exp (-x) * \u222b u in Ioi (-1:\u211d), StirlingBase x u"
+    },
+    {
+      "id": "P204L006.theorem_8_22_formula",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 6,
+        "line_end": 11
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Correction Formula.",
+      "status": "verified",
+      "dependencies": [
+        "P204L003.stirling_aux",
+        "support.ch08.helper_den",
+        "support.ch08.helper_cont"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_formula",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingCorrectionFormula",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+      "formal_statement": "theorem theorem_8_22_formula {u : \u211d} (hu : -1 < u) (h : u \u2260 0) : StirlingAuxiliary u = 2/u^2 * (u-log (1+u))"
+    },
+    {
+      "id": "P204L006.theorem_8_22_zero",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 6,
+        "line_end": 6
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Correction At Zero.",
+      "status": "verified",
+      "dependencies": [
+        "P204L003.stirling_aux"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingCorrectionAtZero",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+      "formal_statement": "theorem theorem_8_22_zero : StirlingAuxiliary 0 = 1"
+    },
+    {
+      "id": "P204L013.theorem_8_22_continuous",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 13,
+        "line_end": 14
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Correction Continuous.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_den",
+        "P204L003.stirling_aux"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_continuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingCorrectionContinuous",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+      "formal_statement": "theorem theorem_8_22_continuous : ContinuousOn StirlingAuxiliary (Ioi (-1))"
+    },
+    {
+      "id": "P204L013.theorem_8_22_infty",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 13,
+        "line_end": 14
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Correction Right Limit.",
+      "status": "verified",
+      "dependencies": [
+        "P204L006.theorem_8_22_formula",
+        "P204L003.stirling_aux"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_infty",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingCorrectionRightLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+      "formal_statement": "theorem theorem_8_22_infty : Tendsto StirlingAuxiliary atTop (\ud835\udcdd 0)"
+    },
+    {
+      "id": "P204L013.theorem_8_22_left",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 13,
+        "line_end": 14
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Correction Left Limit.",
+      "status": "verified",
+      "dependencies": [
+        "P204L006.theorem_8_22_formula",
+        "P204L003.stirling_aux"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_left",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingCorrectionLeftLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+      "formal_statement": "theorem theorem_8_22_left : Tendsto StirlingAuxiliary (\ud835\udcdd[>] (-1)) atTop"
+    },
+    {
+      "id": "P204L013.theorem_8_22_strict",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 13,
+        "line_end": 14
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Correction Decreases.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_den",
+        "support.ch08.helper_cont",
+        "P204L003.stirling_aux"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_strict",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingCorrectionDecreases",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+      "formal_statement": "theorem theorem_8_22_strict : StrictAntiOn StirlingAuxiliary (Ioi (-1))"
     },
     {
       "id": "P204L016.stirling_dominance",
@@ -150719,11 +150899,247 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Rescaled integral, local uniform Gaussian limit, negative and positive tail majorants and convergence of integrals.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_base"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.stirling_dominance",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingDomination",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rescaling.lean",
+      "formal_statement": "def stirling_dominance (x s : \u211d)"
+    },
+    {
+      "id": "P204L016.theorem_8_22_rescale",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 16,
+        "line_end": 24
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Second Substitution.",
+      "status": "verified",
+      "dependencies": [
+        "P204L003.theorem_8_22_substitution",
+        "P204L016.stirling_dominance",
+        "support.ch08.helper_base"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_rescale",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingSecondSubstitution",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rescaling.lean",
+      "formal_statement": "theorem theorem_8_22_rescale {x : \u211d} (hx : 0 < x) : Gamma (x+1) = x^x*exp (-x)*\u221a(2*x) * \u222b s : \u211d, StirlingDomination x s"
+    },
+    {
+      "id": "P204L021.theorem_8_22_kernel",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 21,
+        "line_end": 24
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Kernel Formula.",
+      "status": "verified",
+      "dependencies": [
+        "P204L016.stirling_dominance",
+        "P204L006.theorem_8_22_formula",
+        "support.ch08.helper_base",
+        "P204L003.stirling_aux"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_kernel",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingKernelFormula",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
+      "formal_statement": "theorem theorem_8_22_kernel {x s : \u211d} (hx : 0 < x) (hs : -1 < \u221a(2/x)*s) : StirlingDomination x s = exp (-(s^2)*StirlingAuxiliary (\u221a(2/x)*s))"
+    },
+    {
+      "id": "P204L028.theorem_8_22_uniform",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 28,
+        "line_end": 30
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Uniform Gaussian Limit.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_joint",
+        "P204L016.stirling_dominance"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_uniform",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingUniformGaussianLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
+      "formal_statement": "theorem theorem_8_22_uniform (A : \u211d) : TendstoUniformlyOn StirlingDomination (fun s => exp (-(s^2))) atTop (Icc (-A) A)"
+    },
+    {
+      "id": "P204L031.stirling_negative_asPrinted",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 31,
+        "line_end": 31
+      },
+      "original_identifier": "8.22 proof (c)",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The printed strict positive lower bound for every negative s fails at and below the cutoff.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.stirling_negative_asPrinted",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StrictNegativeLowerBoundAsPrinted",
+      "lean_file": null,
+      "issue_id": "STIRLING-ZERO-CUTOFF",
+      "statement_validity": "false-as-stated"
+    },
+    {
+      "id": "P204L031.theorem_8_22_negative",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 31,
+        "line_end": 31
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Corrected nonnegative lower bound and strict Gaussian upper bound for negative arguments.",
+      "status": "verified",
+      "dependencies": [
+        "P204L016.stirling_dominance",
+        "P204L013.theorem_8_22_strict",
+        "P204L006.theorem_8_22_zero",
+        "P204L021.theorem_8_22_kernel"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_negative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingNegativeBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
+      "formal_statement": "theorem theorem_8_22_negative {x s : \u211d} (hx : 0 < x) (hs : s < 0) : 0 \u2264 StirlingDomination x s \u2227 StirlingDomination x s < exp (-(s^2))"
+    },
+    {
+      "id": "P204L033.theorem_8_22_positive",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 33,
+        "line_end": 33
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Positive Bound.",
+      "status": "verified",
+      "dependencies": [
+        "P204L013.theorem_8_22_strict",
+        "P204L021.theorem_8_22_kernel",
+        "P204L016.stirling_dominance"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingPositiveBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
+      "formal_statement": "theorem theorem_8_22_positive {x s : \u211d} (hx : 1 < x) (hs : 0 < s) : 0 < StirlingDomination x s \u2227 StirlingDomination x s < StirlingDomination 1 s"
+    },
+    {
+      "id": "P204L035.theorem_8_22_integrable",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 35,
+        "line_end": 35
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Integrability.",
+      "status": "verified",
+      "dependencies": [
+        "P204L016.theorem_8_22_rescale",
+        "P204L016.stirling_dominance"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_integrable",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingIntegrability",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rescaling.lean",
+      "formal_statement": "theorem theorem_8_22_integrable {x : \u211d} (hx : 0 < x) : Integrable (StirlingDomination x)"
+    },
+    {
+      "id": "P204L037.theorem_8_22_limit",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 37,
+        "line_end": 40
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Stirling Integral Limit.",
+      "status": "verified",
+      "dependencies": [
+        "P203L032.gaussian",
+        "P204L016.stirling_dominance",
+        "P204L035.theorem_8_22_integrable",
+        "P204L031.theorem_8_22_negative",
+        "P204L033.theorem_8_22_positive",
+        "support.ch08.helper_base",
+        "support.ch08.helper_joint"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_limit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingIntegralLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
+      "formal_statement": "theorem theorem_8_22_limit : Tendsto (fun x => \u222b s : \u211d, StirlingDomination x s) atTop (\ud835\udcdd (\u221a\u03c0))"
+    },
+    {
+      "id": "P204L040.theorem_8_22_factorial",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 204,
+        "printed_page": "195",
+        "line_start": 40,
+        "line_end": 40
+      },
+      "original_identifier": "theorem 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Factorial Stirling.",
+      "status": "verified",
+      "dependencies": [
+        "P203L041.theorem_8_22"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_22_factorial",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FactorialStirling",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
+      "formal_statement": "theorem theorem_8_22_factorial : Tendsto (fun n : \u2115 => (n.factorial:\u211d) / (((n:\u211d)/exp 1)^n * \u221a(2*\u03c0*n))) atTop (\ud835\udcdd 1)"
     },
     {
       "id": "P205L004.exercise_8_1",
@@ -224171,7 +224587,23 @@
       "item_ids": [
         "P203L041.theorem_8_22",
         "P204L003.stirling_aux",
-        "P204L016.stirling_dominance"
+        "P204L016.stirling_dominance",
+        "P204L031.stirling_negative_asPrinted",
+        "P204L013.theorem_8_22_strict",
+        "P204L006.theorem_8_22_zero",
+        "P204L006.theorem_8_22_formula",
+        "P204L013.theorem_8_22_continuous",
+        "P204L013.theorem_8_22_infty",
+        "P204L013.theorem_8_22_left",
+        "P204L003.theorem_8_22_substitution",
+        "P204L016.theorem_8_22_rescale",
+        "P204L035.theorem_8_22_integrable",
+        "P204L021.theorem_8_22_kernel",
+        "P204L028.theorem_8_22_uniform",
+        "P204L031.theorem_8_22_negative",
+        "P204L033.theorem_8_22_positive",
+        "P204L037.theorem_8_22_limit",
+        "P204L040.theorem_8_22_factorial"
       ],
       "excluded_ids": [
         "P204L001",
@@ -230705,6 +231137,65 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Beta.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaIntegrandCast",
       "purpose": "Beta Integrand Cast. Formal statement: theorem helper_beta_cast (x y t : \u211d) (ht : t \u2208 Ioc (0:\u211d) 1) : ((t^(x-1)*(1-t)^(y-1) : \u211d) : \u2102) = (t:\u2102)^((x:\u2102)-1)*(1-(t:\u2102))^((y:\u2102)-1)"
+    },
+    {
+      "id": "support.ch08.helper_den",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_den",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CorrectionDenominator",
+      "purpose": "Correction Denominator. Formal statement: theorem helper_den {u t : \u211d} (hu : -1 < u) (ht : t \u2208 Icc (0:\u211d) 1) : 0 < 1+u*t"
+    },
+    {
+      "id": "support.ch08.helper_cont",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_den"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cont",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CorrectionIntegrandContinuous",
+      "purpose": "Correction Integrand Continuous. Formal statement: theorem helper_cont {u : \u211d} (hu : -1 < u) : ContinuousOn (fun t : \u211d => 2*t/(1+u*t)) (Icc 0 1)"
+    },
+    {
+      "id": "support.ch08.helper_base",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_base",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rescaling.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingBase",
+      "purpose": "Stirling Base. Formal statement: def helper_base (x u : \u211d) := ((1+u)*exp (-u))^x"
+    },
+    {
+      "id": "support.ch08.helper_cutoff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P204L016.stirling_dominance"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cutoff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rescaling.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingCutoffCounterexample",
+      "purpose": "Stirling Cutoff Counterexample. Formal statement: theorem helper_cutoff : StirlingDomination 2 (-1) = 0"
+    },
+    {
+      "id": "support.ch08.helper_joint",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P204L006.theorem_8_22_zero",
+        "P204L013.theorem_8_22_continuous",
+        "P204L021.theorem_8_22_kernel",
+        "P204L016.stirling_dominance"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_joint",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingJointLimit",
+      "purpose": "Stirling Joint Limit. Formal statement: theorem helper_joint {\u03b9 : Type*} {l : Filter \u03b9} {x t : \u03b9 \u2192 \u211d} {s : \u211d} (X : Tendsto x l atTop) (T : Tendsto t l (\ud835\udcdd s)) : Tendsto (fun i => StirlingDomination (x i) (t i)) l (\ud835\udcdd (exp (-(s^2))))"
     }
   ],
   "source_issues": [
@@ -230817,6 +231308,13 @@
       "reason": "PDF 127, printed 118, Exercise 25(b) claims strict descent for every iterate. The identity function on [-1,1] reaches zero at the first step and then stays there. In part (d), M=0 also permits A=0, so the printed reciprocal need not exist.",
       "resolution_required": "Keep the original disputed. Use nonincrease, strict descent above the root, and A positive for the reciprocal estimate. The one-step estimate holds for M=0 as well.",
       "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_newton_linear"
+    },
+    {
+      "id": "STIRLING-ZERO-CUTOFF",
+      "status": "open",
+      "reason": "PDF 204, printed 195, lines 23\u201324 and 31. Part (c) claims strict positivity for every negative argument, but the preceding cutoff gives zero at x = 2 and s = -1.",
+      "resolution_required": "Keep the printed lower bound disputed. Use nonnegativity on the negative half-line and strict positivity only above the cutoff.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cutoff"
     }
   ]
 }

@@ -6267,5 +6267,64 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Beta.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BetaIntegrandCast",
     "purpose": "Beta Integrand Cast. Formal statement: theorem helper_beta_cast (x y t : ℝ) (ht : t ∈ Ioc (0:ℝ) 1) : ((t^(x-1)*(1-t)^(y-1) : ℝ) : ℂ) = (t:ℂ)^((x:ℂ)-1)*(1-(t:ℂ))^((y:ℂ)-1)"
+  },
+  {
+    "id": "support.ch08.helper_den",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_den",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CorrectionDenominator",
+    "purpose": "Correction Denominator. Formal statement: theorem helper_den {u t : ℝ} (hu : -1 < u) (ht : t ∈ Icc (0:ℝ) 1) : 0 < 1+u*t"
+  },
+  {
+    "id": "support.ch08.helper_cont",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_den"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cont",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Correction.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CorrectionIntegrandContinuous",
+    "purpose": "Correction Integrand Continuous. Formal statement: theorem helper_cont {u : ℝ} (hu : -1 < u) : ContinuousOn (fun t : ℝ => 2*t/(1+u*t)) (Icc 0 1)"
+  },
+  {
+    "id": "support.ch08.helper_base",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_base",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rescaling.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingBase",
+    "purpose": "Stirling Base. Formal statement: def helper_base (x u : ℝ) := ((1+u)*exp (-u))^x"
+  },
+  {
+    "id": "support.ch08.helper_cutoff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P204L016.stirling_dominance"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cutoff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Rescaling.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingCutoffCounterexample",
+    "purpose": "Stirling Cutoff Counterexample. Formal statement: theorem helper_cutoff : StirlingDomination 2 (-1) = 0"
+  },
+  {
+    "id": "support.ch08.helper_joint",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P204L006.theorem_8_22_zero",
+      "P204L013.theorem_8_22_continuous",
+      "P204L021.theorem_8_22_kernel",
+      "P204L016.stirling_dominance"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_joint",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingJointLimit",
+    "purpose": "Stirling Joint Limit. Formal statement: theorem helper_joint {ι : Type*} {l : Filter ι} {x t : ι → ℝ} {s : ℝ} (X : Tendsto x l atTop) (T : Tendsto t l (𝓝 s)) : Tendsto (fun i => StirlingDomination (x i) (t i)) l (𝓝 (exp (-(s^2))))"
   }
 ]
