@@ -11,3 +11,5 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Pivot
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Columns
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Factorization
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Cover
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Variables
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LocalChange

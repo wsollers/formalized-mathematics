@@ -9315,5 +9315,66 @@
       "P260L044",
       "P260L046"
     ]
+  },
+  "261": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "1f6189e1329418c3011a6390e25b7a4ce62e45d240a6b6e5137bf3262a812c2e",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P261L010.theorem_10_9",
+      "P261L010.theorem_10_9_change",
+      "P261L016.theorem_10_9_inverse",
+      "P261L021.theorem_10_9_increasing",
+      "P261L027.theorem_10_9_decreasing",
+      "P261L027.theorem_10_9_sign",
+      "P261L037.theorem_10_9_basic",
+      "P261L042.theorem_10_9_compose"
+    ],
+    "excluded_ids": [
+      "P261L001",
+      "P261L003",
+      "P261L005",
+      "P261L010",
+      "P261L014",
+      "P261L016",
+      "P261L021",
+      "P261L025",
+      "P261L027",
+      "P261L032",
+      "P261L037",
+      "P261L041",
+      "P261L044",
+      "P261L046"
+    ]
+  },
+  "262": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "cd0747026c656ad5c6d5f7188b7d2f4152fcc1f3c2588f230a8d9d9f4e252c58",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P261L042.theorem_10_9_compose",
+      "P262L003.theorem_10_9_chain",
+      "P262L010.theorem_10_9_translated",
+      "P262L014.theorem_10_9_local",
+      "P262L020.theorem_10_9_pieces",
+      "P262L040.definition_10_10_extension"
+    ],
+    "excluded_ids": [
+      "P262L001",
+      "P262L003",
+      "P262L007",
+      "P262L009",
+      "P262L012",
+      "P262L014",
+      "P262L017",
+      "P262L020",
+      "P262L025",
+      "P262L027",
+      "P262L034",
+      "P262L040",
+      "P262L046"
+    ]
   }
 }

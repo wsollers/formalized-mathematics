@@ -52309,5 +52309,317 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FixedBlockDifferential",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Columns.lean",
     "formal_statement": "theorem theorem_10_7_column (f : theorem_10_7_regular F) (i : Fin n) (p : theorem_10_7_prefix i.val F) : fderiv ℝ F 0 (vec i) = ∑ j : Fin n with i.val ≤ j.val, lineDeriv ℝ (fun x => F x j) 0 (vec i) • vec j"
+  },
+  {
+    "id": "P261L010.theorem_10_9",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 261,
+      "printed_page": "252",
+      "line_start": 10,
+      "line_end": 19
+    },
+    "original_identifier": "theorem 10 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Formula (31) including compact support in E of the zero-extended integrand.",
+    "status": "verified",
+    "dependencies": [
+      "P261L010.theorem_10_9_change",
+      "P261L016.theorem_10_9_inverse"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChangeOfVariables",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Variables.lean",
+    "formal_statement": "theorem theorem_10_9 (o : IsOpen E) (c : ContDiffOn ℝ 1 T E) (h : InjOn T E) (d : ∀ x ∈ E, (fderiv ℝ T x).det ≠ 0) (cf : Continuous f) (k : HasCompactSupport f) (a : tsupport f ⊆ T '' E) : let g := E.indicator (fun x => f (T x) * |(fderiv ℝ T x).det|) (∫ y, f y) = ∫ x, g x ∧ HasCompactSupport g ∧ tsupport g ⊆ E ∧ Integrable f"
+  },
+  {
+    "id": "P261L010.theorem_10_9_change",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 261,
+      "printed_page": "252",
+      "line_start": 10,
+      "line_end": 14
+    },
+    "original_identifier": "theorem 10 9 change",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Set integral version of (31), valid even without a nonsingular derivative.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_change",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.JacobianSubstitution",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Variables.lean",
+    "formal_statement": "theorem theorem_10_9_change (o : IsOpen E) (c : ContDiffOn ℝ 1 T E) (h : InjOn T E) (a : tsupport f ⊆ T '' E) : (∫ y, f y) = ∫ x in E, f (T x) * |(fderiv ℝ T x).det|"
+  },
+  {
+    "id": "P261L016.theorem_10_9_inverse",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 261,
+      "printed_page": "252",
+      "line_start": 16,
+      "line_end": 19
+    },
+    "original_identifier": "theorem 10 9 inverse",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The image is open and the inverse is continuous.",
+    "status": "verified",
+    "dependencies": [
+      "P232L033.theorem_9_25"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ContinuousChangeInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Variables.lean",
+    "formal_statement": "theorem theorem_10_9_inverse (o : IsOpen E) (c : ContDiffOn ℝ 1 T E) (h : InjOn T E) (d : ∀ x ∈ E, (fderiv ℝ T x).det ≠ 0) : IsOpen (T '' E) ∧ ContinuousOn (invFunOn T E) (T '' E)"
+  },
+  {
+    "id": "P261L021.theorem_10_9_increasing",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 261,
+      "printed_page": "252",
+      "line_start": 21,
+      "line_end": 27
+    },
+    "original_identifier": "theorem 10 9 increasing",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Monotone substitution uses the signed derivative in (32).",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_increasing",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IncreasingSubstitution",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Variables.lean",
+    "formal_statement": "theorem theorem_10_9_increasing (c : Differentiable ℝ t) (b : Surjective t) (m : Monotone t) : (∫ y, f y) = ∫ x, f (t x) * deriv t x"
+  },
+  {
+    "id": "P261L027.theorem_10_9_decreasing",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 261,
+      "printed_page": "252",
+      "line_start": 27,
+      "line_end": 30
+    },
+    "original_identifier": "theorem 10 9 decreasing",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Reversing orientation negates (32) and restores the absolute derivative formula.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_decreasing",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DecreasingSubstitution",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Variables.lean",
+    "formal_statement": "theorem theorem_10_9_decreasing (c : Differentiable ℝ t) (b : Surjective t) (m : Antitone t) : (∫ y, f y) = -(∫ x, f (t x) * deriv t x) ∧ (∫ y, f y) = ∫ x, f (t x) * |deriv t x|"
+  },
+  {
+    "id": "P261L027.theorem_10_9_sign",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 261,
+      "printed_page": "252",
+      "line_start": 27,
+      "line_end": 30
+    },
+    "original_identifier": "theorem 10 9 sign",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For nonnegative, nonzero continuous compactly supported data the signs in (32) are opposite.",
+    "status": "verified",
+    "dependencies": [
+      "P261L027.theorem_10_9_decreasing"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_sign",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DecreasingIntegralSigns",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Variables.lean",
+    "formal_statement": "theorem theorem_10_9_sign (c : Differentiable ℝ t) (b : Surjective t) (m : Antitone t) (cf : Continuous f) (k : HasCompactSupport f) (p : 0 ≤ f) {y : ℝ} (a : f y ≠ 0) : 0 < (∫ u, f u) ∧ (∫ x, f (t x) * deriv t x) < 0"
+  },
+  {
+    "id": "P261L037.theorem_10_9_basic",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 261,
+      "printed_page": "252",
+      "line_start": 37,
+      "line_end": 41
+    },
+    "original_identifier": "theorem 10 9 basic",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Apply (31) to a primitive and a coordinate swap.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P258L003.definition_10_6",
+      "P261L010.theorem_10_9_change"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_basic",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ElementarySubstitutions",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/LocalChange.lean",
+    "formal_statement": "theorem theorem_10_9_basic (o : IsOpen E) (i j : Fin n) (g : (R n) → ℝ) (c : ContDiffOn ℝ 1 (definition_10_5 i g) E) (h : InjOn (definition_10_5 i g) E) (a : tsupport f ⊆ definition_10_5 i g '' E) : (let T := definition_10_5 i g (∫ y, f y) = ∫ x in E, f (T x) * |(fderiv ℝ T x).det|) ∧ (let B := definition_10_6 i j (∫ y, f y) = ∫ x, f (B x) * |(fderiv ℝ B x).det|)"
+  },
+  {
+    "id": "P261L042.theorem_10_9_compose",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 261,
+      "printed_page": "252",
+      "line_start": 42,
+      "line_end": 9,
+      "pdf_page_end": 262
+    },
+    "original_identifier": "theorem 10 9 compose",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Two substitutions imply the substitution for the composite.",
+    "status": "verified",
+    "dependencies": [
+      "P262L003.theorem_10_9_chain"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_compose",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CompositionSubstitution",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/LocalChange.lean",
+    "formal_statement": "theorem theorem_10_9_compose (o : IsOpen E) (p : ∀ y ∈ Q '' E, DifferentiableAt ℝ P y) (q : ∀ x ∈ E, DifferentiableAt ℝ Q x) (u : (∫ z, f z) = ∫ y in Q '' E, f (P y) * |(fderiv ℝ P y).det|) (v : (∫ y in Q '' E, f (P y) * |(fderiv ℝ P y).det|) = ∫ x in E, f (P (Q x)) * |(fderiv ℝ P (Q x)).det| * |(fderiv ℝ Q x).det|) : (∫ z, f z) = ∫ x in E, f ((P ∘ Q) x) * |(fderiv ℝ (P ∘ Q) x).det|"
+  },
+  {
+    "id": "P262L003.theorem_10_9_chain",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 262,
+      "printed_page": "253",
+      "line_start": 3,
+      "line_end": 9
+    },
+    "original_identifier": "theorem 10 9 chain",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The Jacobian determinant of a composite is the product evaluated at the corresponding points.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_chain",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.JacobianChainRule",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Variables.lean",
+    "formal_statement": "theorem theorem_10_9_chain (p : DifferentiableAt ℝ P (Q x)) (q : DifferentiableAt ℝ Q x) : (fderiv ℝ (P ∘ Q) x).det = (fderiv ℝ P (Q x)).det * (fderiv ℝ Q x).det"
+  },
+  {
+    "id": "P262L010.theorem_10_9_translated",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 262,
+      "printed_page": "253",
+      "line_start": 10,
+      "line_end": 14
+    },
+    "original_identifier": "theorem 10 9 translated",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Translate the origin factorization to every regular point as in (33).",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P258L003.definition_10_6",
+      "P258L022.theorem_10_7_regular",
+      "P259L037.theorem_10_7_induction"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_translated",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TranslatedFactorization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/LocalChange.lean",
+    "formal_statement": "theorem theorem_10_9_translated (c : ContDiffAt ℝ 1 T a) (d : (fderiv ℝ T a).det ≠ 0) : ∃ B G : List ((R n) → R n), B.length = n - 1 ∧ G.length = n ∧ (∀ b ∈ B, ∃ i j : Fin n, b = ⇑(definition_10_6 i j)) ∧ (∀ g ∈ G, theorem_10_7_regular g ∧ ∃ i u, g = definition_10_5 i u) ∧ ∀ᶠ x in 𝓝 a, T x = T a + B.foldr (fun b y => b y) (G.foldl (fun y g => g y) (x - a))"
+  },
+  {
+    "id": "P262L014.theorem_10_9_local",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 262,
+      "printed_page": "253",
+      "line_start": 14,
+      "line_end": 18
+    },
+    "original_identifier": "theorem 10 9 local",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every image point admits an open neighborhood on which supported data satisfy (31).",
+    "status": "verified",
+    "dependencies": [
+      "P261L010.theorem_10_9_change",
+      "P261L016.theorem_10_9_inverse"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_local",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LocalSubstitution",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/LocalChange.lean",
+    "formal_statement": "theorem theorem_10_9_local (o : IsOpen E) (c : ContDiffOn ℝ 1 T E) (h : InjOn T E) (d : ∀ x ∈ E, (fderiv ℝ T x).det ≠ 0) (y : T '' E) : ∃ U, IsOpen U ∧ y.val ∈ U ∧ U ⊆ T '' E ∧ ∀ f : (R n) → ℝ, tsupport f ⊆ U → (∫ z, f z) = ∫ x in E, f (T x) * |(fderiv ℝ T x).det|"
+  },
+  {
+    "id": "P262L020.theorem_10_9_pieces",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 262,
+      "printed_page": "253",
+      "line_start": 20,
+      "line_end": 23
+    },
+    "original_identifier": "theorem 10 9 pieces",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A partition on the compact support yields continuous summands each satisfying (31).",
+    "status": "verified",
+    "dependencies": [
+      "P260L004.theorem_10_8",
+      "P260L016.theorem_10_8_corollary",
+      "P262L014.theorem_10_9_local"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_9_pieces",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SubstitutionPieces",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/LocalChange.lean",
+    "formal_statement": "theorem theorem_10_9_pieces (o : IsOpen E) (c : ContDiffOn ℝ 1 T E) (h : InjOn T E) (d : ∀ x ∈ E, (fderiv ℝ T x).det ≠ 0) (cf : Continuous f) (k : HasCompactSupport f) (a : tsupport f ⊆ T '' E) : ∃ (s : ℕ) (g : ℕ → (R n) → ℝ), (∀ y, f y = ∑ i ∈ Finset.range s, g i y) ∧ ∀ i < s, Continuous (g i) ∧ tsupport (g i) ⊆ T '' E ∧ (∫ z, g i z) = ∫ x in E, g i (T x) * |(fderiv ℝ T x).det|"
+  },
+  {
+    "id": "P262L040.definition_10_10_extension",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 262,
+      "printed_page": "253",
+      "line_start": 40,
+      "line_end": 49
+    },
+    "original_identifier": "definition 10 10 extension",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Smoothness of prescribed order on compact parameter sets means agreement with an extension on an open neighborhood.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_10_extension",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothOnCompactDomain",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/LocalChange.lean",
+    "formal_statement": "def definition_10_10_extension {k : ℕ} (r : WithTop (WithTop ℕ)) (D : Set (R k)) (Φ : (R k) → R n) : Prop"
   }
 ]
