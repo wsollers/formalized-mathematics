@@ -896,3 +896,8 @@ The local case periodizes a monotone extension and uses localization.
 Exercise 19 takes complex values and assumes α/π irrational, as printed.
 Exercise 20 represents the requested graphs by their piecewise functions
 and computes both integrals by summing affine cells.
+
+Exercises 21–22 compare the absolute sinc integral with harmonic sums
+and bound the error in the normalized Dirichlet integral. The Newton
+series uses descending Pochhammer coefficients, a differential equation
+and a positive-parameter gamma specialization.

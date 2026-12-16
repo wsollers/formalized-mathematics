@@ -135,3 +135,5 @@ Exercises11, Pulse, SincSteps, PulseConsequences, Sawtooth and Quadratic cover E
 Fejer and FejerLimit cover Exercises 15 and 16.
 
 Jump, MonotoneFourier, TrigSigns, Rotation and LogPolygon cover Exercises 17–20.
+
+SincGrowth, Lebesgue and Newton cover Exercises 21–22.

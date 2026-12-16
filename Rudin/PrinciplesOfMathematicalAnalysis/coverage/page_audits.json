@@ -7504,7 +7504,12 @@
       "P210L007.exercise_8_21",
       "P210L021.exercise_8_22",
       "P210L038.exercise_8_23",
-      "P210L055.exercise_8_24"
+      "P210L055.exercise_8_24",
+      "P210L007.exercise_8_21_constant",
+      "P210L007.exercise_8_21_comparison",
+      "P210L021.exercise_8_22_coefficient",
+      "P210L021.exercise_8_22_ode",
+      "P210L021.exercise_8_22_gamma"
     ],
     "excluded_ids": [
       "P210L001",

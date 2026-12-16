@@ -6788,5 +6788,101 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.UnitLogIntegrals",
     "purpose": "Unit Log Integrals. Formal statement: theorem helper_log_cells (n : ℕ) (h : 1 ≤ n) : IntervalIntegrable LogChord volume n (n+1) ∧ (∫ x in (n:ℝ)..n+1, LogChord x) = (log n+log (n+1))/2 ∧ IntervalIntegrable LogTangent volume n (n+1) ∧ (∫ x in (n:ℝ)..n+1, LogTangent x) = (log n+log (n+1))/2 + 1/(8*n) - 1/(8*(n+1))"
+  },
+  {
+    "id": "support.ch08.helper_sine_cell",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sine_cell",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincGrowth.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AbsoluteSineCell",
+    "purpose": "Absolute Sine Cell. Formal statement: theorem helper_sine_cell (n : ℕ) : (∫ x in (n:ℝ)*π..(n+1)*π, |sin x|) = 2"
+  },
+  {
+    "id": "support.ch08.helper_sinc_lower",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_sine_cell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sinc_lower",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincGrowth.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HarmonicSincLower",
+    "purpose": "Harmonic Sinc Lower. Formal statement: theorem helper_sinc_lower (n : ℕ) : 2/π*(harmonic n:ℝ) ≤ ∫ x in (0:ℝ)..n*π, |sinc x|"
+  },
+  {
+    "id": "support.ch08.helper_sinc_upper",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_sine_cell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sinc_upper",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincGrowth.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HarmonicSincUpper",
+    "purpose": "Harmonic Sinc Upper. Formal statement: theorem helper_sinc_upper (n : ℕ) : (∫ x in (0:ℝ)..(n+1)*π, |sinc x|) ≤ π + 2/π*(harmonic n:ℝ)"
+  },
+  {
+    "id": "support.ch08.helper_dirichlet_half",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P198L009.definition_8_13_kernel",
+      "P210L007.exercise_8_21_constant",
+      "support.ch08.helper_cosine_sum",
+      "support.ch08.helper_dirichlet_real"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_dirichlet_half",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LebesgueHalfPeriod",
+    "purpose": "Lebesgue Half Period. Formal statement: theorem helper_dirichlet_half (n : ℕ) : LebesgueConstant n = (∫ t in (0:ℝ)..π, ‖DirichletKernel n t‖)/π"
+  },
+  {
+    "id": "support.ch08.helper_recip_sine",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_recip_sine",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SineReciprocalEstimate",
+    "purpose": "Sine Reciprocal Estimate. Formal statement: theorem helper_recip_sine {y : ℝ} (p : 0 < y) (h : y ≤ π/2) : (sin y)⁻¹ ≤ y⁻¹+π"
+  },
+  {
+    "id": "support.ch08.helper_kernel_comparison",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P197L034.definition_8_13_sine",
+      "support.ch08.helper_recip_sine",
+      "P198L009.definition_8_13_kernel"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_kernel_comparison",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DirichletSincComparison",
+    "purpose": "Dirichlet Sinc Comparison. Formal statement: theorem helper_kernel_comparison (n : ℕ) {x : ℝ} (h : x ∈ Ioo 0 π) : let u := (n:ℝ)+1/2 2*u*|sinc (u*x)| ≤ ‖DirichletKernel n x‖ ∧ ‖DirichletKernel n x‖ ≤ 2*u*|sinc (u*x)|+π"
+  },
+  {
+    "id": "support.ch08.helper_choose_product",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P210L021.exercise_8_22_coefficient"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_choose_product",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BinomialProduct",
+    "purpose": "Binomial Product. Formal statement: theorem helper_choose_product (a : ℝ) (n : ℕ) : Ring.choose a n = NewtonCoefficient a n"
+  },
+  {
+    "id": "support.ch08.helper_rising",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_rising",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaRisingFactors",
+    "purpose": "Gamma Rising Factors. Formal statement: theorem helper_rising {a : ℝ} (p : 0 < a) (n : ℕ) : (∏ j ∈ Finset.range n, (-a-j)) * Gamma a = (-1:ℝ)^n * Gamma (n+a)"
   }
 ]

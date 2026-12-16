@@ -41057,11 +41057,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Normalized absolute Dirichlet integrals grow logarithmically with bounded remainder.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P210L007.exercise_8_21_comparison",
+      "P210L007.exercise_8_21_constant"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_21",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LebesgueConstants",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+    "formal_statement": "theorem exercise_8_21 : ∃ C K : ℝ, 0 < C ∧ ∀ n : ℕ, 1 ≤ n → C*log n < LebesgueConstant n ∧ |LebesgueConstant n - 4/π^2*log n| ≤ K"
   },
   {
     "id": "P210L021.exercise_8_22",
@@ -41078,11 +41082,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "General real binomial series, differential equation and positive gamma form.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_choose_product",
+      "P210L021.exercise_8_22_coefficient"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_22",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NewtonBinomial",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+    "formal_statement": "theorem exercise_8_22 (a : ℝ) {x : ℝ} (h : |x| < 1) : HasSum (fun n : ℕ => NewtonCoefficient a n * x^n) ((1+x)^a)"
   },
   {
     "id": "P210L038.exercise_8_23",
@@ -42945,5 +42953,132 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ElementaryStirlingLog",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
     "formal_statement": "theorem exercise_8_20_log {n : ℕ} (h : 2 ≤ n) : 7/8 < log n.factorial - (n+1/2)*log n + (n:ℝ) ∧ log n.factorial - (n+1/2)*log n + (n:ℝ) < 1"
+  },
+  {
+    "id": "P210L007.exercise_8_21_constant",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 210,
+      "printed_page": "201",
+      "line_start": 7,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 8 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Normalized absolute Dirichlet integrals grow logarithmically with bounded remainder.",
+    "status": "verified",
+    "dependencies": [
+      "P198L009.definition_8_13_kernel"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_21_constant",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LebesgueConstant",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+    "formal_statement": "def exercise_8_21_constant (n : ℕ)"
+  },
+  {
+    "id": "P210L007.exercise_8_21_comparison",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 210,
+      "printed_page": "201",
+      "line_start": 7,
+      "line_end": 20
+    },
+    "original_identifier": "exercise 8 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Normalized absolute Dirichlet integrals grow logarithmically with bounded remainder.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P198L009.definition_8_13_kernel",
+      "support.ch08.helper_sinc_lower",
+      "support.ch08.helper_sinc_upper",
+      "support.ch08.helper_dirichlet_half",
+      "support.ch08.helper_kernel_comparison",
+      "P210L007.exercise_8_21_constant"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_21_comparison",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LebesgueHarmonicComparison",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+    "formal_statement": "theorem exercise_8_21_comparison (n : ℕ) : 4/π^2*(harmonic n:ℝ) ≤ LebesgueConstant n ∧ LebesgueConstant n ≤ 4/π^2*(harmonic n:ℝ) + 2+π"
+  },
+  {
+    "id": "P210L021.exercise_8_22_coefficient",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 210,
+      "printed_page": "201",
+      "line_start": 21,
+      "line_end": 37
+    },
+    "original_identifier": "exercise 8 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "General real binomial series, differential equation and positive gamma form.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_22_coefficient",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NewtonCoefficient",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+    "formal_statement": "def exercise_8_22_coefficient (a : ℝ) (n : ℕ)"
+  },
+  {
+    "id": "P210L021.exercise_8_22_ode",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 210,
+      "printed_page": "201",
+      "line_start": 21,
+      "line_end": 37
+    },
+    "original_identifier": "exercise 8 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "General real binomial series, differential equation and positive gamma form.",
+    "status": "verified",
+    "dependencies": [
+      "P210L021.exercise_8_22",
+      "P210L021.exercise_8_22_coefficient"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_22_ode",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BinomialDifferentialEquation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+    "formal_statement": "theorem exercise_8_22_ode (a : ℝ) {x : ℝ} (h : |x| < 1) : let f := fun t => ∑' n : ℕ, NewtonCoefficient a n * t^n DifferentiableAt ℝ f x ∧ (1+x)*deriv f x = a*f x"
+  },
+  {
+    "id": "P210L021.exercise_8_22_gamma",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 210,
+      "printed_page": "201",
+      "line_start": 21,
+      "line_end": 37
+    },
+    "original_identifier": "exercise 8 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "General real binomial series, differential equation and positive gamma form.",
+    "status": "verified",
+    "dependencies": [
+      "P210L021.exercise_8_22",
+      "P210L021.exercise_8_22_coefficient",
+      "support.ch08.helper_rising"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_22_gamma",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BinomialGammaExpansion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+    "formal_statement": "theorem exercise_8_22_gamma {a x : ℝ} (p : 0 < a) (h : |x| < 1) : HasSum (fun n : ℕ => Gamma (n+a) / (n.factorial * Gamma a) * x^n) ((1-x)^(-a))"
   }
 ]

@@ -42,3 +42,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MonotoneFourier
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigSigns
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Rotation
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogPolygon
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincGrowth
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Lebesgue
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Newton

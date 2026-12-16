@@ -152667,11 +152667,69 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Normalized absolute Dirichlet integrals grow logarithmically with bounded remainder.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P210L007.exercise_8_21_comparison",
+        "P210L007.exercise_8_21_constant"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_21",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LebesgueConstants",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+      "formal_statement": "theorem exercise_8_21 : \u2203 C K : \u211d, 0 < C \u2227 \u2200 n : \u2115, 1 \u2264 n \u2192 C*log n < LebesgueConstant n \u2227 |LebesgueConstant n - 4/\u03c0^2*log n| \u2264 K"
+    },
+    {
+      "id": "P210L007.exercise_8_21_comparison",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 210,
+        "printed_page": "201",
+        "line_start": 7,
+        "line_end": 20
+      },
+      "original_identifier": "exercise 8 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Normalized absolute Dirichlet integrals grow logarithmically with bounded remainder.",
+      "status": "verified",
+      "dependencies": [
+        "P194L038.definition_8_9_mode",
+        "P198L009.definition_8_13_kernel",
+        "support.ch08.helper_sinc_lower",
+        "support.ch08.helper_sinc_upper",
+        "support.ch08.helper_dirichlet_half",
+        "support.ch08.helper_kernel_comparison",
+        "P210L007.exercise_8_21_constant"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_21_comparison",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LebesgueHarmonicComparison",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+      "formal_statement": "theorem exercise_8_21_comparison (n : \u2115) : 4/\u03c0^2*(harmonic n:\u211d) \u2264 LebesgueConstant n \u2227 LebesgueConstant n \u2264 4/\u03c0^2*(harmonic n:\u211d) + 2+\u03c0"
+    },
+    {
+      "id": "P210L007.exercise_8_21_constant",
+      "kind": "definition",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 210,
+        "printed_page": "201",
+        "line_start": 7,
+        "line_end": 20
+      },
+      "original_identifier": "exercise 8 21",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Normalized absolute Dirichlet integrals grow logarithmically with bounded remainder.",
+      "status": "verified",
+      "dependencies": [
+        "P198L009.definition_8_13_kernel"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_21_constant",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LebesgueConstant",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+      "formal_statement": "def exercise_8_21_constant (n : \u2115)"
     },
     {
       "id": "P210L021.exercise_8_22",
@@ -152688,11 +152746,88 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "General real binomial series, differential equation and positive gamma form.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_choose_product",
+        "P210L021.exercise_8_22_coefficient"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_22",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NewtonBinomial",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+      "formal_statement": "theorem exercise_8_22 (a : \u211d) {x : \u211d} (h : |x| < 1) : HasSum (fun n : \u2115 => NewtonCoefficient a n * x^n) ((1+x)^a)"
+    },
+    {
+      "id": "P210L021.exercise_8_22_coefficient",
+      "kind": "definition",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 210,
+        "printed_page": "201",
+        "line_start": 21,
+        "line_end": 37
+      },
+      "original_identifier": "exercise 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "General real binomial series, differential equation and positive gamma form.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_22_coefficient",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NewtonCoefficient",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+      "formal_statement": "def exercise_8_22_coefficient (a : \u211d) (n : \u2115)"
+    },
+    {
+      "id": "P210L021.exercise_8_22_gamma",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 210,
+        "printed_page": "201",
+        "line_start": 21,
+        "line_end": 37
+      },
+      "original_identifier": "exercise 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "General real binomial series, differential equation and positive gamma form.",
+      "status": "verified",
+      "dependencies": [
+        "P210L021.exercise_8_22",
+        "P210L021.exercise_8_22_coefficient",
+        "support.ch08.helper_rising"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_22_gamma",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BinomialGammaExpansion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+      "formal_statement": "theorem exercise_8_22_gamma {a x : \u211d} (p : 0 < a) (h : |x| < 1) : HasSum (fun n : \u2115 => Gamma (n+a) / (n.factorial * Gamma a) * x^n) ((1-x)^(-a))"
+    },
+    {
+      "id": "P210L021.exercise_8_22_ode",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 210,
+        "printed_page": "201",
+        "line_start": 21,
+        "line_end": 37
+      },
+      "original_identifier": "exercise 8 22",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "General real binomial series, differential equation and positive gamma form.",
+      "status": "verified",
+      "dependencies": [
+        "P210L021.exercise_8_22",
+        "P210L021.exercise_8_22_coefficient"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_22_ode",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BinomialDifferentialEquation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+      "formal_statement": "theorem exercise_8_22_ode (a : \u211d) {x : \u211d} (h : |x| < 1) : let f := fun t => \u2211' n : \u2115, NewtonCoefficient a n * t^n DifferentiableAt \u211d f x \u2227 (1+x)*deriv f x = a*f x"
     },
     {
       "id": "P210L038.exercise_8_23",
@@ -225912,7 +226047,12 @@
         "P210L007.exercise_8_21",
         "P210L021.exercise_8_22",
         "P210L038.exercise_8_23",
-        "P210L055.exercise_8_24"
+        "P210L055.exercise_8_24",
+        "P210L007.exercise_8_21_constant",
+        "P210L007.exercise_8_21_comparison",
+        "P210L021.exercise_8_22_coefficient",
+        "P210L021.exercise_8_22_ode",
+        "P210L021.exercise_8_22_gamma"
       ],
       "excluded_ids": [
         "P210L001",
@@ -232790,6 +232930,102 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/LogPolygon.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.UnitLogIntegrals",
       "purpose": "Unit Log Integrals. Formal statement: theorem helper_log_cells (n : \u2115) (h : 1 \u2264 n) : IntervalIntegrable LogChord volume n (n+1) \u2227 (\u222b x in (n:\u211d)..n+1, LogChord x) = (log n+log (n+1))/2 \u2227 IntervalIntegrable LogTangent volume n (n+1) \u2227 (\u222b x in (n:\u211d)..n+1, LogTangent x) = (log n+log (n+1))/2 + 1/(8*n) - 1/(8*(n+1))"
+    },
+    {
+      "id": "support.ch08.helper_sine_cell",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sine_cell",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincGrowth.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AbsoluteSineCell",
+      "purpose": "Absolute Sine Cell. Formal statement: theorem helper_sine_cell (n : \u2115) : (\u222b x in (n:\u211d)*\u03c0..(n+1)*\u03c0, |sin x|) = 2"
+    },
+    {
+      "id": "support.ch08.helper_sinc_lower",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_sine_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sinc_lower",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincGrowth.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HarmonicSincLower",
+      "purpose": "Harmonic Sinc Lower. Formal statement: theorem helper_sinc_lower (n : \u2115) : 2/\u03c0*(harmonic n:\u211d) \u2264 \u222b x in (0:\u211d)..n*\u03c0, |sinc x|"
+    },
+    {
+      "id": "support.ch08.helper_sinc_upper",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_sine_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sinc_upper",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincGrowth.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HarmonicSincUpper",
+      "purpose": "Harmonic Sinc Upper. Formal statement: theorem helper_sinc_upper (n : \u2115) : (\u222b x in (0:\u211d)..(n+1)*\u03c0, |sinc x|) \u2264 \u03c0 + 2/\u03c0*(harmonic n:\u211d)"
+    },
+    {
+      "id": "support.ch08.helper_dirichlet_half",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P194L038.definition_8_9_mode",
+        "P198L009.definition_8_13_kernel",
+        "P210L007.exercise_8_21_constant",
+        "support.ch08.helper_cosine_sum",
+        "support.ch08.helper_dirichlet_real"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_dirichlet_half",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LebesgueHalfPeriod",
+      "purpose": "Lebesgue Half Period. Formal statement: theorem helper_dirichlet_half (n : \u2115) : LebesgueConstant n = (\u222b t in (0:\u211d)..\u03c0, \u2016DirichletKernel n t\u2016)/\u03c0"
+    },
+    {
+      "id": "support.ch08.helper_recip_sine",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_recip_sine",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SineReciprocalEstimate",
+      "purpose": "Sine Reciprocal Estimate. Formal statement: theorem helper_recip_sine {y : \u211d} (p : 0 < y) (h : y \u2264 \u03c0/2) : (sin y)\u207b\u00b9 \u2264 y\u207b\u00b9+\u03c0"
+    },
+    {
+      "id": "support.ch08.helper_kernel_comparison",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P197L034.definition_8_13_sine",
+        "support.ch08.helper_recip_sine",
+        "P198L009.definition_8_13_kernel"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_kernel_comparison",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Lebesgue.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DirichletSincComparison",
+      "purpose": "Dirichlet Sinc Comparison. Formal statement: theorem helper_kernel_comparison (n : \u2115) {x : \u211d} (h : x \u2208 Ioo 0 \u03c0) : let u := (n:\u211d)+1/2 2*u*|sinc (u*x)| \u2264 \u2016DirichletKernel n x\u2016 \u2227 \u2016DirichletKernel n x\u2016 \u2264 2*u*|sinc (u*x)|+\u03c0"
+    },
+    {
+      "id": "support.ch08.helper_choose_product",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P210L021.exercise_8_22_coefficient"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_choose_product",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BinomialProduct",
+      "purpose": "Binomial Product. Formal statement: theorem helper_choose_product (a : \u211d) (n : \u2115) : Ring.choose a n = NewtonCoefficient a n"
+    },
+    {
+      "id": "support.ch08.helper_rising",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_rising",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaRisingFactors",
+      "purpose": "Gamma Rising Factors. Formal statement: theorem helper_rising {a : \u211d} (p : 0 < a) (n : \u2115) : (\u220f j \u2208 Finset.range n, (-a-j)) * Gamma a = (-1:\u211d)^n * Gamma (n+a)"
     }
   ],
   "source_issues": [
