@@ -1863,28 +1863,28 @@
       "printed_page": "245",
       "source_text_sha256": "90bb41f878fc747b35e9423633240214e67d5b72a22982a307245bc0916e30ac",
       "line_count": 24,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 255,
       "printed_page": "246",
       "source_text_sha256": "223c3c564e31bb09618291b67b6c22642c9a0cc4c4a35ff9fa4615f258c0d58b",
       "line_count": 48,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 256,
       "printed_page": "247",
       "source_text_sha256": "3508d1ac7367682584ff5362c53f38075df15f4b33e3664adfd4e0b0ad57c775",
       "line_count": 46,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 257,
       "printed_page": "248",
       "source_text_sha256": "55d112f98f583fa9a422c6c73fa659bee5c98599bf616840d1cf82f9012e5085",
       "line_count": 50,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 258,
@@ -160400,217 +160400,103 @@
       "formal_statement": "theorem exercise_9_31_stationary (i j : Fin n) (c : \u211d) : fderiv \u211d (Q i j c) 0 = 0"
     },
     {
-      "id": "P254L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 254,
-        "printed_page": "245",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P254L003",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 254,
-        "printed_page": "245",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P254L005",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 254,
-        "printed_page": "245",
-        "line_start": 5,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P254L015",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 254,
-        "printed_page": "245",
-        "line_start": 15,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P254L017",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 254,
-        "printed_page": "245",
-        "line_start": 17,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P254L019",
-      "kind": "source-candidate",
+      "id": "P254L019.definition_10_1",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 254,
         "printed_page": "245",
         "line_start": 19,
-        "line_end": 19
+        "line_end": 4,
+        "pdf_page_end": 255
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 1",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A cell is specified by the coordinate inequalities (1).",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_1",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateCell",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "formal_statement": "theorem definition_10_1 (a b x : R n) : x \u2208 Icc a b \u2194 \u2200 i, x i \u2208 Icc (a i) (b i)"
     },
     {
-      "id": "P254L021",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 254,
-        "printed_page": "245",
-        "line_start": 21,
-        "line_end": 21
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P254L023",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 254,
-        "printed_page": "245",
-        "line_start": 23,
-        "line_end": 24
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P255L001",
-      "kind": "source-candidate",
+      "id": "P255L005.definition_10_1_integrable",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 255,
         "printed_page": "246",
-        "line_start": 1,
-        "line_end": 1
+        "line_start": 5,
+        "line_end": 11
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 1 integrable",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A continuous cell function has integrable coordinate slices.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch10.helper_update_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_1_integrable",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IntegrableSlice",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "formal_statement": "theorem definition_10_1_integrable (C : ContinuousOn f (Icc a b)) (hx : x \u2208 Icc a b) (i : Fin n) : IntegrableOn (fun t => f (update x i t)) (Icc (a i) (b i))"
     },
     {
-      "id": "P255L003",
-      "kind": "source-candidate",
+      "id": "P255L005.definition_10_1_slice",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 255,
         "printed_page": "246",
-        "line_start": 3,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P255L007",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 255,
-        "printed_page": "246",
-        "line_start": 7,
+        "line_start": 5,
         "line_end": 9
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 1 slice",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate one coordinate while holding the remaining coordinates fixed.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_1_slice",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SliceIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "formal_statement": "def definition_10_1_slice (a b : R n) (i : Fin n) (f : (R n) \u2192 \u211d) (x : R n)"
     },
     {
-      "id": "P255L011",
-      "kind": "source-candidate",
+      "id": "P255L011.definition_10_1_continuous",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 255,
+        "printed_page": "246",
+        "line_start": 11,
+        "line_end": 11
+      },
+      "original_identifier": "definition 10 1 continuous",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The single integration produces a continuous function.",
+      "status": "verified",
+      "dependencies": [
+        "P255L005.definition_10_1_slice",
+        "P255L005.definition_10_1_integrable",
+        "support.ch10.helper_update_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_1_continuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ContinuityOfSlice",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "formal_statement": "theorem definition_10_1_continuous (C : ContinuousOn f (Icc a b)) (i : Fin n) : ContinuousOn (S a b i f) (Icc a b)"
+    },
+    {
+      "id": "P255L011.definition_10_1_remaining",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -160619,93 +160505,218 @@
         "line_start": 11,
         "line_end": 15
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 1 remaining",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Only the remaining coordinates can affect the intermediate integral.",
+      "status": "verified",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_1_remaining",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DependenceOnRemainingCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "formal_statement": "theorem definition_10_1_remaining (l : List (Fin n)) {y : R n} (h : \u2200 i, i \u2209 l \u2192 x i = y i) : J a b l f x = J a b l f y"
     },
     {
-      "id": "P255L017",
-      "kind": "source-candidate",
+      "id": "P255L011.definition_10_1_stages",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 255,
         "printed_page": "246",
-        "line_start": 17,
-        "line_end": 17
+        "line_start": 11,
+        "line_end": 14
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 1 stages",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Each intermediate function is continuous.",
+      "status": "verified",
+      "dependencies": [
+        "P255L011.definition_10_1_continuous",
+        "P255L012.definition_10_1_iterated"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_1_stages",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ContinuousIntermediateIntegrals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "formal_statement": "theorem definition_10_1_stages (C : ContinuousOn f (Icc a b)) (l : List (Fin n)) : ContinuousOn (J a b l f) (Icc a b)"
     },
     {
-      "id": "P255L019",
-      "kind": "source-candidate",
+      "id": "P255L012.definition_10_1_integral",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 255,
+        "printed_page": "246",
+        "line_start": 12,
+        "line_end": 17
+      },
+      "original_identifier": "definition 10 1 integral",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Formula (2) is the final scalar after all coordinates have been integrated.",
+      "status": "verified",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_1_integral",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "formal_statement": "def definition_10_1_integral (a b : R n) (f : (R n) \u2192 \u211d)"
+    },
+    {
+      "id": "P255L012.definition_10_1_iterated",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 255,
+        "printed_page": "246",
+        "line_start": 12,
+        "line_end": 15
+      },
+      "original_identifier": "definition 10 1 iterated",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Repeat the integrations from the last coordinate inward.",
+      "status": "verified",
+      "dependencies": [
+        "P255L005.definition_10_1_slice"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_1_iterated",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SuccessiveIntegration",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "formal_statement": "def definition_10_1_iterated (a b : R n) (l : List (Fin n)) (f : (R n) \u2192 \u211d)"
+    },
+    {
+      "id": "P255L019.theorem_10_2",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 255,
         "printed_page": "246",
         "line_start": 19,
-        "line_end": 23
+        "line_end": 25
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reordering the integrations leaves the result unchanged.",
+      "status": "verified",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated",
+        "P255L011.definition_10_1_stages",
+        "P255L019.theorem_10_2_swap",
+        "support.ch10.helper_slice_congr"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OrderIndependentIntegrals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "formal_statement": "theorem theorem_10_2 (C : ContinuousOn f (Icc a b)) {l r : List (Fin n)} (p : l.Perm r) : EqOn (J a b l f) (J a b r f) (Icc a b)"
     },
     {
-      "id": "P255L025",
-      "kind": "source-candidate",
+      "id": "P255L019.theorem_10_2_swap",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 255,
         "printed_page": "246",
-        "line_start": 25,
-        "line_end": 26
+        "line_start": 19,
+        "line_end": 25
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reordering the integrations leaves the result unchanged.",
+      "status": "verified",
+      "dependencies": [
+        "P255L005.definition_10_1_slice",
+        "support.ch10.helper_update_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_swap",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SwapAdjacentIntegrals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "formal_statement": "theorem theorem_10_2_swap (C : ContinuousOn f (Icc a b)) (i j : Fin n) : EqOn (S a b i (S a b j f)) (S a b j (S a b i f)) (Icc a b)"
     },
     {
-      "id": "P255L028",
-      "kind": "source-candidate",
+      "id": "P255L026.theorem_10_2_factors",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 255,
         "printed_page": "246",
-        "line_start": 28,
+        "line_start": 26,
         "line_end": 29
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reordering the integrations leaves the result unchanged.",
+      "status": "verified",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated",
+        "P255L026.theorem_10_2_product"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_factors",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SeparatedFactors",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellBounds.lean",
+      "formal_statement": "theorem theorem_10_2_factors (a b : R n) (h : Fin n \u2192 \u211d \u2192 \u211d) (l : List (Fin n)) (hl : l.Perm (List.finRange n)) (x : R n) : J a b l (fun z => \u220f i, h i (z i)) x = \u220f i, \u222b t in Icc (a i) (b i), h i t"
     },
     {
-      "id": "P255L031",
-      "kind": "source-candidate",
+      "id": "P255L026.theorem_10_2_product",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 255,
+        "printed_page": "246",
+        "line_start": 26,
+        "line_end": 29
+      },
+      "original_identifier": "theorem 10 2 product",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A product of separate factors integrates to the product of their integrals.",
+      "status": "verified",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_product",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProductCellIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellBounds.lean",
+      "formal_statement": "theorem theorem_10_2_product (a b : R n) (h : Fin n \u2192 \u211d \u2192 \u211d) (l : List (Fin n)) (hl : l.Nodup) (x : R n) : J a b l (fun z => \u220f i, h i (z i)) x = \u220f i, if i \u2208 l then \u222b t in Icc (a i) (b i), h i t else h i (x i)"
+    },
+    {
+      "id": "P255L026.theorem_10_2_separated",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 255,
+        "printed_page": "246",
+        "line_start": 26,
+        "line_end": 29
+      },
+      "original_identifier": "theorem 10 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reordering the integrations leaves the result unchanged.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_separated",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SeparatedProduct",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Separated.lean",
+      "formal_statement": "def theorem_10_2_separated (a b : R n) (h : Fin n \u2192 C(\u211d,\u211d)) : C(Icc a b,\u211d) where toFun x := \u220f i, h i (x.val i) continuous_toFun := continuous_finsetProd _ fun i _ => (h i).continuous.comp ((continuous_apply i).comp continuous_subtype_val)"
+    },
+    {
+      "id": "P255L031.theorem_10_2_algebra",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -160714,17 +160725,103 @@
         "line_start": 31,
         "line_end": 33
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 2 algebra",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Finite sums of separated products form a separating unital algebra.",
+      "status": "verified",
+      "dependencies": [
+        "P170L024.definition_7_28",
+        "P171L003.definition_7_30",
+        "P171L003.definition_7_30_nonvanishing",
+        "P255L026.theorem_10_2_separated",
+        "P255L031.theorem_10_2_span"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_algebra",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SeparatedAlgebra",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Separated.lean",
+      "formal_statement": "theorem theorem_10_2_algebra (a b : R n) : definition_7_28 (A a b : Set C(Icc a b,\u211d)) \u2227 definition_7_30 (A a b : Set C(Icc a b,\u211d)) \u2227 definition_7_30_nonvanishing (A a b : Set C(Icc a b,\u211d))"
     },
     {
-      "id": "P255L035",
-      "kind": "source-candidate",
+      "id": "P255L031.theorem_10_2_span",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 255,
+        "printed_page": "246",
+        "line_start": 31,
+        "line_end": 33
+      },
+      "original_identifier": "theorem 10 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reordering the integrations leaves the result unchanged.",
+      "status": "verified",
+      "dependencies": [
+        "P255L026.theorem_10_2_separated"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_span",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SeparatedSums",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Separated.lean",
+      "formal_statement": "def theorem_10_2_span (a b : R n) := span \u211d (Set.range (T a b))"
+    },
+    {
+      "id": "P255L035.theorem_10_2_approximation",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 255,
+        "printed_page": "246",
+        "line_start": 35,
+        "line_end": 39
+      },
+      "original_identifier": "theorem 10 2 approximation",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Approximate a continuous function by separated sums within epsilon divided by positive volume.",
+      "status": "verified",
+      "dependencies": [
+        "P171L038.theorem_7_32",
+        "P170L024.definition_7_28_nonempty",
+        "P255L031.theorem_10_2_algebra",
+        "P255L031.theorem_10_2_span"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_approximation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SeparatedApproximation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Separated.lean",
+      "formal_statement": "theorem theorem_10_2_approximation (a b : R n) (f : C(Icc a b,\u211d)) {\u03b5 V : \u211d} (he : 0 < \u03b5) (hV : 0 < V) : \u2203 g \u2208 A a b, \u2016f-g\u2016 < \u03b5/V"
+    },
+    {
+      "id": "P255L035.theorem_10_2_bound",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 255,
+        "printed_page": "246",
+        "line_start": 35,
+        "line_end": 40
+      },
+      "original_identifier": "theorem 10 2 bound",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Bound each integrated error by the volume times the uniform norm.",
+      "status": "verified",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated",
+        "P255L035.theorem_10_2_volume",
+        "support.ch10.helper_integral_bound"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellVolumeBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellBounds.lean",
+      "formal_statement": "theorem theorem_10_2_bound (hab : a \u2264 b) {M : \u211d} (h : \u2200 y \u2208 Icc a b, \u2016f y\u2016 \u2264 M) (l : List (Fin n)) (hl : l.Perm (List.finRange n)) (hx : x \u2208 Icc a b) : \u2016J a b l f x\u2016 \u2264 M * theorem_10_2_volume a b"
+    },
+    {
+      "id": "P255L035.theorem_10_2_volume",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -160733,321 +160830,320 @@
         "line_start": 35,
         "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reordering the integrations leaves the result unchanged.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_volume",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellVolume",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellBounds.lean",
+      "formal_statement": "def theorem_10_2_volume (a b : R n) := \u220f i, (b i - a i)"
     },
     {
-      "id": "P255L039",
-      "kind": "source-candidate",
+      "id": "P255L039.theorem_10_2_estimate",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 255,
         "printed_page": "246",
         "line_start": 39,
-        "line_end": 40
+        "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 2 estimate",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Two applications of the error bound give a discrepancy below twice epsilon.",
+      "status": "verified",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated",
+        "P255L035.theorem_10_2_bound",
+        "P255L035.theorem_10_2_volume",
+        "P255L039.theorem_10_2_sub"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_estimate",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TwoOrderEstimate",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellBounds.lean",
+      "formal_statement": "theorem theorem_10_2_estimate (C : ContinuousOn f (Set.Icc a b)) (D : ContinuousOn g (Set.Icc a b)) (hab : a \u2264 b) {\u03b5 M : \u211d} (h : \u2200 y \u2208 Set.Icc a b, \u2016f y - g y\u2016 \u2264 M) (e : M * theorem_10_2_volume a b < \u03b5) {l r : List (Fin n)} (hl : l.Perm (List.finRange n)) (hr : r.Perm (List.finRange n)) (E : J a b l g a = J a b r g a) : \u2016J a b l f a - J a b r f a\u2016 < 2 * \u03b5"
     },
     {
-      "id": "P255L042",
-      "kind": "source-candidate",
+      "id": "P255L039.theorem_10_2_sub",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 255,
         "printed_page": "246",
-        "line_start": 42,
+        "line_start": 39,
         "line_end": 42
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Reordering the integrations leaves the result unchanged.",
+      "status": "verified",
+      "dependencies": [
+        "P255L005.definition_10_1_slice",
+        "P255L005.definition_10_1_integrable",
+        "P255L012.definition_10_1_iterated",
+        "P255L011.definition_10_1_stages",
+        "support.ch10.helper_update_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_2_sub",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellIntegralDifference",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellBounds.lean",
+      "formal_statement": "theorem theorem_10_2_sub (C : ContinuousOn f (Set.Icc a b)) (D : ContinuousOn g (Set.Icc a b)) (l : List (Fin n)) (hx : x \u2208 Set.Icc a b) : J a b l (f-g) x = J a b l f x - J a b l g x"
     },
     {
-      "id": "P255L044",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 255,
-        "printed_page": "246",
-        "line_start": 44,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P255L047",
-      "kind": "source-candidate",
+      "id": "P255L047.definition_10_3",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 255,
         "printed_page": "246",
         "line_start": 47,
-        "line_end": 48
+        "line_end": 4,
+        "pdf_page_end": 256
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 3",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Support is the closure of the nonzero set.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_3",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedSupport",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellMeasure.lean",
+      "formal_statement": "theorem definition_10_3 {\u03b1 : Type*} [Zero \u03b1] (f : (R n) \u2192 \u03b1) : tsupport f = closure {x | f x \u2260 0} := rfl"
     },
     {
-      "id": "P256L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 256,
-        "printed_page": "247",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P256L003",
-      "kind": "source-candidate",
+      "id": "P256L003.definition_10_3_cell",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 256,
         "printed_page": "247",
         "line_start": 3,
-        "line_end": 4
+        "line_end": 10
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 3 cell",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Compare the iterated integral to product volume in (3).",
+      "status": "verified",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated",
+        "support.ch10.helper_pi_integral"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_3_cell",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellMeasureAgreement",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellMeasure.lean",
+      "formal_statement": "theorem definition_10_3_cell (H : IntegrableOn f (Set.Icc a b)) (x : R n) : (\u222b z in Set.Icc a b, f z) = J a b (List.finRange n) f x"
     },
     {
-      "id": "P256L006",
-      "kind": "source-candidate",
+      "id": "P256L003.definition_10_3_integral",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 256,
         "printed_page": "247",
-        "line_start": 6,
+        "line_start": 3,
         "line_end": 6
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 3 integral",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Formula (3) integrates over any cell containing the support.",
+      "status": "verified",
+      "dependencies": [
+        "P255L012.definition_10_1_integral",
+        "P256L003.definition_10_3_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_3_integral",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IntegralOverContainingCell",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellMeasure.lean",
+      "formal_statement": "theorem definition_10_3_integral (C : Continuous f) (H : tsupport f \u2286 Set.Icc a b) : (\u222b x, f x) = definition_10_1_integral a b f"
     },
     {
-      "id": "P256L008",
-      "kind": "source-candidate",
+      "id": "P256L008.definition_10_3_independent",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 256,
         "printed_page": "247",
         "line_start": 8,
-        "line_end": 8
+        "line_end": 10
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 3 independent",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Any two such cells give the same integral.",
+      "status": "verified",
+      "dependencies": [
+        "P255L012.definition_10_1_integral",
+        "P256L003.definition_10_3_integral"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_3_independent",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SupportCellIndependence",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellMeasure.lean",
+      "formal_statement": "theorem definition_10_3_independent {c d : R n} (C : Continuous f) (H : tsupport f \u2286 Set.Icc a b) (K : tsupport f \u2286 Set.Icc c d) : definition_10_1_integral a b f = definition_10_1_integral c d f"
     },
     {
-      "id": "P256L010",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 256,
-        "printed_page": "247",
-        "line_start": 10,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P256L013",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 256,
-        "printed_page": "247",
-        "line_start": 13,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P256L019",
-      "kind": "source-candidate",
+      "id": "P256L019.example_10_4_simplex",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 256,
         "printed_page": "247",
         "line_start": 19,
-        "line_end": 22
+        "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "example 10 4 simplex",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Nonnegative coordinates of sum at most one define the simplex.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_simplex",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnitSimplex",
       "lean_file": null
     },
     {
-      "id": "P256L024",
-      "kind": "source-candidate",
+      "id": "P256L020.example_10_4_tetrahedron",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 256,
         "printed_page": "247",
-        "line_start": 24,
-        "line_end": 24
+        "line_start": 20,
+        "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "example 10 4 tetrahedron",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The three dimensional simplex is the convex hull of zero and the coordinate vectors.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_tetrahedron",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TetrahedronVertices",
       "lean_file": null
     },
     {
-      "id": "P256L026",
-      "kind": "source-candidate",
+      "id": "P256L021.example_10_4",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 256,
         "printed_page": "247",
-        "line_start": 26,
+        "line_start": 21,
         "line_end": 27
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "example 10 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Formula (4) extends by zero to integrate over the unit cube.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexIntegral",
       "lean_file": null
     },
     {
-      "id": "P256L029",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 256,
-        "printed_page": "247",
-        "line_start": 29,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P256L033",
-      "kind": "source-candidate",
+      "id": "P256L033.example_10_4_cutoff",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 256,
         "printed_page": "247",
         "line_start": 33,
-        "line_end": 33
+        "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "example 10 4 cutoff",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Piecewise linear cutoff (5).",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_cutoff",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexCutoff",
       "lean_file": null
     },
     {
-      "id": "P256L035",
-      "kind": "source-candidate",
+      "id": "P256L038.example_10_4_continuous",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 256,
         "printed_page": "247",
-        "line_start": 35,
+        "line_start": 38,
         "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "example 10 4 continuous",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The weighted function is continuous.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_continuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WeightedSimplexContinuity",
       "lean_file": null
     },
     {
-      "id": "P256L042",
-      "kind": "source-candidate",
+      "id": "P256L038.example_10_4_weight",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 256,
+        "printed_page": "247",
+        "line_start": 38,
+        "line_end": 39
+      },
+      "original_identifier": "example 10 4 weight",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Multiply the extension by the cutoff of the coordinate sum (6).",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_weight",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexWeight",
+      "lean_file": null
+    },
+    {
+      "id": "P256L042.example_10_4_bound",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 256,
+        "printed_page": "247",
+        "line_start": 42,
+        "line_end": 46
+      },
+      "original_identifier": "example 10 4 bound",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Estimate (7) bounds the integral discrepancy by delta times the uniform norm.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_bound",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexSliceError",
+      "lean_file": null
+    },
+    {
+      "id": "P256L042.example_10_4_strip",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -161056,340 +161152,166 @@
         "line_start": 42,
         "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "example 10 4 strip",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The discrepancy is contained in a strip of width delta in each coordinate.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_strip",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexStrip",
       "lean_file": null
     },
     {
-      "id": "P256L046",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 256,
-        "printed_page": "247",
-        "line_start": 46,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P257L001",
-      "kind": "source-candidate",
+      "id": "P257L005.example_10_4_limit",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 257,
         "printed_page": "248",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P257L003",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 257,
-        "printed_page": "248",
-        "line_start": 3,
+        "line_start": 5,
         "line_end": 7
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "example 10 4 limit",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The unweighted slice integrals are continuous by uniform approximation.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_limit",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexSliceContinuity",
       "lean_file": null
     },
     {
-      "id": "P257L009",
-      "kind": "source-candidate",
+      "id": "P257L007.example_10_4_error",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 257,
         "printed_page": "248",
-        "line_start": 9,
-        "line_end": 9
+        "line_start": 7,
+        "line_end": 14
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "example 10 4 error",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Bound (8) holds for every order of integration.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_error",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FullSimplexError",
       "lean_file": null
     },
     {
-      "id": "P257L011",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 257,
-        "printed_page": "248",
-        "line_start": 11,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P257L014",
-      "kind": "source-candidate",
+      "id": "P257L014.example_10_4_order",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 257,
         "printed_page": "248",
         "line_start": 14,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P257L018",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 257,
-        "printed_page": "248",
-        "line_start": 18,
         "line_end": 18
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "example 10 4 order",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Any ordering gives the same integral.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_order",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexIntegralIndependence",
       "lean_file": null
     },
     {
-      "id": "P257L020",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 257,
-        "printed_page": "248",
-        "line_start": 20,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P257L027",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 257,
-        "printed_page": "248",
-        "line_start": 27,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P257L029",
-      "kind": "source-candidate",
+      "id": "P257L029.definition_10_5",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 257,
         "printed_page": "248",
         "line_start": 29,
-        "line_end": 30
+        "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 5",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A primitive mapping replaces one coordinate by a scalar function.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveMapping",
       "lean_file": null
     },
     {
-      "id": "P257L032",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 257,
-        "printed_page": "248",
-        "line_start": 32,
-        "line_end": 32
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P257L034",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 257,
-        "printed_page": "248",
-        "line_start": 34,
-        "line_end": 34
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P257L036",
-      "kind": "source-candidate",
+      "id": "P257L036.definition_10_5_displacement",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 257,
         "printed_page": "248",
         "line_start": 36,
-        "line_end": 37
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P257L039",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 257,
-        "printed_page": "248",
-        "line_start": 39,
         "line_end": 39
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 5 displacement",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Formula (10) expresses the change in a single basis direction.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5_displacement",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveDisplacement",
       "lean_file": null
     },
     {
-      "id": "P257L041",
-      "kind": "source-candidate",
+      "id": "P257L041.definition_10_5_derivative",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 257,
         "printed_page": "248",
         "line_start": 41,
-        "line_end": 42
+        "line_end": 46
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 5 derivative",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The derivative exists and has the prescribed row (11) and other identity rows.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5_derivative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveDifferential",
       "lean_file": null
     },
     {
-      "id": "P257L044",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 257,
-        "printed_page": "248",
-        "line_start": 44,
-        "line_end": 44
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P257L046",
-      "kind": "source-candidate",
+      "id": "P257L046.definition_10_5_jacobian",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 257,
         "printed_page": "248",
         "line_start": 46,
-        "line_end": 47
+        "line_end": 49
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 5 jacobian",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Its determinant is the corresponding partial derivative.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5_jacobian",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveJacobian",
       "lean_file": null
     },
     {
-      "id": "P257L049",
-      "kind": "source-candidate",
+      "id": "P257L049.definition_10_5_invertible",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -161398,12 +161320,14 @@
         "line_start": 49,
         "line_end": 50
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "definition 10 5 invertible",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Invertibility is equivalent to a nonzero diagonal partial.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5_invertible",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveInvertibility",
       "lean_file": null
     },
     {
@@ -217897,6 +217821,381 @@
       "covered_by": [
         "P253L036.exercise_9_31"
       ]
+    },
+    "P254L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P254L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P254L005": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P254L015": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P254L017": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P254L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P254L019.definition_10_1"
+      ]
+    },
+    "P254L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P254L019.definition_10_1"
+      ]
+    },
+    "P254L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P254L019.definition_10_1"
+      ]
+    },
+    "P255L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P254L019.definition_10_1"
+      ]
+    },
+    "P255L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P254L019.definition_10_1",
+        "P255L005.definition_10_1_slice",
+        "P255L005.definition_10_1_integrable"
+      ]
+    },
+    "P255L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L005.definition_10_1_slice",
+        "P255L005.definition_10_1_integrable"
+      ]
+    },
+    "P255L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L005.definition_10_1_integrable",
+        "P255L011.definition_10_1_continuous",
+        "P255L012.definition_10_1_iterated",
+        "P255L012.definition_10_1_integral",
+        "P255L011.definition_10_1_stages",
+        "P255L011.definition_10_1_remaining"
+      ]
+    },
+    "P255L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L012.definition_10_1_integral"
+      ]
+    },
+    "P255L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L019.theorem_10_2"
+      ]
+    },
+    "P255L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L019.theorem_10_2",
+        "P255L026.theorem_10_2_product"
+      ]
+    },
+    "P255L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L026.theorem_10_2_product"
+      ]
+    },
+    "P255L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L031.theorem_10_2_algebra"
+      ]
+    },
+    "P255L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L035.theorem_10_2_approximation",
+        "P255L035.theorem_10_2_bound"
+      ]
+    },
+    "P255L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L035.theorem_10_2_approximation",
+        "P255L035.theorem_10_2_bound",
+        "P255L039.theorem_10_2_estimate"
+      ]
+    },
+    "P255L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L039.theorem_10_2_estimate"
+      ]
+    },
+    "P255L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L039.theorem_10_2_estimate"
+      ]
+    },
+    "P255L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P255L047.definition_10_3"
+      ]
+    },
+    "P256L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P256L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L003.definition_10_3_integral",
+        "P256L003.definition_10_3_cell"
+      ]
+    },
+    "P256L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L003.definition_10_3_integral",
+        "P256L003.definition_10_3_cell"
+      ]
+    },
+    "P256L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L003.definition_10_3_cell",
+        "P256L008.definition_10_3_independent"
+      ]
+    },
+    "P256L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L003.definition_10_3_cell",
+        "P256L008.definition_10_3_independent"
+      ]
+    },
+    "P256L013": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P256L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L019.example_10_4_simplex",
+        "P256L020.example_10_4_tetrahedron",
+        "P256L021.example_10_4"
+      ]
+    },
+    "P256L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L021.example_10_4"
+      ]
+    },
+    "P256L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L021.example_10_4"
+      ]
+    },
+    "P256L029": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P256L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L033.example_10_4_cutoff"
+      ]
+    },
+    "P256L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L033.example_10_4_cutoff",
+        "P256L038.example_10_4_weight",
+        "P256L038.example_10_4_continuous"
+      ]
+    },
+    "P256L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L042.example_10_4_strip",
+        "P256L042.example_10_4_bound"
+      ]
+    },
+    "P256L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P256L042.example_10_4_bound"
+      ]
+    },
+    "P257L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P257L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L005.example_10_4_limit",
+        "P257L007.example_10_4_error"
+      ]
+    },
+    "P257L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L007.example_10_4_error"
+      ]
+    },
+    "P257L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L007.example_10_4_error"
+      ]
+    },
+    "P257L014": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L007.example_10_4_error",
+        "P257L014.example_10_4_order"
+      ]
+    },
+    "P257L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L014.example_10_4_order"
+      ]
+    },
+    "P257L020": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P257L027": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P257L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L029.definition_10_5"
+      ]
+    },
+    "P257L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L029.definition_10_5"
+      ]
+    },
+    "P257L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L029.definition_10_5"
+      ]
+    },
+    "P257L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L029.definition_10_5",
+        "P257L036.definition_10_5_displacement"
+      ]
+    },
+    "P257L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L036.definition_10_5_displacement"
+      ]
+    },
+    "P257L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L041.definition_10_5_derivative"
+      ]
+    },
+    "P257L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L041.definition_10_5_derivative"
+      ]
+    },
+    "P257L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L041.definition_10_5_derivative",
+        "P257L046.definition_10_5_jacobian"
+      ]
+    },
+    "P257L049": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P257L046.definition_10_5_jacobian",
+        "P257L049.definition_10_5_invertible"
+      ]
     }
   },
   "page_audits": {
@@ -226970,6 +227269,141 @@
         "P253L035",
         "P253L041"
       ]
+    },
+    "254": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "90bb41f878fc747b35e9423633240214e67d5b72a22982a307245bc0916e30ac",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P254L019.definition_10_1"
+      ],
+      "excluded_ids": [
+        "P254L001",
+        "P254L003",
+        "P254L005",
+        "P254L015",
+        "P254L017",
+        "P254L019",
+        "P254L021",
+        "P254L023"
+      ]
+    },
+    "255": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "223c3c564e31bb09618291b67b6c22642c9a0cc4c4a35ff9fa4615f258c0d58b",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P254L019.definition_10_1",
+        "P255L005.definition_10_1_slice",
+        "P255L005.definition_10_1_integrable",
+        "P255L011.definition_10_1_continuous",
+        "P255L012.definition_10_1_iterated",
+        "P255L012.definition_10_1_integral",
+        "P255L011.definition_10_1_stages",
+        "P255L011.definition_10_1_remaining",
+        "P255L019.theorem_10_2",
+        "P255L026.theorem_10_2_product",
+        "P255L031.theorem_10_2_algebra",
+        "P255L035.theorem_10_2_approximation",
+        "P255L035.theorem_10_2_bound",
+        "P255L039.theorem_10_2_estimate",
+        "P255L047.definition_10_3",
+        "P255L019.theorem_10_2_swap",
+        "P255L026.theorem_10_2_factors",
+        "P255L035.theorem_10_2_volume",
+        "P255L039.theorem_10_2_sub",
+        "P255L026.theorem_10_2_separated",
+        "P255L031.theorem_10_2_span"
+      ],
+      "excluded_ids": [
+        "P255L001",
+        "P255L003",
+        "P255L007",
+        "P255L011",
+        "P255L017",
+        "P255L019",
+        "P255L025",
+        "P255L028",
+        "P255L031",
+        "P255L035",
+        "P255L039",
+        "P255L042",
+        "P255L044",
+        "P255L047"
+      ]
+    },
+    "256": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "3508d1ac7367682584ff5362c53f38075df15f4b33e3664adfd4e0b0ad57c775",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P255L047.definition_10_3",
+        "P256L003.definition_10_3_integral",
+        "P256L003.definition_10_3_cell",
+        "P256L008.definition_10_3_independent",
+        "P256L019.example_10_4_simplex",
+        "P256L020.example_10_4_tetrahedron",
+        "P256L021.example_10_4",
+        "P256L033.example_10_4_cutoff",
+        "P256L038.example_10_4_weight",
+        "P256L038.example_10_4_continuous",
+        "P256L042.example_10_4_strip",
+        "P256L042.example_10_4_bound"
+      ],
+      "excluded_ids": [
+        "P256L001",
+        "P256L003",
+        "P256L006",
+        "P256L008",
+        "P256L010",
+        "P256L013",
+        "P256L019",
+        "P256L024",
+        "P256L026",
+        "P256L029",
+        "P256L033",
+        "P256L035",
+        "P256L042",
+        "P256L046"
+      ]
+    },
+    "257": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "55d112f98f583fa9a422c6c73fa659bee5c98599bf616840d1cf82f9012e5085",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P257L005.example_10_4_limit",
+        "P257L007.example_10_4_error",
+        "P257L014.example_10_4_order",
+        "P257L029.definition_10_5",
+        "P257L036.definition_10_5_displacement",
+        "P257L041.definition_10_5_derivative",
+        "P257L046.definition_10_5_jacobian",
+        "P257L049.definition_10_5_invertible"
+      ],
+      "excluded_ids": [
+        "P257L001",
+        "P257L003",
+        "P257L009",
+        "P257L011",
+        "P257L014",
+        "P257L018",
+        "P257L020",
+        "P257L027",
+        "P257L029",
+        "P257L032",
+        "P257L034",
+        "P257L036",
+        "P257L039",
+        "P257L041",
+        "P257L044",
+        "P257L046",
+        "P257L049"
+      ]
     }
   },
   "supporting_declarations": [
@@ -234366,6 +234800,69 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorGrouped.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SortedCount",
       "purpose": "Sorted Count. Formal statement: theorem helper_sorted_count (r : Fin n \u2192 \u2115) (i : Fin n) : (exercise_9_30_order r).count i = r i"
+    },
+    {
+      "id": "support.ch10.helper_update_cell",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P254L019.definition_10_1"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_update_cell",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ReplaceCellCoordinate",
+      "purpose": "Replace Cell Coordinate. Formal statement: theorem helper_update_cell (hx : x \u2208 Icc a b) {i : Fin n} {t : \u211d} (ht : t \u2208 Icc (a i) (b i)) : update x i t \u2208 Icc a b"
+    },
+    {
+      "id": "support.ch10.helper_slice_congr",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P255L005.definition_10_1_slice",
+        "support.ch10.helper_update_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_slice_congr",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SliceCongruence",
+      "purpose": "Slice Congruence. Formal statement: theorem helper_slice_congr (h : EqOn f g (Icc a b)) (i : Fin n) : EqOn (S a b i f) (S a b i g) (Icc a b)"
+    },
+    {
+      "id": "support.ch10.helper_integral_bound",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated",
+        "support.ch10.helper_update_cell"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_integral_bound",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellBounds.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PartialVolumeBound",
+      "purpose": "Partial Volume Bound. Formal statement: theorem helper_integral_bound (l : List (Fin n)) (hab : a \u2264 b) {M : \u211d} (h : \u2200 y \u2208 Icc a b, \u2016f y\u2016 \u2264 M) (hx : x \u2208 Icc a b) : \u2016J a b l f x\u2016 \u2264 M * (l.map (fun i => b i - a i)).prod"
+    },
+    {
+      "id": "support.ch10.helper_shift_indices",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_shift_indices",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellMeasure.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ShiftRemainingCoordinates",
+      "purpose": "Shift Remaining Coordinates. Formal statement: theorem helper_shift_indices {a b : R (n+1)} (l : List (Fin n)) (f : (R (n+1)) \u2192 \u211d) (t : \u211d) (x : R n) : J a b (l.map Fin.succ) f (Fin.cons t x) = J (Fin.tail a) (Fin.tail b) l (fun z => f (Fin.cons t z)) x"
+    },
+    {
+      "id": "support.ch10.helper_pi_integral",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P255L012.definition_10_1_iterated",
+        "support.ch10.helper_shift_indices"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pi_integral",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellMeasure.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FiniteProductIntegration",
+      "purpose": "Finite Product Integration. Formal statement: theorem helper_pi_integral {\u03bc : Fin n \u2192 Measure \u211d} [\u2200 i, IsFiniteMeasure (\u03bc i)] (H : Integrable f (Measure.pi \u03bc)) (x : R n) (h : \u2200 i, \u03bc i = volume.restrict (Set.Icc (a i) (b i))) : (\u222b z, f z \u2202Measure.pi \u03bc) = J a b (List.finRange n) f x"
     }
   ],
   "source_issues": [

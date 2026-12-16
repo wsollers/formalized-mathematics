@@ -7392,5 +7392,68 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TaylorGrouped.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SortedCount",
     "purpose": "Sorted Count. Formal statement: theorem helper_sorted_count (r : Fin n → ℕ) (i : Fin n) : (exercise_9_30_order r).count i = r i"
+  },
+  {
+    "id": "support.ch10.helper_update_cell",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P254L019.definition_10_1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_update_cell",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ReplaceCellCoordinate",
+    "purpose": "Replace Cell Coordinate. Formal statement: theorem helper_update_cell (hx : x ∈ Icc a b) {i : Fin n} {t : ℝ} (ht : t ∈ Icc (a i) (b i)) : update x i t ∈ Icc a b"
+  },
+  {
+    "id": "support.ch10.helper_slice_congr",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P255L005.definition_10_1_slice",
+      "support.ch10.helper_update_cell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_slice_congr",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cells.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SliceCongruence",
+    "purpose": "Slice Congruence. Formal statement: theorem helper_slice_congr (h : EqOn f g (Icc a b)) (i : Fin n) : EqOn (S a b i f) (S a b i g) (Icc a b)"
+  },
+  {
+    "id": "support.ch10.helper_integral_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P255L012.definition_10_1_iterated",
+      "support.ch10.helper_update_cell"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_integral_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellBounds.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PartialVolumeBound",
+    "purpose": "Partial Volume Bound. Formal statement: theorem helper_integral_bound (l : List (Fin n)) (hab : a ≤ b) {M : ℝ} (h : ∀ y ∈ Icc a b, ‖f y‖ ≤ M) (hx : x ∈ Icc a b) : ‖J a b l f x‖ ≤ M * (l.map (fun i => b i - a i)).prod"
+  },
+  {
+    "id": "support.ch10.helper_shift_indices",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P255L012.definition_10_1_iterated"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_shift_indices",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellMeasure.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ShiftRemainingCoordinates",
+    "purpose": "Shift Remaining Coordinates. Formal statement: theorem helper_shift_indices {a b : R (n+1)} (l : List (Fin n)) (f : (R (n+1)) → ℝ) (t : ℝ) (x : R n) : J a b (l.map Fin.succ) f (Fin.cons t x) = J (Fin.tail a) (Fin.tail b) l (fun z => f (Fin.cons t z)) x"
+  },
+  {
+    "id": "support.ch10.helper_pi_integral",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P255L012.definition_10_1_iterated",
+      "support.ch10.helper_shift_indices"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pi_integral",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellMeasure.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FiniteProductIntegration",
+    "purpose": "Finite Product Integration. Formal statement: theorem helper_pi_integral {μ : Fin n → Measure ℝ} [∀ i, IsFiniteMeasure (μ i)] (H : Integrable f (Measure.pi μ)) (x : R n) (h : ∀ i, μ i = volume.restrict (Set.Icc (a i) (b i))) : (∫ z, f z ∂Measure.pi μ) = J a b (List.finRange n) f x"
   }
 ]

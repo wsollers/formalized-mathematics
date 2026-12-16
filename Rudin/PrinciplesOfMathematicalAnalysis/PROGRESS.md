@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 9 through PDF 253.
-Verified through Chapter 9 Exercise 31 (counterexample). Nineteen disputed originals
+Updated 2026-12-16. Reviewed Chapter 10 through PDF 257.
+Verified through Definition 10.3. Nineteen disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,13 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 253 (PDF 1–253) |
+| Fully image-audited pages | 257 (PDF 1–257) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,017 |
+| Verified source declarations | 2,041 |
 | Inventoried disputed source statements | 19 |
-| Total inventoried unverified source entries | 19 (19 disputed, 0 pending) |
-| Direct aliases checked | 2,596 |
-| Verified supporting declarations counted separately | 579 |
+| Total inventoried unverified source entries | 35 (19 disputed, 16 pending) |
+| Direct aliases checked | 2,625 |
+| Verified supporting declarations counted separately | 584 |
+| Chapter 10 verified source / supporting declarations | 24 / 5 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
 | Chapter 8 verified source / supporting declarations | 202 / 98 |
@@ -33,14 +34,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 1,478 |
-| Reviewed candidate dispositions | 4,174 |
+| Remaining unreviewed OCR paragraph candidates | 1,425 |
+| Reviewed candidate dispositions | 4,227 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,017 verified entries include definitions, examples, identities, claims,
+2,041 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -498,10 +499,12 @@ Exercises 21 and 22 characterize both coordinate graphs locally, proving failure
 
 Exercise 28 uses the interval integral of continuous triangular slices. Exercise 29 gives the recursive characterization of higher regularity, then proves invariance under list permutations by adjacent swaps using 9.41. Exercise 30 expands the multilinear derivative, controls the normalized remainder using a local operator norm bound and counts tuples by taking coefficients in an additive monoid algebra. Exercise 31 is false as printed. In every dimension with two distinct coordinates, the polynomials xᵢ² ± xⱼ⁴ have zero gradient, the same quadratic Taylor polynomial and a nonzero second partial. One has a minimum and the other has no local extremum at zero.
 
+Chapter 10 uses finite real coordinate functions with the product topology and product volume. Updating one coordinate preserves the cell. The fold integrates the last coordinate first, and intermediate values depend only on the remaining coordinates. Fubini justifies adjacent swaps. The separated-product algebra and the positive-volume approximation estimate are checked separately, so the main proof also handles degenerate cells. Integrating an integrable function successively in the standard order agrees with the product measure integral. This identifies the whole-space integral for continuous functions supported in a cell.
+
 ## Validation
 
 Both build cascades and all 17 checker regression tests passed through Chapter 9 Exercise 31 (counterexample).
-The shared compiler audit checked 2,596 declarations and 5,192 constants
+The shared compiler audit checked 2,625 declarations and 5,250 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -511,5 +514,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 10 Definition 10.1, PDF 254 / printed 245.
+The next source position is Example 10.4, PDF 256 / printed 247.
 The PDF and OCR remain outside Git.

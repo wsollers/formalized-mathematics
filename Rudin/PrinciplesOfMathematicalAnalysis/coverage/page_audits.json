@@ -9069,5 +9069,140 @@
       "P253L035",
       "P253L041"
     ]
+  },
+  "254": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "90bb41f878fc747b35e9423633240214e67d5b72a22982a307245bc0916e30ac",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P254L019.definition_10_1"
+    ],
+    "excluded_ids": [
+      "P254L001",
+      "P254L003",
+      "P254L005",
+      "P254L015",
+      "P254L017",
+      "P254L019",
+      "P254L021",
+      "P254L023"
+    ]
+  },
+  "255": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "223c3c564e31bb09618291b67b6c22642c9a0cc4c4a35ff9fa4615f258c0d58b",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P254L019.definition_10_1",
+      "P255L005.definition_10_1_slice",
+      "P255L005.definition_10_1_integrable",
+      "P255L011.definition_10_1_continuous",
+      "P255L012.definition_10_1_iterated",
+      "P255L012.definition_10_1_integral",
+      "P255L011.definition_10_1_stages",
+      "P255L011.definition_10_1_remaining",
+      "P255L019.theorem_10_2",
+      "P255L026.theorem_10_2_product",
+      "P255L031.theorem_10_2_algebra",
+      "P255L035.theorem_10_2_approximation",
+      "P255L035.theorem_10_2_bound",
+      "P255L039.theorem_10_2_estimate",
+      "P255L047.definition_10_3",
+      "P255L019.theorem_10_2_swap",
+      "P255L026.theorem_10_2_factors",
+      "P255L035.theorem_10_2_volume",
+      "P255L039.theorem_10_2_sub",
+      "P255L026.theorem_10_2_separated",
+      "P255L031.theorem_10_2_span"
+    ],
+    "excluded_ids": [
+      "P255L001",
+      "P255L003",
+      "P255L007",
+      "P255L011",
+      "P255L017",
+      "P255L019",
+      "P255L025",
+      "P255L028",
+      "P255L031",
+      "P255L035",
+      "P255L039",
+      "P255L042",
+      "P255L044",
+      "P255L047"
+    ]
+  },
+  "256": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "3508d1ac7367682584ff5362c53f38075df15f4b33e3664adfd4e0b0ad57c775",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P255L047.definition_10_3",
+      "P256L003.definition_10_3_integral",
+      "P256L003.definition_10_3_cell",
+      "P256L008.definition_10_3_independent",
+      "P256L019.example_10_4_simplex",
+      "P256L020.example_10_4_tetrahedron",
+      "P256L021.example_10_4",
+      "P256L033.example_10_4_cutoff",
+      "P256L038.example_10_4_weight",
+      "P256L038.example_10_4_continuous",
+      "P256L042.example_10_4_strip",
+      "P256L042.example_10_4_bound"
+    ],
+    "excluded_ids": [
+      "P256L001",
+      "P256L003",
+      "P256L006",
+      "P256L008",
+      "P256L010",
+      "P256L013",
+      "P256L019",
+      "P256L024",
+      "P256L026",
+      "P256L029",
+      "P256L033",
+      "P256L035",
+      "P256L042",
+      "P256L046"
+    ]
+  },
+  "257": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "55d112f98f583fa9a422c6c73fa659bee5c98599bf616840d1cf82f9012e5085",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P257L005.example_10_4_limit",
+      "P257L007.example_10_4_error",
+      "P257L014.example_10_4_order",
+      "P257L029.definition_10_5",
+      "P257L036.definition_10_5_displacement",
+      "P257L041.definition_10_5_derivative",
+      "P257L046.definition_10_5_jacobian",
+      "P257L049.definition_10_5_invertible"
+    ],
+    "excluded_ids": [
+      "P257L001",
+      "P257L003",
+      "P257L009",
+      "P257L011",
+      "P257L014",
+      "P257L018",
+      "P257L020",
+      "P257L027",
+      "P257L029",
+      "P257L032",
+      "P257L034",
+      "P257L036",
+      "P257L039",
+      "P257L041",
+      "P257L044",
+      "P257L046",
+      "P257L049"
+    ]
   }
 }
