@@ -67,9 +67,37 @@ class RudinCoverageTests(unittest.TestCase):
         self.reject("Numbered heading missing")
 
     def test_unsupported_inventory_completion(self):
+        self.m["source_issues"][0]["status"] = "open"
         self.m["full_source_inventory_complete"] = True
         self.reject("Unsupported full inventory")
         self.assertTrue(checker.completion_errors(self.m))
+
+    def test_inventory_is_distinct_from_literal_proofs(self):
+        self.assertTrue(self.m["full_source_inventory_complete"])
+        self.assertEqual(checker.inventory_errors(self.m), [])
+        self.assertIn("Unverified source items or helpers remain", checker.completion_errors(self.m))
+
+    def test_shared_issue_requires_both_decisions(self):
+        issue = next(i for i in self.m["source_issues"] if len(i.get("resolutions", {})) == 2)
+        issue["resolutions"].popitem()
+        self.reject("incomplete resolution coverage")
+
+    def decision(self, outcome):
+        return next(d for i in self.m["source_issues"] for d in i.get("resolutions", {}).values()
+                    if d["outcome"] == outcome)
+
+    def test_unverified_resolution_evidence(self):
+        self.decision("refuted")["evidence"][0] = next(
+            i["id"] for i in self.m["items"] if i["status"] == "inventoried")
+        self.reject("invalid resolution evidence")
+
+    def test_transcription_must_verify_original(self):
+        self.decision("transcription")["evidence"] = self.decision("refuted")["evidence"]
+        self.reject("invalid resolution evidence")
+
+    def test_ambiguous_is_not_refuted(self):
+        self.decision("convention")["outcome"] = "refuted"
+        self.reject("invalid resolution outcome")
 
     def test_forged_completed_page(self):
         page = self.m["pages"][-1]

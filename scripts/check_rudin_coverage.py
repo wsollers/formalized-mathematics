@@ -14,8 +14,44 @@ MANIFEST = DEST / "manifest.json"
 STATES = {"located", "inventoried", "implemented", "verified"}
 
 
-def validate_manifest(m):
+def resolution_errors(m):
+    """Require item-specific proof evidence, even for a shared source issue."""
     errors = []
+    issues = {i["id"]: i for i in m["source_issues"]}
+    if len(issues) != len(m["source_issues"]):
+        errors.append("Duplicate source issue")
+    rows = {r["id"]: r for r in m["items"] + m["supporting_declarations"]}
+    expected = {}
+    for row in m["items"]:
+        if row.get("issue_id"):
+            expected.setdefault(row["issue_id"], set()).add(row["id"])
+    for key, issue in issues.items():
+        if issue["status"] != "resolved":
+            continue
+        if key in {"OCR-PROVENANCE", "FULL-BOOK-INVENTORY"}:
+            if not issue.get("reviewed_scope") or key in expected:
+                errors.append(f"{key}: invalid review scope")
+            continue
+        decisions = issue.get("resolutions", {})
+        if not decisions or set(decisions) != expected.get(key, set()):
+            errors.append(f"{key}: incomplete resolution coverage")
+            continue
+        for item, decision in decisions.items():
+            row = rows[item]
+            outcome = {"false-as-stated": "refuted", "ambiguous": "convention"}.get(
+                row.get("statement_validity"), "transcription")
+            if outcome != decision.get("outcome") or not decision.get("rationale", "").strip():
+                errors.append(f"{item}: invalid resolution outcome")
+            evidence = decision.get("evidence", [])
+            if (len(set(evidence)) < 2 or len(set(evidence)) != len(evidence)
+                    or any(rows.get(e, {}).get("status") != "verified" for e in evidence)
+                    or (item in evidence) != (outcome == "transcription")):
+                errors.append(f"{item}: invalid resolution evidence")
+    return errors
+
+
+def validate_manifest(m):
+    errors = resolution_errors(m)
     if m.get("source_id") != SOURCE_ID or m.get("source_sha256") != SOURCE_SHA:
         errors.append("Wrong Rudin source identity")
     pages = m["pages"]
@@ -156,7 +192,7 @@ def validate_manifest(m):
 
 
 def inventory_errors(m):
-    errors = []
+    errors = resolution_errors(m)
     if not m.get("numbered_heading_inventory_complete"):
         errors.append("Numbered headings and exercise subparts are not fully audited")
     if any(p["unnumbered_review"] != "complete" for p in m["pages"]):

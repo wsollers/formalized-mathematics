@@ -120,16 +120,26 @@ def generate(source):
     audits = read("page_audits.json", {})
     for page in pages:
         page["unnumbered_review"] = audits.get(str(page["pdf_page"]), {}).get("status", "pending")
+    issues = read("issues.json", [])
+    headings = numbered_headings_reviewed(items)
+    # Inventory records what is printed, including refuted statements.
+    # Proof completion remains a separate gate in check_rudin_coverage.
+    reviewed = (headings and len(pages) == 351 and bool(issues)
+                and all(p["unnumbered_review"] == "complete" for p in pages)
+                and all(r.get("source_review") == "image-reviewed"
+                        and r["kind"] != "source-candidate" and r["status"] != "located"
+                        for r in items)
+                and all(i["status"] == "resolved" for i in issues))
     return {"schema_version": 1, "source_id": SOURCE_ID, "source_sha256": SOURCE_SHA,
         "edition": "Third edition, McGraw-Hill; copyright 1976", "pdf_pages": 351,
-        "source_reader": "legacy-ocr-with-image-review", "full_source_inventory_complete": False,
-        "numbered_heading_inventory_complete": numbered_headings_reviewed(items),
+        "source_reader": "legacy-ocr-with-image-review", "full_source_inventory_complete": reviewed,
+        "numbered_heading_inventory_complete": headings,
         "chapters": [{"number": n, "title": t, "printed_page": s, "pdf_page": s + 9,
                       "exercises_printed_page": e} for n, s, e, t in CHAPTERS],
         "pages": pages, "candidate_register": candidates,
         "items": items, "excluded_candidates": exclusions, "page_audits": audits,
         "supporting_declarations": read("supporting.json", []),
-        "source_issues": read("issues.json", [])}
+        "source_issues": issues}
 
 
 def main():

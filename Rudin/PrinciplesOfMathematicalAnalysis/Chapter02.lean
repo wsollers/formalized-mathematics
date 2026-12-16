@@ -16,3 +16,4 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ExercisesConnectedness
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ExercisesSeparability
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ExercisesCondensation
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.ExercisesBaire
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.GapContainment

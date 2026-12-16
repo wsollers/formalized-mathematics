@@ -2,8 +2,7 @@
 
 Updated 2026-12-16. Reviewed Chapter 11 through PDF 351, including the bibliography, symbols and index after Exercise 18.
 Verified through Chapter 11, Exercise 18 with the exceptions below. The C² assertion
-of 10.43(b′) is pending. Twenty-four disputed originals
-remain open. Full-book completion is pending.
+of 10.43(b′) is pending. The [review of all 24 flags](RESOLUTIONS.md) found one transcription error, 18 refuted statements and five convention issues. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -18,14 +17,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 351 (PDF 1–351) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,731 |
-| Inventoried disputed source statements | 24 |
-| Total inventoried unverified source entries | 25 (24 disputed, 1 pending) |
-| Direct aliases checked | 3,679 |
-| Verified supporting declarations counted separately | 948 |
+| Verified source declarations | 2,732 |
+| Inventoried disputed source statements | 23 |
+| Total inventoried unverified source entries | 24 (23 disputed, 1 pending) |
+| Direct aliases checked | 3,682 |
+| Verified supporting declarations counted separately | 950 |
 | Chapter 11 verified source / supporting declarations | 199 / 74 |
 | Chapter 11 disputed originals | 4 |
-| Chapter 10 verified source / supporting declarations | 515 / 295 |
+| Chapter 10 verified source / supporting declarations | 515 / 296 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -36,16 +35,16 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 5 disputed printed originals | 2 |
 | Chapter 4 verified source / supporting declarations | 158 / 20 |
 | Chapter 4 disputed printed implications | 2 |
-| Chapter 3 verified source / supporting declarations | 352 / 142 |
-| Chapter 3 disputed printed originals | 5 |
+| Chapter 3 verified source / supporting declarations | 353 / 142 |
+| Chapter 3 disputed printed originals | 4 |
 | Remaining unreviewed OCR paragraph candidates | 0 |
 | Reviewed candidate dispositions | 5,652 |
-| Full source inventory complete | No |
+| Full source inventory complete | Yes |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,731 verified entries include definitions, examples, identities, claims,
+2,732 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -228,8 +227,7 @@ Chapter 3, including Theorem 3.55 and Exercises 1–25:
 
 - **Cantor gap containment**, PDF 51 / printed 42, lines 10-15: a negative
   segment cannot contain a gap with the printed positive integer index.
-  The original stays inventoried; an explicit counterexample and the valid
-  Cantor conclusions are proved separately.
+  The positive-index counterexample and integer-indexed containment with the printed size condition are both verified.
 - **Separable/countable convention**, Exercises 24-25: finite metric spaces
   satisfy their hypotheses but have no countably infinite dense subset under
   Definition 2.4. Their literal originals remain inventoried with explicit
@@ -239,9 +237,7 @@ Chapter 3, including Theorem 3.55 and Exercises 1–25:
   intervals too. The original remains inventoried; the corrected open order-connected
   component decomposition and a counterexample for the whole line are verified.
 
-- **Strict maximum bound in 3.2(c)**, PDF 58 / printed 49: an initial
-  distance may attain the selected maximum. The original strict assertion
-  remains inventoried; a convergent-sequence counterexample is verified.
+- **Maximum bound in 3.2(c)**, PDF 58 / printed 49. The enlarged image reads ≤. The earlier strict transcription was incorrect. `PrintedMaximumBound` verifies the actual claim under the original item ID.
 - **Factorial geometric majorant**, PDF 73 / printed 64: the strict comparison
   is equality at n=1 and n=2. These counterexamples, the non-strict bound for
   all indices and strict bound from n=3 are verified; the original remains inventoried.
@@ -583,8 +579,8 @@ Exercise 7 uses the total Stieltjes weight of cells with large oscillation for a
 
 ## Validation
 
-Both build cascades passed through Exercise 18 on PDF 343, including the book and author. All 18 checker regression tests passed.
-The shared compiler audit checked 3,679 declarations and 7,358 constants
+Both build cascades passed through Exercise 18 on PDF 343, including the book and author. All 23 checker regression tests passed.
+The shared compiler audit checked 3,682 declarations and 7,364 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -594,5 +590,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-Source traversal ends at Exercise 11.18 on printed page 334 and the back matter on PDF 344–351. The remaining proof gap is the C² conclusion in 10.43(b′). The C¹ result does not settle it. The verified `VectorPotentialGaugeCriterion` reduces the missing step to finding a C² scalar u for which G + ∇u is C², given the constructed C¹ potential G. The 22 open issues in `coverage/issues.json` cover 24 disputed entries. The OCR and traversal tasks have matching page and heading evidence and are resolved.
+Source traversal ends at Exercise 11.18 on printed page 334 and the back matter on PDF 344–351. The remaining proof gap is the C² conclusion in 10.43(b′). The C¹ result does not settle it. The verified `VectorPotentialGaugeCriterion` reduces the missing step to finding a C² scalar u for which G + ∇u is C², given the constructed C¹ potential G. All 22 mathematical review issues now have linked evidence in `coverage/issues.json`. This settles the review, leaving 23 disputed originals inventoried. The OCR and traversal tasks have matching page and heading evidence and are resolved.
 The PDF and OCR remain outside Git.

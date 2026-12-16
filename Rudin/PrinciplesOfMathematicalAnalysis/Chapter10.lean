@@ -128,3 +128,4 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Mobius
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Spiral
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MobiusEdge
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Regularity
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlanarObstruction

@@ -14442,14 +14442,14 @@
     "original_identifier": "bound maximum original",
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
-    "summary": "The proof sets r=max(1,d(p1,p),...,d(pN,p)) and asserts d(pn,p)<r for all n; initial maxima can attain r. Preserve the original separately from a corrected bound.",
-    "status": "inventoried",
+    "summary": "The maximum of 1 and the first N distances bounds every distance from above, including equality. Index zero corresponds to the first term.",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.bound_maximum_original",
-    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrintedStrictMaximumBound",
-    "lean_file": null,
-    "statement_validity": "false-as-stated",
-    "issue_id": "CONVERGENT-BOUND-STRICT-MAXIMUM"
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrintedMaximumBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/MaximumBound.lean",
+    "issue_id": "CONVERGENT-BOUND-STRICT-MAXIMUM",
+    "formal_statement": "theorem bound_maximum_original {X : Type*} [MetricSpace X] (x : ℕ → X) (p : X) (N : ℕ) (h : ∀ n ≥ N, dist (x n) p < 1) (n : ℕ) : dist (x n) p ≤ (insert (1 : ℝ) ((Finset.range N).image fun i => dist (x i) p)).max' (Finset.insert_nonempty _ _)"
   },
   {
     "id": "P058L032.theorem_3_3",

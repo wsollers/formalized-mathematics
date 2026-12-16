@@ -66,7 +66,7 @@ modules through ExercisesRationalCompletion, including EulerTranscendence and th
 Cauchy square counterexample. It also builds RiemannShuffle, RiemannBlocks,
 RiemannThresholds, RiemannEndpointLimits, RiemannBlockLimits, RiemannRearrangement,
 and AbsoluteConvergenceRemarks. Chapter 3 has no unfinished non-disputed source
-entries. Its five disputed printed originals remain excluded from verified counts.
+entries. Its four disputed printed originals remain excluded from verified counts.
 
 Chapter 4 uses `Chapter04/build.ps1` and `Chapter04/build.sh`. The book imports
 the chapter aggregate. The modules through InfiniteLimits cover the body
@@ -243,3 +243,5 @@ Density, Orthonormal, Parseval, Complete, Representatives and Coordinates cover 
 The final Chapter 11 exercise modules in import order are `Exercises01`, `Spreading`, `StieltjesCriterion`, `Exercises10`, `SeparatedSines`, `Endpoint`, `Moments`, `SineLimits` and `Equality`. The chapter, book and author targets include all nine.
 
 Chapter 10 also imports `Regularity` for the curl difference rule and the equivalent condition for 10.43(b′). Both declarations count as supporting results.
+
+The build includes Chapter 2 `GapContainment`, Chapter 3 `MaximumBound` and Chapter 10 `PlanarObstruction`. [Review decisions](RESOLUTIONS.md) distinguish proof of a source item from evidence about a disputed claim. The original-statement completion check still requires every source item to be verified.

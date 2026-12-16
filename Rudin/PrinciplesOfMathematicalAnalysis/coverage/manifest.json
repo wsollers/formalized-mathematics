@@ -5,7 +5,7 @@
   "edition": "Third edition, McGraw-Hill; copyright 1976",
   "pdf_pages": 351,
   "source_reader": "legacy-ocr-with-image-review",
-  "full_source_inventory_complete": false,
+  "full_source_inventory_complete": true,
   "numbered_heading_inventory_complete": true,
   "chapters": [
     {
@@ -124669,14 +124669,14 @@
       "original_identifier": "bound maximum original",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "The proof sets r=max(1,d(p1,p),...,d(pN,p)) and asserts d(pn,p)<r for all n; initial maxima can attain r. Preserve the original separately from a corrected bound.",
-      "status": "inventoried",
+      "summary": "The maximum of 1 and the first N distances bounds every distance from above, including equality. Index zero corresponds to the first term.",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.bound_maximum_original",
-      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrintedStrictMaximumBound",
-      "lean_file": null,
-      "statement_validity": "false-as-stated",
-      "issue_id": "CONVERGENT-BOUND-STRICT-MAXIMUM"
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.PrintedMaximumBound",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter03/MaximumBound.lean",
+      "issue_id": "CONVERGENT-BOUND-STRICT-MAXIMUM",
+      "formal_statement": "theorem bound_maximum_original {X : Type*} [MetricSpace X] (x : \u2115 \u2192 X) (p : X) (N : \u2115) (h : \u2200 n \u2265 N, dist (x n) p < 1) (n : \u2115) : dist (x n) p \u2264 (insert (1 : \u211d) ((Finset.range N).image fun i => dist (x i) p)).max' (Finset.insert_nonempty _ _)"
     },
     {
       "id": "P058L032.theorem_3_3",
@@ -243681,6 +243681,31 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Regularity.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VectorPotentialGaugeCriterion",
       "purpose": "Vector Potential Gauge Criterion. Formal statement: theorem helper_curl_gauge (o : IsOpen E) (v : IsOpen V) (w : Convex \u211d V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn \u211d 2 T V) (b : ContDiffOn \u211d 2 S E) (r : RightInvOn S T E) (g : ContDiffOn \u211d 1 G E) (q : EqOn F (curl G) E) : (\u2203 H, ContDiffOn \u211d 2 H E \u2227 EqOn F (curl H) E) \u2194 \u2203 u, ContDiffOn \u211d 2 u E \u2227 ContDiffOn \u211d 2 (G + grad u) E"
+    },
+    {
+      "id": "support.ch10.helper_planar_necessity",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L024.definition_10_42_curl",
+        "P290L028.definition_10_42_div"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_planar_necessity",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PlanarObstruction.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlanarDivergenceNecessary",
+      "purpose": "Planar Divergence Necessary. Formal statement: theorem helper_planar_necessity (h : \u2200 F : (R 3) \u2192 R 3, ContDiff \u211d 1 F \u2192 definition_10_42_div F = 0 \u2192 \u2203 G, ContDiff \u211d 2 G \u2227 F = definition_10_42_curl G) {f : (R 2) \u2192 \u211d} (c : ContDiff \u211d 1 f) : \u2203 u v : (R 2) \u2192 \u211d, ContDiff \u211d 2 u \u2227 ContDiff \u211d 2 v \u2227 \u2200 x, f x = fderiv \u211d u x (vec 0) + fderiv \u211d v x (vec 1)"
+    },
+    {
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter02/GapContainment.lean",
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_gap_containment",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.IntegerIndexedGapInsideEverySegment",
+      "id": "support.ch02.helper_gap_containment",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch02.helper_cantor_integer_gaps"
+      ],
+      "purpose": "Integer-indexed Cantor gap containment. Formal statement: theorem helper_gap_containment {a b : \u211d} {m : \u2115} (h : 1 / (3 : \u211d)^(m+1) < (b-a)/6) : \u2203 k : \u2124, Ioo ((3*(k:\u211d)+1)/3^(m+1)) ((3*(k:\u211d)+2)/3^(m+1)) \u2286 Ioo a b \\ cantorSet"
     }
   ],
   "source_issues": [
@@ -243700,156 +243725,399 @@
     },
     {
       "id": "POWER-DIFFERENCE-EXPONENT-ONE",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 19, printed 10, OCR lines 30-33: the displayed strict bound b^n-a^n < (b-a)n b^(n-1) is asserted in a proof whose n is only positive. At a=1, b=2, n=1 both sides are one. The source image confirms the strict sign; this is not an OCR repair.",
       "resolution_required": "Retain the original assertion as unverified. Supporting results prove the non-strict bound for all positive n, the strict bound for n>1, and the n=1 counterexample. The main root theorem remains valid and is proved separately. A corrected-source scope must be explicit before any completion claim.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_powerDifferenceCounterexample"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_powerDifferenceCounterexample",
+      "resolutions": {
+        "P019L030.claim_P019L032_asPrinted": {
+          "outcome": "refuted",
+          "rationale": "Exponent one gives equality. Use the weak estimate for all positive exponents or the strict estimate above one.",
+          "evidence": [
+            "support.helper_powerDifferenceCounterexample",
+            "support.helper_powerDifferenceBound",
+            "support.helper_powerDifferenceStrict"
+          ]
+        }
+      }
     },
     {
       "id": "DECIMAL-CONVERSE-CONVENTION",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 20, printed 11, OCR lines 39-40: arbitrary infinite digit strings are called the decimal expansion of their supremum, following a greedy largest-digit construction. Repeating nines have value one but integer part zero, while the greedy integer part of one is one.",
       "resolution_required": "Distinguish general base-ten representations from greedy/canonical expansions. The general partial sums are bounded and have a supremum; the claim that all strings recover the greedy digits remains unverified. No exclusion of eventually-nine strings is silently inserted into the source statement.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_repeatingNines"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_repeatingNines",
+      "resolutions": {
+        "P020L039.claim_P020L040_asPrinted": {
+          "outcome": "convention",
+          "rationale": "A string denotes the supremum of its partial sums. It need not be the greedy string for that value, as repeating nines show.",
+          "evidence": [
+            "support.helper_repeatingNines",
+            "support.helper_decimalValueExists"
+          ]
+        }
+      }
     },
     {
       "id": "APOLLONIUS-EQUAL-CENTERS",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 32 / printed 23, OCR lines 54\u201358: Exercise 19 demands r>0 for arbitrary centers a,b. The displayed radius 2 norm(b-a)/3 is zero for equal centers, whose locus is a singleton. The source image confirms the strict positivity.",
       "resolution_required": "Keep the original unverified. Supporting proofs give the full nonnegative-radius statement, the positive-radius statement for distinct centers, and a counterexample on the real line. No distinct-center assumption is silently added.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_equal_centers_counterexample"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_exercise_1_19_equal_centers_counterexample",
+      "resolutions": {
+        "P032L054.exercise_1_19_original": {
+          "outcome": "refuted",
+          "rationale": "Allow zero radius for coincident centers. Distinct centers give the required positive radius.",
+          "evidence": [
+            "support.helper_exercise_1_19_equal_centers_counterexample",
+            "support.helper_exercise_1_19_nonnegative_radius",
+            "support.helper_exercise_1_19_distinct_centers"
+          ]
+        }
+      }
     },
     {
       "id": "CANTOR-GAP-POSITIVE-INDEX",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF51 printed42 lines10-15 require positive integer gap indices but assert containment in every real segment. A negative segment cannot contain any such positive gap. The image confirms the restriction.",
       "resolution_required": "Keep the original assertion unverified. The Cantor set contains no segment, is perfect, uncountable and has measure zero, all proved independently. A corrected integer-index version would need separate registration.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_positive_gap_counterexample"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_positive_gap_counterexample",
+      "resolutions": {
+        "P051L010.cantor_gap_containment_original": {
+          "outcome": "refuted",
+          "rationale": "A negative segment rules out positive k. Allow integer k and keep m positive and the printed size condition.",
+          "evidence": [
+            "support.ch02.helper_positive_gap_counterexample",
+            "support.ch02.helper_gap_containment"
+          ]
+        }
+      }
     },
     {
       "id": "SEPARABLE-COUNTABLE-CONVENTION",
-      "status": "open",
+      "status": "resolved",
       "reason": "Definition in Exercise22 says countable dense subset; Definition2.4 reserves countable for countably infinite. Finite metric spaces satisfy the hypotheses of Exercises24/25 but have no countably infinite subset. Standard at-most-countable separability resolves this, but must be explicit.",
       "resolution_required": "Keep the literal originals inventoried. Separate supporting declarations prove at-most-countable dense subsets and bases for compact metric spaces and limit-point-compact metric spaces, and the finite Unit counterexample to strictly countably infinite separability.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_finite_separability_counterexample"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_finite_separability_counterexample",
+      "resolutions": {
+        "P054L036.exercise_2_24": {
+          "outcome": "convention",
+          "rationale": "Here countable must include finite sets. Finite spaces cannot have a countably infinite dense subset.",
+          "evidence": [
+            "support.ch02.helper_finite_not_source_separable",
+            "support.ch02.helper_limit_point_separable_corrected"
+          ]
+        },
+        "P054L043.exercise_2_25": {
+          "outcome": "convention",
+          "rationale": "Use at most countable for the dense set and base, including finite compact spaces.",
+          "evidence": [
+            "support.ch02.helper_finite_not_source_separable",
+            "support.ch02.helper_compact_separable_corrected"
+          ]
+        }
+      }
     },
     {
       "id": "OPEN-SEGMENT-UNBOUNDED-COMPONENTS",
-      "status": "open",
+      "status": "resolved",
       "reason": "Exercise29 uses segments, defined in2.17 with real endpoints. An unbounded open connected set cannot be a disjoint union of bounded open segments. The usual theorem allows unbounded open intervals.",
       "resolution_required": "Keep the literal original inventoried. Separate supporting declarations prove decomposition into an at-most-countable pairwise-disjoint family of nonempty open order-connected sets (allowing unbounded intervals), and prove that the real line cannot be a disjoint union of bounded open segments.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_bounded_segments_counterexample"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter02.helper_bounded_segments_counterexample",
+      "resolutions": {
+        "P054L067.exercise_2_29": {
+          "outcome": "convention",
+          "rationale": "Allow unbounded open intervals, including the whole line. A decomposition into disjoint bounded segments fails for the line.",
+          "evidence": [
+            "support.ch02.helper_bounded_segments_counterexample",
+            "support.ch02.helper_open_real_decomposition_corrected"
+          ]
+        }
+      }
     },
     {
       "id": "CONVERGENT-BOUND-STRICT-MAXIMUM",
-      "status": "open",
-      "reason": "PDF58 printed49 lines15-20: the proof of 3.2(c) takes the maximum of one and initial distances and asserts strict inequality for every term. An initial distance can equal this maximum.",
-      "resolution_required": "Keep the printed strict inequality unverified; prove a non-strict bound or use an increased radius, and provide an explicit convergent-sequence counterexample.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_strict_maximum_counterexample"
+      "status": "resolved",
+      "reason": "The original review of 3.2(c) transcribed a weak inequality as strict.",
+      "resolution_required": "Check the sign against the enlarged PDF image and verify the printed maximum bound.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_strict_maximum_counterexample",
+      "resolutions": {
+        "P058L015.bound_maximum_original": {
+          "outcome": "transcription",
+          "rationale": "The enlarged scan on printed page 49 shows \u2264. The earlier strict reading was a transcription error. The maximum itself is a valid upper bound.",
+          "evidence": [
+            "P058L015.bound_maximum_original",
+            "support.ch03.helper_strict_maximum_counterexample"
+          ]
+        }
+      }
     },
     {
       "id": "FACTORIAL-MAJORANT-SMALL-INDICES",
-      "status": "open",
+      "status": "resolved",
       "reason": "The strict comparison between the factorial and geometric partial sums is equality for n=1 and n=2. The convergence conclusion and bound below three remain valid.",
       "resolution_required": "The original remains unverified. Separate compiled declarations prove the non-strict majorant for all indices, the strict majorant from n=3, and equality at n=1 and n=2.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_majorant_small_indices"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_factorial_majorant_small_indices",
+      "resolutions": {
+        "P073L003.factorial_majorant_strict_original": {
+          "outcome": "refuted",
+          "rationale": "The first two comparisons are equalities. Strict comparison holds from the third index.",
+          "evidence": [
+            "support.ch03.helper_factorial_majorant_small_indices",
+            "P073L003.factorial_series_bound_majorant",
+            "P073L003.factorial_series_bound_majorant_strict"
+          ]
+        }
+      }
     },
     {
       "id": "RATIO-MAJORANT-INITIAL-EQUALITY",
-      "status": "open",
+      "status": "resolved",
       "reason": "The proof asserts norm(an)<norm(aN)*beta^(-N)*beta^n for n>=N. At n=N and positive beta it is equality, not strict inequality. A non-strict version or n>N restriction preserves the proof.",
       "resolution_required": "Keep the printed original unverified. Separate declarations establish equality at the initial index, the non-strict bound for n>=N, and the strict bound for n>N.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ratio_majorant_initial_equality"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_ratio_majorant_initial_equality",
+      "resolutions": {
+        "P076L003.ratio_majorant_strict_original": {
+          "outcome": "refuted",
+          "rationale": "Equality holds at N. Use a weak inequality there and the strict one for later indices.",
+          "evidence": [
+            "support.ch03.helper_ratio_majorant_initial_equality",
+            "P075L030.theorem_3_34_majorant"
+          ]
+        }
+      }
     },
     {
       "id": "ROOT-RATIO-INCONCLUSIVENESS",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF77 printed68 lines6-8 assert that an inconclusive root test implies an inconclusive ratio test. The constant sequence a_n=1 has root limit one, but satisfies the divergence clause of Theorem3.34 with every ratio equal to one.",
       "resolution_required": "Preserve the unqualified original as disputed. Prove convergence dominance, the corrected exclusion of ratio-test convergence when the root upper limit is one, and an explicit constant-sequence counterexample separately.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_root_inconclusive_ratio_diverges"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_root_inconclusive_ratio_diverges",
+      "resolutions": {
+        "P077L006.root_ratio_inconclusive_original": {
+          "outcome": "refuted",
+          "rationale": "The constant sequence has root limit one and satisfies the divergence branch of the ratio test. Only convergence dominance follows.",
+          "evidence": [
+            "support.ch03.helper_root_inconclusive_ratio_diverges",
+            "P077L003.remarks_3_36_convergence"
+          ]
+        }
+      }
     },
     {
       "id": "TAUBER-STRICT-ZERO-BOUND",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF89 printed80 line49 asserts a strict M*epsilon block bound, but the allowed M=0 and constant zero sequence give 0<0. The main Tauberian theorem remains valid.",
       "resolution_required": "Keep the literal strict original unverified; prove the general nonnegative-bound theorem, the corrected strict estimate with M>0, and the zero-bound counterexample separately.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_tauber_zero_bound_counterexample"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter03.helper_tauber_zero_bound_counterexample",
+      "resolutions": {
+        "P089L049.tauber_strict_zero_bound_original": {
+          "outcome": "refuted",
+          "rationale": "The zero sequence with bound zero refutes strictness. Choose a positive bound for the strict estimate.",
+          "evidence": [
+            "support.ch03.helper_tauber_zero_bound_counterexample",
+            "P089L012.exercise_3_14e_strict_corrected"
+          ]
+        }
+      }
     },
     {
       "id": "EXTENDED-LIMIT-ISOLATED-POINT",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 107 printed 98 lines 7\u201315 and 20\u201325. Definition 4.33 tests nonemptiness before excluding the approach point. At an isolated member a singleton domain admits every limit, violating finite agreement with 4.1 and uniqueness in 4.34(a).",
       "resolution_required": "Keep the printed consequences disputed. Check the literal predicate separately and require a nontrivial punctured approach for finite agreement and arithmetic.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_isolated_counterexample"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter04.helper_isolated_counterexample",
+      "resolutions": {
+        "P107L014.printed_finite_agreement_original": {
+          "outcome": "refuted",
+          "rationale": "On a singleton the printed condition is vacuous. Require a nontrivial punctured approach for finite agreement.",
+          "evidence": [
+            "support.ch04.helper_isolated_counterexample",
+            "P107L007.definition_4_33_finite"
+          ]
+        },
+        "P107L020.printed_unique_original": {
+          "outcome": "refuted",
+          "rationale": "At an isolated point every value qualifies. Require a nontrivial punctured approach for uniqueness.",
+          "evidence": [
+            "support.ch04.helper_isolated_counterexample",
+            "P107L020.theorem_4_34"
+          ]
+        }
+      }
     },
     {
       "id": "OSCILLATORY-REAL-POWER",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 124, printed 115, lines 33\u201350 use x^a for arbitrary real a even when x is negative. For example the real square root is undefined at -1.",
-      "resolution_required": "Retain the literal statement as ambiguous. Check all seven thresholds for the explicit even interpretation with amplitude |x|^a."
+      "resolution_required": "Retain the literal statement as ambiguous. Check all seven thresholds for the explicit even interpretation with amplitude |x|^a.",
+      "resolutions": {
+        "P124L033.exercise_5_13": {
+          "outcome": "convention",
+          "rationale": "For arbitrary real exponents interpret the amplitude as the absolute value raised to that exponent on both sides of zero. This fixes all seven thresholds.",
+          "evidence": [
+            "P124L033.exercise_5_13_even",
+            "P124L033.exercise_5_13_ab",
+            "P124L033.exercise_5_13_cde",
+            "P124L033.exercise_5_13_fg"
+          ]
+        }
+      }
     },
     {
       "id": "NEWTON-STRICT-DESCENT",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 127, printed 118, Exercise 25(b) claims strict descent for every iterate. The identity function on [-1,1] reaches zero at the first step and then stays there. In part (d), M=0 also permits A=0, so the printed reciprocal need not exist.",
       "resolution_required": "Keep the original disputed. Use nonincrease, strict descent above the root, and A positive for the reciprocal estimate. The one-step estimate holds for M=0 as well.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_newton_linear"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_newton_linear",
+      "resolutions": {
+        "P127L016.exercise_5_25": {
+          "outcome": "refuted",
+          "rationale": "Linear data reach the root immediately. The sequence decreases strictly only while above the root. The reciprocal bound needs a positive constant.",
+          "evidence": [
+            "support.ch05.helper_newton_linear",
+            "P127L016.exercise_5_25_b",
+            "P127L016.exercise_5_25_d"
+          ]
+        }
+      }
     },
     {
       "id": "STIRLING-ZERO-CUTOFF",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 204, printed 195, lines 23\u201324 and 31. Part (c) claims strict positivity for every negative argument, but the preceding cutoff gives zero at x = 2 and s = -1.",
       "resolution_required": "Keep the printed lower bound disputed. Use nonnegativity on the negative half-line and strict positivity only above the cutoff.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cutoff"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cutoff",
+      "resolutions": {
+        "P204L031.stirling_negative_asPrinted": {
+          "outcome": "refuted",
+          "rationale": "The kernel vanishes at the cutoff. Its lower bound on the entire negative half-line is zero.",
+          "evidence": [
+            "support.ch08.helper_cutoff",
+            "P204L031.theorem_8_22_negative"
+          ]
+        }
+      }
     },
     {
       "id": "CONTRACTION-EMPTY-SPACE",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 229, printed 220, lines 30\u201335. Definition 2.15 on PDF 39 permits the empty metric space. Its identity is a contraction on a complete space with no fixed point.",
       "resolution_required": "Keep the printed formulation open. Supply nonemptiness as used in choosing the starting point on line 40.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_empty_contraction"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_empty_contraction",
+      "resolutions": {
+        "P229L030.contraction_asPrinted": {
+          "outcome": "refuted",
+          "rationale": "The identity on the empty complete space has no fixed point. Assume a nonempty space as in the first step of the proof.",
+          "evidence": [
+            "support.ch09.helper_empty_contraction",
+            "P229L030.theorem_9_23"
+          ]
+        }
+      }
     },
     {
       "id": "DEGENERATE-HESSIAN",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 253, printed 244, lines 36\u201341. The Hessian can be nonzero but singular. The sign of a fourth power in a null direction changes a minimum into a saddle without changing the Taylor polynomial of degree two.",
       "resolution_required": "Retain the original as disputed. A classification from the quadratic term alone requires additional hypotheses, for example nonsingularity.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31",
+      "resolutions": {
+        "P253L036.exercise_9_31_asPrinted": {
+          "outcome": "refuted",
+          "rationale": "The two quartic examples have the same quadratic Taylor polynomial with a nonzero second derivative. One has a local minimum and the other has no extremum. Quadratic data alone cannot classify this case.",
+          "evidence": [
+            "P253L036.exercise_9_31",
+            "P253L036.exercise_9_31_family"
+          ]
+        }
+      }
     },
     {
       "id": "SIMPLEX-CUTOFF-GAP",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 256, printed 247, lines 42\u201344. For delta = 1/2 in dimension one, f(t) = t - 3/4 vanishes between two points where multiplication by the cutoff changes f.",
       "resolution_required": "Use containment in a segment of length delta for (7). The discrepancy set itself need not be a segment.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_counterexample"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_counterexample",
+      "resolutions": {
+        "P256L042.simplex_strip_asPrinted": {
+          "outcome": "refuted",
+          "rationale": "The discrepancy set can have a hole. Containment in a strip of the stated width gives the integral estimate.",
+          "evidence": [
+            "support.ch10.helper_strip_counterexample",
+            "P256L042.example_10_4_strip",
+            "P256L042.example_10_4_bound"
+          ]
+        }
+      }
     },
     {
       "id": "STIELTJES-EMPTY-JUMP",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 312, printed 303, lines 41\u201347. Definition 11.4 permits equal endpoints. The increasing unit step has left limit zero and right limit one there, so this would assign minus one to the empty set.",
       "resolution_required": "Require distinct endpoints for the open formula or take the positive part. The other three formulas hold with equal endpoints.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.example_11_6_jump"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.example_11_6_jump",
+      "resolutions": {
+        "P312L041.open_interval_jump_asPrinted": {
+          "outcome": "refuted",
+          "rationale": "For a unit jump at equal endpoints the expression is negative on the empty set. Require distinct endpoints in the open interval formula.",
+          "evidence": [
+            "P312L041.example_11_6_jump",
+            "P312L041.example_11_6_b"
+          ]
+        }
+      }
     },
     {
       "id": "MEASURE-DISTANCE-INFINITE",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 315, printed 306, lines 35\u201341. Lebesgue outer content of the entire real line is infinite and equals its distance to the empty set. Passing to distance-zero classes does not change this.",
       "resolution_required": "Use an extended metric on the full quotient, or an ordinary metric on each component of finite mutual distance.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_infinite"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_infinite",
+      "resolutions": {
+        "P315L035.measure_metric_asPrinted": {
+          "outcome": "refuted",
+          "rationale": "The whole line has infinite distance from the empty set. The quotient uses an extended metric.",
+          "evidence": [
+            "P315L035.theorem_11_10_infinite",
+            "P315L035.theorem_11_10_quotient"
+          ]
+        }
+      }
     },
     {
       "id": "SCHWARZ-ZERO",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 343, printed 334, lines 38\u201343. A zero first function and a nonzero second function have equality but no such scalar.",
       "resolution_required": "Allow a zero first function as a separate alternative, or assume its norm is nonzero.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_18_zero"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_18_zero",
+      "resolutions": {
+        "P343L038.exercise_11_18_asPrinted": {
+          "outcome": "refuted",
+          "rationale": "The zero first function gives equality even for a nonzero second function. Include this case separately.",
+          "evidence": [
+            "P343L038.exercise_11_18_zero",
+            "P343L038.exercise_11_18"
+          ]
+        }
+      }
     },
     {
       "id": "NULL-MODIFICATION",
-      "status": "open",
+      "status": "resolved",
       "reason": "PDF 339, printed 330, lines 9\u201310. For the trivial sigma-algebra and zero measure on two points, a nonconstant modification of zero need not be measurable. The equivalence class is unaffected.",
       "resolution_required": "Choose a measurable representative, or work with the completed sigma-algebra.",
-      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_exception"
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_exception",
+      "resolutions": {
+        "P339L009.theorem_11_42_arbitrary_asPrinted": {
+          "outcome": "refuted",
+          "rationale": "On an incomplete space an arbitrary reassignment on a null set can destroy measurability. Use a measurable modification.",
+          "evidence": [
+            "P339L009.theorem_11_42_exception",
+            "P339L009.theorem_11_42_representative"
+          ]
+        }
+      }
     }
   ]
 }
