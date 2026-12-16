@@ -10687,5 +10687,238 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialScale.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialShearDeterminant",
     "purpose": "Radial Shear Determinant. Formal statement: theorem helper_minor_radial (I : Fin (k+1) → Fin n) (x : R n) (Y : Fin k → R n) (r : ℝ) (b : Fin k → ℝ) : M I (Fin.cons (r • x) (fun j => r • Y j + b j • x)) = M I (Fin.cons x Y) * r^(k+1)"
+  },
+  {
+    "id": "support.ch10.helper_covector",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_covector",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SegmentPotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoefficientsAsCovector",
+    "purpose": "Coefficients As Covector. Formal statement: def helper_covector (ω : (Fin 1 → Fin n) → (R n) → ℝ) (x : R n)"
+  },
+  {
+    "id": "support.ch10.helper_segment_period",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P263L026.definition_10_11_integral",
+      "P275L032.definition_10_26_simplex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_segment_period",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SegmentPotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OrientedSegmentIntegral",
+    "purpose": "Oriented Segment Integral. Formal statement: def helper_segment_period (ω : (Fin 1 → Fin n) → (R n) → ℝ) (x y : R n)"
+  },
+  {
+    "id": "support.ch10.helper_covector_cont",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_covector"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_covector_cont",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SegmentPotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ContinuousCovector",
+    "purpose": "Continuous Covector. Formal statement: theorem helper_covector_cont (c : ∀ I, ContinuousOn (ω I) E) : ContinuousOn (L ω) E"
+  },
+  {
+    "id": "support.ch10.helper_segment_integral",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P263L026.definition_10_11_line",
+      "P275L032.definition_10_26_simplex",
+      "support.ch10.helper_covector",
+      "support.ch10.helper_segment_period"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_segment_integral",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SegmentPotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SegmentIntegralCovector",
+    "purpose": "Segment Integral Covector. Formal statement: theorem helper_segment_integral (ω : (Fin 1 → Fin n) → (R n) → ℝ) (x y : R n) : P ω x y = ∫ t in (0:ℝ)..1, L ω (AffineMap.lineMap x y t) (y-x)"
+  },
+  {
+    "id": "support.ch10.helper_increments",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_covector",
+      "support.ch10.helper_segment_period",
+      "support.ch10.helper_covector_cont",
+      "support.ch10.helper_segment_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_increments",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SegmentPotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveFromLocalIncrements",
+    "purpose": "Primitive From Local Increments. Formal statement: theorem helper_increments {g : (R n) → ℝ} (o : IsOpen E) (c : ∀ I, ContinuousOn (ω I) E) (h : ∀ x ∈ E, ∀ᶠ y in 𝓝 x, g y - g x = P ω x y) : ContDiffOn ℝ 1 g E ∧ ∀ x ∈ E, ∀ i : Fin n, fderiv ℝ g x (Pi.single i 1) = ω (fun _ => i) x"
+  },
+  {
+    "id": "support.ch10.helper_triangle_stokes",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P265L004.definition_10_13_zero",
+      "P275L032.definition_10_26_simplex",
+      "P278L022.definition_10_29_triangle",
+      "P278L041.definition_10_30",
+      "P279L003.definition_10_30_integral",
+      "P279L009.definition_10_30_transform",
+      "P279L014.definition_10_30_compat",
+      "P282L016.theorem_10_33_simplex",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_segment_period"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_triangle_stokes",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SegmentPotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexSegmentDifference",
+    "purpose": "Simplex Segment Difference. Formal statement: theorem helper_triangle_stokes (h : definition_10_34_closed E ω) {p x y : R n} (s : definition_10_30 E (id ∘ S ![p,x,y])) : P ω p y - P ω p x = P ω x y"
+  },
+  {
+    "id": "support.ch10.helper_path_density",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_covector"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_path_density",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Road.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OneFormVelocity",
+    "purpose": "One Form Velocity. Formal statement: def helper_path_density (ω : (Fin 1 → Fin n) → (R n) → ℝ) (γ : ℝ → R n) (t : ℝ)"
+  },
+  {
+    "id": "support.ch10.helper_road",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_path_density"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_road",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Road.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StoppedCurvePeriod",
+    "purpose": "Stopped Curve Period. Formal statement: def helper_road (E : Set (R n)) (ω : (Fin 1 → Fin n) → (R n) → ℝ) (x y : R n) (u : ℝ)"
+  },
+  {
+    "id": "support.ch10.helper_road_reverse",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_path_density",
+      "support.ch10.helper_road"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_road_reverse",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Road.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ReverseStoppedCurve",
+    "purpose": "Reverse Stopped Curve. Formal statement: theorem helper_road_reverse (p : H E ω x y u) : H E ω y x (-u)"
+  },
+  {
+    "id": "support.ch10.helper_road_join",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_covector_cont",
+      "support.ch10.helper_path_density",
+      "support.ch10.helper_road"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_road_join",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Road.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.JoinStoppedCurves",
+    "purpose": "Join Stopped Curves. Formal statement: theorem helper_road_join (l : ∀ I, ContinuousOn (ω I) E) (p : H E ω x y u) (q : H E ω y z v) : H E ω x z (u+v)"
+  },
+  {
+    "id": "support.ch10.helper_road_segment",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_covector",
+      "support.ch10.helper_segment_period",
+      "support.ch10.helper_covector_cont",
+      "support.ch10.helper_segment_integral",
+      "support.ch10.helper_path_density",
+      "support.ch10.helper_road"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_road_segment",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Periods.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothStoppedSegment",
+    "purpose": "Smooth Stopped Segment. Formal statement: theorem helper_road_segment (c : ∀ I, ContinuousOn (ω I) E) (m : ∀ t ∈ Icc (0:ℝ) 1, AffineMap.lineMap x y t ∈ E) : H E ω x y (P ω x y)"
+  },
+  {
+    "id": "support.ch10.helper_fan",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_compact",
+      "P275L032.definition_10_26_simplex",
+      "P278L041.definition_10_30_image",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_segment_period",
+      "support.ch10.helper_triangle_stokes"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_fan",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Slit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NearbyTriangleIncrements",
+    "purpose": "Nearby Triangle Increments. Formal statement: theorem helper_fan (h : definition_10_34_closed E ω) (p x : R n) (s : MapsTo (S ![p,x,x]) (Q 2) E) : ∀ᶠ y in 𝓝 x, P ω p y - P ω p x = P ω x y"
+  },
+  {
+    "id": "support.ch10.helper_slit",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_slit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Slit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SpaceWithoutHalfAxis",
+    "purpose": "Space Without Half Axis. Formal statement: def helper_slit (a : ℝ) : Set (R 3) := {x | (x 0 ≠ 0 ∨ x 1 ≠ 0) ∨ 0 < a * x 2}"
+  },
+  {
+    "id": "support.ch10.helper_pole",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pole",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Slit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VerticalPole",
+    "purpose": "Vertical Pole. Formal statement: def helper_pole (a : ℝ) : R 3 := ![0,0,a]"
+  },
+  {
+    "id": "support.ch10.helper_slit_open",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_slit"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_slit_open",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Slit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OpenSlitSpace",
+    "purpose": "Open Slit Space. Formal statement: theorem helper_slit_open (a : ℝ) : IsOpen (U a)"
+  },
+  {
+    "id": "support.ch10.helper_slit_fan",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P275L032.definition_10_26_simplex",
+      "support.ch10.helper_slit",
+      "support.ch10.helper_pole"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_slit_fan",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Slit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SlitFanAvoidsOrigin",
+    "purpose": "Slit Fan Avoids Origin. Formal statement: theorem helper_slit_fan {a : ℝ} (ha : a ≠ 0) {x : R 3} (hx : x ∈ U a) : MapsTo (S ![A a,x,x]) (Q 2) W"
+  },
+  {
+    "id": "support.ch10.helper_slit_overlap",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_slit"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_slit_overlap",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Slit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConnectedAxisComplement",
+    "purpose": "Connected Axis Complement. Formal statement: theorem helper_slit_overlap : IsConnected (U 1 ∩ U (-1))"
   }
 ]

@@ -62670,11 +62670,21 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Construct the segment primitive of a closed one-form on a convex open set and prove its difference formula and partial derivatives.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P284L020.definition_10_34",
+      "P284L023.definition_10_34_closed",
+      "P285L006.remarks_10_35_primitive",
+      "P305L013.exercise_10_24_triangle",
+      "support.ch10.helper_covector",
+      "support.ch10.helper_segment_period",
+      "support.ch10.helper_segment_integral",
+      "support.ch10.helper_increments"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_24",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SegmentPotential",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SegmentPotential.lean",
+    "formal_statement": "theorem exercise_10_24 (v : Convex ℝ E) (h : definition_10_34_closed E ω) {p : R n} (a : p ∈ E) : definition_10_34 E ω ∧ ContDiffOn ℝ 1 (P ω p) E ∧ (∀ x ∈ E, ∀ i : Fin n, fderiv ℝ (P ω p) x (Pi.single i 1) = ω (fun _ => i) x) ∧ ∀ x ∈ E, ∀ y ∈ E, P ω p y - P ω p x = ∑ i, (y i - x i) * ∫ t in (0:ℝ)..1, ω (fun _ => i) ((1-t) • x + t • y)"
   },
   {
     "id": "P305L025.exercise_10_25",
@@ -62691,11 +62701,25 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Prove exactness of a one-form on an open set when all closed C1 periods vanish.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P263L026.definition_10_11_line",
+      "P284L020.definition_10_34",
+      "P285L006.remarks_10_35_primitive",
+      "support.ch10.helper_covector",
+      "support.ch10.helper_segment_period",
+      "support.ch10.helper_increments",
+      "support.ch10.helper_path_density",
+      "support.ch10.helper_road",
+      "support.ch10.helper_road_reverse",
+      "support.ch10.helper_road_join",
+      "support.ch10.helper_road_segment"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_25",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VanishingPeriodsPotential",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Periods.lean",
+    "formal_statement": "theorem exercise_10_25 (o : IsOpen E) (c : ∀ I, ContinuousOn (ω I) E) (h : ∀ (a : ℝ) (γ : ℝ → R n), 0 ≤ a → MapsTo γ (Icc 0 a) E → (∀ t ∈ Icc 0 a, ContDiffAt ℝ 1 γ t) → γ 0 = γ a → F ω ((fun u : R 1 => u 0) ⁻¹' Icc 0 a) (fun u => γ (u 0)) = 0) : definition_10_34 E ω"
   },
   {
     "id": "P305L032.exercise_10_26",
@@ -62712,11 +62736,25 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Closed C1 one-forms on punctured three-space are exact.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P284L020.definition_10_34",
+      "P284L023.definition_10_34_closed",
+      "P285L006.remarks_10_35_primitive",
+      "support.ch10.helper_covector",
+      "support.ch10.helper_segment_period",
+      "support.ch10.helper_increments",
+      "support.ch10.helper_fan",
+      "support.ch10.helper_slit",
+      "support.ch10.helper_pole",
+      "support.ch10.helper_slit_open",
+      "support.ch10.helper_slit_fan",
+      "support.ch10.helper_slit_overlap"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_26",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PuncturedSpacePotential",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Slit.lean",
+    "formal_statement": "theorem exercise_10_26 {η : (Fin 1 → Fin 3) → (R 3) → ℝ} (h : definition_10_34_closed W η) : definition_10_34 W η"
   },
   {
     "id": "P305L038.exercise_10_27",
@@ -63786,5 +63824,37 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialSpaceForm",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialScale.lean",
     "formal_statement": "theorem exercise_10_23_space : definition_10_13 (E (id : Fin 3 → _)) (ω id) example_10_37"
+  },
+  {
+    "id": "P305L013.exercise_10_24_triangle",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 305,
+      "printed_page": "296",
+      "line_start": 13,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 10 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Construct the segment primitive of a closed one-form on a convex open set and prove its difference formula and partial derivatives.",
+    "status": "verified",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "P278L041.definition_10_30",
+      "P278L041.definition_10_30_image",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_weights_sum",
+      "support.ch10.helper_weights_nonneg",
+      "support.ch10.helper_weights_affine",
+      "support.ch10.helper_segment_period",
+      "support.ch10.helper_triangle_stokes"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_24_triangle",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TrianglePeriodByStokes",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SegmentPotential.lean",
+    "formal_statement": "theorem exercise_10_24_triangle (v : Convex ℝ E) (h : definition_10_34_closed E ω) {p x y : R n} (a : p ∈ E) (b : x ∈ E) (c : y ∈ E) : P ω p y - P ω p x = P ω x y"
   }
 ]

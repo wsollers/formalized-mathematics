@@ -215,3 +215,5 @@ GradedSwap, BoundarySquared, SquareFaces, CubeFaces and FormsParts cover Exercis
 AngularIndex, AngularHomotopy, AngularCharts and AngularLift cover 21. SolidAngle, AnglePotential and RadialPullback cover 22. RadialForms introduces 23.
 
 RadialDerivative, RadialPrimitive, RecursivePrimitive, RadialCycle, RadialObstruction and RadialScale develop Exercise 23.
+
+SegmentPotential, Road, Periods and Slit cover Exercises 24–26.

@@ -111,3 +111,7 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RecursivePrimitive
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialCycle
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialObstruction
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialScale
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SegmentPotential
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Road
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Periods
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Slit
