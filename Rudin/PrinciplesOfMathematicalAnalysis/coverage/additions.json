@@ -45846,5 +45846,793 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DeterminantCriterion",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Rank.lean",
     "formal_statement": "theorem determinant_intro (B : X →ₗ[ℝ] X) : IsUnit B ↔ B.det ≠ 0"
+  },
+  {
+    "id": "P241L003.definition_9_33",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 3,
+      "line_end": 5
+    },
+    "original_identifier": "definition 9 33",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Product of signs of pairwise differences in an integer tuple.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_33",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TupleSignature",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TupleSign.lean",
+    "formal_statement": "def definition_9_33 (u : Fin n → ℤ) : ℤ"
+  },
+  {
+    "id": "P241L006.definition_9_33_values",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 6,
+      "line_end": 10
+    },
+    "original_identifier": "definition 9 33 values",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Tuple signs take exactly the allowed values zero, one or minus one.",
+    "status": "verified",
+    "dependencies": [
+      "P241L003.definition_9_33"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_33_values",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SignatureTrichotomy",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TupleSign.lean",
+    "formal_statement": "theorem definition_9_33_values (u : Fin n → ℤ) : definition_9_33 u = 0 ∨ definition_9_33 u = 1 ∨ definition_9_33 u = -1"
+  },
+  {
+    "id": "P241L006.definition_9_33_swap",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 6,
+      "line_end": 10
+    },
+    "original_identifier": "definition 9 33 swap",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Interchanging distinct positions changes the sign.",
+    "status": "verified",
+    "dependencies": [
+      "P241L003.definition_9_33",
+      "support.ch08.helper_sign_perm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_33_swap",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SwapSignature",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TupleSign.lean",
+    "formal_statement": "theorem definition_9_33_swap (u : Fin n → ℤ) {i j : Fin n} (h : i ≠ j) : definition_9_33 (u ∘ swap i j) = -definition_9_33 u"
+  },
+  {
+    "id": "P241L041.definition_9_33_zero",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 41,
+      "line_end": 43
+    },
+    "original_identifier": "definition 9 33 zero",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Repeated entries make the sign zero.",
+    "status": "verified",
+    "dependencies": [
+      "P241L003.definition_9_33",
+      "P241L006.definition_9_33_swap"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_33_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RepeatedSignature",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TupleSign.lean",
+    "formal_statement": "theorem definition_9_33_zero (u : Fin n → ℤ) (h : ¬Function.Injective u) : definition_9_33 u = 0"
+  },
+  {
+    "id": "P241L012.definition_9_33_det",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 12,
+      "line_end": 26
+    },
+    "original_identifier": "definition 9 33 det",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sum over all column choices with sign equals the determinant of the column array.",
+    "status": "verified",
+    "dependencies": [
+      "P241L003.definition_9_33",
+      "P241L041.definition_9_33_zero",
+      "support.ch08.helper_sign_perm"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_33_det",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AllTupleDeterminant",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/TupleSign.lean",
+    "formal_statement": "theorem definition_9_33_det (M : Matrix (Fin n) (Fin n) ℝ) : M.det = ∑ u : Fin n → Fin n, (definition_9_33 (fun i => (u i).val) : ℝ) * ∏ i, M i (u i)"
+  },
+  {
+    "id": "P241L028.theorem_9_34",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 28,
+      "line_end": 41
+    },
+    "original_identifier": "theorem 9 34",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The identity has determinant one.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_34",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.IdentityDeterminant",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "theorem theorem_9_34 (ι : Type*) [Fintype ι] [DecidableEq ι] : (1 : Matrix ι ι ℝ).det = 1 := det_one"
+  },
+  {
+    "id": "P241L032.theorem_9_34_linear",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 32,
+      "line_end": 45
+    },
+    "original_identifier": "theorem 9 34 linear",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The determinant is separately linear in each column.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_34_linear",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ColumnLinearity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "theorem theorem_9_34_linear (i : ι) (u v : ι → ℝ) (c : ℝ) : (A.updateCol i (u + v)).det = (A.updateCol i u).det + (A.updateCol i v).det ∧ (A.updateCol i (c • u)).det = c * (A.updateCol i u).det"
+  },
+  {
+    "id": "P241L035.theorem_9_34_swap",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 241,
+      "printed_page": "232",
+      "line_start": 35,
+      "line_end": 47
+    },
+    "original_identifier": "theorem 9 34 swap",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Swapping columns negates the determinant and equal columns force vanishing.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_34_swap",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AlternatingColumns",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "theorem theorem_9_34_swap {i j : ι} (h : i ≠ j) : (A.submatrix id (Equiv.swap i j)).det = -A.det ∧ ((∀ k, A k i = A k j) → A.det = 0)"
+  },
+  {
+    "id": "P242L003.theorem_9_35",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 3,
+      "line_end": 44
+    },
+    "original_identifier": "theorem 9 35",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The determinant of a product is the product of determinants.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_35",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DeterminantProduct",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "theorem theorem_9_35 (A B : Matrix ι ι ℝ) : (B * A).det = B.det * A.det := det_mul B A"
+  },
+  {
+    "id": "P242L005.theorem_9_35_expansion",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 5,
+      "line_end": 43
+    },
+    "original_identifier": "theorem 9 35 expansion",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Expand the product by choices of columns of the left factor with coefficients from the right.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_35_expansion",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ProductColumnExpansion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "theorem theorem_9_35_expansion : (B * A).det = ∑ p : ι → ι, (B.submatrix id p).det * ∏ i, A (p i) i"
+  },
+  {
+    "id": "P242L015.theorem_9_36",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 15,
+      "line_end": 6,
+      "pdf_page_end": 243
+    },
+    "original_identifier": "theorem 9 36",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Invertibility is equivalent to nonzero determinant.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_36",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.NonsingularDeterminant",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "theorem theorem_9_36 : IsUnit A ↔ A.det ≠ 0"
+  },
+  {
+    "id": "P242L052.theorem_9_36_column",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 242,
+      "printed_page": "233",
+      "line_start": 52,
+      "line_end": 6,
+      "pdf_page_end": 243
+    },
+    "original_identifier": "theorem 9 36 column",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Adding a multiple of another column preserves the determinant.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_36_column",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ColumnReplacement",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "theorem theorem_9_36_column {i j : ι} (h : i ≠ j) (c : ℝ) : (A.updateCol i (fun k => A k i + c * A k j)).det = A.det"
+  },
+  {
+    "id": "P243L008.remark_9_37",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 243,
+      "printed_page": "234",
+      "line_start": 8,
+      "line_end": 31
+    },
+    "original_identifier": "remark 9 37",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Change of basis intertwines representative matrices and preserves their determinant.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.remark_9_37",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.BasisInvariantDeterminant",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "theorem remark_9_37 {X : Type*} [AddCommGroup X] [Module ℝ X] (b d : Basis ι ℝ X) (L : X →ₗ[ℝ] X) : let M := LinearMap.toMatrix d b (LinearMap.id : X →ₗ[ℝ] X) IsUnit M ∧ M * LinearMap.toMatrix d d L = LinearMap.toMatrix b b L * M ∧ (LinearMap.toMatrix b b L).det = (LinearMap.toMatrix d d L).det"
+  },
+  {
+    "id": "P243L033.jacobian_9_38",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 243,
+      "printed_page": "234",
+      "line_start": 33,
+      "line_end": 45
+    },
+    "original_identifier": "jacobian 9 38",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The Jacobian is the determinant of the derivative.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.jacobian_9_38",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.JacobianDeterminant",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "def jacobian_9_38 (f : X → X) (x : X) := (fderiv ℝ f x).toLinearMap.det"
+  },
+  {
+    "id": "P243L046.jacobian_9_38_inverse",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 243,
+      "printed_page": "234",
+      "line_start": 46,
+      "line_end": 48
+    },
+    "original_identifier": "jacobian 9 38 inverse",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The inverse function criterion is nonvanishing Jacobian.",
+    "status": "verified",
+    "dependencies": [
+      "P243L033.jacobian_9_38"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.jacobian_9_38_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.JacobianInvertibility",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "theorem jacobian_9_38_inverse (f : X → X) (x : X) : IsUnit (fderiv ℝ f x).toLinearMap ↔ jacobian_9_38 f x ≠ 0"
+  },
+  {
+    "id": "P243L048.jacobian_9_38_implicit",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 243,
+      "printed_page": "234",
+      "line_start": 48,
+      "line_end": 54
+    },
+    "original_identifier": "jacobian 9 38 implicit",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The implicit function criterion is nonvanishing determinant of the first derivative block.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.jacobian_9_38_implicit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PartialJacobian",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Determinants.lean",
+    "formal_statement": "theorem jacobian_9_38_implicit {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (f : X × Y → X) (p : X × Y) : let L := ((fderiv ℝ f p).comp (.inl ℝ X Y)).toLinearMap IsUnit L ↔ L.det ≠ 0"
+  },
+  {
+    "id": "P244L005.definition_9_39",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 244,
+      "printed_page": "235",
+      "line_start": 5,
+      "line_end": 10
+    },
+    "original_identifier": "definition 9 39",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Ordered second partials are iterated line derivatives in the specified order.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_39",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SecondCoordinateDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Rectangle.lean",
+    "formal_statement": "def definition_9_39 {n : ℕ} (g : EuclideanSpace ℝ (Fin n) → ℝ) (i j : Fin n)"
+  },
+  {
+    "id": "P244L010.definition_9_39_class",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 244,
+      "printed_page": "235",
+      "line_start": 10,
+      "line_end": 21
+    },
+    "original_identifier": "definition 9 39 class",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Twice continuously differentiable means existence and continuity of all second partials componentwise. Unequal mixed partials are addressed in Exercise 27.",
+    "status": "verified",
+    "dependencies": [
+      "P244L005.definition_9_39"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_39_class",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TwiceContinuousPartials",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/SmoothSlices.lean",
+    "formal_statement": "def definition_9_39_class {n m : ℕ} (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)) (s : Set (EuclideanSpace ℝ (Fin n))) : Prop"
+  },
+  {
+    "id": "P244L024.theorem_9_40",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 244,
+      "printed_page": "235",
+      "line_start": 24,
+      "line_end": 41
+    },
+    "original_identifier": "theorem 9 40",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Rectangle increment equals the product of the signed side lengths and an interior mixed partial.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_segment_mean"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_40",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RectangleMeanValue",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Rectangle.lean",
+    "formal_statement": "theorem theorem_9_40 (hh : h ≠ 0) (hk : k ≠ 0) (D : ∀ x ∈ uIcc a (a+h), ∀ y ∈ uIcc b (b+k), HasDerivAt (fun t => f t y) (p x y) x ∧ HasDerivAt (p x) (d x y) y) : ∃ x ∈ uIoo a (a+h), ∃ y ∈ uIoo b (b+k), f (a+h) (b+k) - f (a+h) b - f a (b+k) + f a b = h * k * d x y"
+  },
+  {
+    "id": "P244L042.theorem_9_41",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 244,
+      "printed_page": "235",
+      "line_start": 42,
+      "line_end": 19,
+      "pdf_page_end": 245
+    },
+    "original_identifier": "theorem 9 41",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence of the two first partials and continuity of one mixed partial at the point imply existence and equality of the other there.",
+    "status": "verified",
+    "dependencies": [
+      "P220L028.preliminaries_9_10",
+      "P244L024.theorem_9_40",
+      "support.ch08.helper_segment_close"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_41",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedDerivativeSymmetry",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Mixed.lean",
+    "formal_statement": "theorem theorem_9_41 (D : ∀ᶠ z : ℝ × ℝ in 𝓝 (a,b), HasDerivAt (fun t => f t z.2) (p z.1 z.2) z.1 ∧ HasDerivAt (p z.1) (d z.1 z.2) z.2 ∧ HasDerivAt (f z.1) (q z.1 z.2) z.2) (C : ContinuousAt (fun z : ℝ × ℝ => d z.1 z.2) (a,b)) : HasDerivAt (fun x => q x b) (d a b) a"
+  },
+  {
+    "id": "P245L006.corollary_9_41",
+    "kind": "corollary",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 6,
+      "line_end": 19
+    },
+    "original_identifier": "corollary 9 41",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Equality of the two mixed partials under the stated continuity hypothesis.",
+    "status": "verified",
+    "dependencies": [
+      "P244L042.theorem_9_41"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.corollary_9_41",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContinuousMixedPartials",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Mixed.lean",
+    "formal_statement": "theorem corollary_9_41 (D : ∀ᶠ z : ℝ × ℝ in 𝓝 (a,b), HasDerivAt (fun t => f t z.2) (p z.1 z.2) z.1 ∧ HasDerivAt (p z.1) (d z.1 z.2) z.2 ∧ HasDerivAt (f z.1) (q z.1 z.2) z.2) (C : ContinuousAt (fun z : ℝ × ℝ => d z.1 z.2) (a,b)) {v : ℝ} (h : HasDerivAt (fun x => q x b) v a) : v = d a b"
+  },
+  {
+    "id": "P245L038.parameter_slice",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 38,
+      "line_end": 41
+    },
+    "original_identifier": "parameter slice",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Hold the parameter fixed to obtain a function of the integration variable.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.parameter_slice",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ParameterSlice",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Parameter.lean",
+    "formal_statement": "def parameter_slice (f : ℝ → ℝ → ℝ) (s : ℝ) := fun x => f x s"
+  },
+  {
+    "id": "P245L043.theorem_9_42",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 245,
+      "printed_page": "236",
+      "line_start": 43,
+      "line_end": 40,
+      "pdf_page_end": 246
+    },
+    "original_identifier": "theorem 9 42",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Uniform parameter control yields Stieltjes integrability of the derivative and differentiation under the integral.",
+    "status": "verified",
+    "dependencies": [
+      "P137L005.theorem_6_12_scale",
+      "P137L005.theorem_6_12_d",
+      "P160L030.theorem_7_16_real",
+      "P220L028.preliminaries_9_10",
+      "P245L038.parameter_slice",
+      "P246L021.theorem_9_42_uniform",
+      "support.ch06.helper_budget",
+      "support.ch06.helper_sub_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_42",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.StieltjesParameterDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Parameter.lean",
+    "formal_statement": "theorem theorem_9_42 (m : s ∈ Ioo c d) (H : ∀ t ∈ Icc c d, RSIntegrable (parameter_slice f t) α a b) (D : ∀ ε > 0, ∀ᶠ t in 𝓝 s, ∀ x ∈ Icc a b, HasDerivAt (f x) (p x t) t ∧ dist (p x t) (p x s) < ε) : RSIntegrable (parameter_slice p s) α a b ∧ HasDerivAt (fun t => RSIntegral (parameter_slice f t) α a b) (RSIntegral (parameter_slice p s) α a b) s"
+  },
+  {
+    "id": "P246L017.theorem_9_42_continuous",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 17,
+      "line_end": 19
+    },
+    "original_identifier": "theorem 9 42 continuous",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Joint continuity of the derivative on a compact rectangle gives the required uniform control.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_42_continuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.UniformOnRectangle",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/SmoothSlices.lean",
+    "formal_statement": "theorem theorem_9_42_continuous {a b c d s : ℝ} {p : ℝ → ℝ → ℝ} (hs : s ∈ Ioo c d) (C : ContinuousOn (fun z : ℝ × ℝ => p z.1 z.2) (Icc a b ×ˢ Icc c d)) {ε : ℝ} (he : 0 < ε) : ∀ᶠ t in 𝓝 s, ∀ x ∈ Icc a b, dist (p x t) (p x s) < ε"
+  },
+  {
+    "id": "P246L021.theorem_9_42_uniform",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 21,
+      "line_end": 40
+    },
+    "original_identifier": "theorem 9 42 uniform",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Mean value estimates give uniform convergence of difference quotients.",
+    "status": "verified",
+    "dependencies": [
+      "P245L038.parameter_slice",
+      "support.ch08.helper_segment_mean",
+      "support.ch08.helper_segment_close"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_42_uniform",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.UniformParameterQuotients",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Parameter.lean",
+    "formal_statement": "theorem theorem_9_42_uniform (D : ∀ ε > 0, ∀ᶠ t in 𝓝 s, ∀ x ∈ Icc a b, HasDerivAt (f x) (p x t) t ∧ dist (p x t) (p x s) < ε) : TendstoUniformlyOn (fun h x => h⁻¹ * (f x (s+h) - f x s)) (parameter_slice p s) (𝓝[≠] 0) (Icc a b)"
+  },
+  {
+    "id": "P246L042.example_9_43_cos",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 42,
+      "line_end": 46
+    },
+    "original_identifier": "example 9 43 cos",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Gaussian cosine integral on the line.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43_cos",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianCosine",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gaussian.lean",
+    "formal_statement": "def example_9_43_cos (t : ℝ) := ∫ x : ℝ, exp (-x^2) * cos (x*t)"
+  },
+  {
+    "id": "P247L003.example_9_43_sin",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 3,
+      "line_end": 9
+    },
+    "original_identifier": "example 9 43 sin",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Negative first sine moment with Gaussian weight.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43_sin",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianSineMoment",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gaussian.lean",
+    "formal_statement": "def example_9_43_sin (t : ℝ) := ∫ x : ℝ, -(x * exp (-x^2)) * sin (x*t)"
+  },
+  {
+    "id": "P247L006.example_9_43_derivative",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 6,
+      "line_end": 13
+    },
+    "original_identifier": "example 9 43 derivative",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Absolute integrability and the derivative of the Gaussian cosine integral.",
+    "status": "verified",
+    "dependencies": [
+      "P246L042.example_9_43_cos",
+      "P247L003.example_9_43_sin",
+      "support.ch08.helper_gaussian_dom"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43_derivative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianParameterDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gaussian.lean",
+    "formal_statement": "theorem example_9_43_derivative (t : ℝ) : Integrable (fun x : ℝ => exp (-x^2) * cos (x*t)) ∧ Integrable (fun x : ℝ => -(x * exp (-x^2)) * sin (x*t)) ∧ HasDerivAt example_9_43_cos (example_9_43_sin t) t"
+  },
+  {
+    "id": "P247L015.example_9_43_identity",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 15,
+      "line_end": 25
+    },
+    "original_identifier": "example 9 43 identity",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integral identity for the cosine quotient with nonzero increment.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43_identity",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CosineQuotientIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CosineError.lean",
+    "formal_statement": "theorem example_9_43_identity (a h : ℝ) (p : h ≠ 0) : (cos (a+h) - cos a) / h + sin a = h⁻¹ * ∫ t in a..a+h, sin a - sin t"
+  },
+  {
+    "id": "P247L021.example_9_43_error",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 21,
+      "line_end": 39
+    },
+    "original_identifier": "example 9 43 error",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Quadratic Taylor remainder estimate including zero increment.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_segment_mean"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43_error",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CosineRemainderBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CosineError.lean",
+    "formal_statement": "theorem example_9_43_error (a h : ℝ) : |cos (a+h) - cos a + h * sin a| ≤ h^2"
+  },
+  {
+    "id": "P247L031.example_9_43_integral_error",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 31,
+      "line_end": 43
+    },
+    "original_identifier": "example 9 43 integral error",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bound the integral remainder by the squared increment times the second Gaussian moment.",
+    "status": "verified",
+    "dependencies": [
+      "P246L042.example_9_43_cos",
+      "P247L003.example_9_43_sin",
+      "P247L006.example_9_43_derivative",
+      "P247L021.example_9_43_error"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43_integral_error",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianQuotientError",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/GaussianError.lean",
+    "formal_statement": "theorem example_9_43_integral_error (t h : ℝ) : |example_9_43_cos (t+h) - example_9_43_cos t - h * example_9_43_sin t| ≤ h^2 * ∫ x : ℝ, x^2 * exp (-x^2)"
+  },
+  {
+    "id": "P247L044.example_9_43_ode",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 247,
+      "printed_page": "238",
+      "line_start": 44,
+      "line_end": 52
+    },
+    "original_identifier": "example 9 43 ode",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integration by parts gives the undivided differential equation, valid also at zero.",
+    "status": "verified",
+    "dependencies": [
+      "P246L042.example_9_43_cos",
+      "P247L003.example_9_43_sin",
+      "P247L006.example_9_43_derivative",
+      "support.ch08.helper_gaussian_dom"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43_ode",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianDifferentialEquation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gaussian.lean",
+    "formal_statement": "theorem example_9_43_ode (t : ℝ) : 2 * example_9_43_sin t + t * example_9_43_cos t = 0"
+  },
+  {
+    "id": "P246L042.example_9_43",
+    "kind": "example",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 246,
+      "printed_page": "237",
+      "line_start": 42,
+      "line_end": 59,
+      "pdf_page_end": 247
+    },
+    "original_identifier": "example 9 43",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Solve the differential equation for the Gaussian cosine transform with value at zero given by the Gaussian integral.",
+    "status": "verified",
+    "dependencies": [
+      "P246L042.example_9_43_cos",
+      "P247L006.example_9_43_derivative",
+      "P247L044.example_9_43_ode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_43",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GaussianCosineTransform",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gaussian.lean",
+    "formal_statement": "theorem example_9_43 (t : ℝ) : example_9_43_cos t = √π * exp (-(t^2)/4)"
   }
 ]

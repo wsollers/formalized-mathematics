@@ -149,3 +149,5 @@ Matrices, MatrixNorm, Differential, Chain, Partials, PartialExamples, Gradient a
 PartialStep, PartialSum, Contraction, LocalInverse, InverseBall, Blocks, Implicit, PlaneImplicit and Five cover 9.20–9.29.
 
 FivePartials, Projections, RankChange, RankFiber, RankGraph and Rank cover the six coordinate derivatives, 9.30–9.32 and the determinant introduction.
+
+TupleSign and Determinants cover 9.33–9.38. Rectangle, Mixed, Parameter, SmoothSlices, CosineError, Gaussian and GaussianError cover 9.39–9.43.

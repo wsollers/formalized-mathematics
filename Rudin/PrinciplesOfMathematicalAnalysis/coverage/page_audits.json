@@ -8470,5 +8470,232 @@
       "P240L038",
       "P240L040"
     ]
+  },
+  "241": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "5cca170fc747907495c426268cb20df42c967ffc0b8fe8f5fd22028576082e4d",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P241L003.definition_9_33",
+      "P241L006.definition_9_33_values",
+      "P241L006.definition_9_33_swap",
+      "P241L041.definition_9_33_zero",
+      "P241L012.definition_9_33_det",
+      "P241L028.theorem_9_34",
+      "P241L032.theorem_9_34_linear",
+      "P241L035.theorem_9_34_swap"
+    ],
+    "excluded_ids": [
+      "P241L001",
+      "P241L003",
+      "P241L007",
+      "P241L010",
+      "P241L012",
+      "P241L017",
+      "P241L020",
+      "P241L026",
+      "P241L028",
+      "P241L032",
+      "P241L035",
+      "P241L038",
+      "P241L040",
+      "P241L043"
+    ]
+  },
+  "242": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "a5b16bfdf3c75a6cdce177f8481bf90ae4fc50f6f363784468c48df9542baf46",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P242L003.theorem_9_35",
+      "P242L005.theorem_9_35_expansion",
+      "P242L015.theorem_9_36",
+      "P242L052.theorem_9_36_column"
+    ],
+    "excluded_ids": [
+      "P242L001",
+      "P242L003",
+      "P242L005",
+      "P242L007",
+      "P242L009",
+      "P242L011",
+      "P242L013",
+      "P242L015",
+      "P242L017",
+      "P242L019",
+      "P242L021",
+      "P242L025",
+      "P242L027",
+      "P242L030",
+      "P242L032",
+      "P242L036",
+      "P242L039",
+      "P242L050",
+      "P242L052",
+      "P242L055",
+      "P242L058"
+    ]
+  },
+  "243": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "f9a42c0712ae4e326b5969193bfd8fb08a23823bfc222044efcbf80965922d16",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P242L015.theorem_9_36",
+      "P242L052.theorem_9_36_column",
+      "P243L008.remark_9_37",
+      "P243L033.jacobian_9_38",
+      "P243L046.jacobian_9_38_inverse",
+      "P243L048.jacobian_9_38_implicit"
+    ],
+    "excluded_ids": [
+      "P243L001",
+      "P243L003",
+      "P243L006",
+      "P243L008",
+      "P243L011",
+      "P243L015",
+      "P243L019",
+      "P243L022",
+      "P243L025",
+      "P243L029",
+      "P243L033",
+      "P243L037",
+      "P243L040",
+      "P243L043",
+      "P243L045",
+      "P243L048",
+      "P243L052",
+      "P243L054"
+    ]
+  },
+  "244": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "2651680c9b2aee4527f9dc0357fac58bfd0493216e21fae4b95f64dfeb016eea",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P244L005.definition_9_39",
+      "P244L010.definition_9_39_class",
+      "P244L024.theorem_9_40",
+      "P244L042.theorem_9_41"
+    ],
+    "excluded_ids": [
+      "P244L001",
+      "P244L003",
+      "P244L005",
+      "P244L009",
+      "P244L013",
+      "P244L016",
+      "P244L020",
+      "P244L024",
+      "P244L029",
+      "P244L034",
+      "P244L038",
+      "P244L044"
+    ]
+  },
+  "245": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "ace86d37f3226cf6f66acc88f3f4321725769755c35af9bb0b78bdfe27be860a",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P244L042.theorem_9_41",
+      "P245L006.corollary_9_41",
+      "P245L038.parameter_slice",
+      "P245L043.theorem_9_42"
+    ],
+    "excluded_ids": [
+      "P245L001",
+      "P245L003",
+      "P245L006",
+      "P245L008",
+      "P245L011",
+      "P245L014",
+      "P245L021",
+      "P245L023",
+      "P245L025",
+      "P245L030",
+      "P245L032",
+      "P245L034",
+      "P245L037",
+      "P245L040",
+      "P245L043",
+      "P245L045"
+    ]
+  },
+  "246": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "27cc2f4b8d80dd94e19f52f4d40581587ebd91271447f6f284b2a7cb4da8924d",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P245L043.theorem_9_42",
+      "P246L017.theorem_9_42_continuous",
+      "P246L021.theorem_9_42_uniform",
+      "P246L042.example_9_43_cos",
+      "P246L042.example_9_43"
+    ],
+    "excluded_ids": [
+      "P246L001",
+      "P246L003",
+      "P246L006",
+      "P246L009",
+      "P246L012",
+      "P246L014",
+      "P246L017",
+      "P246L021",
+      "P246L023",
+      "P246L026",
+      "P246L028",
+      "P246L031",
+      "P246L034",
+      "P246L039",
+      "P246L042",
+      "P246L046"
+    ]
+  },
+  "247": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "19c95c87a3686910d6d4cf24d4f219a54b631343fb140bb8d4446907a1161191",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P247L003.example_9_43_sin",
+      "P247L006.example_9_43_derivative",
+      "P247L015.example_9_43_identity",
+      "P247L021.example_9_43_error",
+      "P247L031.example_9_43_integral_error",
+      "P247L044.example_9_43_ode",
+      "P246L042.example_9_43"
+    ],
+    "excluded_ids": [
+      "P247L001",
+      "P247L003",
+      "P247L006",
+      "P247L010",
+      "P247L013",
+      "P247L015",
+      "P247L019",
+      "P247L021",
+      "P247L024",
+      "P247L027",
+      "P247L030",
+      "P247L034",
+      "P247L037",
+      "P247L039",
+      "P247L041",
+      "P247L043",
+      "P247L046",
+      "P247L049",
+      "P247L052",
+      "P247L054",
+      "P247L057",
+      "P247L059"
+    ]
   }
 }

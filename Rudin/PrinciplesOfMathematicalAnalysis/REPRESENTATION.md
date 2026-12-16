@@ -948,3 +948,5 @@ Rank-nullity gives equality of the relevant kernels. The transformed
 map is constant on convex slices. Shrinking the inverse neighborhood
 allows a single affine section to give a smooth graph on the projected
 open set. Graph values lie in the projection kernel.
+
+The determinant expansion sums over all tuples, with repeated indices contributing zero. The mixed-partial argument uses two applications of the mean value theorem on a rectangle. Theorem 9.42 uses the Chapter 7 uniform-limit theorem for the Riemann–Stieltjes integral. In 9.43 the Gaussian integral uses differentiation under the integral and integration by parts. The undivided differential equation holds for all real parameters, while division in (109) requires a nonzero parameter.
