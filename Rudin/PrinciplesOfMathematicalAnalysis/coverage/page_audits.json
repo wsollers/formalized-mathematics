@@ -7602,5 +7602,189 @@
       "P212L027",
       "P212L030"
     ]
+  },
+  "213": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "0983385d3935a264ad446d5b666694926a86df4a33e5f49e06a97619c873b570",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P213L012.definition_9_1",
+      "P213L016.definition_9_1_combination",
+      "P213L020.definition_9_1_span",
+      "P213L024.definition_9_1_space"
+    ],
+    "excluded_ids": [
+      "P213L001",
+      "P213L003",
+      "P213L005",
+      "P213L007",
+      "P213L012",
+      "P213L014",
+      "P213L018",
+      "P213L020",
+      "P213L024"
+    ]
+  },
+  "214": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "2b735e1b163277ace4aeb7f1438b60d034194066c5438a5769376ff058b98af1",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P214L003.definition_9_1_independent",
+      "P214L009.definition_9_1_nonzero",
+      "P214L010.definition_9_1_dimension",
+      "P214L014.definition_9_1_zero",
+      "P214L015.definition_9_1_basis",
+      "P214L018.definition_9_1_coordinates",
+      "P214L024.definition_9_1_standard",
+      "P214L032.theorem_9_2"
+    ],
+    "excluded_ids": [
+      "P214L001",
+      "P214L003",
+      "P214L007",
+      "P214L009",
+      "P214L014",
+      "P214L018",
+      "P214L022",
+      "P214L026",
+      "P214L029",
+      "P214L032",
+      "P214L035",
+      "P214L039",
+      "P214L046"
+    ]
+  },
+  "215": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "bb5848822ed8322e45f2b6998960b8fe810c9b4e23dc083a4cb08bc279de32e6",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P214L032.theorem_9_2",
+      "P215L008.corollary_9_2",
+      "P215L013.theorem_9_3",
+      "P215L017.theorem_9_3_basis",
+      "P215L019.theorem_9_3_extend",
+      "P215L042.definition_9_4",
+      "P215L050.definition_9_4_zero",
+      "P215L050.definition_9_4_basis"
+    ],
+    "excluded_ids": [
+      "P215L001",
+      "P215L003",
+      "P215L008",
+      "P215L010",
+      "P215L013",
+      "P215L015",
+      "P215L017",
+      "P215L019",
+      "P215L022",
+      "P215L028",
+      "P215L032",
+      "P215L034",
+      "P215L036",
+      "P215L042",
+      "P215L045",
+      "P215L047",
+      "P215L050"
+    ]
+  },
+  "216": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "65b254aeaae5ab8b01184d3a06aed423301a13dd2518ba99f967d9618682bae4",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P215L050.definition_9_4_basis",
+      "P216L015.definition_9_4_operator",
+      "P216L016.definition_9_4_inverse",
+      "P216L021.theorem_9_5",
+      "P216L040.definition_9_6",
+      "P216L051.definition_9_6_product"
+    ],
+    "excluded_ids": [
+      "P216L001",
+      "P216L003",
+      "P216L006",
+      "P216L015",
+      "P216L021",
+      "P216L024",
+      "P216L027",
+      "P216L033",
+      "P216L037",
+      "P216L040",
+      "P216L042",
+      "P216L044",
+      "P216L046",
+      "P216L049",
+      "P216L051",
+      "P216L054"
+    ]
+  },
+  "217": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "fc3f944a98680fdd59d933e213a60e88ec21c860bc01e855f5926dc60a5b8267",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P217L003.definition_9_6_noncommuting",
+      "P217L004.definition_9_6_norm",
+      "P217L006.definition_9_6_bound",
+      "P217L011.theorem_9_7",
+      "P217L015.theorem_9_7_metric",
+      "P217L022.theorem_9_7_product"
+    ],
+    "excluded_ids": [
+      "P217L001",
+      "P217L003",
+      "P217L008",
+      "P217L013",
+      "P217L017",
+      "P217L019",
+      "P217L021",
+      "P217L024",
+      "P217L027",
+      "P217L030",
+      "P217L033",
+      "P217L035",
+      "P217L039",
+      "P217L044"
+    ]
+  },
+  "218": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "dc2886bd844911781b20763f74433d485b27d8e882bff39e635352bcb4b6f50f",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P217L015.theorem_9_7_metric",
+      "P217L022.theorem_9_7_product",
+      "P218L013.theorem_9_8",
+      "P218L023.theorem_9_8_open",
+      "P218L029.theorem_9_8_lower",
+      "P218L039.theorem_9_8_bound",
+      "P218L042.theorem_9_8_difference"
+    ],
+    "excluded_ids": [
+      "P218L001",
+      "P218L003",
+      "P218L007",
+      "P218L010",
+      "P218L013",
+      "P218L015",
+      "P218L017",
+      "P218L019",
+      "P218L022",
+      "P218L028",
+      "P218L031",
+      "P218L036",
+      "P218L041",
+      "P218L046",
+      "P218L049",
+      "P218L051"
+    ]
   }
 }

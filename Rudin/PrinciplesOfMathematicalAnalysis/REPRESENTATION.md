@@ -911,3 +911,14 @@ Radial projection extends disk data to the plane. Normalized displacement
 reduces the fixed-point theorem to the antipode theorem.
 Exercises 30–31 use the real Stirling limit, a square substitution in the
 beta integral and the gamma ratio at shift 3/2.
+
+## Chapter 9
+
+Real submodules encode the nonempty sets closed under addition and scalar
+multiplication in 9.1. Families indexed by finite types express linear
+combinations. The dimension criterion uses the existence and nonexistence
+of independent families on consecutive finite ordinals. Algebraic maps
+become continuous linear maps by finite dimensionality. Their operator
+norm equals the unit ball supremum. Positive dimension in 9.6 and 9.8
+allows arbitrary real bounds and reciprocals of inverse norms. Units of
+the endomorphism ring carry both inverse identities.

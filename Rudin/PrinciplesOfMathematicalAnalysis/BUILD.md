@@ -139,3 +139,7 @@ Jump, MonotoneFourier, TrigSigns, Rotation and LogPolygon cover Exercises 17–2
 SincGrowth, Lebesgue and Newton cover Exercises 21–22.
 
 Index, Stability, ApproxIndex, Degree, Disk, Ratio and Mass cover Exercises 23–31.
+
+## Chapter 9
+
+Spaces, Dimension, Operators, OperatorNorm and Inversion cover 9.1–9.8.
