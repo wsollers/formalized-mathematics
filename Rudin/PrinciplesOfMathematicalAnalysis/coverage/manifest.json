@@ -2171,7 +2171,7 @@
       "printed_page": "289",
       "source_text_sha256": "8f58eecbb93bca44ea196c8ecc0f84b74c88f4d79dd1e112ab1e3354823e5f3b",
       "line_count": 53,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 299,
@@ -170909,103 +170909,34 @@
       "formal_statement": "theorem exercise_10_2_y (x : \u211d) : (\u222b y, D \u03c6 (x,y)) = \u03c6 0 x"
     },
     {
-      "id": "P298L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 298,
-        "printed_page": "289",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P298L003",
-      "kind": "source-candidate",
+      "id": "P298L003.exercise_10_3",
+      "kind": "exercise",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 298,
         "printed_page": "289",
         "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P298L006",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 298,
-        "printed_page": "289",
-        "line_start": 6,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P298L008",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 298,
-        "printed_page": "289",
-        "line_start": 8,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P298L011",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 298,
-        "printed_page": "289",
-        "line_start": 11,
         "line_end": 11
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 3",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Normalize by the inverse derivative to factor locally into exactly n primitive mappings without coordinate flips.",
+      "status": "verified",
+      "dependencies": [
+        "P257L029.definition_10_5",
+        "P258L022.theorem_10_7_regular",
+        "support.ch10.helper_no_flips"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_3",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NormalizedPrimitiveFactorization",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Normalized.lean",
+      "formal_statement": "theorem exercise_10_3 (f : theorem_10_7_regular F) : \u2203 (A : (R n) \u2243L[\u211d] (R n)) (G : List ((R n) \u2192 R n)), A.toContinuousLinearMap = fderiv \u211d F 0 \u2227 HasFDerivAt (A.symm \u2218 F) (ContinuousLinearMap.id \u211d (R n)) 0 \u2227 G.length = n \u2227 (\u2200 g \u2208 G, theorem_10_7_regular g \u2227 \u2203 i u, g = definition_10_5 i u) \u2227 \u2200\u1da0 x in \ud835\udcdd 0, A.symm (F x) = G.foldl (fun y g => g y) x \u2227 F x = A (G.foldl (fun y g => g y) x)"
     },
     {
-      "id": "P298L013",
-      "kind": "source-candidate",
+      "id": "P298L013.exercise_10_3_b",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -171014,112 +170945,173 @@
         "line_start": 13,
         "line_end": 15
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 3 b",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Swapping the two coordinates is not locally a composition of two primitive mappings.",
+      "status": "verified",
+      "dependencies": [
+        "P257L029.definition_10_5",
+        "P258L003.definition_10_6"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_3_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SwapNeedsMorePrimitives",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Normalized.lean",
+      "formal_statement": "theorem exercise_10_3_b (i j : Fin 2) (u v : (R 2) \u2192 \u211d) : \u00ac (\u2200\u1da0 x in \ud835\udcdd 0, definition_10_6 0 1 x = definition_10_5 j v (definition_10_5 i u x))"
     },
     {
-      "id": "P298L017",
-      "kind": "source-candidate",
+      "id": "P298L017.exercise_10_4",
+      "kind": "exercise",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 298,
         "printed_page": "289",
         "line_start": 17,
-        "line_end": 17
+        "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Factor the shifted polar exponential locally by updating the first coordinate and then the second.",
+      "status": "verified",
+      "dependencies": [
+        "P257L029.definition_10_5",
+        "P298L017.exercise_10_4_first",
+        "P298L017.exercise_10_4_second",
+        "P298L017.exercise_10_4_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExponentialPrimitiveFactors",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+      "formal_statement": "theorem exercise_10_4 : F =\u1da0[\ud835\udcdd 0] B \u2218 A"
     },
     {
-      "id": "P298L019",
-      "kind": "source-candidate",
+      "id": "P298L017.exercise_10_4_first",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 298,
         "printed_page": "289",
-        "line_start": 19,
-        "line_end": 22
+        "line_start": 17,
+        "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Factor the shifted polar exponential locally by updating the first coordinate and then the second.",
+      "status": "verified",
+      "dependencies": [
+        "P257L029.definition_10_5"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4_first",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarFirstUpdate",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+      "formal_statement": "def exercise_10_4_first := G (0 : Fin 2) (fun x : P => exp (x 0) * cos (x 1) - 1)"
     },
     {
-      "id": "P298L024",
-      "kind": "source-candidate",
+      "id": "P298L017.exercise_10_4_map",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 298,
         "printed_page": "289",
-        "line_start": 24,
+        "line_start": 17,
+        "line_end": 24
+      },
+      "original_identifier": "exercise 10 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Factor the shifted polar exponential locally by updating the first coordinate and then the second.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4_map",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ShiftedPolarMap",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+      "formal_statement": "def exercise_10_4_map (x : P) : P := ![exp (x 0) * cos (x 1) - 1, exp (x 0) * sin (x 1)]"
+    },
+    {
+      "id": "P298L017.exercise_10_4_second",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 298,
+        "printed_page": "289",
+        "line_start": 17,
+        "line_end": 24
+      },
+      "original_identifier": "exercise 10 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Factor the shifted polar exponential locally by updating the first coordinate and then the second.",
+      "status": "verified",
+      "dependencies": [
+        "P257L029.definition_10_5"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4_second",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarSecondUpdate",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+      "formal_statement": "def exercise_10_4_second := G (1 : Fin 2) (fun x : P => (1 + x 0) * tan (x 1))"
+    },
+    {
+      "id": "P298L025.exercise_10_4_jacobians",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 298,
+        "printed_page": "289",
+        "line_start": 25,
         "line_end": 25
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 4 jacobians",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Compute all three Jacobians at the origin.",
+      "status": "verified",
+      "dependencies": [
+        "P257L029.definition_10_5",
+        "P298L017.exercise_10_4",
+        "P298L017.exercise_10_4_first",
+        "P298L017.exercise_10_4_second",
+        "P298L017.exercise_10_4_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4_jacobians",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarFactorJacobians",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+      "formal_statement": "theorem exercise_10_4_jacobians : HasFDerivAt A L 0 \u2227 HasFDerivAt B L 0 \u2227 HasFDerivAt F L 0"
     },
     {
-      "id": "P298L027",
-      "kind": "source-candidate",
+      "id": "P298L027.exercise_10_4_reverse",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 298,
         "printed_page": "289",
         "line_start": 27,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P298L031",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 298,
-        "printed_page": "289",
-        "line_start": 31,
         "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 4 reverse",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Updating the second coordinate first also admits a local primitive factorization.",
+      "status": "verified",
+      "dependencies": [
+        "P257L029.definition_10_5",
+        "P298L017.exercise_10_4_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4_reverse",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarReverseFactors",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+      "formal_statement": "theorem exercise_10_4_reverse : F =\u1da0[\ud835\udcdd 0] G (0 : Fin 2) (fun x : P => \u221a(exp (x 0)^2 - x 1^2) - 1) \u2218 G (1 : Fin 2) (fun x : P => exp (x 0) * sin (x 1))"
     },
     {
-      "id": "P298L033",
-      "kind": "source-candidate",
+      "id": "P298L033.exercise_10_5",
+      "kind": "exercise",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -171128,17 +171120,22 @@
         "line_start": 33,
         "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 5",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A compact set in a metric space admits a finite continuous partition subordinate to an open cover.",
+      "status": "verified",
+      "dependencies": [
+        "P260L004.theorem_10_8"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_5",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MetricPartitionOfUnity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
+      "formal_statement": "theorem exercise_10_5 {X : Type*} [MetricSpace X] {K : Set X} {V : \u03b9 \u2192 Set X} (h : IsCompact K) (o : \u2200 i, IsOpen (V i)) (v : K \u2286 \u22c3 i, V i) : \u2203 (s : \u2115) (\u03c8 : \u2115 \u2192 X \u2192 \u211d), (\u2200 i < s, Continuous (\u03c8 i) \u2227 (\u2200 x, \u03c8 i x \u2208 Icc (0:\u211d) 1) \u2227 \u2203 a, tsupport (\u03c8 i) \u2286 V a) \u2227 \u2200 x \u2208 K, \u2211 i \u2208 Finset.range s, \u03c8 i x = 1"
     },
     {
-      "id": "P298L038",
-      "kind": "source-candidate",
+      "id": "P298L038.exercise_10_6",
+      "kind": "exercise",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -171147,17 +171144,27 @@
         "line_start": 38,
         "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Choose the functions of Theorem 10.8 infinitely differentiable.",
+      "status": "verified",
+      "dependencies": [
+        "P260L025.theorem_10_8_balls",
+        "P260L029.theorem_10_8_finite",
+        "P260L033.theorem_10_8_weight",
+        "P260L046.theorem_10_8_one",
+        "support.ch10.helper_prod_bounds",
+        "support.ch10.helper_smooth_cutoff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_6",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothPartitionOfUnity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
+      "formal_statement": "theorem exercise_10_6 (h : IsCompact K) (o : \u2200 i, IsOpen (V i)) (v : K \u2286 \u22c3 i, V i) : \u2203 (s : \u2115) (\u03c8 : \u2115 \u2192 X \u2192 \u211d), (\u2200 i < s, ContDiff \u211d \u221e (\u03c8 i) \u2227 (\u2200 x, \u03c8 i x \u2208 Icc (0:\u211d) 1) \u2227 \u2203 a, tsupport (\u03c8 i) \u2286 V a) \u2227 \u2200 x \u2208 K, \u2211 i \u2208 Finset.range s, \u03c8 i x = 1"
     },
     {
-      "id": "P298L042",
-      "kind": "source-candidate",
+      "id": "P298L042.exercise_10_7",
+      "kind": "exercise",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -171166,17 +171173,23 @@
         "line_start": 42,
         "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 7",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The unit simplex is the smallest convex set containing zero and the standard basis vectors.",
+      "status": "verified",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "P256L020.example_10_4_tetrahedron"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_7",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexConvexHull",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
+      "formal_statement": "theorem exercise_10_7 (n : \u2115) : IsLeast {s | Convex \u211d s \u2227 insert 0 (Set.range fun i : Fin n => (Pi.single i 1 : Fin n \u2192 \u211d)) \u2286 s} (example_10_4_simplex n)"
     },
     {
-      "id": "P298L045",
-      "kind": "source-candidate",
+      "id": "P298L045.exercise_10_7_b",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -171185,70 +171198,166 @@
         "line_start": 45,
         "line_end": 45
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 7 b",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Affine maps preserve convexity.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_7_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConvexAffineImage",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
+      "formal_statement": "theorem exercise_10_7_b (T : X \u2192\u1d43[\u211d] X) (c : Convex \u211d K) : Convex \u211d (T '' K)"
     },
     {
-      "id": "P298L047",
-      "kind": "source-candidate",
+      "id": "P298L047.exercise_10_8",
+      "kind": "exercise",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 298,
         "printed_page": "289",
         "line_start": 47,
-        "line_end": 49
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P298L051",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 298,
-        "printed_page": "289",
-        "line_start": 51,
-        "line_end": 51
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P298L053",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 298,
-        "printed_page": "289",
-        "line_start": 53,
         "line_end": 53
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 8",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+      "status": "verified",
+      "dependencies": [
+        "P255L005.definition_10_1_slice",
+        "P255L012.definition_10_1_iterated",
+        "P256L003.definition_10_3_cell",
+        "P298L047.exercise_10_8_linear",
+        "P298L047.exercise_10_8_map",
+        "P298L047.exercise_10_8_coords",
+        "P298L047.exercise_10_8_det"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+      "formal_statement": "theorem exercise_10_8 : (\u222b x in T '' Icc (0 : P) 1, exp (x 0 - x 1)) = 5 * (exp 1 - 1) * (1 - exp (-2)) / 2"
+    },
+    {
+      "id": "P298L047.exercise_10_8_coords",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 298,
+        "printed_page": "289",
+        "line_start": 47,
+        "line_end": 53
+      },
+      "original_identifier": "exercise 10 8",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+      "status": "verified",
+      "dependencies": [
+        "P298L047.exercise_10_8_linear",
+        "P298L047.exercise_10_8_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8_coords",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+      "formal_statement": "theorem exercise_10_8_coords (x : P) : T x 0 = 1 + (2 * x 0 + x 1) \u2227 T x 1 = 1 + (x 0 + 3 * x 1)"
+    },
+    {
+      "id": "P298L047.exercise_10_8_det",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 298,
+        "printed_page": "289",
+        "line_start": 47,
+        "line_end": 53
+      },
+      "original_identifier": "exercise 10 8",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+      "status": "verified",
+      "dependencies": [
+        "P298L047.exercise_10_8_linear"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8_det",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramJacobian",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+      "formal_statement": "theorem exercise_10_8_det : (L).det = 5"
+    },
+    {
+      "id": "P298L047.exercise_10_8_linear",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 298,
+        "printed_page": "289",
+        "line_start": 47,
+        "line_end": 53
+      },
+      "original_identifier": "exercise 10 8",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8_linear",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramLinearPart",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+      "formal_statement": "def exercise_10_8_linear : (P) \u2192\u2097[\u211d] (P)"
+    },
+    {
+      "id": "P298L047.exercise_10_8_map",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 298,
+        "printed_page": "289",
+        "line_start": 47,
+        "line_end": 53
+      },
+      "original_identifier": "exercise 10 8",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+      "status": "verified",
+      "dependencies": [
+        "P298L047.exercise_10_8_linear"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8_map",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramParametrization",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+      "formal_statement": "def exercise_10_8_map (x : P) : P := 1 + L x"
+    },
+    {
+      "id": "P298L047.exercise_10_8_vertices",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 298,
+        "printed_page": "289",
+        "line_start": 47,
+        "line_end": 53
+      },
+      "original_identifier": "exercise 10 8",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+      "status": "verified",
+      "dependencies": [
+        "P298L047.exercise_10_8_map",
+        "P298L047.exercise_10_8_coords"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8_vertices",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramVertices",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+      "formal_statement": "theorem exercise_10_8_vertices : T ![0,0] = ![1,1] \u2227 T ![1,0] = ![3,2] \u2227 T ![1,1] = ![4,5] \u2227 T ![0,1] = ![2,4]"
     },
     {
       "id": "P299L001",
@@ -220248,6 +220357,131 @@
       "covered_by": [
         "P297L040.exercise_10_2"
       ]
+    },
+    "P298L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P298L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L003.exercise_10_3"
+      ]
+    },
+    "P298L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L003.exercise_10_3"
+      ]
+    },
+    "P298L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L003.exercise_10_3"
+      ]
+    },
+    "P298L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L003.exercise_10_3"
+      ]
+    },
+    "P298L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L013.exercise_10_3_b"
+      ]
+    },
+    "P298L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L017.exercise_10_4"
+      ]
+    },
+    "P298L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L017.exercise_10_4"
+      ]
+    },
+    "P298L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L017.exercise_10_4",
+        "P298L025.exercise_10_4_jacobians"
+      ]
+    },
+    "P298L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L027.exercise_10_4_reverse"
+      ]
+    },
+    "P298L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L027.exercise_10_4_reverse"
+      ]
+    },
+    "P298L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L033.exercise_10_5"
+      ]
+    },
+    "P298L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L038.exercise_10_6"
+      ]
+    },
+    "P298L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L042.exercise_10_7"
+      ]
+    },
+    "P298L045": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L045.exercise_10_7_b"
+      ]
+    },
+    "P298L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L047.exercise_10_8"
+      ]
+    },
+    "P298L051": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L047.exercise_10_8"
+      ]
+    },
+    "P298L053": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P298L047.exercise_10_8"
+      ]
     }
   },
   "page_audits": {
@@ -230883,6 +231117,52 @@
         "P297L045",
         "P297L048"
       ]
+    },
+    "298": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "8f58eecbb93bca44ea196c8ecc0f84b74c88f4d79dd1e112ab1e3354823e5f3b",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P298L003.exercise_10_3",
+        "P298L013.exercise_10_3_b",
+        "P298L017.exercise_10_4",
+        "P298L025.exercise_10_4_jacobians",
+        "P298L027.exercise_10_4_reverse",
+        "P298L033.exercise_10_5",
+        "P298L038.exercise_10_6",
+        "P298L042.exercise_10_7",
+        "P298L045.exercise_10_7_b",
+        "P298L047.exercise_10_8",
+        "P298L017.exercise_10_4_first",
+        "P298L017.exercise_10_4_second",
+        "P298L017.exercise_10_4_map",
+        "P298L047.exercise_10_8_linear",
+        "P298L047.exercise_10_8_map",
+        "P298L047.exercise_10_8_coords",
+        "P298L047.exercise_10_8_vertices",
+        "P298L047.exercise_10_8_det"
+      ],
+      "excluded_ids": [
+        "P298L001",
+        "P298L003",
+        "P298L006",
+        "P298L008",
+        "P298L011",
+        "P298L013",
+        "P298L017",
+        "P298L019",
+        "P298L024",
+        "P298L027",
+        "P298L031",
+        "P298L033",
+        "P298L038",
+        "P298L042",
+        "P298L045",
+        "P298L047",
+        "P298L051",
+        "P298L053"
+      ]
     }
   },
   "supporting_declarations": [
@@ -240426,6 +240706,33 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DyadicSum.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicTermRadius",
       "purpose": "Dyadic Term Radius. Formal statement: theorem helper_dyadic_radius {n : \u2115} {p : \u211d \u00d7 \u211d} (h : (\u03c6 n p.1 - \u03c6 (n+1) p.1) * \u03c6 n p.2 \u2260 0) : \u2016p\u2016 < \u03b4 n"
+    },
+    {
+      "id": "support.ch10.helper_no_flips",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P257L029.definition_10_5",
+        "P258L022.theorem_10_7_regular",
+        "P258L035.theorem_10_7_prefix",
+        "P259L019.theorem_10_7_chain",
+        "P259L006.theorem_10_7_primitive",
+        "P259L014.theorem_10_7_inverse"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_no_flips",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Normalized.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IdentityDerivativeSplitting",
+      "purpose": "Identity Derivative Splitting. Formal statement: theorem helper_no_flips {m : \u2115} {F : (R n) \u2192 R n} (f : theorem_10_7_regular F) (d : HasFDerivAt F (ContinuousLinearMap.id \u211d (R n)) 0) (p : theorem_10_7_prefix m F) : \u2203 G : List ((R n) \u2192 R n), G.length = n - m \u2227 (\u2200 g \u2208 G, theorem_10_7_regular g \u2227 \u2203 i u, g = definition_10_5 i u) \u2227 \u2200\u1da0 x in \ud835\udcdd 0, F x = G.foldl (fun y g => g y) x"
+    },
+    {
+      "id": "support.ch10.helper_smooth_cutoff",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_smooth_cutoff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothNestedCutoff",
+      "purpose": "Smooth Nested Cutoff. Formal statement: theorem helper_smooth_cutoff {x : X} {r R : \u211d} (a : closure (ball x r) \u2286 ball x R) : \u2203 \u03c6 : X \u2192 \u211d, ContDiff \u211d \u221e \u03c6 \u2227 (\u2200 y, \u03c6 y \u2208 Icc (0:\u211d) 1) \u2227 EqOn \u03c6 1 (ball x r) \u2227 tsupport \u03c6 \u2286 closure (ball x R)"
     }
   ],
   "source_issues": [

@@ -60970,5 +60970,456 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicLocalUnboundedness",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DyadicSum.lean",
     "formal_statement": "theorem exercise_10_2_unbounded {V : Set (ℝ × ℝ)} (v : V ∈ 𝓝 0) (M : ℝ) : ∃ p ∈ V, M < ‖D φ p‖"
+  },
+  {
+    "id": "P298L003.exercise_10_3",
+    "kind": "exercise",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 3,
+      "line_end": 11
+    },
+    "original_identifier": "exercise 10 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Normalize by the inverse derivative to factor locally into exactly n primitive mappings without coordinate flips.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P258L022.theorem_10_7_regular",
+      "support.ch10.helper_no_flips"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NormalizedPrimitiveFactorization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Normalized.lean",
+    "formal_statement": "theorem exercise_10_3 (f : theorem_10_7_regular F) : ∃ (A : (R n) ≃L[ℝ] (R n)) (G : List ((R n) → R n)), A.toContinuousLinearMap = fderiv ℝ F 0 ∧ HasFDerivAt (A.symm ∘ F) (ContinuousLinearMap.id ℝ (R n)) 0 ∧ G.length = n ∧ (∀ g ∈ G, theorem_10_7_regular g ∧ ∃ i u, g = definition_10_5 i u) ∧ ∀ᶠ x in 𝓝 0, A.symm (F x) = G.foldl (fun y g => g y) x ∧ F x = A (G.foldl (fun y g => g y) x)"
+  },
+  {
+    "id": "P298L013.exercise_10_3_b",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 13,
+      "line_end": 15
+    },
+    "original_identifier": "exercise 10 3 b",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Swapping the two coordinates is not locally a composition of two primitive mappings.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P258L003.definition_10_6"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_3_b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SwapNeedsMorePrimitives",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Normalized.lean",
+    "formal_statement": "theorem exercise_10_3_b (i j : Fin 2) (u v : (R 2) → ℝ) : ¬ (∀ᶠ x in 𝓝 0, definition_10_6 0 1 x = definition_10_5 j v (definition_10_5 i u x))"
+  },
+  {
+    "id": "P298L017.exercise_10_4",
+    "kind": "exercise",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 17,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 10 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Factor the shifted polar exponential locally by updating the first coordinate and then the second.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P298L017.exercise_10_4_first",
+      "P298L017.exercise_10_4_second",
+      "P298L017.exercise_10_4_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExponentialPrimitiveFactors",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+    "formal_statement": "theorem exercise_10_4 : F =ᶠ[𝓝 0] B ∘ A"
+  },
+  {
+    "id": "P298L025.exercise_10_4_jacobians",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 25,
+      "line_end": 25
+    },
+    "original_identifier": "exercise 10 4 jacobians",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Compute all three Jacobians at the origin.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P298L017.exercise_10_4",
+      "P298L017.exercise_10_4_first",
+      "P298L017.exercise_10_4_second",
+      "P298L017.exercise_10_4_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4_jacobians",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarFactorJacobians",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+    "formal_statement": "theorem exercise_10_4_jacobians : HasFDerivAt A L 0 ∧ HasFDerivAt B L 0 ∧ HasFDerivAt F L 0"
+  },
+  {
+    "id": "P298L027.exercise_10_4_reverse",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 27,
+      "line_end": 31
+    },
+    "original_identifier": "exercise 10 4 reverse",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Updating the second coordinate first also admits a local primitive factorization.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P298L017.exercise_10_4_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4_reverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarReverseFactors",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+    "formal_statement": "theorem exercise_10_4_reverse : F =ᶠ[𝓝 0] G (0 : Fin 2) (fun x : P => √(exp (x 0)^2 - x 1^2) - 1) ∘ G (1 : Fin 2) (fun x : P => exp (x 0) * sin (x 1))"
+  },
+  {
+    "id": "P298L033.exercise_10_5",
+    "kind": "exercise",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 33,
+      "line_end": 36
+    },
+    "original_identifier": "exercise 10 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A compact set in a metric space admits a finite continuous partition subordinate to an open cover.",
+    "status": "verified",
+    "dependencies": [
+      "P260L004.theorem_10_8"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MetricPartitionOfUnity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
+    "formal_statement": "theorem exercise_10_5 {X : Type*} [MetricSpace X] {K : Set X} {V : ι → Set X} (h : IsCompact K) (o : ∀ i, IsOpen (V i)) (v : K ⊆ ⋃ i, V i) : ∃ (s : ℕ) (ψ : ℕ → X → ℝ), (∀ i < s, Continuous (ψ i) ∧ (∀ x, ψ i x ∈ Icc (0:ℝ) 1) ∧ ∃ a, tsupport (ψ i) ⊆ V a) ∧ ∀ x ∈ K, ∑ i ∈ Finset.range s, ψ i x = 1"
+  },
+  {
+    "id": "P298L038.exercise_10_6",
+    "kind": "exercise",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 38,
+      "line_end": 40
+    },
+    "original_identifier": "exercise 10 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Choose the functions of Theorem 10.8 infinitely differentiable.",
+    "status": "verified",
+    "dependencies": [
+      "P260L025.theorem_10_8_balls",
+      "P260L029.theorem_10_8_finite",
+      "P260L033.theorem_10_8_weight",
+      "P260L046.theorem_10_8_one",
+      "support.ch10.helper_prod_bounds",
+      "support.ch10.helper_smooth_cutoff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothPartitionOfUnity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
+    "formal_statement": "theorem exercise_10_6 (h : IsCompact K) (o : ∀ i, IsOpen (V i)) (v : K ⊆ ⋃ i, V i) : ∃ (s : ℕ) (ψ : ℕ → X → ℝ), (∀ i < s, ContDiff ℝ ∞ (ψ i) ∧ (∀ x, ψ i x ∈ Icc (0:ℝ) 1) ∧ ∃ a, tsupport (ψ i) ⊆ V a) ∧ ∀ x ∈ K, ∑ i ∈ Finset.range s, ψ i x = 1"
+  },
+  {
+    "id": "P298L042.exercise_10_7",
+    "kind": "exercise",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 42,
+      "line_end": 43
+    },
+    "original_identifier": "exercise 10 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The unit simplex is the smallest convex set containing zero and the standard basis vectors.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L020.example_10_4_tetrahedron"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexConvexHull",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
+    "formal_statement": "theorem exercise_10_7 (n : ℕ) : IsLeast {s | Convex ℝ s ∧ insert 0 (Set.range fun i : Fin n => (Pi.single i 1 : Fin n → ℝ)) ⊆ s} (example_10_4_simplex n)"
+  },
+  {
+    "id": "P298L045.exercise_10_7_b",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 45,
+      "line_end": 45
+    },
+    "original_identifier": "exercise 10 7 b",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Affine maps preserve convexity.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_7_b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConvexAffineImage",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
+    "formal_statement": "theorem exercise_10_7_b (T : X →ᵃ[ℝ] X) (c : Convex ℝ K) : Convex ℝ (T '' K)"
+  },
+  {
+    "id": "P298L047.exercise_10_8",
+    "kind": "exercise",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 47,
+      "line_end": 53
+    },
+    "original_identifier": "exercise 10 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+    "status": "verified",
+    "dependencies": [
+      "P255L005.definition_10_1_slice",
+      "P255L012.definition_10_1_iterated",
+      "P256L003.definition_10_3_cell",
+      "P298L047.exercise_10_8_linear",
+      "P298L047.exercise_10_8_map",
+      "P298L047.exercise_10_8_coords",
+      "P298L047.exercise_10_8_det"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+    "formal_statement": "theorem exercise_10_8 : (∫ x in T '' Icc (0 : P) 1, exp (x 0 - x 1)) = 5 * (exp 1 - 1) * (1 - exp (-2)) / 2"
+  },
+  {
+    "id": "P298L017.exercise_10_4_first",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 17,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 10 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Factor the shifted polar exponential locally by updating the first coordinate and then the second.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4_first",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarFirstUpdate",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+    "formal_statement": "def exercise_10_4_first := G (0 : Fin 2) (fun x : P => exp (x 0) * cos (x 1) - 1)"
+  },
+  {
+    "id": "P298L017.exercise_10_4_second",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 17,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 10 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Factor the shifted polar exponential locally by updating the first coordinate and then the second.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4_second",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarSecondUpdate",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+    "formal_statement": "def exercise_10_4_second := G (1 : Fin 2) (fun x : P => (1 + x 0) * tan (x 1))"
+  },
+  {
+    "id": "P298L017.exercise_10_4_map",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 17,
+      "line_end": 24
+    },
+    "original_identifier": "exercise 10 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Factor the shifted polar exponential locally by updating the first coordinate and then the second.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_4_map",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ShiftedPolarMap",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarFactors.lean",
+    "formal_statement": "def exercise_10_4_map (x : P) : P := ![exp (x 0) * cos (x 1) - 1, exp (x 0) * sin (x 1)]"
+  },
+  {
+    "id": "P298L047.exercise_10_8_linear",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 47,
+      "line_end": 53
+    },
+    "original_identifier": "exercise 10 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8_linear",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramLinearPart",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+    "formal_statement": "def exercise_10_8_linear : (P) →ₗ[ℝ] (P)"
+  },
+  {
+    "id": "P298L047.exercise_10_8_map",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 47,
+      "line_end": 53
+    },
+    "original_identifier": "exercise 10 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+    "status": "verified",
+    "dependencies": [
+      "P298L047.exercise_10_8_linear"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8_map",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramParametrization",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+    "formal_statement": "def exercise_10_8_map (x : P) : P := 1 + L x"
+  },
+  {
+    "id": "P298L047.exercise_10_8_coords",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 47,
+      "line_end": 53
+    },
+    "original_identifier": "exercise 10 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+    "status": "verified",
+    "dependencies": [
+      "P298L047.exercise_10_8_linear",
+      "P298L047.exercise_10_8_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8_coords",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramCoordinates",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+    "formal_statement": "theorem exercise_10_8_coords (x : P) : T x 0 = 1 + (2 * x 0 + x 1) ∧ T x 1 = 1 + (x 0 + 3 * x 1)"
+  },
+  {
+    "id": "P298L047.exercise_10_8_vertices",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 47,
+      "line_end": 53
+    },
+    "original_identifier": "exercise 10 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+    "status": "verified",
+    "dependencies": [
+      "P298L047.exercise_10_8_map",
+      "P298L047.exercise_10_8_coords"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8_vertices",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramVertices",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+    "formal_statement": "theorem exercise_10_8_vertices : T ![0,0] = ![1,1] ∧ T ![1,0] = ![3,2] ∧ T ![1,1] = ![4,5] ∧ T ![0,1] = ![2,4]"
+  },
+  {
+    "id": "P298L047.exercise_10_8_det",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 298,
+      "printed_page": "289",
+      "line_start": 47,
+      "line_end": 53
+    },
+    "original_identifier": "exercise 10 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine the indicated affine map and determinant and evaluate the integral of exp(x-y) by substitution.",
+    "status": "verified",
+    "dependencies": [
+      "P298L047.exercise_10_8_linear"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_8_det",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParallelogramJacobian",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Parallelogram.lean",
+    "formal_statement": "theorem exercise_10_8_det : (L).det = 5"
   }
 ]

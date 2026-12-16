@@ -82,3 +82,7 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VectorIntegral
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VectorStokes
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CompactOrder
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DyadicSum
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Normalized
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarFactors
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothCover
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Parallelogram

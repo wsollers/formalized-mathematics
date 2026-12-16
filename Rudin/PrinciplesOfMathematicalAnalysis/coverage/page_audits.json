@@ -10631,5 +10631,51 @@
       "P297L045",
       "P297L048"
     ]
+  },
+  "298": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "8f58eecbb93bca44ea196c8ecc0f84b74c88f4d79dd1e112ab1e3354823e5f3b",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P298L003.exercise_10_3",
+      "P298L013.exercise_10_3_b",
+      "P298L017.exercise_10_4",
+      "P298L025.exercise_10_4_jacobians",
+      "P298L027.exercise_10_4_reverse",
+      "P298L033.exercise_10_5",
+      "P298L038.exercise_10_6",
+      "P298L042.exercise_10_7",
+      "P298L045.exercise_10_7_b",
+      "P298L047.exercise_10_8",
+      "P298L017.exercise_10_4_first",
+      "P298L017.exercise_10_4_second",
+      "P298L017.exercise_10_4_map",
+      "P298L047.exercise_10_8_linear",
+      "P298L047.exercise_10_8_map",
+      "P298L047.exercise_10_8_coords",
+      "P298L047.exercise_10_8_vertices",
+      "P298L047.exercise_10_8_det"
+    ],
+    "excluded_ids": [
+      "P298L001",
+      "P298L003",
+      "P298L006",
+      "P298L008",
+      "P298L011",
+      "P298L013",
+      "P298L017",
+      "P298L019",
+      "P298L024",
+      "P298L027",
+      "P298L031",
+      "P298L033",
+      "P298L038",
+      "P298L042",
+      "P298L045",
+      "P298L047",
+      "P298L051",
+      "P298L053"
+    ]
   }
 }

@@ -203,3 +203,5 @@ Directions, RadialAverage, Contraction, Poincare and Filtration cover 10.39. Exa
 VectorFields, Divergence and Curl handle vector identities. VolumeElement and Green cover 10.44–10.45. AreaElement, SolidTorus, TubeVolume and TubeSurface cover 10.46–10.47.
 
 VectorIntegral and VectorStokes cover 10.48–51. CompactOrder and DyadicSum cover Exercises 1–2.
+
+Normalized, PolarFactors, SmoothCover and Parallelogram cover Chapter 10 Exercises 3–8.
