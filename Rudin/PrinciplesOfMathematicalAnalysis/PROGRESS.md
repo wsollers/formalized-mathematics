@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 10 through PDF 308.
-Verified through Chapter 10 Exercise 22 and the defining formula of Exercise 23 except for the C² regularity in 10.43(b′). Twenty disputed originals
+Verified through Chapter 10 Exercise 23. Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 308 (PDF 1–308) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,496 |
+| Verified source declarations | 2,509 |
 | Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 42 (20 disputed, 22 pending) |
-| Direct aliases checked | 3,291 |
-| Verified supporting declarations counted separately | 795 |
-| Chapter 10 verified source / supporting declarations | 479 / 216 |
+| Total inventoried unverified source entries | 38 (20 disputed, 18 pending) |
+| Direct aliases checked | 3,330 |
+| Verified supporting declarations counted separately | 821 |
+| Chapter 10 verified source / supporting declarations | 492 / 242 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -42,7 +42,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,496 verified entries include definitions, examples, identities, claims,
+2,509 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -550,10 +550,12 @@ Boundary cancellation is equality against every real-valued test on the survivin
 
 Exercise 21 links angular periods with Chapter 8 and separately obtains the homotopy result from local arctangent derivatives. The cone identity in 22(c) uses a total extension assigning zero flux coefficients at the origin, agreeing with the original form wherever defined. The second proof of radial invariance commutes pullback with exterior differentiation off the axis and discards the null frontier. ExactTransport now allows unequal source and target dimensions in its pullback helpers.
 
+Exercise 23 uses coordinate selections and alternating determinants. The recursive primitive uses a convergent improper integral. In dimension at least two the boundary of the simplex with vertices the negative all-ones vector and the coordinate vectors detects nonexactness by positive flux. For the open-ended generalization, radial rescaling with radial derivative terms preserves the angular form.
+
 ## Validation
 
 Both build cascades passed through Theorem 10.38 on PDF 287. All 17 checker regression tests passed.
-The shared compiler audit checked 3,291 declarations and 6,582 constants
+The shared compiler audit checked 3,330 declarations and 6,660 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -563,5 +565,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Exercise 23(a), PDF 304 / printed 295.
+The next source position is Chapter 10 Exercise 24.
 The PDF and OCR remain outside Git.

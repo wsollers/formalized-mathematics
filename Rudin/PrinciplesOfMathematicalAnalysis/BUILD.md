@@ -213,3 +213,5 @@ CubeSimplex, CubeJacobian and SimplexMoment cover Exercises 12–13. Source inve
 GradedSwap, BoundarySquared, SquareFaces, CubeFaces and FormsParts cover Exercises 14–20.
 
 AngularIndex, AngularHomotopy, AngularCharts and AngularLift cover 21. SolidAngle, AnglePotential and RadialPullback cover 22. RadialForms introduces 23.
+
+RadialDerivative, RadialPrimitive, RecursivePrimitive, RadialCycle, RadialObstruction and RadialScale develop Exercise 23.

@@ -172967,6 +172967,126 @@
       "formal_statement": "def exercise_10_23_square (I : Fin (k+1) \u2192 Fin n) (x : R n) := \u2211 j, (x (I j))^2"
     },
     {
+      "id": "P304L036.exercise_10_23_full",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 304,
+        "printed_page": "295",
+        "line_start": 36,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 10 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the partial radii and radial forms and identify the first special cases and nested domains.",
+      "status": "verified",
+      "dependencies": [
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_full",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FullRadialDomain",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialObstruction.lean",
+      "formal_statement": "theorem exercise_10_23_full (k : \u2115) : E (id : Fin (k+1) \u2192 _) = ({0}\u1d9c : Set (R (k+1)))"
+    },
+    {
+      "id": "P304L036.exercise_10_23_nested",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 304,
+        "printed_page": "295",
+        "line_start": 36,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 10 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the partial radii and radial forms and identify the first special cases and nested domains.",
+      "status": "verified",
+      "dependencies": [
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "support.ch10.helper_snoc_square"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_nested",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NestedRadialDomains",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "formal_statement": "theorem exercise_10_23_nested (I : Fin (k+1) \u2192 Fin n) (i : Fin n) : E I \u2286 E (J I i)"
+    },
+    {
+      "id": "P304L036.exercise_10_23_plane",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 304,
+        "printed_page": "295",
+        "line_start": 36,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 10 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the partial radii and radial forms and identify the first special cases and nested domains.",
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P286L003.example_10_36",
+        "P304L030.exercise_10_23",
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "support.ch10.helper_minor",
+        "support.ch10.helper_value",
+        "support.ch10.helper_value_eq",
+        "support.ch10.helper_radial_weight",
+        "support.ch10.helper_contraction_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_plane",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialPlaneForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialScale.lean",
+      "formal_statement": "theorem exercise_10_23_plane : definition_10_13 (E (id : Fin 2 \u2192 _)) (\u03c9 id) example_10_36"
+    },
+    {
+      "id": "P304L036.exercise_10_23_space",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 304,
+        "printed_page": "295",
+        "line_start": 36,
+        "line_end": 39
+      },
+      "original_identifier": "exercise 10 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the partial radii and radial forms and identify the first special cases and nested domains.",
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P286L035.example_10_37",
+        "P304L030.exercise_10_23",
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "support.ch10.helper_radius",
+        "support.ch10.helper_flux",
+        "support.ch10.helper_cycle_sum",
+        "support.ch10.helper_minor",
+        "support.ch10.helper_value",
+        "support.ch10.helper_value_eq",
+        "support.ch10.helper_radial_weight",
+        "support.ch10.helper_contraction_value"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_space",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialSpaceForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialScale.lean",
+      "formal_statement": "theorem exercise_10_23_space : definition_10_13 (E (id : Fin 3 \u2192 _)) (\u03c9 id) example_10_37"
+    },
+    {
       "id": "P304L040.exercise_10_23_a",
       "kind": "claim",
       "chapter": 10,
@@ -172981,11 +173101,24 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Each radial form is closed on its domain.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P284L023.definition_10_34_closed",
+        "P304L030.exercise_10_23",
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "support.ch10.helper_value",
+        "support.ch10.helper_value_eq",
+        "support.ch10.helper_contraction_regular",
+        "support.ch10.helper_radial_domain_open",
+        "support.ch10.helper_weight_smooth",
+        "support.ch10.helper_weight_partial",
+        "support.ch10.helper_contraction_homogeneous"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_a",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialAngularClosed",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialDerivative.lean",
+      "formal_statement": "theorem exercise_10_23_a (I : Fin (k+1) \u2192 Fin n) : definition_10_34_closed (E I) (\u03c9 I)"
     },
     {
       "id": "P304L041.exercise_10_23_b",
@@ -173002,11 +173135,166 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "On the preceding domain prove the displayed recursive primitive using the auxiliary scalar integral and its derivative identities.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P269L037.definition_10_18",
+        "P284L020.definition_10_34",
+        "P304L030.exercise_10_23",
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "P304L041.exercise_10_23_factor",
+        "P304L041.exercise_10_23_euler",
+        "P304L041.exercise_10_23_last",
+        "support.ch10.helper_value_eq",
+        "support.ch10.helper_radial_contraction",
+        "support.ch10.helper_radial_weight",
+        "support.ch10.helper_contraction_value",
+        "support.ch10.helper_contraction_regular",
+        "support.ch10.helper_contraction_d",
+        "support.ch10.helper_radial_domain_open",
+        "support.ch10.helper_weight_smooth",
+        "support.ch10.helper_weight_partial",
+        "support.ch10.helper_factor_regular",
+        "support.ch10.helper_snoc_minor",
+        "support.ch10.helper_weight_absent",
+        "support.ch10.helper_factor_absent"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_b",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialAngularPrimitive",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RecursivePrimitive.lean",
+      "formal_statement": "theorem exercise_10_23_b (I : Fin (k+1) \u2192 Fin n) (i : Fin n) (a : i \u2209 Set.range I) : definition_10_34 (E I) (\u03c9 (J I i)) \u2227 definition_10_13 (E I) (\u03c9 (J I i)) (d (fun K x => B I i x * \u03c9 I K x))"
+    },
+    {
+      "id": "P304L041.exercise_10_23_euler",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 304,
+        "printed_page": "295",
+        "line_start": 41,
+        "line_end": 56
+      },
+      "original_identifier": "exercise 10 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the partial radii and radial forms and identify the first special cases and nested domains.",
+      "status": "verified",
+      "dependencies": [
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "P304L036.exercise_10_23_nested",
+        "P304L041.exercise_10_23_factor",
+        "support.ch10.helper_latitude_deriv"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_euler",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialFactorEulerIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "formal_statement": "theorem exercise_10_23_euler (h : x \u2208 E I) (i : Fin n) : fderiv \u211d (B I i) x x = 0"
+    },
+    {
+      "id": "P304L041.exercise_10_23_factor",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 304,
+        "printed_page": "295",
+        "line_start": 41,
+        "line_end": 56
+      },
+      "original_identifier": "exercise 10 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the partial radii and radial forms and identify the first special cases and nested domains.",
+      "status": "verified",
+      "dependencies": [
+        "P304L041.exercise_10_23_g",
+        "support.ch10.helper_latitude"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_factor",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialPrimitiveFactor",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "formal_statement": "def exercise_10_23_factor (I : Fin (k+1) \u2192 Fin n) (i : Fin n) (x : R n)"
+    },
+    {
+      "id": "P304L041.exercise_10_23_g",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 304,
+        "printed_page": "295",
+        "line_start": 41,
+        "line_end": 56
+      },
+      "original_identifier": "exercise 10 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the partial radii and radial forms and identify the first special cases and nested domains.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_g",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AngularAuxiliaryIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "formal_statement": "def exercise_10_23_g (k : \u2115) (t : \u211d)"
+    },
+    {
+      "id": "P304L041.exercise_10_23_g_deriv",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 304,
+        "printed_page": "295",
+        "line_start": 41,
+        "line_end": 56
+      },
+      "original_identifier": "exercise 10 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the partial radii and radial forms and identify the first special cases and nested domains.",
+      "status": "verified",
+      "dependencies": [
+        "P304L041.exercise_10_23_g"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_g_deriv",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AngularIntegralDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "formal_statement": "theorem exercise_10_23_g_deriv {t : \u211d} (h : t \u2208 Ioo (-1:\u211d) 1) : HasDerivAt (G k) ((1-t^2)^(((k:\u211d)-1)/2)) t"
+    },
+    {
+      "id": "P304L041.exercise_10_23_last",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 304,
+        "printed_page": "295",
+        "line_start": 41,
+        "line_end": 56
+      },
+      "original_identifier": "exercise 10 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Define the partial radii and radial forms and identify the first special cases and nested domains.",
+      "status": "verified",
+      "dependencies": [
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "P304L036.exercise_10_23_nested",
+        "P304L041.exercise_10_23_factor",
+        "support.ch10.helper_radial_weight",
+        "support.ch10.helper_snoc_square",
+        "support.ch10.helper_latitude",
+        "support.ch10.helper_latitude_deriv",
+        "support.ch10.helper_power_ratio"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_last",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialFactorLastPartial",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "formal_statement": "theorem exercise_10_23_last (h : x \u2208 E I) (a : i \u2209 Set.range I) : fderiv \u211d (B I i) x (vec i) * w I x = (-1:\u211d)^(k+2) * w (J I i) x"
     },
     {
       "id": "P305L009.exercise_10_23_c",
@@ -173023,11 +173311,30 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Determine exactness of the final radial form on punctured space.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "P263L026.definition_10_11_integral",
+        "P275L032.definition_10_26_simplex",
+        "P279L003.definition_10_30_chain",
+        "P279L003.definition_10_30_integral",
+        "P279L014.definition_10_30_boundary",
+        "P279L019.definition_10_30_restrict",
+        "P279L025.definition_10_30_total",
+        "P284L020.definition_10_34",
+        "P285L027.remarks_10_35_cycle",
+        "P300L049.exercise_10_16_chain",
+        "P304L030.exercise_10_23",
+        "P304L030.exercise_10_23_domain",
+        "support.ch10.helper_radial_domain_open",
+        "support.ch10.helper_origin_frame",
+        "support.ch10.helper_frame_avoids",
+        "support.ch10.helper_frame_positive"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_c",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialAngularNonexact",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialObstruction.lean",
+      "formal_statement": "theorem exercise_10_23_c (k : \u2115) : \u00acdefinition_10_34 (E (id : Fin (k+2) \u2192 _)) (\u03c9 id)"
     },
     {
       "id": "P305L010.exercise_10_23_d",
@@ -173044,11 +173351,19 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Extend further angular and solid angle assertions to arbitrary dimension. This part is open ended.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P304L030.exercise_10_23",
+        "P304L030.exercise_10_23_square",
+        "support.ch10.helper_value",
+        "support.ch10.helper_radial_weight",
+        "support.ch10.helper_contraction_value",
+        "support.ch10.helper_minor_radial"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_23_d",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialAngularExtensions",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialScale.lean",
+      "formal_statement": "theorem exercise_10_23_d (I : Fin (k+1) \u2192 Fin n) (x : R n) (Y : Fin k \u2192 R n) {r : \u211d} (h : 0 < r) (b : Fin k \u2192 \u211d) : V (\u03c9 I) (r \u2022 x) (fun j => r \u2022 Y j + b j \u2022 x) = V (\u03c9 I) x Y"
     },
     {
       "id": "P305L013.exercise_10_24",
@@ -231051,7 +231366,16 @@
         "P304L040.exercise_10_23_a",
         "P304L041.exercise_10_23_b",
         "P304L030.exercise_10_23_square",
-        "P304L030.exercise_10_23_domain"
+        "P304L030.exercise_10_23_domain",
+        "P304L041.exercise_10_23_g",
+        "P304L041.exercise_10_23_g_deriv",
+        "P304L036.exercise_10_23_nested",
+        "P304L041.exercise_10_23_factor",
+        "P304L041.exercise_10_23_euler",
+        "P304L041.exercise_10_23_last",
+        "P304L036.exercise_10_23_full",
+        "P304L036.exercise_10_23_plane",
+        "P304L036.exercise_10_23_space"
       ],
       "excluded_ids": [
         "P304L001",
@@ -241507,6 +241831,395 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialForms.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DifferentiateRadialContraction",
       "purpose": "Differentiate Radial Contraction. Formal statement: theorem helper_contraction_diff {f : (R n) \u2192 \u211d} (h : DifferentiableAt \u211d f x) (I : Fin (k+1) \u2192 Fin n) (W : Fin k \u2192 R n) (y : R n) : (\u2211 J, fderiv \u211d (C I f J) x y * M J W) = fderiv \u211d f x y * M I (Fin.cons x W) + f x * M I (Fin.cons y W)"
+    },
+    {
+      "id": "support.ch10.helper_cofactor_row",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_minor",
+        "support.ch10.helper_minor_first"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_cofactor_row",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialDerivative.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialCofactorExpansion",
+      "purpose": "Radial Cofactor Expansion. Formal statement: theorem helper_cofactor_row (i : Fin n) (I : Fin (k+1) \u2192 Fin n) (x : R n) (W : Fin (k+1) \u2192 R n) : (\u2211 j, (-1:\u211d)^j.val * W j i * M I (Fin.cons x (W \u2218 j.succAbove))) = x i * M I W - M (Fin.cons i I) (Fin.cons x W)"
+    },
+    {
+      "id": "support.ch10.helper_contraction_d",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P269L037.definition_10_18",
+        "support.ch10.helper_minor",
+        "support.ch10.helper_value",
+        "support.ch10.helper_minor_replace",
+        "support.ch10.helper_value_d",
+        "support.ch10.helper_radial_contraction",
+        "support.ch10.helper_contraction_diff",
+        "support.ch10.helper_cofactor_row"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_contraction_d",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialDerivative.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExteriorDerivativeRadialContraction",
+      "purpose": "Exterior Derivative Radial Contraction. Formal statement: theorem helper_contraction_d {f : (R n) \u2192 \u211d} (h : DifferentiableAt \u211d f x) (I : Fin (k+1) \u2192 Fin n) (W : Fin (k+1) \u2192 R n) : V (d (C I f)) x W = (fderiv \u211d f x x + ((k:\u211d)+1)*f x) * M I W - \u2211 i, fderiv \u211d f x (vec i) * M (Fin.cons i I) (Fin.cons x W)"
+    },
+    {
+      "id": "support.ch10.helper_radial_domain_open",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radial_domain_open",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialDerivative.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OpenRadialDomain",
+      "purpose": "Open Radial Domain. Formal statement: theorem helper_radial_domain_open (I : Fin (k+1) \u2192 Fin n) : IsOpen (E I)"
+    },
+    {
+      "id": "support.ch10.helper_weight_smooth",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "support.ch10.helper_radial_weight"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weight_smooth",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialDerivative.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialWeightSmooth",
+      "purpose": "Radial Weight Smooth. Formal statement: theorem helper_weight_smooth (I : Fin (k+1) \u2192 Fin n) : ContDiffOn \u211d 1 (w I) (E I)"
+    },
+    {
+      "id": "support.ch10.helper_weight_partial",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "support.ch10.helper_radial_weight",
+        "support.ch10.helper_radial_domain_open",
+        "support.ch10.helper_weight_smooth"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weight_partial",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialDerivative.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialWeightDirectionalDerivative",
+      "purpose": "Radial Weight Directional Derivative. Formal statement: theorem helper_weight_partial (h : x \u2208 E I) (y : R n) : fderiv \u211d (w I) x y = -((k:\u211d)+1) * w I x / P I x * (\u2211 j, x (I j) * y (I j))"
+    },
+    {
+      "id": "support.ch10.helper_contraction_homogeneous",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P269L037.definition_10_18",
+        "support.ch10.helper_minor",
+        "support.ch10.helper_value",
+        "support.ch10.helper_radial_contraction",
+        "support.ch10.helper_contraction_d"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_contraction_homogeneous",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialDerivative.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.HomogeneousRadialClosed",
+      "purpose": "Homogeneous Radial Closed. Formal statement: theorem helper_contraction_homogeneous {f : (R n) \u2192 \u211d} (c : DifferentiableAt \u211d f x) (I : Fin (k+1) \u2192 Fin n) (W : Fin (k+1) \u2192 R n) (a : fderiv \u211d f x x = -((k:\u211d)+1) * f x) (b : \u2200 i, i \u2209 Set.range I \u2192 fderiv \u211d f x (vec i) = 0) : V (d (C I f)) x W = 0"
+    },
+    {
+      "id": "support.ch10.helper_g_smooth",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L041.exercise_10_23_g",
+        "P304L041.exercise_10_23_g_deriv"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_g_smooth",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AngularIntegralRegularity",
+      "purpose": "Angular Integral Regularity. Formal statement: theorem helper_g_smooth (k : \u2115) : ContDiffOn \u211d 1 (G k) (Ioo (-1:\u211d) 1)"
+    },
+    {
+      "id": "support.ch10.helper_snoc_square",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L030.exercise_10_23_square"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_snoc_square",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExtendPartialRadius",
+      "purpose": "Extend Partial Radius. Formal statement: theorem helper_snoc_square (I : Fin (k+1) \u2192 Fin n) (i : Fin n) (x : R n) : P (J I i) x = P I x + (x i)^2"
+    },
+    {
+      "id": "support.ch10.helper_latitude",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L030.exercise_10_23_square"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_latitude",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LatitudeRatio",
+      "purpose": "Latitude Ratio. Formal statement: def helper_latitude (I : Fin (k+1) \u2192 Fin n) (i : Fin n) (x : R n)"
+    },
+    {
+      "id": "support.ch10.helper_latitude_range",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "P304L036.exercise_10_23_nested",
+        "support.ch10.helper_snoc_square",
+        "support.ch10.helper_latitude"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_latitude_range",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LatitudeStrictRange",
+      "purpose": "Latitude Strict Range. Formal statement: theorem helper_latitude_range (h : x \u2208 E I) (i : Fin n) : L I i x \u2208 Ioo (-1:\u211d) 1"
+    },
+    {
+      "id": "support.ch10.helper_factor_regular",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "P304L036.exercise_10_23_nested",
+        "P304L041.exercise_10_23_factor",
+        "support.ch10.helper_g_smooth",
+        "support.ch10.helper_latitude",
+        "support.ch10.helper_latitude_range"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_factor_regular",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialFactorRegularity",
+      "purpose": "Radial Factor Regularity. Formal statement: theorem helper_factor_regular (I : Fin (k+1) \u2192 Fin n) (i : Fin n) : ContDiffOn \u211d 1 (B I i) (E I)"
+    },
+    {
+      "id": "support.ch10.helper_latitude_deriv",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L030.exercise_10_23_square",
+        "P304L030.exercise_10_23_domain",
+        "P304L041.exercise_10_23_g_deriv",
+        "P304L036.exercise_10_23_nested",
+        "P304L041.exercise_10_23_factor",
+        "support.ch10.helper_radial_domain_open",
+        "support.ch10.helper_latitude",
+        "support.ch10.helper_latitude_range",
+        "support.ch10.helper_factor_regular"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_latitude_deriv",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialFactorDerivative",
+      "purpose": "Radial Factor Derivative. Formal statement: theorem helper_latitude_deriv (h : x \u2208 E I) (i : Fin n) (y : R n) : fderiv \u211d (B I i) x y = (-1:\u211d)^(k+2) * (1-(L I i x)^2)^(((k:\u211d)-1)/2) * ((y i * \u221a(P (J I i) x) - x i * ((\u2211 l, x ((J I i : Fin (k+2) \u2192 Fin n) l) * y ((J I i : Fin (k+2) \u2192 Fin n) l)) / \u221a(P (J I i) x))) / P (J I i) x)"
+    },
+    {
+      "id": "support.ch10.helper_power_ratio",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_power_ratio",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPrimitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LatitudePowerRatio",
+      "purpose": "Latitude Power Ratio. Formal statement: theorem helper_power_ratio {a b : \u211d} (p : 0 < a) (u : 0 < b) (k : \u2115) : (a/b)^(((k:\u211d)-1)/2) = (\u221aa/\u221ab)^k / (\u221aa/\u221ab)"
+    },
+    {
+      "id": "support.ch10.helper_snoc_minor",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_minor"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_snoc_minor",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RecursivePrimitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RotateLastMinor",
+      "purpose": "Rotate Last Minor. Formal statement: theorem helper_snoc_minor (I : Fin (k+1) \u2192 Fin n) (i : Fin n) (Y : Fin (k+2) \u2192 R n) : M (J I i) Y = (-1:\u211d)^(k+1) * M (Fin.cons i I) Y"
+    },
+    {
+      "id": "support.ch10.helper_weight_absent",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L030.exercise_10_23_domain",
+        "support.ch10.helper_radial_weight",
+        "support.ch10.helper_weight_partial"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weight_absent",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RecursivePrimitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AbsentWeightPartial",
+      "purpose": "Absent Weight Partial. Formal statement: theorem helper_weight_absent (h : x \u2208 E I) (a : i \u2209 Set.range I) : fderiv \u211d (w I) x (vec i) = 0"
+    },
+    {
+      "id": "support.ch10.helper_factor_absent",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P304L030.exercise_10_23_domain",
+        "P304L041.exercise_10_23_factor",
+        "support.ch10.helper_latitude_deriv"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_factor_absent",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RecursivePrimitive.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AbsentFactorPartial",
+      "purpose": "Absent Factor Partial. Formal statement: theorem helper_factor_absent (h : x \u2208 E I) (i : Fin n) {j : Fin n} (a : j \u2209 Set.range I) (b : i \u2260 j) : fderiv \u211d (B I i) x (vec j) = 0"
+    },
+    {
+      "id": "support.ch10.helper_first_det",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_minor",
+        "support.ch10.helper_minor_column"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_first_det",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialCycle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FirstColumnDeterminant",
+      "purpose": "First Column Determinant. Formal statement: def helper_first_det (W : Fin k \u2192 R (k+1)) : (R (k+1)) \u2192\u2097[\u211d] \u211d where toFun z := M id (Fin.cons z W) map_add' a b"
+    },
+    {
+      "id": "support.ch10.helper_first_repeat",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_first_det"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_first_repeat",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialCycle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RepeatedRadialColumn",
+      "purpose": "Repeated Radial Column. Formal statement: theorem helper_first_repeat (W : Fin k \u2192 R (k+1)) (j : Fin k) : helper_first_det W (W j) = 0"
+    },
+    {
+      "id": "support.ch10.helper_face_det",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P277L003.theorem_10_27_minor",
+        "P277L014.theorem_10_27_reorder",
+        "support.ch10.helper_augmented_det",
+        "support.ch10.helper_minor",
+        "support.ch10.helper_first_det"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_face_det",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialCycle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineRadialDeterminant",
+      "purpose": "Affine Radial Determinant. Formal statement: theorem helper_face_det (p : Fin (k+1) \u2192 R (k+1)) : helper_first_det (fun j : Fin k => p j.succ - p 0) (p 0) = M id p"
+    },
+    {
+      "id": "support.ch10.helper_affine_radial",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P275L032.definition_10_26_simplex",
+        "P275L044.definition_10_26_linear",
+        "support.ch10.helper_minor",
+        "support.ch10.helper_first_det",
+        "support.ch10.helper_first_repeat",
+        "support.ch10.helper_face_det"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_affine_radial",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialCycle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialDensityOnFace",
+      "purpose": "Radial Density On Face. Formal statement: theorem helper_affine_radial (p : Fin (k+1) \u2192 R (k+1)) (u : R k) : M id (Fin.cons (S p u) (fun i : Fin k => fderiv \u211d (S p) u (vec i))) = M id p"
+    },
+    {
+      "id": "support.ch10.helper_origin_frame",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_origin_frame",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialCycle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EnclosingSimplex",
+      "purpose": "Enclosing Simplex. Formal statement: def helper_origin_frame (k : \u2115) : Fin (k+2) \u2192 R (k+1)"
+    },
+    {
+      "id": "support.ch10.helper_standard_frame",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_minor"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_standard_frame",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialCycle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateFrameDeterminant",
+      "purpose": "Coordinate Frame Determinant. Formal statement: theorem helper_standard_frame (k : \u2115) : M id (fun i : Fin (k+1) => (vec i : R (k+1))) = 1"
+    },
+    {
+      "id": "support.ch10.helper_frame_face",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_minor",
+        "support.ch10.helper_minor_replace",
+        "support.ch10.helper_first_det",
+        "support.ch10.helper_first_repeat",
+        "support.ch10.helper_origin_frame",
+        "support.ch10.helper_standard_frame"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_frame_face",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialCycle.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EnclosingSimplexFaceSigns",
+      "purpose": "Enclosing Simplex Face Signs. Formal statement: theorem helper_frame_face (j : Fin (k+2)) : (-1:\u211d)^j.val * M id (Y k \u2218 j.succAbove) = 1"
+    },
+    {
+      "id": "support.ch10.helper_frame_avoids",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P275L032.definition_10_26_simplex",
+        "P304L030.exercise_10_23_domain",
+        "P304L036.exercise_10_23_full",
+        "support.ch10.helper_minor_column",
+        "support.ch10.helper_affine_radial",
+        "support.ch10.helper_origin_frame",
+        "support.ch10.helper_frame_face"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_frame_avoids",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialObstruction.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EnclosingFaceAvoidsOrigin",
+      "purpose": "Enclosing Face Avoids Origin. Formal statement: theorem helper_frame_avoids (j : Fin (k+2)) (u : R k) : S (Y k \u2218 j.succAbove) u \u2208 E (id : Fin (k+1) \u2192 _)"
+    },
+    {
+      "id": "support.ch10.helper_frame_positive",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "P256L019.example_10_4_closed",
+        "P256L019.example_10_4_compact",
+        "P263L026.definition_10_11_integral",
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P275L032.definition_10_26_simplex",
+        "P300L038.exercise_10_13_volume",
+        "P304L030.exercise_10_23",
+        "support.ch10.helper_value",
+        "support.ch10.helper_radial_contraction",
+        "support.ch10.helper_radial_weight",
+        "support.ch10.helper_contraction_value",
+        "support.ch10.helper_radial_domain_open",
+        "support.ch10.helper_weight_smooth",
+        "support.ch10.helper_affine_radial",
+        "support.ch10.helper_origin_frame",
+        "support.ch10.helper_frame_face",
+        "support.ch10.helper_frame_avoids"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_frame_positive",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialObstruction.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveRadialFaceFlux",
+      "purpose": "Positive Radial Face Flux. Formal statement: theorem helper_frame_positive (j : Fin (k+2)) : 0 < (-1:\u211d)^j.val * F (\u03c9 id) (Q k) (S (Y k \u2218 j.succAbove))"
+    },
+    {
+      "id": "support.ch10.helper_minor_radial",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_minor"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_minor_radial",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialScale.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialShearDeterminant",
+      "purpose": "Radial Shear Determinant. Formal statement: theorem helper_minor_radial (I : Fin (k+1) \u2192 Fin n) (x : R n) (Y : Fin k \u2192 R n) (r : \u211d) (b : Fin k \u2192 \u211d) : M I (Fin.cons (r \u2022 x) (fun j => r \u2022 Y j + b j \u2022 x)) = M I (Fin.cons x Y) * r^(k+1)"
     }
   ],
   "source_issues": [

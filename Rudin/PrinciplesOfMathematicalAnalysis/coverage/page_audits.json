@@ -10915,7 +10915,16 @@
       "P304L040.exercise_10_23_a",
       "P304L041.exercise_10_23_b",
       "P304L030.exercise_10_23_square",
-      "P304L030.exercise_10_23_domain"
+      "P304L030.exercise_10_23_domain",
+      "P304L041.exercise_10_23_g",
+      "P304L041.exercise_10_23_g_deriv",
+      "P304L036.exercise_10_23_nested",
+      "P304L041.exercise_10_23_factor",
+      "P304L041.exercise_10_23_euler",
+      "P304L041.exercise_10_23_last",
+      "P304L036.exercise_10_23_full",
+      "P304L036.exercise_10_23_plane",
+      "P304L036.exercise_10_23_space"
     ],
     "excluded_ids": [
       "P304L001",
