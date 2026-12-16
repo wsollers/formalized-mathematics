@@ -9495,5 +9495,46 @@
       "P265L040",
       "P265L042"
     ]
+  },
+  "266": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "78a22435338a28550e4880f9cc4d2d26882f656f2c6fe409f52b8946642aa4f8",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P266L003.definition_10_14",
+      "P266L011.definition_10_14_count",
+      "P266L014.definition_10_14_sort",
+      "P266L020.definition_10_14_sign",
+      "P266L020.definition_10_14_positive",
+      "P266L020.definition_10_14_epsilon",
+      "P266L014.definition_10_14_order",
+      "P266L028.definition_10_14_examples",
+      "P266L034.definition_10_14_standard",
+      "P266L034.definition_10_14_increasing",
+      "P266L040.definition_10_14_continuous",
+      "P266L034.definition_10_14_equal",
+      "P266L040.definition_10_14_multiplicity",
+      "P266L044.definition_10_14_example"
+    ],
+    "excluded_ids": [
+      "P266L001",
+      "P266L003",
+      "P266L007",
+      "P266L009",
+      "P266L011",
+      "P266L014",
+      "P266L020",
+      "P266L022",
+      "P266L025",
+      "P266L027",
+      "P266L030",
+      "P266L034",
+      "P266L037",
+      "P266L039",
+      "P266L043",
+      "P266L046",
+      "P266L050"
+    ]
   }
 }

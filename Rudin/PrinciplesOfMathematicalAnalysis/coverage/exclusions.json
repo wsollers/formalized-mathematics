@@ -30652,5 +30652,147 @@
     "source_review": "image-reviewed",
     "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
     "covered_by": []
+  },
+  "P266L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P266L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L003.definition_10_14"
+    ]
+  },
+  "P266L007": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L003.definition_10_14"
+    ]
+  },
+  "P266L009": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L003.definition_10_14"
+    ]
+  },
+  "P266L011": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L011.definition_10_14_count"
+    ]
+  },
+  "P266L014": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L014.definition_10_14_sort",
+      "P266L014.definition_10_14_order"
+    ]
+  },
+  "P266L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L020.definition_10_14_sign",
+      "P266L020.definition_10_14_positive",
+      "P266L020.definition_10_14_epsilon",
+      "P266L014.definition_10_14_order"
+    ]
+  },
+  "P266L022": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L020.definition_10_14_sign",
+      "P266L020.definition_10_14_positive",
+      "P266L020.definition_10_14_epsilon",
+      "P266L014.definition_10_14_order"
+    ]
+  },
+  "P266L025": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L020.definition_10_14_sign",
+      "P266L020.definition_10_14_positive",
+      "P266L020.definition_10_14_epsilon",
+      "P266L014.definition_10_14_order"
+    ]
+  },
+  "P266L027": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L020.definition_10_14_sign",
+      "P266L020.definition_10_14_positive",
+      "P266L020.definition_10_14_epsilon",
+      "P266L014.definition_10_14_order",
+      "P266L028.definition_10_14_examples"
+    ]
+  },
+  "P266L030": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L028.definition_10_14_examples"
+    ]
+  },
+  "P266L034": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L034.definition_10_14_standard",
+      "P266L034.definition_10_14_increasing",
+      "P266L034.definition_10_14_equal"
+    ]
+  },
+  "P266L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L034.definition_10_14_standard",
+      "P266L034.definition_10_14_increasing",
+      "P266L034.definition_10_14_equal"
+    ]
+  },
+  "P266L039": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L034.definition_10_14_standard",
+      "P266L034.definition_10_14_increasing",
+      "P266L040.definition_10_14_continuous",
+      "P266L034.definition_10_14_equal",
+      "P266L040.definition_10_14_multiplicity"
+    ]
+  },
+  "P266L043": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L034.definition_10_14_standard",
+      "P266L034.definition_10_14_increasing",
+      "P266L040.definition_10_14_continuous",
+      "P266L034.definition_10_14_equal",
+      "P266L040.definition_10_14_multiplicity",
+      "P266L044.definition_10_14_example"
+    ]
+  },
+  "P266L046": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P266L044.definition_10_14_example"
+    ]
+  },
+  "P266L050": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
   }
 }

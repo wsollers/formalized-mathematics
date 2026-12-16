@@ -1947,7 +1947,7 @@
       "printed_page": "257",
       "source_text_sha256": "78a22435338a28550e4880f9cc4d2d26882f656f2c6fe409f52b8946642aa4f8",
       "line_count": 51,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 267,
@@ -163580,84 +163580,30 @@
       "formal_statement": "theorem definition_10_13_dimension (h : n < k) (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d) : definition_10_13 E A 0"
     },
     {
-      "id": "P266L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 266,
-        "printed_page": "257",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P266L003",
-      "kind": "source-candidate",
+      "id": "P266L003.definition_10_14",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 266,
         "printed_page": "257",
         "line_start": 3,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P266L007",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 266,
-        "printed_page": "257",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P266L009",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 266,
-        "printed_page": "257",
-        "line_start": 9,
         "line_end": 9
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Increasing indices label basic forms with the indicated wedge order.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IncreasingIndex",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "def definition_10_14 (k n : \u2115) := {I : Fin k \u2192 Fin n // StrictMono I}"
     },
     {
-      "id": "P266L011",
-      "kind": "source-candidate",
+      "id": "P266L011.definition_10_14_count",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -163666,17 +163612,49 @@
         "line_start": 11,
         "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 count",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The number of increasing tuples is the binomial coefficient n choose k.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_count",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasicFormCount",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_count (k n : \u2115) : Fintype.card {I : Fin k \u2192 Fin n // StrictMono I} = n.choose k"
     },
     {
-      "id": "P266L014",
-      "kind": "source-candidate",
+      "id": "P266L014.definition_10_14_order",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 266,
+        "printed_page": "257",
+        "line_start": 14,
+        "line_end": 27
+      },
+      "original_identifier": "definition 10 14 order",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Rewrite the signed minor in increasing order with the signature factor, including zero for repetitions.",
+      "status": "verified",
+      "dependencies": [
+        "P241L041.definition_9_33_zero",
+        "P263L032.definition_10_11_jacobian",
+        "P265L020.definition_10_13_permute",
+        "P265L030.definition_10_13_repeated",
+        "P266L020.definition_10_14_sign",
+        "P266L020.definition_10_14_epsilon"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_order",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OrderedJacobian",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_order (I : Fin k \u2192 Fin n) {u : R k} (p : DifferentiableAt \u211d \u03a6 u) : J I \u03a6 u = (definition_10_14_sign I : \u211d) * J (I \u2218 Tuple.sort I) \u03a6 u"
+    },
+    {
+      "id": "P266L014.definition_10_14_sort",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -163685,222 +163663,268 @@
         "line_start": 14,
         "line_end": 18
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 sort",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Sorting a tuple of distinct indices makes it strictly increasing.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_sort",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SortFormIndices",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_sort (I : Fin k \u2192 Fin n) (h : Injective I) : StrictMono (I \u2218 Tuple.sort I)"
     },
     {
-      "id": "P266L020",
-      "kind": "source-candidate",
+      "id": "P266L020.definition_10_14_epsilon",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 266,
         "printed_page": "257",
         "line_start": 20,
-        "line_end": 20
+        "line_end": 27
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 epsilon",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The sign of the rearrangement agrees with the signature.",
+      "status": "verified",
+      "dependencies": [
+        "P241L003.definition_9_33",
+        "P266L014.definition_10_14_sort",
+        "P266L020.definition_10_14_sign",
+        "P266L020.definition_10_14_positive",
+        "support.ch09.helper_sign_perm"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_epsilon",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SortingSign",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_epsilon (I : Fin k \u2192 Fin n) (h : Injective I) : definition_10_14_sign I = (Equiv.Perm.sign (Tuple.sort I).symm : \u2124)"
     },
     {
-      "id": "P266L022",
-      "kind": "source-candidate",
+      "id": "P266L020.definition_10_14_positive",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 266,
         "printed_page": "257",
-        "line_start": 22,
-        "line_end": 23
+        "line_start": 20,
+        "line_end": 27
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 positive",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The signature of an increasing tuple is positive one.",
+      "status": "verified",
+      "dependencies": [
+        "P241L003.definition_9_33",
+        "P266L020.definition_10_14_sign"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_positive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IncreasingSignature",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_positive (I : Fin k \u2192 Fin n) (h : StrictMono I) : definition_10_14_sign I = 1"
     },
     {
-      "id": "P266L025",
-      "kind": "source-candidate",
+      "id": "P266L020.definition_10_14_sign",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 266,
         "printed_page": "257",
-        "line_start": 25,
-        "line_end": 25
+        "line_start": 20,
+        "line_end": 27
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 sign",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Use the integer tuple signature of 9.33.",
+      "status": "verified",
+      "dependencies": [
+        "P241L003.definition_9_33"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_sign",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IndexSignature",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "def definition_10_14_sign (I : Fin k \u2192 Fin n) : \u2124"
     },
     {
-      "id": "P266L027",
-      "kind": "source-candidate",
+      "id": "P266L028.definition_10_14_examples",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 266,
         "printed_page": "257",
-        "line_start": 27,
-        "line_end": 28
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P266L030",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 266,
-        "printed_page": "257",
-        "line_start": 30,
+        "line_start": 28,
         "line_end": 32
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 examples",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The four-index example changes sign and the three-index example preserves it.",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P265L020.definition_10_13_permute"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_examples",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasicFormSigns",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_examples {u : R 4} {v : R 3} {P : (R 4) \u2192 R 5} {Q : (R 3) \u2192 R 4} (p : DifferentiableAt \u211d P u) (q : DifferentiableAt \u211d Q v) : J ![0,4,2,1] P u = -J ![0,1,2,4] P u \u2227 J ![3,1,2] Q v = J ![1,2,3] Q v"
     },
     {
-      "id": "P266L034",
-      "kind": "source-candidate",
+      "id": "P266L034.definition_10_14_equal",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 266,
         "printed_page": "257",
         "line_start": 34,
-        "line_end": 35
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 equal",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The standard presentation gives the same form.",
+      "status": "verified",
+      "dependencies": [
+        "P263L003.definition_10_10_compact",
+        "P265L003.definition_10_13",
+        "P266L014.definition_10_14_order",
+        "P266L034.definition_10_14_standard"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_equal",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StandardFormAgreement",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_equal (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d) : definition_10_13 E A (definition_10_14_standard A)"
     },
     {
-      "id": "P266L037",
-      "kind": "source-candidate",
+      "id": "P266L034.definition_10_14_increasing",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 266,
         "printed_page": "257",
-        "line_start": 37,
-        "line_end": 37
+        "line_start": 34,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 increasing",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Only strictly increasing indices can contribute.",
+      "status": "verified",
+      "dependencies": [
+        "P241L041.definition_9_33_zero",
+        "P266L014.definition_10_14_sort",
+        "P266L020.definition_10_14_sign",
+        "P266L034.definition_10_14_standard"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_increasing",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StandardUsesIncreasingIndices",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_increasing (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d) (L : Fin k \u2192 Fin n) (h : \u00acStrictMono L) : definition_10_14_standard A L = 0"
     },
     {
-      "id": "P266L039",
-      "kind": "source-candidate",
+      "id": "P266L034.definition_10_14_standard",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 266,
         "printed_page": "257",
-        "line_start": 39,
-        "line_end": 41
+        "line_start": 34,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 standard",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Collect signed coefficients by their sorted indices.",
+      "status": "verified",
+      "dependencies": [
+        "P266L020.definition_10_14_sign"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_standard",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StandardPresentation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "def definition_10_14_standard (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d) (L : Fin k \u2192 Fin n) (x : R n)"
     },
     {
-      "id": "P266L043",
-      "kind": "source-candidate",
+      "id": "P266L040.definition_10_14_continuous",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 266,
         "printed_page": "257",
-        "line_start": 43,
-        "line_end": 44
+        "line_start": 40,
+        "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 continuous",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The collected coefficients remain continuous.",
+      "status": "verified",
+      "dependencies": [
+        "P266L020.definition_10_14_sign",
+        "P266L034.definition_10_14_standard"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_continuous",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StandardCoefficientsContinuous",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_continuous (c : \u2200 I, ContinuousOn (A I) E) (L : Fin k \u2192 Fin n) : ContinuousOn (definition_10_14_standard A L) E"
     },
     {
-      "id": "P266L046",
-      "kind": "source-candidate",
+      "id": "P266L040.definition_10_14_multiplicity",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 266,
         "printed_page": "257",
-        "line_start": 46,
+        "line_start": 40,
+        "line_end": 43
+      },
+      "original_identifier": "definition 10 14 multiplicity",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Exactly k factorial tuples sort to each increasing index.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_multiplicity",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TupleMultiplicity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_multiplicity (I : Fin k \u2192 Fin n) (h : StrictMono I) : Fintype.card {L : Fin k \u2192 Fin n // L \u2218 Tuple.sort L = I} = Nat.factorial k"
+    },
+    {
+      "id": "P266L044.definition_10_14_example",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 266,
+        "printed_page": "257",
+        "line_start": 44,
         "line_end": 48
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P266L050",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 266,
-        "printed_page": "257",
-        "line_start": 50,
-        "line_end": 51
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 14 example",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Verify the example by pointwise equality of the integrands.",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P265L020.definition_10_13_permute"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_14_example",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CollectedTwoForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
+      "formal_statement": "theorem definition_10_14_example {u : R 2} {P : (R 2) \u2192 R 3} (p : DifferentiableAt \u211d P u) (x : R 3) : x 0 * J ![1,0] P u - x 1 * J ![2,1] P u + x 2 * J ![1,2] P u + J ![0,1] P u = (1 - x 0) * J ![0,1] P u + (x 1 + x 2) * J ![1,2] P u"
     },
     {
       "id": "P267L001",
@@ -219086,6 +219110,148 @@
       "source_review": "image-reviewed",
       "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
       "covered_by": []
+    },
+    "P266L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P266L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L003.definition_10_14"
+      ]
+    },
+    "P266L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L003.definition_10_14"
+      ]
+    },
+    "P266L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L003.definition_10_14"
+      ]
+    },
+    "P266L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L011.definition_10_14_count"
+      ]
+    },
+    "P266L014": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L014.definition_10_14_sort",
+        "P266L014.definition_10_14_order"
+      ]
+    },
+    "P266L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L020.definition_10_14_sign",
+        "P266L020.definition_10_14_positive",
+        "P266L020.definition_10_14_epsilon",
+        "P266L014.definition_10_14_order"
+      ]
+    },
+    "P266L022": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L020.definition_10_14_sign",
+        "P266L020.definition_10_14_positive",
+        "P266L020.definition_10_14_epsilon",
+        "P266L014.definition_10_14_order"
+      ]
+    },
+    "P266L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L020.definition_10_14_sign",
+        "P266L020.definition_10_14_positive",
+        "P266L020.definition_10_14_epsilon",
+        "P266L014.definition_10_14_order"
+      ]
+    },
+    "P266L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L020.definition_10_14_sign",
+        "P266L020.definition_10_14_positive",
+        "P266L020.definition_10_14_epsilon",
+        "P266L014.definition_10_14_order",
+        "P266L028.definition_10_14_examples"
+      ]
+    },
+    "P266L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L028.definition_10_14_examples"
+      ]
+    },
+    "P266L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L034.definition_10_14_standard",
+        "P266L034.definition_10_14_increasing",
+        "P266L034.definition_10_14_equal"
+      ]
+    },
+    "P266L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L034.definition_10_14_standard",
+        "P266L034.definition_10_14_increasing",
+        "P266L034.definition_10_14_equal"
+      ]
+    },
+    "P266L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L034.definition_10_14_standard",
+        "P266L034.definition_10_14_increasing",
+        "P266L040.definition_10_14_continuous",
+        "P266L034.definition_10_14_equal",
+        "P266L040.definition_10_14_multiplicity"
+      ]
+    },
+    "P266L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L034.definition_10_14_standard",
+        "P266L034.definition_10_14_increasing",
+        "P266L040.definition_10_14_continuous",
+        "P266L034.definition_10_14_equal",
+        "P266L040.definition_10_14_multiplicity",
+        "P266L044.definition_10_14_example"
+      ]
+    },
+    "P266L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P266L044.definition_10_14_example"
+      ]
+    },
+    "P266L050": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
     }
   },
   "page_audits": {
@@ -228584,6 +228750,47 @@
         "P265L037",
         "P265L040",
         "P265L042"
+      ]
+    },
+    "266": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "78a22435338a28550e4880f9cc4d2d26882f656f2c6fe409f52b8946642aa4f8",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P266L003.definition_10_14",
+        "P266L011.definition_10_14_count",
+        "P266L014.definition_10_14_sort",
+        "P266L020.definition_10_14_sign",
+        "P266L020.definition_10_14_positive",
+        "P266L020.definition_10_14_epsilon",
+        "P266L014.definition_10_14_order",
+        "P266L028.definition_10_14_examples",
+        "P266L034.definition_10_14_standard",
+        "P266L034.definition_10_14_increasing",
+        "P266L040.definition_10_14_continuous",
+        "P266L034.definition_10_14_equal",
+        "P266L040.definition_10_14_multiplicity",
+        "P266L044.definition_10_14_example"
+      ],
+      "excluded_ids": [
+        "P266L001",
+        "P266L003",
+        "P266L007",
+        "P266L009",
+        "P266L011",
+        "P266L014",
+        "P266L020",
+        "P266L022",
+        "P266L025",
+        "P266L027",
+        "P266L030",
+        "P266L034",
+        "P266L037",
+        "P266L039",
+        "P266L043",
+        "P266L046",
+        "P266L050"
       ]
     }
   },
