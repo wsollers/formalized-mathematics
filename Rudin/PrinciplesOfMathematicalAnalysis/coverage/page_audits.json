@@ -10876,7 +10876,9 @@
       "P303L003.exercise_10_22",
       "P303L016.exercise_10_22_b",
       "P303L023.exercise_10_22_c",
-      "P303L036.exercise_10_22_d"
+      "P303L036.exercise_10_22_d",
+      "P303L003.exercise_10_22_potential",
+      "P303L003.exercise_10_22_curl"
     ],
     "excluded_ids": [
       "P303L001",
@@ -10911,7 +10913,9 @@
       "P304L029.exercise_10_22_g",
       "P304L030.exercise_10_23",
       "P304L040.exercise_10_23_a",
-      "P304L041.exercise_10_23_b"
+      "P304L041.exercise_10_23_b",
+      "P304L030.exercise_10_23_square",
+      "P304L030.exercise_10_23_domain"
     ],
     "excluded_ids": [
       "P304L001",

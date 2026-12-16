@@ -8841,7 +8841,7 @@
     "status": "verified",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ExactTransport.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothFormPullback",
-    "purpose": "Smooth Form Pullback. Formal statement: theorem helper_pullback_regular (o : IsOpen E) (u : IsOpen U) (t : MapsTo T E U) (c : ContDiffOn ℝ 2 T E) (a : ∀ I, ContDiffOn ℝ 1 (A I) U) (L) : ContDiffOn ℝ 1 (pb T A L) E"
+    "purpose": "Smooth Form Pullback. Formal statement: theorem helper_pullback_regular {m : ℕ} {T : (R n) → R m} {U : Set (R m)} {A : (Fin k → Fin m) → (R m) → ℝ} (o : IsOpen E) (u : IsOpen U) (t : MapsTo T E U) (c : ContDiffOn ℝ 2 T E) (a : ∀ I, ContDiffOn ℝ 1 (A I) U) (L) : ContDiffOn ℝ 1 (pb T A L) E"
   },
   {
     "id": "support.ch10.helper_pullback_eq",
@@ -8856,7 +8856,7 @@
     "status": "verified",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ExactTransport.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PullbackRespectsEquality",
-    "purpose": "Pullback Respects Equality. Formal statement: theorem helper_pullback_eq {B : (Fin k → Fin n) → (R n) → ℝ} (o : IsOpen E) (t : MapsTo T E U) (c : ContDiffOn ℝ 2 T E) (e : eqf U A B) : eqf E (pb T A) (pb T B)"
+    "purpose": "Pullback Respects Equality. Formal statement: theorem helper_pullback_eq {m : ℕ} {T : (R n) → R m} {U : Set (R m)} {A B : (Fin k → Fin m) → (R m) → ℝ} (o : IsOpen E) (t : MapsTo T E U) (c : ContDiffOn ℝ 2 T E) (e : eqf U A B) : eqf E (pb T A) (pb T B)"
   },
   {
     "id": "support.ch10.helper_prefix_injective",
@@ -9856,5 +9856,447 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormsParts.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChainIntegralAddition",
     "purpose": "Chain Integral Addition. Formal statement: theorem helper_chain_add {C : List (ℤˣ × ((R k) → R n))} {A B : (Fin k → Fin n) → (R n) → ℝ} (s : definition_10_30_chain E C) (a : ∀ I, ContinuousOn (A I) E) (b : ∀ I, ContinuousOn (B I) E) : Cint C (A+B) = Cint C A + Cint C B"
+  },
+  {
+    "id": "support.ch10.helper_complex_path",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_complex_path",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularIndex.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ComplexPlanePath",
+    "purpose": "Complex Plane Path. Formal statement: def helper_complex_path (g : ℝ → R 2) (t : ℝ) : ℂ"
+  },
+  {
+    "id": "support.ch10.helper_angular_period",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P286L003.example_10_36"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_angular_period",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularIndex.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AngularPeriod",
+    "purpose": "Angular Period. Formal statement: def helper_angular_period (g : ℝ → R 2) (a b : ℝ)"
+  },
+  {
+    "id": "support.ch10.helper_complex_zero",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_complex_path"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_complex_zero",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularIndex.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlanePathZero",
+    "purpose": "Plane Path Zero. Formal statement: theorem helper_complex_zero (g : ℝ → R 2) (t : ℝ) : Z g t = 0 ↔ g t = 0"
+  },
+  {
+    "id": "support.ch10.helper_ratio_slit",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_ratio_slit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularHomotopy.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StraightSegmentSlitRatio",
+    "purpose": "Straight Segment Slit Ratio. Formal statement: theorem helper_ratio_slit {z w : ℂ} (h : w ≠ 0) (a : ∀ t ∈ Icc (0:ℝ) 1, (1-(t:ℂ)) * z + t*w ≠ 0) : z / w ∈ Complex.slitPlane"
+  },
+  {
+    "id": "support.ch10.helper_complex_continuous",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_complex_path"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_complex_continuous",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularHomotopy.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ComplexPathContinuity",
+    "purpose": "Complex Path Continuity. Formal statement: theorem helper_complex_continuous (c : ∀ t ∈ D, ContDiffAt ℝ 1 g t) : ContinuousOn (Z g) D"
+  },
+  {
+    "id": "support.ch10.helper_angle_derivative",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_angle_derivative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularCharts.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AngleChartDerivative",
+    "purpose": "Angle Chart Derivative. Formal statement: theorem helper_angle_derivative (i j : Fin 2) {x : R 2} (h : x i ≠ 0) (v : R 2) : fderiv ℝ (fun y : R 2 => arctan (y j / y i)) x v = (v j * x i - x j * v i) / (x i ^ 2 + x j ^ 2)"
+  },
+  {
+    "id": "support.ch10.helper_angle_speed",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P286L003.example_10_36"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_angle_speed",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularLift.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AngularSpeed",
+    "purpose": "Angular Speed. Formal statement: def helper_angle_speed (g : ℝ → R 2) (t : ℝ)"
+  },
+  {
+    "id": "support.ch10.helper_chart_exists",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L029.definition_10_18_df",
+      "P286L003.example_10_36",
+      "P302L028.exercise_10_21_d"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_chart_exists",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularLift.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ScaleInvariantAngularChart",
+    "purpose": "Scale Invariant Angular Chart. Formal statement: theorem helper_chart_exists {x : R 2} (h : x ≠ 0) : ∃ (i : Fin 2) (f : (R 2) → ℝ), x i ≠ 0 ∧ (∀ a : ℝ, a ≠ 0 → ∀ y, f (a • y) = f y) ∧ ∀ y, y i ≠ 0 → DifferentiableAt ℝ f y ∧ ∀ I, definition_10_18_df f I y = η I y"
+  },
+  {
+    "id": "support.ch10.helper_chart_speed",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L029.definition_10_18_df",
+      "P269L046.example_10_19_chain",
+      "P286L003.example_10_36",
+      "support.ch10.helper_angle_speed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_chart_speed",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularLift.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChartAngularSpeed",
+    "purpose": "Chart Angular Speed. Formal statement: theorem helper_chart_speed {f : (R 2) → ℝ} {t : ℝ} (c : DifferentiableAt ℝ g t) (h : DifferentiableAt ℝ f (g t) ∧ ∀ I, definition_10_18_df f I (g t) = η I (g t)) : HasDerivAt (f ∘ g) (V g t) t"
+  },
+  {
+    "id": "support.ch10.helper_circle_speed",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P286L003.example_10_36",
+      "P286L009.example_10_36_circle",
+      "support.ch10.helper_angle_speed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_circle_speed",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularLift.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnitCircleSpeed",
+    "purpose": "Unit Circle Speed. Formal statement: theorem helper_circle_speed (t : ℝ) : V (γ 1) t = 1"
+  },
+  {
+    "id": "support.ch10.helper_lift_speed",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P286L009.example_10_36_circle",
+      "P286L013.example_10_36_loop",
+      "support.ch08.helper_lift",
+      "support.ch10.helper_complex_path",
+      "support.ch10.helper_angle_speed",
+      "support.ch10.helper_chart_exists",
+      "support.ch10.helper_chart_speed",
+      "support.ch10.helper_circle_speed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_lift_speed",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularLift.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LocalAngleLiftDerivative",
+    "purpose": "Local Angle Lift Derivative. Formal statement: theorem helper_lift_speed {L : ℝ → ℂ} (l : Chapter08.helper_lift 0 (2*π) (Z g) L) {t : ℝ} (ht : t ∈ Ioo 0 (2*π)) (c : DifferentiableAt ℝ g t) : HasDerivAt (fun s => (L s).im) (V g t) t"
+  },
+  {
+    "id": "support.ch10.helper_chart_period",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L026.definition_10_11_line",
+      "support.ch08.helper_lift",
+      "support.ch10.helper_radius_ne",
+      "support.ch10.helper_complex_path",
+      "support.ch10.helper_angular_period",
+      "support.ch10.helper_complex_zero",
+      "support.ch10.helper_angle_speed",
+      "support.ch10.helper_lift_speed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_chart_period",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AngularLift.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChartPeriodFormula",
+    "purpose": "Chart Period Formula. Formal statement: theorem helper_chart_period {L : ℝ → ℂ} (l : Chapter08.helper_lift 0 (2*π) (Z g) L) (c : ∀ t ∈ D, ContDiffAt ℝ 1 g t) : H g 0 (2*π) = (L (2*π)).im - (L 0).im"
+  },
+  {
+    "id": "support.ch10.helper_radial_integral",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P286L035.example_10_37",
+      "P290L009.definition_10_42_flux",
+      "P292L021.definition_10_46",
+      "P296L008.definition_10_49",
+      "support.ch10.helper_radius",
+      "support.ch10.helper_flux"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radial_integral",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidAngle.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialFluxIntegral",
+    "purpose": "Radial Flux Integral. Formal statement: theorem helper_radial_integral (m : MeasurableSet E) (h : ∀ p ∈ E, DifferentiableAt ℝ Φ p) : F ζ E Φ = ∫ p in E, (Φ p ⬝ᵥ N Φ p) / (ρ (Φ p) * √(ρ (Φ p)))"
+  },
+  {
+    "id": "support.ch10.helper_sphere_normal",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P281L003.example_10_32",
+      "P292L021.definition_10_46",
+      "P292L043.definition_10_46_tangent",
+      "P293L019.definition_10_46_cross",
+      "support.ch10.helper_sphere_smooth",
+      "support.ch10.helper_sphere_partials"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_sphere_normal",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidAngle.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereOrientedAreaVector",
+    "purpose": "Sphere Oriented Area Vector. Formal statement: theorem helper_sphere_normal (p : R 2) : N Z p = sin (p 0) • Z p"
+  },
+  {
+    "id": "support.ch10.helper_radial_scale",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P292L021.definition_10_46",
+      "P292L043.definition_10_46_tangent",
+      "P293L019.definition_10_46_cross"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radial_scale",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SolidAngle.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ScaledSurfaceTripleProduct",
+    "purpose": "Scaled Surface Triple Product. Formal statement: theorem helper_radial_scale {f : (R 2) → ℝ} (h : DifferentiableAt ℝ Φ u) (d : DifferentiableAt ℝ f u) : let T := fun y => f y • Φ y (T u ⬝ᵥ N T u) = f u ^ 3 * (Φ u ⬝ᵥ N Φ u)"
+  },
+  {
+    "id": "support.ch10.helper_axis_radius",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_axis_radius",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AnglePotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AxialRadiusSquared",
+    "purpose": "Axial Radius Squared. Formal statement: def helper_axis_radius (x : R 3) := x 0^2+x 1^2"
+  },
+  {
+    "id": "support.ch10.helper_polar_factor",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_radius",
+      "support.ch10.helper_axis_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_polar_factor",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AnglePotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AxialPotentialFactor",
+    "purpose": "Axial Potential Factor. Formal statement: def helper_polar_factor (x : R 3) := x 2 / (P x * √(ρ x))"
+  },
+  {
+    "id": "support.ch10.helper_axis_open",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_axis_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_axis_open",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AnglePotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OffAxisOpen",
+    "purpose": "Off Axis Open. Formal statement: theorem helper_axis_open : IsOpen W := isOpen_Ioi.preimage (by unfold helper_axis_radius; fun_prop)"
+  },
+  {
+    "id": "support.ch10.helper_axis_positive",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_radius",
+      "support.ch10.helper_axis_radius"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_axis_positive",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AnglePotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OffAxisPositiveRadius",
+    "purpose": "Off Axis Positive Radius. Formal statement: theorem helper_axis_positive {x : R 3} (h : x ∈ W) : 0 < ρ x"
+  },
+  {
+    "id": "support.ch10.helper_factor_smooth",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_radius",
+      "support.ch10.helper_axis_radius",
+      "support.ch10.helper_polar_factor",
+      "support.ch10.helper_axis_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_factor_smooth",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AnglePotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AxialFactorSmooth",
+    "purpose": "Axial Factor Smooth. Formal statement: theorem helper_factor_smooth : ContDiffOn ℝ 1 q W"
+  },
+  {
+    "id": "support.ch10.helper_potential_smooth",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P303L003.exercise_10_22_potential",
+      "support.ch10.helper_factor_smooth"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_potential_smooth",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AnglePotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OffAxisPotentialSmooth",
+    "purpose": "Off Axis Potential Smooth. Formal statement: theorem helper_potential_smooth : ContDiffOn ℝ 1 A W"
+  },
+  {
+    "id": "support.ch10.helper_potential_derivative",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_radius",
+      "support.ch10.helper_axis_radius",
+      "support.ch10.helper_polar_factor",
+      "support.ch10.helper_axis_open",
+      "support.ch10.helper_axis_positive",
+      "support.ch10.helper_factor_smooth"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_potential_derivative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/AnglePotential.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AxialFactorPartial",
+    "purpose": "Axial Factor Partial. Formal statement: theorem helper_potential_derivative {x : R 3} (h : x ∈ W) (j : Fin 3) : fderiv ℝ q x (v j) = (((v j : R 3) 2) * (P x * √(ρ x)) - x 2 * (2*(x 0*(v j : R 3) 0 + x 1*(v j : R 3) 1)*√(ρ x) + P x * (2*x j / (2*√(ρ x))))) / (P x * √(ρ x))^2"
+  },
+  {
+    "id": "support.ch10.helper_potential_scaling",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P303L003.exercise_10_22_potential",
+      "support.ch10.helper_radius",
+      "support.ch10.helper_axis_radius",
+      "support.ch10.helper_polar_factor"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_potential_scaling",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPullback.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PotentialDegreeMinusOne",
+    "purpose": "Potential Degree Minus One. Formal statement: theorem helper_potential_scaling (x : R 3) {r : ℝ} (h : 0 < r) : A (r • x) = r⁻¹ • A x"
+  },
+  {
+    "id": "support.ch10.helper_pullback_dot",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L029.definition_10_18_df",
+      "P271L026.definition_10_21",
+      "P290L006.definition_10_42_line",
+      "P303L003.exercise_10_22_potential"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_pullback_dot",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPullback.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PotentialPullbackEvaluation",
+    "purpose": "Potential Pullback Evaluation. Formal statement: theorem helper_pullback_dot (h : DifferentiableAt ℝ Φ u) (i : Fin 1 → Fin 2) : pb Φ B i u = A (Φ u) ⬝ᵥ fderiv ℝ Φ u (v (i 0))"
+  },
+  {
+    "id": "support.ch10.helper_radial_pullback",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P271L026.definition_10_21",
+      "P281L003.example_10_32",
+      "P290L006.definition_10_42_line",
+      "P303L003.exercise_10_22_potential",
+      "support.ch10.helper_sphere_smooth",
+      "support.ch10.helper_potential_scaling",
+      "support.ch10.helper_pullback_dot"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radial_pullback",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPullback.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialPullbackInvariant",
+    "purpose": "Radial Pullback Invariant. Formal statement: theorem helper_radial_pullback {f : (R 2) → ℝ} (c : DifferentiableAt ℝ f u) (p : 0 < f u) (i : Fin 1 → Fin 2) : pb (fun y => f y • Z y) B i u = pb Z B i u"
+  },
+  {
+    "id": "support.ch10.helper_flux_primitive",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L037.definition_10_18",
+      "P269L029.definition_10_18_continuous",
+      "P271L026.definition_10_21",
+      "P271L026.definition_10_21_continuous",
+      "P272L014.theorem_10_22_c",
+      "P286L035.example_10_37",
+      "P290L006.definition_10_42_line",
+      "P303L003.exercise_10_22",
+      "P304L010.exercise_10_22_e",
+      "support.ch10.helper_radius",
+      "support.ch10.helper_value",
+      "support.ch10.helper_pullback_regular",
+      "support.ch10.helper_pullback_eq",
+      "support.ch10.helper_field_smooth",
+      "support.ch10.helper_eq_values",
+      "support.ch10.helper_axis_open",
+      "support.ch10.helper_axis_positive",
+      "support.ch10.helper_potential_smooth"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_flux_primitive",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialPullback.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PulledPrimitiveDensity",
+    "purpose": "Pulled Primitive Density. Formal statement: theorem helper_flux_primitive (o : IsOpen E) (c : ContDiffOn ℝ 2 Φ E) (t : MapsTo Φ E W) (p : u ∈ E) : helper_value (pb Φ ζ) u (fun j => v j) = helper_value (d (pb Φ B)) u (fun j => v j)"
+  },
+  {
+    "id": "support.ch10.helper_radial_contraction",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radial_contraction",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialForms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WeightedRadialContraction",
+    "purpose": "Weighted Radial Contraction. Formal statement: def helper_radial_contraction (I : Fin (k+1) → Fin n) (f : (R n) → ℝ) (J : Fin k → Fin n) (x : R n)"
+  },
+  {
+    "id": "support.ch10.helper_radial_weight",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P304L030.exercise_10_23_square"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radial_weight",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialForms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.InverseRadialPower",
+    "purpose": "Inverse Radial Power. Formal statement: def helper_radial_weight (I : Fin (k+1) → Fin n) (x : R n) := (√(P I x)^(k+1))⁻¹"
+  },
+  {
+    "id": "support.ch10.helper_contraction_value",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_minor",
+      "support.ch10.helper_value",
+      "support.ch10.helper_minor_column",
+      "support.ch10.helper_radial_contraction"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_contraction_value",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialForms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RadialContractionEvaluation",
+    "purpose": "Radial Contraction Evaluation. Formal statement: theorem helper_contraction_value (I : Fin (k+1) → Fin n) (f : (R n) → ℝ) (x : R n) (W : Fin k → R n) : V (C I f) x W = f x * M I (Fin.cons x W)"
+  },
+  {
+    "id": "support.ch10.helper_contraction_regular",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_radial_contraction"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_contraction_regular",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialForms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothRadialContraction",
+    "purpose": "Smooth Radial Contraction. Formal statement: theorem helper_contraction_regular {f : (R n) → ℝ} {U : Set (R n)} (c : ContDiffOn ℝ 1 f U) (I : Fin (k+1) → Fin n) (J) : ContDiffOn ℝ 1 (C I f J) U"
+  },
+  {
+    "id": "support.ch10.helper_contraction_diff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_minor",
+      "support.ch10.helper_radial_contraction",
+      "support.ch10.helper_contraction_value"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_contraction_diff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/RadialForms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DifferentiateRadialContraction",
+    "purpose": "Differentiate Radial Contraction. Formal statement: theorem helper_contraction_diff {f : (R n) → ℝ} (h : DifferentiableAt ℝ f x) (I : Fin (k+1) → Fin n) (W : Fin k → R n) (y : R n) : (∑ J, fderiv ℝ (C I f J) x y * M J W) = fderiv ℝ f x y * M I (Fin.cons x W) + f x * M I (Fin.cons y W)"
   }
 ]

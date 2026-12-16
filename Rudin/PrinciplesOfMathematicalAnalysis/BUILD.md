@@ -211,3 +211,5 @@ PolarChange, PolarGaussian and StripBeta cover Exercises 9–11.
 CubeSimplex, CubeJacobian and SimplexMoment cover Exercises 12–13. Source inventory now extends through the last Chapter 10 exercise.
 
 GradedSwap, BoundarySquared, SquareFaces, CubeFaces and FormsParts cover Exercises 14–20.
+
+AngularIndex, AngularHomotopy, AngularCharts and AngularLift cover 21. SolidAngle, AnglePotential and RadialPullback cover 22. RadialForms introduces 23.

@@ -17,7 +17,8 @@ local notation "eqf" => definition_10_13
 local notation "F" => definition_10_11_integral
 variable {T S : (R n) → R n} {U : Set (R n)}
 
-theorem helper_pullback_regular (o : IsOpen E) (u : IsOpen U) (t : MapsTo T E U)
+theorem helper_pullback_regular {m : ℕ} {T : (R n) → R m} {U : Set (R m)}
+    {A : (Fin k → Fin m) → (R m) → ℝ} (o : IsOpen E) (u : IsOpen U) (t : MapsTo T E U)
     (c : ContDiffOn ℝ 2 T E) (a : ∀ I, ContDiffOn ℝ 1 (A I) U) (L) :
     ContDiffOn ℝ 1 (pb T A L) E := by
   intro x hx
@@ -32,7 +33,8 @@ theorem helper_pullback_regular (o : IsOpen E) (u : IsOpen U) (t : MapsTo T E U)
   exact ((contDiffAt_pi.mp h (I i)).fderiv_right (m := 1) le_rfl).clm_apply contDiffAt_const
 noncomputable abbrev SmoothFormPullback := @helper_pullback_regular
 
-theorem helper_pullback_eq {B : (Fin k → Fin n) → (R n) → ℝ} (o : IsOpen E)
+theorem helper_pullback_eq {m : ℕ} {T : (R n) → R m} {U : Set (R m)}
+    {A B : (Fin k → Fin m) → (R m) → ℝ} (o : IsOpen E)
     (t : MapsTo T E U) (c : ContDiffOn ℝ 2 T E) (e : eqf U A B) :
     eqf E (pb T A) (pb T B) := by
   intro D Φ h m p
