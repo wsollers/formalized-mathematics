@@ -56431,11 +56431,26 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Equal images of two injective positive parametrizations give the same boundary functional on all continuous forms. Proof omitted in the book.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_compact",
+      "P276L030.definition_10_26_identity",
+      "P278L041.definition_10_30",
+      "P279L003.definition_10_30_integral",
+      "P279L014.definition_10_30_boundary",
+      "P279L014.definition_10_30_compat",
+      "P279L037.definition_10_31",
+      "P279L049.definition_10_31_image",
+      "P282L016.theorem_10_33_simplex",
+      "support.ch10.helper_top_substitution",
+      "support.ch10.helper_chain_dense",
+      "support.ch10.helper_positive_faces"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_31_invariance",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveBoundaryIndependence",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Independence.lean",
+    "formal_statement": "theorem definition_10_31_invariance (t : ∀ x ∈ Q (k+1), ContDiffAt ℝ 2 T x) (u : ∀ x ∈ Q (k+1), ContDiffAt ℝ 2 U x) (ht : InjOn T (Q (k+1))) (hu : InjOn U (Q (k+1))) (pt : ∀ x ∈ interior (Q (k+1)), 0 < (fderiv ℝ T x).det) (pu : ∀ x ∈ interior (Q (k+1)), 0 < (fderiv ℝ U x).det) (e : T '' Q (k+1) = U '' Q (k+1)) (B : (Fin k → Fin (k+1)) → (R (k+1)) → ℝ) (h : ∀ I, ContinuousOn (B I) (T '' Q (k+1))) : Cint (posbd T) B = Cint (posbd U) B"
   },
   {
     "id": "P280L012.definition_10_31_union",

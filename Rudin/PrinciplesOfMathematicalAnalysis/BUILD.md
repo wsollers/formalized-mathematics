@@ -189,3 +189,5 @@ Barycentric, OrientedMinor, Reorder, Chains, SmoothChains and PositiveBoundary c
 Square and SphereSurface cover the triangulation in 10.31 and the sphere example 10.32.
 
 SimplexFTC, StokesFaces and Stokes prove 10.33 for oriented C² chains.
+
+SmoothDensity and Independence supply the omitted proof of 10.31.

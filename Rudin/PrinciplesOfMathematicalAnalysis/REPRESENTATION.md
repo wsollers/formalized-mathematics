@@ -988,3 +988,5 @@ For 10.27 an augmented vertex determinant supplies the permutation sign. Variabl
 The two triangles meet on a null set. Opposite diagonal edges cancel in the chain integral. Parametrizing the sphere gives two constant paths and a meridian traversed in opposite directions. The general independence assertion on PDF 280 is still pending. Its proof is omitted by Rudin and will need the Stokes result and passage to continuous forms.
 
 Fubini and the fundamental theorem evaluate each coordinate slice. A cofactor expansion handles arbitrary index tuples, including repeated indices. Pullback reduces the smooth simplex to the standard one and list summation gives the chain identity. The proof also covers the zero-dimensional faces of an interval.
+
+Stokes and change of variables prove equality on smooth tests. Chapter 7's real Stone–Weierstrass theorem gives dense smooth restrictions on the compact image, and continuity of both boundary integrals extends equality to arbitrary continuous coefficients. This resolves the earlier pending item on PDF 280.

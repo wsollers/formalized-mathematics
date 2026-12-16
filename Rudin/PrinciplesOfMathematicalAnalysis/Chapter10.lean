@@ -48,3 +48,5 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereSurface
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexFTC
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StokesFaces
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Stokes
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothDensity
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Independence

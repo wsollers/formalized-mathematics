@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 10 through PDF 284.
-Verified through Theorem 10.33, with boundary independence in 10.31 pending. Twenty disputed originals
+Verified through Theorem 10.33, including boundary independence in 10.31. Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 284 (PDF 1–284) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,283 |
+| Verified source declarations | 2,284 |
 | Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 25 (20 disputed, 5 pending) |
-| Direct aliases checked | 2,908 |
-| Verified supporting declarations counted separately | 625 |
-| Chapter 10 verified source / supporting declarations | 266 / 46 |
+| Total inventoried unverified source entries | 24 (20 disputed, 4 pending) |
+| Direct aliases checked | 2,917 |
+| Verified supporting declarations counted separately | 633 |
+| Chapter 10 verified source / supporting declarations | 267 / 54 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -42,7 +42,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,283 verified entries include definitions, examples, identities, claims,
+2,284 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -526,10 +526,12 @@ The two triangles meet on a null set. Opposite diagonal edges cancel in the chai
 
 Fubini and the fundamental theorem evaluate each coordinate slice. A cofactor expansion handles arbitrary index tuples, including repeated indices. Pullback reduces the smooth simplex to the standard one and list summation gives the chain identity. The proof also covers the zero-dimensional faces of an interval.
 
+Stokes and change of variables prove equality on smooth tests. Chapter 7's real Stone–Weierstrass theorem gives dense smooth restrictions on the compact image, and continuity of both boundary integrals extends equality to arbitrary continuous coefficients. This resolves the earlier pending item on PDF 280.
+
 ## Validation
 
 Both build cascades passed through the positive image boundary definition on PDF 279. All 17 checker regression tests passed.
-The shared compiler audit checked 2,908 declarations and 5,816 constants
+The shared compiler audit checked 2,917 declarations and 5,834 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced

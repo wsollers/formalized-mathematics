@@ -7987,5 +7987,122 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Stokes.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothPulledCoefficients",
     "purpose": "Smooth Pulled Coefficients. Formal statement: theorem helper_pullback_c1 (s : definition_10_30 W T) (a : ∀ I, ContDiffOn ℝ 1 (A I) W) (L : Fin k → Fin (k+1)) (x : R (k+1)) (hx : x ∈ Q (k+1)) : ContDiffAt ℝ 1 (pb T A L) x"
+  },
+  {
+    "id": "support.ch10.helper_smooth_dense",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P171L038.theorem_7_32"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_smooth_dense",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DenseSmoothRestrictions",
+    "purpose": "Dense Smooth Restrictions. Formal statement: theorem helper_smooth_dense [CompactSpace K] : Dense {g : C(↥K,ℝ) | ∃ f : (R n) → ℝ, ContDiff ℝ 1 f ∧ ∀ x : K, f x = g x}"
+  },
+  {
+    "id": "support.ch10.helper_extend_coeff",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_extend_coeff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExtendCoefficients",
+    "purpose": "Extend Coefficients. Formal statement: def helper_extend_coeff (B : (Fin k → Fin n) → C(↥K,ℝ)) (I : Fin k → Fin n) (x : R n)"
+  },
+  {
+    "id": "support.ch10.helper_extend_cont",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_extend_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_extend_cont",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ContinuousRestriction",
+    "purpose": "Continuous Restriction. Formal statement: theorem helper_extend_cont (B : (Fin k → Fin n) → C(↥K,ℝ)) (I : Fin k → Fin n) : ContinuousOn (extc K B I) K"
+  },
+  {
+    "id": "support.ch10.helper_surface_cont",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_closed",
+      "P256L019.example_10_4_compact",
+      "P263L026.definition_10_11_integral",
+      "P263L032.definition_10_11_jacobian",
+      "support.ch10.helper_extend_cont",
+      "support.ch10.helper_form_integrable",
+      "support.ch10.helper_extend_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_surface_cont",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SurfaceIntegralContinuous",
+    "purpose": "Surface Integral Continuous. Formal statement: theorem helper_surface_cont [CompactSpace K] {Φ : (R k) → R n} (m : MapsTo Φ (Q k) K) (p : ∀ x ∈ Q k, ContDiffAt ℝ 1 Φ x) : Continuous (fun B : (Fin k → Fin n) → C(↥K,ℝ) => F (extc K B) (Q k) Φ)"
+  },
+  {
+    "id": "support.ch10.helper_chain_cont",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P279L003.definition_10_30_integral",
+      "support.ch10.helper_extend_coeff",
+      "support.ch10.helper_surface_cont"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_chain_cont",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChainIntegralContinuous",
+    "purpose": "Chain Integral Continuous. Formal statement: theorem helper_chain_cont [CompactSpace K] (h : ∀ z ∈ C, MapsTo z.2 (Q k) K ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x) : Continuous (fun B : (Fin k → Fin n) → C(↥K,ℝ) => Cint C (extc K B))"
+  },
+  {
+    "id": "support.ch10.helper_chain_congr",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_closed",
+      "P263L032.definition_10_11_jacobian",
+      "P279L003.definition_10_30_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_chain_congr",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChainIntegralCongruence",
+    "purpose": "Chain Integral Congruence. Formal statement: theorem helper_chain_congr {B : (Fin k → Fin n) → (R n) → ℝ} (h : ∀ z ∈ C, MapsTo z.2 (Q k) K) (e : ∀ I, EqOn (A I) (B I) K) : Cint C A = Cint C B"
+  },
+  {
+    "id": "support.ch10.helper_chain_dense",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P269L037.definition_10_18",
+      "P279L003.definition_10_30_integral",
+      "support.ch10.helper_smooth_dense",
+      "support.ch10.helper_extend_coeff",
+      "support.ch10.helper_chain_cont",
+      "support.ch10.helper_chain_congr"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_chain_dense",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothTestsDetermineChains",
+    "purpose": "Smooth Tests Determine Chains. Formal statement: theorem helper_chain_dense [CompactSpace K] {D : List (ℤˣ × ((R k) → R n))} (c : ∀ z ∈ C, MapsTo z.2 (Q k) K ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x) (d' : ∀ z ∈ D, MapsTo z.2 (Q k) K ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x) (s : ∀ B : (Fin k → Fin n) → (R n) → ℝ, (∀ I, ContDiff ℝ 1 (B I)) → Cint C B = Cint D B) (a : ∀ I, ContinuousOn (A I) K) : Cint C A = Cint D A"
+  },
+  {
+    "id": "support.ch10.helper_positive_faces",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P278L041.definition_10_30",
+      "P279L014.definition_10_30_boundary",
+      "P279L023.definition_10_30_maps",
+      "P279L023.definition_10_30_regular"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_positive_faces",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Independence.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveBoundaryFaces",
+    "purpose": "Positive Boundary Faces. Formal statement: theorem helper_positive_faces (t : ∀ x ∈ Q (k+1), ContDiffAt ℝ 2 T x) : ∀ z ∈ bd T, MapsTo z.2 (Q k) (T '' Q (k+1)) ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x"
   }
 ]
