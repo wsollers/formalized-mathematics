@@ -13,3 +13,10 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Factorization
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Cover
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Variables
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LocalChange
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Forms
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LineForms
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProductForm
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Ellipse
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DiskVolume
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Spherical
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BallForm

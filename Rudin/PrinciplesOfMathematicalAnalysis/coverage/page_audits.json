@@ -9359,7 +9359,8 @@
       "P262L010.theorem_10_9_translated",
       "P262L014.theorem_10_9_local",
       "P262L020.theorem_10_9_pieces",
-      "P262L040.definition_10_10_extension"
+      "P262L040.definition_10_10_extension",
+      "P262L046.definition_10_10_representative"
     ],
     "excluded_ids": [
       "P262L001",
@@ -9375,6 +9376,88 @@
       "P262L034",
       "P262L040",
       "P262L046"
+    ]
+  },
+  "263": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "f47485759664d4c186165948c04745ea0c397b3ae53ad8314c133d84595433e8",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P263L003.definition_10_10",
+      "P263L009.definition_10_10_domain",
+      "P263L003.definition_10_10_compact",
+      "P262L046.definition_10_10_representative",
+      "P263L016.definition_10_10_curve",
+      "P263L020.definition_10_11",
+      "P263L026.definition_10_11_integral",
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix",
+      "P263L042.definition_10_11_class",
+      "P263L045.definition_10_11_zero",
+      "P263L026.definition_10_11_line",
+      "P263L047.example_10_12_a",
+      "P263L047.example_10_12_product"
+    ],
+    "excluded_ids": [
+      "P263L001",
+      "P263L003",
+      "P263L006",
+      "P263L009",
+      "P263L016",
+      "P263L020",
+      "P263L024",
+      "P263L029",
+      "P263L032",
+      "P263L035",
+      "P263L037",
+      "P263L039",
+      "P263L042",
+      "P263L045",
+      "P263L047",
+      "P263L052"
+    ]
+  },
+  "264": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "b7955b65b61442ce2c79451b9ee3089a8110df317acb010a3c579b0d4d972d68",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P263L026.definition_10_11_line",
+      "P263L047.example_10_12_a",
+      "P264L008.example_10_12_closed",
+      "P264L014.example_10_12_b",
+      "P264L018.example_10_12_ellipse",
+      "P264L020.example_10_12_xy",
+      "P264L024.example_10_12_yx",
+      "P264L029.example_10_12_area",
+      "P264L031.example_10_12_c",
+      "P264L040.example_10_12_det",
+      "P264L043.example_10_12_integral",
+      "P264L047.example_10_12_ball",
+      "P264L047.example_10_12_injective",
+      "P264L047.example_10_12_volume",
+      "P263L047.example_10_12_product",
+      "P264L031.example_10_12_domain",
+      "P264L031.example_10_12_smooth"
+    ],
+    "excluded_ids": [
+      "P264L001",
+      "P264L003",
+      "P264L005",
+      "P264L008",
+      "P264L012",
+      "P264L016",
+      "P264L018",
+      "P264L020",
+      "P264L022",
+      "P264L024",
+      "P264L029",
+      "P264L033",
+      "P264L036",
+      "P264L039",
+      "P264L047"
     ]
   }
 }

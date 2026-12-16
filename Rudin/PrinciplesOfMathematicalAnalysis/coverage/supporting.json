@@ -7519,5 +7519,75 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ComplementProductBounds",
     "purpose": "Complement Product Bounds. Formal statement: theorem helper_prod_bounds (s : Finset ℕ) (f : ℕ → ℝ) (h : ∀ i, f i ∈ Icc (0:ℝ) 1) : (∏ i ∈ s, (1 - f i)) ∈ Icc (0:ℝ) 1"
+  },
+  {
+    "id": "support.ch10.helper_line_jacobian",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_line_jacobian",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/LineForms.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LineCoordinateDerivative",
+    "purpose": "Line Coordinate Derivative. Formal statement: theorem helper_line_jacobian (I : Fin 1 → Fin n) (u : R 1) (h : DifferentiableAt ℝ (fun t => γ t (I 0)) (u 0)) : definition_10_11_jacobian I (fun x => γ (x 0)) u = deriv (fun t => γ t (I 0)) (u 0)"
+  },
+  {
+    "id": "support.ch10.helper_angle",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_angle",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Ellipse.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnitCircleAngle",
+    "purpose": "Unit Circle Angle. Formal statement: theorem helper_angle {x y : ℝ} (h : x^2 + y^2 = 1) : ∃ t ∈ Icc (0:ℝ) (2*π), cos t = x ∧ sin t = y"
+  },
+  {
+    "id": "support.ch10.helper_ellipse_line",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P263L026.definition_10_11_line",
+      "P264L014.example_10_12_b"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_ellipse_line",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Ellipse.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EllipseLineReduction",
+    "purpose": "Ellipse Line Reduction. Formal statement: theorem helper_ellipse_line (i j : Fin 2) (a b : ℝ) : definition_10_11_integral (fun I x => if I 0 = j then x i else 0) ((fun u : R 1 => u 0) ⁻¹' Icc 0 (2*π)) (fun u => example_10_12_b a b (u 0)) = ∫ t in (0:ℝ)..2*π, example_10_12_b a b t i * deriv (fun s => example_10_12_b a b s j) t"
+  },
+  {
+    "id": "support.ch10.helper_ball_volume",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_ball_volume",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DiskVolume.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateBallVolume",
+    "purpose": "Coordinate Ball Volume. Formal statement: theorem helper_ball_volume (n : ℕ) : volume {x : R n | ∑ j, (x j)^2 ≤ 1} = volume (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)"
+  },
+  {
+    "id": "support.ch10.helper_radial",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_angle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radial",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlanarRadiusAngle",
+    "purpose": "Planar Radius Angle. Formal statement: theorem helper_radial (x y : ℝ) : ∃ r t : ℝ, 0 ≤ r ∧ r^2 = x^2+y^2 ∧ t ∈ Icc 0 (2*π) ∧ r*cos t = x ∧ r*sin t = y"
+  },
+  {
+    "id": "support.ch10.helper_spherical_length",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P264L031.example_10_12_c"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_spherical_length",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphericalRadiusSquared",
+    "purpose": "Spherical Radius Squared. Formal statement: theorem helper_spherical_length (u : R 3) : ∑ i, (S u i)^2 = (u 0)^2"
   }
 ]

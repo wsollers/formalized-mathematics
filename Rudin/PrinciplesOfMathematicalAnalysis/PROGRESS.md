@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 10 through PDF 262.
-Verified through Theorem 10.9 and the extension convention. Twenty disputed originals
+Updated 2026-12-16. Reviewed Chapter 10 through PDF 264.
+Verified through Example 10.12(c). Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,14 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 262 (PDF 1–262) |
+| Fully image-audited pages | 264 (PDF 1–264) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,103 |
+| Verified source declarations | 2,131 |
 | Inventoried disputed source statements | 20 |
 | Total inventoried unverified source entries | 20 (20 disputed, 0 pending) |
-| Direct aliases checked | 2,692 |
-| Verified supporting declarations counted separately | 589 |
-| Chapter 10 verified source / supporting declarations | 86 / 10 |
+| Direct aliases checked | 2,726 |
+| Verified supporting declarations counted separately | 595 |
+| Chapter 10 verified source / supporting declarations | 114 / 16 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -35,14 +35,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 1,352 |
-| Reviewed candidate dispositions | 4,300 |
+| Remaining unreviewed OCR paragraph candidates | 1,321 |
+| Reviewed candidate dispositions | 4,331 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,103 verified entries include definitions, examples, identities, claims,
+2,131 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -508,10 +508,12 @@ Coordinates are zero-based. An equal-index swap supplies the identity case. Neig
 
 For (31), the right side is extended by zero outside E. Mathlib's change of variables theorem on measurable sets supplies the integral identity. Chapter 9 openness yields continuity of the inverse and compactness of the transformed support. The sign comparison in dimension one explicitly requires nonzero nonnegative data, since the zero function cannot give strict signs. The translated factorization, chain rule, and subordinate summands are checked separately. Smoothness on compact sets requires an extension agreeing on the set.
 
+Surfaces are parametrizations on compact domains. The integral takes a representative smooth near the domain, using signed Jacobians of the selected coordinates. Coefficient arrays range over ordered tuples with repetitions. The line formula uses the measure-preserving identification of one real coordinate with ℝ. The ellipse and ball computations compare the form integrals against independently computed volumes.
+
 ## Validation
 
 Both build cascades and all 17 checker regression tests passed through Theorem 10.9 and the extension convention.
-The shared compiler audit checked 2,692 declarations and 5,384 constants
+The shared compiler audit checked 2,726 declarations and 5,452 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -521,5 +523,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Definition 10.10, PDF 263 / printed 254.
+The next source position is Elementary properties 10.13, PDF 265 / printed 256.
 The PDF and OCR remain outside Git.

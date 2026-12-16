@@ -171,3 +171,5 @@ Simplex, Cutoff, SimplexApprox and Primitive cover 10.4–10.5.
 Flips, Pivot, Columns, Factorization and Cover cover 10.6–10.8.
 
 Variables and LocalChange cover 10.9 and the convention preceding 10.10.
+
+Forms, LineForms, ProductForm, Ellipse, DiskVolume, Spherical and BallForm cover 10.10–10.12.

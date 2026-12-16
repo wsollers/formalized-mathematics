@@ -1926,14 +1926,14 @@
       "printed_page": "254",
       "source_text_sha256": "f47485759664d4c186165948c04745ea0c397b3ae53ad8314c133d84595433e8",
       "line_count": 52,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 264,
       "printed_page": "255",
       "source_text_sha256": "b7955b65b61442ce2c79451b9ee3089a8110df317acb010a3c579b0d4d972d68",
       "line_count": 49,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 265,
@@ -162560,65 +162560,82 @@
       "formal_statement": "def definition_10_10_extension {k : \u2115} (r : WithTop (WithTop \u2115)) (D : Set (R k)) (\u03a6 : (R k) \u2192 R n) : Prop"
     },
     {
-      "id": "P263L001",
-      "kind": "source-candidate",
+      "id": "P262L046.definition_10_10_representative",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
-        "pdf_page": 263,
-        "printed_page": "254",
-        "line_start": 1,
-        "line_end": 1
+        "pdf_page": 262,
+        "printed_page": "253",
+        "line_start": 46,
+        "line_end": 7,
+        "pdf_page_end": 263
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 10 representative",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "One may evaluate derivatives on a representative smooth near the parameter domain.",
+      "status": "verified",
+      "dependencies": [
+        "P263L003.definition_10_10"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_10_representative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SurfaceExtensionRepresentative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "theorem definition_10_10_representative (h : definition_10_10 D E \u03a6) : \u2203 g, EqOn g \u03a6 D \u2227 MapsTo g D E \u2227 \u2200 x \u2208 D, ContDiffAt \u211d 1 g x"
     },
     {
-      "id": "P263L003",
-      "kind": "source-candidate",
+      "id": "P263L003.definition_10_10",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 263,
         "printed_page": "254",
         "line_start": 3,
-        "line_end": 4
+        "line_end": 7
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A surface is a C1 parametrization on a compact domain with image in the open target.",
+      "status": "verified",
+      "dependencies": [
+        "P262L040.definition_10_10_extension"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_10",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParametrizedSurface",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "def definition_10_10 (D : Set (R k)) (E : Set (R n)) (\u03a6 : (R k) \u2192 R n) : Prop"
     },
     {
-      "id": "P263L006",
-      "kind": "source-candidate",
+      "id": "P263L003.definition_10_10_compact",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 263,
         "printed_page": "254",
-        "line_start": 6,
-        "line_end": 7
+        "line_start": 3,
+        "line_end": 14
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 10 compact",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Both kinds of parameter sets are compact.",
+      "status": "verified",
+      "dependencies": [
+        "P256L019.example_10_4_compact",
+        "P263L009.definition_10_10_domain"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_10_compact",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CompactParameterDomain",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "theorem definition_10_10_compact (h : definition_10_10_domain D) : IsCompact D"
     },
     {
-      "id": "P263L009",
-      "kind": "source-candidate",
+      "id": "P263L009.definition_10_10_domain",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -162627,17 +162644,22 @@
         "line_start": 9,
         "line_end": 14
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 10 domain",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The domains used for integration are cells or standard simplices.",
+      "status": "verified",
+      "dependencies": [
+        "P256L019.example_10_4_simplex"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_10_domain",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ParameterDomain",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "def definition_10_10_domain (D : Set (R k)) : Prop"
     },
     {
-      "id": "P263L016",
-      "kind": "source-candidate",
+      "id": "P263L016.definition_10_10_curve",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -162646,150 +162668,141 @@
         "line_start": 16,
         "line_end": 18
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 10 curve",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "On an interval a one-surface is precisely a C1 curve in the target.",
+      "status": "verified",
+      "dependencies": [
+        "P145L015.definition_6_26",
+        "P263L003.definition_10_10"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_10_curve",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OneSurfaceCurve",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "theorem definition_10_10_curve {\u03b3 : \u211d \u2192 R n} {a b : \u211d} (ab : a \u2264 b) (o : IsOpen E) : definition_10_10 ((fun u : R 1 => u 0) \u207b\u00b9' Icc a b) E (fun u => \u03b3 (u 0)) \u2194 Chapter06.definition_6_26 \u03b3 a b \u2227 MapsTo \u03b3 (Icc a b) E \u2227 \u2203 (W : Set \u211d) (g : \u211d \u2192 R n), IsOpen W \u2227 Icc a b \u2286 W \u2227 ContDiffOn \u211d 1 g W \u2227 EqOn g \u03b3 (Icc a b)"
     },
     {
-      "id": "P263L020",
-      "kind": "source-candidate",
+      "id": "P263L020.definition_10_11",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 263,
         "printed_page": "254",
         "line_start": 20,
-        "line_end": 22
+        "line_end": 32
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A positive-degree form presentation has continuous coefficients indexed by all ordered tuples, allowing repetitions.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_11",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormCoefficients",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "def definition_10_11 (k : \u2115) (E : Set (R n)) (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d) : Prop"
     },
     {
-      "id": "P263L024",
-      "kind": "source-candidate",
+      "id": "P263L026.definition_10_11_integral",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 263,
         "printed_page": "254",
-        "line_start": 24,
-        "line_end": 27
+        "line_start": 26,
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 11 integral",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Evaluate a presentation on an extended parametrization by integrating the sum in (35).",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_11_integral",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "def definition_10_11_integral (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d) (D : Set (R k)) (\u03a6 : (R k) \u2192 R n)"
     },
     {
-      "id": "P263L029",
-      "kind": "source-candidate",
+      "id": "P263L026.definition_10_11_line",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 263,
         "printed_page": "254",
-        "line_start": 29,
-        "line_end": 30
+        "line_start": 26,
+        "line_end": 13,
+        "pdf_page_end": 264
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 11 line",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Degree one evaluation on an interval reduces to the usual coordinate line integral.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "support.ch10.helper_line_jacobian"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_11_line",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LineFormEvaluation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/LineForms.lean",
+      "formal_statement": "theorem definition_10_11_line (A : (Fin 1 \u2192 Fin n) \u2192 (R n) \u2192 \u211d) (ab : a \u2264 b) (h : \u2200 t \u2208 Icc a b, \u2200 j, DifferentiableAt \u211d (fun u => \u03b3 u j) t) : definition_10_11_integral A ((fun u : R 1 => u 0) \u207b\u00b9' Icc a b) (fun u => \u03b3 (u 0)) = \u222b t in a..b, \u2211 j, A (fun _ => j) (\u03b3 t) * deriv (fun u => \u03b3 u j) t"
     },
     {
-      "id": "P263L032",
-      "kind": "source-candidate",
+      "id": "P263L032.definition_10_11_jacobian",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 263,
         "printed_page": "254",
         "line_start": 32,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P263L035",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 263,
-        "printed_page": "254",
-        "line_start": 35,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P263L037",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 263,
-        "printed_page": "254",
-        "line_start": 37,
         "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 11 jacobian",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Take the signed Jacobian of the selected coordinates.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_11_jacobian",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateJacobian",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "def definition_10_11_jacobian (I : Fin k \u2192 Fin n) (\u03a6 : (R k) \u2192 R n) (u : R k)"
     },
     {
-      "id": "P263L039",
-      "kind": "source-candidate",
+      "id": "P263L032.definition_10_11_matrix",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 263,
         "printed_page": "254",
-        "line_start": 39,
-        "line_end": 40
+        "line_start": 32,
+        "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 11 matrix",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The selected Jacobian is the determinant of the corresponding rows of the derivative.",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_11_matrix",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateMinor",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "theorem definition_10_11_matrix {u : R k} (I : Fin k \u2192 Fin n) (h : DifferentiableAt \u211d \u03a6 u) : definition_10_11_jacobian I \u03a6 u = Matrix.det (Matrix.of fun i j => fderiv \u211d \u03a6 u (Pi.single j 1) (I i))"
     },
     {
-      "id": "P263L042",
-      "kind": "source-candidate",
+      "id": "P263L042.definition_10_11_class",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -162798,17 +162811,20 @@
         "line_start": 42,
         "line_end": 43
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 11 class",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Class C1 or C2 refers to regularity of every coefficient in the presentation.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_11_class",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormRegularity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "def definition_10_11_class (r : WithTop (WithTop \u2115)) (E : Set (R n)) (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d) : Prop"
     },
     {
-      "id": "P263L045",
-      "kind": "source-candidate",
+      "id": "P263L045.definition_10_11_zero",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -162817,169 +162833,118 @@
         "line_start": 45,
         "line_end": 45
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 10 11 zero",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A zero-form is a continuous function.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_11_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ZeroForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Forms.lean",
+      "formal_statement": "def definition_10_11_zero (E : Set (R n)) (f : (R n) \u2192 \u211d) := ContinuousOn f E"
     },
     {
-      "id": "P263L047",
-      "kind": "source-candidate",
+      "id": "P263L047.example_10_12_a",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 263,
         "printed_page": "254",
         "line_start": 47,
-        "line_end": 50
+        "line_end": 6,
+        "pdf_page_end": 264
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 a",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The integral of x dy plus y dx is the endpoint difference of xy.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P263L026.definition_10_11_line",
+        "P263L047.example_10_12_product"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_a",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProductLineForm",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ProductForm.lean",
+      "formal_statement": "theorem example_10_12_a (h : \u2200 t \u2208 Icc (0:\u211d) 1, ContDiffAt \u211d 1 \u03b3 t) : definition_10_11_integral example_10_12_product ((fun u : R 1 => u 0) \u207b\u00b9' Icc 0 1) (fun u => \u03b3 (u 0)) = \u03b3 1 0 * \u03b3 1 1 - \u03b3 0 0 * \u03b3 0 1"
     },
     {
-      "id": "P263L052",
-      "kind": "source-candidate",
+      "id": "P263L047.example_10_12_product",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 263,
         "printed_page": "254",
-        "line_start": 52,
-        "line_end": 52
+        "line_start": 47,
+        "line_end": 6,
+        "pdf_page_end": 264
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 a",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The integral of x dy plus y dx is the endpoint difference of xy.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_product",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProductDifferential",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ProductForm.lean",
+      "formal_statement": "def example_10_12_product (I : Fin 1 \u2192 Fin 3) (x : R 3)"
     },
     {
-      "id": "P264L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 264,
-        "printed_page": "255",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P264L003",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 264,
-        "printed_page": "255",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P264L005",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 264,
-        "printed_page": "255",
-        "line_start": 5,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P264L008",
-      "kind": "source-candidate",
+      "id": "P264L008.example_10_12_closed",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 264,
         "printed_page": "255",
         "line_start": 8,
-        "line_end": 10
+        "line_end": 12
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 closed",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The endpoint difference vanishes on a closed curve.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P263L047.example_10_12_a",
+        "P263L047.example_10_12_product"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_closed",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedProductIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/ProductForm.lean",
+      "formal_statement": "theorem example_10_12_closed (h : \u2200 t \u2208 Icc (0:\u211d) 1, ContDiffAt \u211d 1 \u03b3 t) (e : \u03b3 1 = \u03b3 0) : definition_10_11_integral example_10_12_product ((fun u : R 1 => u 0) \u207b\u00b9' Icc 0 1) (fun u => \u03b3 (u 0)) = 0"
     },
     {
-      "id": "P264L012",
-      "kind": "source-candidate",
+      "id": "P264L014.example_10_12_b",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 264,
         "printed_page": "255",
-        "line_start": 12,
-        "line_end": 14
+        "line_start": 14,
+        "line_end": 18
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 b",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Parametrize an ellipse with positive semiaxes over one period.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EllipseParametrization",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Ellipse.lean",
+      "formal_statement": "def example_10_12_b (a b t : \u211d) : R 2 := ![a*cos t,b*sin t]"
     },
     {
-      "id": "P264L016",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 264,
-        "printed_page": "255",
-        "line_start": 16,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P264L018",
-      "kind": "source-candidate",
+      "id": "P264L018.example_10_12_ellipse",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -162988,17 +162953,23 @@
         "line_start": 18,
         "line_end": 18
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 ellipse",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The curve is closed and traces the ellipse.",
+      "status": "verified",
+      "dependencies": [
+        "P264L014.example_10_12_b",
+        "support.ch10.helper_angle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_ellipse",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedEllipse",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Ellipse.lean",
+      "formal_statement": "theorem example_10_12_ellipse (ha : 0 < a) (hb : 0 < b) : example_10_12_b a b (2*\u03c0) = example_10_12_b a b 0 \u2227 example_10_12_b a b '' Icc 0 (2*\u03c0) = {x : R 2 | (x 0 / a)^2 + (x 1 / b)^2 = 1}"
     },
     {
-      "id": "P264L020",
-      "kind": "source-candidate",
+      "id": "P264L020.example_10_12_xy",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -163007,36 +162978,24 @@
         "line_start": 20,
         "line_end": 20
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 xy",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrating x dy gives \u03c0ab via the squared cosine.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P264L014.example_10_12_b",
+        "support.ch10.helper_ellipse_line"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_xy",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EllipsePositiveIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Ellipse.lean",
+      "formal_statement": "theorem example_10_12_xy (a b : \u211d) : definition_10_11_integral (fun I x => if I 0 = 1 then x 0 else 0) ((fun u : R 1 => u 0) \u207b\u00b9' Icc 0 (2*\u03c0)) (fun u => example_10_12_b a b (u 0)) = \u03c0*a*b"
     },
     {
-      "id": "P264L022",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 264,
-        "printed_page": "255",
-        "line_start": 22,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P264L024",
-      "kind": "source-candidate",
+      "id": "P264L024.example_10_12_yx",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -163045,93 +163004,170 @@
         "line_start": 24,
         "line_end": 27
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 yx",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrating y dx gives negative \u03c0ab via the squared sine.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P264L014.example_10_12_b",
+        "support.ch10.helper_ellipse_line"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_yx",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EllipseNegativeIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Ellipse.lean",
+      "formal_statement": "theorem example_10_12_yx (a b : \u211d) : definition_10_11_integral (fun I x => if I 0 = 0 then x 1 else 0) ((fun u : R 1 => u 0) \u207b\u00b9' Icc 0 (2*\u03c0)) (fun u => example_10_12_b a b (u 0)) = -(\u03c0*a*b)"
     },
     {
-      "id": "P264L029",
-      "kind": "source-candidate",
+      "id": "P264L029.example_10_12_area",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 264,
         "printed_page": "255",
         "line_start": 29,
-        "line_end": 31
+        "line_end": 30
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 area",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The first integral gives the enclosed area.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch10.helper_ball_volume"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_area",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EllipseEnclosedArea",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DiskVolume.lean",
+      "formal_statement": "theorem example_10_12_area (ha : 0 < a) (hb : 0 < b) : volume {x : R 2 | (x 0 / a)^2 + (x 1 / b)^2 \u2264 1} = ENNReal.ofReal (\u03c0*a*b)"
     },
     {
-      "id": "P264L033",
-      "kind": "source-candidate",
+      "id": "P264L031.example_10_12_c",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 264,
         "printed_page": "255",
-        "line_start": 33,
-        "line_end": 34
+        "line_start": 31,
+        "line_end": 39
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 c",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Parametrize the ball by radius, inclination and azimuth.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphericalCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
+      "formal_statement": "def example_10_12_c (u : R 3) : R 3"
     },
     {
-      "id": "P264L036",
-      "kind": "source-candidate",
+      "id": "P264L031.example_10_12_domain",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 264,
         "printed_page": "255",
-        "line_start": 36,
-        "line_end": 37
+        "line_start": 31,
+        "line_end": 39
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 c",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Parametrize the ball by radius, inclination and azimuth.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_domain",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphericalParameterCell",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
+      "formal_statement": "def example_10_12_domain : Set (R 3) := Icc 0 ![1,\u03c0,2*\u03c0]"
     },
     {
-      "id": "P264L039",
-      "kind": "source-candidate",
+      "id": "P264L031.example_10_12_smooth",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 264,
         "printed_page": "255",
-        "line_start": 39,
+        "line_start": 31,
+        "line_end": 39
+      },
+      "original_identifier": "example 10 12 c",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Parametrize the ball by radius, inclination and azimuth.",
+      "status": "verified",
+      "dependencies": [
+        "P264L031.example_10_12_c"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_smooth",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothSphericalCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
+      "formal_statement": "theorem example_10_12_smooth : ContDiff \u211d 1 example_10_12_c"
+    },
+    {
+      "id": "P264L040.example_10_12_det",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 264,
+        "printed_page": "255",
+        "line_start": 40,
+        "line_end": 42
+      },
+      "original_identifier": "example 10 12 det",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The signed spherical Jacobian equals the radius squared times the sine of the inclination.",
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P264L031.example_10_12_c",
+        "P264L031.example_10_12_smooth"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_det",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphericalJacobian",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
+      "formal_statement": "theorem example_10_12_det (u : R 3) : definition_10_11_jacobian id example_10_12_c u = (u 0)^2 * sin (u 1)"
+    },
+    {
+      "id": "P264L043.example_10_12_integral",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 264,
+        "printed_page": "255",
+        "line_start": 43,
         "line_end": 45
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 integral",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The integral of dx wedge dy wedge dz over this parametrization is four thirds \u03c0.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P264L031.example_10_12_c",
+        "P264L040.example_10_12_det",
+        "P264L031.example_10_12_domain"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_integral",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphericalVolumeIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BallForm.lean",
+      "formal_statement": "theorem example_10_12_integral : definition_10_11_integral (fun I (_ : R 3) => if I = id then 1 else 0) D S = 4*\u03c0/3"
     },
     {
-      "id": "P264L047",
-      "kind": "source-candidate",
+      "id": "P264L047.example_10_12_ball",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -163140,13 +163176,76 @@
         "line_start": 47,
         "line_end": 49
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 10 12 ball",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The parameter cell maps onto the closed unit ball.",
+      "status": "verified",
+      "dependencies": [
+        "P264L031.example_10_12_c",
+        "P264L031.example_10_12_domain",
+        "support.ch10.helper_radial",
+        "support.ch10.helper_spherical_length"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_ball",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphericalImage",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
+      "formal_statement": "theorem example_10_12_ball : S '' D = {x : R 3 | \u2211 i, (x i)^2 \u2264 1}"
+    },
+    {
+      "id": "P264L047.example_10_12_injective",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 264,
+        "printed_page": "255",
+        "line_start": 47,
+        "line_end": 49
+      },
+      "original_identifier": "example 10 12 injective",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The parametrization is injective on the interior but identifies boundary points.",
+      "status": "verified",
+      "dependencies": [
+        "P264L031.example_10_12_c",
+        "P264L031.example_10_12_domain",
+        "support.ch10.helper_spherical_length"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_injective",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphericalInteriorInjection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
+      "formal_statement": "theorem example_10_12_injective : InjOn S (interior D) \u2227 \u00ac InjOn S D"
+    },
+    {
+      "id": "P264L047.example_10_12_volume",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 264,
+        "printed_page": "255",
+        "line_start": 47,
+        "line_end": 49
+      },
+      "original_identifier": "example 10 12 volume",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The integral equals the volume of the image.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P264L031.example_10_12_c",
+        "P264L043.example_10_12_integral",
+        "P264L047.example_10_12_ball",
+        "P264L031.example_10_12_domain",
+        "support.ch10.helper_ball_volume"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_12_volume",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BallVolumeAgreement",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BallForm.lean",
+      "formal_statement": "theorem example_10_12_volume : volume (S '' D) = ENNReal.ofReal (definition_10_11_integral (fun I (_ : R 3) => if I = id then 1 else 0) D S)"
     },
     {
       "id": "P265L001",
@@ -218556,6 +218655,257 @@
       "covered_by": [
         "P262L040.definition_10_10_extension"
       ]
+    },
+    "P263L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P262L046.definition_10_10_representative"
+      ]
+    },
+    "P263L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L003.definition_10_10",
+        "P263L003.definition_10_10_compact",
+        "P262L046.definition_10_10_representative"
+      ]
+    },
+    "P263L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L003.definition_10_10",
+        "P263L003.definition_10_10_compact",
+        "P262L046.definition_10_10_representative"
+      ]
+    },
+    "P263L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L009.definition_10_10_domain",
+        "P263L003.definition_10_10_compact"
+      ]
+    },
+    "P263L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L016.definition_10_10_curve"
+      ]
+    },
+    "P263L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L020.definition_10_11"
+      ]
+    },
+    "P263L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L020.definition_10_11",
+        "P263L026.definition_10_11_integral",
+        "P263L026.definition_10_11_line"
+      ]
+    },
+    "P263L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L020.definition_10_11",
+        "P263L026.definition_10_11_integral",
+        "P263L026.definition_10_11_line"
+      ]
+    },
+    "P263L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L020.definition_10_11",
+        "P263L026.definition_10_11_integral",
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P263L026.definition_10_11_line"
+      ]
+    },
+    "P263L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L026.definition_10_11_integral",
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P263L026.definition_10_11_line"
+      ]
+    },
+    "P263L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L026.definition_10_11_integral",
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P263L026.definition_10_11_line"
+      ]
+    },
+    "P263L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L026.definition_10_11_integral",
+        "P263L026.definition_10_11_line"
+      ]
+    },
+    "P263L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L042.definition_10_11_class",
+        "P263L026.definition_10_11_line"
+      ]
+    },
+    "P263L045": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L045.definition_10_11_zero",
+        "P263L026.definition_10_11_line"
+      ]
+    },
+    "P263L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L026.definition_10_11_line",
+        "P263L047.example_10_12_a"
+      ]
+    },
+    "P263L052": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L026.definition_10_11_line",
+        "P263L047.example_10_12_a"
+      ]
+    },
+    "P264L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L026.definition_10_11_line",
+        "P263L047.example_10_12_a"
+      ]
+    },
+    "P264L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L026.definition_10_11_line",
+        "P263L047.example_10_12_a"
+      ]
+    },
+    "P264L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L026.definition_10_11_line",
+        "P263L047.example_10_12_a"
+      ]
+    },
+    "P264L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L026.definition_10_11_line",
+        "P264L008.example_10_12_closed"
+      ]
+    },
+    "P264L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P263L026.definition_10_11_line",
+        "P264L008.example_10_12_closed",
+        "P264L014.example_10_12_b"
+      ]
+    },
+    "P264L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P264L014.example_10_12_b"
+      ]
+    },
+    "P264L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P264L014.example_10_12_b",
+        "P264L018.example_10_12_ellipse"
+      ]
+    },
+    "P264L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P264L020.example_10_12_xy"
+      ]
+    },
+    "P264L022": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P264L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P264L024.example_10_12_yx"
+      ]
+    },
+    "P264L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P264L029.example_10_12_area",
+        "P264L031.example_10_12_c"
+      ]
+    },
+    "P264L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P264L031.example_10_12_c"
+      ]
+    },
+    "P264L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P264L031.example_10_12_c"
+      ]
+    },
+    "P264L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P264L031.example_10_12_c",
+        "P264L040.example_10_12_det",
+        "P264L043.example_10_12_integral"
+      ]
+    },
+    "P264L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P264L047.example_10_12_ball",
+        "P264L047.example_10_12_injective",
+        "P264L047.example_10_12_volume"
+      ]
     }
   },
   "page_audits": {
@@ -227919,7 +228269,8 @@
         "P262L010.theorem_10_9_translated",
         "P262L014.theorem_10_9_local",
         "P262L020.theorem_10_9_pieces",
-        "P262L040.definition_10_10_extension"
+        "P262L040.definition_10_10_extension",
+        "P262L046.definition_10_10_representative"
       ],
       "excluded_ids": [
         "P262L001",
@@ -227935,6 +228286,88 @@
         "P262L034",
         "P262L040",
         "P262L046"
+      ]
+    },
+    "263": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "f47485759664d4c186165948c04745ea0c397b3ae53ad8314c133d84595433e8",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P263L003.definition_10_10",
+        "P263L009.definition_10_10_domain",
+        "P263L003.definition_10_10_compact",
+        "P262L046.definition_10_10_representative",
+        "P263L016.definition_10_10_curve",
+        "P263L020.definition_10_11",
+        "P263L026.definition_10_11_integral",
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P263L042.definition_10_11_class",
+        "P263L045.definition_10_11_zero",
+        "P263L026.definition_10_11_line",
+        "P263L047.example_10_12_a",
+        "P263L047.example_10_12_product"
+      ],
+      "excluded_ids": [
+        "P263L001",
+        "P263L003",
+        "P263L006",
+        "P263L009",
+        "P263L016",
+        "P263L020",
+        "P263L024",
+        "P263L029",
+        "P263L032",
+        "P263L035",
+        "P263L037",
+        "P263L039",
+        "P263L042",
+        "P263L045",
+        "P263L047",
+        "P263L052"
+      ]
+    },
+    "264": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "b7955b65b61442ce2c79451b9ee3089a8110df317acb010a3c579b0d4d972d68",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P263L026.definition_10_11_line",
+        "P263L047.example_10_12_a",
+        "P264L008.example_10_12_closed",
+        "P264L014.example_10_12_b",
+        "P264L018.example_10_12_ellipse",
+        "P264L020.example_10_12_xy",
+        "P264L024.example_10_12_yx",
+        "P264L029.example_10_12_area",
+        "P264L031.example_10_12_c",
+        "P264L040.example_10_12_det",
+        "P264L043.example_10_12_integral",
+        "P264L047.example_10_12_ball",
+        "P264L047.example_10_12_injective",
+        "P264L047.example_10_12_volume",
+        "P263L047.example_10_12_product",
+        "P264L031.example_10_12_domain",
+        "P264L031.example_10_12_smooth"
+      ],
+      "excluded_ids": [
+        "P264L001",
+        "P264L003",
+        "P264L005",
+        "P264L008",
+        "P264L012",
+        "P264L016",
+        "P264L018",
+        "P264L020",
+        "P264L022",
+        "P264L024",
+        "P264L029",
+        "P264L033",
+        "P264L036",
+        "P264L039",
+        "P264L047"
       ]
     }
   },
@@ -235459,6 +235892,76 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cover.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ComplementProductBounds",
       "purpose": "Complement Product Bounds. Formal statement: theorem helper_prod_bounds (s : Finset \u2115) (f : \u2115 \u2192 \u211d) (h : \u2200 i, f i \u2208 Icc (0:\u211d) 1) : (\u220f i \u2208 s, (1 - f i)) \u2208 Icc (0:\u211d) 1"
+    },
+    {
+      "id": "support.ch10.helper_line_jacobian",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_line_jacobian",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/LineForms.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LineCoordinateDerivative",
+      "purpose": "Line Coordinate Derivative. Formal statement: theorem helper_line_jacobian (I : Fin 1 \u2192 Fin n) (u : R 1) (h : DifferentiableAt \u211d (fun t => \u03b3 t (I 0)) (u 0)) : definition_10_11_jacobian I (fun x => \u03b3 (x 0)) u = deriv (fun t => \u03b3 t (I 0)) (u 0)"
+    },
+    {
+      "id": "support.ch10.helper_angle",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_angle",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Ellipse.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnitCircleAngle",
+      "purpose": "Unit Circle Angle. Formal statement: theorem helper_angle {x y : \u211d} (h : x^2 + y^2 = 1) : \u2203 t \u2208 Icc (0:\u211d) (2*\u03c0), cos t = x \u2227 sin t = y"
+    },
+    {
+      "id": "support.ch10.helper_ellipse_line",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P263L026.definition_10_11_line",
+        "P264L014.example_10_12_b"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_ellipse_line",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Ellipse.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EllipseLineReduction",
+      "purpose": "Ellipse Line Reduction. Formal statement: theorem helper_ellipse_line (i j : Fin 2) (a b : \u211d) : definition_10_11_integral (fun I x => if I 0 = j then x i else 0) ((fun u : R 1 => u 0) \u207b\u00b9' Icc 0 (2*\u03c0)) (fun u => example_10_12_b a b (u 0)) = \u222b t in (0:\u211d)..2*\u03c0, example_10_12_b a b t i * deriv (fun s => example_10_12_b a b s j) t"
+    },
+    {
+      "id": "support.ch10.helper_ball_volume",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_ball_volume",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/DiskVolume.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateBallVolume",
+      "purpose": "Coordinate Ball Volume. Formal statement: theorem helper_ball_volume (n : \u2115) : volume {x : R n | \u2211 j, (x j)^2 \u2264 1} = volume (Metric.closedBall (0 : EuclideanSpace \u211d (Fin n)) 1)"
+    },
+    {
+      "id": "support.ch10.helper_radial",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_angle"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_radial",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlanarRadiusAngle",
+      "purpose": "Planar Radius Angle. Formal statement: theorem helper_radial (x y : \u211d) : \u2203 r t : \u211d, 0 \u2264 r \u2227 r^2 = x^2+y^2 \u2227 t \u2208 Icc 0 (2*\u03c0) \u2227 r*cos t = x \u2227 r*sin t = y"
+    },
+    {
+      "id": "support.ch10.helper_spherical_length",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P264L031.example_10_12_c"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_spherical_length",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphericalRadiusSquared",
+      "purpose": "Spherical Radius Squared. Formal statement: theorem helper_spherical_length (u : R 3) : \u2211 i, (S u i)^2 = (u 0)^2"
     }
   ],
   "source_issues": [
