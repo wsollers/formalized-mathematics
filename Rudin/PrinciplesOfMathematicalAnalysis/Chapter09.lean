@@ -20,3 +20,9 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Blocks
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Implicit
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PlaneImplicit
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Five
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FivePartials
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Projections
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RankChange
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RankFiber
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RankGraph
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Rank

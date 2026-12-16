@@ -7042,5 +7042,25 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Blocks.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AugmentedEquivalence",
     "purpose": "Augmented Equivalence. Formal statement: def helper_augmented (A : X ≃L[ℝ] X) (B : Y →L[ℝ] X) : (X × Y) ≃L[ℝ] (X × Y)"
+  },
+  {
+    "id": "support.ch08.helper_rank_change",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_rank_change",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/RankChange.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RankReparametrization",
+    "purpose": "Rank Reparametrization. Formal statement: def helper_rank_change (A : X →L[ℝ] Y) (S : Y →L[ℝ] X) (f : X → Y) (x : X)"
+  },
+  {
+    "id": "support.ch08.helper_kernel",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_kernel",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/RankChange.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.KernelByRankNullity",
+    "purpose": "Kernel By Rank Nullity. Formal statement: theorem helper_kernel (D : X →L[ℝ] Y) (H : X →L[ℝ] X) (r : finrank ℝ (LinearMap.range D.toLinearMap) = finrank ℝ (LinearMap.range A.toLinearMap)) (e : ∀ x, P (D (H x)) = A x) {v : X} (z : A v = 0) : D (H v) = 0"
   }
 ]

@@ -1,6 +1,6 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 9 through PDF 236.
+Updated 2026-12-16. Reviewed Chapter 9 through PDF 240.
 Verified through Example 9.29, formula (58) applied to the system. Eighteen disputed originals
 remain open. Full-book completion is pending.
 
@@ -15,14 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 236 (PDF 1–236) |
+| Fully image-audited pages | 240 (PDF 1–240) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,812 |
+| Verified source declarations | 1,828 |
 | Inventoried disputed source statements | 18 |
 | Total inventoried unverified source entries | 18 (18 disputed, 0 pending) |
-| Direct aliases checked | 2,361 |
-| Verified supporting declarations counted separately | 549 |
-| Chapter 9 verified source / supporting declarations | 92 / 5 |
+| Direct aliases checked | 2,379 |
+| Verified supporting declarations counted separately | 551 |
+| Chapter 9 verified source / supporting declarations | 108 / 7 |
 | Chapter 8 verified source / supporting declarations | 202 / 98 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
@@ -32,14 +32,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 1,786 |
-| Reviewed candidate dispositions | 3,866 |
+| Remaining unreviewed OCR paragraph candidates | 1,718 |
+| Reviewed candidate dispositions | 3,934 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,812 verified entries include definitions, examples, identities, claims,
+1,828 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -476,10 +476,17 @@ the finite Euclidean norm. Either plane variable can be placed first.
 The five-variable example computes the two blocks and all six entries
 of the solution derivative.
 
+Sections 9.30–9.32 use linear kernels, range dimensions and projections.
+The coordinate change has identity derivative at the base point.
+Rank-nullity gives equality of the relevant kernels. The transformed
+map is constant on convex slices. Shrinking the inverse neighborhood
+allows a single affine section to give a smooth graph on the projected
+open set. Graph values lie in the projection kernel.
+
 ## Validation
 
 Both build cascades passed through Example 9.29. All 17 checker regression tests passed at the Chapter 8 checkpoint.
-The shared compiler audit checked 2,361 declarations and 4,722 constants
+The shared compiler audit checked 2,379 declarations and 4,758 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -489,5 +496,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is the coordinate restatement of Example 9.29, PDF 237 / printed 228.
+The next source position is Definition 9.33, PDF 241 / printed 232.
 The PDF and OCR remain outside Git.

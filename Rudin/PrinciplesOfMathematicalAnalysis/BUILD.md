@@ -147,3 +147,5 @@ Spaces, Dimension, Operators, OperatorNorm and Inversion cover 9.1–9.8.
 Matrices, MatrixNorm, Differential, Chain, Partials, PartialExamples, Gradient and ConvexBound cover 9.9–9.19.
 
 PartialStep, PartialSum, Contraction, LocalInverse, InverseBall, Blocks, Implicit, PlaneImplicit and Five cover 9.20–9.29.
+
+FivePartials, Projections, RankChange, RankFiber, RankGraph and Rank cover the six coordinate derivatives, 9.30–9.32 and the determinant introduction.

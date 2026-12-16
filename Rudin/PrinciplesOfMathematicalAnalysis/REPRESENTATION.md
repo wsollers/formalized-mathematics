@@ -941,3 +941,10 @@ map on a product, whose product norm induces the same topology as
 the finite Euclidean norm. Either plane variable can be placed first.
 The five-variable example computes the two blocks and all six entries
 of the solution derivative.
+
+Sections 9.30–9.32 use linear kernels, range dimensions and projections.
+The coordinate change has identity derivative at the base point.
+Rank-nullity gives equality of the relevant kernels. The transformed
+map is constant on convex slices. Shrinking the inverse neighborhood
+allows a single affine section to give a smooth graph on the projected
+open set. Graph values lie in the projection kernel.

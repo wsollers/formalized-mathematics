@@ -1744,28 +1744,28 @@
       "printed_page": "228",
       "source_text_sha256": "5e69b0a1883bd934ec878e26adb2ca192e25e63a22185cc14ad07a639463d16c",
       "line_count": 52,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 238,
       "printed_page": "229",
       "source_text_sha256": "5401f8f8d83bdfae0adf71914ecd27aa750d25cd31bc421a464ae646a4e57723",
       "line_count": 47,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 239,
       "printed_page": "230",
       "source_text_sha256": "6e6e642731f5dc3a0831f5511bc5f8a3255631d798e795717a37626a62314b49",
       "line_count": 69,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 240,
       "printed_page": "231",
       "source_text_sha256": "9b3ecf21369c0d1ff37c7ef657cf560bb182f13b1e420520dd65f11ebd90a4fa",
       "line_count": 44,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 241,
@@ -155402,198 +155402,79 @@
       "formal_statement": "def example_9_29_system (z : Z) : P"
     },
     {
-      "id": "P237L001",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P237L003",
-      "kind": "source-candidate",
+      "id": "P237L003.example_9_29_partials",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 237,
         "printed_page": "228",
         "line_start": 3,
-        "line_end": 3
+        "line_end": 8
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "example 9 29 partials",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The six specified partial derivatives on the solution graph are the coefficients of its derivative.",
+      "status": "verified",
+      "dependencies": [
+        "P236L018.example_9_29",
+        "P236L018.example_9_29_system"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_29_partials",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ExplicitSystemPartials",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/FivePartials.lean",
+      "formal_statement": "theorem example_9_29_partials : \u2203 (W : Set T) (g : T \u2192 P), IsOpen W \u2227 (3,2,7) \u2208 W \u2227 (\u2200 y \u2208 W, example_9_29_system (g y,y) = 0) \u2227 HasLineDerivAt \u211d g (1/4,-1/2) (3,2,7) (1,0,0) \u2227 HasLineDerivAt \u211d g (1/5,6/5) (3,2,7) (0,1,0) \u2227 HasLineDerivAt \u211d g (-3/20,1/10) (3,2,7) (0,0,1)"
     },
     {
-      "id": "P237L005",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 5,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P237L009",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P237L011",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 11,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P237L016",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 16,
-        "line_end": 16
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P237L018",
-      "kind": "source-candidate",
+      "id": "P237L018.definition_9_30",
+      "kind": "definition",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 237,
         "printed_page": "228",
         "line_start": 18,
-        "line_end": 20
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P237L022",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 22,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P237L024",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 24,
         "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 9 30",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Kernels and ranges are subspaces, with rank the dimension of the range.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_30",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.KernelAndRank",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Projections.lean",
+      "formal_statement": "def definition_9_30 (A : X \u2192\u2097[\u211d] Y) := finrank \u211d (LinearMap.range A)"
     },
     {
-      "id": "P237L026",
-      "kind": "source-candidate",
+      "id": "P237L026.definition_9_30_full",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 237,
         "printed_page": "228",
         "line_start": 26,
-        "line_end": 27
+        "line_end": 28
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 9 30 full",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Invertibility of an endomorphism is equivalent to full rank.",
+      "status": "verified",
+      "dependencies": [
+        "P237L018.definition_9_30"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_30_full",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FullRankOperator",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Projections.lean",
+      "formal_statement": "theorem definition_9_30_full [FiniteDimensional \u211d X] (A : X \u2192\u2097[\u211d] X) : Function.Bijective A \u2194 definition_9_30 A = finrank \u211d X"
     },
     {
-      "id": "P237L029",
-      "kind": "source-candidate",
+      "id": "P237L029.definition_9_30_zero",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
@@ -155602,245 +155483,93 @@
         "line_start": 29,
         "line_end": 30
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "definition 9 30 zero",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Rank zero means identically zero with full kernel.",
+      "status": "verified",
+      "dependencies": [
+        "P237L018.definition_9_30"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_30_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RankZeroOperator",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Projections.lean",
+      "formal_statement": "theorem definition_9_30_zero [FiniteDimensional \u211d X] (A : X \u2192\u2097[\u211d] Y) (h : definition_9_30 A = 0) : A = 0 \u2227 LinearMap.ker A = \u22a4"
     },
     {
-      "id": "P237L032",
-      "kind": "source-candidate",
+      "id": "P237L032.projection_9_31",
+      "kind": "definition",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 237,
         "printed_page": "228",
         "line_start": 32,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P237L035",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 35,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P237L038",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 38,
         "line_end": 38
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "projection 9 31",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A linear projection is idempotent exactly when it fixes its range.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.projection_9_31",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ProjectionCriterion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Projections.lean",
+      "formal_statement": "theorem projection_9_31 (P : X \u2192\u2097[\u211d] X) : P.comp P = P \u2194 \u2200 x \u2208 LinearMap.range P, P x = x"
     },
     {
-      "id": "P237L040",
-      "kind": "source-candidate",
+      "id": "P237L040.projection_9_31_split",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 237,
         "printed_page": "228",
         "line_start": 40,
-        "line_end": 41
+        "line_end": 50
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "projection 9 31 split",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Unique decomposition as a range element plus kernel element.",
+      "status": "verified",
+      "dependencies": [
+        "P237L032.projection_9_31"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.projection_9_31_split",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ProjectionSplitting",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Projections.lean",
+      "formal_statement": "theorem projection_9_31_split (P : X \u2192\u2097[\u211d] X) (h : P.comp P = P) (x : X) : \u2203! z : X \u00d7 X, z.1 \u2208 LinearMap.range P \u2227 z.2 \u2208 LinearMap.ker P \u2227 z.1 + z.2 = x"
     },
     {
-      "id": "P237L043",
-      "kind": "source-candidate",
+      "id": "P237L051.projection_9_31_exists",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 237,
         "printed_page": "228",
-        "line_start": 43,
-        "line_end": 43
+        "line_start": 51,
+        "line_end": 13,
+        "pdf_page_end": 238
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "projection 9 31 exists",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Every subspace occurs as a projection range.",
+      "status": "verified",
+      "dependencies": [
+        "P237L032.projection_9_31"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.projection_9_31_exists",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PrescribedRange",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Projections.lean",
+      "formal_statement": "theorem projection_9_31_exists (V : Submodule \u211d X) : \u2203 P : X \u2192\u2097[\u211d] X, P.comp P = P \u2227 LinearMap.range P = V"
     },
     {
-      "id": "P237L045",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 45,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P237L047",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 237,
-        "printed_page": "228",
-        "line_start": 47,
-        "line_end": 52
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P238L001",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 238,
-        "printed_page": "229",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P238L003",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 238,
-        "printed_page": "229",
-        "line_start": 3,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P238L007",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 238,
-        "printed_page": "229",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P238L009",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 238,
-        "printed_page": "229",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P238L011",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 238,
-        "printed_page": "229",
-        "line_start": 11,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P238L013",
-      "kind": "source-candidate",
+      "id": "P238L013.projection_9_31_infinite",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
@@ -155849,74 +155578,53 @@
         "line_start": 13,
         "line_end": 14
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "projection 9 31 infinite",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Every proper nonzero subspace is the range of infinitely many projections.",
+      "status": "verified",
+      "dependencies": [
+        "P237L032.projection_9_31",
+        "P237L051.projection_9_31_exists"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.projection_9_31_infinite",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.InfinitelyManyProjections",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Projections.lean",
+      "formal_statement": "theorem projection_9_31_infinite (V : Submodule \u211d X) (b : V \u2260 \u22a5) (t : V \u2260 \u22a4) : Set.Infinite {P : X \u2192\u2097[\u211d] X | P.comp P = P \u2227 LinearMap.range P = V}"
     },
     {
-      "id": "P238L016",
-      "kind": "source-candidate",
+      "id": "P238L016.theorem_9_32",
+      "kind": "theorem",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 238,
         "printed_page": "229",
         "line_start": 16,
-        "line_end": 21
+        "line_end": 17,
+        "pdf_page_end": 240
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 9 32",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "On a constant rank neighborhood a continuously differentiable coordinate change represents the map as its derivative plus a graph into the complementary kernel.",
+      "status": "verified",
+      "dependencies": [
+        "P230L023.theorem_9_24",
+        "P238L031.theorem_9_32_section",
+        "P238L041.theorem_9_32_change",
+        "P239L033.theorem_9_32_fiber",
+        "P240L003.theorem_9_32_graph",
+        "support.ch08.helper_rank_change"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_32",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ConstantRank",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Rank.lean",
+      "formal_statement": "theorem theorem_9_32 (hs : IsOpen s) (ha : a \u2208 s) (C : ContDiffOn \u211d 1 f s) (D : HasFDerivAt f A a) (r : \u2200 x \u2208 s, finrank \u211d (LinearMap.range (fderiv \u211d f x).toLinearMap) = finrank \u211d (LinearMap.range A.toLinearMap)) (pr : LinearMap.range P.toLinearMap = LinearMap.range A.toLinearMap) (pp : \u2200 y, P (P y) = P y) : \u2203 (U V : Set X) (G H : X \u2192 X) (\u03c6 : Y \u2192 Y), IsOpen U \u2227 a \u2208 U \u2227 U \u2286 s \u2227 IsOpen V \u2227 MapsTo G U V \u2227 MapsTo H V U \u2227 LeftInvOn H G U \u2227 RightInvOn H G V \u2227 ContDiffOn \u211d 1 H V \u2227 ContDiffOn \u211d 1 G U \u2227 IsOpen (A.toLinearMap.rangeRestrict '' V) \u2227 ContDiffOn \u211d 1 \u03c6 (A '' V) \u2227 (\u2200 y \u2208 A '' V, P (\u03c6 y) = 0) \u2227 \u2200 x \u2208 V, f (H x) = A x + \u03c6 (A x)"
     },
     {
-      "id": "P238L023",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 238,
-        "printed_page": "229",
-        "line_start": 23,
-        "line_end": 24
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P238L026",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 238,
-        "printed_page": "229",
-        "line_start": 26,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P238L029",
-      "kind": "source-candidate",
+      "id": "P238L029.theorem_9_32_zero",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
@@ -155925,773 +155633,156 @@
         "line_start": 29,
         "line_end": 30
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 9 32 zero",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A map with zero derivative on an open set is locally constant there.",
+      "status": "verified",
+      "dependencies": [
+        "P227L036.corollary_9_19"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_32_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RankZeroLocal",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/RankChange.lean",
+      "formal_statement": "theorem theorem_9_32_zero (hs : IsOpen s) (ha : a \u2208 s) (h : \u2200 x \u2208 s, HasFDerivAt f (0 : X \u2192L[\u211d] Y) x) : \u2200\u1da0 x in \ud835\udcdd a, f x = f a"
     },
     {
-      "id": "P238L032",
-      "kind": "source-candidate",
+      "id": "P238L031.theorem_9_32_section",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 238,
         "printed_page": "229",
-        "line_start": 32,
-        "line_end": 34
+        "line_start": 31,
+        "line_end": 39
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 9 32 section",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A linear right inverse exists on the range of the derivative.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_32_section",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RangeSection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/RankChange.lean",
+      "formal_statement": "theorem theorem_9_32_section (r : LinearMap.range P.toLinearMap = LinearMap.range A.toLinearMap) : \u2203 S : Y \u2192L[\u211d] X, \u2200 y, A (S y) = P y"
     },
     {
-      "id": "P238L036",
-      "kind": "source-candidate",
+      "id": "P238L041.theorem_9_32_change",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 238,
         "printed_page": "229",
-        "line_start": 36,
-        "line_end": 41
+        "line_start": 41,
+        "line_end": 30,
+        "pdf_page_end": 239
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 9 32 change",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The auxiliary coordinate map has identity derivative at the base point and its linear image is the projected map.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_rank_change"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_32_change",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RankCoordinateChange",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/RankChange.lean",
+      "formal_statement": "theorem theorem_9_32_change {S : Y \u2192L[\u211d] X} (D : HasFDerivAt f A a) (h : \u2200 y, A (S y) = P y) (p : \u2200 x, P (A x) = A x) : HasFDerivAt (helper_rank_change A S f) (ContinuousLinearEquiv.refl \u211d X : X \u2192L[\u211d] X) a \u2227 \u2200 x, A (helper_rank_change A S f x) = P (f x)"
     },
     {
-      "id": "P238L043",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 238,
-        "printed_page": "229",
-        "line_start": 43,
-        "line_end": 47
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L001",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L003",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L005",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L007",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L009",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L011",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 11,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L013",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 13,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L015",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 15,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L017",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 17,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L019",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 19,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L021",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 21,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L024",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 24,
-        "line_end": 28
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L030",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 30,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L033",
-      "kind": "source-candidate",
+      "id": "P239L033.theorem_9_32_fiber",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 239,
         "printed_page": "230",
         "line_start": 33,
-        "line_end": 34
+        "line_end": 3,
+        "pdf_page_end": 240
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 9 32 fiber",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The derivative kills the linear kernel and the transformed map is constant along each convex fiber.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_kernel"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_32_fiber",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ConstantRankFibers",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/RankFiber.lean",
+      "formal_statement": "theorem theorem_9_32_fiber (o : IsOpen V) (v : Convex \u211d V) (D : \u2200 x \u2208 V, DifferentiableAt \u211d H x) (C : \u2200 x \u2208 V, DifferentiableAt \u211d f (H x)) (r : \u2200 x \u2208 V, finrank \u211d (LinearMap.range (fderiv \u211d f (H x)).toLinearMap) = finrank \u211d (LinearMap.range A.toLinearMap)) (e : \u2200 x \u2208 V, P (f (H x)) = A x) {x y : X} (hx : x \u2208 V) (hy : y \u2208 V) (q : A x = A y) : f (H y) = f (H x)"
     },
     {
-      "id": "P239L036",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 36,
-        "line_end": 37
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L039",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 39,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L042",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 42,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L044",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 44,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L048",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 48,
-        "line_end": 48
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L050",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 50,
-        "line_end": 51
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L053",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 53,
-        "line_end": 53
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L055",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 55,
-        "line_end": 56
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L058",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 58,
-        "line_end": 60
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L062",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 62,
-        "line_end": 62
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L064",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 64,
-        "line_end": 65
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P239L067",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 239,
-        "printed_page": "230",
-        "line_start": 67,
-        "line_end": 69
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P240L001",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 240,
-        "printed_page": "231",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P240L003",
-      "kind": "source-candidate",
+      "id": "P240L003.theorem_9_32_graph",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 240,
         "printed_page": "231",
         "line_start": 3,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P240L009",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 240,
-        "printed_page": "231",
-        "line_start": 9,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P240L015",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 240,
-        "printed_page": "231",
-        "line_start": 15,
         "line_end": 17
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 9 32 graph",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The complementary graph function is continuously differentiable by local affine right inverses.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_32_graph",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SmoothGraph",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/RankGraph.lean",
+      "formal_statement": "theorem theorem_9_32_graph {S : Y \u2192L[\u211d] X} {b : X} (o : IsOpen V) (m : b \u2208 V) (C : ContDiffOn \u211d 1 (f \u2218 H) V) (e : \u2200 x \u2208 V, P (f (H x)) = A x) (p : \u2200 x, P (A x) = A x) (h : \u2200 y, A (S y) = P y) (q : \u2200 x \u2208 V, \u2200 y \u2208 V, A x = A y \u2192 f (H y) = f (H x)) : \u2203 W : Set X, \u2203 \u03c6 : Y \u2192 Y, IsOpen W \u2227 b \u2208 W \u2227 W \u2286 V \u2227 ContDiffOn \u211d 1 \u03c6 (A '' W) \u2227 (\u2200 y \u2208 A '' W, P (\u03c6 y) = 0) \u2227 \u2200 x \u2208 W, f (H x) = A x + \u03c6 (A x)"
     },
     {
-      "id": "P240L019",
-      "kind": "source-candidate",
+      "id": "P240L019.theorem_9_32_geometry",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 240,
         "printed_page": "231",
         "line_start": 19,
-        "line_end": 21
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P240L023",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 240,
-        "printed_page": "231",
-        "line_start": 23,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P240L025",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 240,
-        "printed_page": "231",
-        "line_start": 25,
-        "line_end": 28
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P240L030",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 240,
-        "printed_page": "231",
-        "line_start": 30,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P240L035",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 240,
-        "printed_page": "231",
-        "line_start": 35,
         "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 9 32 geometry",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The projection is bijective on the image and the transformed fibers are affine slices of codimension equal to the rank.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_32_geometry",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GraphAndLevelSets",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/RankGraph.lean",
+      "formal_statement": "theorem theorem_9_32_geometry (e : \u2200 x \u2208 V, P (f (H x)) = A x) {\u03c6 : Y \u2192 Y} (q : \u2200 x \u2208 V, f (H x) = A x + \u03c6 (A x)) : BijOn P ((f \u2218 H) '' V) (A '' V) \u2227 \u2200 x \u2208 V, \u2200 y \u2208 V, f (H x) = f (H y) \u2194 x - y \u2208 LinearMap.ker A.toLinearMap"
     },
     {
-      "id": "P240L038",
-      "kind": "source-candidate",
+      "id": "P240L039.determinant_intro",
+      "kind": "claim",
       "chapter": 9,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 240,
         "printed_page": "231",
-        "line_start": 38,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P240L040",
-      "kind": "source-candidate",
-      "chapter": 9,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 240,
-        "printed_page": "231",
-        "line_start": 40,
+        "line_start": 39,
         "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "determinant intro",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Vanishing determinant characterizes failure of invertibility.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.determinant_intro",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DeterminantCriterion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Rank.lean",
+      "formal_statement": "theorem determinant_intro (B : X \u2192\u2097[\u211d] X) : IsUnit B \u2194 B.det \u2260 0"
     },
     {
       "id": "P241L001",
@@ -216501,6 +215592,510 @@
       "covered_by": [
         "P236L018.example_9_29"
       ]
+    },
+    "P237L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P237L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L003.example_9_29_partials"
+      ]
+    },
+    "P237L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L003.example_9_29_partials"
+      ]
+    },
+    "P237L009": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P237L011": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P237L016": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P237L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L018.definition_9_30"
+      ]
+    },
+    "P237L022": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L018.definition_9_30"
+      ]
+    },
+    "P237L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L018.definition_9_30"
+      ]
+    },
+    "P237L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L026.definition_9_30_full"
+      ]
+    },
+    "P237L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L029.definition_9_30_zero"
+      ]
+    },
+    "P237L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L032.projection_9_31"
+      ]
+    },
+    "P237L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L032.projection_9_31"
+      ]
+    },
+    "P237L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L032.projection_9_31"
+      ]
+    },
+    "P237L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L040.projection_9_31_split"
+      ]
+    },
+    "P237L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L040.projection_9_31_split"
+      ]
+    },
+    "P237L045": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L040.projection_9_31_split"
+      ]
+    },
+    "P237L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L040.projection_9_31_split",
+        "P237L051.projection_9_31_exists"
+      ]
+    },
+    "P238L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L051.projection_9_31_exists"
+      ]
+    },
+    "P238L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L051.projection_9_31_exists"
+      ]
+    },
+    "P238L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L051.projection_9_31_exists"
+      ]
+    },
+    "P238L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L051.projection_9_31_exists"
+      ]
+    },
+    "P238L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L051.projection_9_31_exists"
+      ]
+    },
+    "P238L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P237L051.projection_9_31_exists",
+        "P238L013.projection_9_31_infinite"
+      ]
+    },
+    "P238L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32"
+      ]
+    },
+    "P238L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32"
+      ]
+    },
+    "P238L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32"
+      ]
+    },
+    "P238L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L029.theorem_9_32_zero"
+      ]
+    },
+    "P238L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L031.theorem_9_32_section"
+      ]
+    },
+    "P238L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L031.theorem_9_32_section",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P238L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change"
+      ]
+    },
+    "P239L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L048": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L050": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L053": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L055": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L058": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L062": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L064": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P239L067": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P240L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber"
+      ]
+    },
+    "P240L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber",
+        "P240L003.theorem_9_32_graph"
+      ]
+    },
+    "P240L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P240L003.theorem_9_32_graph"
+      ]
+    },
+    "P240L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P238L016.theorem_9_32",
+        "P240L003.theorem_9_32_graph"
+      ]
+    },
+    "P240L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P240L019.theorem_9_32_geometry"
+      ]
+    },
+    "P240L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P240L019.theorem_9_32_geometry"
+      ]
+    },
+    "P240L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P240L019.theorem_9_32_geometry"
+      ]
+    },
+    "P240L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P240L019.theorem_9_32_geometry"
+      ]
+    },
+    "P240L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P240L019.theorem_9_32_geometry"
+      ]
+    },
+    "P240L038": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P240L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P240L039.determinant_intro"
+      ]
     }
   },
   "page_audits": {
@@ -224846,6 +224441,135 @@
         "P236L042",
         "P236L044"
       ]
+    },
+    "237": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "5e69b0a1883bd934ec878e26adb2ca192e25e63a22185cc14ad07a639463d16c",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P237L003.example_9_29_partials",
+        "P237L018.definition_9_30",
+        "P237L026.definition_9_30_full",
+        "P237L029.definition_9_30_zero",
+        "P237L032.projection_9_31",
+        "P237L040.projection_9_31_split",
+        "P237L051.projection_9_31_exists"
+      ],
+      "excluded_ids": [
+        "P237L001",
+        "P237L003",
+        "P237L005",
+        "P237L009",
+        "P237L011",
+        "P237L016",
+        "P237L018",
+        "P237L022",
+        "P237L024",
+        "P237L026",
+        "P237L029",
+        "P237L032",
+        "P237L035",
+        "P237L038",
+        "P237L040",
+        "P237L043",
+        "P237L045",
+        "P237L047"
+      ]
+    },
+    "238": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "5401f8f8d83bdfae0adf71914ecd27aa750d25cd31bc421a464ae646a4e57723",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P237L051.projection_9_31_exists",
+        "P238L013.projection_9_31_infinite",
+        "P238L016.theorem_9_32",
+        "P238L029.theorem_9_32_zero",
+        "P238L031.theorem_9_32_section",
+        "P238L041.theorem_9_32_change"
+      ],
+      "excluded_ids": [
+        "P238L001",
+        "P238L003",
+        "P238L007",
+        "P238L009",
+        "P238L011",
+        "P238L013",
+        "P238L016",
+        "P238L023",
+        "P238L026",
+        "P238L029",
+        "P238L032",
+        "P238L036",
+        "P238L043"
+      ]
+    },
+    "239": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "6e6e642731f5dc3a0831f5511bc5f8a3255631d798e795717a37626a62314b49",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P238L016.theorem_9_32",
+        "P238L041.theorem_9_32_change",
+        "P239L033.theorem_9_32_fiber"
+      ],
+      "excluded_ids": [
+        "P239L001",
+        "P239L003",
+        "P239L005",
+        "P239L007",
+        "P239L009",
+        "P239L011",
+        "P239L013",
+        "P239L015",
+        "P239L017",
+        "P239L019",
+        "P239L021",
+        "P239L024",
+        "P239L030",
+        "P239L033",
+        "P239L036",
+        "P239L039",
+        "P239L042",
+        "P239L044",
+        "P239L048",
+        "P239L050",
+        "P239L053",
+        "P239L055",
+        "P239L058",
+        "P239L062",
+        "P239L064",
+        "P239L067"
+      ]
+    },
+    "240": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "9b3ecf21369c0d1ff37c7ef657cf560bb182f13b1e420520dd65f11ebd90a4fa",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P238L016.theorem_9_32",
+        "P239L033.theorem_9_32_fiber",
+        "P240L003.theorem_9_32_graph",
+        "P240L019.theorem_9_32_geometry",
+        "P240L039.determinant_intro"
+      ],
+      "excluded_ids": [
+        "P240L001",
+        "P240L003",
+        "P240L009",
+        "P240L015",
+        "P240L019",
+        "P240L023",
+        "P240L025",
+        "P240L030",
+        "P240L035",
+        "P240L038",
+        "P240L040"
+      ]
     }
   },
   "supporting_declarations": [
@@ -231892,6 +231616,26 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Blocks.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AugmentedEquivalence",
       "purpose": "Augmented Equivalence. Formal statement: def helper_augmented (A : X \u2243L[\u211d] X) (B : Y \u2192L[\u211d] X) : (X \u00d7 Y) \u2243L[\u211d] (X \u00d7 Y)"
+    },
+    {
+      "id": "support.ch08.helper_rank_change",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_rank_change",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/RankChange.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RankReparametrization",
+      "purpose": "Rank Reparametrization. Formal statement: def helper_rank_change (A : X \u2192L[\u211d] Y) (S : Y \u2192L[\u211d] X) (f : X \u2192 Y) (x : X)"
+    },
+    {
+      "id": "support.ch08.helper_kernel",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_kernel",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/RankChange.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.KernelByRankNullity",
+      "purpose": "Kernel By Rank Nullity. Formal statement: theorem helper_kernel (D : X \u2192L[\u211d] Y) (H : X \u2192L[\u211d] X) (r : finrank \u211d (LinearMap.range D.toLinearMap) = finrank \u211d (LinearMap.range A.toLinearMap)) (e : \u2200 x, P (D (H x)) = A x) {v : X} (z : A v = 0) : D (H v) = 0"
     }
   ],
   "source_issues": [
