@@ -6992,5 +6992,15 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Degree.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RadiusOrbitEndpoints",
     "purpose": "Radius Orbit Endpoints. Formal statement: theorem helper_orbit_end (r : ℝ) : helper_orbit r 0 = helper_orbit r (2 * π)"
+  },
+  {
+    "id": "support.ch08.helper_entries",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_entries",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MatrixNorm.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.StandardEntries",
+    "purpose": "Standard Entries. Formal statement: def helper_entries (A : E n →L[ℝ] E m) (i : Fin m) (j : Fin n)"
   }
 ]

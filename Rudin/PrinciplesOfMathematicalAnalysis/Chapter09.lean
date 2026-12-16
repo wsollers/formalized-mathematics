@@ -3,3 +3,11 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Dimension
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Operators
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OperatorNorm
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Inversion
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Matrices
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MatrixNorm
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Differential
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Chain
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Partials
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PartialExamples
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Gradient
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ConvexBound

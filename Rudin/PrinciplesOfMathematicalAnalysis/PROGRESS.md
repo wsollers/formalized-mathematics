@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 9 through PDF 218.
-Verified through Theorem 9.8. Seventeen disputed originals
+Updated 2026-12-16. Reviewed Chapter 9 through PDF 227.
+Verified through Theorem 9.19 and its corollary. Seventeen disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,14 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 218 (PDF 1–218) |
+| Fully image-audited pages | 227 (PDF 1–227) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,755 |
+| Verified source declarations | 1,786 |
 | Inventoried disputed source statements | 17 |
 | Total inventoried unverified source entries | 17 (17 disputed, 0 pending) |
-| Direct aliases checked | 2,299 |
-| Verified supporting declarations counted separately | 544 |
-| Chapter 9 verified source / supporting declarations | 35 / 0 |
+| Direct aliases checked | 2,331 |
+| Verified supporting declarations counted separately | 545 |
+| Chapter 9 verified source / supporting declarations | 66 / 1 |
 | Chapter 8 verified source / supporting declarations | 202 / 98 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
@@ -32,14 +32,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 2,078 |
-| Reviewed candidate dispositions | 3,544 |
+| Remaining unreviewed OCR paragraph candidates | 1,933 |
+| Reviewed candidate dispositions | 3,719 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,755 verified entries include definitions, examples, identities, claims,
+1,786 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -457,10 +457,18 @@ beta integral and the gamma ratio at shift 3/2.
 Chapter 9 through 9.8 covers subspaces, bases, dimension, linear maps,
 operator norms, stability of invertibility and continuity of inversion.
 
+Sections 9.9–9.19 use basis matrices and entrywise estimates. The
+punctured increment limit in (14) is equivalent to HasFDerivAt. The
+coordinate partials use line derivatives along Euclidean basis vectors.
+The two discontinuous examples reuse Chapter 4. The continuous
+counterexample uses the minimum of absolute coordinates, whose
+restriction to the diagonal is absolute value. Gradient and convex
+increment bounds use the Euclidean and operator norms.
+
 ## Validation
 
 PowerShell and Git Bash cascades and 17 regression tests passed through Chapter 8 Exercise 31.
-The shared compiler audit checked 2,299 declarations and 4,598 constants
+The shared compiler audit checked 2,331 declarations and 4,662 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -470,5 +478,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Section 9.9, PDF 219 / printed 210.
+The next source position is Definition 9.20, PDF 228 / printed 219.
 The PDF and OCR remain outside Git.

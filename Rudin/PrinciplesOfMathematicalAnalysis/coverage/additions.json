@@ -44090,5 +44090,730 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.InverseDifference",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Inversion.lean",
     "formal_statement": "theorem theorem_9_8_difference [NeZero n] (A B : Rˣ) (h : ‖(B : R) - (A : R)‖ < ‖(↑A⁻¹ : R)‖⁻¹) : (↑B⁻¹ : R) - (↑A⁻¹ : R) = (↑B⁻¹ : R) * ((A : R) - B) * (↑A⁻¹ : R) ∧ ‖(↑B⁻¹ : R) - (↑A⁻¹ : R)‖ ≤ (‖(↑A⁻¹ : R)‖⁻¹ - ‖(B : R) - (A : R)‖)⁻¹ * ‖(B : R) - (A : R)‖ * ‖(↑A⁻¹ : R)‖"
+  },
+  {
+    "id": "P219L003.matrices_9_9",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 219,
+      "printed_page": "210",
+      "line_start": 3,
+      "line_end": 21
+    },
+    "original_identifier": "matrices 9 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Each basis image expands with the corresponding column as coordinates.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MatrixColumns",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Matrices.lean",
+    "formal_statement": "theorem matrices_9_9 (A : X →ₗ[ℝ] Y) (j : ι) : A (b j) = ∑ i, LinearMap.toMatrix b d A i j • d i"
+  },
+  {
+    "id": "P219L019.matrices_9_9_range",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 219,
+      "printed_page": "210",
+      "line_start": 19,
+      "line_end": 23
+    },
+    "original_identifier": "matrices 9 9 range",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The column vectors span the range.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9_range",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ColumnSpan",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Matrices.lean",
+    "formal_statement": "theorem matrices_9_9_range (A : X →ₗ[ℝ] Y) : LinearMap.range A = span ℝ (range (fun j => A (b j)))"
+  },
+  {
+    "id": "P219L024.matrices_9_9_action",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 219,
+      "printed_page": "210",
+      "line_start": 24,
+      "line_end": 32
+    },
+    "original_identifier": "matrices 9 9 action",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Applying a map is matrix multiplication on coordinate vectors.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9_action",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CoordinateAction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Matrices.lean",
+    "formal_statement": "theorem matrices_9_9_action (A : X →ₗ[ℝ] Y) (x : X) : A x = ∑ i, (∑ j, LinearMap.toMatrix b d A i j * b.repr x j) • d i"
+  },
+  {
+    "id": "P219L033.matrices_9_9_bijective",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 219,
+      "printed_page": "210",
+      "line_start": 33,
+      "line_end": 43
+    },
+    "original_identifier": "matrices 9 9 bijective",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For fixed bases matrices correspond bijectively to linear maps.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9_bijective",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MatrixCorrespondence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Matrices.lean",
+    "formal_statement": "theorem matrices_9_9_bijective : Function.Bijective (LinearMap.toMatrix b d : (X →ₗ[ℝ] Y) → Matrix κ ι ℝ)"
+  },
+  {
+    "id": "P219L044.matrices_9_9_product",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 219,
+      "printed_page": "210",
+      "line_start": 44,
+      "line_end": 8,
+      "pdf_page_end": 220
+    },
+    "original_identifier": "matrices 9 9 product",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Matrix entries of the composition obey the product formula.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9_product",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MatrixComposition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Matrices.lean",
+    "formal_statement": "theorem matrices_9_9_product (A : X →ₗ[ℝ] Y) (B : Y →ₗ[ℝ] Z) (i : τ) (j : ι) : LinearMap.toMatrix b e (B.comp A) i j = ∑ k, LinearMap.toMatrix d e B i k * LinearMap.toMatrix b d A k j"
+  },
+  {
+    "id": "P220L009.matrices_9_9_estimate",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 220,
+      "printed_page": "211",
+      "line_start": 9,
+      "line_end": 13
+    },
+    "original_identifier": "matrices 9 9 estimate",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Schwarz gives a squared norm bound from standard entries.",
+    "status": "verified",
+    "dependencies": [
+      "P214L024.definition_9_1_standard",
+      "support.ch08.helper_entries"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9_estimate",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MatrixSchwarz",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MatrixNorm.lean",
+    "formal_statement": "theorem matrices_9_9_estimate (A : E n →L[ℝ] E m) (x : E n) : ‖A x‖ ^ 2 ≤ (∑ i, ∑ j, helper_entries A i j ^ 2) * ‖x‖ ^ 2"
+  },
+  {
+    "id": "P220L014.matrices_9_9_norm",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 220,
+      "printed_page": "211",
+      "line_start": 14,
+      "line_end": 16
+    },
+    "original_identifier": "matrices 9 9 norm",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Operator norm is bounded by the square root of the sum of squared entries.",
+    "status": "verified",
+    "dependencies": [
+      "P220L009.matrices_9_9_estimate",
+      "support.ch08.helper_entries"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9_norm",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MatrixNormBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MatrixNorm.lean",
+    "formal_statement": "theorem matrices_9_9_norm (A : E n →L[ℝ] E m) : ‖A‖ ≤ Real.sqrt (∑ i, ∑ j, helper_entries A i j ^ 2)"
+  },
+  {
+    "id": "P220L017.matrices_9_9_continuous",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 220,
+      "printed_page": "211",
+      "line_start": 17,
+      "line_end": 24
+    },
+    "original_identifier": "matrices 9 9 continuous",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous standard entries imply continuity in operator norm.",
+    "status": "verified",
+    "dependencies": [
+      "P066L038.squeeze_zero",
+      "P220L014.matrices_9_9_norm",
+      "support.ch08.helper_entries"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.matrices_9_9_continuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContinuousMatrixFamily",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MatrixNorm.lean",
+    "formal_statement": "theorem matrices_9_9_continuous {S : Type*} [TopologicalSpace S] (A : S → E n →L[ℝ] E m) (h : ∀ i j, Continuous fun p => helper_entries (A p) i j) : Continuous A"
+  },
+  {
+    "id": "P220L028.preliminaries_9_10",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 220,
+      "printed_page": "211",
+      "line_start": 28,
+      "line_end": 14,
+      "pdf_page_end": 221
+    },
+    "original_identifier": "preliminaries 9 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The scalar derivative is a punctured difference quotient limit, with scalar multiplication as the corresponding linear map.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.preliminaries_9_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ScalarDifferenceQuotient",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Differential.lean",
+    "formal_statement": "theorem preliminaries_9_10 (g : ℝ → ℝ) (t a : ℝ) : HasDerivAt g a t ↔ Tendsto (fun h => (g (t+h) - g t) / h) (𝓝[≠] 0) (𝓝 a)"
+  },
+  {
+    "id": "P221L006.preliminaries_9_10_linear",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 221,
+      "printed_page": "212",
+      "line_start": 6,
+      "line_end": 31
+    },
+    "original_identifier": "preliminaries 9 10 linear",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A vector determines the linear map on the real line and is recovered by evaluation at one.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.preliminaries_9_10_linear",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LineMaps",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Differential.lean",
+    "formal_statement": "theorem preliminaries_9_10_linear (y : W) : ∃! L : ℝ →L[ℝ] W, L 1 = y"
+  },
+  {
+    "id": "P221L015.preliminaries_9_10_vector",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 221,
+      "printed_page": "212",
+      "line_start": 15,
+      "line_end": 43
+    },
+    "original_identifier": "preliminaries 9 10 vector",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Vector differentiation on a real interval is equivalent to the vanishing normalized remainder.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.preliminaries_9_10_vector",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.VectorDifferenceQuotient",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Differential.lean",
+    "formal_statement": "theorem preliminaries_9_10_vector (g : ℝ → W) (t : ℝ) (y : W) : Tendsto (fun h => h⁻¹ • (g (t+h) - g t)) (𝓝[≠] 0) (𝓝 y) ↔ Tendsto (fun h => ‖g (t+h) - g t - h • y‖ / |h|) (𝓝[≠] 0) (𝓝 0)"
+  },
+  {
+    "id": "P221L045.definition_9_11",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 221,
+      "printed_page": "212",
+      "line_start": 45,
+      "line_end": 10,
+      "pdf_page_end": 222
+    },
+    "original_identifier": "definition 9 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Differentiability at an interior point is existence of a linear approximation with norm remainder divided by increment norm tending to zero.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TotalDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Differential.lean",
+    "formal_statement": "theorem definition_9_11 : HasFDerivAt f A x ↔ Tendsto (fun h => ‖f (x+h) - f x - A h‖ / ‖h‖) (𝓝[≠] 0) (𝓝 0)"
+  },
+  {
+    "id": "P221L053.definition_9_11_open",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 221,
+      "printed_page": "212",
+      "line_start": 53,
+      "line_end": 6,
+      "pdf_page_end": 222
+    },
+    "original_identifier": "definition 9 11 open",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "On an open set all sufficiently small increments stay in the domain and differentiability on the set is pointwise differentiability.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.definition_9_11_open",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.OpenDifferentiability",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Differential.lean",
+    "formal_statement": "theorem definition_9_11_open {s : Set V} (hs : IsOpen s) (hx : x ∈ s) (f : V → W) : (∀ᶠ h in 𝓝 (0:V), x+h ∈ s) ∧ (DifferentiableOn ℝ f s ↔ ∀ y ∈ s, DifferentiableAt ℝ f y)"
+  },
+  {
+    "id": "P222L014.theorem_9_12",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 222,
+      "printed_page": "213",
+      "line_start": 14,
+      "line_end": 25
+    },
+    "original_identifier": "theorem 9 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The linear map satisfying the total derivative limit is unique.",
+    "status": "verified",
+    "dependencies": [
+      "P221L045.definition_9_11"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.UniqueTotalDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Differential.lean",
+    "formal_statement": "theorem theorem_9_12 (a : Tendsto (fun h => ‖f (x+h) - f x - A h‖ / ‖h‖) (𝓝[≠] 0) (𝓝 0)) (b : Tendsto (fun h => ‖f (x+h) - f x - B h‖ / ‖h‖) (𝓝[≠] 0) (𝓝 0)) : A = B"
+  },
+  {
+    "id": "P222L027.remark_9_13",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 222,
+      "printed_page": "213",
+      "line_start": 27,
+      "line_end": 42
+    },
+    "original_identifier": "remark 9 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Decomposition into a linear part and a remainder with normalized norm tending to zero.",
+    "status": "verified",
+    "dependencies": [
+      "P221L045.definition_9_11"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.remark_9_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DerivativeRemainder",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Differential.lean",
+    "formal_statement": "theorem remark_9_13 : HasFDerivAt f A x ↔ ∃ r : V → W, (∀ h, f (x+h) - f x = A h + r h) ∧ Tendsto (fun h => ‖r h‖ / ‖h‖) (𝓝[≠] 0) (𝓝 0)"
+  },
+  {
+    "id": "P222L043.remark_9_13_continuity",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 222,
+      "printed_page": "213",
+      "line_start": 43,
+      "line_end": 59
+    },
+    "original_identifier": "remark 9 13 continuity",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The total derivative takes values in linear maps and differentiability implies continuity at the point.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.remark_9_13_continuity",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DifferentialContinuity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Differential.lean",
+    "formal_statement": "theorem remark_9_13_continuity (h : HasFDerivAt f A x) : fderiv ℝ f x = A ∧ ContinuousAt f x := ⟨h.fderiv, h.continuousAt⟩"
+  },
+  {
+    "id": "P223L003.example_9_14",
+    "kind": "example",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 223,
+      "printed_page": "214",
+      "line_start": 3,
+      "line_end": 17
+    },
+    "original_identifier": "example 9 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A linear map equals its own derivative with zero remainder.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_14",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LinearDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Chain.lean",
+    "formal_statement": "theorem example_9_14 (A : V →L[ℝ] W) (x : V) : fderiv ℝ A x = A ∧ ∀ h, A (x+h) - A x = A h"
+  },
+  {
+    "id": "P223L021.theorem_9_15",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 223,
+      "printed_page": "214",
+      "line_start": 21,
+      "line_end": 8,
+      "pdf_page_end": 224
+    },
+    "original_identifier": "theorem 9 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Differentiating a composition composes the two linear approximations.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TotalChainRule",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Chain.lean",
+    "formal_statement": "theorem theorem_9_15 {D : W →L[ℝ] U} (hf : HasFDerivAt f A x) (hg : HasFDerivAt g D (f x)) : HasFDerivAt (g ∘ f) (D.comp A) x := hg.comp x hf"
+  },
+  {
+    "id": "P223L032.theorem_9_15_estimate",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 223,
+      "printed_page": "214",
+      "line_start": 32,
+      "line_end": 8,
+      "pdf_page_end": 224
+    },
+    "original_identifier": "theorem 9 15 estimate",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounds on the intermediate increment and composite remainder from the two normalized errors.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_15_estimate",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ChainRemainderEstimate",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Chain.lean",
+    "formal_statement": "theorem theorem_9_15_estimate (A : V →L[ℝ] W) (D : W →L[ℝ] U) (h : V) (k : W) (z : U) (ε η : ℝ) (p : 0 ≤ η) (a : ‖k - A h‖ = ε * ‖h‖) (b : ‖z - D k‖ = η * ‖k‖) : ‖k‖ ≤ (‖A‖ + ε) * ‖h‖ ∧ ‖z - D (A h)‖ ≤ (‖D‖ * ε + (‖A‖ + ε) * η) * ‖h‖"
+  },
+  {
+    "id": "P224L012.partials_9_16",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 224,
+      "printed_page": "215",
+      "line_start": 12,
+      "line_end": 18
+    },
+    "original_identifier": "partials 9 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The vector function equals the sum of its component functions times coordinate vectors.",
+    "status": "verified",
+    "dependencies": [
+      "P214L024.definition_9_1_standard"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.partials_9_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ComponentExpansion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Partials.lean",
+    "formal_statement": "theorem partials_9_16 (f : E n → E m) (x : E n) : f x = ∑ i, f x i • vec i := (definition_9_1_standard _ _).symm"
+  },
+  {
+    "id": "P224L019.partials_9_16_limit",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 224,
+      "printed_page": "215",
+      "line_start": 19,
+      "line_end": 30
+    },
+    "original_identifier": "partials 9 16 limit",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A partial derivative is the scalar directional difference quotient limit along a coordinate vector.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.partials_9_16_limit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PartialLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Partials.lean",
+    "formal_statement": "theorem partials_9_16_limit (f : E n → E m) (x : E n) (i : Fin m) (j : Fin n) (a : ℝ) : HasLineDerivAt ℝ (fun y => f y i) a x (vec j) ↔ Tendsto (fun t : ℝ => (f (x + t • vec j) i - f x i) / t) (𝓝[≠] 0) (𝓝 a)"
+  },
+  {
+    "id": "P224L031.partials_9_16_examples",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 224,
+      "printed_page": "215",
+      "line_start": 31,
+      "line_end": 40
+    },
+    "original_identifier": "partials 9 16 examples",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Both Chapter 4 Exercise 7 functions have partial derivatives everywhere despite discontinuity.",
+    "status": "verified",
+    "dependencies": [
+      "P108L034.exercise_4_7",
+      "P108L034.exercise_4_7_discontinuous",
+      "P108L034.exercise_4_7_unbounded"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.partials_9_16_examples",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PartialExamples",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/PartialExamples.lean",
+    "formal_statement": "theorem partials_9_16_examples (n : ℕ) (hn : n ≤ 1) : (¬ ContinuousAt (exercise_4_7 n) (0,0)) ∧ ∀ x y : ℝ, DifferentiableAt ℝ (fun t => exercise_4_7 n (t,y)) x ∧ DifferentiableAt ℝ (fun t => exercise_4_7 n (x,t)) y"
+  },
+  {
+    "id": "P224L034.partials_9_16_continuous",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 224,
+      "printed_page": "215",
+      "line_start": 34,
+      "line_end": 40
+    },
+    "original_identifier": "partials 9 16 continuous",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Existence of partials even with continuity does not force differentiability.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.partials_9_16_continuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ContinuousPartialCounterexample",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/PartialExamples.lean",
+    "formal_statement": "theorem partials_9_16_continuous : ∃ f : ℝ × ℝ → ℝ, Continuous f ∧ DifferentiableAt ℝ (fun x => f (x,0)) 0 ∧ DifferentiableAt ℝ (fun y => f (0,y)) 0 ∧ ¬DifferentiableAt ℝ f (0,0)"
+  },
+  {
+    "id": "P224L040.theorem_9_17",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 224,
+      "printed_page": "215",
+      "line_start": 40,
+      "line_end": 20,
+      "pdf_page_end": 225
+    },
+    "original_identifier": "theorem 9 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Differentiability gives all component partials as the columns of the total derivative.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_entries"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DerivativeColumns",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Partials.lean",
+    "formal_statement": "theorem theorem_9_17 (h : HasFDerivAt f A x) (i : Fin m) (j : Fin n) : HasLineDerivAt ℝ (fun y => f y i) (helper_entries A i j) x (vec j)"
+  },
+  {
+    "id": "P225L022.theorem_9_17_action",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 225,
+      "printed_page": "216",
+      "line_start": 22,
+      "line_end": 36
+    },
+    "original_identifier": "theorem 9 17 action",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The derivative acts by matrix multiplication using the partial derivatives.",
+    "status": "verified",
+    "dependencies": [
+      "P214L024.definition_9_1_standard",
+      "P224L040.theorem_9_17",
+      "support.ch08.helper_entries"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_17_action",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.JacobianAction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Partials.lean",
+    "formal_statement": "theorem theorem_9_17_action (h : HasFDerivAt f A x) (v : E n) : A v = ∑ i, (∑ j, lineDeriv ℝ (fun y => f y i) x (vec j) * v j) • vec i"
+  },
+  {
+    "id": "P225L038.example_9_18",
+    "kind": "example",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 225,
+      "printed_page": "216",
+      "line_start": 38,
+      "line_end": 18,
+      "pdf_page_end": 226
+    },
+    "original_identifier": "example 9 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The derivative of a scalar function along a curve is the sum of partials times velocity coordinates.",
+    "status": "verified",
+    "dependencies": [
+      "P214L024.definition_9_1_standard"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CurveChainRule",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gradient.lean",
+    "formal_statement": "theorem example_9_18 (h : DifferentiableAt ℝ f (γ t)) (d : HasDerivAt γ v t) : HasDerivAt (f ∘ γ) (∑ j, lineDeriv ℝ f (γ t) (vec j) * v j) t"
+  },
+  {
+    "id": "P226L019.example_9_18_gradient",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 226,
+      "printed_page": "217",
+      "line_start": 19,
+      "line_end": 30
+    },
+    "original_identifier": "example 9 18 gradient",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The gradient has partial derivatives as coordinates and pairs with velocity to give the scalar derivative.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_18_gradient",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.GradientFormula",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gradient.lean",
+    "formal_statement": "theorem example_9_18_gradient (h : DifferentiableAt ℝ f x) (v : E n) : (∀ j, gradient f x j = lineDeriv ℝ f x (vec j)) ∧ fderiv ℝ f x v = ⟪gradient f x, v⟫"
+  },
+  {
+    "id": "P226L032.example_9_18_direction",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 226,
+      "printed_page": "217",
+      "line_start": 32,
+      "line_end": 13,
+      "pdf_page_end": 227
+    },
+    "original_identifier": "example 9 18 direction",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Directional difference quotients converge to the gradient dotted with the direction.",
+    "status": "verified",
+    "dependencies": [
+      "P226L019.example_9_18_gradient"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_18_direction",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DirectionalLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gradient.lean",
+    "formal_statement": "theorem example_9_18_direction (h : DifferentiableAt ℝ f x) (v : E n) : Tendsto (fun t : ℝ => (f (x + t • v) - f x) / t) (𝓝[≠] 0) (𝓝 ⟪gradient f x, v⟫)"
+  },
+  {
+    "id": "P227L006.example_9_18_maximum",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 227,
+      "printed_page": "218",
+      "line_start": 6,
+      "line_end": 8
+    },
+    "original_identifier": "example 9 18 maximum",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "When the gradient is nonzero its normalization maximizes directional derivatives.",
+    "status": "verified",
+    "dependencies": [
+      "P226L019.example_9_18_gradient"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.example_9_18_maximum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MaximalDirection",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Gradient.lean",
+    "formal_statement": "theorem example_9_18_maximum (h : DifferentiableAt ℝ f x) (p : gradient f x ≠ 0) : let u := ‖gradient f x‖⁻¹ • gradient f x ‖u‖ = 1 ∧ ∀ v : E n, ‖v‖ = 1 → lineDeriv ℝ f x v ≤ lineDeriv ℝ f x u"
+  },
+  {
+    "id": "P227L015.theorem_9_19",
+    "kind": "theorem",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 227,
+      "printed_page": "218",
+      "line_start": 15,
+      "line_end": 34
+    },
+    "original_identifier": "theorem 9 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A derivative bound on an open convex domain bounds increments.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.theorem_9_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ConvexDerivativeBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ConvexBound.lean",
+    "formal_statement": "theorem theorem_9_19 {s : Set V} (hs : Convex ℝ s) (hf : ∀ z ∈ s, DifferentiableAt ℝ f z) {M : ℝ} (h : ∀ z ∈ s, ‖fderiv ℝ f z‖ ≤ M) {a b : V} (ha : a ∈ s) (hb : b ∈ s) : ‖f b - f a‖ ≤ M * ‖b - a‖ := hs.norm_image_sub_le_of_norm_fderiv_le hf h ha hb"
+  },
+  {
+    "id": "P227L036.corollary_9_19",
+    "kind": "corollary",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 227,
+      "printed_page": "218",
+      "line_start": 36,
+      "line_end": 39
+    },
+    "original_identifier": "corollary 9 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Zero derivative on the convex domain implies constancy.",
+    "status": "verified",
+    "dependencies": [
+      "P227L015.theorem_9_19"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.corollary_9_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ConvexConstant",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ConvexBound.lean",
+    "formal_statement": "theorem corollary_9_19 {s : Set V} (hs : Convex ℝ s) (hf : ∀ z ∈ s, DifferentiableAt ℝ f z) (h : ∀ z ∈ s, fderiv ℝ f z = 0) {a b : V} (ha : a ∈ s) (hb : b ∈ s) : f b = f a"
   }
 ]

@@ -922,3 +922,11 @@ become continuous linear maps by finite dimensionality. Their operator
 norm equals the unit ball supremum. Positive dimension in 9.6 and 9.8
 allows arbitrary real bounds and reciprocals of inverse norms. Units of
 the endomorphism ring carry both inverse identities.
+
+Sections 9.9–9.19 use basis matrices and entrywise estimates. The
+punctured increment limit in (14) is equivalent to HasFDerivAt. The
+coordinate partials use line derivatives along Euclidean basis vectors.
+The two discontinuous examples reuse Chapter 4. The continuous
+counterexample uses the minimum of absolute coordinates, whose
+restriction to the diagonal is absolute value. Gradient and convex
+increment bounds use the Euclidean and operator norms.
