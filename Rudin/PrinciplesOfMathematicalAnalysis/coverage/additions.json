@@ -40562,11 +40562,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Smooth extension of the exponential of negative reciprocal square with every derivative zero at the origin.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_flat"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_1",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FlatExponential",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises01.lean",
+    "formal_statement": "theorem exercise_8_1 : let f := fun x : ℝ => if x ≠ 0 then exp (-1/x^2) else 0 ContDiff ℝ ∞ f ∧ ∀ n : ℕ, iteratedDeriv n f 0 = 0"
   },
   {
     "id": "P205L012.exercise_8_2",
@@ -40583,11 +40586,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Two unequal iterated sums of the signed triangular array.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P205L012.exercise_8_2_row",
+      "P205L012.exercise_8_2_column",
+      "P205L012.exercise_8_2_array"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_2",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TriangularArray",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises02.lean",
+    "formal_statement": "theorem exercise_8_2 : HasSum (fun i => ∑' j, SignedTriangle i j) (-2) ∧ HasSum (fun j => ∑' i, SignedTriangle i j) 0"
   },
   {
     "id": "P205L024.exercise_8_3",
@@ -40604,11 +40612,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Interchange nonnegative double sums including infinite outcomes.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_3",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NonnegativeDoubleSum",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises02.lean",
+    "formal_statement": "theorem exercise_8_3 (a : ℕ → ℕ → ℝ≥0∞) : (∑' i, ∑' j, a i j) = ∑' j, ∑' i, a i j"
   },
   {
     "id": "P205L029.exercise_8_4",
@@ -40625,11 +40634,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Difference quotients for exponential and logarithm, variable power limit at zero and exponential sequence limit.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_4",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BasicLimits",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises04.lean",
+    "formal_statement": "theorem exercise_8_4 {b : ℝ} (hb : 0 < b) : Tendsto (fun x : ℝ => (b^x-1)/x) (𝓝[≠] 0) (𝓝 (log b)) ∧ Tendsto (fun x : ℝ => log (1+x)/x) (𝓝[≠] 0) (𝓝 1) ∧ Tendsto (fun x : ℝ => (1+x)^(1/x)) (𝓝[≠] 0) (𝓝 (exp 1)) ∧ ∀ t : ℝ, Tendsto (fun n : ℕ => (1+t/n)^n) atTop (𝓝 (exp t))"
   },
   {
     "id": "P206L003.exercise_8_5",
@@ -40646,11 +40656,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Four limits involving variable powers, nth roots and trigonometric differences.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_cosine_limit",
+      "support.ch08.helper_sine_limit",
+      "support.ch08.helper_tangent_limit"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_5",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RefinedLimits",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises05.lean",
+    "formal_statement": "theorem exercise_8_5 : Tendsto (fun x : ℝ => (tan x-x)/(x*(1-cos x))) (𝓝[≠] 0) (𝓝 (2/3)) ∧ Tendsto (fun x : ℝ => (x-sin x)/(tan x-x)) (𝓝[≠] 0) (𝓝 (1/2))"
   },
   {
     "id": "P206L018.exercise_8_6",
@@ -40667,11 +40682,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Determine nonzero differentiable and continuous solutions of the multiplicative addition equation.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_6",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialEquation",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises06.lean",
+    "formal_statement": "theorem exercise_8_6 {f : ℝ → ℝ} (E : ∀ x y, f x * f y = f (x+y)) (C : Continuous f) : f = 0 ∨ ∃ c : ℝ, ∀ x, f x = exp (c*x)"
   },
   {
     "id": "P206L026.exercise_8_7",
@@ -40688,11 +40704,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Strict bounds for the sine quotient on the first quadrant.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_7",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.JordanBounds",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises06.lean",
+    "formal_statement": "theorem exercise_8_7 {x : ℝ} (h : 0 < x) (H : x < π/2) : 2/π < sin x/x ∧ sin x/x < 1"
   },
   {
     "id": "P206L028.exercise_8_8",
@@ -40709,11 +40726,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Sine of integer multiples and failure for a fractional multiplier.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_8",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.MultipleAngleBound",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises06.lean",
+    "formal_statement": "theorem exercise_8_8 (n : ℕ) (x : ℝ) : |sin (n*x)| ≤ n*|sin x|"
   },
   {
     "id": "P206L032.exercise_8_9",
@@ -40730,11 +40748,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Convergence and numerical value of the harmonic correction and threshold estimate for sum greater than one hundred.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_9",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.EulerConstant",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises09.lean",
+    "formal_statement": "theorem exercise_8_9 : Tendsto (fun n : ℕ => (harmonic n:ℝ)-log n) atTop (𝓝 eulerMascheroniConstant)"
   },
   {
     "id": "P206L038.exercise_8_10",
@@ -40752,11 +40771,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Divergence of reciprocal primes and comparison by a finite Euler product.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_10",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PrimeReciprocals",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises10.lean",
+    "formal_statement": "theorem exercise_8_10 : ¬ Summable (fun p : Nat.Primes => (1 / p : ℝ))"
   },
   {
     "id": "P207L013.exercise_8_11",
@@ -41855,5 +41875,297 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FactorialStirling",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
     "formal_statement": "theorem theorem_8_22_factorial : Tendsto (fun n : ℕ => (n.factorial:ℝ) / (((n:ℝ)/exp 1)^n * √(2*π*n))) atTop (𝓝 1)"
+  },
+  {
+    "id": "P205L012.exercise_8_2_array",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 205,
+      "printed_page": "196",
+      "line_start": 12,
+      "line_end": 23
+    },
+    "original_identifier": "exercise 8 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Two unequal iterated sums of the signed triangular array.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_2_array",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SignedTriangle",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises02.lean",
+    "formal_statement": "def exercise_8_2_array (i j : ℕ) : ℝ"
+  },
+  {
+    "id": "P205L012.exercise_8_2_row",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 205,
+      "printed_page": "196",
+      "line_start": 12,
+      "line_end": 23
+    },
+    "original_identifier": "exercise 8 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Two unequal iterated sums of the signed triangular array.",
+    "status": "verified",
+    "dependencies": [
+      "P205L012.exercise_8_2_array"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_2_row",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SignedRowSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises02.lean",
+    "formal_statement": "theorem exercise_8_2_row (i : ℕ) : HasSum (SignedTriangle i) (-((1/2:ℝ)^i))"
+  },
+  {
+    "id": "P205L012.exercise_8_2_column",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 205,
+      "printed_page": "196",
+      "line_start": 12,
+      "line_end": 23
+    },
+    "original_identifier": "exercise 8 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Two unequal iterated sums of the signed triangular array.",
+    "status": "verified",
+    "dependencies": [
+      "P205L012.exercise_8_2_array"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_2_column",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SignedColumnSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises02.lean",
+    "formal_statement": "theorem exercise_8_2_column (j : ℕ) : HasSum (fun i => SignedTriangle i j) 0"
+  },
+  {
+    "id": "P206L003.exercise_8_5_a",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 3,
+      "line_end": 17
+    },
+    "original_identifier": "exercise 8 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Four limits involving variable powers, nth roots and trigonometric differences.",
+    "status": "verified",
+    "dependencies": [
+      "P204L006.theorem_8_22_zero",
+      "P204L006.theorem_8_22_formula",
+      "P204L013.theorem_8_22_continuous",
+      "support.ch08.helper_exp_ratio",
+      "P204L003.stirling_aux"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_5_a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialPowerError",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises05.lean",
+    "formal_statement": "theorem exercise_8_5_a : Tendsto (fun x : ℝ => (exp 1 - (1+x)^(1/x))/x) (𝓝[≠] 0) (𝓝 (exp 1/2))"
+  },
+  {
+    "id": "P206L003.exercise_8_5_b",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 3,
+      "line_end": 17
+    },
+    "original_identifier": "exercise 8 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Four limits involving variable powers, nth roots and trigonometric differences.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_exp_ratio"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_5_b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RootPowerError",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises05.lean",
+    "formal_statement": "theorem exercise_8_5_b : Tendsto (fun n : ℕ => (n:ℝ)/log n * ((n:ℝ)^(1/(n:ℝ))-1)) atTop (𝓝 1)"
+  },
+  {
+    "id": "P206L018.exercise_8_6_nonzero",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 18,
+      "line_end": 25
+    },
+    "original_identifier": "exercise 8 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Determine nonzero differentiable and continuous solutions of the multiplicative addition equation.",
+    "status": "verified",
+    "dependencies": [
+      "P206L018.exercise_8_6"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_6_nonzero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NonzeroExponentialEquation",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises06.lean",
+    "formal_statement": "theorem exercise_8_6_nonzero {f : ℝ → ℝ} (E : ∀ x y, f x * f y = f (x+y)) (N : f ≠ 0) (H : Differentiable ℝ f ∨ Continuous f) : ∃ c : ℝ, ∀ x, f x = exp (c*x)"
+  },
+  {
+    "id": "P206L028.exercise_8_8_fraction",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 28,
+      "line_end": 31
+    },
+    "original_identifier": "exercise 8 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sine of integer multiples and failure for a fractional multiplier.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_8_fraction",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FractionalAngleCounterexample",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises06.lean",
+    "formal_statement": "theorem exercise_8_8_fraction : |sin ((1/2)*π)| > (1/2)*|sin π|"
+  },
+  {
+    "id": "P206L032.exercise_8_9_error",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 32,
+      "line_end": 37
+    },
+    "original_identifier": "exercise 8 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergence and numerical value of the harmonic correction and threshold estimate for sum greater than one hundred.",
+    "status": "verified",
+    "dependencies": [
+      "P206L032.exercise_8_9",
+      "support.ch08.helper_shift_step",
+      "support.ch08.helper_shift"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_9_error",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.EulerConstantError",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises09.lean",
+    "formal_statement": "theorem exercise_8_9_error {n : ℕ} (hn : 1 ≤ n) : ShiftedHarmonic n ≤ eulerMascheroniConstant ∧ eulerMascheroniConstant ≤ ShiftedHarmonic n + 1/(2*(n:ℝ)^2)"
+  },
+  {
+    "id": "P206L032.exercise_8_9_threshold",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 32,
+      "line_end": 37
+    },
+    "original_identifier": "exercise 8 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergence and numerical value of the harmonic correction and threshold estimate for sum greater than one hundred.",
+    "status": "verified",
+    "dependencies": [
+      "P206L032.exercise_8_9_error",
+      "support.ch08.helper_shift"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_9_threshold",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HarmonicPowerThreshold",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises09.lean",
+    "formal_statement": "theorem exercise_8_9_threshold (m : ℕ) : 100 < (harmonic (10^m):ℝ) ↔ 44 ≤ m"
+  },
+  {
+    "id": "P206L032.exercise_8_9_digits",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 32,
+      "line_end": 37
+    },
+    "original_identifier": "exercise 8 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergence and numerical value of the harmonic correction and threshold estimate for sum greater than one hundred.",
+    "status": "verified",
+    "dependencies": [
+      "P206L032.exercise_8_9_error",
+      "support.ch08.helper_shift"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_9_digits",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.EulerConstantDigits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises09.lean",
+    "formal_statement": "theorem exercise_8_9_digits : 0.5772 < eulerMascheroniConstant ∧ eulerMascheroniConstant < 0.5773"
+  },
+  {
+    "id": "P206L038.exercise_8_10_exp",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 38,
+      "line_end": 12,
+      "pdf_page_end": 207
+    },
+    "original_identifier": "exercise 8 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Divergence of reciprocal primes and comparison by a finite Euler product.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_10_exp",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.EulerFactorEstimate",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises10.lean",
+    "formal_statement": "theorem exercise_8_10_exp {x : ℝ} (h : 0 ≤ x) (H : x ≤ 1/2) : (1-x)⁻¹ ≤ exp (2*x)"
+  },
+  {
+    "id": "P206L038.exercise_8_10_product",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 206,
+      "printed_page": "197",
+      "line_start": 38,
+      "line_end": 12,
+      "pdf_page_end": 207
+    },
+    "original_identifier": "exercise 8 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Divergence of reciprocal primes and comparison by a finite Euler product.",
+    "status": "verified",
+    "dependencies": [
+      "P206L038.exercise_8_10_exp"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_10_product",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FiniteEulerProductComparison",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises10.lean",
+    "formal_statement": "theorem exercise_8_10_product (N : ℕ) : (harmonic N:ℝ) ≤ ∏ p ∈ (N+1).primesBelow, (1-(p:ℝ)⁻¹)⁻¹ ∧ (∏ p ∈ (N+1).primesBelow, (1-(p:ℝ)⁻¹)⁻¹) ≤ exp (∑ p ∈ (N+1).primesBelow, 2*(p:ℝ)⁻¹) ∧ ∀ p ∈ (N+1).primesBelow, HasSum (fun n : ℕ => ((p:ℝ)⁻¹)^n) (1-(p:ℝ)⁻¹)⁻¹"
   }
 ]

@@ -22,3 +22,10 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Gaussian
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Correction
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Rescaling
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Stirling
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises01
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises02
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises04
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises05
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises06
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises09
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exercises10

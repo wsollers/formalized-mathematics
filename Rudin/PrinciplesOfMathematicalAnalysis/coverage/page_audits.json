@@ -7314,7 +7314,10 @@
       "P205L004.exercise_8_1",
       "P205L012.exercise_8_2",
       "P205L024.exercise_8_3",
-      "P205L029.exercise_8_4"
+      "P205L029.exercise_8_4",
+      "P205L012.exercise_8_2_array",
+      "P205L012.exercise_8_2_row",
+      "P205L012.exercise_8_2_column"
     ],
     "excluded_ids": [
       "P205L001",
@@ -7343,7 +7346,16 @@
       "P206L026.exercise_8_7",
       "P206L028.exercise_8_8",
       "P206L032.exercise_8_9",
-      "P206L038.exercise_8_10"
+      "P206L038.exercise_8_10",
+      "P206L003.exercise_8_5_a",
+      "P206L003.exercise_8_5_b",
+      "P206L018.exercise_8_6_nonzero",
+      "P206L028.exercise_8_8_fraction",
+      "P206L032.exercise_8_9_error",
+      "P206L032.exercise_8_9_threshold",
+      "P206L032.exercise_8_9_digits",
+      "P206L038.exercise_8_10_exp",
+      "P206L038.exercise_8_10_product"
     ],
     "excluded_ids": [
       "P206L001",
@@ -7371,7 +7383,9 @@
       "P206L038.exercise_8_10",
       "P207L013.exercise_8_11",
       "P207L021.exercise_8_12",
-      "P207L029.exercise_8_13"
+      "P207L029.exercise_8_13",
+      "P206L038.exercise_8_10_exp",
+      "P206L038.exercise_8_10_product"
     ],
     "excluded_ids": [
       "P207L001",

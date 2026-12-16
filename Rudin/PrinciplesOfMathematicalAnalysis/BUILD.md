@@ -127,3 +127,5 @@ cover 8.10–8.13.
 The modules LocalFourier, Density, Parseval, Gamma, Beta and Gaussian cover 8.14–8.21.
 
 Correction, Rescaling and Stirling cover 8.22.
+
+Exercises01, Exercises02, Exercises04, Exercises05, Exercises06, Exercises09 and Exercises10 cover the first ten exercises.

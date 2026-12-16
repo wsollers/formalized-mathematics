@@ -6326,5 +6326,100 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stirling.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingJointLimit",
     "purpose": "Stirling Joint Limit. Formal statement: theorem helper_joint {ι : Type*} {l : Filter ι} {x t : ι → ℝ} {s : ℝ} (X : Tendsto x l atTop) (T : Tendsto t l (𝓝 s)) : Tendsto (fun i => StirlingDomination (x i) (t i)) l (𝓝 (exp (-(s^2))))"
+  },
+  {
+    "id": "support.ch08.helper_flat",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_flat",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises01.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GlueVanishesToAllOrders",
+    "purpose": "Glue Vanishes To All Orders. Formal statement: theorem helper_flat (n : ℕ) : iteratedDeriv n expNegInvGlue 0 = 0"
+  },
+  {
+    "id": "support.ch08.helper_exp_ratio",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_exp_ratio",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises05.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialRatioLimit",
+    "purpose": "Exponential Ratio Limit. Formal statement: theorem helper_exp_ratio : Tendsto (fun z : ℝ => (exp z-1)/z) (𝓝[≠] 0) (𝓝 1)"
+  },
+  {
+    "id": "support.ch08.helper_cosine_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cosine_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises05.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.QuadraticCosineLimit",
+    "purpose": "Quadratic Cosine Limit. Formal statement: theorem helper_cosine_limit : Tendsto (fun x : ℝ => (1-cos x)/x^2) (𝓝[≠] 0) (𝓝 (1/2))"
+  },
+  {
+    "id": "support.ch08.helper_sine_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_cosine_limit"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sine_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises05.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CubicSineLimit",
+    "purpose": "Cubic Sine Limit. Formal statement: theorem helper_sine_limit : Tendsto (fun x : ℝ => (x-sin x)/x^3) (𝓝[≠] 0) (𝓝 (1/6))"
+  },
+  {
+    "id": "support.ch08.helper_tangent_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_cosine_limit",
+      "support.ch08.helper_sine_limit"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_tangent_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises05.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CubicTangentLimit",
+    "purpose": "Cubic Tangent Limit. Formal statement: theorem helper_tangent_limit : Tendsto (fun x : ℝ => (tan x-x)/x^3) (𝓝[≠] 0) (𝓝 (1/3))"
+  },
+  {
+    "id": "support.ch08.helper_log_error",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P204L003.stirling_aux",
+      "P204L013.theorem_8_22_strict",
+      "P204L006.theorem_8_22_zero",
+      "P204L006.theorem_8_22_formula",
+      "support.ch08.helper_den",
+      "support.ch08.helper_cont"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_log_error",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises09.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogarithmicRemainderBounds",
+    "purpose": "Logarithmic Remainder Bounds. Formal statement: theorem helper_log_error {u : ℝ} (p : 0 < u) : u-u^2/2 ≤ log (1+u) ∧ log (1+u) ≤ u-u^2/(2*(1+u))"
+  },
+  {
+    "id": "support.ch08.helper_shift",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_shift",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises09.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ShiftedHarmonic",
+    "purpose": "Shifted Harmonic. Formal statement: def helper_shift (n : ℕ) := (harmonic n:ℝ)-log n - 1/(2*(n:ℝ))"
+  },
+  {
+    "id": "support.ch08.helper_shift_step",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_log_error",
+      "support.ch08.helper_shift"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_shift_step",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exercises09.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ShiftedHarmonicIncrements",
+    "purpose": "Shifted Harmonic Increments. Formal statement: theorem helper_shift_step {n : ℕ} (hn : 1 ≤ n) : ShiftedHarmonic n ≤ ShiftedHarmonic (n+1) ∧ ShiftedHarmonic (n+1) + 1/(2*((n:ℝ)+1)^2) ≤ ShiftedHarmonic n + 1/(2*(n:ℝ)^2)"
   }
 ]

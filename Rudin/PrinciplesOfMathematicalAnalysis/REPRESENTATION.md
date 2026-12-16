@@ -860,3 +860,12 @@ At x = 2 and s = -1 the integrand is zero by definition. The proof
 uses the nonnegative lower bound and the strict Gaussian upper bound.
 The real limit uses dominated convergence. The factorial form follows
 by restricting the argument to the natural numbers.
+
+Exercise 1 composes the smooth one-sided exponential with the squaring
+map. Exercise 2 numbers rows and columns from zero and proves each inner
+sum before the two outer sums. Exercise 3 uses extended nonnegative reals
+to retain divergence to infinity. Exercise 6 classifies the identically
+zero solution separately. Exercise 9 proves the printed digits using the
+exact 128th harmonic number and explicit logarithmic error bounds.
+Exercise 10 uses the sum over smooth numbers to recover the finite product
+bound for all primes at most N.
