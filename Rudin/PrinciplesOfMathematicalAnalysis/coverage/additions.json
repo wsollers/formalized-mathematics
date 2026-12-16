@@ -50926,11 +50926,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Nonnegative coordinates of sum at most one define the simplex.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_simplex",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnitSimplex",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Simplex.lean",
+    "formal_statement": "def example_10_4_simplex (n : ℕ) : Set (R n)"
   },
   {
     "id": "P256L020.example_10_4_tetrahedron",
@@ -50947,11 +50948,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The three dimensional simplex is the convex hull of zero and the coordinate vectors.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_tetrahedron",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TetrahedronVertices",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Simplex.lean",
+    "formal_statement": "theorem example_10_4_tetrahedron (n : ℕ) : Q n = convexHull ℝ (insert 0 (Set.range fun i : Fin n => (Pi.single i 1 : R n)))"
   },
   {
     "id": "P256L021.example_10_4",
@@ -50968,11 +50972,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Formula (4) extends by zero to integrate over the unit cube.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P255L012.definition_10_1_integral",
+      "P256L019.example_10_4_simplex"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexIntegral",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Simplex.lean",
+    "formal_statement": "def example_10_4 (f : (R n) → ℝ)"
   },
   {
     "id": "P256L033.example_10_4_cutoff",
@@ -50989,11 +50997,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Piecewise linear cutoff (5).",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_cutoff",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexCutoff",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cutoff.lean",
+    "formal_statement": "def example_10_4_cutoff (δ t : ℝ) := max 0 (min 1 ((1-t)/δ))"
   },
   {
     "id": "P256L038.example_10_4_weight",
@@ -51010,11 +51019,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Multiply the extension by the cutoff of the coordinate sum (6).",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L033.example_10_4_cutoff"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_weight",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexWeight",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cutoff.lean",
+    "formal_statement": "def example_10_4_weight (δ : ℝ) (f : (R n) → ℝ) (x : R n)"
   },
   {
     "id": "P256L038.example_10_4_continuous",
@@ -51031,11 +51044,40 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The weighted function is continuous.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L033.example_10_4_cutoff",
+      "P256L038.example_10_4_weight",
+      "P256L019.example_10_4_closed"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_continuous",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WeightedSimplexContinuity",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cutoff.lean",
+    "formal_statement": "theorem example_10_4_continuous (C : ContinuousOn f (Q n)) (δ : ℝ) : ContinuousOn (W δ f) (I n)"
+  },
+  {
+    "id": "P256L042.simplex_strip_asPrinted",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 42,
+      "line_end": 44
+    },
+    "original_identifier": "example 10 4 strip",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The set where the two functions differ on a fixed slice is claimed to be empty or a segment.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.simplex_strip_asPrinted",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DiscrepancySegmentAsPrinted",
+    "lean_file": null,
+    "statement_validity": "false-as-stated",
+    "issue_id": "SIMPLEX-CUTOFF-GAP"
   },
   {
     "id": "P256L042.example_10_4_strip",
@@ -51052,11 +51094,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The discrepancy is contained in a strip of width delta in each coordinate.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L038.example_10_4_weight",
+      "P256L033.example_10_4_pieces"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_strip",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexStrip",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cutoff.lean",
+    "formal_statement": "theorem example_10_4_strip {δ : ℝ} (h : 0 < δ) (i : Fin n) (x : R n) (t : ℝ) (e : W δ f (update x i t) ≠ (Q n).indicator f (update x i t)) : t ∈ Set.Ioc (1-δ-∑ j ∈ Finset.univ.erase i, x j) (1-∑ j ∈ Finset.univ.erase i, x j)"
   },
   {
     "id": "P256L042.example_10_4_bound",
@@ -51073,11 +51120,21 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Estimate (7) bounds the integral discrepancy by delta times the uniform norm.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P255L005.definition_10_1_slice",
+      "P255L005.definition_10_1_integrable",
+      "P256L019.example_10_4_simplex",
+      "P256L038.example_10_4_weight",
+      "P256L038.example_10_4_continuous",
+      "P256L042.example_10_4_strip",
+      "support.ch10.helper_simplex_slice",
+      "support.ch10.helper_cutoff_error"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_bound",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexSliceError",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexApprox.lean",
+    "formal_statement": "theorem example_10_4_bound (C : ContinuousOn f (Q n)) (B : ∀ y ∈ Q n, ‖f y‖ ≤ M) (m : 0 ≤ M) (hδ : 0 < δ) (i : Fin n) (hx : x ∈ I n) : ‖S 0 1 i (W δ f) x - S 0 1 i (Z f) x‖ ≤ δ*M"
   },
   {
     "id": "P257L005.example_10_4_limit",
@@ -51094,11 +51151,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The unweighted slice integrals are continuous by uniform approximation.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P255L005.definition_10_1_slice",
+      "P255L011.definition_10_1_continuous",
+      "P256L019.example_10_4_simplex",
+      "P256L038.example_10_4_weight",
+      "P256L038.example_10_4_continuous",
+      "P256L042.example_10_4_bound",
+      "P256L019.example_10_4_compact"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_limit",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexSliceContinuity",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexApprox.lean",
+    "formal_statement": "theorem example_10_4_limit (C : ContinuousOn f (Q n)) (i : Fin n) : ContinuousOn (S 0 1 i (Z f)) (I n)"
   },
   {
     "id": "P257L007.example_10_4_error",
@@ -51115,11 +51181,23 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Bound (8) holds for every order of integration.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P255L005.definition_10_1_slice",
+      "P255L005.definition_10_1_integrable",
+      "P255L012.definition_10_1_iterated",
+      "P255L011.definition_10_1_stages",
+      "P256L019.example_10_4_simplex",
+      "P256L038.example_10_4_weight",
+      "P256L038.example_10_4_continuous",
+      "P256L042.example_10_4_bound",
+      "support.ch10.helper_update_cell",
+      "support.ch10.helper_slice_tail"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_error",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FullSimplexError",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexApprox.lean",
+    "formal_statement": "theorem example_10_4_error (C : ContinuousOn f (Q n)) (B : ∀ y ∈ Q n, ‖f y‖ ≤ M) (m : 0 ≤ M) (hδ : 0 < δ) {l : List (Fin n)} (hl : l ≠ []) (hx : x ∈ I n) : ‖J 0 1 l (W δ f) x - J 0 1 l (Z f) x‖ ≤ δ*M"
   },
   {
     "id": "P257L014.example_10_4_order",
@@ -51136,11 +51214,21 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Any ordering gives the same integral.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P066L038.squeeze_zero",
+      "P255L012.definition_10_1_iterated",
+      "P255L019.theorem_10_2",
+      "P256L019.example_10_4_simplex",
+      "P256L038.example_10_4_weight",
+      "P256L038.example_10_4_continuous",
+      "P257L007.example_10_4_error",
+      "P256L019.example_10_4_compact"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_order",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexIntegralIndependence",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexApprox.lean",
+    "formal_statement": "theorem example_10_4_order (C : ContinuousOn f (Q n)) {l r : List (Fin n)} (p : l.Perm r) (hx : x ∈ I n) : J 0 1 l (Z f) x = J 0 1 r (Z f) x"
   },
   {
     "id": "P257L029.definition_10_5",
@@ -51157,11 +51245,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "A primitive mapping replaces one coordinate by a scalar function.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveMapping",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Primitive.lean",
+    "formal_statement": "def definition_10_5 (i : Fin n) (g : (R n) → ℝ) (x : R n) := update x i (g x)"
   },
   {
     "id": "P257L036.definition_10_5_displacement",
@@ -51178,11 +51267,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Formula (10) expresses the change in a single basis direction.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5_displacement",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveDisplacement",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Primitive.lean",
+    "formal_statement": "theorem definition_10_5_displacement (i : Fin n) (g : (R n) → ℝ) (x : R n) : G i g x = x + (g x - x i) • e i"
   },
   {
     "id": "P257L041.definition_10_5_derivative",
@@ -51199,11 +51291,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The derivative exists and has the prescribed row (11) and other identity rows.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P257L036.definition_10_5_displacement"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5_derivative",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveDifferential",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Primitive.lean",
+    "formal_statement": "theorem definition_10_5_derivative (i : Fin n) (h : DifferentiableAt ℝ g x) : DifferentiableAt ℝ (G i g) x ∧ ∀ v, fderiv ℝ (G i g) x v = update v i (fderiv ℝ g x v)"
   },
   {
     "id": "P257L046.definition_10_5_jacobian",
@@ -51220,11 +51316,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Its determinant is the corresponding partial derivative.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P257L041.definition_10_5_matrix"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5_jacobian",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveJacobian",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Primitive.lean",
+    "formal_statement": "theorem definition_10_5_jacobian (i : Fin n) (h : DifferentiableAt ℝ g x) : LinearMap.det (fderiv ℝ (G i g) x).toLinearMap = lineDeriv ℝ g x (e i)"
   },
   {
     "id": "P257L049.definition_10_5_invertible",
@@ -51241,11 +51341,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Invertibility is equivalent to a nonzero diagonal partial.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P257L046.definition_10_5_jacobian"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5_invertible",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveInvertibility",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Primitive.lean",
+    "formal_statement": "theorem definition_10_5_invertible (i : Fin n) (h : DifferentiableAt ℝ g x) : Function.Bijective (fderiv ℝ (G i g) x) ↔ lineDeriv ℝ g x (e i) ≠ 0"
   },
   {
     "id": "P255L019.theorem_10_2_swap",
@@ -51392,5 +51496,183 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SeparatedSums",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Separated.lean",
     "formal_statement": "def theorem_10_2_span (a b : R n) := span ℝ (Set.range (T a b))"
+  },
+  {
+    "id": "P256L026.example_10_4_cube",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 26,
+      "line_end": 27
+    },
+    "original_identifier": "example 10 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Formula (4) extends by zero to integrate over the unit cube.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_cube",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexInCube",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Simplex.lean",
+    "formal_statement": "theorem example_10_4_cube : Q n ⊆ I n"
+  },
+  {
+    "id": "P256L019.example_10_4_closed",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 19,
+      "line_end": 21
+    },
+    "original_identifier": "example 10 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Formula (4) extends by zero to integrate over the unit cube.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_closed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedSimplex",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Simplex.lean",
+    "formal_statement": "theorem example_10_4_closed : IsClosed (Q n)"
+  },
+  {
+    "id": "P256L019.example_10_4_compact",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 19,
+      "line_end": 21
+    },
+    "original_identifier": "example 10 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Formula (4) extends by zero to integrate over the unit cube.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L026.example_10_4_cube",
+      "P256L019.example_10_4_closed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_compact",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CompactSimplex",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Simplex.lean",
+    "formal_statement": "theorem example_10_4_compact : IsCompact (Q n)"
+  },
+  {
+    "id": "P256L021.example_10_4_measure",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 21,
+      "line_end": 31
+    },
+    "original_identifier": "example 10 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Formula (4) extends by zero to integrate over the unit cube.",
+    "status": "verified",
+    "dependencies": [
+      "P255L012.definition_10_1_integral",
+      "P256L003.definition_10_3_cell",
+      "P256L019.example_10_4_simplex",
+      "P256L021.example_10_4",
+      "P256L026.example_10_4_cube",
+      "P256L019.example_10_4_closed",
+      "P256L019.example_10_4_compact"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_measure",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexVolumeAgreement",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Simplex.lean",
+    "formal_statement": "theorem example_10_4_measure (C : ContinuousOn f (Q n)) : example_10_4 f = ∫ z in Q n, f z"
+  },
+  {
+    "id": "P256L033.example_10_4_pieces",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 256,
+      "printed_page": "247",
+      "line_start": 33,
+      "line_end": 37
+    },
+    "original_identifier": "example 10 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Formula (4) extends by zero to integrate over the unit cube.",
+    "status": "verified",
+    "dependencies": [
+      "P256L033.example_10_4_cutoff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.example_10_4_pieces",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CutoffBranches",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cutoff.lean",
+    "formal_statement": "theorem example_10_4_pieces {δ : ℝ} (h : 0 < δ) (t : ℝ) : φ δ t = if t ≤ 1-δ then 1 else if t ≤ 1 then (1-t)/δ else 0"
+  },
+  {
+    "id": "P257L029.definition_10_5_sum",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 257,
+      "printed_page": "248",
+      "line_start": 29,
+      "line_end": 36
+    },
+    "original_identifier": "definition 10 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A primitive mapping replaces one coordinate by a scalar function.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P257L036.definition_10_5_displacement"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5_sum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveBasisFormula",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Primitive.lean",
+    "formal_statement": "theorem definition_10_5_sum (i : Fin n) (g : (R n) → ℝ) (x : R n) : G i g x = (∑ j ∈ Finset.univ.erase i, x j • e j) + g x • e i"
+  },
+  {
+    "id": "P257L041.definition_10_5_matrix",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 257,
+      "printed_page": "248",
+      "line_start": 41,
+      "line_end": 46
+    },
+    "original_identifier": "definition 10 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A primitive mapping replaces one coordinate by a scalar function.",
+    "status": "verified",
+    "dependencies": [
+      "P257L029.definition_10_5",
+      "P257L041.definition_10_5_derivative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_5_matrix",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrimitiveMatrixRow",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Primitive.lean",
+    "formal_statement": "theorem definition_10_5_matrix (i : Fin n) (h : DifferentiableAt ℝ g x) : LinearMap.toMatrix' (fderiv ℝ (G i g) x).toLinearMap = (1 : Matrix (Fin n) (Fin n) ℝ).updateRow i (fun j => lineDeriv ℝ g x (e j))"
   }
 ]

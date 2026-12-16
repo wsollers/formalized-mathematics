@@ -165,3 +165,5 @@ LevelGraph, CubicLevel, CubicGraphs, MixedLevel and MixedGraphs treat 21–22. I
 Pulse, Higher, TaylorTuples, TaylorSegment, Multiplicity, TaylorGrouped and Degenerate complete the Chapter 9 exercise review.
 
 Chapter10 uses Cells, CellBounds, Separated and CellMeasure through Definition 10.3.
+
+Simplex, Cutoff, SimplexApprox and Primitive cover 10.4–10.5.

@@ -7455,5 +7455,59 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CellMeasure.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FiniteProductIntegration",
     "purpose": "Finite Product Integration. Formal statement: theorem helper_pi_integral {μ : Fin n → Measure ℝ} [∀ i, IsFiniteMeasure (μ i)] (H : Integrable f (Measure.pi μ)) (x : R n) (h : ∀ i, μ i = volume.restrict (Set.Icc (a i) (b i))) : (∫ z, f z ∂Measure.pi μ) = J a b (List.finRange n) f x"
+  },
+  {
+    "id": "support.ch10.helper_strip_counterexample",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L033.example_10_4_cutoff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_counterexample",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Cutoff.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GapInDiscrepancySet",
+    "purpose": "Gap In Discrepancy Set. Formal statement: theorem helper_strip_counterexample : let f := fun t : ℝ => t-3/4 let U := {t ∈ Set.Icc (0:ℝ) 1 | φ (1/2) t * f t ≠ f t} Continuous f ∧ (5/8:ℝ) ∈ U ∧ (7/8:ℝ) ∈ U ∧ (3/4:ℝ) ∉ U ∧ ¬ Set.OrdConnected U"
+  },
+  {
+    "id": "support.ch10.helper_simplex_slice",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_closed"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_simplex_slice",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexApprox.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IntegrabilityOfSimplexSlices",
+    "purpose": "Integrability Of Simplex Slices. Formal statement: theorem helper_simplex_slice (C : ContinuousOn f (Q n)) (i : Fin n) (x : R n) : IntegrableOn (fun t => (Z f) (update x i t)) (Set.Icc (0:ℝ) 1)"
+  },
+  {
+    "id": "support.ch10.helper_cutoff_error",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L033.example_10_4_cutoff",
+      "P256L038.example_10_4_weight"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_cutoff_error",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexApprox.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoundedCutoffError",
+    "purpose": "Bounded Cutoff Error. Formal statement: theorem helper_cutoff_error (B : ∀ y ∈ Q n, ‖f y‖ ≤ M) (m : 0 ≤ M) (x : R n) : ‖W δ f x - (Z f) x‖ ≤ M"
+  },
+  {
+    "id": "support.ch10.helper_slice_tail",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P255L011.definition_10_1_continuous",
+      "P255L012.definition_10_1_iterated",
+      "P256L019.example_10_4_simplex",
+      "P257L005.example_10_4_limit"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_slice_tail",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexApprox.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ContinuityAfterFirstIntegration",
+    "purpose": "Continuity After First Integration. Formal statement: theorem helper_slice_tail (C : ContinuousOn f (Q n)) {l : List (Fin n)} (hl : l ≠ []) : ContinuousOn (J 0 1 l (Z f)) (I n)"
   }
 ]

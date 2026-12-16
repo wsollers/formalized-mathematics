@@ -9150,8 +9150,14 @@
       "P256L033.example_10_4_cutoff",
       "P256L038.example_10_4_weight",
       "P256L038.example_10_4_continuous",
+      "P256L042.simplex_strip_asPrinted",
       "P256L042.example_10_4_strip",
-      "P256L042.example_10_4_bound"
+      "P256L042.example_10_4_bound",
+      "P256L026.example_10_4_cube",
+      "P256L019.example_10_4_closed",
+      "P256L019.example_10_4_compact",
+      "P256L021.example_10_4_measure",
+      "P256L033.example_10_4_pieces"
     ],
     "excluded_ids": [
       "P256L001",
@@ -9183,7 +9189,9 @@
       "P257L036.definition_10_5_displacement",
       "P257L041.definition_10_5_derivative",
       "P257L046.definition_10_5_jacobian",
-      "P257L049.definition_10_5_invertible"
+      "P257L049.definition_10_5_invertible",
+      "P257L029.definition_10_5_sum",
+      "P257L041.definition_10_5_matrix"
     ],
     "excluded_ids": [
       "P257L001",

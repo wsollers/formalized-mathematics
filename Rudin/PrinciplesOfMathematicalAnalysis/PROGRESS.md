@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 10 through PDF 257.
-Verified through Definition 10.3. Nineteen disputed originals
+Verified through Definition 10.5. Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,13 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 257 (PDF 1–257) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,041 |
-| Inventoried disputed source statements | 19 |
-| Total inventoried unverified source entries | 35 (19 disputed, 16 pending) |
-| Direct aliases checked | 2,625 |
-| Verified supporting declarations counted separately | 584 |
-| Chapter 10 verified source / supporting declarations | 24 / 5 |
+| Verified source declarations | 2,064 |
+| Inventoried disputed source statements | 20 |
+| Total inventoried unverified source entries | 20 (20 disputed, 0 pending) |
+| Direct aliases checked | 2,652 |
+| Verified supporting declarations counted separately | 588 |
+| Chapter 10 verified source / supporting declarations | 47 / 9 |
+| Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
 | Chapter 8 verified source / supporting declarations | 202 / 98 |
@@ -41,7 +42,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,041 verified entries include definitions, examples, identities, claims,
+2,064 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -501,10 +502,12 @@ Exercise 28 uses the interval integral of continuous triangular slices. Exercise
 
 Chapter 10 uses finite real coordinate functions with the product topology and product volume. Updating one coordinate preserves the cell. The fold integrates the last coordinate first, and intermediate values depend only on the remaining coordinates. Fubini justifies adjacent swaps. The separated-product algebra and the positive-volume approximation estimate are checked separately, so the main proof also handles degenerate cells. Integrating an integrable function successively in the standard order agrees with the product measure integral. This identifies the whole-space integral for continuous functions supported in a cell.
 
+The simplex proof bounds the discrepancy on each slice by a strip of length δ. Zeros of the integrand can disconnect the actual discrepancy set (SIMPLEX-CUTOFF-GAP). The checked example and corrected estimate accompany uniform slice convergence and independence of order. Primitive maps overwrite one coordinate. The derivative row formula yields the determinant by Cramer's rule applied to the identity matrix.
+
 ## Validation
 
 Both build cascades and all 17 checker regression tests passed through Chapter 9 Exercise 31 (counterexample).
-The shared compiler audit checked 2,625 declarations and 5,250 constants
+The shared compiler audit checked 2,652 declarations and 5,304 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -514,5 +517,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Example 10.4, PDF 256 / printed 247.
+The next source position is Definition 10.6, PDF 258 / printed 249.
 The PDF and OCR remain outside Git.

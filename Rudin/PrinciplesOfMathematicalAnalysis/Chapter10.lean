@@ -2,3 +2,7 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Cells
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellBounds
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Separated
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CellMeasure
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Simplex
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Cutoff
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexApprox
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Primitive

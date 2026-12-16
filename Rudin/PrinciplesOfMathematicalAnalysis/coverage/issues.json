@@ -129,5 +129,12 @@
     "reason": "PDF 253, printed 244, lines 36–41. The Hessian can be nonzero but singular. The sign of a fourth power in a null direction changes a minimum into a saddle without changing the Taylor polynomial of degree two.",
     "resolution_required": "Retain the original as disputed. A classification from the quadratic term alone requires additional hypotheses, for example nonsingularity.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_31"
+  },
+  {
+    "id": "SIMPLEX-CUTOFF-GAP",
+    "status": "open",
+    "reason": "PDF 256, printed 247, lines 42–44. For delta = 1/2 in dimension one, f(t) = t - 3/4 vanishes between two points where multiplication by the cutoff changes f.",
+    "resolution_required": "Use containment in a segment of length delta for (7). The discrepancy set itself need not be a segment.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_counterexample"
   }
 ]
