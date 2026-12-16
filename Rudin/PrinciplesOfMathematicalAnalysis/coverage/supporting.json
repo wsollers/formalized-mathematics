@@ -11901,5 +11901,86 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Approximation.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurabilityViaSplitting",
     "purpose": "Measurability Via Splitting. Formal statement: theorem helper_measurable_iff : Meas O A ↔ MeasurableSet[(O).caratheodory] A"
+  },
+  {
+    "id": "support.ch11.helper_open_boxes",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_open_boxes",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/OpenBoxes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CountableOpenBoxCover",
+    "purpose": "Countable Open Box Cover. Formal statement: theorem helper_open_boxes (a : IsOpen A) : ∃ t : Set (Set (R n)), t ⊆ {B | B ∈ I n ∧ IsOpen B} ∧ t.Countable ∧ A = ⋃ B ∈ t, B"
+  },
+  {
+    "id": "support.ch11.helper_box_generate",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "support.ch11.helper_elementary_measurable",
+      "support.ch11.helper_open_boxes"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_generate",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/OpenBoxes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntervalsGenerateBorel",
+    "purpose": "Intervals Generate Borel. Formal statement: theorem helper_box_generate : (inferInstance : MeasurableSpace (R n)) = MeasurableSpace.generateFrom (I n)"
+  },
+  {
+    "id": "support.ch11.helper_borel_le",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_elementary_split",
+      "support.ch11.helper_box_generate"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_borel_le",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/OpenBoxes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BorelSetsSplitOuterContent",
+    "purpose": "Borel Sets Split Outer Content. Formal statement: theorem helper_borel_le : (inferInstance : MeasurableSpace (R n)) ≤ (O).caratheodory"
+  },
+  {
+    "id": "support.ch11.helper_borel_outer",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P313L023.theorem_11_8",
+      "P313L009.definition_11_7_inf",
+      "support.ch11.helper_borel_le"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_borel_outer",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/OpenBoxes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BorelRestrictionOuterValues",
+    "purpose": "Borel Restriction Outer Values. Formal statement: theorem helper_borel_outer (A : Set (R n)) : (O).toMeasure (helper_borel_le h f) A = O A"
+  },
+  {
+    "id": "support.ch11.helper_outer_open",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P313L023.theorem_11_8",
+      "P314L038.definition_11_9_measurable",
+      "support.ch11.helper_finite_split",
+      "support.ch11.helper_finite_value",
+      "support.ch11.helper_near_cover"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_outer_open",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/OuterRegular.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OpenApproximationInMeasure",
+    "purpose": "Open Approximation In Measure. Formal statement: theorem helper_outer_open (a : Meas O A) {ε : ℝ≥0∞} (p : ε ≠ 0) : ∃ G, IsOpen G ∧ A ⊆ G ∧ O (G \\ A) < ε"
+  },
+  {
+    "id": "support.ch11.helper_rudin_measure",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P319L005.definition_11_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_rudin_measure",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MathlibMeasureOnSigmaRing",
+    "purpose": "Mathlib Measure On Sigma Ring. Formal statement: theorem helper_rudin_measure [MeasurableSpace X] (μ : Measure X) : definition_11_12 {S | MeasurableSet S} μ"
   }
 ]

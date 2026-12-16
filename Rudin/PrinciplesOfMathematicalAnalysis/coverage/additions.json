@@ -65304,11 +65304,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Open sets are countable unions of open intervals and both open and closed sets are measurable.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P314L038.definition_11_9_measurable",
+      "support.ch11.helper_measurable_iff",
+      "support.ch11.helper_borel_le"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_11",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OpenClosedMeasurable",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/OpenBoxes.lean",
+    "formal_statement": "theorem remarks_11_11 (a : IsOpen A ∨ IsClosed A) : Meas O A"
   },
   {
     "id": "P318L014.remarks_11_11_b",
@@ -65325,11 +65330,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Approximate measurable sets externally by open sets and internally by closed sets.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P314L038.definition_11_9_measurable",
+      "support.ch11.helper_measurable_iff",
+      "support.ch11.helper_outer_open"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_11_b",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableRegularity",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/OuterRegular.lean",
+    "formal_statement": "theorem remarks_11_11_b (a : Meas O A) {ε : ℝ≥0∞} (p : ε ≠ 0) : ∃ F G, IsClosed F ∧ IsOpen G ∧ F ⊆ A ∧ A ⊆ G ∧ O (G \\ A) < ε ∧ O (A \\ F) < ε"
   },
   {
     "id": "P318L025.remarks_11_11_c",
@@ -65346,11 +65356,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Borel sets form the smallest sigma-ring containing open sets and are measurable.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P310L007.definition_11_1_sigma",
+      "P314L038.definition_11_9_measurable",
+      "support.ch11.helper_measurable_iff",
+      "support.ch11.helper_borel_le"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_11_c",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BorelRing",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Borel.lean",
+    "formal_statement": "theorem remarks_11_11_c : definition_11_1_sigma {S : Set (R n) | MeasurableSet S} ∧ (∀ C : Set (Set (R n)), definition_11_1_sigma C → (∀ S, IsOpen S → S ∈ C) → ∀ S, MeasurableSet S → S ∈ C) ∧ ∀ S, MeasurableSet S → Meas O S"
   },
   {
     "id": "P318L032.remarks_11_11_d",
@@ -65367,11 +65383,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Measurable sets lie between Borel sets of null difference, hence are Borel up to a null set. Nullity may depend on the measure.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P314L038.definition_11_9_measurable",
+      "P318L014.remarks_11_11_b"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_11_d",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BorelSandwich",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/OuterRegular.lean",
+    "formal_statement": "theorem remarks_11_11_d (a : Meas O A) : ∃ F G, MeasurableSet F ∧ MeasurableSet G ∧ F ⊆ A ∧ A ⊆ G ∧ O (G \\ A) = 0 ∧ O (A \\ F) = 0 ∧ A = F ∪ (A \\ F)"
   },
   {
     "id": "P318L046.remarks_11_11_e",
@@ -65388,11 +65408,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Null sets form a sigma-ring.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P310L007.definition_11_1_sigma"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_11_e",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NullSigmaRing",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/OuterRegular.lean",
+    "formal_statement": "theorem remarks_11_11_e (m : OuterMeasure (R n)) : definition_11_1_sigma {S | m S = 0}"
   },
   {
     "id": "P318L048.remarks_11_11_f",
@@ -65409,11 +65432,19 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Countable sets are null for volume but so is the uncountable perfect Cantor set, by the stage volumes.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P034L033.definition_2_4_uncountable",
+      "P041L029.definition_2_18h",
+      "P050L045.definition_2_44",
+      "P051L019.cantor_perfect",
+      "P051L027.cantor_uncountable",
+      "P051L027.cantor_measure_zero"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_11_f",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CantorNullity",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Borel.lean",
+    "formal_statement": "theorem remarks_11_11_f : (∀ S : Set ℝ, S.Countable → volume S = 0) ∧ definition_2_4_uncountable definition_2_44 ∧ definition_2_18h definition_2_44 ∧ volume definition_2_44 = 0"
   },
   {
     "id": "P319L005.definition_11_12",
@@ -65430,11 +65461,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "A nonnegative countably additive function on a sigma-ring forms a measure space. Measurable space additionally requires the whole set.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P310L007.definition_11_1_sigma"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_12",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RudinMeasureSpace",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
+    "formal_statement": "def definition_11_12 (C : Set (Set X)) (μ : Set X → ℝ≥0∞)"
   },
   {
     "id": "P319L013.definition_11_12_examples",
@@ -65451,11 +65485,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Euclidean Lebesgue measure, counting measure on positive integers and probabilities.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P312L035.example_11_6",
+      "P314L038.definition_11_9_measurable",
+      "P314L046.theorem_11_10",
+      "P319L005.definition_11_12",
+      "support.ch11.helper_elementary_finite",
+      "support.ch11.helper_lebesgue_outer",
+      "support.ch11.helper_rudin_measure"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_12_examples",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.StandardMeasureExamples",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
+    "formal_statement": "theorem definition_11_12_examples (n : ℕ) [NeZero n] : definition_11_12 {S | definition_11_9_measurable (helper_lebesgue_outer n) S} (helper_lebesgue_outer n) ∧ definition_11_12 (univ : Set (Set ℕ)) Measure.count ∧ (∀ S : Set ℕ, Measure.count S = S.encard) ∧ (∀ (Y : Type*) [MeasurableSpace Y] (μ : Measure Y) [IsProbabilityMeasure μ], definition_11_12 {S | MeasurableSet S} μ ∧ μ univ = 1)"
   },
   {
     "id": "P319L032.definition_11_12_notation",
@@ -65472,11 +65515,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Property-defined subsets are specified by their membership predicate.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_12_notation",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.PropertySet",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
+    "formal_statement": "theorem definition_11_12_notation (P : X → Prop) (x : X) : x ∈ {y | P y} ↔ P x := Iff.rfl"
   },
   {
     "id": "P319L040.definition_11_13",
@@ -65493,11 +65537,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Real strict superlevel sets must be measurable.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_13",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableExtendedFunction",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
+    "formal_statement": "def definition_11_13 [MeasurableSpace X] (f : X → EReal)"
   },
   {
     "id": "P319L048.example_11_14",
@@ -65514,11 +65559,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Continuous functions are measurable because their strict superlevel sets are open.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P312L003.definition_11_4_elementary",
+      "P312L029.definition_11_5",
+      "P313L009.definition_11_7",
+      "P319L040.definition_11_13",
+      "support.ch11.helper_borel_le"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.example_11_14",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ContinuousMeasurable",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
+    "formal_statement": "theorem example_11_14 {n : ℕ} [NeZero n] {μ : Set (Fin n → ℝ) → ℝ≥0∞} (h : definition_11_5 n μ) (b : ∀ A ∈ definition_11_4_elementary n, μ A ≠ ∞) {g : (Fin n → ℝ) → EReal} (c : Continuous g) : @definition_11_13 _ (definition_11_7 h b).caratheodory g"
   },
   {
     "id": "P312L041.open_interval_jump_asPrinted",
@@ -65719,5 +65771,863 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ExtendedMeasureValue",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Extension.lean",
     "formal_statement": "theorem theorem_11_10_measure_apply (a : Meas O A) : theorem_11_10_measure h f A = O A"
+  },
+  {
+    "id": "P320L003.theorem_11_15",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 320,
+      "printed_page": "311",
+      "line_start": 3,
+      "line_end": 27
+    },
+    "original_identifier": "theorem 11 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Strict and weak upper and lower real threshold tests are equivalent for extended real functions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableThresholds",
+    "lean_file": null
+  },
+  {
+    "id": "P320L028.theorem_11_16",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 320,
+      "printed_page": "311",
+      "line_start": 28,
+      "line_end": 31
+    },
+    "original_identifier": "theorem 11 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Absolute value preserves measurability.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AbsoluteMeasurable",
+    "lean_file": null
+  },
+  {
+    "id": "P320L032.theorem_11_17",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 320,
+      "printed_page": "311",
+      "line_start": 32,
+      "line_end": 48
+    },
+    "original_identifier": "theorem 11 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Supremum, infimum and both limit extrema of measurable sequences are measurable.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableLimits",
+    "lean_file": null
+  },
+  {
+    "id": "P321L005.theorem_11_17_parts",
+    "kind": "corollary",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 321,
+      "printed_page": "312",
+      "line_start": 5,
+      "line_end": 9
+    },
+    "original_identifier": "theorem 11 17 parts",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Maxima, minima and positive and negative parts are measurable.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_17_parts",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableParts",
+    "lean_file": null
+  },
+  {
+    "id": "P321L010.theorem_11_17_limit",
+    "kind": "corollary",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 321,
+      "printed_page": "312",
+      "line_start": 10,
+      "line_end": 10
+    },
+    "original_identifier": "theorem 11 17 limit",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A pointwise limit of measurable functions is measurable.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_17_limit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurablePointwiseLimit",
+    "lean_file": null
+  },
+  {
+    "id": "P321L012.theorem_11_18",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 321,
+      "printed_page": "312",
+      "line_start": 12,
+      "line_end": 40
+    },
+    "original_identifier": "theorem 11 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous functions of a pair of real measurable functions are measurable, including sums and products.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ContinuousCombination",
+    "lean_file": null
+  },
+  {
+    "id": "P321L041.theorem_11_18_composition",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 321,
+      "printed_page": "312",
+      "line_start": 41,
+      "line_end": 47
+    },
+    "original_identifier": "theorem 11 18 composition",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Measurability is preserved by postcomposition with a Borel measurable function.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_18_composition",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableComposition",
+    "lean_file": null
+  },
+  {
+    "id": "P321L048.theorem_11_18_failure",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 321,
+      "printed_page": "312",
+      "line_start": 48,
+      "line_end": 4,
+      "pdf_page_end": 322
+    },
+    "original_identifier": "theorem 11 18 failure",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Lebesgue measurable outer function and continuous inner function can give a non-Lebesgue measurable composite.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_18_failure",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CompositionFailure",
+    "lean_file": null
+  },
+  {
+    "id": "P322L006.theorem_11_18_borel",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 322,
+      "printed_page": "313",
+      "line_start": 6,
+      "line_end": 13
+    },
+    "original_identifier": "theorem 11 18 borel",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Borel superlevel sets characterize real Borel functions independently of a measure.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_18_borel",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BorelFunction",
+    "lean_file": null
+  },
+  {
+    "id": "P322L018.definition_11_19",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 322,
+      "printed_page": "313",
+      "line_start": 18,
+      "line_end": 20
+    },
+    "original_identifier": "definition 11 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A real function with finite range is simple.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_19",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleReal",
+    "lean_file": null
+  },
+  {
+    "id": "P322L021.definition_11_19_indicator",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 322,
+      "printed_page": "313",
+      "line_start": 21,
+      "line_end": 25
+    },
+    "original_identifier": "definition 11 19 indicator",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Characteristic functions have values one on a set and zero elsewhere.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_19_indicator",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CharacteristicFunction",
+    "lean_file": null
+  },
+  {
+    "id": "P322L026.definition_11_19_levels",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 322,
+      "printed_page": "313",
+      "line_start": 26,
+      "line_end": 36
+    },
+    "original_identifier": "definition 11 19 levels",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Decompose a simple function by disjoint level sets. Measurability is equivalent to measurable levels.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_19_levels",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleLevels",
+    "lean_file": null
+  },
+  {
+    "id": "P322L040.theorem_11_20",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 322,
+      "printed_page": "313",
+      "line_start": 40,
+      "line_end": 10,
+      "pdf_page_end": 323
+    },
+    "original_identifier": "theorem 11 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Approximate finite real functions pointwise by simple functions preserving measurability, increasingly for nonnegative functions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_20",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleApproximation",
+    "lean_file": null
+  },
+  {
+    "id": "P323L011.theorem_11_20_uniform",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 323,
+      "printed_page": "314",
+      "line_start": 11,
+      "line_end": 12
+    },
+    "original_identifier": "theorem 11 20 uniform",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded functions admit uniform simple approximation.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_20_uniform",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.UniformSimpleApproximation",
+    "lean_file": null
+  },
+  {
+    "id": "P323L023.definition_11_21",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 323,
+      "printed_page": "314",
+      "line_start": 23,
+      "line_end": 26
+    },
+    "original_identifier": "definition 11 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrate a nonnegative measurable simple function by summing positive values times level measures.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleIntegral",
+    "lean_file": null
+  },
+  {
+    "id": "P323L027.definition_11_21_sup",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 323,
+      "printed_page": "314",
+      "line_start": 27,
+      "line_end": 34
+    },
+    "original_identifier": "definition 11 21 sup",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Take the supremum over dominated nonnegative measurable simple functions allowing infinity.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21_sup",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonnegativeIntegral",
+    "lean_file": null
+  },
+  {
+    "id": "P323L035.definition_11_21_agree",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 323,
+      "printed_page": "314",
+      "line_start": 35,
+      "line_end": 39
+    },
+    "original_identifier": "definition 11 21 agree",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The two integral prescriptions agree for simple functions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_21_agree",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleAgreement",
+    "lean_file": null
+  },
+  {
+    "id": "P323L040.definition_11_22",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 323,
+      "printed_page": "314",
+      "line_start": 40,
+      "line_end": 14,
+      "pdf_page_end": 324
+    },
+    "original_identifier": "definition 11 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Subtract integrals of negative parts from positive parts when at least one is finite. Integrability requires both finite.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_22",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedIntegral",
+    "lean_file": null
+  },
+  {
+    "id": "P324L019.remarks_11_23_a",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 324,
+      "printed_page": "315",
+      "line_start": 19,
+      "line_end": 21
+    },
+    "original_identifier": "remarks 11 23 a",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Bounded measurable functions on finite measure domains are integrable.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedIntegrable",
+    "lean_file": null
+  },
+  {
+    "id": "P324L022.remarks_11_23_b",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 324,
+      "printed_page": "315",
+      "line_start": 22,
+      "line_end": 23
+    },
+    "original_identifier": "remarks 11 23 b",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Constant bounds give bounds scaled by finite measure.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralBounds",
+    "lean_file": null
+  },
+  {
+    "id": "P324L024.remarks_11_23_c",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 324,
+      "printed_page": "315",
+      "line_start": 24,
+      "line_end": 26
+    },
+    "original_identifier": "remarks 11 23 c",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Compare integrals of ordered integrable functions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralMonotone",
+    "lean_file": null
+  },
+  {
+    "id": "P324L027.remarks_11_23_d",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 324,
+      "printed_page": "315",
+      "line_start": 27,
+      "line_end": 29
+    },
+    "original_identifier": "remarks 11 23 d",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Multiplying the integrand by a real constant scales the integral.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralScalar",
+    "lean_file": null
+  },
+  {
+    "id": "P324L030.remarks_11_23_e",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 324,
+      "printed_page": "315",
+      "line_start": 30,
+      "line_end": 32
+    },
+    "original_identifier": "remarks 11 23 e",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The integral on a null set vanishes.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_e",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralNull",
+    "lean_file": null
+  },
+  {
+    "id": "P324L033.remarks_11_23_f",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 324,
+      "printed_page": "315",
+      "line_start": 33,
+      "line_end": 34
+    },
+    "original_identifier": "remarks 11 23 f",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrability passes to measurable subsets.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_23_f",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegrableSubset",
+    "lean_file": null
+  },
+  {
+    "id": "P324L035.theorem_11_24_a",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 324,
+      "printed_page": "315",
+      "line_start": 35,
+      "line_end": 9,
+      "pdf_page_end": 325
+    },
+    "original_identifier": "theorem 11 24 a",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The integral of a nonnegative measurable function is a countably additive set function.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_a",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonnegativeSetIntegral",
+    "lean_file": null
+  },
+  {
+    "id": "P325L010.theorem_11_24_b",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 325,
+      "printed_page": "316",
+      "line_start": 10,
+      "line_end": 14
+    },
+    "original_identifier": "theorem 11 24 b",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrable functions also give countably additive indefinite integrals.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedSetIntegral",
+    "lean_file": null
+  },
+  {
+    "id": "P325L019.theorem_11_24_bounds",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 325,
+      "printed_page": "316",
+      "line_start": 19,
+      "line_end": 9,
+      "pdf_page_end": 326
+    },
+    "original_identifier": "theorem 11 24 bounds",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Simple lower approximations give both countable upper and finite lower estimates for disjoint unions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_bounds",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralUnionBounds",
+    "lean_file": null
+  },
+  {
+    "id": "P326L010.theorem_11_24_null",
+    "kind": "corollary",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 326,
+      "printed_page": "317",
+      "line_start": 10,
+      "line_end": 14
+    },
+    "original_identifier": "theorem 11 24 null",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Removing a null difference preserves the integral.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_24_null",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralRemoveNull",
+    "lean_file": null
+  },
+  {
+    "id": "P326L016.remarks_11_25",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 326,
+      "printed_page": "317",
+      "line_start": 16,
+      "line_end": 25
+    },
+    "original_identifier": "remarks 11 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Equality outside a null subset is an equivalence relation.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EqualAlmostEverywhere",
+    "lean_file": null
+  },
+  {
+    "id": "P326L027.remarks_11_25_integrals",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 326,
+      "printed_page": "317",
+      "line_start": 27,
+      "line_end": 31
+    },
+    "original_identifier": "remarks 11 25 integrals",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Equivalent functions have equal integrals on each measurable subset whenever defined.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25_integrals",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EqualIntegrals",
+    "lean_file": null
+  },
+  {
+    "id": "P326L033.remarks_11_25_ae",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 326,
+      "printed_page": "317",
+      "line_start": 33,
+      "line_end": 37
+    },
+    "original_identifier": "remarks 11 25 ae",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A property holds almost everywhere if its exceptional set is null for the specified measure.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25_ae",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AlmostEverywhere",
+    "lean_file": null
+  },
+  {
+    "id": "P326L039.remarks_11_25_finite",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 326,
+      "printed_page": "317",
+      "line_start": 39,
+      "line_end": 41
+    },
+    "original_identifier": "remarks 11 25 finite",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrable functions are finite almost everywhere.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_25_finite",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteAlmostEverywhere",
+    "lean_file": null
+  },
+  {
+    "id": "P326L043.theorem_11_26",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 326,
+      "printed_page": "317",
+      "line_start": 43,
+      "line_end": 45
+    },
+    "original_identifier": "theorem 11 26",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Absolute value preserves integrability and bounds the absolute integral.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_26",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AbsoluteIntegral",
+    "lean_file": null
+  },
+  {
+    "id": "P317L046.remarks_11_11_volume",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 317,
+      "printed_page": "308",
+      "line_start": 46,
+      "line_end": 50
+    },
+    "original_identifier": "remarks 11 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Lebesgue Extension Is Volume.",
+    "status": "verified",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "P312L003.definition_11_4_elementary",
+      "P312L035.example_11_6",
+      "P313L009.definition_11_7",
+      "P313L023.theorem_11_8",
+      "support.ch11.helper_box_semiring",
+      "support.ch11.helper_elementary_finite",
+      "support.ch11.helper_lebesgue_outer",
+      "support.ch11.helper_cube",
+      "support.ch11.helper_cube_mem",
+      "support.ch11.helper_cube_cover",
+      "support.ch11.helper_box_generate",
+      "support.ch11.helper_borel_le",
+      "support.ch11.helper_borel_outer"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_11_volume",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.LebesgueExtensionIsVolume",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/OpenBoxes.lean",
+    "formal_statement": "theorem remarks_11_11_volume (A : Set (R n)) : helper_lebesgue_outer n A = volume A"
+  },
+  {
+    "id": "P318L042.remarks_11_11_null_variation",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 318,
+      "printed_page": "309",
+      "line_start": 42,
+      "line_end": 45
+    },
+    "original_identifier": "remarks 11 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Nullity Depends On Measure.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_11_null_variation",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NullityDependsOnMeasure",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Borel.lean",
+    "formal_statement": "theorem remarks_11_11_null_variation : (volume : Measure ℝ) {0} = 0 ∧ Measure.dirac (0:ℝ) {0} = 1"
+  },
+  {
+    "id": "P318L048.remarks_11_11_stages",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 318,
+      "printed_page": "309",
+      "line_start": 48,
+      "line_end": 55
+    },
+    "original_identifier": "remarks 11 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cantor Stage Volumes.",
+    "status": "verified",
+    "dependencies": [
+      "P050L031.definition_2_44_stage",
+      "support.ch02.helper_volume_cantor_affine"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remarks_11_11_stages",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CantorStageVolumes",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Borel.lean",
+    "formal_statement": "theorem remarks_11_11_stages (j : ℕ) : volume (definition_2_44_stage j) = ENNReal.ofReal (2/3) ^ j"
+  },
+  {
+    "id": "P319L005.definition_11_12_space",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 319,
+      "printed_page": "310",
+      "line_start": 5,
+      "line_end": 11
+    },
+    "original_identifier": "definition 11 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A nonnegative countably additive function on a sigma-ring forms a measure space. Measurable space additionally requires the whole set.",
+    "status": "verified",
+    "dependencies": [
+      "P319L005.definition_11_12",
+      "support.ch11.helper_ring"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_12_space",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.WholeSetSigmaAlgebra",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
+    "formal_statement": "def definition_11_12_space {C : Set (Set X)} {μ : Set X → ℝ≥0∞} (h : definition_11_12 C μ) (a : univ ∈ C) : MeasurableSpace X where MeasurableSet' s := s ∈ C measurableSet_empty := (helper_ring h.1.1 ⟨_,a⟩).empty_mem measurableSet_compl s b"
+  },
+  {
+    "id": "P319L005.definition_11_12_measure",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 319,
+      "printed_page": "310",
+      "line_start": 5,
+      "line_end": 11
+    },
+    "original_identifier": "definition 11 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A nonnegative countably additive function on a sigma-ring forms a measure space. Measurable space additionally requires the whole set.",
+    "status": "verified",
+    "dependencies": [
+      "P319L005.definition_11_12",
+      "P319L005.definition_11_12_space"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_12_measure",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.WholeSetMeasure",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
+    "formal_statement": "def definition_11_12_measure {C : Set (Set X)} {μ : Set X → ℝ≥0∞} (h : definition_11_12 C μ) (a : univ ∈ C) : @Measure X (definition_11_12_space h a)"
+  },
+  {
+    "id": "P319L005.definition_11_12_values",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 319,
+      "printed_page": "310",
+      "line_start": 5,
+      "line_end": 11
+    },
+    "original_identifier": "definition 11 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A nonnegative countably additive function on a sigma-ring forms a measure space. Measurable space additionally requires the whole set.",
+    "status": "verified",
+    "dependencies": [
+      "P319L005.definition_11_12",
+      "P319L005.definition_11_12_space",
+      "P319L005.definition_11_12_measure"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_12_values",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.WholeSetMeasureAgrees",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
+    "formal_statement": "theorem definition_11_12_values {C : Set (Set X)} {μ : Set X → ℝ≥0∞} (h : definition_11_12 C μ) (a : univ ∈ C) {S : Set X} (b : S ∈ C) : definition_11_12_measure h a S = μ S"
   }
 ]

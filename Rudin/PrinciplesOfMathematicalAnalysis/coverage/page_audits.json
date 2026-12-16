@@ -11338,7 +11338,8 @@
       "P317L013.theorem_11_10_finite",
       "P317L025.theorem_11_10_closure",
       "P317L046.theorem_11_10_measure",
-      "P317L046.theorem_11_10_measure_apply"
+      "P317L046.theorem_11_10_measure_apply",
+      "P317L046.remarks_11_11_volume"
     ],
     "excluded_ids": [
       "P317L001",
@@ -11372,7 +11373,9 @@
       "P318L025.remarks_11_11_c",
       "P318L032.remarks_11_11_d",
       "P318L046.remarks_11_11_e",
-      "P318L048.remarks_11_11_f"
+      "P318L048.remarks_11_11_f",
+      "P318L042.remarks_11_11_null_variation",
+      "P318L048.remarks_11_11_stages"
     ],
     "excluded_ids": [
       "P318L001",
@@ -11407,7 +11410,10 @@
       "P319L013.definition_11_12_examples",
       "P319L032.definition_11_12_notation",
       "P319L040.definition_11_13",
-      "P319L048.example_11_14"
+      "P319L048.example_11_14",
+      "P319L005.definition_11_12_space",
+      "P319L005.definition_11_12_measure",
+      "P319L005.definition_11_12_values"
     ],
     "excluded_ids": [
       "P319L001",
@@ -11427,6 +11433,221 @@
       "P319L044",
       "P319L046",
       "P319L048"
+    ]
+  },
+  "320": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "8a7485a08bd2db538dd49c27994094f0a2bc4a1247f6745c7a0b2afa51e4b275",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P320L003.theorem_11_15",
+      "P320L028.theorem_11_16",
+      "P320L032.theorem_11_17"
+    ],
+    "excluded_ids": [
+      "P320L001",
+      "P320L003",
+      "P320L005",
+      "P320L010",
+      "P320L012",
+      "P320L015",
+      "P320L017",
+      "P320L020",
+      "P320L025",
+      "P320L028",
+      "P320L032",
+      "P320L034",
+      "P320L037",
+      "P320L040",
+      "P320L042",
+      "P320L044",
+      "P320L046"
+    ]
+  },
+  "321": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "103b22f4a016d73eceb9d80c3c9f2bff3fdb95f7afbcda8cfbfb0e15c1ef7e6c",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P321L005.theorem_11_17_parts",
+      "P321L010.theorem_11_17_limit",
+      "P321L012.theorem_11_18",
+      "P321L041.theorem_11_18_composition",
+      "P321L048.theorem_11_18_failure"
+    ],
+    "excluded_ids": [
+      "P321L001",
+      "P321L003",
+      "P321L005",
+      "P321L009",
+      "P321L012",
+      "P321L015",
+      "P321L017",
+      "P321L020",
+      "P321L030",
+      "P321L032",
+      "P321L035",
+      "P321L037",
+      "P321L039",
+      "P321L041",
+      "P321L043",
+      "P321L048"
+    ]
+  },
+  "322": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "76032530ad823feacbe8428c3abc48dbb9a7042b6377de26ab3166dd3d48434a",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P321L048.theorem_11_18_failure",
+      "P322L006.theorem_11_18_borel",
+      "P322L018.definition_11_19",
+      "P322L021.definition_11_19_indicator",
+      "P322L026.definition_11_19_levels",
+      "P322L040.theorem_11_20"
+    ],
+    "excluded_ids": [
+      "P322L001",
+      "P322L003",
+      "P322L006",
+      "P322L012",
+      "P322L014",
+      "P322L016",
+      "P322L018",
+      "P322L022",
+      "P322L024",
+      "P322L027",
+      "P322L029",
+      "P322L037",
+      "P322L040",
+      "P322L045",
+      "P322L047"
+    ]
+  },
+  "323": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "3e7e35377b55c662e825e5900ee643904c8a77bce54aea94e7f05b1c0cee648d",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P322L040.theorem_11_20",
+      "P323L011.theorem_11_20_uniform",
+      "P323L023.definition_11_21",
+      "P323L027.definition_11_21_sup",
+      "P323L035.definition_11_21_agree",
+      "P323L040.definition_11_22"
+    ],
+    "excluded_ids": [
+      "P323L001",
+      "P323L003",
+      "P323L006",
+      "P323L008",
+      "P323L014",
+      "P323L016",
+      "P323L018",
+      "P323L023",
+      "P323L029",
+      "P323L031",
+      "P323L037",
+      "P323L039",
+      "P323L042"
+    ]
+  },
+  "324": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "de94780bfdc00e310ca3b66e542558f7b3026e28c2185e78da9c85e24be04fa2",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P323L040.definition_11_22",
+      "P324L019.remarks_11_23_a",
+      "P324L022.remarks_11_23_b",
+      "P324L024.remarks_11_23_c",
+      "P324L027.remarks_11_23_d",
+      "P324L030.remarks_11_23_e",
+      "P324L033.remarks_11_23_f",
+      "P324L035.theorem_11_24_a"
+    ],
+    "excluded_ids": [
+      "P324L001",
+      "P324L003",
+      "P324L005",
+      "P324L007",
+      "P324L011",
+      "P324L015",
+      "P324L018",
+      "P324L021",
+      "P324L035",
+      "P324L037",
+      "P324L039"
+    ]
+  },
+  "325": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "d691faa01efc3fbb7cc17c829160650dcb2a8c23de6b44fa17f1e970ef272aa8",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P324L035.theorem_11_24_a",
+      "P325L010.theorem_11_24_b",
+      "P325L019.theorem_11_24_bounds"
+    ],
+    "excluded_ids": [
+      "P325L001",
+      "P325L003",
+      "P325L005",
+      "P325L007",
+      "P325L009",
+      "P325L012",
+      "P325L014",
+      "P325L017",
+      "P325L022",
+      "P325L024",
+      "P325L026",
+      "P325L029",
+      "P325L031",
+      "P325L035",
+      "P325L037",
+      "P325L041",
+      "P325L043",
+      "P325L048"
+    ]
+  },
+  "326": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "7ed2b08dc3fdfb51da26a1c468afc6403c81a951aa6ccd67f908687794f44507",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P325L019.theorem_11_24_bounds",
+      "P326L010.theorem_11_24_null",
+      "P326L016.remarks_11_25",
+      "P326L027.remarks_11_25_integrals",
+      "P326L033.remarks_11_25_ae",
+      "P326L039.remarks_11_25_finite",
+      "P326L043.theorem_11_26"
+    ],
+    "excluded_ids": [
+      "P326L001",
+      "P326L003",
+      "P326L005",
+      "P326L009",
+      "P326L012",
+      "P326L014",
+      "P326L016",
+      "P326L020",
+      "P326L022",
+      "P326L024",
+      "P326L027",
+      "P326L029",
+      "P326L031",
+      "P326L033",
+      "P326L039",
+      "P326L043",
+      "P326L045"
     ]
   }
 }

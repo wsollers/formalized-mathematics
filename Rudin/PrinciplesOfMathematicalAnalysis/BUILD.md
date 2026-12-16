@@ -229,3 +229,5 @@ Chapter11 adds SetFunctions, SetSeries and SetAdditivity through Theorem 11.3.
 Intervals, BoxRing, Elementary, RegularContent and Stieltjes prove the interval, volume and regularity results of 11.4–11.6.
 
 Outer, MeasureDistance, SetLimits, Splitting, Approximation and Extension prove the extension theorem.
+
+OpenBoxes, OuterRegular, Borel and MeasureSpaces cover the volume identification, Remarks 11.11 and measure spaces through Example 11.14.
