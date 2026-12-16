@@ -136,5 +136,12 @@
     "reason": "PDF 256, printed 247, lines 42–44. For delta = 1/2 in dimension one, f(t) = t - 3/4 vanishes between two points where multiplication by the cutoff changes f.",
     "resolution_required": "Use containment in a segment of length delta for (7). The discrepancy set itself need not be a segment.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_counterexample"
+  },
+  {
+    "id": "STIELTJES-EMPTY-JUMP",
+    "status": "open",
+    "reason": "PDF 312, printed 303, lines 41–47. Definition 11.4 permits equal endpoints. The increasing unit step has left limit zero and right limit one there, so this would assign minus one to the empty set.",
+    "resolution_required": "Require distinct endpoints for the open formula or take the positive part. The other three formulas hold with equal endpoints.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.example_11_6_jump"
   }
 ]

@@ -225,3 +225,5 @@ GreenFields, GreenIdentities, Maximum and PlaneGreen develop Exercise 31.
 Mobius, Spiral and MobiusEdge complete the exercise sequence through 32. PowerShell and Bash cascades both passed for the full Rudin tree through Chapter 10.
 
 Chapter11 adds SetFunctions, SetSeries and SetAdditivity through Theorem 11.3.
+
+Intervals, BoxRing, Elementary, RegularContent and Stieltjes prove the interval, volume and regularity results of 11.4–11.6.

@@ -11145,7 +11145,8 @@
       "P311L004.definition_11_2_mono",
       "P311L010.definition_11_2_diff",
       "P311L013.theorem_11_3",
-      "P311L029.definition_11_4"
+      "P311L029.definition_11_4",
+      "P311L029.definition_11_4_endpoints"
     ],
     "excluded_ids": [
       "P311L001",
@@ -11178,7 +11179,9 @@
       "P312L027.definition_11_4_dimensions",
       "P312L029.definition_11_5",
       "P312L035.example_11_6",
-      "P312L041.example_11_6_b"
+      "P312L041.example_11_6_b",
+      "P312L041.open_interval_jump_asPrinted",
+      "P312L041.example_11_6_jump"
     ],
     "excluded_ids": [
       "P312L001",

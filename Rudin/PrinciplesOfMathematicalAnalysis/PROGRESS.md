@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 11 through PDF 319.
-Verified through Theorem 11.3 with the exceptions below. The C² assertion
-of 10.43(b′) is pending. Twenty disputed originals
+Verified through Example 11.6 with the exceptions below. The C² assertion
+of 10.43(b′) is pending. Twenty-one disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -18,12 +18,13 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 319 (PDF 1–319) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,547 |
-| Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 63 (20 disputed, 43 pending) |
-| Direct aliases checked | 3,422 |
-| Verified supporting declarations counted separately | 875 |
-| Chapter 11 verified source / supporting declarations | 15 / 3 |
+| Verified source declarations | 2,561 |
+| Inventoried disputed source statements | 21 |
+| Total inventoried unverified source entries | 52 (21 disputed, 31 pending) |
+| Direct aliases checked | 3,450 |
+| Verified supporting declarations counted separately | 889 |
+| Chapter 11 verified source / supporting declarations | 29 / 17 |
+| Chapter 11 disputed originals | 1 |
 | Chapter 10 verified source / supporting declarations | 515 / 293 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
@@ -44,7 +45,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,547 verified entries include definitions, examples, identities, claims,
+2,561 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -564,10 +565,12 @@ For Exercise 32 the cut rectangle is injective after removing one vertical side.
 
 Rudin's ring definition permits the empty family. A nonempty ring agrees with Mathlib's IsSetRing. Set functions take EReal values, with a finite witness and a common choice of excluded infinity. Countable additivity requires convergence of ordered partial sums for every disjoint enumeration whose union lies in the domain. The rearrangement result of Chapter 3 then forces absolute convergence for finite limits.
 
+Boxes are products of bounded order-connected subsets of the line. The four endpoint choices are equivalent to that definition. Coordinate cuts give a semiring, whose finite unions admit disjoint partitions. Product volume is a witness of decomposition independence. Regularity follows for any locally finite Borel measure by first approximating compact subsets of boxes by their coordinate hulls. The Stieltjes construction uses right limits and a one-coordinate product. At coincident endpoints the printed open-interval formula can be negative, as verified for the unit step. See STIELTJES-EMPTY-JUMP.
+
 ## Validation
 
 Both build cascades passed through Exercise 32 on PDF 308. All 17 checker regression tests passed.
-The shared compiler audit checked 3,422 declarations and 6,844 constants
+The shared compiler audit checked 3,450 declarations and 6,900 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -577,5 +580,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Definition 11.4 on PDF 311.
+The next source position is Definition 11.7 on PDF 313.
 The PDF and OCR remain outside Git.

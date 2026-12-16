@@ -11420,5 +11420,202 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetAdditivity.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CountableImpliesBinary",
     "purpose": "Countable Implies Binary. Formal statement: theorem helper_countable_add (r : R C) (u : Φ C φ) (h : CA C φ) : Add C φ"
+  },
+  {
+    "id": "support.ch11.helper_box",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CoordinateBox",
+    "purpose": "Coordinate Box. Formal statement: def helper_box (s : Fin n → Set ℝ) : Set (R n) := Set.univ.pi s"
+  },
+  {
+    "id": "support.ch11.helper_box_mem",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_box"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_mem",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoxMembership",
+    "purpose": "Box Membership. Formal statement: theorem helper_box_mem {s : Fin n → Set ℝ} {x : R n} : x ∈ Box s ↔ ∀ i, x i ∈ s i"
+  },
+  {
+    "id": "support.ch11.helper_box_inter",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "support.ch11.helper_box_mem"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_inter",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoxIntersection",
+    "purpose": "Box Intersection. Formal statement: theorem helper_box_inter (a : A ∈ I n) (b : B ∈ I n) : A ∩ B ∈ I n"
+  },
+  {
+    "id": "support.ch11.helper_box_cut",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "support.ch11.helper_box_mem"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_cut",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoxCoordinateCut",
+    "purpose": "Box Coordinate Cut. Formal statement: theorem helper_box_cut (a : A ∈ I n) (i : Fin n) {u : Set ℝ} (h : u.OrdConnected) : A ∩ {x | x i ∈ u} ∈ I n"
+  },
+  {
+    "id": "support.ch11.helper_box_partition",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_partition",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/BoxRing.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.PartitionByCoordinateCuts",
+    "purpose": "Partition By Coordinate Cuts. Formal statement: theorem helper_box_partition {ι : Type*} (U : ι → Set (R n)) (h : ∀ i A, A ∈ I n → A ∩ U i ∈ I n ∧ A \\ U i ∈ I n) (F : Finset ι) (a : A ∈ I n) : ∃ P : Finset (Set (R n)), ↑P ⊆ I n ∧ PairwiseDisjoint (P : Set (Set (R n))) id ∧ A \\ (⋂ i ∈ F, U i) = ⋃₀ P"
+  },
+  {
+    "id": "support.ch11.helper_box_semiring",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "P311L029.definition_11_4_endpoints",
+      "support.ch11.helper_box",
+      "support.ch11.helper_box_mem",
+      "support.ch11.helper_box_inter",
+      "support.ch11.helper_box_cut",
+      "support.ch11.helper_box_partition"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_semiring",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/BoxRing.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntervalSemiring",
+    "purpose": "Interval Semiring. Formal statement: theorem helper_box_semiring (n : ℕ) [NeZero n] : IsSetSemiring (I n)"
+  },
+  {
+    "id": "support.ch11.helper_elementary_bounds",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "P312L003.definition_11_4_elementary",
+      "support.ch11.helper_box_mem"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_bounds",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedElementarySet",
+    "purpose": "Bounded Elementary Set. Formal statement: theorem helper_elementary_bounds (a : A ∈ E n) : ∃ l u : R n, A ⊆ Icc l u"
+  },
+  {
+    "id": "support.ch11.helper_elementary_measurable",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "P312L003.definition_11_4_elementary",
+      "P311L029.definition_11_4_endpoints"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_measurable",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BorelElementarySet",
+    "purpose": "Borel Elementary Set. Formal statement: theorem helper_elementary_measurable (a : A ∈ E n) : MeasurableSet A"
+  },
+  {
+    "id": "support.ch11.helper_elementary_finite",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L003.definition_11_4_elementary",
+      "support.ch11.helper_elementary_bounds"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_finite",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryFiniteMeasure",
+    "purpose": "Elementary Finite Measure. Formal statement: theorem helper_elementary_finite (μ : Measure (R n)) [IsLocallyFiniteMeasure μ] (a : A ∈ E n) : μ A ≠ ∞"
+  },
+  {
+    "id": "support.ch11.helper_disjoint_content",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "P312L011.definition_11_4_content",
+      "support.ch11.helper_elementary_measurable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_disjoint_content",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DisjointBoxVolume",
+    "purpose": "Disjoint Box Volume. Formal statement: theorem helper_disjoint_content (P : Finset (Set (R n))) (m : ↑P ⊆ I n) (h : PairwiseDisjoint (P : Set (Set (R n))) id) : definition_11_4_content P = volume (⋃₀ (P : Set (Set (R n))))"
+  },
+  {
+    "id": "support.ch11.helper_box_hull",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "P312L003.definition_11_4_elementary",
+      "support.ch11.helper_box_mem",
+      "support.ch11.helper_box_semiring"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_hull",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CompactCoordinateHull",
+    "purpose": "Compact Coordinate Hull. Formal statement: theorem helper_box_hull (a : A ∈ I n) {K : Set (R n)} (h : IsCompact K) (m : K ⊆ A) : ∃ F ∈ E n, IsClosed F ∧ K ⊆ F ∧ F ⊆ A"
+  },
+  {
+    "id": "support.ch11.helper_elementary_inner",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "P312L003.definition_11_4_elementary",
+      "P312L017.definition_11_4_ring",
+      "support.ch11.helper_elementary_measurable",
+      "support.ch11.helper_elementary_finite",
+      "support.ch11.helper_box_hull"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_inner",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryInnerApproximation",
+    "purpose": "Elementary Inner Approximation. Formal statement: theorem helper_elementary_inner (μ : Measure (R n)) [IsLocallyFiniteMeasure μ] (a : A ∈ E n) (ε : ℝ≥0∞) (p : ε ≠ 0) : ∃ F ∈ E n, IsClosed F ∧ F ⊆ A ∧ μ (A \\ F) ≤ ε"
+  },
+  {
+    "id": "support.ch11.helper_elementary_envelope",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P311L029.definition_11_4",
+      "P312L003.definition_11_4_elementary",
+      "support.ch11.helper_box",
+      "support.ch11.helper_box_mem",
+      "support.ch11.helper_elementary_bounds"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_envelope",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OpenElementaryEnvelope",
+    "purpose": "Open Elementary Envelope. Formal statement: theorem helper_elementary_envelope (a : A ∈ E n) : ∃ S ∈ E n, IsOpen S ∧ A ⊆ S"
+  },
+  {
+    "id": "support.ch11.helper_measure_regular",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L017.definition_11_4_ring",
+      "P312L029.definition_11_5",
+      "support.ch11.helper_elementary_measurable",
+      "support.ch11.helper_elementary_inner",
+      "support.ch11.helper_elementary_envelope"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_measure_regular",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegularRestrictionToElementarySets",
+    "purpose": "Regular Restriction To Elementary Sets. Formal statement: theorem helper_measure_regular (μ : Measure (R n)) [IsLocallyFiniteMeasure μ] : definition_11_5 n μ"
   }
 ]

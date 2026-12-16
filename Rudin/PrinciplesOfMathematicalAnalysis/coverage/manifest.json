@@ -174444,11 +174444,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Coordinate intervals may include either endpoint independently and permit equal endpoints.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch11.helper_box"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_4",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EuclideanInterval",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+      "formal_statement": "def definition_11_4 (n : \u2115) : Set (Set (R n))"
+    },
+    {
+      "id": "P311L029.definition_11_4_endpoints",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 311,
+        "printed_page": "302",
+        "line_start": 29,
+        "line_end": 36
+      },
+      "original_identifier": "definition 11 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Four Endpoint Choices.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_4_endpoints",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FourEndpointChoices",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+      "formal_statement": "theorem definition_11_4_endpoints {s : Set \u211d} : (BddBelow s \u2227 BddAbove s \u2227 s.OrdConnected) \u2194 \u2203 a b : \u211d, a \u2264 b \u2227 s \u2208 ({Icc a b,Ico a b,Ioc a b,Ioo a b} : Set (Set \u211d))"
     },
     {
       "id": "P312L003.definition_11_4_elementary",
@@ -174465,11 +174490,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Finite unions of coordinate intervals are elementary.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P311L029.definition_11_4"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_4_elementary",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementarySet",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+      "formal_statement": "def definition_11_4_elementary (n : \u2115) := supClosure (definition_11_4 n)"
     },
     {
       "id": "P312L006.definition_11_4_volume",
@@ -174486,11 +174514,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Volume of a box is the product of side lengths regardless of endpoint choices.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch11.helper_box"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_4_volume",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntervalVolume",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+      "formal_statement": "theorem definition_11_4_volume (s : Fin n \u2192 Set \u211d) (l u : R n) (p : l \u2264 u) (h : \u2200 i, s i \u2208 ({Icc (l i) (u i),Ico (l i) (u i),Ioc (l i) (u i),Ioo (l i) (u i)} : Set (Set \u211d))) : volume (Box s) = ENNReal.ofReal (\u220f i, (u i-l i))"
     },
     {
       "id": "P312L011.definition_11_4_content",
@@ -174507,11 +174538,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Sum interval volumes in a disjoint decomposition.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_4_content",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryVolume",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+      "formal_statement": "def definition_11_4_content (P : Finset (Set (R n))) := \u2211 S \u2208 P, volume S"
     },
     {
       "id": "P312L017.definition_11_4_ring",
@@ -174528,11 +174560,21 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Elementary sets form a ring but fail countable union closure in positive dimension.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P310L003.definition_11_1",
+        "P310L007.definition_11_1_sigma",
+        "P311L029.definition_11_4",
+        "P312L003.definition_11_4_elementary",
+        "support.ch11.helper_box",
+        "support.ch11.helper_box_mem",
+        "support.ch11.helper_box_semiring",
+        "support.ch11.helper_elementary_bounds"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_4_ring",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryRing",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+      "formal_statement": "theorem definition_11_4_ring (n : \u2115) [NeZero n] : definition_11_1 (E n) \u2227 \u00acdefinition_11_1_sigma (E n)"
     },
     {
       "id": "P312L019.definition_11_4_disjoint",
@@ -174549,11 +174591,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Decompose an elementary set into disjoint boxes.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L003.definition_11_4_elementary",
+        "support.ch11.helper_box_semiring"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_4_disjoint",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryDisjointDecomposition",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/BoxRing.lean",
+      "formal_statement": "theorem definition_11_4_disjoint [NeZero n] (a : A \u2208 E n) : \u2203 P : Finpartition A, \u2191P.parts \u2286 I n"
     },
     {
       "id": "P312L021.definition_11_4_unique",
@@ -174570,11 +174617,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Two disjoint decompositions have equal total volume.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L011.definition_11_4_content",
+        "support.ch11.helper_disjoint_content"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_4_unique",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DecompositionIndependence",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+      "formal_statement": "theorem definition_11_4_unique (P Q : Finset (Set (R n))) (m : \u2191P \u2286 I n) (l : \u2191Q \u2286 I n) (h : PairwiseDisjoint (P : Set (Set (R n))) id) (j : PairwiseDisjoint (Q : Set (Set (R n))) id) (e : \u22c3\u2080 (P : Set (Set (R n))) = \u22c3\u2080 (Q : Set (Set (R n)))) : definition_11_4_content P = definition_11_4_content Q"
     },
     {
       "id": "P312L025.definition_11_4_additive",
@@ -174591,11 +174643,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Volume is additive on elementary sets.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "support.ch11.helper_elementary_measurable"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_4_additive",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryAdditivity",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+      "formal_statement": "theorem definition_11_4_additive (a : A \u2208 E n) (_b : B \u2208 E n) (d : Disjoint A B) : volume (A \u222a B) = volume A + volume B"
     },
     {
       "id": "P312L027.definition_11_4_dimensions",
@@ -174612,11 +174668,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Side products specialize to length, area and volume.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_4_dimensions",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.LowDimensionalVolumes",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+      "formal_statement": "theorem definition_11_4_dimensions (a b c : \u211d) : (\u220f i : Fin 1, ![a] i) = a \u2227 (\u220f i : Fin 2, ![a,b] i) = a*b \u2227 (\u220f i : Fin 3, ![a,b,c] i) = a*b*c"
     },
     {
       "id": "P312L029.definition_11_5",
@@ -174633,11 +174690,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Nonnegative additive contents admit inner closed and outer open elementary approximations within arbitrary positive error.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_5",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegularElementaryContent",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
+      "formal_statement": "def definition_11_5 (n : \u2115) (\u03bc : Set (R n) \u2192 \u211d\u22650\u221e)"
     },
     {
       "id": "P312L035.example_11_6",
@@ -174654,11 +174714,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Elementary volume is regular.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P312L029.definition_11_5",
+        "support.ch11.helper_measure_regular"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.example_11_6",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegularVolume",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
+      "formal_statement": "theorem example_11_6 (n : \u2115) [NeZero n] : definition_11_5 n volume"
     },
     {
       "id": "P312L041.example_11_6_b",
@@ -174676,11 +174740,61 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A monotone function defines a regular one-dimensional content via four endpoint conventions with one-sided limits.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P312L029.definition_11_5",
+        "support.ch11.helper_box",
+        "support.ch11.helper_measure_regular"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.example_11_6_b",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.StieltjesContent",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Stieltjes.lean",
+      "formal_statement": "theorem example_11_6_b {\u03b1 : \u211d \u2192 \u211d} (h : Monotone \u03b1) : let \u03bc := h.stieltjesFunction.measure definition_11_5 1 (Measure.pi (fun _ : Fin 1 => \u03bc)) \u2227 (\u2200 S : Set \u211d, Measure.pi (fun _ : Fin 1 => \u03bc) (Box (fun _ => S)) = \u03bc S) \u2227 \u2200 a b : \u211d, a \u2264 b \u2192 \u03bc.real (Ico a b) = leftLim \u03b1 b - leftLim \u03b1 a \u2227 \u03bc.real (Icc a b) = rightLim \u03b1 b - leftLim \u03b1 a \u2227 \u03bc.real (Ioc a b) = rightLim \u03b1 b - rightLim \u03b1 a \u2227 (a < b \u2192 \u03bc.real (Ioo a b) = leftLim \u03b1 b - rightLim \u03b1 a)"
+    },
+    {
+      "id": "P312L041.example_11_6_jump",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 312,
+        "printed_page": "303",
+        "line_start": 41,
+        "line_end": 47
+      },
+      "original_identifier": "example 11 6",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Degenerate Interval Jump.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.example_11_6_jump",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DegenerateIntervalJump",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Stieltjes.lean",
+      "formal_statement": "theorem example_11_6_jump : \u2203 \u03b1 : \u211d \u2192 \u211d, Monotone \u03b1 \u2227 Ioo (0:\u211d) 0 = \u2205 \u2227 leftLim \u03b1 0 - rightLim \u03b1 0 = -1"
+    },
+    {
+      "id": "P312L041.open_interval_jump_asPrinted",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 312,
+        "printed_page": "303",
+        "line_start": 41,
+        "line_end": 47
+      },
+      "original_identifier": "open interval jump asPrinted",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Open interval value is left limit at the right endpoint minus right limit at the left, without excluding coincident endpoints.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.open_interval_jump_asPrinted",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OpenIntervalAsPrinted",
+      "lean_file": null,
+      "statement_validity": "false-as-stated",
+      "issue_id": "STIELTJES-EMPTY-JUMP"
     },
     {
       "id": "P313L009.definition_11_7",
@@ -231200,7 +231314,8 @@
         "P311L004.definition_11_2_mono",
         "P311L010.definition_11_2_diff",
         "P311L013.theorem_11_3",
-        "P311L029.definition_11_4"
+        "P311L029.definition_11_4",
+        "P311L029.definition_11_4_endpoints"
       ],
       "excluded_ids": [
         "P311L001",
@@ -231233,7 +231348,9 @@
         "P312L027.definition_11_4_dimensions",
         "P312L029.definition_11_5",
         "P312L035.example_11_6",
-        "P312L041.example_11_6_b"
+        "P312L041.example_11_6_b",
+        "P312L041.open_interval_jump_asPrinted",
+        "P312L041.example_11_6_jump"
       ],
       "excluded_ids": [
         "P312L001",
@@ -242899,6 +243016,203 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/SetAdditivity.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CountableImpliesBinary",
       "purpose": "Countable Implies Binary. Formal statement: theorem helper_countable_add (r : R C) (u : \u03a6 C \u03c6) (h : CA C \u03c6) : Add C \u03c6"
+    },
+    {
+      "id": "support.ch11.helper_box",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CoordinateBox",
+      "purpose": "Coordinate Box. Formal statement: def helper_box (s : Fin n \u2192 Set \u211d) : Set (R n) := Set.univ.pi s"
+    },
+    {
+      "id": "support.ch11.helper_box_mem",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch11.helper_box"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_mem",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoxMembership",
+      "purpose": "Box Membership. Formal statement: theorem helper_box_mem {s : Fin n \u2192 Set \u211d} {x : R n} : x \u2208 Box s \u2194 \u2200 i, x i \u2208 s i"
+    },
+    {
+      "id": "support.ch11.helper_box_inter",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "support.ch11.helper_box_mem"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_inter",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoxIntersection",
+      "purpose": "Box Intersection. Formal statement: theorem helper_box_inter (a : A \u2208 I n) (b : B \u2208 I n) : A \u2229 B \u2208 I n"
+    },
+    {
+      "id": "support.ch11.helper_box_cut",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "support.ch11.helper_box_mem"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_cut",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Intervals.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoxCoordinateCut",
+      "purpose": "Box Coordinate Cut. Formal statement: theorem helper_box_cut (a : A \u2208 I n) (i : Fin n) {u : Set \u211d} (h : u.OrdConnected) : A \u2229 {x | x i \u2208 u} \u2208 I n"
+    },
+    {
+      "id": "support.ch11.helper_box_partition",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_partition",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/BoxRing.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.PartitionByCoordinateCuts",
+      "purpose": "Partition By Coordinate Cuts. Formal statement: theorem helper_box_partition {\u03b9 : Type*} (U : \u03b9 \u2192 Set (R n)) (h : \u2200 i A, A \u2208 I n \u2192 A \u2229 U i \u2208 I n \u2227 A \\ U i \u2208 I n) (F : Finset \u03b9) (a : A \u2208 I n) : \u2203 P : Finset (Set (R n)), \u2191P \u2286 I n \u2227 PairwiseDisjoint (P : Set (Set (R n))) id \u2227 A \\ (\u22c2 i \u2208 F, U i) = \u22c3\u2080 P"
+    },
+    {
+      "id": "support.ch11.helper_box_semiring",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P311L029.definition_11_4_endpoints",
+        "support.ch11.helper_box",
+        "support.ch11.helper_box_mem",
+        "support.ch11.helper_box_inter",
+        "support.ch11.helper_box_cut",
+        "support.ch11.helper_box_partition"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_semiring",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/BoxRing.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntervalSemiring",
+      "purpose": "Interval Semiring. Formal statement: theorem helper_box_semiring (n : \u2115) [NeZero n] : IsSetSemiring (I n)"
+    },
+    {
+      "id": "support.ch11.helper_elementary_bounds",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L003.definition_11_4_elementary",
+        "support.ch11.helper_box_mem"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_bounds",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedElementarySet",
+      "purpose": "Bounded Elementary Set. Formal statement: theorem helper_elementary_bounds (a : A \u2208 E n) : \u2203 l u : R n, A \u2286 Icc l u"
+    },
+    {
+      "id": "support.ch11.helper_elementary_measurable",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L003.definition_11_4_elementary",
+        "P311L029.definition_11_4_endpoints"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_measurable",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BorelElementarySet",
+      "purpose": "Borel Elementary Set. Formal statement: theorem helper_elementary_measurable (a : A \u2208 E n) : MeasurableSet A"
+    },
+    {
+      "id": "support.ch11.helper_elementary_finite",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L003.definition_11_4_elementary",
+        "support.ch11.helper_elementary_bounds"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_finite",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryFiniteMeasure",
+      "purpose": "Elementary Finite Measure. Formal statement: theorem helper_elementary_finite (\u03bc : Measure (R n)) [IsLocallyFiniteMeasure \u03bc] (a : A \u2208 E n) : \u03bc A \u2260 \u221e"
+    },
+    {
+      "id": "support.ch11.helper_disjoint_content",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L011.definition_11_4_content",
+        "support.ch11.helper_elementary_measurable"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_disjoint_content",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Elementary.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DisjointBoxVolume",
+      "purpose": "Disjoint Box Volume. Formal statement: theorem helper_disjoint_content (P : Finset (Set (R n))) (m : \u2191P \u2286 I n) (h : PairwiseDisjoint (P : Set (Set (R n))) id) : definition_11_4_content P = volume (\u22c3\u2080 (P : Set (Set (R n))))"
+    },
+    {
+      "id": "support.ch11.helper_box_hull",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L003.definition_11_4_elementary",
+        "support.ch11.helper_box_mem",
+        "support.ch11.helper_box_semiring"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_box_hull",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CompactCoordinateHull",
+      "purpose": "Compact Coordinate Hull. Formal statement: theorem helper_box_hull (a : A \u2208 I n) {K : Set (R n)} (h : IsCompact K) (m : K \u2286 A) : \u2203 F \u2208 E n, IsClosed F \u2227 K \u2286 F \u2227 F \u2286 A"
+    },
+    {
+      "id": "support.ch11.helper_elementary_inner",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L003.definition_11_4_elementary",
+        "P312L017.definition_11_4_ring",
+        "support.ch11.helper_elementary_measurable",
+        "support.ch11.helper_elementary_finite",
+        "support.ch11.helper_box_hull"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_inner",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ElementaryInnerApproximation",
+      "purpose": "Elementary Inner Approximation. Formal statement: theorem helper_elementary_inner (\u03bc : Measure (R n)) [IsLocallyFiniteMeasure \u03bc] (a : A \u2208 E n) (\u03b5 : \u211d\u22650\u221e) (p : \u03b5 \u2260 0) : \u2203 F \u2208 E n, IsClosed F \u2227 F \u2286 A \u2227 \u03bc (A \\ F) \u2264 \u03b5"
+    },
+    {
+      "id": "support.ch11.helper_elementary_envelope",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P311L029.definition_11_4",
+        "P312L003.definition_11_4_elementary",
+        "support.ch11.helper_box",
+        "support.ch11.helper_box_mem",
+        "support.ch11.helper_elementary_bounds"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_elementary_envelope",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OpenElementaryEnvelope",
+      "purpose": "Open Elementary Envelope. Formal statement: theorem helper_elementary_envelope (a : A \u2208 E n) : \u2203 S \u2208 E n, IsOpen S \u2227 A \u2286 S"
+    },
+    {
+      "id": "support.ch11.helper_measure_regular",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P312L017.definition_11_4_ring",
+        "P312L029.definition_11_5",
+        "support.ch11.helper_elementary_measurable",
+        "support.ch11.helper_elementary_inner",
+        "support.ch11.helper_elementary_envelope"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_measure_regular",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/RegularContent.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegularRestrictionToElementarySets",
+      "purpose": "Regular Restriction To Elementary Sets. Formal statement: theorem helper_measure_regular (\u03bc : Measure (R n)) [IsLocallyFiniteMeasure \u03bc] : definition_11_5 n \u03bc"
     }
   ],
   "source_issues": [
@@ -243039,6 +243353,13 @@
       "reason": "PDF 256, printed 247, lines 42\u201344. For delta = 1/2 in dimension one, f(t) = t - 3/4 vanishes between two points where multiplication by the cutoff changes f.",
       "resolution_required": "Use containment in a segment of length delta for (7). The discrepancy set itself need not be a segment.",
       "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_counterexample"
+    },
+    {
+      "id": "STIELTJES-EMPTY-JUMP",
+      "status": "open",
+      "reason": "PDF 312, printed 303, lines 41\u201347. Definition 11.4 permits equal endpoints. The increasing unit step has left limit zero and right limit one there, so this would assign minus one to the empty set.",
+      "resolution_required": "Require distinct endpoints for the open formula or take the positive part. The other three formulas hold with equal endpoints.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.example_11_6_jump"
     }
   ]
 }
