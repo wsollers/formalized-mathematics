@@ -11959,7 +11959,9 @@
       "P335L046.theorem_11_38",
       "P336L008.theorem_11_38_closed",
       "P336L028.theorem_11_38_simple",
-      "P336L037.definition_11_39"
+      "P336L037.definition_11_39",
+      "P336L037.definition_11_39_coeff",
+      "P336L037.definition_11_39_iff"
     ],
     "excluded_ids": [
       "P336L001",
@@ -11993,7 +11995,9 @@
       "P337L003.definition_11_39_bessel",
       "P337L009.theorem_11_40",
       "P337L018.theorem_11_40_dense",
-      "P337L038.theorem_11_40_unique"
+      "P337L038.theorem_11_40_unique",
+      "P337L003.definition_11_39_best",
+      "P337L038.theorem_11_40_zero"
     ],
     "excluded_ids": [
       "P337L001",
@@ -12053,7 +12057,10 @@
     "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
     "item_ids": [
       "P338L042.theorem_11_42_limit",
-      "P339L034.theorem_11_43"
+      "P339L034.theorem_11_43",
+      "P339L009.theorem_11_42_arbitrary_asPrinted",
+      "P339L009.theorem_11_42_exception",
+      "P339L009.theorem_11_42_representative"
     ],
     "excluded_ids": [
       "P339L001",
@@ -12086,7 +12093,8 @@
     "item_ids": [
       "P339L034.theorem_11_43",
       "P340L015.definition_11_44",
-      "P340L027.theorem_11_45"
+      "P340L027.theorem_11_45",
+      "P340L015.definition_11_44_modes"
     ],
     "excluded_ids": [
       "P340L001",

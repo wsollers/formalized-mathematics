@@ -31,3 +31,9 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Pointwise
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Fundamental
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ComplexIntegral
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Square
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Density
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Orthonormal
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Parseval
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Complete
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Representatives
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Coordinates

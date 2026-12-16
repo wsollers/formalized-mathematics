@@ -12306,5 +12306,27 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.InnerProductOfModuli",
     "purpose": "Inner Product Of Moduli. Formal statement: theorem helper_inner_norms (h : MemLp f 2 μ) (k : MemLp g 2 μ) : ⟪h.norm.toLp _, k.norm.toLp _⟫_ℝ = ∫ x, ‖f x‖ * ‖g x‖ ∂μ"
+  },
+  {
+    "id": "support.ch11.helper_ae_summable",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_ae_summable",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Complete.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AbsoluteSeriesAlmostEverywhere",
+    "purpose": "Absolute Series Almost Everywhere. Formal statement: theorem helper_ae_summable (v : ℕ → Lp ℂ 2 μ) (h : Summable fun n => ‖v n‖) : ∀ᵐ x ∂μ, Summable fun n => ‖v n x‖"
+  },
+  {
+    "id": "support.ch11.helper_basis",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P340L015.definition_11_44"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_basis",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Coordinates.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BasisFromCompleteness",
+    "purpose": "Basis From Completeness. Formal statement: theorem helper_basis (h : definition_11_44 v) : ∃ b : HilbertBasis ι ℂ E, ⇑b = v"
   }
 ]

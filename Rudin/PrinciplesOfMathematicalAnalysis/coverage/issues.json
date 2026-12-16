@@ -157,5 +157,12 @@
     "reason": "PDF 343, printed 334, lines 38–43. A zero first function and a nonzero second function have equality but no such scalar.",
     "resolution_required": "Allow a zero first function as a separate alternative, or assume its norm is nonzero.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_18_zero"
+  },
+  {
+    "id": "NULL-MODIFICATION",
+    "status": "open",
+    "reason": "PDF 339, printed 330, lines 9–10. For the trivial sigma-algebra and zero measure on two points, a nonconstant modification of zero need not be measurable. The equivalence class is unaffected.",
+    "resolution_required": "Choose a measurable representative, or work with the completed sigma-algebra.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_exception"
   }
 ]

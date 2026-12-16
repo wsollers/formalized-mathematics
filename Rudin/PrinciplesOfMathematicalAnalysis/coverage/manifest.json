@@ -177693,11 +177693,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Continuous functions are dense in square mean on a compact real interval.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P335L003.definition_11_34_norm",
+        "P335L003.definition_11_34_norm_bridge"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_38",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DenseContinuous",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Density.lean",
+      "formal_statement": "theorem theorem_11_38 {a b : \u211d} {u : \u211d \u2192 \u2102} (h : MemLp u 2 (volume.restrict (Icc a b))) {\u03b5 : \u211d} (e : 0 < \u03b5) : \u2203 g : \u211d \u2192 \u2102, Continuous g \u2227 MemLp g 2 (volume.restrict (Icc a b)) \u2227 N (volume.restrict (Icc a b)) (u - g) < \u03b5"
     },
     {
       "id": "P336L008.theorem_11_38_closed",
@@ -177714,11 +177718,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Indicators of closed sets admit continuous approximation using distance.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P336L028.theorem_11_38_simple",
+        "P335L003.definition_11_34_norm",
+        "support.ch11.helper_closed_sequence"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_38_closed",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ApproximateClosed",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Density.lean",
+      "formal_statement": "theorem theorem_11_38_closed {\u03bd : Measure \u211d} [IsFiniteMeasure \u03bd] {K : Set \u211d} (c : IsClosed K) : \u2203 g : \u2115 \u2192 \u211d \u2192 \u2102, (\u2200 n, Continuous (g n)) \u2227 Tendsto (fun n => N \u03bd (g n - K.indicator (fun _ => (1:\u2102)))) atTop (\ud835\udcdd 0)"
     },
     {
       "id": "P336L028.theorem_11_38_simple",
@@ -177735,11 +177744,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Approximation extends to measurable indicators and simple functions, and dominated simple approximants converge in square mean.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P335L003.definition_11_34_norm"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_38_simple",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ApproximateMeasurable",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Density.lean",
+      "formal_statement": "theorem theorem_11_38_simple {v : \u2115 \u2192 X \u2192 \u2102} (m : \u2200 n, Measurable (v n)) (z : Measurable f) (h : \u2200 x, Tendsto (fun n => v n x) atTop (\ud835\udcdd (f x))) {b : X \u2192 \u211d} (i : Integrable b \u03bc) (p : \u2200 n x, \u2016v n x - f x\u2016^2 \u2264 b x) : Tendsto (fun n => N \u03bc (v n - f)) atTop (\ud835\udcdd 0)"
     },
     {
       "id": "P336L037.definition_11_39",
@@ -177756,11 +177768,59 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Orthonormal sequences of complex functions have delta inner products, are square integrable and define Fourier coefficients.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_39",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralOrthonormal",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Orthonormal.lean",
+      "formal_statement": "def definition_11_39 [DecidableEq \u03b9] (\u03bc : Measure X) (v : \u03b9 \u2192 Lp \u2102 2 \u03bc)"
+    },
+    {
+      "id": "P336L037.definition_11_39_coeff",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 336,
+        "printed_page": "327",
+        "line_start": 37,
+        "line_end": 51
+      },
+      "original_identifier": "definition 11 39",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Orthonormal sequences of complex functions have delta inner products, are square integrable and define Fourier coefficients.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_39_coeff",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralFourierCoefficient",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Orthonormal.lean",
+      "formal_statement": "theorem definition_11_39_coeff (v f : Lp \u2102 2 \u03bc) : \u27eav,f\u27eb_\u2102 = \u222b x, f x * conj (v x) \u2202\u03bc"
+    },
+    {
+      "id": "P336L037.definition_11_39_iff",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 336,
+        "printed_page": "327",
+        "line_start": 37,
+        "line_end": 51
+      },
+      "original_identifier": "definition 11 39",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Orthonormal sequences of complex functions have delta inner products, are square integrable and define Fourier coefficients.",
+      "status": "verified",
+      "dependencies": [
+        "P336L037.definition_11_39",
+        "P336L037.definition_11_39_coeff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_39_iff",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OrthonormalBridge",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Orthonormal.lean",
+      "formal_statement": "theorem definition_11_39_iff [DecidableEq \u03b9] (v : \u03b9 \u2192 Lp \u2102 2 \u03bc) : definition_11_39 \u03bc v \u2194 Orthonormal \u2102 v"
     },
     {
       "id": "P337L003.definition_11_39_bessel",
@@ -177777,11 +177837,36 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Trigonometric coefficients extend to integrable functions. Least squares and Bessel extend to square integrable functions.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_39_bessel",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.LeastSquaresBessel",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Orthonormal.lean",
+      "formal_statement": "theorem definition_11_39_bessel (h : Orthonormal \u2102 v) (f : E) : Summable (fun i => \u2016\u27eav i,f\u27eb_\u2102\u2016^2) \u2227 (\u2211' i, \u2016\u27eav i,f\u27eb_\u2102\u2016^2) \u2264 \u2016f\u2016^2"
+    },
+    {
+      "id": "P337L003.definition_11_39_best",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 337,
+        "printed_page": "328",
+        "line_start": 3,
+        "line_end": 6
+      },
+      "original_identifier": "definition 11 39",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Unique Least Squares.",
+      "status": "verified",
+      "dependencies": [
+        "P196L031.theorem_8_11"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_39_best",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.UniqueLeastSquares",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Orthonormal.lean",
+      "formal_statement": "theorem definition_11_39_best (h : Orthonormal \u2102 v) (f : E) (s : Finset \u03b9) (c : \u03b9 \u2192 \u2102) : \u2016f - \u2211 i \u2208 s, \u27eav i,f\u27eb_\u2102 \u2022 v i\u2016 \u2264 \u2016f - \u2211 i \u2208 s, c i \u2022 v i\u2016 \u2227 (\u2016f - \u2211 i \u2208 s, \u27eav i,f\u27eb_\u2102 \u2022 v i\u2016 = \u2016f - \u2211 i \u2208 s, c i \u2022 v i\u2016 \u2194 \u2200 i \u2208 s, c i = \u27eav i,f\u27eb_\u2102)"
     },
     {
       "id": "P337L009.theorem_11_40",
@@ -177798,11 +177883,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Symmetric Fourier partial sums converge in square mean on the standard interval and Parseval holds with normalization by two pi.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P200L003.theorem_8_16",
+        "P200L003.theorem_8_16_square",
+        "P335L003.definition_11_34_norm"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_40",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.TrigonometricParseval",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Parseval.lean",
+      "formal_statement": "theorem theorem_11_40 (h : MemLp f 2 M) : Tendsto (fun n => N M (f - FourierPartialSum f n)) atTop (\ud835\udcdd 0) \u2227 HasSum (fun i => \u2016FourierCoefficient f i\u2016^2) ((\u222b x in Icc (-\u03c0) \u03c0, \u2016f x\u2016^2)/(2*\u03c0))"
     },
     {
       "id": "P337L018.theorem_11_40_dense",
@@ -177819,11 +177909,20 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Approximate by continuous periodic functions and trigonometric polynomials.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P194L038.definition_8_9_mode",
+        "P194L043.definition_8_9_periodic",
+        "P195L014.definition_8_9_partial",
+        "P195L021.definition_8_9_fourier",
+        "P337L009.theorem_11_40",
+        "P335L003.definition_11_34_norm",
+        "support.ch08.helper_trig_reverse"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_40_dense",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.PeriodicApproximation",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Parseval.lean",
+      "formal_statement": "theorem theorem_11_40_dense (h : MemLp f 2 M) {\u03b5 : \u211d} (e : 0 < \u03b5) : \u2203 g : \u211d \u2192 \u2102, Continuous g \u2227 Function.Periodic g (2*\u03c0) \u2227 TrigonometricPolynomial g \u2227 N M (f - g) < \u03b5"
     },
     {
       "id": "P337L038.theorem_11_40_unique",
@@ -177840,11 +177939,43 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Zero coefficients give norm zero, hence identical coefficients imply equality almost everywhere.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_section",
+        "support.ch08.helper_section_limit"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_40_unique",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FourierUnique",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Parseval.lean",
+      "formal_statement": "theorem theorem_11_40_unique (h : MemLp f 2 M) (k : MemLp g 2 M) (e : FourierCoefficient f = FourierCoefficient g) : f =\u1d50[M] g"
+    },
+    {
+      "id": "P337L038.theorem_11_40_zero",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 337,
+        "printed_page": "328",
+        "line_start": 38,
+        "line_end": 41
+      },
+      "original_identifier": "theorem 11 40",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Fourier Vanish.",
+      "status": "verified",
+      "dependencies": [
+        "P195L021.definition_8_9_coeff",
+        "P335L003.definition_11_34_norm",
+        "P335L003.definition_11_34_norm_bridge",
+        "support.ch08.helper_section",
+        "support.ch08.helper_section_limit"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_40_zero",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FourierVanish",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Parseval.lean",
+      "formal_statement": "theorem theorem_11_40_zero (h : MemLp f 2 M) (e : \u2200 m, (\u222b x in -\u03c0..\u03c0, f x * Mode (-m) x) = 0) : N M f = 0"
     },
     {
       "id": "P338L003.definition_11_41",
@@ -177861,11 +177992,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Convergence and Cauchy conditions use the norm of differences.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_41",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.QuadraticConvergence",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Complete.lean",
+      "formal_statement": "theorem definition_11_41 (u : \u2115 \u2192 Lp \u2102 2 \u03bc) (f : Lp \u2102 2 \u03bc) : (Tendsto u atTop (\ud835\udcdd f) \u2194 Tendsto (fun n => \u2016u n - f\u2016) atTop (\ud835\udcdd 0)) \u2227 (CauchySeq u \u2194 \u2200 \u03b5 > 0, \u2203 N : \u2115, \u2200 n \u2265 N, \u2200 m \u2265 N, \u2016u n - u m\u2016 < \u03b5)"
     },
     {
       "id": "P338L009.theorem_11_42",
@@ -177882,11 +178014,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Every square mean Cauchy sequence converges in square mean.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.QuadraticComplete",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Complete.lean",
+      "formal_statement": "theorem theorem_11_42 (h : CauchySeq u) : \u2203 f, Tendsto u atTop (\ud835\udcdd f)"
     },
     {
       "id": "P338L014.theorem_11_42_series",
@@ -177903,11 +178036,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A subsequence has geometrically small successive distances, summable products with a test function and absolutely summable increments almost everywhere.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch11.helper_inner_norms",
+        "support.ch11.helper_ae_summable"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_series",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SummableIncrements",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Complete.lean",
+      "formal_statement": "theorem theorem_11_42_series (h : CauchySeq u) : \u2203 r : \u2115 \u2192 \u2115, StrictMono r \u2227 (\u2200 n, \u2016u (r (n+1)) - u (r n)\u2016 < (1/2:\u211d)^(n+1)) \u2227 (\u2200\u1d50 x \u2202\u03bc, Summable fun n => \u2016u (r (n+1)) x - u (r n) x\u2016) \u2227 \u2200 g : Lp \u2102 2 \u03bc, (\u2211' n, \u222b x, \u2016g x\u2016 * \u2016(u (r (n+1)) - u (r n)) x\u2016 \u2202\u03bc) \u2264 \u2016g\u2016"
     },
     {
       "id": "P338L042.theorem_11_42_limit",
@@ -177925,11 +178062,88 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Telescoping identifies the almost everywhere subsequence limit with a square mean limit.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P338L009.theorem_11_42"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_limit",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SubsequenceLimit",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Complete.lean",
+      "formal_statement": "theorem theorem_11_42_limit (h : CauchySeq u) : \u2203 f : Lp \u2102 2 \u03bc, Tendsto u atTop (\ud835\udcdd f) \u2227 \u2203 r : \u2115 \u2192 \u2115, StrictMono r \u2227 \u2200\u1d50 x \u2202\u03bc, Tendsto (fun n => u (r n) x) atTop (\ud835\udcdd (f x))"
+    },
+    {
+      "id": "P339L009.theorem_11_42_arbitrary_asPrinted",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 339,
+        "printed_page": "330",
+        "line_start": 9,
+        "line_end": 10
+      },
+      "original_identifier": "theorem 11 42 arbitrary asPrinted",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Values on the exceptional null set can be assigned arbitrarily in the construction of a measurable square integrable limit.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_arbitrary_asPrinted",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ArbitraryModificationAsPrinted",
+      "lean_file": null,
+      "statement_validity": "false-as-stated",
+      "issue_id": "NULL-MODIFICATION"
+    },
+    {
+      "id": "P339L009.theorem_11_42_exception",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 339,
+        "printed_page": "330",
+        "line_start": 9,
+        "line_end": 10
+      },
+      "original_identifier": "theorem 11 42",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Null Modification Counterexample.",
+      "status": "verified",
+      "dependencies": [
+        "P335L003.definition_11_34"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_exception",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NullModificationCounterexample",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Representatives.lean",
+      "formal_statement": "theorem theorem_11_42_exception : letI : MeasurableSpace Bool := \u22a5 \u2203 f g : Bool \u2192 \u2102, Q (0 : Measure Bool) f \u2227 f =\u1d50[(0 : Measure Bool)] g \u2227 \u00ac Q (0 : Measure Bool) g"
+    },
+    {
+      "id": "P339L009.theorem_11_42_representative",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 339,
+        "printed_page": "330",
+        "line_start": 9,
+        "line_end": 10
+      },
+      "original_identifier": "theorem 11 42",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Measurable Null Modification.",
+      "status": "verified",
+      "dependencies": [
+        "P335L003.definition_11_34",
+        "P335L036.remark_11_37",
+        "P335L003.definition_11_34_norm",
+        "P335L003.definition_11_34_bridge"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_representative",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableNullModification",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Representatives.lean",
+      "formal_statement": "theorem theorem_11_42_representative (i : Q \u03bc f) (m : Measurable g) (e : f =\u1d50[\u03bc] g) : Q \u03bc g \u2227 N \u03bc (f-g) = 0"
     },
     {
       "id": "P339L034.theorem_11_43",
@@ -177947,11 +178161,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Square summable coefficients determine a convergent orthonormal expansion with exactly those Fourier coefficients.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_43",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RieszFischer",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Coordinates.lean",
+      "formal_statement": "theorem theorem_11_43 (h : Orthonormal \u2102 v) (c : \u03b9 \u2192 \u2102) (s : Summable fun i => \u2016c i\u2016^2) : \u2203 f : E, HasSum (fun i => c i \u2022 v i) f \u2227 \u2200 i, \u27eav i,f\u27eb_\u2102 = c i"
     },
     {
       "id": "P340L015.definition_11_44",
@@ -177968,11 +178183,41 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Orthogonality to every member implies norm zero. The trigonometric system is complete.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_44",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CompleteOrthonormal",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Coordinates.lean",
+      "formal_statement": "def definition_11_44 (v : \u03b9 \u2192 E) := Orthonormal \u2102 v \u2227 \u2200 f, (\u2200 i, \u27eav i,f\u27eb_\u2102 = 0) \u2192 \u2016f\u2016 = 0"
+    },
+    {
+      "id": "P340L015.definition_11_44_modes",
+      "kind": "claim",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 340,
+        "printed_page": "331",
+        "line_start": 15,
+        "line_end": 25
+      },
+      "original_identifier": "definition 11 44",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Orthogonality to every member implies norm zero. The trigonometric system is complete.",
+      "status": "verified",
+      "dependencies": [
+        "P196L008.definition_8_10_complex",
+        "P196L014.definition_8_10_coeff",
+        "P196L020.definition_8_10_sum",
+        "P340L015.definition_11_44",
+        "support.ch08.helper_projection",
+        "support.ch08.helper_section_limit"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_44_modes",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CompleteModes",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Coordinates.lean",
+      "formal_statement": "theorem definition_11_44_modes : definition_11_44 Chapter08.NormalizedMode"
     },
     {
       "id": "P340L027.theorem_11_45",
@@ -177990,11 +178235,16 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Complete orthonormal systems preserve squared norm as the sum of coefficient squares.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P197L017.theorem_8_11_finite",
+        "P340L015.definition_11_44",
+        "support.ch11.helper_basis"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_45",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.GeneralParseval",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Coordinates.lean",
+      "formal_statement": "theorem theorem_11_45 (h : definition_11_44 v) (f : E) : HasSum (fun i => \u27eav i,f\u27eb_\u2102 \u2022 v i) f \u2227 HasSum (fun i => \u2016\u27eav i,f\u27eb_\u2102\u2016^2) (\u2016f\u2016^2)"
     },
     {
       "id": "P341L006.theorem_11_45_coordinates",
@@ -178011,11 +178261,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Every complete orthonormal sequence identifies the space modulo almost everywhere equality isometrically with square summable sequences.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P340L015.definition_11_44",
+        "support.ch11.helper_basis"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_45_coordinates",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.HilbertCoordinates",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Coordinates.lean",
+      "formal_statement": "theorem theorem_11_45_coordinates (h : definition_11_44 v) : \u2203 e : E \u2243\u2097\u1d62[\u2102] lp (fun _ : \u03b9 => \u2102) 2, \u2200 f i, e f i = \u27eav i,f\u27eb_\u2102"
     },
     {
       "id": "P341L020.exercise_11_1",
@@ -230304,7 +230558,9 @@
         "P335L046.theorem_11_38",
         "P336L008.theorem_11_38_closed",
         "P336L028.theorem_11_38_simple",
-        "P336L037.definition_11_39"
+        "P336L037.definition_11_39",
+        "P336L037.definition_11_39_coeff",
+        "P336L037.definition_11_39_iff"
       ],
       "excluded_ids": [
         "P336L001",
@@ -230338,7 +230594,9 @@
         "P337L003.definition_11_39_bessel",
         "P337L009.theorem_11_40",
         "P337L018.theorem_11_40_dense",
-        "P337L038.theorem_11_40_unique"
+        "P337L038.theorem_11_40_unique",
+        "P337L003.definition_11_39_best",
+        "P337L038.theorem_11_40_zero"
       ],
       "excluded_ids": [
         "P337L001",
@@ -230398,7 +230656,10 @@
       "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
       "item_ids": [
         "P338L042.theorem_11_42_limit",
-        "P339L034.theorem_11_43"
+        "P339L034.theorem_11_43",
+        "P339L009.theorem_11_42_arbitrary_asPrinted",
+        "P339L009.theorem_11_42_exception",
+        "P339L009.theorem_11_42_representative"
       ],
       "excluded_ids": [
         "P339L001",
@@ -230431,7 +230692,8 @@
       "item_ids": [
         "P339L034.theorem_11_43",
         "P340L015.definition_11_44",
-        "P340L027.theorem_11_45"
+        "P340L027.theorem_11_45",
+        "P340L015.definition_11_44_modes"
       ],
       "excluded_ids": [
         "P340L001",
@@ -242926,6 +243188,28 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.InnerProductOfModuli",
       "purpose": "Inner Product Of Moduli. Formal statement: theorem helper_inner_norms (h : MemLp f 2 \u03bc) (k : MemLp g 2 \u03bc) : \u27eah.norm.toLp _, k.norm.toLp _\u27eb_\u211d = \u222b x, \u2016f x\u2016 * \u2016g x\u2016 \u2202\u03bc"
+    },
+    {
+      "id": "support.ch11.helper_ae_summable",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_ae_summable",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Complete.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AbsoluteSeriesAlmostEverywhere",
+      "purpose": "Absolute Series Almost Everywhere. Formal statement: theorem helper_ae_summable (v : \u2115 \u2192 Lp \u2102 2 \u03bc) (h : Summable fun n => \u2016v n\u2016) : \u2200\u1d50 x \u2202\u03bc, Summable fun n => \u2016v n x\u2016"
+    },
+    {
+      "id": "support.ch11.helper_basis",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P340L015.definition_11_44"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_basis",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Coordinates.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BasisFromCompleteness",
+      "purpose": "Basis From Completeness. Formal statement: theorem helper_basis (h : definition_11_44 v) : \u2203 b : HilbertBasis \u03b9 \u2102 E, \u21d1b = v"
     }
   ],
   "source_issues": [
@@ -243087,6 +243371,13 @@
       "reason": "PDF 343, printed 334, lines 38\u201343. A zero first function and a nonzero second function have equality but no such scalar.",
       "resolution_required": "Allow a zero first function as a separate alternative, or assume its norm is nonzero.",
       "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_18_zero"
+    },
+    {
+      "id": "NULL-MODIFICATION",
+      "status": "open",
+      "reason": "PDF 339, printed 330, lines 9\u201310. For the trivial sigma-algebra and zero measure on two points, a nonconstant modification of zero need not be measurable. The equivalence class is unaffected.",
+      "resolution_required": "Choose a measurable representative, or work with the completed sigma-algebra.",
+      "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_exception"
     }
   ]
 }

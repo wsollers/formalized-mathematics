@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 11 through PDF 351, including the bibliography, symbols and index after Exercise 18.
-Verified through Remark 11.37 with the exceptions below. The C² assertion
-of 10.43(b′) is pending. Twenty-three disputed originals
+Verified through Theorem 11.45 and the Hilbert coordinate correspondence with the exceptions below. The C² assertion
+of 10.43(b′) is pending. Twenty-four disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -18,13 +18,13 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 351 (PDF 1–351) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,676 |
-| Inventoried disputed source statements | 23 |
-| Total inventoried unverified source entries | 58 (23 disputed, 35 pending) |
-| Direct aliases checked | 3,618 |
-| Verified supporting declarations counted separately | 942 |
-| Chapter 11 verified source / supporting declarations | 144 / 70 |
-| Chapter 11 disputed originals | 3 |
+| Verified source declarations | 2,699 |
+| Inventoried disputed source statements | 24 |
+| Total inventoried unverified source entries | 43 (24 disputed, 19 pending) |
+| Direct aliases checked | 3,643 |
+| Verified supporting declarations counted separately | 944 |
+| Chapter 11 verified source / supporting declarations | 167 / 72 |
+| Chapter 11 disputed originals | 4 |
 | Chapter 10 verified source / supporting declarations | 515 / 293 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
@@ -45,7 +45,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,676 verified entries include definitions, examples, identities, claims,
+2,699 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -577,10 +577,12 @@ Definitions 11.21–22 use restriction of measure for integration over a set. Th
 
 For 11.33 the interior steps use right-closed cells and are zero outside (a,b]. The single endpoint a has measure zero. Chapter 6 supplies the sums and arbitrarily fine partitions. The limiting envelopes agree exactly at continuity points off the partition vertices in the interior. The complex integral is identified by its two real components. The L² norm agrees with the norm of the almost everywhere equivalence class. Exercise 18 has an additional verified zero-function counterexample at this checkpoint. See SCHWARZ-ZERO.
 
+The square mean arguments use Lp ℂ 2 μ as the quotient. Chapter 8 already gives the normalized trigonometric energy identity for MemLp, and the new proof transfers it to the unnormalized norm and proves uniqueness almost everywhere. The geometric subsequence has absolutely summable increments almost everywhere. NULL-MODIFICATION records the incomplete-space caveat at PDF 339. On the trivial sigma-algebra with zero measure a nonconstant modification of zero need not be measurable. Measurable replacements preserve the norm. Riesz–Fischer and Parseval use the complex inner product linear in its second variable.
+
 ## Validation
 
 Both build cascades passed through Exercise 32 on PDF 308. All 17 checker regression tests passed.
-The shared compiler audit checked 3,618 declarations and 7,236 constants
+The shared compiler audit checked 3,643 declarations and 7,286 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -590,5 +592,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Theorem 11.38.
+The next source position is Chapter 11, Exercise 1.
 The PDF and OCR remain outside Git.

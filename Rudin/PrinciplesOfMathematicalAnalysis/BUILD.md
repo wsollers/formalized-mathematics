@@ -237,3 +237,5 @@ Thresholds, Vitali and Simple cover 11.15–11.20 and the unnumbered composition
 Lebesgue, Bounds, Indefinite, Convergence and Domination cover 11.21–11.32 including the bounded convergence corollary.
 
 DarbouxSteps, Envelopes, Criterion, Pointwise and Fundamental prove the comparison results through 11.33. ComplexIntegral and Square cover the extension to complex functions and 11.34–37.
+
+Density, Orthonormal, Parseval, Complete, Representatives and Coordinates cover 11.38 through 11.45 and the Hilbert coordinate correspondence.
