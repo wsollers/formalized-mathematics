@@ -9536,5 +9536,48 @@
       "P266L046",
       "P266L050"
     ]
+  },
+  "267": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "90f0e124df59172a82b7255511c1168f046cfc10886fb0d311ac2fdec4cf5331",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P267L003.theorem_10_15",
+      "P267L012.theorem_10_15_nonstandard",
+      "P267L022.theorem_10_15_surface",
+      "P267L028.theorem_10_15_smooth",
+      "P267L040.theorem_10_15_selected",
+      "P267L046.theorem_10_15_other",
+      "P267L033.theorem_10_15_integral",
+      "P267L051.definition_10_16"
+    ],
+    "excluded_ids": [
+      "P267L001",
+      "P267L003",
+      "P267L005",
+      "P267L007",
+      "P267L009",
+      "P267L012",
+      "P267L014",
+      "P267L016",
+      "P267L018",
+      "P267L020",
+      "P267L022",
+      "P267L028",
+      "P267L031",
+      "P267L035",
+      "P267L037",
+      "P267L040",
+      "P267L043",
+      "P267L046",
+      "P267L049",
+      "P267L051",
+      "P267L053",
+      "P267L055",
+      "P267L057",
+      "P267L061",
+      "P267L063"
+    ]
   }
 }

@@ -976,3 +976,5 @@ Surfaces are parametrizations on compact domains. The integral takes a represent
 Equality of forms tests all admissible parametrizations represented by maps smooth near the domain. It is independent of literal equality of coefficient arrays. Integrability on compact domains justifies additivity. Row permutations and repeated rows of the coordinate minors give antisymmetry and vanishing above the ambient dimension.
 
 Increasing indices are strictly monotone tuples. Sorting uses a finite permutation whose inverse has the Chapter 9 signature. Summing the signed coefficients over each sorting fiber gives a continuous standard presentation with identical surface integrals. The counting proofs identify increasing tuples with subsets and each fiber with the full permutation group.
+
+The uniqueness proof integrates on a small closed ball for the maximum norm, hence on a cell. The translated coordinate embedding has exactly one nonzero increasing minor. Multiplying the selected coefficient by its value at the center gives the required positivity for either sign. The contrasting nonstandard example uses both orders of two distinct coordinates.

@@ -53988,5 +53988,213 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CollectedTwoForm",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BasicForms.lean",
     "formal_statement": "theorem definition_10_14_example {u : R 2} {P : (R 2) → R 3} (p : DifferentiableAt ℝ P u) (x : R 3) : x 0 * J ![1,0] P u - x 1 * J ![2,1] P u + x 2 * J ![1,2] P u + J ![0,1] P u = (1 - x 0) * J ![0,1] P u + (x 1 + x 2) * J ![1,2] P u"
+  },
+  {
+    "id": "P267L003.theorem_10_15",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 267,
+      "printed_page": "258",
+      "line_start": 3,
+      "line_end": 10
+    },
+    "original_identifier": "theorem 10 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every coefficient of a vanishing standard presentation is zero on the open set.",
+    "status": "verified",
+    "dependencies": [
+      "P263L009.definition_10_10_domain",
+      "P263L003.definition_10_10_compact",
+      "P265L003.definition_10_13",
+      "P265L004.definition_10_13_zero",
+      "P267L022.theorem_10_15_surface",
+      "P267L028.theorem_10_15_smooth",
+      "P267L033.theorem_10_15_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StandardFormUniqueness",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TestSurface.lean",
+    "formal_statement": "theorem theorem_10_15 (o : IsOpen E) (c : ∀ L, ContinuousOn (A L) E) (s : ∀ L, ¬StrictMono L → A L = 0) (z : definition_10_13 E A 0) (h : StrictMono I) (m : v ∈ E) : A I v = 0"
+  },
+  {
+    "id": "P267L012.theorem_10_15_nonstandard",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 267,
+      "printed_page": "258",
+      "line_start": 12,
+      "line_end": 20
+    },
+    "original_identifier": "theorem 10 15 nonstandard",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Opposite orders of two differentials sum to zero although the displayed coefficients are nonzero.",
+    "status": "verified",
+    "dependencies": [
+      "P265L003.definition_10_13",
+      "P265L004.definition_10_13_zero",
+      "P265L009.definition_10_13_add",
+      "P265L012.definition_10_13_neg",
+      "P265L017.definition_10_13_term",
+      "P265L025.definition_10_13_anti"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_15_nonstandard",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RedundantCoefficients",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TestSurface.lean",
+    "formal_statement": "theorem theorem_10_15_nonstandard (i j : Fin n) (h : i ≠ j) : let A := definition_10_13_term ![i,j] 1 + definition_10_13_term ![j,i] 1 A ![i,j] = 1 ∧ definition_10_13 E A 0"
+  },
+  {
+    "id": "P267L022.theorem_10_15_surface",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 267,
+      "printed_page": "258",
+      "line_start": 22,
+      "line_end": 32
+    },
+    "original_identifier": "theorem 10 15 surface",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Translate the coordinate embedding to a chosen point as in (49).",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_15_surface",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateTestSurface",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TestSurface.lean",
+    "formal_statement": "def theorem_10_15_surface (v : R n) (I : Fin k → Fin n) (u : R k) : R n"
+  },
+  {
+    "id": "P267L028.theorem_10_15_smooth",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 267,
+      "printed_page": "258",
+      "line_start": 28,
+      "line_end": 32
+    },
+    "original_identifier": "theorem 10 15 smooth",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The affine map is C1 and takes the origin to the chosen point.",
+    "status": "verified",
+    "dependencies": [
+      "P267L022.theorem_10_15_surface"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_15_smooth",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothTestSurface",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TestSurface.lean",
+    "formal_statement": "theorem theorem_10_15_smooth (v : R n) (I : Fin k → Fin n) : ContDiff ℝ 1 (T v I) ∧ T v I 0 = v"
+  },
+  {
+    "id": "P267L040.theorem_10_15_selected",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 267,
+      "printed_page": "258",
+      "line_start": 40,
+      "line_end": 44
+    },
+    "original_identifier": "theorem 10 15 selected",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The selected minor of the coordinate embedding is one.",
+    "status": "verified",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P267L022.theorem_10_15_surface"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_15_selected",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SelectedMinor",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TestSurface.lean",
+    "formal_statement": "theorem theorem_10_15_selected (v : R n) (h : StrictMono I) (u : R k) : J I (T v I) u = 1"
+  },
+  {
+    "id": "P267L046.theorem_10_15_other",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 267,
+      "printed_page": "258",
+      "line_start": 46,
+      "line_end": 47
+    },
+    "original_identifier": "theorem 10 15 other",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Other increasing tuples have a row of zeros.",
+    "status": "verified",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix",
+      "P267L022.theorem_10_15_surface",
+      "P267L028.theorem_10_15_smooth"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_15_other",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OtherMinorZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TestSurface.lean",
+    "formal_statement": "theorem theorem_10_15_other (v : R n) (h : StrictMono I) (l : StrictMono L) (ne : L ≠ I) (u : R k) : J L (T v I) u = 0"
+  },
+  {
+    "id": "P267L033.theorem_10_15_integral",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 267,
+      "printed_page": "258",
+      "line_start": 33,
+      "line_end": 38
+    },
+    "original_identifier": "theorem 10 15 integral",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Only the selected coefficient survives in (50).",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P267L022.theorem_10_15_surface",
+      "P267L040.theorem_10_15_selected",
+      "P267L046.theorem_10_15_other"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_15_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TestSurfaceIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TestSurface.lean",
+    "formal_statement": "theorem theorem_10_15_integral (v : R n) (h : StrictMono I) (s : ∀ L, ¬StrictMono L → A L = 0) (D : Set (R k)) : F A D (T v I) = ∫ u in D, A I (T v I u)"
+  },
+  {
+    "id": "P267L051.definition_10_16",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 267,
+      "printed_page": "258",
+      "line_start": 51,
+      "line_end": 63
+    },
+    "original_identifier": "definition 10 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Concatenate the tuples of the basic factors to define their product.",
+    "status": "verified",
+    "dependencies": [
+      "P265L017.definition_10_13_term"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BasicWedge",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/TestSurface.lean",
+    "formal_statement": "def definition_10_16 {p q : ℕ} (I : Fin p → Fin n) (L : Fin q → Fin n)"
   }
 ]
