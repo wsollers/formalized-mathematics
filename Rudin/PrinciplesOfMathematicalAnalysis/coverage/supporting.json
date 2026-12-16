@@ -12409,5 +12409,49 @@
       "support.ch02.helper_cantor_integer_gaps"
     ],
     "purpose": "Integer-indexed Cantor gap containment. Formal statement: theorem helper_gap_containment {a b : ℝ} {m : ℕ} (h : 1 / (3 : ℝ)^(m+1) < (b-a)/6) : ∃ k : ℤ, Ioo ((3*(k:ℝ)+1)/3^(m+1)) ((3*(k:ℝ)+2)/3^(m+1)) ⊆ Ioo a b \\ cantorSet"
+  },
+  {
+    "id": "support.ch10.helper_strip_increment",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_increment",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripEstimate.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TangentialAverageIncrement",
+    "purpose": "Tangential Average Increment. Formal statement: theorem helper_strip_increment {t b U V A C D F B e : ℝ} (ht : |t| ≤ 1) (hv : |V| ≤ 2*B) (h : F = A + C) (hu : |U - t*D| ≤ e) (hd : |D - t*A| ≤ e) (hc : |C - t*V| ≤ e) (hf : |F - b| ≤ e) : t^2*b - 2*B*|t|^3 - 4*e ≤ U"
+  },
+  {
+    "id": "support.ch10.helper_strip_blocks",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_blocks",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripEstimate.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ThreeSlopeAverageBound",
+    "purpose": "Three Slope Average Bound. Formal statement: theorem helper_strip_blocks (U : ℕ → ℝ) {B e a : ℝ} (M : ℕ) (bound : ∀ i ≤ 3*M, |U i| ≤ B) (step : ∀ i < M, a^2 - 2*B*a^3 - 4*e ≤ U (3*i+1) - U (3*i) ∧ a^2 - 2*B*a^3 - 4*e ≤ U (3*i+2) - U (3*i+1) ∧ -4*e ≤ U (3*i+3) - U (3*i+2)) : M*(2*a^2 - 4*B*a^3 - 12*e) ≤ 2*B"
+  },
+  {
+    "id": "support.ch10.helper_strip_growth",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_growth",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripEstimate.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlanarSecondDerivativeLowerBound",
+    "purpose": "Planar Second Derivative Lower Bound. Formal statement: theorem helper_strip_growth (n : ℕ) (hn : 0 < n) (B : ℝ) (h : ((n^3 : ℕ) : ℝ)*(2*(1/(n:ℝ))^2 - 4*B*(1/(n:ℝ))^3 - 12*((1+B)/(12*(n:ℝ)^3))) ≤ 2*B) : 2*(n:ℝ) ≤ 1 + 7*B"
+  },
+  {
+    "id": "support.ch10.helper_strip_obstruction",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_strip_increment",
+      "support.ch10.helper_strip_blocks",
+      "support.ch10.helper_strip_growth"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_obstruction",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripEstimate.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlanarStripObstruction",
+    "purpose": "Planar Strip Obstruction. Formal statement: theorem helper_strip_obstruction (n : ℕ) (hn : 0 < n) (U : ℕ → ℝ) (B : ℝ) (bound : ∀ i ≤ 3*n^3, |U i| ≤ B) (step : ∀ i < n^3, ∀ (j : ℕ) (t b : ℝ), (j = 0 ∧ t = 1/(n:ℝ) ∧ b = 1) ∨ (j = 1 ∧ t = -(1/(n:ℝ)) ∧ b = 1) ∨ (j = 2 ∧ t = 0 ∧ b = -2) → ∃ V A C D F : ℝ, let e := (1+B)/(12*(n:ℝ)^3) |V| ≤ 2*B ∧ F = A + C ∧ |U (3*i+j+1) - U (3*i+j) - t*D| ≤ e ∧ |D - t*A| ≤ e ∧ |C - t*V| ≤ e ∧ |F - b| ≤ e) : 2*(n:ℝ) ≤ 1 + 7*B"
   }
 ]

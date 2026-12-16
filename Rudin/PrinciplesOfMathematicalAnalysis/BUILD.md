@@ -245,3 +245,5 @@ The final Chapter 11 exercise modules in import order are `Exercises01`, `Spread
 Chapter 10 also imports `Regularity` for the curl difference rule and the equivalent condition for 10.43(b′). Both declarations count as supporting results.
 
 The build includes Chapter 2 `GapContainment`, Chapter 3 `MaximumBound` and Chapter 10 `PlanarObstruction`. [Review decisions](RESOLUTIONS.md) distinguish proof of a source item from evidence about a disputed claim. The original-statement completion check still requires every source item to be verified.
+
+Chapter 10 `StripEstimate` proves the finite inequalities used in the [regularity argument](RegularityArgument.md). Its four supporting declarations do not assert existence of the smooth data.

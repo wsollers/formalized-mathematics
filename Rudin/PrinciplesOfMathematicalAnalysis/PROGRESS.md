@@ -20,11 +20,11 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Verified source declarations | 2,732 |
 | Inventoried disputed source statements | 23 |
 | Total inventoried unverified source entries | 24 (23 disputed, 1 pending) |
-| Direct aliases checked | 3,682 |
-| Verified supporting declarations counted separately | 950 |
+| Direct aliases checked | 3,686 |
+| Verified supporting declarations counted separately | 954 |
 | Chapter 11 verified source / supporting declarations | 199 / 74 |
 | Chapter 11 disputed originals | 4 |
-| Chapter 10 verified source / supporting declarations | 515 / 296 |
+| Chapter 10 verified source / supporting declarations | 515 / 300 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -577,10 +577,14 @@ The square mean arguments use Lp ℂ 2 μ as the quotient. Chapter 8 already giv
 
 Exercise 7 uses the total Stieltjes weight of cells with large oscillation for arbitrary increasing integrators. The endpoint charge adds an ultrafilter limit from the right at zero to length on (0,1]. The intervals (1/(n+1),1] rule out a countably additive extension. The sine limits use the normalized modes of Chapter 8 and Bessel’s inequality. Exercise 18 includes the zero first function as a separate equality case. The counterexample to the printed criterion remains in `Square`.
 
+## Regularity investigation
+
+The [proposed counterexample](RegularityArgument.md) uses the necessary planar divergence condition. Lean verifies the reduction and the finite lower bound `PlanarStripObstruction`. The analytic construction connecting these results is pending. This argument has no effect on the source proof count.
+
 ## Validation
 
 Both build cascades passed through Exercise 18 on PDF 343, including the book and author. All 23 checker regression tests passed.
-The shared compiler audit checked 3,682 declarations and 7,364 constants
+The shared compiler audit checked 3,686 declarations and 7,372 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
