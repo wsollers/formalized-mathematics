@@ -47119,11 +47119,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Classify the four critical points and analyze the zero curve including coordinate graph obstructions.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P250L062.exercise_9_21_dx",
+      "P250L062.exercise_9_21_dy"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_21",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicLevelSet",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicLevel.lean",
+    "formal_statement": "theorem exercise_9_21 (x y : ℝ) : (deriv (fun t => F (t,y)) x = 0 ∧ deriv (fun t => F (x,t)) y = 0) ↔ (x = 0 ∨ x = 1) ∧ (y = 0 ∨ y = -1)"
   },
   {
     "id": "P251L007.exercise_9_22",
@@ -47140,11 +47144,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Analyze critical points and zero curve of the mixed cubic.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P251L007.exercise_9_22_dx",
+      "P251L007.exercise_9_22_dy"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_22",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedCubicLevelSet",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MixedLevel.lean",
+    "formal_statement": "theorem exercise_9_22 (x y : ℝ) : (deriv (fun t => F (t,y)) x = 0 ∧ deriv (fun t => F (x,t)) y = 0) ↔ (x = 0 ∨ x = 1) ∧ y = 0"
   },
   {
     "id": "P251L010.exercise_9_23",
@@ -47161,11 +47169,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Local implicit solution and partial derivatives at the specified point.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P233L044.theorem_9_28",
+      "P251L010.exercise_9_23_function",
+      "P251L010.exercise_9_23_derivative"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_23",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ExponentialImplicitGraph",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ImplicitExp.lean",
+    "formal_statement": "theorem exercise_9_23 : F (0,1,-1) = 0 ∧ HasLineDerivAt ℝ F 1 (0,1,-1) (1,0,0) ∧ ∃ (W : Set P) (g : P → ℝ), IsOpen W ∧ (1,-1) ∈ W ∧ ContDiffOn ℝ 1 g W ∧ g (1,-1) = 0 ∧ (∀ y ∈ W, F (g y,y) = 0) ∧ HasLineDerivAt ℝ g 0 (1,-1) (1,0) ∧ HasLineDerivAt ℝ g (-1) (1,-1) (0,1)"
   },
   {
     "id": "P251L020.exercise_9_24",
@@ -47182,11 +47195,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Range and rank of the homogeneous rational map on the punctured plane.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P251L020.exercise_9_24_differential",
+      "support.ch09.helper_radius_positive"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_24",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DoubleAngleRank",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/DoubleAngle.lean",
+    "formal_statement": "theorem exercise_9_24 {p : B} (hp : p ≠ 0) : finrank ℝ (LinearMap.range (fderiv ℝ F p).toLinearMap) = 1"
   },
   {
     "id": "P251L028.exercise_9_25",
@@ -47203,11 +47220,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Compute range and kernel of the projection from a right inverse on the range, and derive rank-nullity.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_25",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SectionProjection",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/SectionProjection.lean",
+    "formal_statement": "theorem exercise_9_25 (A : X →ₗ[ℝ] Y) (S : LinearMap.range A →ₗ[ℝ] X) (h : ∀ y, A.rangeRestrict (S y) = y) : let P := S.comp A.rangeRestrict P.comp P = P ∧ ker P = ker A ∧ LinearMap.range P = LinearMap.range S"
   },
   {
     "id": "P251L035.exercise_9_26",
@@ -47224,11 +47242,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Continuous mixed partial does not imply existence of the other first partial.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P163L003.theorem_7_18"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_26",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MissingFirstPartial",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/SectionProjection.lean",
+    "formal_statement": "theorem exercise_9_26 : ∃ f : ℝ × ℝ → ℝ, Continuous f ∧ (∀ x y, HasDerivAt (fun t => f (x,t)) 0 y) ∧ (∀ x y, HasDerivAt (fun t => deriv (fun u => f (t,u)) y) 0 x) ∧ Continuous (fun p : ℝ × ℝ => deriv (fun t => deriv (fun u => f (t,u)) p.2) p.1) ∧ ∀ x y, ¬DifferentiableAt ℝ (fun t => f (t,y)) x"
   },
   {
     "id": "P251L038.exercise_9_27",
@@ -47245,11 +47266,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Continuous first partials with mixed derivatives unequal at zero and continuous away from zero.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P251L038.exercise_9_27_dx",
+      "P251L038.exercise_9_27_dy",
+      "P251L038.exercise_9_27_mixed",
+      "P251L038.exercise_9_27_mixed_deriv"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_27",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.UnequalMixedPartials",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Unequal.lean",
+    "formal_statement": "theorem exercise_9_27 (x y : ℝ) : HasDerivAt (fun u => deriv (fun v => F (u,v)) y) (-M (y,x)) x ∧ HasDerivAt (fun v => deriv (fun u => F (u,v)) x) (M (x,y)) y ∧ -M (0,0) = 1 ∧ M (0,0) = -1"
   },
   {
     "id": "P251L048.exercise_9_28",
@@ -48850,5 +48877,740 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FourthParameterImpossible",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ImplicitExercises.lean",
     "formal_statement": "theorem exercise_9_19_no_parameter {x y z u : ℝ} (h : S x y z u) : ¬ ∀ᶠ v in 𝓝 u, ∃ X Y Z, S X Y Z v"
+  },
+  {
+    "id": "P250L062.exercise_9_21_map",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 62,
+      "line_end": 6,
+      "pdf_page_end": 251
+    },
+    "original_identifier": "exercise 9 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify the four critical points and analyze the zero curve including coordinate graph obstructions.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_21_map",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SeparateCubics",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicLevel.lean",
+    "formal_statement": "def exercise_9_21_map (p : ℝ × ℝ) := 2*p.1^3-3*p.1^2+2*p.2^3+3*p.2^2"
+  },
+  {
+    "id": "P250L062.exercise_9_21_dx",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 62,
+      "line_end": 6,
+      "pdf_page_end": 251
+    },
+    "original_identifier": "exercise 9 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify the four critical points and analyze the zero curve including coordinate graph obstructions.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_21_dx",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SeparateFirstPartial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicLevel.lean",
+    "formal_statement": "theorem exercise_9_21_dx (x y : ℝ) : HasDerivAt (fun t => F (t,y)) (6*x*(x-1)) x"
+  },
+  {
+    "id": "P250L062.exercise_9_21_dy",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 62,
+      "line_end": 6,
+      "pdf_page_end": 251
+    },
+    "original_identifier": "exercise 9 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify the four critical points and analyze the zero curve including coordinate graph obstructions.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_21_dy",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SeparateSecondPartial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicLevel.lean",
+    "formal_statement": "theorem exercise_9_21_dy (x y : ℝ) : HasDerivAt (fun t => F (x,t)) (6*y*(y+1)) y"
+  },
+  {
+    "id": "P250L062.exercise_9_21_zero",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 62,
+      "line_end": 6,
+      "pdf_page_end": 251
+    },
+    "original_identifier": "exercise 9 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify the four critical points and analyze the zero curve including coordinate graph obstructions.",
+    "status": "verified",
+    "dependencies": [
+      "P250L062.exercise_9_21_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_21_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LineAndEllipse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicLevel.lean",
+    "formal_statement": "theorem exercise_9_21_zero (x y : ℝ) : F (x,y) = 0 ↔ x+y = 0 ∨ (x-y-1)^2+(x+y)^2/3 = 1"
+  },
+  {
+    "id": "P250L062.exercise_9_21_min",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 62,
+      "line_end": 6,
+      "pdf_page_end": 251
+    },
+    "original_identifier": "exercise 9 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify the four critical points and analyze the zero curve including coordinate graph obstructions.",
+    "status": "verified",
+    "dependencies": [
+      "P250L062.exercise_9_21_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_21_min",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.UniqueMinimumWitness",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicLevel.lean",
+    "formal_statement": "theorem exercise_9_21_min : IsLocalMin F (1,0)"
+  },
+  {
+    "id": "P250L062.exercise_9_21_symm",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 62,
+      "line_end": 6,
+      "pdf_page_end": 251
+    },
+    "original_identifier": "exercise 9 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify the four critical points and analyze the zero curve including coordinate graph obstructions.",
+    "status": "verified",
+    "dependencies": [
+      "P250L062.exercise_9_21_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_21_symm",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CubicCentralSymmetry",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicLevel.lean",
+    "formal_statement": "theorem exercise_9_21_symm (x y : ℝ) : F (1-x,-1-y) = -F (x,y)"
+  },
+  {
+    "id": "P250L062.exercise_9_21_extrema",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 62,
+      "line_end": 6,
+      "pdf_page_end": 251
+    },
+    "original_identifier": "exercise 9 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify the four critical points and analyze the zero curve including coordinate graph obstructions.",
+    "status": "verified",
+    "dependencies": [
+      "P250L062.exercise_9_21",
+      "P250L062.exercise_9_21_map",
+      "P250L062.exercise_9_21_min",
+      "P250L062.exercise_9_21_symm",
+      "support.ch09.helper_extreme_partials"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_21_extrema",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SeparateCubicExtrema",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicLevel.lean",
+    "formal_statement": "theorem exercise_9_21_extrema (x y : ℝ) : (IsLocalMin F (x,y) ↔ x = 1 ∧ y = 0) ∧ (IsLocalMax F (x,y) ↔ x = 0 ∧ y = -1)"
+  },
+  {
+    "id": "P250L062.exercise_9_21_cross",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 62,
+      "line_end": 6,
+      "pdf_page_end": 251
+    },
+    "original_identifier": "exercise 9 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify the four critical points and analyze the zero curve including coordinate graph obstructions.",
+    "status": "verified",
+    "dependencies": [
+      "P250L062.exercise_9_21_zero"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_21_cross",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.EllipseCrossing",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicGraphs.lean",
+    "formal_statement": "theorem exercise_9_21_cross {x y : ℝ} (h : x=0 ∧ y=0 ∨ x=1 ∧ y= -1) : ¬ G F x y ∧ ¬ G (fun p => F (p.2,p.1)) y x"
+  },
+  {
+    "id": "P250L062.exercise_9_21_graph",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 250,
+      "printed_page": "241",
+      "line_start": 62,
+      "line_end": 6,
+      "pdf_page_end": 251
+    },
+    "original_identifier": "exercise 9 21",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Classify the four critical points and analyze the zero curve including coordinate graph obstructions.",
+    "status": "verified",
+    "dependencies": [
+      "P250L062.exercise_9_21_map",
+      "P250L062.exercise_9_21_dx",
+      "P250L062.exercise_9_21_dy",
+      "P250L062.exercise_9_21_cross",
+      "support.ch09.helper_regular_graph",
+      "support.ch09.helper_fold"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_21_graph",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SeparateGraphCriterion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicGraphs.lean",
+    "formal_statement": "theorem exercise_9_21_graph {x y : ℝ} (h : F (x,y) = 0) : (G F x y ↔ x ≠ 0 ∧ x ≠ 1) ∧ (G (fun p => F (p.2,p.1)) y x ↔ y ≠ 0 ∧ y ≠ -1)"
+  },
+  {
+    "id": "P251L007.exercise_9_22_map",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "original_identifier": "exercise 9 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analyze critical points and zero curve of the mixed cubic.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_22_map",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedCubic",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MixedLevel.lean",
+    "formal_statement": "def exercise_9_22_map (p : ℝ × ℝ) := 2*p.1^3+6*p.1*p.2^2-3*p.1^2+3*p.2^2"
+  },
+  {
+    "id": "P251L007.exercise_9_22_dx",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "original_identifier": "exercise 9 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analyze critical points and zero curve of the mixed cubic.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_22_dx",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedFirstPartial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MixedLevel.lean",
+    "formal_statement": "theorem exercise_9_22_dx (x y : ℝ) : HasDerivAt (fun t => F (t,y)) (6*(x^2+y^2-x)) x"
+  },
+  {
+    "id": "P251L007.exercise_9_22_dy",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "original_identifier": "exercise 9 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analyze critical points and zero curve of the mixed cubic.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_22_dy",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedSecondPartial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MixedLevel.lean",
+    "formal_statement": "theorem exercise_9_22_dy (x y : ℝ) : HasDerivAt (fun t => F (x,t)) (6*y*(2*x+1)) y"
+  },
+  {
+    "id": "P251L007.exercise_9_22_extrema",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "original_identifier": "exercise 9 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analyze critical points and zero curve of the mixed cubic.",
+    "status": "verified",
+    "dependencies": [
+      "P251L007.exercise_9_22",
+      "P251L007.exercise_9_22_map",
+      "support.ch09.helper_extreme_partials"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_22_extrema",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedExtrema",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MixedLevel.lean",
+    "formal_statement": "theorem exercise_9_22_extrema (x y : ℝ) : (IsLocalMin F (x,y) ↔ x = 1 ∧ y = 0) ∧ ¬ IsLocalMax F (x,y)"
+  },
+  {
+    "id": "P251L007.exercise_9_22_zero",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "original_identifier": "exercise 9 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analyze critical points and zero curve of the mixed cubic.",
+    "status": "verified",
+    "dependencies": [
+      "P251L007.exercise_9_22_map"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_22_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedZeroCurve",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MixedLevel.lean",
+    "formal_statement": "theorem exercise_9_22_zero (x y : ℝ) : F (x,y) = 0 ↔ -1/2 < x ∧ x ≤ 3/2 ∧ y^2 = x^2*(3-2*x)/(6*x+3)"
+  },
+  {
+    "id": "P251L007.exercise_9_22_cross",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "original_identifier": "exercise 9 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analyze critical points and zero curve of the mixed cubic.",
+    "status": "verified",
+    "dependencies": [
+      "P251L007.exercise_9_22_map",
+      "support.ch09.helper_graph",
+      "support.ch09.helper_crossing"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_22_cross",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedCrossing",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MixedGraphs.lean",
+    "formal_statement": "theorem exercise_9_22_cross : ¬ G F 0 0 ∧ ¬ G (fun p => F (p.2,p.1)) 0 0"
+  },
+  {
+    "id": "P251L007.exercise_9_22_graph",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 7,
+      "line_end": 9
+    },
+    "original_identifier": "exercise 9 22",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Analyze critical points and zero curve of the mixed cubic.",
+    "status": "verified",
+    "dependencies": [
+      "P251L007.exercise_9_22_map",
+      "P251L007.exercise_9_22_dx",
+      "P251L007.exercise_9_22_dy",
+      "P251L007.exercise_9_22_zero",
+      "P251L007.exercise_9_22_cross",
+      "support.ch09.helper_regular_graph",
+      "support.ch09.helper_fold"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_22_graph",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedGraphCriterion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MixedGraphs.lean",
+    "formal_statement": "theorem exercise_9_22_graph {x y : ℝ} (h : F (x,y) = 0) : (G F x y ↔ x^2+y^2 ≠ x) ∧ (G (fun p => F (p.2,p.1)) y x ↔ y ≠ 0)"
+  },
+  {
+    "id": "P251L010.exercise_9_23_function",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 10,
+      "line_end": 19
+    },
+    "original_identifier": "exercise 9 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Local implicit solution and partial derivatives at the specified point.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_23_function",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ImplicitExponential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ImplicitExp.lean",
+    "formal_statement": "def exercise_9_23_function (p : T) := p.1^2*p.2.1 + Real.exp p.1 + p.2.2"
+  },
+  {
+    "id": "P251L010.exercise_9_23_derivative",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 10,
+      "line_end": 19
+    },
+    "original_identifier": "exercise 9 23",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Local implicit solution and partial derivatives at the specified point.",
+    "status": "verified",
+    "dependencies": [
+      "P251L010.exercise_9_23_function"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_23_derivative",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ImplicitExponentialDifferential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/ImplicitExp.lean",
+    "formal_statement": "theorem exercise_9_23_derivative : HasFDerivAt F (((ContinuousLinearEquiv.refl ℝ ℝ) : ℝ →L[ℝ] ℝ).coprod (ContinuousLinearMap.snd ℝ ℝ ℝ)) (0,1,-1)"
+  },
+  {
+    "id": "P251L020.exercise_9_24_map",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 20,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 9 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Range and rank of the homogeneous rational map on the punctured plane.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_24_map",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ScaledDoubleAngle",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/DoubleAngle.lean",
+    "formal_statement": "def exercise_9_24_map (p : B)"
+  },
+  {
+    "id": "P251L020.exercise_9_24_range",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 20,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 9 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Range and rank of the homogeneous rational map on the punctured plane.",
+    "status": "verified",
+    "dependencies": [
+      "P251L020.exercise_9_24_map",
+      "support.ch09.helper_radius_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_24_range",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.DoubleAngleEllipse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/DoubleAngle.lean",
+    "formal_statement": "theorem exercise_9_24_range : F '' {0}ᶜ = {p : B | p.1^2+4*p.2^2 = 1}"
+  },
+  {
+    "id": "P251L020.exercise_9_24_differential",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 20,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 9 24",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Range and rank of the homogeneous rational map on the punctured plane.",
+    "status": "verified",
+    "dependencies": [
+      "P251L020.exercise_9_24_map",
+      "support.ch09.helper_radius_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_24_differential",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AngularDifferential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/DoubleAngle.lean",
+    "formal_statement": "theorem exercise_9_24_differential {p : B} (hp : p ≠ 0) (v : B) : fderiv ℝ F p v = ((p.1*v.2-p.2*v.1)/(p.1^2+p.2^2)^2) • ((-4*p.1*p.2,p.1^2-p.2^2) : B)"
+  },
+  {
+    "id": "P251L028.exercise_9_25_dimensions",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 28,
+      "line_end": 34
+    },
+    "original_identifier": "exercise 9 25",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Compute range and kernel of the projection from a right inverse on the range, and derive rank-nullity.",
+    "status": "verified",
+    "dependencies": [
+      "P251L028.exercise_9_25"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_25_dimensions",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SectionRankNullity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/SectionProjection.lean",
+    "formal_statement": "theorem exercise_9_25_dimensions [FiniteDimensional ℝ X] (A : X →ₗ[ℝ] Y) : finrank ℝ (ker A) + finrank ℝ (LinearMap.range A) = finrank ℝ X"
+  },
+  {
+    "id": "P251L038.exercise_9_27_map",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 38,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 9 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous first partials with mixed derivatives unequal at zero and continuous away from zero.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_27_map",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.AsymmetricQuartic",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Unequal.lean",
+    "formal_statement": "def exercise_9_27_map (p : B) := p.1*p.2*(p.1^2-p.2^2)/(p.1^2+p.2^2)"
+  },
+  {
+    "id": "P251L038.exercise_9_27_first",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 38,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 9 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous first partials with mixed derivatives unequal at zero and continuous away from zero.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_27_first",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.QuarticFirstPartial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Unequal.lean",
+    "formal_statement": "def exercise_9_27_first (p : B)"
+  },
+  {
+    "id": "P251L038.exercise_9_27_dx",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 38,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 9 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous first partials with mixed derivatives unequal at zero and continuous away from zero.",
+    "status": "verified",
+    "dependencies": [
+      "P251L038.exercise_9_27_map",
+      "P251L038.exercise_9_27_first"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_27_dx",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.QuarticFirstDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Unequal.lean",
+    "formal_statement": "theorem exercise_9_27_dx (x y : ℝ) : HasDerivAt (fun t => F (t,y)) (A (x,y)) x"
+  },
+  {
+    "id": "P251L038.exercise_9_27_dy",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 38,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 9 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous first partials with mixed derivatives unequal at zero and continuous away from zero.",
+    "status": "verified",
+    "dependencies": [
+      "P251L038.exercise_9_27_map",
+      "P251L038.exercise_9_27_dx"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_27_dy",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.QuarticSecondDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Unequal.lean",
+    "formal_statement": "theorem exercise_9_27_dy (x y : ℝ) : HasDerivAt (fun t => F (x,t)) (-A (y,x)) y"
+  },
+  {
+    "id": "P251L038.exercise_9_27_continuous",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 38,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 9 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous first partials with mixed derivatives unequal at zero and continuous away from zero.",
+    "status": "verified",
+    "dependencies": [
+      "P251L038.exercise_9_27_map",
+      "P251L038.exercise_9_27_first",
+      "support.ch09.helper_radius_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_27_continuous",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.QuarticContinuity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Unequal.lean",
+    "formal_statement": "theorem exercise_9_27_continuous : Continuous F ∧ Continuous A ∧ Continuous (fun p : B => -A p.swap)"
+  },
+  {
+    "id": "P251L038.exercise_9_27_mixed",
+    "kind": "definition",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 38,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 9 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous first partials with mixed derivatives unequal at zero and continuous away from zero.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_27_mixed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.QuarticMixedPartial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Unequal.lean",
+    "formal_statement": "def exercise_9_27_mixed (p : B) : ℝ"
+  },
+  {
+    "id": "P251L038.exercise_9_27_mixed_deriv",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 38,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 9 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous first partials with mixed derivatives unequal at zero and continuous away from zero.",
+    "status": "verified",
+    "dependencies": [
+      "P251L038.exercise_9_27_first",
+      "P251L038.exercise_9_27_mixed",
+      "support.ch09.helper_radius_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_27_mixed_deriv",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedDerivativeExists",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Unequal.lean",
+    "formal_statement": "theorem exercise_9_27_mixed_deriv (x y : ℝ) : HasDerivAt (fun t => A (x,t)) (M (x,y)) y"
+  },
+  {
+    "id": "P251L038.exercise_9_27_regular",
+    "kind": "claim",
+    "chapter": 9,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 251,
+      "printed_page": "242",
+      "line_start": 38,
+      "line_end": 47
+    },
+    "original_identifier": "exercise 9 27",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous first partials with mixed derivatives unequal at zero and continuous away from zero.",
+    "status": "verified",
+    "dependencies": [
+      "P251L038.exercise_9_27_mixed",
+      "support.ch09.helper_radius_positive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.exercise_9_27_regular",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MixedDiscontinuity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Unequal.lean",
+    "formal_statement": "theorem exercise_9_27_regular (p : B) : (ContinuousAt M p ↔ p ≠ 0) ∧ (ContinuousAt (fun z : B => -M z.swap) p ↔ p ≠ 0)"
   }
 ]

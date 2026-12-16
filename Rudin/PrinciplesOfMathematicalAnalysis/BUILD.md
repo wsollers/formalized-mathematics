@@ -159,3 +159,5 @@ Torus and TorusCritical cover Exercise 12. UnitCurve covers Exercise 13.
 Cubic, CubicCurve, LineMinimum and Oscillating cover Exercises 14–16.
 
 Polar, Square and ImplicitExercises cover Chapter 9 Exercises 17–20.
+
+LevelGraph, CubicLevel, CubicGraphs, MixedLevel and MixedGraphs treat 21–22. ImplicitExp, DoubleAngle, SectionProjection and Unequal treat 23–27.

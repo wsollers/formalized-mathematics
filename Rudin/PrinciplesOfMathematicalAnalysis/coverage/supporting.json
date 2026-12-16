@@ -7287,5 +7287,61 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/Square.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.HalfLogSquare",
     "purpose": "Half Log Square. Formal statement: theorem helper_half_exp {w : ℂ} (h : w ≠ 0) : exp (log w / 2)^2 = w"
+  },
+  {
+    "id": "support.ch09.helper_graph",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_graph",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LevelGraph.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.LocalCoordinateGraph",
+    "purpose": "Local Coordinate Graph. Formal statement: def helper_graph (f : ℝ × ℝ → ℝ) (x y : ℝ)"
+  },
+  {
+    "id": "support.ch09.helper_regular_graph",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P233L013.notation_9_26",
+      "P233L044.theorem_9_28",
+      "support.ch09.helper_graph"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_regular_graph",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LevelGraph.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.RegularLevelGraph",
+    "purpose": "Regular Level Graph. Formal statement: theorem helper_regular_graph {f : ℝ × ℝ → ℝ} {x y a : ℝ} (h : ContDiff ℝ 1 f) (z : f (x,y) = 0) (d : HasDerivAt (fun t => f (t,y)) a x) (ha : a ≠ 0) : helper_graph f x y"
+  },
+  {
+    "id": "support.ch09.helper_fold",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch09.helper_graph"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_fold",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/LevelGraph.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.FoldObstruction",
+    "purpose": "Fold Obstruction. Formal statement: theorem helper_fold {f : ℝ × ℝ → ℝ} {x y : ℝ} (A B : ℝ × ℝ → ℝ) (ca : Continuous A) (cb : Continuous B) (a : A (x,y) ≠ 0) (b : B (x,y) ≠ 0) (h : ∀ u v, f (u,v) = (u-x)^2*A (u,v)+(v-y)*B (u,v)) : ¬ helper_graph f x y"
+  },
+  {
+    "id": "support.ch09.helper_extreme_partials",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_extreme_partials",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/CubicLevel.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ExtremeCoordinateDerivatives",
+    "purpose": "Extreme Coordinate Derivatives. Formal statement: theorem helper_extreme_partials {f : ℝ × ℝ → ℝ} {x y : ℝ} (h : IsLocalExtr f (x,y)) : deriv (fun t => f (t,y)) x = 0 ∧ deriv (fun t => f (x,t)) y = 0"
+  },
+  {
+    "id": "support.ch09.helper_crossing",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_crossing",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/MixedGraphs.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.CrossingByIntermediateValues",
+    "purpose": "Crossing By Intermediate Values. Formal statement: theorem helper_crossing {f : ℝ × ℝ → ℝ} (c : Continuous f) (h : ∀ t : ℝ, 0 < t → t < 1/10 → f (-2*t,t) < 0 ∧ 0 < f (0,t) ∧ f (2*t,t) < 0) : ¬ G f 0 0"
   }
 ]
