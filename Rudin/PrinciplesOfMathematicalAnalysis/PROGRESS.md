@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 10 through PDF 308.
-Verified through Chapter 10 Exercise 30. Twenty disputed originals
+Verified through Chapter 10 Exercise 31. Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 308 (PDF 1–308) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,519 |
+| Verified source declarations | 2,525 |
 | Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 30 (20 disputed, 10 pending) |
-| Direct aliases checked | 3,371 |
-| Verified supporting declarations counted separately | 852 |
-| Chapter 10 verified source / supporting declarations | 502 / 273 |
+| Total inventoried unverified source entries | 25 (20 disputed, 5 pending) |
+| Direct aliases checked | 3,390 |
+| Verified supporting declarations counted separately | 865 |
+| Chapter 10 verified source / supporting declarations | 508 / 286 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -42,7 +42,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,519 verified entries include definitions, examples, identities, claims,
+2,525 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -556,10 +556,12 @@ Exercises 24–26 use triangle Stokes and differentiation of a segment integral 
 
 The coordinate primitive works for any convex open domain preserved by the two coordinate resets, including the specified open box. Taking base height zero yields the off-axis solid-angle potential. The annular calculation uses the original parameter rectangle and its four signed sides. The section proof records dependence on the earlier coordinates, and the normal determinant uses columns as printed.
 
+The Green identities use weighted gradients and their antisymmetric difference. The planar boundary form uses the outward conormal (dy, −dx). Harmonic uniqueness is proved on any compact subset with vanishing frontier data by a quadratic perturbation and a linewise second derivative argument. This avoids requiring vanishing on internal simplex faces.
+
 ## Validation
 
 Both build cascades passed through Theorem 10.38 on PDF 287. All 17 checker regression tests passed.
-The shared compiler audit checked 3,371 declarations and 6,742 constants
+The shared compiler audit checked 3,390 declarations and 6,780 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -569,5 +571,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 10 Exercise 31.
+The next source position is Chapter 10 Exercise 32.
 The PDF and OCR remain outside Git.

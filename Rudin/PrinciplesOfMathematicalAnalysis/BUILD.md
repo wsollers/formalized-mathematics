@@ -219,3 +219,5 @@ RadialDerivative, RadialPrimitive, RecursivePrimitive, RadialCycle, RadialObstru
 SegmentPotential, Road, Periods and Slit cover Exercises 24–26.
 
 BoxIntegral, BoxFlux, BoxRadial, Annulus and SectionNormal cover Exercises 27–30.
+
+GreenFields, GreenIdentities, Maximum and PlaneGreen develop Exercise 31.

@@ -11120,5 +11120,180 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Annulus.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubicCircleIntegral",
     "purpose": "Cubic Circle Integral. Formal statement: theorem helper_annular_circle (r : ℝ) : F ω D (fun u => C r (u 0)) = r^4 * (3*π/4)"
+  },
+  {
+    "id": "support.ch10.helper_nabla",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_nabla",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenFields.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateGradient",
+    "purpose": "Coordinate Gradient. Formal statement: def helper_nabla (h : (R n) → ℝ) (x : R n) (i : Fin n) := fderiv ℝ h x (v i)"
+  },
+  {
+    "id": "support.ch10.helper_div",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_div",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenFields.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateDivergence",
+    "purpose": "Coordinate Divergence. Formal statement: def helper_div (f : (R n) → R n) (x : R n) := ∑ i, fderiv ℝ (fun z => f z i) x (v i)"
+  },
+  {
+    "id": "support.ch10.helper_weighted",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_nabla"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weighted",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenFields.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WeightedGradient",
+    "purpose": "Weighted Gradient. Formal statement: def helper_weighted (g h : (R n) → ℝ) (x : R n) := g x • helper_nabla h x"
+  },
+  {
+    "id": "support.ch10.helper_skew_field",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_weighted"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_skew_field",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenFields.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GreenDifferenceField",
+    "purpose": "Green Difference Field. Formal statement: def helper_skew_field (g h : (R n) → ℝ) := helper_weighted g h - helper_weighted h g"
+  },
+  {
+    "id": "support.ch10.helper_nabla_c1",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_nabla"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_nabla_c1",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenFields.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CoordinateGradientSmooth",
+    "purpose": "Coordinate Gradient Smooth. Formal statement: theorem helper_nabla_c1 (o : IsOpen E) (a : ContDiffOn ℝ 2 h E) : ContDiffOn ℝ 1 (G h) E"
+  },
+  {
+    "id": "support.ch10.helper_weighted_c1",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_weighted",
+      "support.ch10.helper_nabla_c1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weighted_c1",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenFields.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WeightedGradientSmooth",
+    "purpose": "Weighted Gradient Smooth. Formal statement: theorem helper_weighted_c1 (o : IsOpen E) (a : ContDiffOn ℝ 2 g E) (b : ContDiffOn ℝ 2 h E) : ContDiffOn ℝ 1 (W g h) E"
+  },
+  {
+    "id": "support.ch10.helper_skew_div",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P306L035.exercise_10_31",
+      "support.ch10.helper_nabla",
+      "support.ch10.helper_div",
+      "support.ch10.helper_weighted",
+      "support.ch10.helper_skew_field",
+      "support.ch10.helper_weighted_c1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_skew_div",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenFields.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GreenDifferenceDivergence",
+    "purpose": "Green Difference Divergence. Formal statement: theorem helper_skew_div (o : IsOpen E) (a : ContDiffOn ℝ 2 g E) (b : ContDiffOn ℝ 2 h E) (m : x ∈ E) : D (A g h) x = g x * D (G h) x - h x * D (G g) x"
+  },
+  {
+    "id": "support.ch10.helper_boundary_integral",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P280L012.definition_10_31_union",
+      "P292L021.definition_10_46",
+      "P296L023.definition_10_49_normal",
+      "support.ch10.helper_length"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_boundary_integral",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenIdentities.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ScalarNormalBoundaryIntegral",
+    "purpose": "Scalar Normal Boundary Integral. Formal statement: def helper_boundary_integral (t : List ((R 3) → R 3)) (f : (R 3) → (R 3) → ℝ)"
+  },
+  {
+    "id": "support.ch10.helper_max_laplacian",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_nabla",
+      "support.ch10.helper_div",
+      "support.ch10.helper_nabla_c1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_max_laplacian",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Maximum.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LaplacianAtInteriorMaximum",
+    "purpose": "Laplacian At Interior Maximum. Formal statement: theorem helper_max_laplacian (o : IsOpen E) (a : ContDiffOn ℝ 2 h E) (m : x ∈ E) (l : IsLocalMax h x) : D (G h) x ≤ 0"
+  },
+  {
+    "id": "support.ch10.helper_perturb",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_nabla",
+      "support.ch10.helper_div",
+      "support.ch10.helper_nabla_c1"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_perturb",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Maximum.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PerturbedLaplacian",
+    "purpose": "Perturbed Laplacian. Formal statement: theorem helper_perturb (o : IsOpen E) (a : ContDiffOn ℝ 2 h E) (m : x ∈ E) (c : ℝ) : D (G (fun y => h y + c * (y 0)^2)) x = D (G h) x + 2*c"
+  },
+  {
+    "id": "support.ch10.helper_harmonic_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_nabla",
+      "support.ch10.helper_div",
+      "support.ch10.helper_max_laplacian",
+      "support.ch10.helper_perturb"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_harmonic_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Maximum.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ZeroBoundaryUpperBound",
+    "purpose": "Zero Boundary Upper Bound. Formal statement: theorem helper_harmonic_bound {K : Set (R 3)} (o : IsOpen E) (k : IsCompact K) (u : K ⊆ E) (a : ContDiffOn ℝ 2 h E) (z : EqOn (D (G h)) 0 E) (b : EqOn h 0 (frontier K)) (m : x ∈ K) : h x ≤ 0"
+  },
+  {
+    "id": "support.ch10.helper_plane_flux",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P279L003.definition_10_30_integral",
+      "P280L012.definition_10_31_union",
+      "support.ch10.helper_green"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_plane_flux",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PlaneGreen.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlanarOutwardFlux",
+    "purpose": "Planar Outward Flux. Formal statement: def helper_plane_flux (t : List ((R 2) → R 2)) (H : (R 2) → R 2)"
+  },
+  {
+    "id": "support.ch10.helper_plane_divergence",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P291L042.theorem_10_45",
+      "support.ch10.helper_region",
+      "support.ch10.helper_decomposition",
+      "support.ch10.helper_div",
+      "support.ch10.helper_plane_flux"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_plane_divergence",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PlaneGreen.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlaneDivergenceTheorem",
+    "purpose": "Plane Divergence Theorem. Formal statement: theorem helper_plane_divergence (o : IsOpen E) (r : helper_decomposition E t) {H : (R 2) → R 2} (a : ContDiffOn ℝ 1 H E) : (∫ x in Ω t, D H x) = helper_plane_flux t H"
   }
 ]

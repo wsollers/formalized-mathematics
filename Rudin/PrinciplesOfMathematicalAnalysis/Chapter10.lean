@@ -120,3 +120,7 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoxFlux
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoxRadial
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Annulus
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SectionNormal
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GreenFields
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GreenIdentities
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Maximum
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlaneGreen

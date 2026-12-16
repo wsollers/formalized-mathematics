@@ -62923,11 +62923,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Compute the divergence of a smooth scalar times a gradient.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch10.helper_nabla",
+      "support.ch10.helper_div",
+      "support.ch10.helper_weighted",
+      "support.ch10.helper_nabla_c1"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_31",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WeightedGradientDivergence",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenFields.lean",
+    "formal_statement": "theorem exercise_10_31 (o : IsOpen E) (a : ContDiffOn ℝ 2 g E) (b : ContDiffOn ℝ 2 h E) (m : x ∈ E) : D (W g h) x = g x * D (G h) x + G g x ⬝ᵥ G h x"
   },
   {
     "id": "P306L044.exercise_10_31_first",
@@ -62944,11 +62950,25 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Derive the first Green identity with the outward normal derivative.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P290L028.definition_10_42_div",
+      "P297L014.theorem_10_51",
+      "P306L035.exercise_10_31",
+      "support.ch10.helper_region",
+      "support.ch10.helper_decomposition",
+      "support.ch10.helper_region_compact",
+      "support.ch10.helper_flux_integral",
+      "support.ch10.helper_nabla",
+      "support.ch10.helper_div",
+      "support.ch10.helper_weighted",
+      "support.ch10.helper_weighted_c1",
+      "support.ch10.helper_boundary_integral"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_31_first",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FirstGreenIdentity",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenIdentities.lean",
+    "formal_statement": "theorem exercise_10_31_first (o : IsOpen E) (a : ContDiffOn ℝ 2 g E) (b : ContDiffOn ℝ 2 h E) (r : helper_decomposition E t) : (∫ y in Ω t, g y * D (G h) y + G g y ⬝ᵥ G h y) = S t (fun y ν => g y * (G h y ⬝ᵥ ν))"
   },
   {
     "id": "P306L053.exercise_10_31_second",
@@ -62965,11 +62985,26 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Exchange the functions and subtract for the second identity.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P290L028.definition_10_42_div",
+      "P297L014.theorem_10_51",
+      "support.ch10.helper_region",
+      "support.ch10.helper_decomposition",
+      "support.ch10.helper_region_compact",
+      "support.ch10.helper_flux_integral",
+      "support.ch10.helper_nabla",
+      "support.ch10.helper_div",
+      "support.ch10.helper_weighted",
+      "support.ch10.helper_skew_field",
+      "support.ch10.helper_weighted_c1",
+      "support.ch10.helper_skew_div",
+      "support.ch10.helper_boundary_integral"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_31_second",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SecondGreenIdentity",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenIdentities.lean",
+    "formal_statement": "theorem exercise_10_31_second (o : IsOpen E) (a : ContDiffOn ℝ 2 g E) (b : ContDiffOn ℝ 2 h E) (r : helper_decomposition E t) : (∫ y in Ω t, g y * D (G h) y - h y * D (G g) y) = S t (fun y ν => g y * (G h y ⬝ᵥ ν) - h y * (G g y ⬝ᵥ ν))"
   },
   {
     "id": "P306L061.exercise_10_31_c",
@@ -62987,11 +63022,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "A harmonic function has zero total normal derivative and vanishes in the region if its boundary values vanish.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch10.helper_nabla",
+      "support.ch10.helper_div",
+      "support.ch10.helper_harmonic_bound"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_31_c",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.HarmonicBoundaryUniqueness",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Maximum.lean",
+    "formal_statement": "theorem exercise_10_31_c {K : Set (R 3)} (o : IsOpen E) (k : IsCompact K) (u : K ⊆ E) (a : ContDiffOn ℝ 2 h E) (z : EqOn (D (G h)) 0 E) (b : EqOn h 0 (frontier K)) : EqOn h 0 K"
   },
   {
     "id": "P307L006.exercise_10_31_d",
@@ -63008,11 +63048,25 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Prove both Green identities in dimension two.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P306L035.exercise_10_31",
+      "support.ch10.helper_region",
+      "support.ch10.helper_decomposition",
+      "support.ch10.helper_region_compact",
+      "support.ch10.helper_nabla",
+      "support.ch10.helper_div",
+      "support.ch10.helper_weighted",
+      "support.ch10.helper_skew_field",
+      "support.ch10.helper_weighted_c1",
+      "support.ch10.helper_skew_div",
+      "support.ch10.helper_plane_flux",
+      "support.ch10.helper_plane_divergence"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_31_d",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlanarGreenIdentities",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PlaneGreen.lean",
+    "formal_statement": "theorem exercise_10_31_d (o : IsOpen E) (a : ContDiffOn ℝ 2 g E) (b : ContDiffOn ℝ 2 h E) (r : helper_decomposition E t) : (∫ y in Ω t, g y * D (G h) y + G g y ⬝ᵥ G h y) = helper_plane_flux t (W g h) ∧ (∫ y in Ω t, g y * D (G h) y - h y * D (G g) y) = helper_plane_flux t (A g h)"
   },
   {
     "id": "P307L008.exercise_10_32",
@@ -63928,5 +63982,37 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TwoCoordinatePrimitive",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoxFlux.lean",
     "formal_statement": "def exercise_10_27_field (G : (R 3) → R 3) (b c : ℝ) (x : R 3) : R 3"
+  },
+  {
+    "id": "P306L035.exercise_10_31_normal",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 306,
+      "printed_page": "297",
+      "line_start": 35,
+      "line_end": 43
+    },
+    "original_identifier": "exercise 10 31",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Compute the divergence of a smooth scalar times a gradient.",
+    "status": "verified",
+    "dependencies": [
+      "P280L012.definition_10_31_union",
+      "P297L014.theorem_10_51",
+      "support.ch10.helper_decomposition",
+      "support.ch10.helper_region_compact",
+      "support.ch10.helper_flux_integral",
+      "support.ch10.helper_nabla",
+      "support.ch10.helper_div",
+      "support.ch10.helper_nabla_c1",
+      "support.ch10.helper_boundary_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_31_normal",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.HarmonicTotalNormalDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GreenIdentities.lean",
+    "formal_statement": "theorem exercise_10_31_normal (o : IsOpen E) (b : ContDiffOn ℝ 2 h E) (r : helper_decomposition E t) (z : EqOn (D (G h)) 0 E) : S t (fun y ν => G h y ⬝ᵥ ν) = 0"
   }
 ]
