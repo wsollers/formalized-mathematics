@@ -10758,7 +10758,8 @@
       "P299L054.exercise_10_12_diff",
       "P299L054.exercise_10_12_det",
       "P299L054.exercise_10_12_powers",
-      "P299L054.exercise_10_12_inverse_det"
+      "P299L054.exercise_10_12_inverse_det",
+      "P300L055.exercise_10_17_orientation"
     ],
     "excluded_ids": [
       "P300L001",
@@ -10799,7 +10800,12 @@
       "P301L032.exercise_10_19",
       "P301L045.exercise_10_20",
       "P301L052.exercise_10_21",
-      "P301L059.exercise_10_21_b"
+      "P301L059.exercise_10_21_b",
+      "P301L026.exercise_10_18_vertices",
+      "P301L026.exercise_10_18_first",
+      "P301L032.exercise_10_19_face",
+      "P301L032.exercise_10_19_affine",
+      "P301L045.exercise_10_20_interval"
     ],
     "excluded_ids": [
       "P301L001",

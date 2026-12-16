@@ -209,3 +209,5 @@ Normalized, PolarFactors, SmoothCover and Parallelogram cover Chapter 10 Exercis
 PolarChange, PolarGaussian and StripBeta cover Exercises 9–11.
 
 CubeSimplex, CubeJacobian and SimplexMoment cover Exercises 12–13. Source inventory now extends through the last Chapter 10 exercise.
+
+GradedSwap, BoundarySquared, SquareFaces, CubeFaces and FormsParts cover Exercises 14–20.

@@ -92,3 +92,8 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StripBeta
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeSimplex
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeJacobian
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexMoment
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GradedSwap
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoundarySquared
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquareFaces
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeFaces
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormsParts

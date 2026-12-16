@@ -61791,11 +61791,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Prove (46) identifying the ordering sign with the sign of Definition 9.33.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P241L003.definition_9_33",
+      "P266L020.definition_10_14_epsilon"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_14",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SortingParityFormula",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GradedSwap.lean",
+    "formal_statement": "theorem exercise_10_14 (I : Fin k → Fin n) (h : Injective I) : (Equiv.Perm.sign (Tuple.sort I).symm : ℤ) = Chapter09.definition_9_33 (fun i => (I i).val)"
   },
   {
     "id": "P300L041.exercise_10_15",
@@ -61812,11 +61816,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Interchanging a k-form and an m-form in a wedge product multiplies its value by the sign with exponent km.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L003.definition_10_10_compact",
+      "P263L032.definition_10_11_jacobian",
+      "P265L003.definition_10_13",
+      "P265L020.definition_10_13_permute",
+      "P268L046.definition_10_17",
+      "support.ch10.helper_flip_blocks",
+      "support.ch10.helper_flip_sign"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_15",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GradedWedgeCommutation",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GradedSwap.lean",
+    "formal_statement": "theorem exercise_10_15 {E : Set (R n)} (a : (Fin p → Fin n) → (R n) → ℝ) (b : (Fin q → Fin n) → (R n) → ℝ) : definition_10_13 E (definition_10_17 a b) (fun I x => (-1:ℝ)^(p*q) * definition_10_17 b a (I ∘ Fin.cast (Nat.add_comm q p)) x)"
   },
   {
     "id": "P300L048.exercise_10_16",
@@ -61833,11 +61846,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "For each pair of omitted vertices the two resulting oriented faces cancel in the iterated boundary.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_16",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineBoundarySquared",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoundarySquared.lean",
+    "formal_statement": "theorem exercise_10_16 (p : Fin (k+3) → R n) (f : (Fin (k+1) → R n) → ℝ) : (∑ i : Fin (k+3), ∑ j : Fin (k+2), (-1:ℝ)^i.val * (-1:ℝ)^j.val * f ((p ∘ i.succAbove) ∘ j.succAbove)) = 0"
   },
   {
     "id": "P300L049.exercise_10_16_chain",
@@ -61854,11 +61868,21 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The iterated boundary vanishes on every chain.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "P279L014.definition_10_30_face",
+      "P279L019.definition_10_30_restrict",
+      "P279L025.definition_10_30_total",
+      "P300L048.exercise_10_16",
+      "support.ch10.helper_vertices",
+      "support.ch10.helper_signed_sum",
+      "support.ch10.helper_boundary_sum"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_16_chain",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChainBoundarySquared",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoundarySquared.lean",
+    "formal_statement": "theorem exercise_10_16_chain (C : List (ℤˣ × ((R (k+2)) → R n))) (f : ((R k) → R n) → ℝ) : helper_signed_sum (B (B C)) f = 0"
   },
   {
     "id": "P300L055.exercise_10_17",
@@ -61875,11 +61899,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Identify the four surviving edges in the oriented square sum and compute the boundary for the difference of triangles.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P278L013.definition_10_29",
+      "P278L022.definition_10_29_triangle",
+      "support.ch10.helper_signed_sum"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_17",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquareOrientedBoundary",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SquareFaces.lean",
+    "formal_statement": "theorem exercise_10_17 (f : (Fin 2 → R 2) → ℝ) (w : ℝ) : let a : R 2 := ![1,0] let b : R 2 := ![0,1] helper_signed_sum (definition_10_29 ![0,a,1]) f + w * helper_signed_sum (definition_10_29 ![0,b,1]) f = f ![0,a] + f ![a,1] + w * (f ![0,b] + f ![b,1]) - (1+w)*f ![0,1]"
   },
   {
     "id": "P300L063.exercise_10_18_det",
@@ -61896,11 +61925,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The initial tetrahedron of the ordered cube triangulation has determinant one.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "P301L009.exercise_10_18_sign",
+      "P301L026.exercise_10_18_vertices"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_18_det",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeInitialOrientation",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SquareFaces.lean",
+    "formal_statement": "theorem exercise_10_18_det (x : R 3) : C (1 : Equiv.Perm (Fin 3)) = ![0,![1,0,0],![1,1,0],1] ∧ (fderiv ℝ (S (C 1)) x).det = 1"
   },
   {
     "id": "P301L009.exercise_10_18_sign",
@@ -61917,11 +61951,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Permuting the coordinates and weighting by the permutation sign gives positive simplices.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "P275L044.definition_10_26_linear",
+      "P301L026.exercise_10_18_vertices"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_18_sign",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubePositiveOrientations",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SquareFaces.lean",
+    "formal_statement": "theorem exercise_10_18_sign (σ : Equiv.Perm (Fin k)) (x : R k) : (fderiv ℝ (S (C σ)) x).det = ((σ.sign : ℤ) : ℝ)"
   },
   {
     "id": "P301L023.exercise_10_18_boundary",
@@ -61938,11 +61977,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The cube chain has twelve oriented triangles on its boundary.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch10.helper_tetra_boundary",
+      "support.ch10.helper_four_faces",
+      "support.ch10.helper_square_eval"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_18_boundary",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeTwelveTriangles",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeFaces.lean",
+    "formal_statement": "theorem exercise_10_18_boundary (f : (Fin 3 → R 3) → ℝ) (a b c d e g h i : R 3) : B f a b e i - B f a b g i - B f a c e i + B f a c h i + B f a d g i - B f a d h i = D f b e g i - D f a c d h - (D f c e h i - D f a b d g) + D f d g h i - D f a b c e"
   },
   {
     "id": "P301L026.exercise_10_18",
@@ -61959,11 +62003,20 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The first tetrahedron is the decreasing coordinate chamber. The six chambers cover the cube with disjoint interiors.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_vertices",
+      "P289L037.remark_10_41_cover",
+      "P289L037.remark_10_41_overlap",
+      "P301L026.exercise_10_18_vertices",
+      "support.ch10.helper_reverse_image"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_18",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OrderedCubeTriangulation",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SquareFaces.lean",
+    "formal_statement": "theorem exercise_10_18 : (⋃ σ : Equiv.Perm (Fin 3), S (C σ) '' Q 3) = Icc 0 1 ∧ ∀ σ τ : Equiv.Perm (Fin 3), σ ≠ τ → Disjoint (interior (S (C σ) '' Q 3)) (interior (S (C τ) '' Q 3))"
   },
   {
     "id": "P301L032.exercise_10_19",
@@ -61980,11 +62033,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Express the cube boundary as the alternating sum of the six affine images of the square.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P301L023.exercise_10_18_boundary",
+      "support.ch10.helper_tetra_boundary",
+      "support.ch10.helper_square_eval",
+      "support.ch10.helper_cube_face"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_19",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeFaceFormula",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeFaces.lean",
+    "formal_statement": "theorem exercise_10_19 (f : (Fin 3 → R 3) → ℝ) : let b : R 3 := ![1,0,0] let c : R 3 := ![0,1,0] let d : R 3 := ![0,0,1] let e : R 3 := ![1,1,0] let g : R 3 := ![1,0,1] let h : R 3 := ![0,1,1] B f 0 b e 1 - B f 0 b g 1 - B f 0 c e 1 + B f 0 c h 1 + B f 0 d g 1 - B f 0 d h 1 = ∑ j : Fin 3, (-1:ℝ)^j.val * (helper_cube_face f j 1 - helper_cube_face f j 0)"
   },
   {
     "id": "P301L045.exercise_10_20",
@@ -62001,11 +62060,22 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "State regularity assumptions, prove the integration by parts identity for forms, and recover the one-dimensional case.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L003.definition_10_10_compact",
+      "P269L037.definition_10_18",
+      "P269L029.definition_10_18_continuous",
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P279L025.definition_10_30_total",
+      "P281L039.theorem_10_33",
+      "support.ch10.helper_equal_integrals",
+      "support.ch10.helper_chain_add"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_20",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormsIntegrationByParts",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormsParts.lean",
+    "formal_statement": "theorem exercise_10_20 {C : List (ℤˣ × ((R (k+1)) → R n))} {A : (Fin k → Fin n) → (R n) → ℝ} {f : (R n) → ℝ} (o : IsOpen E) (s : definition_10_30_chain E C) (c : ContDiffOn ℝ 1 f E) (a : ∀ I, ContDiffOn ℝ 1 (A I) E) : Cint C (fun I x => f x * d A I x) = Cint (definition_10_30_total C) (fun I x => f x * A I x) - Cint C (fun I x => fderiv ℝ f x (Pi.single (I 0) 1) * A (I ∘ Fin.succ) x)"
   },
   {
     "id": "P301L052.exercise_10_21",
@@ -63014,5 +63084,155 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexInverseJacobian",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeJacobian.lean",
     "formal_statement": "theorem exercise_10_12_inverse_det (h : x ∈ interior (Q n)) : (fderiv ℝ U x).det = (∏ i : Fin n, (1 - ∑ j ∈ Finset.Iio i, x j))⁻¹"
+  },
+  {
+    "id": "P301L026.exercise_10_18_vertices",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 301,
+      "printed_page": "292",
+      "line_start": 26,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 10 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The first tetrahedron is the decreasing coordinate chamber. The six chambers cover the cube with disjoint interiors.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_18_vertices",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DecreasingChamberVertices",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SquareFaces.lean",
+    "formal_statement": "def exercise_10_18_vertices (σ : Equiv.Perm (Fin k)) : Fin (k+1) → R k"
+  },
+  {
+    "id": "P301L026.exercise_10_18_first",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 301,
+      "printed_page": "292",
+      "line_start": 26,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 10 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The first tetrahedron is the decreasing coordinate chamber. The six chambers cover the cube with disjoint interiors.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_image",
+      "P301L026.exercise_10_18_vertices",
+      "support.ch10.helper_reverse_image"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_18_first",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FirstTetrahedronRegion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SquareFaces.lean",
+    "formal_statement": "theorem exercise_10_18_first (x : R 3) : x ∈ S (C (1 : Equiv.Perm (Fin 3))) '' Q 3 ↔ 0 ≤ x 2 ∧ x 2 ≤ x 1 ∧ x 1 ≤ x 0 ∧ x 0 ≤ 1"
+  },
+  {
+    "id": "P300L055.exercise_10_17_orientation",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 300,
+      "printed_page": "291",
+      "line_start": 55,
+      "line_end": 61
+    },
+    "original_identifier": "exercise 10 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Identify the four surviving edges in the oriented square sum and compute the boundary for the difference of triangles.",
+    "status": "verified",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_image",
+      "P301L009.exercise_10_18_sign",
+      "P301L026.exercise_10_18_vertices",
+      "support.ch10.helper_reverse_image"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_17_orientation",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquarePositiveChambers",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SquareFaces.lean",
+    "formal_statement": "theorem exercise_10_17_orientation (x : R 2) : C (1 : Equiv.Perm (Fin 2)) = ![0,![1,0],1] ∧ C (Equiv.swap (0 : Fin 2) 1) = ![0,![0,1],1] ∧ (fderiv ℝ (S (C 1)) x).det = 1 ∧ (fderiv ℝ (S (C (Equiv.swap 0 1))) x).det = -1 ∧ S (C (1 : Equiv.Perm (Fin 2))) '' Q 2 ∪ S (C (Equiv.swap 0 1)) '' Q 2 = Icc 0 1"
+  },
+  {
+    "id": "P301L032.exercise_10_19_face",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 301,
+      "printed_page": "292",
+      "line_start": 32,
+      "line_end": 44
+    },
+    "original_identifier": "exercise 10 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Express the cube boundary as the alternating sum of the six affine images of the square.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_19_face",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.InsertCubeCoordinate",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeFaces.lean",
+    "formal_statement": "def exercise_10_19_face (j : Fin 3) (r : ℝ) (x : R 2) : R 3 := j.insertNth r x"
+  },
+  {
+    "id": "P301L032.exercise_10_19_affine",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 301,
+      "printed_page": "292",
+      "line_start": 32,
+      "line_end": 44
+    },
+    "original_identifier": "exercise 10 19",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Express the cube boundary as the alternating sum of the six affine images of the square.",
+    "status": "verified",
+    "dependencies": [
+      "P275L015.definition_10_26",
+      "P301L032.exercise_10_19_face"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_19_affine",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineCubeFaces",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeFaces.lean",
+    "formal_statement": "theorem exercise_10_19_affine (j : Fin 3) (r : ℝ) : definition_10_26 (β j r)"
+  },
+  {
+    "id": "P301L045.exercise_10_20_interval",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 301,
+      "printed_page": "292",
+      "line_start": 45,
+      "line_end": 51
+    },
+    "original_identifier": "exercise 10 20",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "State regularity assumptions, prove the integration by parts identity for forms, and recover the one-dimensional case.",
+    "status": "verified",
+    "dependencies": [
+      "P269L037.definition_10_18"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_20_interval",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IntervalIntegrationByParts",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormsParts.lean",
+    "formal_statement": "theorem exercise_10_20_interval {a b : ℝ} {f g : ℝ → ℝ} (c : ContDiff ℝ 1 f) (d' : ContDiff ℝ 1 g) : (∫ t in a..b, f t * deriv g t) = f b * g b - f a * g a - ∫ t in a..b, deriv f t * g t"
   }
 ]

@@ -9710,5 +9710,151 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexMoment.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeMonomialDensity",
     "purpose": "Cube Monomial Density. Formal statement: theorem helper_monomial_transform (r : Fin n → ℕ) (u : R n) : (fderiv ℝ T u).det * (∏ i, T u i ^ r i) = ∏ i, (u i ^ r i * (1-u i)^(W r i))"
+  },
+  {
+    "id": "support.ch10.helper_flip_blocks",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_flip_blocks",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GradedSwap.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExchangeIndexBlocks",
+    "purpose": "Exchange Index Blocks. Formal statement: def helper_flip_blocks (p q : ℕ) : Equiv.Perm (Fin (p+q))"
+  },
+  {
+    "id": "support.ch10.helper_flip_sign",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P266L020.definition_10_14_sign",
+      "P266L020.definition_10_14_positive",
+      "P268L006.definition_10_16_count",
+      "P268L010.definition_10_16_sign",
+      "support.ch09.helper_sign_perm",
+      "support.ch10.helper_flip_blocks"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_flip_sign",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/GradedSwap.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BlockExchangeParity",
+    "purpose": "Block Exchange Parity. Formal statement: theorem helper_flip_sign (p q : ℕ) : (Equiv.Perm.sign (helper_flip_blocks p q) : ℤ) = (-1 : ℤ)^(p*q)"
+  },
+  {
+    "id": "support.ch10.helper_signed_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_signed_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoundarySquared.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SignedChainEvaluation",
+    "purpose": "Signed Chain Evaluation. Formal statement: def helper_signed_sum {X : Type*} (C : List (ℤˣ × X)) (f : X → ℝ)"
+  },
+  {
+    "id": "support.ch10.helper_boundary_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P279L014.definition_10_30_face",
+      "P279L014.definition_10_30_boundary",
+      "P279L025.definition_10_30_total",
+      "support.ch10.helper_signed_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_boundary_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/BoundarySquared.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EvaluateOrientedFaces",
+    "purpose": "Evaluate Oriented Faces. Formal statement: theorem helper_boundary_sum (C : List (ℤˣ × ((R (k+1)) → R n))) (f : ((R k) → R n) → ℝ) : helper_signed_sum (B C) f = helper_signed_sum C (fun T => ∑ i : Fin (k+2), (-1:ℝ)^i.val * f (T ∘ definition_10_30_face i))"
+  },
+  {
+    "id": "support.ch10.helper_reverse_chamber",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_vertices",
+      "P301L026.exercise_10_18_vertices"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_reverse_chamber",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SquareFaces.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ReverseChamberCoordinates",
+    "purpose": "Reverse Chamber Coordinates. Formal statement: theorem helper_reverse_chamber (σ : Equiv.Perm (Fin k)) (x : R k) : S (C σ) x = S (P (σ * Fin.revPerm)) (x ∘ Fin.rev)"
+  },
+  {
+    "id": "support.ch10.helper_reverse_image",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P275L032.definition_10_26_simplex",
+      "P289L037.remark_10_41_vertices",
+      "P301L026.exercise_10_18_vertices",
+      "support.ch10.helper_reverse_chamber"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_reverse_image",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SquareFaces.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ReverseChamberImage",
+    "purpose": "Reverse Chamber Image. Formal statement: theorem helper_reverse_image (σ : Equiv.Perm (Fin k)) : S (C σ) '' Q k = S (P (σ * Fin.revPerm)) '' Q k"
+  },
+  {
+    "id": "support.ch10.helper_tetra_boundary",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P278L013.definition_10_29",
+      "support.ch10.helper_signed_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_tetra_boundary",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeFaces.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TetrahedronFaceEvaluation",
+    "purpose": "Tetrahedron Face Evaluation. Formal statement: def helper_tetra_boundary (f : (Fin 3 → R 3) → ℝ) (a b c d : R 3)"
+  },
+  {
+    "id": "support.ch10.helper_four_faces",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P278L013.definition_10_29",
+      "support.ch10.helper_signed_sum",
+      "support.ch10.helper_tetra_boundary"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_four_faces",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeFaces.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TetrahedronBoundaryExpansion",
+    "purpose": "Tetrahedron Boundary Expansion. Formal statement: theorem helper_four_faces (f : (Fin 3 → R 3) → ℝ) (a b c d : R 3) : helper_tetra_boundary f a b c d = f ![b,c,d] - f ![a,c,d] + f ![a,b,d] - f ![a,b,c]"
+  },
+  {
+    "id": "support.ch10.helper_square_eval",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_square_eval",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeFaces.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TwoTriangleEvaluation",
+    "purpose": "Two Triangle Evaluation. Formal statement: def helper_square_eval (f : (Fin 3 → R 3) → ℝ) (a b c d : R 3)"
+  },
+  {
+    "id": "support.ch10.helper_cube_face",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P301L032.exercise_10_19_face",
+      "support.ch10.helper_square_eval"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_cube_face",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeFaces.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SquareOnCubeFace",
+    "purpose": "Square On Cube Face. Formal statement: def helper_cube_face (f : (Fin 3 → R 3) → ℝ) (j : Fin 3) (r : ℝ)"
+  },
+  {
+    "id": "support.ch10.helper_chain_add",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P265L009.definition_10_13_add",
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_chain_add",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormsParts.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChainIntegralAddition",
+    "purpose": "Chain Integral Addition. Formal statement: theorem helper_chain_add {C : List (ℤˣ × ((R k) → R n))} {A B : (Fin k → Fin n) → (R n) → ℝ} (s : definition_10_30_chain E C) (a : ∀ I, ContinuousOn (A I) E) (b : ∀ I, ContinuousOn (B I) E) : Cint C (A+B) = Cint C A + Cint C B"
   }
 ]

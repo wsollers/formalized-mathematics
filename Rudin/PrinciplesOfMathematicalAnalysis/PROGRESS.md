@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 10 through PDF 308.
-Verified through Chapter 10 Exercise 13 except for the C² regularity in 10.43(b′). Twenty disputed originals
+Verified through Chapter 10 Exercise 20 except for the C² regularity in 10.43(b′). Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -17,12 +17,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 308 (PDF 1–308) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,461 |
+| Verified source declarations | 2,478 |
 | Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 67 (20 disputed, 47 pending) |
-| Direct aliases checked | 3,214 |
-| Verified supporting declarations counted separately | 753 |
-| Chapter 10 verified source / supporting declarations | 444 / 174 |
+| Total inventoried unverified source entries | 56 (20 disputed, 36 pending) |
+| Direct aliases checked | 3,242 |
+| Verified supporting declarations counted separately | 764 |
+| Chapter 10 verified source / supporting declarations | 461 / 185 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -42,7 +42,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,461 verified entries include definitions, examples, identities, claims,
+2,478 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -546,10 +546,12 @@ The polar and strip maps use real pairs with product Lebesgue measure. Polar ang
 
 Exercise 12 uses division by zero only as a total extension on exhausted boundary coordinates. The inverse is differentiable on the simplex interior, where its denominators are positive. The moment integral factors into beta integrals with telescoping factorials. In Exercise 22(c), the radial flux form needs the cone to avoid the origin. Exercise 23(d) is open ended.
 
+Boundary cancellation is equality against every real-valued test on the surviving simplices. The two orders of omission form an involution. In Exercise 17 the coefficient w is −1 for the oriented sum and +1 for the difference. The cube uses the decreasing-coordinate chambers, with the twelve boundary triangles grouped as six coordinate faces.
+
 ## Validation
 
 Both build cascades passed through Theorem 10.38 on PDF 287. All 17 checker regression tests passed.
-The shared compiler audit checked 3,214 declarations and 6,428 constants
+The shared compiler audit checked 3,242 declarations and 6,484 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -559,5 +561,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 10 Exercise 14, PDF 300 / printed 291.
+The next source position is Chapter 10 Exercise 21, PDF 301 / printed 292.
 The PDF and OCR remain outside Git.
