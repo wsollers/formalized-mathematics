@@ -879,3 +879,10 @@ under the integrable majorant 2/(1+x²), giving the integral as δ tends
 to zero. Exercise 13 applies interval Parseval on [0,2π] to the identity,
 whose endpoint choice has no effect. Exercise 14 specializes Mathlib’s
 Bernoulli cosine series at |x|/(2π) and uses its fourth-power zeta sum.
+
+Exercise 15 defines the Fejér kernel by finite averaging, including
+at multiples of 2π. The quotient formula applies off its removable
+singularities. For Exercise 16 the unilateral limits are the limits of
+f(x−t) and f(x+t) as positive t tends to zero. Symmetry reduces the
+proof to the same concentration estimate used for uniform convergence.
+A single possibly exceptional point has zero measure.

@@ -7419,7 +7419,14 @@
       "P208L003.exercise_8_14",
       "P208L013.exercise_8_15",
       "P208L042.exercise_8_16",
-      "P208L003.exercise_8_14_sums"
+      "P208L003.exercise_8_14_sums",
+      "P208L013.exercise_8_15_kernel",
+      "P208L013.exercise_8_15_formula",
+      "P208L013.exercise_8_15_nonneg",
+      "P208L013.exercise_8_15_tail",
+      "P208L013.exercise_8_15_mass",
+      "P208L013.exercise_8_15_mean",
+      "P208L013.exercise_8_15_convolution"
     ],
     "excluded_ids": [
       "P208L001",

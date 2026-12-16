@@ -35,3 +35,5 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincSteps
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PulseConsequences
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Sawtooth
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Quadratic
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Fejer
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerLimit

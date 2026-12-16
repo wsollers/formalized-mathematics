@@ -40896,11 +40896,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Cesaro kernel formula, positivity, mass, tail, convolution and uniform Fejer convergence.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P208L013.exercise_8_15_convolution",
+      "support.ch08.helper_fejer_error",
+      "support.ch08.helper_fejer_tail_limit",
+      "P208L013.exercise_8_15_mean"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_15",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerUniform",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/FejerLimit.lean",
+    "formal_statement": "theorem exercise_8_15 {f : ℝ → ℂ} (C : Continuous f) (P : Function.Periodic f (2*π)) : TendstoUniformlyOn (FejerMean f) f atTop (Icc (-π) π)"
   },
   {
     "id": "P208L042.exercise_8_16",
@@ -40917,11 +40923,21 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Cesaro sums tend to the midpoint of the unilateral limits.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P208L013.exercise_8_15_convolution",
+      "support.ch08.helper_bounded_interval",
+      "support.ch08.helper_fejer_cont",
+      "support.ch08.helper_fejer_error",
+      "support.ch08.helper_fejer_tail_limit",
+      "support.ch08.helper_fejer_even",
+      "P208L013.exercise_8_15_kernel",
+      "P208L013.exercise_8_15_mean"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_16",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerPointwise",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/FejerLimit.lean",
+    "formal_statement": "theorem exercise_8_16 {f : ℝ → ℂ} (P : Function.Periodic f (2*π)) (C : AEMeasurable f volume) {B : ℝ} (D : ∀ y, ‖f y‖ ≤ B) {x : ℝ} {a b : ℂ} (L : Tendsto (fun t => f (x-t)) (𝓝[>] 0) (𝓝 a)) (R : Tendsto (fun t => f (x+t)) (𝓝[>] 0) (𝓝 b)) : Tendsto (fun N => FejerMean f N x) atTop (𝓝 ((a+b)/2))"
   },
   {
     "id": "P209L011.exercise_8_17",
@@ -42414,5 +42430,187 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ReciprocalEvenPowers",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Quadratic.lean",
     "formal_statement": "theorem exercise_8_14_sums : HasSum (fun k : ℕ => (1:ℝ)/(k+1)^2) (π^2/6) ∧ HasSum (fun k : ℕ => (1:ℝ)/(k+1)^4) (π^4/90)"
+  },
+  {
+    "id": "P208L013.exercise_8_15_kernel",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 208,
+      "printed_page": "199",
+      "line_start": 13,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 8 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cesaro kernel formula, positivity, mass, tail, convolution and uniform Fejer convergence.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_cosine_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_15_kernel",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerKernel",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "formal_statement": "def exercise_8_15_kernel (N : ℕ) (x : ℝ)"
+  },
+  {
+    "id": "P208L013.exercise_8_15_formula",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 208,
+      "printed_page": "199",
+      "line_start": 13,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 8 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cesaro kernel formula, positivity, mass, tail, convolution and uniform Fejer convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P208L013.exercise_8_15_kernel",
+      "support.ch08.helper_cosine_difference"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_15_formula",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerKernelFormula",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "formal_statement": "theorem exercise_8_15_formula (N : ℕ) {x : ℝ} (h : cos x ≠ 1) : FejerKernel N x = (1-cos ((N+1)*x))/(1-cos x)/(N+1)"
+  },
+  {
+    "id": "P208L013.exercise_8_15_nonneg",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 208,
+      "printed_page": "199",
+      "line_start": 13,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 8 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cesaro kernel formula, positivity, mass, tail, convolution and uniform Fejer convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P208L013.exercise_8_15_kernel",
+      "P208L013.exercise_8_15_formula",
+      "support.ch08.helper_cosine_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_15_nonneg",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerKernelPositive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "formal_statement": "theorem exercise_8_15_nonneg (N : ℕ) (x : ℝ) : 0 ≤ FejerKernel N x"
+  },
+  {
+    "id": "P208L013.exercise_8_15_tail",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 208,
+      "printed_page": "199",
+      "line_start": 13,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 8 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cesaro kernel formula, positivity, mass, tail, convolution and uniform Fejer convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P208L013.exercise_8_15_formula",
+      "P208L013.exercise_8_15_kernel"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_15_tail",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerTailBound",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "formal_statement": "theorem exercise_8_15_tail (N : ℕ) {δ t : ℝ} (p : 0 < δ) (D : δ ≤ |t|) (T : |t| ≤ π) : FejerKernel N t ≤ (2/(1-cos δ))/(N+1)"
+  },
+  {
+    "id": "P208L013.exercise_8_15_mass",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 208,
+      "printed_page": "199",
+      "line_start": 13,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 8 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cesaro kernel formula, positivity, mass, tail, convolution and uniform Fejer convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P198L009.definition_8_13_kernel",
+      "P198L047.dirichlet_error",
+      "support.ch08.helper_fejer_average",
+      "P208L013.exercise_8_15_kernel"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_15_mass",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerKernelMass",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "formal_statement": "theorem exercise_8_15_mass (N : ℕ) : (∫ x in -π..π, FejerKernel N x) = 2*π"
+  },
+  {
+    "id": "P208L013.exercise_8_15_mean",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 208,
+      "printed_page": "199",
+      "line_start": 13,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 8 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cesaro kernel formula, positivity, mass, tail, convolution and uniform Fejer convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P195L021.definition_8_9_fourier"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_15_mean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerMean",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "formal_statement": "def exercise_8_15_mean (f : ℝ → ℂ) (N : ℕ) (x : ℝ)"
+  },
+  {
+    "id": "P208L013.exercise_8_15_convolution",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 208,
+      "printed_page": "199",
+      "line_start": 13,
+      "line_end": 41
+    },
+    "original_identifier": "exercise 8 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Cesaro kernel formula, positivity, mass, tail, convolution and uniform Fejer convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P198L009.definition_8_13_kernel",
+      "P198L022.definition_8_13_convolution",
+      "P208L013.exercise_8_15_mean",
+      "support.ch08.helper_fejer_average",
+      "P197L034.definition_8_13",
+      "P208L013.exercise_8_15_kernel"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_15_convolution",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerConvolution",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "formal_statement": "theorem exercise_8_15_convolution {f : ℝ → ℂ} (P : PeriodicFourierSeries f) (x : ℝ) (I : IntervalIntegrable (fun t => f (x-t)) volume (-π) π) (N : ℕ) : FejerMean f N x = (∫ t in -π..π, f (x-t)*FejerKernel N t)/(2*π:ℂ)"
   }
 ]

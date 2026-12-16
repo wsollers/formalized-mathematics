@@ -6554,5 +6554,110 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/SincSteps.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincStepIntegralSum",
     "purpose": "Sinc Step Integral Sum. Formal statement: theorem helper_step_sum {δ : ℝ} (p : 0 < δ) : HasSum (fun k : ℕ => sin ((k+1)*δ)^2 / ((k+1)^2 * δ)) (∫ x, sinc (RightSample δ x)^2 ∂μ)"
+  },
+  {
+    "id": "support.ch08.helper_cosine_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cosine_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CosineKernel",
+    "purpose": "Cosine Kernel. Formal statement: def helper_cosine_sum (N : ℕ) (x : ℝ)"
+  },
+  {
+    "id": "support.ch08.helper_dirichlet_real",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P191L009.trig_definitions",
+      "P194L038.definition_8_9_mode",
+      "P198L009.definition_8_13_kernel",
+      "support.ch08.helper_mode_circle",
+      "support.ch08.helper_symmetric",
+      "support.ch08.helper_cosine_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_dirichlet_real",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DirichletCosineExpansion",
+    "purpose": "Dirichlet Cosine Expansion. Formal statement: theorem helper_dirichlet_real (N : ℕ) (x : ℝ) : DirichletKernel N x = ↑(CosineKernel N x)"
+  },
+  {
+    "id": "support.ch08.helper_cosine_difference",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_cosine_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_cosine_difference",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DirichletCosineDifference",
+    "purpose": "Dirichlet Cosine Difference. Formal statement: theorem helper_cosine_difference (n : ℕ) (x : ℝ) : (1-cos x)*CosineKernel n x = cos (n*x)-cos ((n+1)*x)"
+  },
+  {
+    "id": "support.ch08.helper_fejer_average",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P208L013.exercise_8_15_kernel",
+      "support.ch08.helper_dirichlet_real",
+      "P198L009.definition_8_13_kernel"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_fejer_average",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerAsAverage",
+    "purpose": "Fejer As Average. Formal statement: theorem helper_fejer_average (N : ℕ) (x : ℝ) : (FejerKernel N x:ℂ) = (∑ k ∈ Finset.range (N+1), DirichletKernel k x)/(N+1)"
+  },
+  {
+    "id": "support.ch08.helper_fejer_cont",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P208L013.exercise_8_15_kernel",
+      "support.ch08.helper_cosine_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_fejer_cont",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Fejer.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerContinuous",
+    "purpose": "Fejer Continuous. Formal statement: theorem helper_fejer_cont (N : ℕ) : Continuous (FejerKernel N)"
+  },
+  {
+    "id": "support.ch08.helper_fejer_error",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P208L013.exercise_8_15_nonneg",
+      "P208L013.exercise_8_15_tail",
+      "P208L013.exercise_8_15_mass",
+      "support.ch08.helper_fejer_cont",
+      "P208L013.exercise_8_15_kernel"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_fejer_error",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/FejerLimit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerErrorEstimate",
+    "purpose": "Fejer Error Estimate. Formal statement: theorem helper_fejer_error {g : ℝ → ℂ} {z : ℂ} {ε B δ : ℝ} (I : IntervalIntegrable g volume (-π) π) (p : 0 < ε) (D : 0 < δ) (H : 0 < B) (M : ∀ t, |t| ≤ π → ‖g t-z‖ ≤ B) (L : ∀ t, t ≠ 0 → |t| < δ → ‖g t-z‖ ≤ ε) (N : ℕ) : ‖(∫ t in -π..π, g t*FejerKernel N t)/(2*π:ℂ)-z‖ ≤ ε + B*(2/(1-cos δ)/(N+1))"
+  },
+  {
+    "id": "support.ch08.helper_fejer_tail_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_fejer_tail_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/FejerLimit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerTailConvergence",
+    "purpose": "Fejer Tail Convergence. Formal statement: theorem helper_fejer_tail_limit (B δ : ℝ) : Tendsto (fun N : ℕ => B*(2/(1-cos δ)/(N+1))) atTop (𝓝 0)"
+  },
+  {
+    "id": "support.ch08.helper_fejer_even",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P208L013.exercise_8_15_kernel",
+      "support.ch08.helper_cosine_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_fejer_even",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/FejerLimit.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FejerEven",
+    "purpose": "Fejer Even. Formal statement: theorem helper_fejer_even (N : ℕ) (t : ℝ) : FejerKernel N (-t) = FejerKernel N t"
   }
 ]
