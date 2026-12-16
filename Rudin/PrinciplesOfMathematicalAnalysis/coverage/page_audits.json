@@ -7509,7 +7509,10 @@
       "P210L007.exercise_8_21_comparison",
       "P210L021.exercise_8_22_coefficient",
       "P210L021.exercise_8_22_ode",
-      "P210L021.exercise_8_22_gamma"
+      "P210L021.exercise_8_22_gamma",
+      "P210L038.exercise_8_23_lift",
+      "P210L038.exercise_8_23_winding",
+      "P210L055.exercise_8_24_translation"
     ],
     "excluded_ids": [
       "P210L001",
@@ -7548,7 +7551,10 @@
       "P211L009.exercise_8_25",
       "P211L016.exercise_8_26",
       "P211L031.exercise_8_27",
-      "P211L050.exercise_8_28"
+      "P211L050.exercise_8_28",
+      "P211L016.exercise_8_26_exists",
+      "P211L031.exercise_8_27_constant",
+      "P211L031.exercise_8_27_large"
     ],
     "excluded_ids": [
       "P211L001",
@@ -7582,7 +7588,8 @@
     "item_ids": [
       "P212L003.exercise_8_29",
       "P212L011.exercise_8_30",
-      "P212L019.exercise_8_31"
+      "P212L019.exercise_8_31",
+      "P212L019.exercise_8_31_beta"
     ],
     "excluded_ids": [
       "P212L001",

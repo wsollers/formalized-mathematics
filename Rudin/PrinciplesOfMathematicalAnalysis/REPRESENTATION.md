@@ -901,3 +901,13 @@ Exercises 21–22 compare the absolute sinc integral with harmonic sums
 and bound the error in the normalized Dirichlet integral. The Newton
 series uses descending Pochhammer coefficients, a differential equation
 and a positive-parameter gamma specialization.
+
+Exercises 23–29 compute winding by endpoint differences of continuous
+logarithms. The integral formula uses a continuous derivative and right
+derivatives on the half-open interval. Close trigonometric approximants
+have the same index by the slit quotient criterion. A global logarithm
+forces all circle indices to vanish for a nonvanishing plane map.
+Radial projection extends disk data to the plane. Normalized displacement
+reduces the fixed-point theorem to the antipode theorem.
+Exercises 30–31 use the real Stirling limit, a square substitution in the
+beta integral and the gamma ratio at shift 3/2.

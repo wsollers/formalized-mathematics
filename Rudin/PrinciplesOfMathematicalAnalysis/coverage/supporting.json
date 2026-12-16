@@ -6884,5 +6884,113 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaRisingFactors",
     "purpose": "Gamma Rising Factors. Formal statement: theorem helper_rising {a : ℝ} (p : 0 < a) (n : ℕ) : (∏ j ∈ Finset.range n, (-a-j)) * Gamma a = (-1:ℝ)^n * Gamma (n+a)"
+  },
+  {
+    "id": "support.ch08.helper_lift",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_lift",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CurveLogarithm",
+    "purpose": "Curve Logarithm. Formal statement: def helper_lift (a b : ℝ) (f L : ℝ → ℂ)"
+  },
+  {
+    "id": "support.ch08.helper_index",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_lift"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_index",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogIndex",
+    "purpose": "Log Index. Formal statement: def helper_index (a b : ℝ) (f : ℝ → ℂ) : ℂ"
+  },
+  {
+    "id": "support.ch08.helper_lift_exists",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_lift"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_lift_exists",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ContinuousLogOnSegment",
+    "purpose": "Continuous Log On Segment. Formal statement: theorem helper_lift_exists (hab : a ≤ b) (hf : ContinuousOn f (Icc a b)) (hn : ∀ t ∈ Icc a b, f t ≠ 0) : ∃ L, helper_lift a b f L"
+  },
+  {
+    "id": "support.ch08.helper_index_eq",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_lift",
+      "support.ch08.helper_index"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_index_eq",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IndexFromAnyLog",
+    "purpose": "Index From Any Log. Formal statement: theorem helper_index_eq (hab : a ≤ b) (h : helper_lift a b f L) : helper_index a b f = (L b - L a) / (2 * π * I)"
+  },
+  {
+    "id": "support.ch08.helper_index_ratio",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_lift",
+      "support.ch08.helper_index",
+      "support.ch08.helper_lift_exists",
+      "support.ch08.helper_index_eq"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_index_ratio",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stability.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SlitQuotientIndex",
+    "purpose": "Slit Quotient Index. Formal statement: theorem helper_index_ratio (hab : a ≤ b) (hf : ContinuousOn f (Icc a b)) (h : f a = f b) (hn : ∀ t ∈ Icc a b, f t ≠ 0) (hg : ContinuousOn g (Icc a b)) (k : g a = g b) (hs : ∀ t ∈ Icc a b, g t / f t ∈ slitPlane) : helper_index a b g = helper_index a b f"
+  },
+  {
+    "id": "support.ch08.helper_trig_smooth",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L031.definition_8_9"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_trig_smooth",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/ApproxIndex.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SmoothClosedTrigPolynomial",
+    "purpose": "Smooth Closed Trig Polynomial. Formal statement: theorem helper_trig_smooth (hg : TrigonometricPolynomial g) : ContDiff ℝ 1 g ∧ g 0 = g (2 * π)"
+  },
+  {
+    "id": "support.ch08.helper_orbit",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_orbit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Degree.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RadiusOrbit",
+    "purpose": "Radius Orbit. Formal statement: def helper_orbit (r t : ℝ) := (r : ℂ) * cexp (t * I)"
+  },
+  {
+    "id": "support.ch08.helper_orbit_norm",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_orbit"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_orbit_norm",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Degree.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RadiusOrbitNorm",
+    "purpose": "Radius Orbit Norm. Formal statement: theorem helper_orbit_norm (r t : ℝ) : ‖helper_orbit r t‖ = |r|"
+  },
+  {
+    "id": "support.ch08.helper_orbit_end",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_orbit"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_orbit_end",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Degree.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RadiusOrbitEndpoints",
+    "purpose": "Radius Orbit Endpoints. Formal statement: theorem helper_orbit_end (r : ℝ) : helper_orbit r 0 = helper_orbit r (2 * π)"
   }
 ]

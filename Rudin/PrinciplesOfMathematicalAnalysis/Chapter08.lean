@@ -45,3 +45,10 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogPolygon
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SincGrowth
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Lebesgue
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Newton
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Index
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Stability
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ApproxIndex
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Degree
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Disk
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Ratio
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Mass

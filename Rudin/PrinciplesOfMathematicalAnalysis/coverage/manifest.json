@@ -152844,11 +152844,67 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Logarithmic derivative integral is an integer for smooth nonvanishing loops. Compute the index of integer windings.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P210L038.exercise_8_23_lift",
+        "support.ch08.helper_lift_exists",
+        "support.ch08.helper_index_eq"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_23",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CurveIndex",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+      "formal_statement": "theorem exercise_8_23 (hab : a \u2264 b) (hf : ContinuousOn f (Icc a b)) (h : f a = f b) (hn : \u2200 t \u2208 Icc a b, f t \u2260 0) {v : \u211d \u2192 \u2102} (hv : ContinuousOn v (Icc a b)) (hd : \u2200 t \u2208 Ico a b, HasDerivWithinAt f (v t) (Ici t) t) : \u2203 n : \u2124, (\u222b t in a..b, v t / f t) / (2 * \u03c0 * I) = n"
+    },
+    {
+      "id": "P210L038.exercise_8_23_lift",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 210,
+        "printed_page": "201",
+        "line_start": 38,
+        "line_end": 54
+      },
+      "original_identifier": "exercise 8 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Logarithmic derivative integral is an integer for smooth nonvanishing loops. Compute the index of integer windings.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_lift",
+        "support.ch08.helper_index",
+        "support.ch08.helper_index_eq"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_23_lift",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IntegralIndexFormula",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+      "formal_statement": "theorem exercise_8_23_lift (hab : a \u2264 b) (hf : ContinuousOn f (Icc a b)) (hn : \u2200 t \u2208 Icc a b, f t \u2260 0) {v : \u211d \u2192 \u2102} (hv : ContinuousOn v (Icc a b)) (hd : \u2200 t \u2208 Ico a b, HasDerivWithinAt f (v t) (Ici t) t) : helper_index a b f = (\u222b t in a..b, v t / f t) / (2 * \u03c0 * I)"
+    },
+    {
+      "id": "P210L038.exercise_8_23_winding",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 210,
+        "printed_page": "201",
+        "line_start": 38,
+        "line_end": 54
+      },
+      "original_identifier": "exercise 8 23",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Logarithmic derivative integral is an integer for smooth nonvanishing loops. Compute the index of integer windings.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_index",
+        "support.ch08.helper_index_eq"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_23_winding",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IntegerWindings",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+      "formal_statement": "theorem exercise_8_23_winding (n : \u2124) : helper_index 0 (2 * \u03c0) (fun t => cexp (n * t * I)) = n"
     },
     {
       "id": "P210L055.exercise_8_24",
@@ -152865,11 +152921,40 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Zero index for loops avoiding the negative axis, with translation argument.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_index",
+        "support.ch08.helper_index_eq"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_24",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SlitIndex",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stability.lean",
+      "formal_statement": "theorem exercise_8_24 (hab : a \u2264 b) (hf : ContinuousOn f (Icc a b)) (h : f a = f b) (hs : \u2200 t \u2208 Icc a b, f t \u2208 slitPlane) : helper_index a b f = 0"
+    },
+    {
+      "id": "P210L055.exercise_8_24_translation",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 210,
+        "printed_page": "201",
+        "line_start": 55,
+        "line_end": 59
+      },
+      "original_identifier": "exercise 8 24",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Zero index for loops avoiding the negative axis, with translation argument.",
+      "status": "verified",
+      "dependencies": [
+        "P210L055.exercise_8_24",
+        "support.ch08.helper_index"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_24_translation",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TranslatedSlitIndex",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stability.lean",
+      "formal_statement": "theorem exercise_8_24_translation (hab : a \u2264 b) (hf : ContinuousOn f (Icc a b)) (h : f a = f b) (hs : \u2200 t \u2208 Icc a b, f t \u2208 slitPlane) : let F := fun c : \u211d => helper_index a b (fun t => f t + c) (\u2200 c \u2265 0, F c = 0) \u2227 ContinuousOn F (Ici 0) \u2227 Tendsto F atTop (\ud835\udcdd 0)"
     },
     {
       "id": "P211L009.exercise_8_25",
@@ -152886,11 +152971,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Equality of indices for loops satisfying the relative perturbation inequality.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_index",
+        "support.ch08.helper_index_ratio"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_25",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IndexStability",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stability.lean",
+      "formal_statement": "theorem exercise_8_25 (hab : a \u2264 b) (hf : ContinuousOn f (Icc a b)) (h : f a = f b) (hg : ContinuousOn g (Icc a b)) (k : g a = g b) (hs : \u2200 t \u2208 Icc a b, \u2016g t - f t\u2016 < \u2016f t\u2016) : helper_index a b g = helper_index a b f"
     },
     {
       "id": "P211L016.exercise_8_26",
@@ -152907,11 +152996,43 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Well-defined index by close trigonometric approximation with slit and perturbation properties.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P211L009.exercise_8_25",
+        "P210L038.exercise_8_23_lift",
+        "support.ch08.helper_index",
+        "support.ch08.helper_trig_smooth",
+        "P194L031.definition_8_9"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_26",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ContinuousIndex",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/ApproxIndex.lean",
+      "formal_statement": "theorem exercise_8_26 (hf : ContinuousOn f (Icc 0 (2 * \u03c0))) (h : f 0 = f (2 * \u03c0)) {\u03b4 : \u211d} (p : 0 < \u03b4) (m : \u2200 t \u2208 Icc 0 (2 * \u03c0), \u03b4 < \u2016f t\u2016) (hg : TrigonometricPolynomial g) (s : \u2200 t \u2208 Icc 0 (2 * \u03c0), \u2016g t - f t\u2016 < \u03b4 / 4) : (\u2200 t \u2208 Icc 0 (2 * \u03c0), g t \u2260 0) \u2227 (\u222b t in (0:\u211d)..2 * \u03c0, deriv g t / g t) / (2 * \u03c0 * Complex.I) = helper_index 0 (2 * \u03c0) f"
+    },
+    {
+      "id": "P211L016.exercise_8_26_exists",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 211,
+        "printed_page": "202",
+        "line_start": 16,
+        "line_end": 30
+      },
+      "original_identifier": "exercise 8 26",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Well-defined index by close trigonometric approximation with slit and perturbation properties.",
+      "status": "verified",
+      "dependencies": [
+        "P199L043.theorem_8_15",
+        "P194L031.definition_8_9"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_26_exists",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CloseTrigApproximation",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/ApproxIndex.lean",
+      "formal_statement": "theorem exercise_8_26_exists (hf : ContinuousOn f (Icc 0 (2 * \u03c0))) (h : f 0 = f (2 * \u03c0)) (hn : \u2200 t \u2208 Icc 0 (2 * \u03c0), f t \u2260 0) : \u2203 \u03b4 : \u211d, 0 < \u03b4 \u2227 (\u2200 t \u2208 Icc 0 (2 * \u03c0), \u03b4 < \u2016f t\u2016) \u2227 \u2203 g, TrigonometricPolynomial g \u2227 \u2200 t \u2208 Icc 0 (2 * \u03c0), \u2016g t - f t\u2016 < \u03b4 / 4"
     },
     {
       "id": "P211L031.exercise_8_27",
@@ -152928,11 +153049,73 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Continuous complex function with positive integral degree growth has a zero via circle indices.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P211L031.exercise_8_27_constant",
+        "P211L031.exercise_8_27_large"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_27",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AsymptoticRoot",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Degree.lean",
+      "formal_statement": "theorem exercise_8_27 (hf : Continuous f) (hc : c \u2260 0) {n : \u2115} (p : 0 < n) (H : Tendsto (fun z : \u2102 => f z / z ^ n) (comap norm atTop) (\ud835\udcdd c)) : \u2203 z, f z = 0"
+    },
+    {
+      "id": "P211L031.exercise_8_27_constant",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 211,
+        "printed_page": "202",
+        "line_start": 31,
+        "line_end": 49
+      },
+      "original_identifier": "exercise 8 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Continuous complex function with positive integral degree growth has a zero via circle indices.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_lift",
+        "support.ch08.helper_index",
+        "support.ch08.helper_index_eq",
+        "support.ch08.helper_orbit",
+        "support.ch08.helper_orbit_end"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_27_constant",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NonvanishingCircleIndex",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Degree.lean",
+      "formal_statement": "theorem exercise_8_27_constant (hf : Continuous f) (hn : \u2200 z, f z \u2260 0) (r : \u211d) : helper_index 0 (2 * \u03c0) (fun t => f (helper_orbit r t)) = 0"
+    },
+    {
+      "id": "P211L031.exercise_8_27_large",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 211,
+        "printed_page": "202",
+        "line_start": 31,
+        "line_end": 49
+      },
+      "original_identifier": "exercise 8 27",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Continuous complex function with positive integral degree growth has a zero via circle indices.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_lift",
+        "support.ch08.helper_index",
+        "support.ch08.helper_index_eq",
+        "support.ch08.helper_index_ratio",
+        "support.ch08.helper_orbit",
+        "support.ch08.helper_orbit_norm",
+        "support.ch08.helper_orbit_end"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_27_large",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LargeCircleIndex",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Degree.lean",
+      "formal_statement": "theorem exercise_8_27_large (hf : Continuous f) (hc : c \u2260 0) (n : \u2115) (H : Tendsto (fun z : \u2102 => f z / z ^ n) (comap norm atTop) (\ud835\udcdd c)) : \u2200\u1da0 r : \u211d in atTop, helper_index 0 (2 * \u03c0) (fun t => f (helper_orbit r t)) = n"
     },
     {
       "id": "P211L050.exercise_8_28",
@@ -152949,11 +153132,20 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Continuous map from closed disk to unit circle has a boundary antipode.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P210L038.exercise_8_23_winding",
+        "P211L031.exercise_8_27_constant",
+        "support.ch08.helper_index",
+        "support.ch08.helper_index_ratio",
+        "support.ch08.helper_orbit",
+        "support.ch08.helper_orbit_norm",
+        "support.ch08.helper_orbit_end"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_28",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DiskAntipode",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Disk.lean",
+      "formal_statement": "theorem exercise_8_28 (hf : ContinuousOn f {z | \u2016z\u2016 \u2264 1}) (h : \u2200 z, \u2016z\u2016 \u2264 1 \u2192 \u2016f z\u2016 = 1) : \u2203 z, \u2016z\u2016 = 1 \u2227 f z = -z"
     },
     {
       "id": "P212L003.exercise_8_29",
@@ -152970,11 +153162,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Every continuous self-map of the closed disk has a fixed point.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P211L050.exercise_8_28"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_29",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.BrouwerDisk",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Disk.lean",
+      "formal_statement": "theorem exercise_8_29 (hf : ContinuousOn f {z | \u2016z\u2016 \u2264 1}) (h : \u2200 z, \u2016z\u2016 \u2264 1 \u2192 \u2016f z\u2016 \u2264 1) : \u2203 z, \u2016z\u2016 \u2264 1 \u2227 f z = z"
     },
     {
       "id": "P212L011.exercise_8_30",
@@ -152991,11 +153186,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Fixed-shift gamma ratio tends to one after scaling.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P203L041.theorem_8_22"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_30",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaRatio",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Ratio.lean",
+      "formal_statement": "theorem exercise_8_30 (c : \u211d) : Tendsto (fun x : \u211d => Gamma (x + c) / (x ^ c * Gamma x)) atTop (\ud835\udcdd 1)"
     },
     {
       "id": "P212L019.exercise_8_31",
@@ -153012,11 +153210,39 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Sharp scaled mass limit for the polynomial kernels.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P212L011.exercise_8_30",
+        "P212L019.exercise_8_31_beta"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_31",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.KernelMassLimit",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Mass.lean",
+      "formal_statement": "theorem exercise_8_31 : Tendsto (fun n : \u2115 => \u221a(n:\u211d) * \u222b x in (-1:\u211d)..1, (1 - x^2)^n) atTop (\ud835\udcdd (\u221a\u03c0))"
+    },
+    {
+      "id": "P212L019.exercise_8_31_beta",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 212,
+        "printed_page": "203",
+        "line_start": 19,
+        "line_end": 30
+      },
+      "original_identifier": "exercise 8 31",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Sharp scaled mass limit for the polynomial kernels.",
+      "status": "verified",
+      "dependencies": [
+        "P202L042.theorem_8_20"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exercise_8_31_beta",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.KernelBetaIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Mass.lean",
+      "formal_statement": "theorem exercise_8_31_beta (n : \u2115) : (\u222b x in (-1:\u211d)..1, (1 - x^2)^n) = \u221a\u03c0 * Gamma (n + 1) / Gamma (n + (3/2:\u211d))"
     },
     {
       "id": "P213L001",
@@ -226052,7 +226278,10 @@
         "P210L007.exercise_8_21_comparison",
         "P210L021.exercise_8_22_coefficient",
         "P210L021.exercise_8_22_ode",
-        "P210L021.exercise_8_22_gamma"
+        "P210L021.exercise_8_22_gamma",
+        "P210L038.exercise_8_23_lift",
+        "P210L038.exercise_8_23_winding",
+        "P210L055.exercise_8_24_translation"
       ],
       "excluded_ids": [
         "P210L001",
@@ -226091,7 +226320,10 @@
         "P211L009.exercise_8_25",
         "P211L016.exercise_8_26",
         "P211L031.exercise_8_27",
-        "P211L050.exercise_8_28"
+        "P211L050.exercise_8_28",
+        "P211L016.exercise_8_26_exists",
+        "P211L031.exercise_8_27_constant",
+        "P211L031.exercise_8_27_large"
       ],
       "excluded_ids": [
         "P211L001",
@@ -226125,7 +226357,8 @@
       "item_ids": [
         "P212L003.exercise_8_29",
         "P212L011.exercise_8_30",
-        "P212L019.exercise_8_31"
+        "P212L019.exercise_8_31",
+        "P212L019.exercise_8_31_beta"
       ],
       "excluded_ids": [
         "P212L001",
@@ -233026,6 +233259,114 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Newton.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.GammaRisingFactors",
       "purpose": "Gamma Rising Factors. Formal statement: theorem helper_rising {a : \u211d} (p : 0 < a) (n : \u2115) : (\u220f j \u2208 Finset.range n, (-a-j)) * Gamma a = (-1:\u211d)^n * Gamma (n+a)"
+    },
+    {
+      "id": "support.ch08.helper_lift",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_lift",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CurveLogarithm",
+      "purpose": "Curve Logarithm. Formal statement: def helper_lift (a b : \u211d) (f L : \u211d \u2192 \u2102)"
+    },
+    {
+      "id": "support.ch08.helper_index",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_lift"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_index",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogIndex",
+      "purpose": "Log Index. Formal statement: def helper_index (a b : \u211d) (f : \u211d \u2192 \u2102) : \u2102"
+    },
+    {
+      "id": "support.ch08.helper_lift_exists",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_lift"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_lift_exists",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ContinuousLogOnSegment",
+      "purpose": "Continuous Log On Segment. Formal statement: theorem helper_lift_exists (hab : a \u2264 b) (hf : ContinuousOn f (Icc a b)) (hn : \u2200 t \u2208 Icc a b, f t \u2260 0) : \u2203 L, helper_lift a b f L"
+    },
+    {
+      "id": "support.ch08.helper_index_eq",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_lift",
+        "support.ch08.helper_index"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_index_eq",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Index.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IndexFromAnyLog",
+      "purpose": "Index From Any Log. Formal statement: theorem helper_index_eq (hab : a \u2264 b) (h : helper_lift a b f L) : helper_index a b f = (L b - L a) / (2 * \u03c0 * I)"
+    },
+    {
+      "id": "support.ch08.helper_index_ratio",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_lift",
+        "support.ch08.helper_index",
+        "support.ch08.helper_lift_exists",
+        "support.ch08.helper_index_eq"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_index_ratio",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Stability.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SlitQuotientIndex",
+      "purpose": "Slit Quotient Index. Formal statement: theorem helper_index_ratio (hab : a \u2264 b) (hf : ContinuousOn f (Icc a b)) (h : f a = f b) (hn : \u2200 t \u2208 Icc a b, f t \u2260 0) (hg : ContinuousOn g (Icc a b)) (k : g a = g b) (hs : \u2200 t \u2208 Icc a b, g t / f t \u2208 slitPlane) : helper_index a b g = helper_index a b f"
+    },
+    {
+      "id": "support.ch08.helper_trig_smooth",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P194L031.definition_8_9"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_trig_smooth",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/ApproxIndex.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SmoothClosedTrigPolynomial",
+      "purpose": "Smooth Closed Trig Polynomial. Formal statement: theorem helper_trig_smooth (hg : TrigonometricPolynomial g) : ContDiff \u211d 1 g \u2227 g 0 = g (2 * \u03c0)"
+    },
+    {
+      "id": "support.ch08.helper_orbit",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_orbit",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Degree.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RadiusOrbit",
+      "purpose": "Radius Orbit. Formal statement: def helper_orbit (r t : \u211d) := (r : \u2102) * cexp (t * I)"
+    },
+    {
+      "id": "support.ch08.helper_orbit_norm",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_orbit"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_orbit_norm",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Degree.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RadiusOrbitNorm",
+      "purpose": "Radius Orbit Norm. Formal statement: theorem helper_orbit_norm (r t : \u211d) : \u2016helper_orbit r t\u2016 = |r|"
+    },
+    {
+      "id": "support.ch08.helper_orbit_end",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_orbit"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_orbit_end",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Degree.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RadiusOrbitEndpoints",
+      "purpose": "Radius Orbit Endpoints. Formal statement: theorem helper_orbit_end (r : \u211d) : helper_orbit r 0 = helper_orbit r (2 * \u03c0)"
     }
   ],
   "source_issues": [

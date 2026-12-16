@@ -137,3 +137,5 @@ Fejer and FejerLimit cover Exercises 15 and 16.
 Jump, MonotoneFourier, TrigSigns, Rotation and LogPolygon cover Exercises 17–20.
 
 SincGrowth, Lebesgue and Newton cover Exercises 21–22.
+
+Index, Stability, ApproxIndex, Degree, Disk, Ratio and Mass cover Exercises 23–31.
