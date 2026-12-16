@@ -235,3 +235,5 @@ OpenBoxes, OuterRegular, Borel and MeasureSpaces cover the volume identification
 Thresholds, Vitali and Simple cover 11.15–11.20 and the unnumbered composition counterexample.
 
 Lebesgue, Bounds, Indefinite, Convergence and Domination cover 11.21–11.32 including the bounded convergence corollary.
+
+DarbouxSteps, Envelopes, Criterion, Pointwise and Fundamental prove the comparison results through 11.33. ComplexIntegral and Square cover the extension to complex functions and 11.34–37.

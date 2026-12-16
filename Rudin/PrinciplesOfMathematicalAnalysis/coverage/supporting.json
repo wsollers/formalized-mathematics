@@ -12125,5 +12125,186 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Bounds.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedIntegralBridge",
     "purpose": "Bounded Integral Bridge. Formal statement: theorem helper_bounded [IsFiniteMeasure μ] (m : Measurable f) {a b : ℝ} (h : ∀ᵐ x ∂μ, (a:EReal) ≤ f x ∧ f x ≤ (b:EReal)) : L μ f ∧ (a:EReal) * ↑(μ.real univ) ≤ J μ f ∧ J μ f ≤ (b:EReal) * ↑(μ.real univ)"
+  },
+  {
+    "id": "support.ch11.helper_region",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_region",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/DarbouxSteps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.PartitionRegion",
+    "purpose": "Partition Region. Formal statement: def helper_region (P : List ℝ) (a b x : ℝ)"
+  },
+  {
+    "id": "support.ch11.helper_step",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_region"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_step",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/DarbouxSteps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.InteriorStep",
+    "purpose": "Interior Step. Formal statement: def helper_step (P : List ℝ) (a b : ℝ) (Φ : Set ℝ → ℝ)"
+  },
+  {
+    "id": "support.ch11.helper_step_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch06.helper_cons",
+      "support.ch11.helper_step",
+      "support.ch11.helper_region"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_step_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/DarbouxSteps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.StepSumFormula",
+    "purpose": "Step Sum Formula. Formal statement: theorem helper_step_sum (P : List ℝ) (ab : a ≤ b) (Φ : Set ℝ → ℝ) : Measurable (helper_step P a b Φ) ∧ Integrable (helper_step P a b Φ) ∧ (∫ x, helper_step P a b Φ x) = CellSum P (fun x y => Φ (Icc x y) * (y-x)) a b"
+  },
+  {
+    "id": "support.ch11.helper_good",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_good",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/DarbouxSteps.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DarbouxSequence",
+    "purpose": "Darboux Sequence. Formal statement: def helper_good (a b : ℝ) (f : ℝ → ℝ) (S : ℕ → List ℝ)"
+  },
+  {
+    "id": "support.ch11.helper_lo",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_lo",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Envelopes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.LowerStep",
+    "purpose": "Lower Step. Formal statement: def helper_lo (f : ℝ → ℝ) (a b : ℝ) (P : List ℝ)"
+  },
+  {
+    "id": "support.ch11.helper_hi",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_hi",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Envelopes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.UpperStep",
+    "purpose": "Upper Step. Formal statement: def helper_hi (f : ℝ → ℝ) (a b : ℝ) (P : List ℝ)"
+  },
+  {
+    "id": "support.ch11.helper_region_bounds",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_region"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_region_bounds",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Envelopes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegionBounds",
+    "purpose": "Region Bounds. Formal statement: theorem helper_region_bounds (B : BoundedOnInterval f a b) (P : List ℝ) (x : ℝ) : BddBelow (f '' R P a b x) ∧ BddAbove (f '' R P a b x)"
+  },
+  {
+    "id": "support.ch11.helper_region_self",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_region"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_region_self",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Envelopes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegionContainsPoint",
+    "purpose": "Region Contains Point. Formal statement: theorem helper_region_self (j : x ∈ Ioc a b) (P : List ℝ) : x ∈ R P a b x"
+  },
+  {
+    "id": "support.ch11.helper_bracket",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_step",
+      "support.ch11.helper_region",
+      "support.ch11.helper_lo",
+      "support.ch11.helper_hi",
+      "support.ch11.helper_region_bounds"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_bracket",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Envelopes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RegionBracket",
+    "purpose": "Region Bracket. Formal statement: theorem helper_bracket (B : BoundedOnInterval f a b) (j : x ∈ Ioc a b) (k : y ∈ R P a b x) : L f a b P x ≤ f y ∧ f y ≤ U f a b P x"
+  },
+  {
+    "id": "support.ch11.helper_envelope_limit",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_envelope_limit",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Envelopes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EnvelopeLimitIntegral",
+    "purpose": "Envelope Limit Integral. Formal statement: theorem helper_envelope_limit {v : ℕ → ℝ → ℝ} {g u : ℝ → ℝ} {c : ℝ} (m : ∀ n, Measurable (v n)) (t : ∀ x, Tendsto (fun n => v n x) atTop (𝓝 (u x))) (i : Integrable g) (h : ∀ n x, |v n x| ≤ g x) (e : Tendsto (fun n => ∫ x, v n x) atTop (𝓝 c)) : Measurable u ∧ Integrable u ∧ (∫ x, u x) = c"
+  },
+  {
+    "id": "support.ch11.helper_region_nhds",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_region"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_region_nhds",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Criterion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NeighborhoodOfNonvertex",
+    "purpose": "Neighborhood Of Nonvertex. Formal statement: theorem helper_region_nhds (j : x ∈ Ioo a b) (p : x ∉ P) : R P a b x ∈ 𝓝 x"
+  },
+  {
+    "id": "support.ch11.helper_region_mesh",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_region",
+      "support.ch11.helper_good"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_region_mesh",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Criterion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeshDistance",
+    "purpose": "Mesh Distance. Formal statement: theorem helper_region_mesh (G : helper_good a b f S) (j : x ∈ Ioo a b) {n : ℕ} (k : y ∈ R (S n) a b x) : dist y x < 1 / ((n:ℝ)+1)"
+  },
+  {
+    "id": "support.ch11.helper_riemann_ae",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P333L018.theorem_11_33_equality",
+      "support.ch11.helper_step",
+      "support.ch11.helper_good",
+      "support.ch11.helper_lo",
+      "support.ch11.helper_hi"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_riemann_ae",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Criterion.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AlmostEverywhereEnvelopeEquality",
+    "purpose": "Almost Everywhere Envelope Equality. Formal statement: theorem helper_riemann_ae (ab : a ≤ b) (B : BoundedOnInterval f a b) (G : helper_good a b f S) {l u : ℝ → ℝ} (i : Integrable l) (j : Integrable u) (r : (∫ x, l x) = LowerIntegral f id a b) (s : (∫ x, u x) = UpperIntegral f id a b) (p : l ≤ (Ioc a b).indicator f) (q : (Ioc a b).indicator f ≤ u) (t : ∀ x, Tendsto (fun n => L f a b (S n) x) atTop (𝓝 (l x))) (v : ∀ x, Tendsto (fun n => U f a b (S n) x) atTop (𝓝 (u x))) : (RiemannIntegrable f a b ↔ l =ᵐ[volume] u) ∧ (l =ᵐ[volume] u ↔ ∀ᵐ x ∂volume.restrict (Icc a b), ContinuousAt f x)"
+  },
+  {
+    "id": "support.ch11.helper_closed_sequence",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_closed_sequence",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Pointwise.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ClosedIndicatorSequence",
+    "purpose": "Closed Indicator Sequence. Formal statement: theorem helper_closed_sequence {K : Set ℝ} (c : IsClosed K) (p : K.Nonempty) : ∃ g : ℕ → ℝ → ℝ, (∀ n, Continuous (g n)) ∧ (∀ n x, g n x ∈ Icc 0 1) ∧ ∀ x, Tendsto (fun n => g n x) atTop (𝓝 (K.indicator (fun _ => (1:ℝ)) x))"
+  },
+  {
+    "id": "support.ch11.helper_inner_norms",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_inner_norms",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.InnerProductOfModuli",
+    "purpose": "Inner Product Of Moduli. Formal statement: theorem helper_inner_norms (h : MemLp f 2 μ) (k : MemLp g 2 μ) : ⟪h.norm.toLp _, k.norm.toLp _⟫_ℝ = ∫ x, ‖f x‖ * ‖g x‖ ∂μ"
   }
 ]

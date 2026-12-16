@@ -1,8 +1,8 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 11 through PDF 333.
-Verified through Theorem 11.32 and its corollary with the exceptions below. The C² assertion
-of 10.43(b′) is pending. Twenty-two disputed originals
+Updated 2026-12-16. Reviewed Chapter 11 through PDF 351, including the bibliography, symbols and index after Exercise 18.
+Verified through Remark 11.37 with the exceptions below. The C² assertion
+of 10.43(b′) is pending. Twenty-three disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -16,15 +16,15 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 333 (PDF 1–333) |
+| Fully image-audited pages | 351 (PDF 1–351) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,651 |
-| Inventoried disputed source statements | 22 |
-| Total inventoried unverified source entries | 33 (22 disputed, 11 pending) |
-| Direct aliases checked | 3,578 |
-| Verified supporting declarations counted separately | 927 |
-| Chapter 11 verified source / supporting declarations | 119 / 55 |
-| Chapter 11 disputed originals | 2 |
+| Verified source declarations | 2,676 |
+| Inventoried disputed source statements | 23 |
+| Total inventoried unverified source entries | 58 (23 disputed, 35 pending) |
+| Direct aliases checked | 3,618 |
+| Verified supporting declarations counted separately | 942 |
+| Chapter 11 verified source / supporting declarations | 144 / 70 |
+| Chapter 11 disputed originals | 3 |
 | Chapter 10 verified source / supporting declarations | 515 / 293 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
@@ -38,14 +38,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 171 |
-| Reviewed candidate dispositions | 5,481 |
+| Remaining unreviewed OCR paragraph candidates | 0 |
+| Reviewed candidate dispositions | 5,652 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,651 verified entries include definitions, examples, identities, claims,
+2,676 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -575,18 +575,20 @@ Strict and weak real tests recover Borel measurability into EReal by rational de
 
 Definitions 11.21–22 use restriction of measure for integration over a set. The nonnegative integral is the supremum over finite-valued nonnegative simple minorants. The signed expression has separate predicates for defined and integrable. Only under the latter condition is the real representative used to evaluate it. Almost everywhere convergence in 11.32 gives a measurable representative via limsup. On incomplete spaces the proof asserts measurability-dependent integrability of the actual limit when measurable.
 
+For 11.33 the interior steps use right-closed cells and are zero outside (a,b]. The single endpoint a has measure zero. Chapter 6 supplies the sums and arbitrarily fine partitions. The limiting envelopes agree exactly at continuity points off the partition vertices in the interior. The complex integral is identified by its two real components. The L² norm agrees with the norm of the almost everywhere equivalence class. Exercise 18 has an additional verified zero-function counterexample at this checkpoint. See SCHWARZ-ZERO.
+
 ## Validation
 
 Both build cascades passed through Exercise 32 on PDF 308. All 17 checker regression tests passed.
-The shared compiler audit checked 3,578 declarations and 7,156 constants
+The shared compiler audit checked 3,618 declarations and 7,236 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
 by commit 514ac64. That document and the checker have been preserved.
-The earlier disputed statements and unreviewed pages still prevent
+The disputed statements and pending proofs still prevent
 whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is the comparison with the Riemann integral, Theorem 11.33.
+The next source position is Theorem 11.38.
 The PDF and OCR remain outside Git.

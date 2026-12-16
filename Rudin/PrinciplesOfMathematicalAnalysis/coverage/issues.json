@@ -150,5 +150,12 @@
     "reason": "PDF 315, printed 306, lines 35–41. Lebesgue outer content of the entire real line is infinite and equals its distance to the empty set. Passing to distance-zero classes does not change this.",
     "resolution_required": "Use an extended metric on the full quotient, or an ordinary metric on each component of finite mutual distance.",
     "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_10_infinite"
+  },
+  {
+    "id": "SCHWARZ-ZERO",
+    "status": "open",
+    "reason": "PDF 343, printed 334, lines 38–43. A zero first function and a nonzero second function have equality but no such scalar.",
+    "resolution_required": "Allow a zero first function as a separate alternative, or assume its norm is nonzero.",
+    "counterexample_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_18_zero"
   }
 ]

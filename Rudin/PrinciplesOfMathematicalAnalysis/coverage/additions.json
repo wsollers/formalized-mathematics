@@ -67016,11 +67016,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "A pointwise limit of continuous functions can fail to be Riemann integrable.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P332L013.theorem_11_33_b",
+      "support.ch11.helper_closed_sequence"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_limit",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ContinuousLimitFailure",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Pointwise.lean",
+    "formal_statement": "theorem theorem_11_33_limit : ∃ (g : ℕ → ℝ → ℝ) (u : ℝ → ℝ), (∀ n, Continuous (g n)) ∧ (∀ x, Tendsto (fun n => g n x) atTop (𝓝 (u x))) ∧ ¬ RiemannIntegrable u 0 1"
   },
   {
     "id": "P331L046.theorem_11_33_notation",
@@ -67038,11 +67042,12 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Use the ordinary integral sign for the Lebesgue integral over a closed real interval.",
-    "status": "inventoried",
+    "status": "verified",
     "dependencies": [],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_notation",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.LebesgueIntervalNotation",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/DarbouxSteps.lean",
+    "formal_statement": "def theorem_11_33_notation (f : ℝ → ℝ) (a b : ℝ) := ∫ x in Icc a b, f x"
   },
   {
     "id": "P332L008.theorem_11_33_a",
@@ -67059,11 +67064,17 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Every Riemann integrable function is Lebesgue integrable with the same integral.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P331L046.theorem_11_33_notation",
+      "P332L016.theorem_11_33_partitions",
+      "P332L042.theorem_11_33_limits",
+      "support.ch11.helper_riemann_ae"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_a",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RiemannAgreement",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Criterion.lean",
+    "formal_statement": "theorem theorem_11_33_a (h : RiemannIntegrable f a b) : IntegrableOn f (Icc a b) ∧ theorem_11_33_notation f a b = RiemannIntegral f a b"
   },
   {
     "id": "P332L013.theorem_11_33_b",
@@ -67080,11 +67091,16 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "A bounded function on a closed interval is Riemann integrable exactly when continuous almost everywhere.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P332L016.theorem_11_33_partitions",
+      "P332L042.theorem_11_33_limits",
+      "support.ch11.helper_riemann_ae"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_b",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RiemannCriterion",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Criterion.lean",
+    "formal_statement": "theorem theorem_11_33_b (ab : a ≤ b) (B : BoundedOnInterval f a b) : RiemannIntegrable f a b ↔ ∀ᵐ x ∂volume.restrict (Icc a b), ContinuousAt f x"
   },
   {
     "id": "P332L016.theorem_11_33_partitions",
@@ -67101,11 +67117,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Refining partitions with vanishing mesh approximate both Darboux integrals.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P129L014.definition_6_1",
+      "P132L031.theorem_6_4",
+      "P131L003.definition_6_2_exists",
+      "support.ch06.helper_fine",
+      "support.ch11.helper_good"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_partitions",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ApproachingPartitions",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/DarbouxSteps.lean",
+    "formal_statement": "theorem theorem_11_33_partitions (ab : a ≤ b) (B : BoundedOnInterval f a b) : ∃ S, helper_good a b f S"
   },
   {
     "id": "P332L030.theorem_11_33_steps",
@@ -67122,11 +67145,21 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Lower and upper step integrals are Darboux sums, squeezing the function monotonically under refinement.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch11.helper_bracket",
+      "support.ch11.helper_step",
+      "support.ch11.helper_step_sum",
+      "support.ch11.helper_region",
+      "support.ch11.helper_lo",
+      "support.ch11.helper_hi",
+      "support.ch11.helper_region_bounds",
+      "support.ch11.helper_region_self"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_steps",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DarbouxSteps",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Envelopes.lean",
+    "formal_statement": "theorem theorem_11_33_steps (ab : a ≤ b) (B : BoundedOnInterval f a b) (p : P ⊆ Q) : (Measurable (L f a b P) ∧ Integrable (L f a b P) ∧ (∫ x, L f a b P x) = LowerSum f id P a b) ∧ (Measurable (U f a b P) ∧ Integrable (U f a b P) ∧ (∫ x, U f a b P x) = UpperSum f id P a b) ∧ L f a b P ≤ L f a b Q ∧ U f a b Q ≤ U f a b P ∧ L f a b P ≤ (Ioc a b).indicator f ∧ (Ioc a b).indicator f ≤ U f a b P"
   },
   {
     "id": "P332L042.theorem_11_33_limits",
@@ -67144,11 +67177,18 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Bounded measurable limiting envelopes bracket the integrand and integrate to lower and upper integrals.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P332L030.theorem_11_33_steps",
+      "support.ch11.helper_good",
+      "support.ch11.helper_lo",
+      "support.ch11.helper_hi",
+      "support.ch11.helper_envelope_limit"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_limits",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DarbouxLimits",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Envelopes.lean",
+    "formal_statement": "theorem theorem_11_33_limits (ab : a ≤ b) (B : BoundedOnInterval f a b) (G : helper_good a b f S) : ∃ l u : ℝ → ℝ, (Measurable l ∧ Integrable l ∧ (∫ x, l x) = LowerIntegral f id a b) ∧ (Measurable u ∧ Integrable u ∧ (∫ x, u x) = UpperIntegral f id a b) ∧ l ≤ (Ioc a b).indicator f ∧ (Ioc a b).indicator f ≤ u ∧ (∀ x, Tendsto (fun n => L f a b (S n) x) atTop (𝓝 (l x))) ∧ (∀ x, Tendsto (fun n => U f a b (S n) x) atTop (𝓝 (u x)))"
   },
   {
     "id": "P333L018.theorem_11_33_equality",
@@ -67165,11 +67205,22 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Envelope equality almost everywhere characterizes equality of integrals. Away from partition points equality is equivalent to continuity.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "support.ch11.helper_bracket",
+      "support.ch11.helper_step",
+      "support.ch11.helper_region",
+      "support.ch11.helper_good",
+      "support.ch11.helper_lo",
+      "support.ch11.helper_hi",
+      "support.ch11.helper_region_self",
+      "support.ch11.helper_region_nhds",
+      "support.ch11.helper_region_mesh"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_equality",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DarbouxEquality",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Criterion.lean",
+    "formal_statement": "theorem theorem_11_33_equality (B : BoundedOnInterval f a b) (G : helper_good a b f S) (j : x ∈ Ioo a b) (p : ∀ n, x ∉ S n) {l u : ℝ} (t : Tendsto (fun n => L f a b (S n) x) atTop (𝓝 l)) (v : Tendsto (fun n => U f a b (S n) x) atTop (𝓝 u)) : l = u ↔ ContinuousAt f x"
   },
   {
     "id": "P333L040.theorem_11_33_derivative",
@@ -67186,11 +67237,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "The indefinite integral of an integrable function has that function as derivative almost everywhere.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P331L046.theorem_11_33_notation"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_derivative",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.PrimitiveDerivative",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Fundamental.lean",
+    "formal_statement": "theorem theorem_11_33_derivative (ab : a ≤ b) (i : IntegrableOn f (Icc a b)) : ∀ᵐ x ∂volume.restrict (Icc a b), HasDerivAt (theorem_11_33_notation f a) (f x) x"
   },
   {
     "id": "P333L049.theorem_11_33_primitive",
@@ -67207,11 +67261,14 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "An everywhere differentiable function with integrable derivative is recovered up to a constant by integration.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P331L046.theorem_11_33_notation"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_33_primitive",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegrableDerivative",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Fundamental.lean",
+    "formal_statement": "theorem theorem_11_33_primitive {F : ℝ → ℝ} (c : ContinuousOn F (Icc a b)) (h : ∀ x ∈ Ioo a b, HasDerivAt F (f x) x) (i : IntegrableOn f (Icc a b)) (j : x ∈ Icc a b) : F x - F a = theorem_11_33_notation f a x"
   },
   {
     "id": "P323L023.definition_11_21_bridge",
@@ -67355,5 +67412,1098 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimultaneousApproximation",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Indefinite.lean",
     "formal_statement": "theorem theorem_11_24_approx (μ : Measure X) (f : X → ℝ≥0∞) (A B : Set X) (a : (∫⁻ x in A, f x ∂μ) ≠ ∞) (b : (∫⁻ x in B, f x ∂μ) ≠ ∞) {ε : ℝ≥0∞} (p : 0 < ε) : ∃ s : SimpleFunc X ℝ≥0, (∀ x, ↑(s x) ≤ f x) ∧ (∫⁻ x in A, f x ∂μ) ≤ (∫⁻ x in A, ↑(s x) ∂μ) + ε ∧ (∫⁻ x in B, f x ∂μ) ≤ (∫⁻ x in B, ↑(s x) ∂μ) + ε"
+  },
+  {
+    "id": "P334L005.complex_measurable",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 334,
+      "printed_page": "325",
+      "line_start": 5,
+      "line_end": 8
+    },
+    "original_identifier": "complex measurable",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex measurability is measurability of both coordinates.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.complex_measurable",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ComplexMeasurable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/ComplexIntegral.lean",
+    "formal_statement": "theorem complex_measurable : Measurable f ↔ (Measurable fun x => (f x).re) ∧ Measurable fun x => (f x).im"
+  },
+  {
+    "id": "P334L009.complex_measurable_operations",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 334,
+      "printed_page": "325",
+      "line_start": 9,
+      "line_end": 14
+    },
+    "original_identifier": "complex measurable operations",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sums, products and moduli of measurable complex functions are measurable.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.complex_measurable_operations",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ComplexMeasurableOperations",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/ComplexIntegral.lean",
+    "formal_statement": "theorem complex_measurable_operations (h : Measurable f) (k : Measurable g) : Measurable (f + g) ∧ Measurable (f * g) ∧ (Measurable fun x => ‖f x‖)"
+  },
+  {
+    "id": "P334L015.complex_integral",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 334,
+      "printed_page": "325",
+      "line_start": 15,
+      "line_end": 25
+    },
+    "original_identifier": "complex integral",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrate the components separately. Integrability of the norm is equivalent to integrability of the components.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.complex_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ComplexLebesgueIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/ComplexIntegral.lean",
+    "formal_statement": "theorem complex_integral (m : Measurable f) : (Integrable (fun x => ‖f x‖) μ ↔ Integrable f μ) ∧ (Integrable f μ ↔ Integrable (fun x => (f x).re) μ ∧ Integrable (fun x => (f x).im) μ) ∧ (Integrable f μ → (∫ x, f x ∂μ) = ↑(∫ x, (f x).re ∂μ) + ↑(∫ x, (f x).im ∂μ) * Complex.I)"
+  },
+  {
+    "id": "P334L027.complex_extensions",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 334,
+      "printed_page": "325",
+      "line_start": 27,
+      "line_end": 30
+    },
+    "original_identifier": "complex extensions",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend boundedness, scalar multiplication, null sets, restriction, countable additivity, domination, additivity and dominated convergence to complex integrals.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.complex_extensions",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ComplexIntegralLaws",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/ComplexIntegral.lean",
+    "formal_statement": "theorem complex_extensions (i : Integrable f μ) (j : Integrable g μ) (c : ℂ) : Integrable (fun x => c * f x) μ ∧ (∫ x, c * f x ∂μ) = c * (∫ x, f x ∂μ) ∧ Integrable (f+g) μ ∧ (∫ x, f x + g x ∂μ) = (∫ x, f x ∂μ) + (∫ x, g x ∂μ) ∧ (∀ S, IntegrableOn f S μ) ∧ (∀ S, μ S = 0 → (∫ x in S, f x ∂μ) = 0) ∧ ∀ S : ℕ → Set X, (∀ n, MeasurableSet (S n)) → Pairwise (fun i j => Disjoint (S i) (S j)) → HasSum (fun n => ∫ x in S n, f x ∂μ) (∫ x in ⋃ n, S n, f x ∂μ)"
+  },
+  {
+    "id": "P334L032.complex_modulus",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 334,
+      "printed_page": "325",
+      "line_start": 32,
+      "line_end": 41
+    },
+    "original_identifier": "complex modulus",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Rotate the integral to a nonnegative real and bound its modulus by the integral of the modulus.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.complex_modulus",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralModulus",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/ComplexIntegral.lean",
+    "formal_statement": "theorem complex_modulus (i : Integrable f μ) : (∃ c : ℂ, ‖c‖ = 1 ∧ (∫ x, c * f x ∂μ) = (↑‖∫ x, f x ∂μ‖ : ℂ) ∧ (∫ x, (c * f x).re ∂μ) = ‖∫ x, f x ∂μ‖) ∧ ‖∫ x, f x ∂μ‖ ≤ ∫ x, ‖f x‖ ∂μ"
+  },
+  {
+    "id": "P335L003.definition_11_34",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 335,
+      "printed_page": "326",
+      "line_start": 3,
+      "line_end": 14
+    },
+    "original_identifier": "definition 11 34",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Measurable complex functions with finite integral of squared modulus and the square root norm.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_34",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SquareIntegrable",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
+    "formal_statement": "def definition_11_34 (μ : Measure X) (f : X → ℂ)"
+  },
+  {
+    "id": "P335L016.theorem_11_35",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 335,
+      "printed_page": "326",
+      "line_start": 16,
+      "line_end": 25
+    },
+    "original_identifier": "theorem 11 35",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Products are integrable and the integral of the absolute product is bounded by the product of the two quadratic norms.",
+    "status": "verified",
+    "dependencies": [
+      "P335L003.definition_11_34",
+      "P335L003.definition_11_34_norm",
+      "P335L003.definition_11_34_bridge",
+      "P335L003.definition_11_34_norm_bridge",
+      "support.ch11.helper_inner_norms"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_35",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralSchwarz",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
+    "formal_statement": "theorem theorem_11_35 (h : Q μ f) (k : Q μ g) : Integrable (f * g) μ ∧ (∫ x, ‖f x * g x‖ ∂μ) ≤ N μ f * N μ g"
+  },
+  {
+    "id": "P335L027.theorem_11_36",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 335,
+      "printed_page": "326",
+      "line_start": 27,
+      "line_end": 34
+    },
+    "original_identifier": "theorem 11 36",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Sum closure and triangle inequality for the quadratic norm.",
+    "status": "verified",
+    "dependencies": [
+      "P335L003.definition_11_34",
+      "P335L003.definition_11_34_norm",
+      "P335L003.definition_11_34_bridge",
+      "P335L003.definition_11_34_norm_bridge"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_36",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.QuadraticTriangle",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
+    "formal_statement": "theorem theorem_11_36 (h : Q μ f) (k : Q μ g) : Q μ (f + g) ∧ N μ (f + g) ≤ N μ f + N μ g"
+  },
+  {
+    "id": "P335L036.remark_11_37",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 335,
+      "printed_page": "326",
+      "line_start": 36,
+      "line_end": 42
+    },
+    "original_identifier": "remark 11 37",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Norm distance yields a metric after identification almost everywhere.",
+    "status": "verified",
+    "dependencies": [
+      "P335L003.definition_11_34_norm",
+      "P335L003.definition_11_34_norm_bridge"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.remark_11_37",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.QuadraticMetric",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
+    "formal_statement": "theorem remark_11_37 (a : MemLp f 2 μ) (b : MemLp g 2 μ) : N μ (f - g) = dist (a.toLp f) (b.toLp g) ∧ (N μ (f - g) = 0 ↔ f =ᵐ[μ] g)"
+  },
+  {
+    "id": "P335L046.theorem_11_38",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 335,
+      "printed_page": "326",
+      "line_start": 46,
+      "line_end": 6,
+      "pdf_page_end": 336
+    },
+    "original_identifier": "theorem 11 38",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuous functions are dense in square mean on a compact real interval.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_38",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DenseContinuous",
+    "lean_file": null
+  },
+  {
+    "id": "P336L008.theorem_11_38_closed",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 336,
+      "printed_page": "327",
+      "line_start": 8,
+      "line_end": 26
+    },
+    "original_identifier": "theorem 11 38 closed",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Indicators of closed sets admit continuous approximation using distance.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_38_closed",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ApproximateClosed",
+    "lean_file": null
+  },
+  {
+    "id": "P336L028.theorem_11_38_simple",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 336,
+      "printed_page": "327",
+      "line_start": 28,
+      "line_end": 35
+    },
+    "original_identifier": "theorem 11 38 simple",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Approximation extends to measurable indicators and simple functions, and dominated simple approximants converge in square mean.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_38_simple",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ApproximateMeasurable",
+    "lean_file": null
+  },
+  {
+    "id": "P336L037.definition_11_39",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 336,
+      "printed_page": "327",
+      "line_start": 37,
+      "line_end": 51
+    },
+    "original_identifier": "definition 11 39",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Orthonormal sequences of complex functions have delta inner products, are square integrable and define Fourier coefficients.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_39",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IntegralOrthonormal",
+    "lean_file": null
+  },
+  {
+    "id": "P337L003.definition_11_39_bessel",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 337,
+      "printed_page": "328",
+      "line_start": 3,
+      "line_end": 6
+    },
+    "original_identifier": "definition 11 39 bessel",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Trigonometric coefficients extend to integrable functions. Least squares and Bessel extend to square integrable functions.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_39_bessel",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.LeastSquaresBessel",
+    "lean_file": null
+  },
+  {
+    "id": "P337L009.theorem_11_40",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 337,
+      "printed_page": "328",
+      "line_start": 9,
+      "line_end": 16
+    },
+    "original_identifier": "theorem 11 40",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Symmetric Fourier partial sums converge in square mean on the standard interval and Parseval holds with normalization by two pi.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_40",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.TrigonometricParseval",
+    "lean_file": null
+  },
+  {
+    "id": "P337L018.theorem_11_40_dense",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 337,
+      "printed_page": "328",
+      "line_start": 18,
+      "line_end": 36
+    },
+    "original_identifier": "theorem 11 40 dense",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Approximate by continuous periodic functions and trigonometric polynomials.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_40_dense",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.PeriodicApproximation",
+    "lean_file": null
+  },
+  {
+    "id": "P337L038.theorem_11_40_unique",
+    "kind": "corollary",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 337,
+      "printed_page": "328",
+      "line_start": 38,
+      "line_end": 43
+    },
+    "original_identifier": "theorem 11 40 unique",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Zero coefficients give norm zero, hence identical coefficients imply equality almost everywhere.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_40_unique",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FourierUnique",
+    "lean_file": null
+  },
+  {
+    "id": "P338L003.definition_11_41",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 338,
+      "printed_page": "329",
+      "line_start": 3,
+      "line_end": 7
+    },
+    "original_identifier": "definition 11 41",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Convergence and Cauchy conditions use the norm of differences.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_41",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.QuadraticConvergence",
+    "lean_file": null
+  },
+  {
+    "id": "P338L009.theorem_11_42",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 338,
+      "printed_page": "329",
+      "line_start": 9,
+      "line_end": 12
+    },
+    "original_identifier": "theorem 11 42",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every square mean Cauchy sequence converges in square mean.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.QuadraticComplete",
+    "lean_file": null
+  },
+  {
+    "id": "P338L014.theorem_11_42_series",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 338,
+      "printed_page": "329",
+      "line_start": 14,
+      "line_end": 40
+    },
+    "original_identifier": "theorem 11 42 series",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A subsequence has geometrically small successive distances, summable products with a test function and absolutely summable increments almost everywhere.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_series",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SummableIncrements",
+    "lean_file": null
+  },
+  {
+    "id": "P338L042.theorem_11_42_limit",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 338,
+      "printed_page": "329",
+      "line_start": 42,
+      "line_end": 32,
+      "pdf_page_end": 339
+    },
+    "original_identifier": "theorem 11 42 limit",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Telescoping identifies the almost everywhere subsequence limit with a square mean limit.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_42_limit",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SubsequenceLimit",
+    "lean_file": null
+  },
+  {
+    "id": "P339L034.theorem_11_43",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 339,
+      "printed_page": "330",
+      "line_start": 34,
+      "line_end": 13,
+      "pdf_page_end": 340
+    },
+    "original_identifier": "theorem 11 43",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Square summable coefficients determine a convergent orthonormal expansion with exactly those Fourier coefficients.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_43",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RieszFischer",
+    "lean_file": null
+  },
+  {
+    "id": "P340L015.definition_11_44",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 340,
+      "printed_page": "331",
+      "line_start": 15,
+      "line_end": 25
+    },
+    "original_identifier": "definition 11 44",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Orthogonality to every member implies norm zero. The trigonometric system is complete.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_44",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CompleteOrthonormal",
+    "lean_file": null
+  },
+  {
+    "id": "P340L027.theorem_11_45",
+    "kind": "theorem",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 340,
+      "printed_page": "331",
+      "line_start": 27,
+      "line_end": 4,
+      "pdf_page_end": 341
+    },
+    "original_identifier": "theorem 11 45",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complete orthonormal systems preserve squared norm as the sum of coefficient squares.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_45",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.GeneralParseval",
+    "lean_file": null
+  },
+  {
+    "id": "P341L006.theorem_11_45_coordinates",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 341,
+      "printed_page": "332",
+      "line_start": 6,
+      "line_end": 16
+    },
+    "original_identifier": "theorem 11 45 coordinates",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every complete orthonormal sequence identifies the space modulo almost everywhere equality isometrically with square summable sequences.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_45_coordinates",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.HilbertCoordinates",
+    "lean_file": null
+  },
+  {
+    "id": "P341L020.exercise_11_1",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 341,
+      "printed_page": "332",
+      "line_start": 20,
+      "line_end": 22
+    },
+    "original_identifier": "exercise 11 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A nonnegative measurable function with zero integral vanishes almost everywhere.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.NonnegativeZeroIntegral",
+    "lean_file": null
+  },
+  {
+    "id": "P341L024.exercise_11_2",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 341,
+      "printed_page": "332",
+      "line_start": 24,
+      "line_end": 25
+    },
+    "original_identifier": "exercise 11 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Zero integral on each measurable subset implies vanishing almost everywhere.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ZeroOnSubsets",
+    "lean_file": null
+  },
+  {
+    "id": "P341L027.exercise_11_3",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 341,
+      "printed_page": "332",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "original_identifier": "exercise 11 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The set of convergence of a measurable sequence is measurable.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableConvergenceSet",
+    "lean_file": null
+  },
+  {
+    "id": "P341L030.exercise_11_4",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 341,
+      "printed_page": "332",
+      "line_start": 30,
+      "line_end": 30
+    },
+    "original_identifier": "exercise 11 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A bounded measurable multiplier preserves integrability.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BoundedMultiplier",
+    "lean_file": null
+  },
+  {
+    "id": "P341L031.exercise_11_5",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 341,
+      "printed_page": "332",
+      "line_start": 31,
+      "line_end": 43
+    },
+    "original_identifier": "exercise 11 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The alternating reflected half-interval indicators have pointwise lower limit zero and integrals one half.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AlternatingHalves",
+    "lean_file": null
+  },
+  {
+    "id": "P342L003.exercise_11_6",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 3,
+      "line_end": 11
+    },
+    "original_identifier": "exercise 11 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Height reciprocal n on the interval of radius n converges uniformly to zero with integral two. Contrast the finite measure case.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SpreadingMass",
+    "lean_file": null
+  },
+  {
+    "id": "P342L013.exercise_11_7",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 13,
+      "line_end": 14
+    },
+    "original_identifier": "exercise 11 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Give a necessary and sufficient condition for Riemann–Stieltjes integrability.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.StieltjesCriterion",
+    "lean_file": null
+  },
+  {
+    "id": "P342L016.exercise_11_8",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 16,
+      "line_end": 17
+    },
+    "original_identifier": "exercise 11 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The Riemann primitive differentiates to the integrand almost everywhere.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.RiemannPrimitive",
+    "lean_file": null
+  },
+  {
+    "id": "P342L019.exercise_11_9",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 19,
+      "line_end": 19
+    },
+    "original_identifier": "exercise 11 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The Lebesgue primitive is continuous.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ContinuousPrimitive",
+    "lean_file": null
+  },
+  {
+    "id": "P342L021.exercise_11_10",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 21,
+      "line_end": 31
+    },
+    "original_identifier": "exercise 11 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Square integrability implies integrability on finite measures. The reciprocal of one plus absolute value on the line shows the limitation.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteMeasureInclusion",
+    "lean_file": null
+  },
+  {
+    "id": "P342L032.exercise_11_11",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 32,
+      "line_end": 36
+    },
+    "original_identifier": "exercise 11 11",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Absolute integral distance gives a complete metric modulo almost everywhere equality.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_11",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeanComplete",
+    "lean_file": null
+  },
+  {
+    "id": "P342L038.exercise_11_12",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 38,
+      "line_end": 45
+    },
+    "original_identifier": "exercise 11 12",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integral in the second variable of the bounded separately continuous function on the unit square is continuous.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_12",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SeparateContinuity",
+    "lean_file": null
+  },
+  {
+    "id": "P342L047.exercise_11_13",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 342,
+      "printed_page": "333",
+      "line_start": 47,
+      "line_end": 15,
+      "pdf_page_end": 343
+    },
+    "original_identifier": "exercise 11 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The positive integral frequency sines on the standard interval form a closed bounded noncompact subset in square mean.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SeparatedSines",
+    "lean_file": null
+  },
+  {
+    "id": "P343L016.exercise_11_14",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 16,
+      "line_end": 18
+    },
+    "original_identifier": "exercise 11 14",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Measurability of complex functions is equivalent to measurable inverse images of opens.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_14",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ComplexOpenPreimages",
+    "lean_file": null
+  },
+  {
+    "id": "P343L019.exercise_11_15",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 19,
+      "line_end": 27
+    },
+    "original_identifier": "exercise 11 15",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The length plus extra unit at the excluded left end is additive but nonregular with no countably additive extension.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_15",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.EndpointCharge",
+    "lean_file": null
+  },
+  {
+    "id": "P343L028.exercise_11_16",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 28,
+      "line_end": 34
+    },
+    "original_identifier": "exercise 11 16",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For strictly increasing positive integer frequencies the sine sequence converges only on a null set. Compare first and second moments on subsets.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_16",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SineConvergenceNull",
+    "lean_file": null
+  },
+  {
+    "id": "P343L036.exercise_11_17",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 36,
+      "line_end": 37
+    },
+    "original_identifier": "exercise 11 17",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Only finitely many integer frequencies have sine bounded below by a fixed positive number on a fixed positive measure subset.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_17",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FewPositiveSines",
+    "lean_file": null
+  },
+  {
+    "id": "P343L038.exercise_11_18",
+    "kind": "exercise",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 38,
+      "line_end": 43
+    },
+    "original_identifier": "exercise 11 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Equality in integral Schwarz means proportionality almost everywhere when the first function has nonzero norm. Record the zero case separately.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_18",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SchwarzEquality",
+    "lean_file": null
+  },
+  {
+    "id": "P343L038.exercise_11_18_asPrinted",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 38,
+      "line_end": 43
+    },
+    "original_identifier": "exercise 11 18 asPrinted",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Equality forces g to be a scalar multiple of f without a nonzero assumption.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_18_asPrinted",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SchwarzEqualityAsPrinted",
+    "lean_file": null,
+    "statement_validity": "false-as-stated",
+    "issue_id": "SCHWARZ-ZERO"
+  },
+  {
+    "id": "P334L027.complex_extensions_bound",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 334,
+      "printed_page": "325",
+      "line_start": 27,
+      "line_end": 30
+    },
+    "original_identifier": "complex extensions",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend boundedness, scalar multiplication, null sets, restriction, countable additivity, domination, additivity and dominated convergence to complex integrals.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.complex_extensions_bound",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ComplexBoundedIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/ComplexIntegral.lean",
+    "formal_statement": "theorem complex_extensions_bound [IsFiniteMeasure μ] (m : Measurable f) {M : ℝ} (h : ∀ᵐ x ∂μ, ‖f x‖ ≤ M) : Integrable f μ"
+  },
+  {
+    "id": "P334L027.complex_extensions_dominated",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 334,
+      "printed_page": "325",
+      "line_start": 27,
+      "line_end": 30
+    },
+    "original_identifier": "complex extensions",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Extend boundedness, scalar multiplication, null sets, restriction, countable additivity, domination, additivity and dominated convergence to complex integrals.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.complex_extensions_dominated",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ComplexDominatedConvergence",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/ComplexIntegral.lean",
+    "formal_statement": "theorem complex_extensions_dominated {v : ℕ → X → ℂ} {b : X → ℝ} (i : Integrable b μ) (m : ∀ n, Measurable (v n)) (h : ∀ n, ∀ᵐ x ∂μ, ‖v n x‖ ≤ b x) (l : ∀ᵐ x ∂μ, Tendsto (fun n => v n x) atTop (𝓝 (f x))) : (∀ n, Integrable (v n) μ) ∧ Tendsto (fun n => ∫ x, v n x ∂μ) atTop (𝓝 (∫ x, f x ∂μ))"
+  },
+  {
+    "id": "P335L003.definition_11_34_norm",
+    "kind": "definition",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 335,
+      "printed_page": "326",
+      "line_start": 3,
+      "line_end": 14
+    },
+    "original_identifier": "definition 11 34",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Measurable complex functions with finite integral of squared modulus and the square root norm.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_34_norm",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SquareMeanNorm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
+    "formal_statement": "def definition_11_34_norm (μ : Measure X) (f : X → ℂ)"
+  },
+  {
+    "id": "P335L003.definition_11_34_bridge",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 335,
+      "printed_page": "326",
+      "line_start": 3,
+      "line_end": 14
+    },
+    "original_identifier": "definition 11 34",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Measurable complex functions with finite integral of squared modulus and the square root norm.",
+    "status": "verified",
+    "dependencies": [
+      "P335L003.definition_11_34"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_34_bridge",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SquareIntegrableBridge",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
+    "formal_statement": "theorem definition_11_34_bridge : Q μ f ↔ Measurable f ∧ MemLp f 2 μ"
+  },
+  {
+    "id": "P335L003.definition_11_34_norm_bridge",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 335,
+      "printed_page": "326",
+      "line_start": 3,
+      "line_end": 14
+    },
+    "original_identifier": "definition 11 34",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Measurable complex functions with finite integral of squared modulus and the square root norm.",
+    "status": "verified",
+    "dependencies": [
+      "P335L003.definition_11_34_norm",
+      "support.ch11.helper_inner_norms"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_34_norm_bridge",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SquareNormBridge",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
+    "formal_statement": "theorem definition_11_34_norm_bridge (h : MemLp f 2 μ) : N μ f = ‖h.toLp f‖"
+  },
+  {
+    "id": "P343L038.exercise_11_18_zero",
+    "kind": "claim",
+    "chapter": 11,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 343,
+      "printed_page": "334",
+      "line_start": 38,
+      "line_end": 43
+    },
+    "original_identifier": "exercise 11 18",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Equality in integral Schwarz means proportionality almost everywhere when the first function has nonzero norm. Record the zero case separately.",
+    "status": "verified",
+    "dependencies": [
+      "P335L003.definition_11_34"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.exercise_11_18_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ZeroFirstSchwarzCounterexample",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Square.lean",
+    "formal_statement": "theorem exercise_11_18_zero : ∃ f g : ℝ → ℂ, let μ := Measure.dirac (0:ℝ) Q μ f ∧ Q μ g ∧ ‖∫ x, f x * conj (g x) ∂μ‖^2 = (∫ x, ‖f x‖^2 ∂μ) * (∫ x, ‖g x‖^2 ∂μ) ∧ ¬ ∃ c : ℂ, ∀ᵐ x ∂μ, g x = c * f x"
   }
 ]
