@@ -47,7 +47,16 @@ proof policy and compiler-reported axioms. Logs and per-constant assumptions
 are in `.lake/rudin-coverage/`. Entries become `verified` only after this check
 passes for the current Lean files. An incremental pass is not a complete-book
 acceptance result. Use `--require-complete` with `--source` and `--build` for
-strict acceptance; this currently must fail because review and proofs remain.
+strict acceptance. This fails because 19 original assertions are refuted and five depend on conventions.
+
+To require a complete inventory, verified supporting declarations and a verified proof or an evidence-backed review decision for every item, run one of the following commands.
+
+```powershell
+./scripts/check_rudin.ps1 -RequireResolved -Source <external-source-cache.json>
+python scripts/check_rudin_coverage.py --source <external-source-cache.json> --build --require-resolved
+```
+
+Neither check counts a counterexample as verification of the source claim. Rudin checks the normalized SHA-256 of the navigation README tracked in 514ac64.
 
 The Chapter 2 cascade discovers all its Lean modules, including the exercise
 files through `ExercisesBaire`, and builds the chapter aggregate before the
@@ -246,4 +255,4 @@ Chapter 10 also imports `Regularity` for the curl difference rule and the equiva
 
 The build includes Chapter 2 `GapContainment`, Chapter 3 `MaximumBound` and Chapter 10 `PlanarObstruction`. [Review decisions](RESOLUTIONS.md) distinguish proof of a source item from evidence about a disputed claim. The original-statement completion check still requires every source item to be verified.
 
-Chapter 10 `StripEstimate` proves the finite inequalities used in the [regularity argument](RegularityArgument.md). Its four supporting declarations do not assert existence of the smooth data.
+Chapter 10 `StripEstimate` proves the finite inequalities used in the [regularity argument](RegularityArgument.md). The averaging, profile, gluing, reduction, weight, bridge, change of density, cutoff, wave and iteration modules supply the analytic construction. `StripConclusion` proves the global counterexample and negates the printed implication.

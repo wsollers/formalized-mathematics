@@ -66,7 +66,7 @@ All 351 PDF pages have image reviews, including the bibliography (344–345),
 symbols (346–347) and index (348–351). All 5,652 OCR candidates have
 dispositions. The numbered-heading check accounts for 414 numbered headings
 and 287 exercise numbers across eleven chapters. Subparts and unnumbered
-claims are tracked separately from this count. The full-source inventory now includes the [review decisions](RESOLUTIONS.md) for all 24 flags. Each decision links to verified evidence in `coverage/issues.json`. A checked correction does not verify the disputed original.
+claims are tracked separately from this count. The full-source inventory now includes the [review decisions](RESOLUTIONS.md) for all 24 original flags and the later [regularity refutation](RegularityArgument.md). Each decision links to verified evidence in `coverage/issues.json`. A checked correction does not verify the disputed original.
 
 ## Reviewed source issues
 

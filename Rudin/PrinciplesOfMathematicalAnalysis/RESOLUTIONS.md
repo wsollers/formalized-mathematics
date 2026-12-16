@@ -1,4 +1,6 @@
-# Review of the 24 flagged statements
+# Source review decisions
+
+The original 24 flags are listed below. The separate regularity question in Theorem 10.43(b′) is also settled. See [the Lean proof](Chapter10/StripConclusion.lean) and [the proof guide](RegularityArgument.md). Together these leave 19 refuted claims and five convention issues.
 
 Page numbers refer to the printed third edition. Each link points to a Lean file containing the named declaration. The register in `coverage/issues.json` links each source ID to the evidence IDs. Only the transcription correction verifies an additional original. The other outcomes record counterexamples or specify a convention.
 

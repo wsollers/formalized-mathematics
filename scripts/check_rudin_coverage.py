@@ -1,6 +1,7 @@
 """Check Rudin's incremental coverage; strict acceptance rejects pending review."""
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -12,6 +13,8 @@ from inventory_rudin import DEST, SOURCE_ID, SOURCE_SHA, PREFIX, CHAPTERS, print
 
 MANIFEST = DEST / "manifest.json"
 STATES = {"located", "inventoried", "implemented", "verified"}
+# Tracked project navigation in 514ac64, normalized for Windows checkouts.
+README_SHA256 = "32ccc32e50148a1c6641e4d16e3b4dbb3592246b3d1b985aa1f11535aefc35a1"
 
 
 def resolution_errors(m):
@@ -213,6 +216,26 @@ def completion_errors(m):
     return errors
 
 
+def resolved_errors(m):
+    """Require evidence for each exception without asserting literal proof."""
+    errors = inventory_errors(m)
+    if not m.get("full_source_inventory_complete"):
+        errors.append("Full source inventory is incomplete")
+    issues = {i["id"]: i for i in m["source_issues"]}
+    for row in m["items"]:
+        if row["status"] == "verified":
+            continue
+        issue = issues.get(row.get("issue_id"), {})
+        if (row["status"] != "inventoried"
+                or row.get("statement_validity") not in {"false-as-stated", "ambiguous"}
+                or issue.get("status") != "resolved"
+                or row["id"] not in issue.get("resolutions", {})):
+            errors.append(f"{row['id']}: unresolved source item")
+    if any(row["status"] != "verified" for row in m["supporting_declarations"]):
+        errors.append("Unverified helpers remain")
+    return errors
+
+
 def policy_errors(root):
     errors = []
     for path in [root / "Rudin.lean", *sorted((root / "Rudin").rglob("*.lean"))]:
@@ -221,8 +244,9 @@ def policy_errors(root):
             errors.append(f"{path}: forbidden tactic")
         if re.search(r"^\s*(?:public\s+)?import\s+Mathlib\s*$", code, re.M):
             errors.append(f"{path}: use specific Mathlib imports")
-    if (root / "README.md").read_bytes():
-        errors.append("Root README must stay empty")
+    readme = (root / "README.md").read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(readme).hexdigest() != README_SHA256:
+        errors.append("Root README differs from the reviewed project README")
     if (root / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.32.1":
         errors.append("Unexpected toolchain")
     manifest = json.loads((root / "lake-manifest.json").read_text())
@@ -235,6 +259,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true")
     parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument("--require-resolved", action="store_true",
+                        help="require reviewed evidence for every dispute and proofs for all other items")
     parser.add_argument("--source", type=Path)
     args = parser.parse_args()
     m = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -246,12 +272,18 @@ def main():
         errors += completion_errors(m)
         if not args.build or not args.source:
             errors.append("Complete acceptance requires --build and --source")
+    if args.require_resolved:
+        errors += resolved_errors(m)
+        if not args.build or not args.source:
+            errors.append("Resolution audit requires --build and --source")
     print("Recorded statuses:", dict(Counter(i["status"] for i in m["items"])))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
     checked = shared.verify(rows, module="Rudin", directory="rudin-coverage") if args.build else None
     print("Declarations verified in this invocation:", checked if checked is not None else "not checked")
+    if args.require_resolved:
+        print("Resolution audit passed. Disputed originals are excluded from verified counts.")
     print("Full book complete: NO" if completion_errors(m) else "Full book complete: YES" if args.build else "Full book complete: not checked")
     return 0
 

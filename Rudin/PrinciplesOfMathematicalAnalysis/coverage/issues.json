@@ -408,5 +408,22 @@
         ]
       }
     }
+  },
+  {
+    "id": "VECTOR-POTENTIAL-REGULARITY",
+    "status": "resolved",
+    "reason": "PDF 290, printed 281, lines 41–45. Part (b′) asserts a C² vector potential. The proof on the next page appeals to exactness, which gives C¹.",
+    "resolution_required": "Check both the literal assertion and the weaker regularity separately.",
+    "resolutions": {
+      "P290L041.theorem_10_43_b_converse": {
+        "outcome": "refuted",
+        "rationale": "The identity equivalence of real three-space meets both inverse hypotheses. A C² potential for the lifted planar datum would violate the verified three-slope bound. A C¹ potential exists by exactness.",
+        "evidence": [
+          "support.ch10.helper_refute_10_43_b_converse",
+          "support.ch10.helper_vector_counterexample",
+          "P290L045.theorem_10_43_b_c1"
+        ]
+      }
+    }
   }
 ]

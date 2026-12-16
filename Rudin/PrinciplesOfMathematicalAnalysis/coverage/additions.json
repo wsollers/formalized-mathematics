@@ -59114,7 +59114,7 @@
     "original_identifier": "theorem 10 43 b converse",
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
-    "summary": "Printed C2 vector potential for a C1 divergence-free field on an open set C2-equivalent to a convex domain. Regularity beyond C1 remains pending.",
+    "summary": "The claimed C² potential for every C¹ divergence-free field fails already on all of real three-space. Exactness still gives a C¹ potential.",
     "status": "inventoried",
     "dependencies": [
       "P290L024.definition_10_42_curl",
@@ -59125,7 +59125,9 @@
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_b_converse",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceFreePotential",
     "lean_file": null,
-    "formal_statement": "theorem theorem_10_43_b_converse (o : IsOpen E) (v : IsOpen V) (w : Convex ℝ V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn ℝ 2 T V) (b : ContDiffOn ℝ 2 S E) (r : RightInvOn S T E) (l : LeftInvOn S T V) (c : ContDiffOn ℝ 1 F E) (z : EqOn (divg F) 0 E) : ∃ G, ContDiffOn ℝ 2 G E ∧ EqOn F (curl G) E"
+    "formal_statement": "theorem theorem_10_43_b_converse (o : IsOpen E) (v : IsOpen V) (w : Convex ℝ V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn ℝ 2 T V) (b : ContDiffOn ℝ 2 S E) (r : RightInvOn S T E) (l : LeftInvOn S T V) (c : ContDiffOn ℝ 1 F E) (z : EqOn (divg F) 0 E) : ∃ G, ContDiffOn ℝ 2 G E ∧ EqOn F (curl G) E",
+    "statement_validity": "false-as-stated",
+    "issue_id": "VECTOR-POTENTIAL-REGULARITY"
   },
   {
     "id": "P290L045.theorem_10_43_b_c1",

@@ -1,8 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 11 through PDF 351, including the bibliography, symbols and index after Exercise 18.
-Verified through Chapter 11, Exercise 18 with the exceptions below. The C² assertion
-of 10.43(b′) is pending. The [review of all 24 flags](RESOLUTIONS.md) found one transcription error, 18 refuted statements and five convention issues. Full-book completion is pending.
+Source review runs through Chapter 11, Exercise 18. The [counterexample to 10.43(b′)](RegularityArgument.md) refutes the printed C² conclusion. The [24 earlier flags](RESOLUTIONS.md) yielded one transcription correction, 18 refutations and five convention issues. Every remaining source entry has a Lean proof or definition.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -18,14 +17,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Fully image-audited pages | 351 (PDF 1–351) |
 | Partially audited page | None at this checkpoint |
 | Verified source declarations | 2,732 |
-| Inventoried disputed source statements | 23 |
-| Total inventoried unverified source entries | 24 (23 disputed, 1 pending) |
-| Direct aliases checked | 3,686 |
-| Verified supporting declarations counted separately | 954 |
+| Inventoried disputed source statements | 24 |
+| Total inventoried unverified source entries | 24 (19 refuted, 5 ambiguous, 0 pending) |
+| Direct aliases checked | 3,724 |
+| Verified supporting declarations counted separately | 992 |
 | Chapter 11 verified source / supporting declarations | 199 / 74 |
 | Chapter 11 disputed originals | 4 |
-| Chapter 10 verified source / supporting declarations | 515 / 300 |
-| Chapter 10 disputed originals | 1 |
+| Chapter 10 verified source / supporting declarations | 515 / 338 |
+| Chapter 10 disputed originals | 2 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
 | Chapter 8 verified source / supporting declarations | 202 / 98 |
@@ -521,11 +520,11 @@ Pullback respects addition and concatenation. In commuting it with differentiati
 
 For 10.27 an augmented vertex determinant supplies the permutation sign. Variable coefficients also change evaluation points. The proof explicitly substitutes the induced permutation of barycentric weights, which maps the simplex bijectively to itself with absolute determinant one. Signed lists retain repetitions in chains. Boundaries restrict to the ordered standard faces with alternating signs. Smooth simplexes use C² representatives near the domain.
 
-The two triangles meet on a null set. Opposite diagonal edges cancel in the chain integral. Parametrizing the sphere gives two constant paths and a meridian traversed in opposite directions. The general independence assertion on PDF 280 is still pending. Its proof is omitted by Rudin and will need the Stokes result and passage to continuous forms.
+The two triangles meet on a null set. Opposite diagonal edges cancel in the chain integral. Parametrizing the sphere gives two constant paths and a meridian traversed in opposite directions. The general independence assertion on PDF 280 uses Stokes and approximation by smooth forms, as described below.
 
 Fubini and the fundamental theorem evaluate each coordinate slice. A cofactor expansion handles arbitrary index tuples, including repeated indices. Pullback reduces the smooth simplex to the standard one and list summation gives the chain identity. The proof also covers the zero-dimensional faces of an interval.
 
-Stokes and change of variables prove equality on smooth tests. Chapter 7's real Stone–Weierstrass theorem gives dense smooth restrictions on the compact image, and continuity of both boundary integrals extends equality to arbitrary continuous coefficients. This resolves the earlier pending item on PDF 280.
+Stokes and change of variables prove equality on smooth tests. Chapter 7's real Stone–Weierstrass theorem gives dense smooth restrictions on the compact image, and continuity of both boundary integrals extends equality to arbitrary continuous coefficients. This proves the independence assertion on PDF 280.
 
 Exactness uses a C¹ primitive and equality of forms by integrals. A C¹ exact form is closed even without assuming its primitive is C². Smooth tests give the double-boundary identity, density extends it to continuous tests, and integrals over arbitrarily small affine simplices detect the differential. The symmetry criterion, potential characterization and closed C¹ loop identity follow for one-forms.
 
@@ -535,7 +534,7 @@ A smooth selection over the projection supplies a base point on each fiber. Conv
 
 For 10.39, the proof uses radial averaging and contraction so it never assumes that the C¹ primitives supplied by 10.38 have continuous second derivatives. The coordinate filtration, vanishing partials and auxiliary coefficients of (118)–(123) are recorded separately. The final induction in the book is replaced by the radial identity. For 10.40 a smooth right inverse suffices. For 10.41 sorting coordinates triangulates a cube, and affine scaling and a signed substitution formula give the chain for each cell. A degenerate cell has zero volume.
 
-The scan on PDF 290, line 45, requires a C² vector potential in 10.43(b′). Exactness directly supplies a C¹ potential, proved as a separate consequence. The stronger regularity is pending. For 10.43(a′), the specified gradient determines all first derivatives, so the scalar potential gains the required derivative. Surface area uses Euclidean length, and tagged box convergence justifies weighted tangent-plane approximation. The torus change of variables uses interior injectivity with a null boundary.
+The scan on PDF 290, line 45, requires a C² vector potential in 10.43(b′). Exactness directly supplies a C¹ potential, proved as a separate consequence. The C² conclusion is refuted by a field on all of ℝ³. For 10.43(a′), the specified gradient determines all first derivatives, so the scalar potential gains the required derivative. Surface area uses Euclidean length, and tagged box convergence justifies weighted tangent-plane approximation. The torus change of variables uses interior injectivity with a null boundary.
 
 Vector Stokes uses signed surface chains with the boundary convention of 10.30. Divergence uses the positive decomposition of 10.31. Exercise 1 works for compact sets via bounded measurable slices. Exercise 2 indexes the first bump by zero and derives local unboundedness from Fubini and the unequal iterated integrals.
 
@@ -579,20 +578,10 @@ Exercise 7 uses the total Stieltjes weight of cells with large oscillation for a
 
 ## Regularity investigation
 
-The [proposed counterexample](RegularityArgument.md) uses the necessary planar divergence condition. Lean verifies the reduction and the finite lower bound `PlanarStripObstruction`. The analytic construction connecting these results is pending. This argument has no effect on the source proof count.
+The [counterexample](RegularityArgument.md) uses the planar divergence condition. The nested strip construction forces a lower bound on second derivatives. Geometrically damped examples on disjoint windows give a single C¹ datum with no C² divergence representation. Its lift refutes the precise assertion on PDF 290, with both maps in the equivalence chosen to be the identity. The separate C¹ vector potential theorem remains verified.
 
 ## Validation
 
-Both build cascades passed through Exercise 18 on PDF 343, including the book and author. All 23 checker regression tests passed.
-The shared compiler audit checked 3,686 declarations and 7,372 constants
-including aliases. Its only axiom dependencies were propext, Classical.choice
-and Quot.sound. The source comparison and manifest checks reported no
-errors. The Rudin checker still rejects the nonempty root README introduced
-by commit 514ac64. That document and the empty-file requirement have been preserved.
-The disputed statements and pending proofs still prevent
-whole-book acceptance.
+PowerShell and Git Bash cascades passed through the book and author (4,027 jobs each). All 26 Rudin checker tests passed. The shared compiler audit checked 3,724 declarations and 7,448 constants including their direct aliases. Its only axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`. The Rudin README rule now checks the tracked navigation file at 514ac64 with normalized line endings. No shared document changed.
 
-## Next source position and remaining work
-
-Source traversal ends at Exercise 11.18 on printed page 334 and the back matter on PDF 344–351. The remaining proof gap is the C² conclusion in 10.43(b′). The C¹ result does not settle it. The verified `VectorPotentialGaugeCriterion` reduces the missing step to finding a C² scalar u for which G + ∇u is C², given the constructed C¹ potential G. All 22 mathematical review issues now have linked evidence in `coverage/issues.json`. This settles the review, leaving 23 disputed originals inventoried. The OCR and traversal tasks have matching page and heading evidence and are resolved.
-The PDF and OCR remain outside Git.
+The resolution audit requires all ordinary entries and helpers to be verified, with separate verified evidence for each disputed item. It covers 23 mathematical review issues plus the two inventory and OCR tasks. The strict literal-proof check still fails on the 24 disputed originals. No source entry is awaiting mathematical investigation. The PDF and OCR remain outside Git.

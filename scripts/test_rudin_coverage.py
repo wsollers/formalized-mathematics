@@ -75,7 +75,33 @@ class RudinCoverageTests(unittest.TestCase):
     def test_inventory_is_distinct_from_literal_proofs(self):
         self.assertTrue(self.m["full_source_inventory_complete"])
         self.assertEqual(checker.inventory_errors(self.m), [])
+        self.assertEqual(checker.resolved_errors(self.m), [])
         self.assertIn("Unverified source items or helpers remain", checker.completion_errors(self.m))
+
+    def test_resolution_audit_rejects_ordinary_proof_gap(self):
+        next(i for i in self.m["items"] if not i.get("issue_id"))["status"] = "inventoried"
+        self.assertTrue(any("unresolved source item" in e for e in checker.resolved_errors(self.m)))
+
+    def test_resolution_audit_rejects_missing_counterexample_proof(self):
+        proof = next(i for i in self.m["supporting_declarations"]
+                     if i["id"] == "support.ch10.helper_refute_10_43_b_converse")
+        proof["status"] = "implemented"
+        self.reject("invalid resolution evidence")
+        self.assertIn("Unverified helpers remain", checker.resolved_errors(self.m))
+
+    def test_readme_matches_tracked_navigation_with_either_line_ending(self):
+        root = checker.shared.ROOT
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            for name in ("lean-toolchain", "lake-manifest.json"):
+                (path / name).write_bytes((root / name).read_bytes())
+            (path / "Rudin.lean").write_bytes(b"")
+            data = (root / "README.md").read_bytes().replace(b"\r\n", b"\n")
+            for sep in (b"\n", b"\r\n"):
+                (path / "README.md").write_bytes(data.replace(b"\n", sep))
+                self.assertEqual(checker.policy_errors(path), [])
+            (path / "README.md").write_bytes(data + b"extra")
+            self.assertTrue(any("README" in e for e in checker.policy_errors(path)))
 
     def test_shared_issue_requires_both_decisions(self):
         issue = next(i for i in self.m["source_issues"] if len(i.get("resolutions", {})) == 2)

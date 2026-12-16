@@ -169051,7 +169051,7 @@
       "original_identifier": "theorem 10 43 b converse",
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
-      "summary": "Printed C2 vector potential for a C1 divergence-free field on an open set C2-equivalent to a convex domain. Regularity beyond C1 remains pending.",
+      "summary": "The claimed C\u00b2 potential for every C\u00b9 divergence-free field fails already on all of real three-space. Exactness still gives a C\u00b9 potential.",
       "status": "inventoried",
       "dependencies": [
         "P290L024.definition_10_42_curl",
@@ -169062,7 +169062,9 @@
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_43_b_converse",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceFreePotential",
       "lean_file": null,
-      "formal_statement": "theorem theorem_10_43_b_converse (o : IsOpen E) (v : IsOpen V) (w : Convex \u211d V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn \u211d 2 T V) (b : ContDiffOn \u211d 2 S E) (r : RightInvOn S T E) (l : LeftInvOn S T V) (c : ContDiffOn \u211d 1 F E) (z : EqOn (divg F) 0 E) : \u2203 G, ContDiffOn \u211d 2 G E \u2227 EqOn F (curl G) E"
+      "formal_statement": "theorem theorem_10_43_b_converse (o : IsOpen E) (v : IsOpen V) (w : Convex \u211d V) (t : MapsTo T V E) (s : MapsTo S E V) (a : ContDiffOn \u211d 2 T V) (b : ContDiffOn \u211d 2 S E) (r : RightInvOn S T E) (l : LeftInvOn S T V) (c : ContDiffOn \u211d 1 F E) (z : EqOn (divg F) 0 E) : \u2203 G, ContDiffOn \u211d 2 G E \u2227 EqOn F (curl G) E",
+      "statement_validity": "false-as-stated",
+      "issue_id": "VECTOR-POTENTIAL-REGULARITY"
     },
     {
       "id": "P290L045.theorem_10_43_b_c1",
@@ -243750,6 +243752,494 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripEstimate.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PlanarStripObstruction",
       "purpose": "Planar Strip Obstruction. Formal statement: theorem helper_strip_obstruction (n : \u2115) (hn : 0 < n) (U : \u2115 \u2192 \u211d) (B : \u211d) (bound : \u2200 i \u2264 3*n^3, |U i| \u2264 B) (step : \u2200 i < n^3, \u2200 (j : \u2115) (t b : \u211d), (j = 0 \u2227 t = 1/(n:\u211d) \u2227 b = 1) \u2228 (j = 1 \u2227 t = -(1/(n:\u211d)) \u2227 b = 1) \u2228 (j = 2 \u2227 t = 0 \u2227 b = -2) \u2192 \u2203 V A C D F : \u211d, let e := (1+B)/(12*(n:\u211d)^3) |V| \u2264 2*B \u2227 F = A + C \u2227 |U (3*i+j+1) - U (3*i+j) - t*D| \u2264 e \u2227 |D - t*A| \u2264 e \u2227 |C - t*V| \u2264 e \u2227 |F - b| \u2264 e) : 2*(n:\u211d) \u2264 1 + 7*B"
+    },
+    {
+      "id": "support.ch10.helper_strip_parts",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_parts",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripAveraging.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CompactWeightIntegrationByParts",
+      "purpose": "Compact Weight Integration By Parts. Formal statement: theorem helper_strip_parts (v : P) (p : ContDiff \u211d 1 \u03c1) (c : HasCompactSupport \u03c1) (q : ContDiff \u211d 1 g) : (\u222b x, \u03c1 x * D v g x) = - \u222b x, D v \u03c1 x * g x"
+    },
+    {
+      "id": "support.ch10.helper_strip_transfer",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_parts"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_transfer",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripAveraging.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TransferTangentialDerivative",
+      "purpose": "Transfer Tangential Derivative. Formal statement: theorem helper_strip_transfer (p : ContDiff \u211d 2 \u03c1) (c : HasCompactSupport \u03c1) (q : ContDiff \u211d 1 g) (w : ContDiff \u211d 2 H) (z : \u2200 x, D t (D e H) x = 0) : (\u222b x, \u03c1 x * D e H x * D t g x) = \u222b x, (D t \u03c1 x * D e g x + g x * D e (D t \u03c1) x) * H x"
+    },
+    {
+      "id": "support.ch10.helper_strip_error",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_transfer"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_error",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripAveraging.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TangentialAverageError",
+      "purpose": "Tangential Average Error. Formal statement: theorem helper_strip_error (p : ContDiff \u211d 2 \u03c1) (c : HasCompactSupport \u03c1) (q : ContDiff \u211d 1 g) (w : ContDiff \u211d 2 H) (z : \u2200 x, D t (D e H) x = 0) {B \u03b4 : \u211d} (h\u03b4 : 0 \u2264 \u03b4) (small : \u2200 x, |H x| \u2264 \u03b4) (bound : \u2200 x \u2208 tsupport \u03c1, |g x| \u2264 B \u2227 |D e g x| \u2264 B) : |\u222b x, \u03c1 x * D e H x * D t g x| \u2264 (B*\u03b4) * \u222b x, |D t \u03c1 x| + |D e (D t \u03c1) x|"
+    },
+    {
+      "id": "support.ch10.helper_strip_normalize",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_normalize",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripAveraging.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NormalizeStripAverage",
+      "purpose": "Normalize Strip Average. Formal statement: theorem helper_strip_normalize {B \u03b4 L R Z \u03bc \u03b5 : \u211d} (hb : 0 \u2264 B) (h\u03b5 : 0 \u2264 \u03b5) (h\u03b4 : 0 \u2264 \u03b4) (hs : \u03b4 \u2264 1/2) (hz : |Z-1| \u2264 \u03b4) (hm : |\u03bc| \u2264 2*B) (hr : |R| \u2264 B*\u03b4*L) (hl : 2*(\u03b4*L+2*\u03b4) \u2264 \u03b5) : |(\u03bc+R)/Z - \u03bc| \u2264 \u03b5*B"
+    },
+    {
+      "id": "support.ch10.helper_strip_mass",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_parts"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_mass",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripAveraging.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StripDensityMassError",
+      "purpose": "Strip Density Mass Error. Formal statement: theorem helper_strip_mass (p : ContDiff \u211d 1 \u03c1) (c : HasCompactSupport \u03c1) (w : ContDiff \u211d 1 H) (e : P) {\u03b4 : \u211d} (small : \u2200 x, |H x| \u2264 \u03b4) : |\u222b x, \u03c1 x * D e H x| \u2264 \u03b4 * \u222b x, |D e \u03c1 x|"
+    },
+    {
+      "id": "support.ch10.helper_strip_uniform",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_error",
+        "support.ch10.helper_strip_normalize",
+        "support.ch10.helper_strip_mass"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_uniform",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripAveraging.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UniformStripReweighting",
+      "purpose": "Uniform Strip Reweighting. Formal statement: theorem helper_strip_uniform (p : ContDiff \u211d 2 \u03c1) (c : HasCompactSupport \u03c1) (mass : (\u222b x, \u03c1 x) = 1) (pos : \u2200 x, 0 \u2264 \u03c1 x) (t e : P) {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5) : \u2203 \u03b4 : \u211d, 0 < \u03b4 \u2227 \u2200 H : P \u2192 \u211d, ContDiff \u211d 2 H \u2192 (\u2200 x, D t (D e H) x = 0) \u2192 (\u2200 x, |H x| \u2264 \u03b4) \u2192 let \u03c3 := fun x => \u03c1 x * (1 + D e H x) (1:\u211d)/2 < (\u222b x, \u03c3 x) \u2227 \u2200 (B : \u211d), 0 \u2264 B \u2192 \u2200 (g : P \u2192 \u211d), ContDiff \u211d 1 g \u2192 (\u2200 x \u2208 tsupport \u03c1, |g x| \u2264 B \u2227 |D e g x| \u2264 B \u2227 |D t g x| \u2264 2*B) \u2192 |(\u222b x, \u03c3 x * D t g x) / (\u222b x, \u03c3 x) - (\u222b x, \u03c1 x * D t g x)| \u2264 \u03b5*B"
+    },
+    {
+      "id": "support.ch10.helper_strip_frequency",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_uniform"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_frequency",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripAveraging.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.HighFrequencyStripAveraging",
+      "purpose": "High Frequency Strip Averaging. Formal statement: theorem helper_strip_frequency (p : ContDiff \u211d 2 \u03c1) (c : HasCompactSupport \u03c1) (mass : (\u222b x, \u03c1 x) = 1) (pos : \u2200 x, 0 \u2264 \u03c1 x) (t e : P) (l : P \u2192L[\u211d] \u211d) (lt : l t = 0) (le : l e = 1) (W : \u211d \u2192 \u211d) (w : ContDiff \u211d 2 W) {C : \u211d} (hw : \u2200 s, |W s| \u2264 C) {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5) : \u2200\u1da0 r : \u211d in atTop, let \u03c3 := fun x => \u03c1 x * (1 + deriv W (r * l x)) (1:\u211d)/2 < (\u222b x, \u03c3 x) \u2227 \u2200 (B : \u211d), 0 \u2264 B \u2192 \u2200 (g : P \u2192 \u211d), ContDiff \u211d 1 g \u2192 (\u2200 x \u2208 tsupport \u03c1, |g x| \u2264 B \u2227 |D e g x| \u2264 B \u2227 |D t g x| \u2264 2*B) \u2192 |(\u222b x, \u03c3 x * D t g x) / (\u222b x, \u03c3 x) - (\u222b x, \u03c1 x * D t g x)| \u2264 \u03b5*B"
+    },
+    {
+      "id": "support.ch10.helper_periodic_primitive",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_periodic_primitive",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripProfile.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoundedPeriodicPrimitive",
+      "purpose": "Bounded Periodic Primitive. Formal statement: theorem helper_periodic_primitive {T : \u211d} (ht : 0 < T) {K : \u211d \u2192 \u211d} (hk : ContDiff \u211d 2 K) (hp : Periodic K T) (hm : (\u222b x in (0:\u211d)..T, K x) = T) : \u2203 W : \u211d \u2192 \u211d, ContDiff \u211d 2 W \u2227 (\u2200 x, deriv W x = K x - 1) \u2227 \u2203 C : \u211d, \u2200 x, |W x| \u2264 C \u2227 |deriv W x| \u2264 C"
+    },
+    {
+      "id": "support.ch10.helper_strip_profile",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_periodic_primitive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_profile",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripProfile.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SeparatedPeriodicProfiles",
+      "purpose": "Separated Periodic Profiles. Formal statement: theorem helper_strip_profile : \u2203 (K W H : \u211d \u2192 \u211d) (C : \u211d), ContDiff \u211d 2 K \u2227 ContDiff \u211d 2 W \u2227 ContDiff \u211d 2 H \u2227 (\u2200 x, 0 \u2264 K x) \u2227 (\u2200 x, deriv W x = K x - 1) \u2227 (\u2200 x, |W x| \u2264 C \u2227 |H x| \u2264 C \u2227 |deriv H x| \u2264 C) \u2227 \u2200 x \u2208 tsupport K, \u2200\u1da0 y in \ud835\udcdd x, deriv H y = 1"
+    },
+    {
+      "id": "support.ch10.helper_strip_windows",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_windows",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripGluing.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DisjointOpenWindows",
+      "purpose": "Disjoint Open Windows. Formal statement: theorem helper_strip_windows : \u2203 O : \u2115 \u2192 Set P, (\u2200 i, IsOpen (O i) \u2227 (O i).Nonempty \u2227 O i \u2286 Icc (-1) 1) \u2227 Pairwise (fun i j => Disjoint (O i) (O j))"
+    },
+    {
+      "id": "support.ch10.helper_strip_glue",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_glue",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripGluing.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GlueGeometricallyDampedData",
+      "purpose": "Glue Geometrically Damped Data. Formal statement: theorem helper_strip_glue {O : \u2115 \u2192 Set P} (d : Pairwise fun i j => Disjoint (O i) (O j)) (f : \u2115 \u2192 P \u2192 \u211d) (h : \u2200 i, ContDiff \u211d 1 (f i)) (s : \u2200 i, Function.support (f i) \u2286 O i) {C : \u211d} (b : \u2200 i x, |f i x| \u2264 C \u2227 \u2016fderiv \u211d (f i) x\u2016 \u2264 C) : \u2203 F : P \u2192 \u211d, ContDiff \u211d 1 F \u2227 \u2200 i, EqOn F (fun x => r i * f i x) (O i)"
+    },
+    {
+      "id": "support.ch10.helper_strip_constraint",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_constraint",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripReduction.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoundedFirstPartials",
+      "purpose": "Bounded First Partials. Formal statement: def helper_strip_constraint (O : Set P) (B : \u211d) (a : P \u2192 \u211d) : Prop"
+    },
+    {
+      "id": "support.ch10.helper_strip_excludes",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_constraint"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_excludes",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripReduction.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExcludesBoundedDivergence",
+      "purpose": "Excludes Bounded Divergence. Formal statement: def helper_strip_excludes (O : Set P) (B : \u211d) (f : P \u2192 \u211d) : Prop"
+    },
+    {
+      "id": "support.ch10.helper_strip_compact",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_constraint"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_compact",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripReduction.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FirstPartialsOnCompactSquare",
+      "purpose": "First Partials On Compact Square. Formal statement: theorem helper_strip_compact {a : P \u2192 \u211d} (h : ContDiff \u211d 1 a) : \u2203 B : \u211d, helper_strip_constraint (Icc (-1) 1) B a"
+    },
+    {
+      "id": "support.ch10.helper_strip_scale",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_constraint"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_scale",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripReduction.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ScaleFirstPartials",
+      "purpose": "Scale First Partials. Formal statement: theorem helper_strip_scale {O : Set P} {B : \u211d} {a : P \u2192 \u211d} (h : helper_strip_constraint O B a) {s : \u211d} (hs : 0 < s) : helper_strip_constraint O (s*B) (s \u2022 a) \u2227 \u2200 i, D i (s \u2022 a) = s \u2022 D i a"
+    },
+    {
+      "id": "support.ch10.helper_strip_global",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P271L009.theorem_10_20_mixed",
+        "P290L024.definition_10_42_curl",
+        "P290L028.definition_10_42_div",
+        "support.ch10.helper_planar_necessity",
+        "support.ch10.helper_strip_windows",
+        "support.ch10.helper_strip_glue",
+        "support.ch10.helper_strip_constraint",
+        "support.ch10.helper_strip_excludes",
+        "support.ch10.helper_strip_compact",
+        "support.ch10.helper_strip_scale"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_global",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripReduction.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LocalObstructionsRefuteVectorPotential",
+      "purpose": "Local Obstructions Refute Vector Potential. Formal statement: theorem helper_strip_global {C : \u211d} (localData : \u2200 O : Set P, IsOpen O \u2192 O.Nonempty \u2192 \u2200 B : \u211d, 0 \u2264 B \u2192 \u2203 f : P \u2192 \u211d, ContDiff \u211d 1 f \u2227 Function.support f \u2286 O \u2227 (\u2200 x, |f x| \u2264 C \u2227 \u2016fderiv \u211d f x\u2016 \u2264 C) \u2227 helper_strip_excludes O B f) : \u00ac (\u2200 F : (Fin 3 \u2192 \u211d) \u2192 Fin 3 \u2192 \u211d, ContDiff \u211d 1 F \u2192 definition_10_42_div F = 0 \u2192 \u2203 G, ContDiff \u211d 2 G \u2227 F = definition_10_42_curl G)"
+    },
+    {
+      "id": "support.ch10.helper_strip_mean",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_mean",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWeights.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WeightedMean",
+      "purpose": "Weighted Mean. Formal statement: def helper_strip_mean (\u03c1 f : P \u2192 \u211d) : \u211d := \u222b x, \u03c1 x * f x"
+    },
+    {
+      "id": "support.ch10.helper_strip_density",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_density",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWeights.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothProbabilityDensity",
+      "purpose": "Smooth Probability Density. Formal statement: def helper_strip_density (O : Set P) (\u03c1 : P \u2192 \u211d) : Prop"
+    },
+    {
+      "id": "support.ch10.helper_strip_transition",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_constraint",
+        "support.ch10.helper_strip_mean"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_transition",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWeights.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionalMeanControl",
+      "purpose": "Directional Mean Control. Formal statement: def helper_strip_transition (O : Set P) (t \u03b5 : \u211d) (\u03c1 \u03c3 : P \u2192 \u211d) : Prop"
+    },
+    {
+      "id": "support.ch10.helper_weight_congr",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_mean",
+        "support.ch10.helper_strip_density"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weight_congr",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWeights.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MeanOnDensitySupport",
+      "purpose": "Mean On Density Support. Formal statement: theorem helper_weight_congr (p : den O \u03c1) (h : EqOn f g O) : avg \u03c1 f = avg \u03c1 g"
+    },
+    {
+      "id": "support.ch10.helper_weight_const",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_mean",
+        "support.ch10.helper_strip_density"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weight_const",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWeights.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MeanOfConstant",
+      "purpose": "Mean Of Constant. Formal statement: theorem helper_weight_const (p : den O \u03c1) (b : \u211d) : avg \u03c1 (fun _ => b) = b"
+    },
+    {
+      "id": "support.ch10.helper_weight_bound",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_mean",
+        "support.ch10.helper_strip_density",
+        "support.ch10.helper_weight_const"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weight_bound",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWeights.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MeanBound",
+      "purpose": "Mean Bound. Formal statement: theorem helper_weight_bound (p : den O \u03c1) (b : \u2200 x \u2208 O, |g x| \u2264 B) : |avg \u03c1 g| \u2264 B"
+    },
+    {
+      "id": "support.ch10.helper_weight_add",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_mean",
+        "support.ch10.helper_strip_density"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weight_add",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWeights.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.MeanOfSum",
+      "purpose": "Mean Of Sum. Formal statement: theorem helper_weight_add (p : den O \u03c1) (u : Continuous f) (v : Continuous g) : avg \u03c1 (f + g) = avg \u03c1 f + avg \u03c1 g"
+    },
+    {
+      "id": "support.ch10.helper_weight_direction",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_mean",
+        "support.ch10.helper_strip_density"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_weight_direction",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWeights.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DirectionalMean",
+      "purpose": "Directional Mean. Formal statement: theorem helper_weight_direction (p : den O \u03c1) (h : ContDiff \u211d 1 g) (t : \u211d) : avg \u03c1 (fun x => fderiv \u211d g x (e 1 - t \u2022 e 0)) = avg \u03c1 (D 1 g) - t * avg \u03c1 (D 0 g)"
+    },
+    {
+      "id": "support.ch10.helper_strip_bridge",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_obstruction",
+        "support.ch10.helper_strip_excludes",
+        "support.ch10.helper_strip_mean",
+        "support.ch10.helper_strip_density",
+        "support.ch10.helper_strip_transition",
+        "support.ch10.helper_weight_congr",
+        "support.ch10.helper_weight_bound",
+        "support.ch10.helper_weight_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_bridge",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripBridge.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceTestFromChangingWeights",
+      "purpose": "Divergence Test From Changing Weights. Formal statement: theorem helper_strip_bridge {n : \u2115} (hn : 0 < n) (bound : 0 \u2264 B) (large : 1 + 7*B < 2*n) (w : \u2115 \u2192 P \u2192 \u211d) (weight : \u2200 i \u2264 3*n^3, den O (w i)) (tests : \u2200 i < n^3, \u2200 (j : \u2115) (s b : \u211d), (j = 0 \u2227 s = 1/(n:\u211d) \u2227 b = 1) \u2228 (j = 1 \u2227 s = -(1/(n:\u211d)) \u2227 b = 1) \u2228 (j = 2 \u2227 s = 0 \u2227 b = -2) \u2192 step O s (1/(12*(n:\u211d)^3)) (w (3*i+j)) (w (3*i+j+1)) \u2227 |(avg (w (3*i+j+1)) (D 0 f) - avg (w (3*i+j)) (D 0 f)) - b| \u2264 1/(12*(n:\u211d)^3)) : helper_strip_excludes O B f"
+    },
+    {
+      "id": "support.ch10.helper_strip_normalized",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_mean",
+        "support.ch10.helper_strip_density"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_normalized",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripChange.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NormalizeSmoothDensity",
+      "purpose": "Normalize Smooth Density. Formal statement: theorem helper_strip_normalized (p : ContDiff \u211d 2 \u03c1) (k : HasCompactSupport \u03c1) (s : tsupport \u03c1 \u2286 O) (b : \u2200 x, 0 \u2264 \u03c1 x) (m : 0 < \u222b x, \u03c1 x) : den O ((\u222b x, \u03c1 x)\u207b\u00b9 \u2022 \u03c1) \u2227 tsupport ((\u222b x, \u03c1 x)\u207b\u00b9 \u2022 \u03c1) \u2286 tsupport \u03c1 \u2227 \u2200 g, avg ((\u222b x, \u03c1 x)\u207b\u00b9 \u2022 \u03c1) g = avg \u03c1 g / (\u222b x, \u03c1 x)"
+    },
+    {
+      "id": "support.ch10.helper_strip_start",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_density",
+        "support.ch10.helper_strip_normalized"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_start",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripChange.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DensityInsideOpenSet",
+      "purpose": "Density Inside Open Set. Formal statement: theorem helper_strip_start (o : IsOpen O) (ne : O.Nonempty) : \u2203 \u03c1, den O \u03c1"
+    },
+    {
+      "id": "support.ch10.helper_strip_change",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_strip_frequency",
+        "support.ch10.helper_strip_mean",
+        "support.ch10.helper_strip_density",
+        "support.ch10.helper_strip_transition",
+        "support.ch10.helper_weight_direction",
+        "support.ch10.helper_strip_normalized"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_change",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripChange.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ChangeDensityAlongStrips",
+      "purpose": "Change Density Along Strips. Formal statement: theorem helper_strip_change (p : den O \u03c1) (ht : |t| \u2264 1) {K W : \u211d \u2192 \u211d} {C : \u211d} (k : ContDiff \u211d 2 K) (w : ContDiff \u211d 2 W) (kp : \u2200 x, 0 \u2264 K x) (dw : \u2200 x, deriv W x = K x - 1) (hw : \u2200 x, |W x| \u2264 C) (h\u03b5 : 0 < \u03b5) : \u2200\u1da0 r : \u211d in atTop, \u2203 \u03c3, den O \u03c3 \u2227 step O t \u03b5 \u03c1 \u03c3 \u2227 tsupport \u03c3 \u2286 tsupport \u03c1 \u2227 \u2200 x \u2208 tsupport \u03c3, r * dir t x \u2208 tsupport K"
+    },
+    {
+      "id": "support.ch10.helper_strip_cutoff",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_cutoff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripCutoff.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CutoffNearCompactSet",
+      "purpose": "Cutoff Near Compact Set. Formal statement: theorem helper_strip_cutoff {S : Set P} (k : IsCompact S) (o : IsOpen O) (h : S \u2286 O) : \u2203 \u03c7 : P \u2192 \u211d, ContDiff \u211d 2 \u03c7 \u2227 HasCompactSupport \u03c7 \u2227 tsupport \u03c7 \u2286 O \u2227 (\u2200 x, \u03c7 x \u2208 Icc (0:\u211d) 1) \u2227 \u2200 x \u2208 S, \u2200\u1da0 y in \ud835\udcdd x, \u03c7 y = 1"
+    },
+    {
+      "id": "support.ch10.helper_wave_derivative",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_wave_derivative",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWave.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.WaveProductRule",
+      "purpose": "Wave Product Rule. Formal statement: theorem helper_wave_derivative (H \u03c7 : P \u2192 \u211d) (h : ContDiff \u211d 1 H) (c : ContDiff \u211d 1 \u03c7) (x v : P) : fderiv \u211d (\u03c7*H) x v = \u03c7 x * fderiv \u211d H x v + H x * fderiv \u211d \u03c7 x v"
+    },
+    {
+      "id": "support.ch10.helper_wave_linear",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_wave_linear",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWave.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TwoCoordinateBound",
+      "purpose": "Two Coordinate Bound. Formal statement: theorem helper_wave_linear {a b : \u211d} (ha : |a| \u2264 2) (hb : |b| \u2264 2) (v : P) : |a*v 0 + b*v 1| \u2264 4*\u2016v\u2016"
+    },
+    {
+      "id": "support.ch10.helper_wave",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_wave_derivative"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_wave",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWave.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LocalizedStripWave",
+      "purpose": "Localized Strip Wave. Formal statement: theorem helper_wave {H : \u211d \u2192 \u211d} {\u03c7 : P \u2192 \u211d} {b C \u03b4 : \u211d} (h : ContDiff \u211d 2 H) (bH : \u2200 x, |H x| \u2264 C \u2227 |deriv H x| \u2264 C) (c : ContDiff \u211d 2 \u03c7) (k : HasCompactSupport \u03c7) (a : \u2200 x, \u03c7 x \u2208 Icc (0:\u211d) 1) (ht : |t| \u2264 1) (hb : |b| \u2264 2) (hd : 0 < \u03b4) : \u2200\u1da0 r : \u211d in atTop, \u2203 f : P \u2192 \u211d, ContDiff \u211d 1 f \u2227 tsupport f \u2286 tsupport \u03c7 \u2227 (\u2200 x, |f x| \u2264 \u03b4 \u2227 \u2016fderiv \u211d f x\u2016 \u2264 1+4*C) \u2227 \u2200 x, (\u2200\u1da0 y in \ud835\udcdd x, \u03c7 y = 1) \u2192 deriv H (r * dir t x) = 1 \u2192 \u2200 v, fderiv \u211d f x v = b*(v 0 + t*v 1)"
+    },
+    {
+      "id": "support.ch10.helper_wave_increment",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_wave",
+        "support.ch10.helper_strip_mass",
+        "support.ch10.helper_strip_mean",
+        "support.ch10.helper_strip_density",
+        "support.ch10.helper_strip_transition",
+        "support.ch10.helper_strip_change",
+        "support.ch10.helper_strip_cutoff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_wave_increment",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripWave.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OneNestedStripStep",
+      "purpose": "One Nested Strip Step. Formal statement: theorem helper_wave_increment {K W H : \u211d \u2192 \u211d} {C b \u03b7 : \u211d} (k : ContDiff \u211d 2 K) (w : ContDiff \u211d 2 W) (h : ContDiff \u211d 2 H) (kp : \u2200 x, 0 \u2264 K x) (dw : \u2200 x, deriv W x = K x - 1) (bd : \u2200 x, |W x| \u2264 C \u2227 |H x| \u2264 C \u2227 |deriv H x| \u2264 C) (sep : \u2200 x \u2208 tsupport K, \u2200\u1da0 y in \ud835\udcdd x, deriv H y = 1) {U : Set P} (o : IsOpen U) (sub : tsupport \u03c1 \u2286 U) (ht : |t| \u2264 1) (hb : |b| \u2264 2) (h\u03b5 : 0 < \u03b5) (h\u03b7 : 0 < \u03b7) (p : den O \u03c1) (v : \u2115 \u2192 P \u2192 \u211d) (N : \u2115) (hv : \u2200 i \u2264 N, den O (v i)) : \u2203 (\u03c3 g : P \u2192 \u211d), den O \u03c3 \u2227 step O t \u03b5 \u03c1 \u03c3 \u2227 tsupport \u03c3 \u2286 tsupport \u03c1 \u2227 ContDiff \u211d 1 g \u2227 tsupport g \u2286 U \u2227 (\u2200 x, |g x| \u2264 \u03b7 \u2227 \u2016fderiv \u211d g x\u2016 \u2264 1+4*C) \u2227 (\u2200 i \u2264 N, |avg (v i) (D 0 g)| \u2264 \u03b7) \u2227 \u2200 x \u2208 tsupport \u03c3, \u2200\u1da0 y in \ud835\udcdd x, \u2200 z, fderiv \u211d g y z = b * (z 0 + t*z 1)"
+    },
+    {
+      "id": "support.ch10.helper_strip_iterate",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch10.helper_wave_increment",
+        "support.ch10.helper_strip_mean",
+        "support.ch10.helper_strip_density",
+        "support.ch10.helper_strip_transition",
+        "support.ch10.helper_weight_congr",
+        "support.ch10.helper_weight_const",
+        "support.ch10.helper_weight_add",
+        "support.ch10.helper_strip_start",
+        "support.ch10.helper_wave_linear"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_iterate",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripIteration.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NestedStripConstruction",
+      "purpose": "Nested Strip Construction. Formal statement: theorem helper_strip_iterate {K W H : \u211d \u2192 \u211d} {C \u03b7 : \u211d} (k : ContDiff \u211d 2 K) (w : ContDiff \u211d 2 W) (h : ContDiff \u211d 2 H) (kp : \u2200 x, 0 \u2264 K x) (dw : \u2200 x, deriv W x = K x - 1) (bd : \u2200 x, |W x| \u2264 C \u2227 |H x| \u2264 C \u2227 |deriv H x| \u2264 C) (sep : \u2200 x \u2208 tsupport K, \u2200\u1da0 y in \ud835\udcdd x, deriv H y = 1) (o : IsOpen O) (ne : O.Nonempty) (h\u03b5 : 0 < \u03b5) (h\u03b7 : 0 < \u03b7) (T A X Y : \u2115 \u2192 \u211d) (x0 : X 0 = 0) (y0 : Y 0 = 0) (recX : \u2200 i, X (i+1) = X i + A i) (recY : \u2200 i, Y (i+1) = Y i + A i*T i) (small : \u2200 i, |T i| \u2264 1 \u2227 |A i| \u2264 2 \u2227 |X i| \u2264 2 \u2227 |Y i| \u2264 2) (N : \u2115) : \u2203 (f : P \u2192 \u211d) (v : \u2115 \u2192 P \u2192 \u211d), ContDiff \u211d 1 f \u2227 Function.support f \u2286 O \u2227 (\u2200 x, |f x| \u2264 N*\u03b7 \u2227 \u2016fderiv \u211d f x\u2016 \u2264 5+4*C) \u2227 (\u2200 i \u2264 N, den O (v i)) \u2227 (\u2200 i < N, step O (T i) \u03b5 (v i) (v (i+1))) \u2227 (\u2200 i \u2264 N, |avg (v i) (D 0 f) - X i| \u2264 N*\u03b7) \u2227 \u2200 x \u2208 tsupport (v N), \u2200\u1da0 y in \ud835\udcdd x, \u2200 z, fderiv \u211d f y z = X N*z 0 + Y N*z 1"
+    },
+    {
+      "id": "support.ch10.helper_strip_schedule",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_schedule",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripConclusion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ThreeSlopeSchedule",
+      "purpose": "Three Slope Schedule. Formal statement: theorem helper_strip_schedule {a : \u211d} (ha : 0 < a) (hl : a \u2264 1) : \u2203 T A X Y : \u2115 \u2192 \u211d, X 0 = 0 \u2227 Y 0 = 0 \u2227 (\u2200 i, X (i+1) = X i + A i) \u2227 (\u2200 i, Y (i+1) = Y i + A i*T i) \u2227 (\u2200 i, |T i| \u2264 1 \u2227 |A i| \u2264 2 \u2227 |X i| \u2264 2 \u2227 |Y i| \u2264 2) \u2227 \u2200 i j : \u2115, \u2200 s b : \u211d, (j = 0 \u2227 s = a \u2227 b = 1) \u2228 (j = 1 \u2227 s = -a \u2227 b = 1) \u2228 (j = 2 \u2227 s = 0 \u2227 b = -2) \u2192 T (3*i+j) = s \u2227 A (3*i+j) = b"
+    },
+    {
+      "id": "support.ch10.helper_strip_refutation",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L024.definition_10_42_curl",
+        "P290L028.definition_10_42_div",
+        "support.ch10.helper_strip_profile",
+        "support.ch10.helper_strip_global",
+        "support.ch10.helper_strip_bridge",
+        "support.ch10.helper_strip_iterate",
+        "support.ch10.helper_strip_schedule"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_strip_refutation",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripConclusion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NoUniversalTwiceDifferentiableVectorPotential",
+      "purpose": "No Universal Twice Differentiable Vector Potential. Formal statement: theorem helper_strip_refutation : \u00ac (\u2200 F : (Fin 3 \u2192 \u211d) \u2192 Fin 3 \u2192 \u211d, ContDiff \u211d 1 F \u2192 definition_10_42_div F = 0 \u2192 \u2203 G, ContDiff \u211d 2 G \u2227 F = definition_10_42_curl G)"
+    },
+    {
+      "id": "support.ch10.helper_vector_counterexample",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L024.definition_10_42_curl",
+        "P290L028.definition_10_42_div",
+        "support.ch10.helper_strip_refutation"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_vector_counterexample",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripConclusion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DivergenceFreeFieldWithoutC2Potential",
+      "purpose": "Divergence Free Field Without C2Potential. Formal statement: theorem helper_vector_counterexample : \u2203 F : (Fin 3 \u2192 \u211d) \u2192 Fin 3 \u2192 \u211d, ContDiff \u211d 1 F \u2227 definition_10_42_div F = 0 \u2227 \u00ac \u2203 G, ContDiff \u211d 2 G \u2227 F = definition_10_42_curl G"
+    },
+    {
+      "id": "support.ch10.helper_refute_10_43_b_converse",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P290L024.definition_10_42_curl",
+        "P290L028.definition_10_42_div",
+        "support.ch10.helper_vector_counterexample"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_refute_10_43_b_converse",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripConclusion.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrintedVectorPotentialConverseRefuted",
+      "purpose": "Printed Vector Potential Converse Refuted. Formal statement: theorem helper_refute_10_43_b_converse : \u00ac \u2200 (E V : Set R) (T S F : R \u2192 R), IsOpen E \u2192 IsOpen V \u2192 Convex \u211d V \u2192 MapsTo T V E \u2192 MapsTo S E V \u2192 ContDiffOn \u211d 2 T V \u2192 ContDiffOn \u211d 2 S E \u2192 RightInvOn S T E \u2192 LeftInvOn S T V \u2192 ContDiffOn \u211d 1 F E \u2192 EqOn (definition_10_42_div F) 0 E \u2192 \u2203 G, ContDiffOn \u211d 2 G E \u2227 EqOn F (definition_10_42_curl G) E"
     }
   ],
   "source_issues": [
@@ -244159,6 +244649,23 @@
           "evidence": [
             "P339L009.theorem_11_42_exception",
             "P339L009.theorem_11_42_representative"
+          ]
+        }
+      }
+    },
+    {
+      "id": "VECTOR-POTENTIAL-REGULARITY",
+      "status": "resolved",
+      "reason": "PDF 290, printed 281, lines 41\u201345. Part (b\u2032) asserts a C\u00b2 vector potential. The proof on the next page appeals to exactness, which gives C\u00b9.",
+      "resolution_required": "Check both the literal assertion and the weaker regularity separately.",
+      "resolutions": {
+        "P290L041.theorem_10_43_b_converse": {
+          "outcome": "refuted",
+          "rationale": "The identity equivalence of real three-space meets both inverse hypotheses. A C\u00b2 potential for the lifted planar datum would violate the verified three-slope bound. A C\u00b9 potential exists by exactness.",
+          "evidence": [
+            "support.ch10.helper_refute_10_43_b_converse",
+            "support.ch10.helper_vector_counterexample",
+            "P290L045.theorem_10_43_b_c1"
           ]
         }
       }
