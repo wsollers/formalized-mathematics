@@ -10677,5 +10677,51 @@
       "P298L051",
       "P298L053"
     ]
+  },
+  "299": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "e464c7f2b9318d3b3db59db7ad09ba3e48801bbe1182d8bc24d0a83cb866b178",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P299L011.exercise_10_9",
+      "P299L027.exercise_10_10",
+      "P299L034.exercise_10_10_gaussian",
+      "P299L037.exercise_10_11_map",
+      "P299L037.exercise_10_11_bij",
+      "P299L037.exercise_10_11_det",
+      "P299L043.exercise_10_11",
+      "P299L054.exercise_10_12",
+      "P299L011.exercise_10_9_det",
+      "P299L011.exercise_10_9_range",
+      "P299L011.exercise_10_9_injective",
+      "P299L043.exercise_10_11_change"
+    ],
+    "excluded_ids": [
+      "P299L001",
+      "P299L003",
+      "P299L005",
+      "P299L007",
+      "P299L009",
+      "P299L011",
+      "P299L013",
+      "P299L016",
+      "P299L018",
+      "P299L022",
+      "P299L024",
+      "P299L029",
+      "P299L031",
+      "P299L034",
+      "P299L036",
+      "P299L039",
+      "P299L041",
+      "P299L045",
+      "P299L047",
+      "P299L049",
+      "P299L052",
+      "P299L054",
+      "P299L058",
+      "P299L061"
+    ]
   }
 }

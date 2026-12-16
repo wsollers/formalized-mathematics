@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 10 through PDF 298.
-Verified through Chapter 10 Exercise 8 except for the C² regularity in 10.43(b′). Twenty disputed originals
+Updated 2026-12-16. Reviewed Chapter 10 through PDF 299.
+Verified through Chapter 10 Exercise 11 except for the C² regularity in 10.43(b′). Twenty disputed originals
 remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,14 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 298 (PDF 1–298) |
+| Fully image-audited pages | 299 (PDF 1–299) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,437 |
+| Verified source declarations | 2,448 |
 | Inventoried disputed source statements | 20 |
-| Total inventoried unverified source entries | 21 (20 disputed, 1 pending) |
-| Direct aliases checked | 3,178 |
-| Verified supporting declarations counted separately | 741 |
-| Chapter 10 verified source / supporting declarations | 420 / 162 |
+| Total inventoried unverified source entries | 22 (20 disputed, 2 pending) |
+| Direct aliases checked | 3,192 |
+| Verified supporting declarations counted separately | 744 |
+| Chapter 10 verified source / supporting declarations | 431 / 165 |
 | Chapter 10 disputed originals | 1 |
 | Chapter 9 verified source / supporting declarations | 297 / 35 |
 | Chapter 9 disputed originals | 2 |
@@ -35,14 +35,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 763 |
-| Reviewed candidate dispositions | 4,889 |
+| Remaining unreviewed OCR paragraph candidates | 739 |
+| Reviewed candidate dispositions | 4,913 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,437 verified entries include definitions, examples, identities, claims,
+2,448 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -542,10 +542,12 @@ Vector Stokes uses signed surface chains with the boundary convention of 10.30. 
 
 The normalized factorization uses a local inverse at each step and keeps the derivative equal to the identity. The two-dimensional swap obstruction requires no differentiability. Smooth cutoffs use a ratio of functions with prescribed open supports. The parallelogram is the affine image of the closed unit square with all four vertices checked.
 
+The polar and strip maps use real pairs with product Lebesgue measure. Polar angles range over the full closed interval [0, 2π]. Null frontiers justify ignoring duplicated seam values. Absolute integrability suffices for Exercise 10. The Gaussian calculation uses the radial substitution of Chapter 8, and the strip calculation derives the beta identity directly from the gamma integrals.
+
 ## Validation
 
 Both build cascades passed through Theorem 10.38 on PDF 287. All 17 checker regression tests passed.
-The shared compiler audit checked 3,178 declarations and 6,356 constants
+The shared compiler audit checked 3,192 declarations and 6,384 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -555,5 +557,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 10 Exercise 9, PDF 299 / printed 290.
+The next source position is Chapter 10 Exercise 12, PDF 299–300 / printed 290–291.
 The PDF and OCR remain outside Git.

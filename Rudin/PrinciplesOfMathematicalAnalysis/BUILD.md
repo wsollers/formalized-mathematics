@@ -205,3 +205,5 @@ VectorFields, Divergence and Curl handle vector identities. VolumeElement and Gr
 VectorIntegral and VectorStokes cover 10.48–51. CompactOrder and DyadicSum cover Exercises 1–2.
 
 Normalized, PolarFactors, SmoothCover and Parallelogram cover Chapter 10 Exercises 3–8.
+
+PolarChange, PolarGaussian and StripBeta cover Exercises 9–11.

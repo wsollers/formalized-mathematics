@@ -86,3 +86,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Normalized
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarFactors
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothCover
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Parallelogram
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarChange
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarGaussian
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StripBeta

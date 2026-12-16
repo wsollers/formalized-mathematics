@@ -2178,7 +2178,7 @@
       "printed_page": "290",
       "source_text_sha256": "e464c7f2b9318d3b3db59db7ad09ba3e48801bbe1182d8bc24d0a83cb866b178",
       "line_count": 61,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 300,
@@ -171360,459 +171360,296 @@
       "formal_statement": "theorem exercise_10_8_vertices : T ![0,0] = ![1,1] \u2227 T ![1,0] = ![3,2] \u2227 T ![1,1] = ![4,5] \u2227 T ![0,1] = ![2,4]"
     },
     {
-      "id": "P299L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L003",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L005",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L007",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L009",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L011",
-      "kind": "source-candidate",
+      "id": "P299L011.exercise_10_9",
+      "kind": "exercise",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
         "line_start": 11,
-        "line_end": 11
+        "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate a continuous function over a closed disc by using the full closed rectangle of radii and angles.",
+      "status": "verified",
+      "dependencies": [
+        "P299L011.exercise_10_9_range",
+        "support.ch10.helper_polar_change"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_9",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarDiscIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+      "formal_statement": "theorem exercise_10_9 {a : \u211d} {f : \u211d \u00d7 \u211d \u2192 \u211d} (c : ContinuousOn f {p | (r) p \u2208 Icc 0 a}) : (\u222b p in {p | (r) p \u2208 Icc 0 a}, f p) = \u222b t in Icc 0 a, \u222b \u03b8 in A, t * f (T (t,\u03b8))"
     },
     {
-      "id": "P299L013",
-      "kind": "source-candidate",
+      "id": "P299L011.exercise_10_9_det",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
-        "line_start": 13,
-        "line_end": 14
+        "line_start": 11,
+        "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate a continuous function over a closed disc by using the full closed rectangle of radii and angles.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_9_det",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarJacobian",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+      "formal_statement": "theorem exercise_10_9_det (p : \u211d \u00d7 \u211d) : T p = (p.1*cos p.2,p.1*sin p.2) \u2227 (fderiv \u211d T p).det = p.1"
     },
     {
-      "id": "P299L016",
-      "kind": "source-candidate",
+      "id": "P299L011.exercise_10_9_injective",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
-        "line_start": 16,
-        "line_end": 16
+        "line_start": 11,
+        "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate a continuous function over a closed disc by using the full closed rectangle of radii and angles.",
+      "status": "verified",
+      "dependencies": [
+        "P299L011.exercise_10_9_det",
+        "support.ch10.helper_angle_unique",
+        "support.ch10.helper_polar_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_9_injective",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarInteriorInjective",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+      "formal_statement": "theorem exercise_10_9_injective {S : Set \u211d} (u : S \u2286 Ici 0) : InjOn T (interior (S \u00d7\u02e2 A))"
     },
     {
-      "id": "P299L018",
-      "kind": "source-candidate",
+      "id": "P299L011.exercise_10_9_range",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
-        "line_start": 18,
-        "line_end": 20
+        "line_start": 11,
+        "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 9",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate a continuous function over a closed disc by using the full closed rectangle of radii and angles.",
+      "status": "verified",
+      "dependencies": [
+        "P299L011.exercise_10_9_det",
+        "support.ch10.helper_angle",
+        "support.ch10.helper_polar_radius"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_9_range",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarDiscImage",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+      "formal_statement": "theorem exercise_10_9_range {S : Set \u211d} (u : S \u2286 Ici 0) : T '' (S \u00d7\u02e2 A) = {p | (r) p \u2208 S}"
     },
     {
-      "id": "P299L022",
-      "kind": "source-candidate",
+      "id": "P299L027.exercise_10_10",
+      "kind": "exercise",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
-        "line_start": 22,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L024",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 24,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L029",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 29,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L031",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 31,
+        "line_start": 27,
         "line_end": 32
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 10",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Extend polar integration to the entire plane for absolutely integrable functions.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch10.helper_polar_change"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_10",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarPlaneIntegral",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+      "formal_statement": "theorem exercise_10_10 {f : \u211d \u00d7 \u211d \u2192 \u211d} (h : Integrable f) : (\u222b p, f p) = \u222b t in Ici (0:\u211d), \u222b \u03b8 in A, t * f (T (t,\u03b8))"
     },
     {
-      "id": "P299L034",
-      "kind": "source-candidate",
+      "id": "P299L034.exercise_10_10_gaussian",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
         "line_start": 34,
-        "line_end": 34
+        "line_end": 36
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 10 gaussian",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Derive the one dimensional Gaussian integral by squaring and passing to polar coordinates.",
+      "status": "verified",
+      "dependencies": [
+        "P203L029.gamma_square",
+        "P299L027.exercise_10_10",
+        "P299L011.exercise_10_9_det"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_10_gaussian",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.GaussianByPolarIntegration",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarGaussian.lean",
+      "formal_statement": "theorem exercise_10_10_gaussian : (\u222b t : \u211d, exp (-(t^2))) = \u221a\u03c0"
     },
     {
-      "id": "P299L036",
-      "kind": "source-candidate",
+      "id": "P299L037.exercise_10_11_bij",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
-        "line_start": 36,
-        "line_end": 37
+        "line_start": 37,
+        "line_end": 42
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 11 bij",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "These coordinates identify the open strip with the open positive quadrant.",
+      "status": "verified",
+      "dependencies": [
+        "P299L037.exercise_10_11_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_11_bij",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StripQuadrantBijection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripBeta.lean",
+      "formal_statement": "theorem exercise_10_11_bij : BijOn T (S) (Q)"
     },
     {
-      "id": "P299L039",
-      "kind": "source-candidate",
+      "id": "P299L037.exercise_10_11_det",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
-        "line_start": 39,
-        "line_end": 39
+        "line_start": 37,
+        "line_end": 42
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 11 det",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The strip substitution has determinant s.",
+      "status": "verified",
+      "dependencies": [
+        "P299L037.exercise_10_11_map"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_11_det",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StripJacobian",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripBeta.lean",
+      "formal_statement": "theorem exercise_10_11_det (p : \u211d \u00d7 \u211d) : HasFDerivAt T (fderiv \u211d T p) p \u2227 (fderiv \u211d T p).det = p.1"
     },
     {
-      "id": "P299L041",
-      "kind": "source-candidate",
+      "id": "P299L037.exercise_10_11_map",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
-        "line_start": 41,
-        "line_end": 43
+        "line_start": 37,
+        "line_end": 42
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 11 map",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Send s and t to s minus st and st.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_11_map",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StripCoordinates",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripBeta.lean",
+      "formal_statement": "def exercise_10_11_map (p : \u211d \u00d7 \u211d) := (p.1 - p.1*p.2,p.1*p.2)"
     },
     {
-      "id": "P299L045",
-      "kind": "source-candidate",
+      "id": "P299L043.exercise_10_11",
+      "kind": "exercise",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
-        "line_start": 45,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L047",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 47,
-        "line_end": 47
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L049",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 49,
-        "line_end": 50
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L052",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 52,
+        "line_start": 43,
         "line_end": 52
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exercise 10 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate the product of the two gamma kernels using strip coordinates to recover the beta integral.",
+      "status": "verified",
+      "dependencies": [
+        "P299L037.exercise_10_11_map",
+        "P299L043.exercise_10_11_change",
+        "support.ch08.helper_beta"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_11",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BetaByStripIntegration",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripBeta.lean",
+      "formal_statement": "theorem exercise_10_11 {x y : \u211d} (hx : 0 < x) (hy : 0 < y) : Chapter08.helper_beta x y = Gamma x * Gamma y / Gamma (x+y)"
     },
     {
-      "id": "P299L054",
-      "kind": "source-candidate",
+      "id": "P299L043.exercise_10_11_change",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 299,
+        "printed_page": "290",
+        "line_start": 43,
+        "line_end": 52
+      },
+      "original_identifier": "exercise 10 11",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate the product of the two gamma kernels using strip coordinates to recover the beta integral.",
+      "status": "verified",
+      "dependencies": [
+        "P299L037.exercise_10_11_map",
+        "P299L037.exercise_10_11_bij",
+        "P299L037.exercise_10_11_det"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_11_change",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ImproperStripSubstitution",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripBeta.lean",
+      "formal_statement": "theorem exercise_10_11_change (f : \u211d \u00d7 \u211d \u2192 \u211d) : (\u222b p in (Q), f p) = \u222b p in (S), p.1 * f (T p)"
+    },
+    {
+      "id": "P299L054.exercise_10_12",
+      "kind": "exercise",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 299,
         "printed_page": "290",
         "line_start": 54,
-        "line_end": 56
+        "line_end": 29,
+        "pdf_page_end": 300
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L058",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 58,
-        "line_end": 59
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P299L061",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 299,
-        "printed_page": "290",
-        "line_start": 61,
-        "line_end": 61
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "exercise 10 12",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Map the cube onto the simplex by successive allocation of the unassigned mass. Compute its inverse and both Jacobians.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.exercise_10_12",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeSimplexCoordinates",
       "lean_file": null
     },
     {
@@ -220482,6 +220319,173 @@
       "covered_by": [
         "P298L047.exercise_10_8"
       ]
+    },
+    "P299L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P299L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P299L005": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P299L007": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P299L009": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P299L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L011.exercise_10_9"
+      ]
+    },
+    "P299L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L011.exercise_10_9"
+      ]
+    },
+    "P299L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L011.exercise_10_9"
+      ]
+    },
+    "P299L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L011.exercise_10_9"
+      ]
+    },
+    "P299L022": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L011.exercise_10_9"
+      ]
+    },
+    "P299L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L011.exercise_10_9",
+        "P299L027.exercise_10_10"
+      ]
+    },
+    "P299L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L027.exercise_10_10"
+      ]
+    },
+    "P299L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L027.exercise_10_10"
+      ]
+    },
+    "P299L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L034.exercise_10_10_gaussian"
+      ]
+    },
+    "P299L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L034.exercise_10_10_gaussian",
+        "P299L037.exercise_10_11_map",
+        "P299L037.exercise_10_11_bij",
+        "P299L037.exercise_10_11_det"
+      ]
+    },
+    "P299L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L037.exercise_10_11_map",
+        "P299L037.exercise_10_11_bij",
+        "P299L037.exercise_10_11_det"
+      ]
+    },
+    "P299L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L037.exercise_10_11_map",
+        "P299L037.exercise_10_11_bij",
+        "P299L037.exercise_10_11_det",
+        "P299L043.exercise_10_11"
+      ]
+    },
+    "P299L045": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L043.exercise_10_11"
+      ]
+    },
+    "P299L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L043.exercise_10_11"
+      ]
+    },
+    "P299L049": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L043.exercise_10_11"
+      ]
+    },
+    "P299L052": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L043.exercise_10_11"
+      ]
+    },
+    "P299L054": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L054.exercise_10_12"
+      ]
+    },
+    "P299L058": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L054.exercise_10_12"
+      ]
+    },
+    "P299L061": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P299L054.exercise_10_12"
+      ]
     }
   },
   "page_audits": {
@@ -231163,6 +231167,52 @@
         "P298L051",
         "P298L053"
       ]
+    },
+    "299": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "e464c7f2b9318d3b3db59db7ad09ba3e48801bbe1182d8bc24d0a83cb866b178",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P299L011.exercise_10_9",
+        "P299L027.exercise_10_10",
+        "P299L034.exercise_10_10_gaussian",
+        "P299L037.exercise_10_11_map",
+        "P299L037.exercise_10_11_bij",
+        "P299L037.exercise_10_11_det",
+        "P299L043.exercise_10_11",
+        "P299L054.exercise_10_12",
+        "P299L011.exercise_10_9_det",
+        "P299L011.exercise_10_9_range",
+        "P299L011.exercise_10_9_injective",
+        "P299L043.exercise_10_11_change"
+      ],
+      "excluded_ids": [
+        "P299L001",
+        "P299L003",
+        "P299L005",
+        "P299L007",
+        "P299L009",
+        "P299L011",
+        "P299L013",
+        "P299L016",
+        "P299L018",
+        "P299L022",
+        "P299L024",
+        "P299L029",
+        "P299L031",
+        "P299L034",
+        "P299L036",
+        "P299L039",
+        "P299L041",
+        "P299L045",
+        "P299L047",
+        "P299L049",
+        "P299L052",
+        "P299L054",
+        "P299L058",
+        "P299L061"
+      ]
     }
   },
   "supporting_declarations": [
@@ -240733,6 +240783,43 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothNestedCutoff",
       "purpose": "Smooth Nested Cutoff. Formal statement: theorem helper_smooth_cutoff {x : X} {r R : \u211d} (a : closure (ball x r) \u2286 ball x R) : \u2203 \u03c6 : X \u2192 \u211d, ContDiff \u211d \u221e \u03c6 \u2227 (\u2200 y, \u03c6 y \u2208 Icc (0:\u211d) 1) \u2227 EqOn \u03c6 1 (ball x r) \u2227 tsupport \u03c6 \u2286 closure (ball x R)"
+    },
+    {
+      "id": "support.ch10.helper_polar_radius",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P299L011.exercise_10_9_det"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_polar_radius",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarRadius",
+      "purpose": "Polar Radius. Formal statement: theorem helper_polar_radius (p : \u211d \u00d7 \u211d) (h : 0 \u2264 p.1) : (r) (T p) = p.1"
+    },
+    {
+      "id": "support.ch10.helper_convex_change",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_convex_change",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConvexChangeIgnoringFrontier",
+      "purpose": "Convex Change Ignoring Frontier. Formal statement: theorem helper_convex_change {E : Type*} [NormedAddCommGroup E] [NormedSpace \u211d E] [FiniteDimensional \u211d E] [MeasureSpace E] [BorelSpace E] [Measure.IsAddHaarMeasure (volume : Measure E)] {D : Set E} {g : E \u2192 E} (f : E \u2192 \u211d) (s : Convex \u211d D) (c : Differentiable \u211d g) (j : InjOn g (interior D)) (h : IntegrableOn f (g '' D)) : IntegrableOn (fun x => |(fderiv \u211d g x).det| \u2022 f (g x)) D \u2227 (\u222b y in g '' D, f y) = \u222b x in D, |(fderiv \u211d g x).det| \u2022 f (g x)"
+    },
+    {
+      "id": "support.ch10.helper_polar_change",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P299L011.exercise_10_9_det",
+        "P299L011.exercise_10_9_range",
+        "P299L011.exercise_10_9_injective",
+        "support.ch10.helper_convex_change"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_polar_change",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarChangeOfVariables",
+      "purpose": "Polar Change Of Variables. Formal statement: theorem helper_polar_change {S : Set \u211d} (u : S \u2286 Ici 0) (v : Convex \u211d S) (m : MeasurableSet S) {f : \u211d \u00d7 \u211d \u2192 \u211d} (h : IntegrableOn f {p | (r) p \u2208 S}) : (\u222b p in {p | (r) p \u2208 S}, f p) = \u222b t in S, \u222b \u03b8 in A, t * f (T (t,\u03b8))"
     }
   ],
   "source_issues": [

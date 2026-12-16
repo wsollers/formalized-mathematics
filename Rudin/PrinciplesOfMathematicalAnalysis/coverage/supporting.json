@@ -9566,5 +9566,42 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothCover.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothNestedCutoff",
     "purpose": "Smooth Nested Cutoff. Formal statement: theorem helper_smooth_cutoff {x : X} {r R : ℝ} (a : closure (ball x r) ⊆ ball x R) : ∃ φ : X → ℝ, ContDiff ℝ ∞ φ ∧ (∀ y, φ y ∈ Icc (0:ℝ) 1) ∧ EqOn φ 1 (ball x r) ∧ tsupport φ ⊆ closure (ball x R)"
+  },
+  {
+    "id": "support.ch10.helper_polar_radius",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P299L011.exercise_10_9_det"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_polar_radius",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarRadius",
+    "purpose": "Polar Radius. Formal statement: theorem helper_polar_radius (p : ℝ × ℝ) (h : 0 ≤ p.1) : (r) (T p) = p.1"
+  },
+  {
+    "id": "support.ch10.helper_convex_change",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_convex_change",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConvexChangeIgnoringFrontier",
+    "purpose": "Convex Change Ignoring Frontier. Formal statement: theorem helper_convex_change {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E] [Measure.IsAddHaarMeasure (volume : Measure E)] {D : Set E} {g : E → E} (f : E → ℝ) (s : Convex ℝ D) (c : Differentiable ℝ g) (j : InjOn g (interior D)) (h : IntegrableOn f (g '' D)) : IntegrableOn (fun x => |(fderiv ℝ g x).det| • f (g x)) D ∧ (∫ y in g '' D, f y) = ∫ x in D, |(fderiv ℝ g x).det| • f (g x)"
+  },
+  {
+    "id": "support.ch10.helper_polar_change",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P299L011.exercise_10_9_det",
+      "P299L011.exercise_10_9_range",
+      "P299L011.exercise_10_9_injective",
+      "support.ch10.helper_convex_change"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_polar_change",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarChangeOfVariables",
+    "purpose": "Polar Change Of Variables. Formal statement: theorem helper_polar_change {S : Set ℝ} (u : S ⊆ Ici 0) (v : Convex ℝ S) (m : MeasurableSet S) {f : ℝ × ℝ → ℝ} (h : IntegrableOn f {p | (r) p ∈ S}) : (∫ p in {p | (r) p ∈ S}, f p) = ∫ t in S, ∫ θ in A, t * f (T (t,θ))"
   }
 ]

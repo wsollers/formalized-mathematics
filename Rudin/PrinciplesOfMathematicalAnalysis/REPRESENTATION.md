@@ -1004,3 +1004,5 @@ The scan on PDF 290, line 45, requires a C² vector potential in 10.43(b′). Ex
 Vector Stokes uses signed surface chains with the boundary convention of 10.30. Divergence uses the positive decomposition of 10.31. Exercise 1 works for compact sets via bounded measurable slices. Exercise 2 indexes the first bump by zero and derives local unboundedness from Fubini and the unequal iterated integrals.
 
 The normalized factorization uses a local inverse at each step and keeps the derivative equal to the identity. The two-dimensional swap obstruction requires no differentiability. Smooth cutoffs use a ratio of functions with prescribed open supports. The parallelogram is the affine image of the closed unit square with all four vertices checked.
+
+The polar and strip maps use real pairs with product Lebesgue measure. Polar angles range over the full closed interval [0, 2π]. Null frontiers justify ignoring duplicated seam values. Absolute integrability suffices for Exercise 10. The Gaussian calculation uses the radial substitution of Chapter 8, and the strip calculation derives the beta identity directly from the gamma integrals.
