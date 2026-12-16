@@ -2080,7 +2080,7 @@
       "printed_page": "276",
       "source_text_sha256": "9d30db4b51074fee55a56af52b0cfb2c76f7f0e1026a6d39297e3db871b3e242",
       "line_count": 52,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 286,
@@ -167248,11 +167248,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "An exact form is the differential of a primitive on the open set.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P269L037.definition_10_18"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_34",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactForm",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "formal_statement": "def definition_10_34 (E : Set (R n)) (B : (Fin (k+1) \u2192 Fin n) \u2192 (R n) \u2192 \u211d)"
     },
     {
       "id": "P284L023.definition_10_34_closed",
@@ -167269,11 +167273,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A C1 form is closed when its differential vanishes.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P269L037.definition_10_18"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_34_closed",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedForm",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "formal_statement": "def definition_10_34_closed (E : Set (R n)) (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d)"
     },
     {
       "id": "P284L025.definition_10_34_implication",
@@ -167290,11 +167298,23 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Every exact C1 form is closed.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P269L029.definition_10_18_continuous",
+        "P279L003.definition_10_30_chain",
+        "P279L003.definition_10_30_integral",
+        "P281L039.theorem_10_33",
+        "P284L020.definition_10_34",
+        "P284L023.definition_10_34_closed",
+        "P285L015.remarks_10_35_b",
+        "P285L049.remarks_10_35_boundary",
+        "support.ch10.helper_boundary_chain",
+        "support.ch10.helper_density_zero"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_34_implication",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactIsClosed",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+      "formal_statement": "theorem definition_10_34_implication (e : definition_10_34 E B) (c : \u2200 I, ContDiffOn \u211d 1 (B I) E) : definition_10_34_closed E B"
     },
     {
       "id": "P284L035.remarks_10_35_a",
@@ -167311,167 +167331,112 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Symmetry of the partial derivatives characterizes closed one-forms.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P265L004.definition_10_13_zero",
+        "P265L020.definition_10_13_permute",
+        "P269L037.definition_10_18",
+        "P269L029.definition_10_18_continuous",
+        "P284L023.definition_10_34_closed",
+        "support.ch10.helper_density_detect",
+        "support.ch10.helper_partial_pair",
+        "support.ch10.helper_coordinate_pair"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_a",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedOneForm",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+      "formal_statement": "theorem remarks_10_35_a (o : IsOpen E) (c : \u2200 I, ContDiffOn \u211d 1 (\u03c9 I) E) : definition_10_34_closed E \u03c9 \u2194 \u2200 x \u2208 E, \u2200 i j : Fin n, fderiv \u211d (\u03c9 (fun _ => i)) x (vec j) = fderiv \u211d (\u03c9 (fun _ => j)) x (vec i)"
     },
     {
-      "id": "P285L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 285,
-        "printed_page": "276",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P285L003",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 285,
-        "printed_page": "276",
-        "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P285L006",
-      "kind": "source-candidate",
+      "id": "P285L006.remarks_10_35_primitive",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 285,
         "printed_page": "276",
         "line_start": 6,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P285L012",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 285,
-        "printed_page": "276",
-        "line_start": 12,
         "line_end": 13
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "remarks 10 35 primitive",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Exactness of a one-form means having a global scalar potential with the given partials.",
+      "status": "verified",
+      "dependencies": [
+        "P263L003.definition_10_10_compact",
+        "P269L037.definition_10_18",
+        "P269L029.definition_10_18_continuous",
+        "P284L020.definition_10_34",
+        "support.ch10.helper_one_coeff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_primitive",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OneFormPotential",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+      "formal_statement": "theorem remarks_10_35_primitive (o : IsOpen E) (c : \u2200 I, ContinuousOn (\u03c9 I) E) : definition_10_34 E \u03c9 \u2194 \u2203 g : (R n) \u2192 \u211d, ContDiffOn \u211d 1 g E \u2227 \u2200 x \u2208 E, \u2200 i : Fin n, fderiv \u211d g x (vec i) = \u03c9 (fun _ => i) x"
     },
     {
-      "id": "P285L015",
-      "kind": "source-candidate",
+      "id": "P285L015.remarks_10_35_b",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 285,
         "printed_page": "276",
         "line_start": 15,
-        "line_end": 16
+        "line_end": 20
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "remarks 10 35 b",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Integrate an exact form by integrating its primitive on the boundary.",
+      "status": "verified",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P269L037.definition_10_18",
+        "P279L003.definition_10_30_chain",
+        "P279L003.definition_10_30_integral",
+        "P279L025.definition_10_30_total",
+        "P281L039.theorem_10_33",
+        "support.ch10.helper_equal_integrals"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_b",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactBoundaryFormula",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "formal_statement": "theorem remarks_10_35_b (h : chain E C) (a : \u2200 I, ContDiffOn \u211d 1 (A I) E) (e : eqf E B (d A)) : Cint C B = Cint (bd C) A"
     },
     {
-      "id": "P285L018",
-      "kind": "source-candidate",
+      "id": "P285L021.remarks_10_35_same",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 285,
         "printed_page": "276",
-        "line_start": 18,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P285L020",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 285,
-        "printed_page": "276",
-        "line_start": 20,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P285L024",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 285,
-        "printed_page": "276",
-        "line_start": 24,
+        "line_start": 21,
         "line_end": 25
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "remarks 10 35 same",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Chains with equal boundary functionals integrate exact forms equally.",
+      "status": "verified",
+      "dependencies": [
+        "P279L003.definition_10_30_chain",
+        "P279L003.definition_10_30_integral",
+        "P279L025.definition_10_30_total",
+        "P284L020.definition_10_34",
+        "P285L015.remarks_10_35_b"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_same",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SameBoundaryExactIntegrals",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "formal_statement": "theorem remarks_10_35_same {D : List (\u2124\u02e3 \u00d7 ((R (k+1)) \u2192 R n))} (h : chain E C) (j : chain E D) (e : definition_10_34 E B) (p : \u2200 A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d, (\u2200 I, ContinuousOn (A I) E) \u2192 Cint (bd C) A = Cint (bd D) A) : Cint C B = Cint D B"
     },
     {
-      "id": "P285L027",
-      "kind": "source-candidate",
+      "id": "P285L027.remarks_10_35_cycle",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -167480,17 +167445,26 @@
         "line_start": 27,
         "line_end": 28
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "remarks 10 35 cycle",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Exact forms have zero integral over cycles.",
+      "status": "verified",
+      "dependencies": [
+        "P279L003.definition_10_30_chain",
+        "P279L003.definition_10_30_integral",
+        "P279L025.definition_10_30_total",
+        "P284L020.definition_10_34",
+        "P285L015.remarks_10_35_b"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_cycle",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactVanishesOnCycles",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "formal_statement": "theorem remarks_10_35_cycle (h : chain E C) (e : definition_10_34 E B) (p : \u2200 A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d, (\u2200 I, ContinuousOn (A I) E) \u2192 Cint (bd C) A = 0) : Cint C B = 0"
     },
     {
-      "id": "P285L030",
-      "kind": "source-candidate",
+      "id": "P285L030.remarks_10_35_loop",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
@@ -167499,165 +167473,114 @@
         "line_start": 30,
         "line_end": 31
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "remarks 10 35 loop",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Exact one-forms integrate to zero on closed differentiable curves.",
+      "status": "verified",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P263L026.definition_10_11_line",
+        "P269L046.example_10_19_chain",
+        "P284L020.definition_10_34",
+        "P285L006.remarks_10_35_primitive"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_loop",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PotentialOnLoop",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+      "formal_statement": "theorem remarks_10_35_loop {\u03b3 : \u211d \u2192 R n} {a b : \u211d} (ab : a \u2264 b) (c : \u2200 I, ContinuousOn (\u03c9 I) E) (e : definition_10_34 E \u03c9) (v : MapsTo \u03b3 (Icc a b) E) (h : \u2200 t \u2208 Icc a b, ContDiffAt \u211d 1 \u03b3 t) (p : \u03b3 a = \u03b3 b) : F \u03c9 ((fun u : R 1 => u 0) \u207b\u00b9' Icc a b) (fun u => \u03b3 (u 0)) = 0"
     },
     {
-      "id": "P285L033",
-      "kind": "source-candidate",
+      "id": "P285L033.remarks_10_35_c",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 285,
         "printed_page": "276",
         "line_start": 33,
-        "line_end": 34
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P285L036",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 285,
-        "printed_page": "276",
-        "line_start": 36,
-        "line_end": 37
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P285L039",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 285,
-        "printed_page": "276",
-        "line_start": 39,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P285L042",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 285,
-        "printed_page": "276",
-        "line_start": 42,
         "line_end": 42
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "remarks 10 35 c",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A closed form integrates to zero on any boundary inside its domain.",
+      "status": "verified",
+      "dependencies": [
+        "P279L003.definition_10_30_chain",
+        "P279L003.definition_10_30_integral",
+        "P279L025.definition_10_30_total",
+        "P281L039.theorem_10_33",
+        "P284L023.definition_10_34_closed",
+        "support.ch10.helper_equal_integrals",
+        "support.ch10.helper_zero_chain"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_c",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedVanishesOnBoundaries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "formal_statement": "theorem remarks_10_35_c (h : chain E C) (a : definition_10_34_closed E A) : Cint (bd C) A = 0"
     },
     {
-      "id": "P285L044",
-      "kind": "source-candidate",
+      "id": "P285L044.remarks_10_35_d",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 285,
         "printed_page": "276",
         "line_start": 44,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P285L047",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 285,
-        "printed_page": "276",
-        "line_start": 47,
         "line_end": 47
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "remarks 10 35 d",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Two applications of Stokes give zero on a double boundary for C2 tests.",
+      "status": "verified",
+      "dependencies": [
+        "P269L037.definition_10_18",
+        "P270L020.theorem_10_20_b",
+        "P279L003.definition_10_30_chain",
+        "P279L003.definition_10_30_integral",
+        "P279L025.definition_10_30_total",
+        "P281L039.theorem_10_33",
+        "support.ch10.helper_boundary_chain",
+        "support.ch10.helper_equal_integrals",
+        "support.ch10.helper_zero_chain"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_d",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoundarySquaredSmooth",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "formal_statement": "theorem remarks_10_35_d {D : List (\u2124\u02e3 \u00d7 ((R (k+2)) \u2192 R n))} (h : chain E D) (o : IsOpen E) (a : \u2200 I, ContDiffOn \u211d 2 (A I) E) : Cint (bd (bd D)) A = 0"
     },
     {
-      "id": "P285L049",
-      "kind": "source-candidate",
+      "id": "P285L049.remarks_10_35_boundary",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 285,
         "printed_page": "276",
         "line_start": 49,
-        "line_end": 49
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P285L051",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 285,
-        "printed_page": "276",
-        "line_start": 51,
         "line_end": 52
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "remarks 10 35 boundary",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The double boundary vanishes on every continuous form.",
+      "status": "verified",
+      "dependencies": [
+        "P279L003.definition_10_30_chain",
+        "P279L003.definition_10_30_integral",
+        "P279L025.definition_10_30_total",
+        "P285L044.remarks_10_35_d",
+        "support.ch10.helper_chain_dense",
+        "support.ch10.helper_boundary_chain",
+        "support.ch10.helper_chain_compact"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_boundary",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoundarySquared",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "formal_statement": "theorem remarks_10_35_boundary {D : List (\u2124\u02e3 \u00d7 ((R (k+2)) \u2192 R n))} (h : chain E D) (a : \u2200 I, ContinuousOn (A I) E) : Cint (bd (bd D)) A = 0"
     },
     {
       "id": "P286L001",
@@ -219189,6 +219112,129 @@
       "covered_by": [
         "P284L035.remarks_10_35_a"
       ]
+    },
+    "P285L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P285L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P285L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L006.remarks_10_35_primitive"
+      ]
+    },
+    "P285L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L006.remarks_10_35_primitive"
+      ]
+    },
+    "P285L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L015.remarks_10_35_b"
+      ]
+    },
+    "P285L018": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L015.remarks_10_35_b"
+      ]
+    },
+    "P285L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L015.remarks_10_35_b",
+        "P285L021.remarks_10_35_same"
+      ]
+    },
+    "P285L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L021.remarks_10_35_same"
+      ]
+    },
+    "P285L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L027.remarks_10_35_cycle"
+      ]
+    },
+    "P285L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L030.remarks_10_35_loop"
+      ]
+    },
+    "P285L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L033.remarks_10_35_c"
+      ]
+    },
+    "P285L036": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L033.remarks_10_35_c"
+      ]
+    },
+    "P285L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L033.remarks_10_35_c"
+      ]
+    },
+    "P285L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L033.remarks_10_35_c"
+      ]
+    },
+    "P285L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L044.remarks_10_35_d"
+      ]
+    },
+    "P285L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L044.remarks_10_35_d"
+      ]
+    },
+    "P285L049": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L049.remarks_10_35_boundary"
+      ]
+    },
+    "P285L051": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P285L049.remarks_10_35_boundary"
+      ]
     }
   },
   "page_audits": {
@@ -229346,6 +229392,42 @@
         "P284L040",
         "P284L047"
       ]
+    },
+    "285": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "9d30db4b51074fee55a56af52b0cfb2c76f7f0e1026a6d39297e3db871b3e242",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P285L006.remarks_10_35_primitive",
+        "P285L015.remarks_10_35_b",
+        "P285L021.remarks_10_35_same",
+        "P285L027.remarks_10_35_cycle",
+        "P285L030.remarks_10_35_loop",
+        "P285L033.remarks_10_35_c",
+        "P285L044.remarks_10_35_d",
+        "P285L049.remarks_10_35_boundary"
+      ],
+      "excluded_ids": [
+        "P285L001",
+        "P285L003",
+        "P285L006",
+        "P285L012",
+        "P285L015",
+        "P285L018",
+        "P285L020",
+        "P285L024",
+        "P285L027",
+        "P285L030",
+        "P285L033",
+        "P285L036",
+        "P285L039",
+        "P285L042",
+        "P285L044",
+        "P285L047",
+        "P285L049",
+        "P285L051"
+      ]
     }
   },
   "supporting_declarations": [
@@ -237348,7 +237430,7 @@
       "status": "verified",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DenseSmoothRestrictions",
-      "purpose": "Dense Smooth Restrictions. Formal statement: theorem helper_smooth_dense [CompactSpace K] : Dense {g : C(\u21a5K,\u211d) | \u2203 f : (R n) \u2192 \u211d, ContDiff \u211d 1 f \u2227 \u2200 x : K, f x = g x}"
+      "purpose": "Dense Smooth Restrictions. Formal statement: theorem helper_smooth_dense [CompactSpace K] : Dense {g : C(\u21a5K,\u211d) | \u2203 f : (R n) \u2192 \u211d, ContDiff \u211d 2 f \u2227 \u2200 x : K, f x = g x}"
     },
     {
       "id": "support.ch10.helper_extend_coeff",
@@ -237437,7 +237519,7 @@
       "status": "verified",
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothTestsDetermineChains",
-      "purpose": "Smooth Tests Determine Chains. Formal statement: theorem helper_chain_dense [CompactSpace K] {D : List (\u2124\u02e3 \u00d7 ((R k) \u2192 R n))} (c : \u2200 z \u2208 C, MapsTo z.2 (Q k) K \u2227 \u2200 x \u2208 Q k, ContDiffAt \u211d 1 z.2 x) (d' : \u2200 z \u2208 D, MapsTo z.2 (Q k) K \u2227 \u2200 x \u2208 Q k, ContDiffAt \u211d 1 z.2 x) (s : \u2200 B : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d, (\u2200 I, ContDiff \u211d 1 (B I)) \u2192 Cint C B = Cint D B) (a : \u2200 I, ContinuousOn (A I) K) : Cint C A = Cint D A"
+      "purpose": "Smooth Tests Determine Chains. Formal statement: theorem helper_chain_dense [CompactSpace K] {D : List (\u2124\u02e3 \u00d7 ((R k) \u2192 R n))} (c : \u2200 z \u2208 C, MapsTo z.2 (Q k) K \u2227 \u2200 x \u2208 Q k, ContDiffAt \u211d 1 z.2 x) (d' : \u2200 z \u2208 D, MapsTo z.2 (Q k) K \u2227 \u2200 x \u2208 Q k, ContDiffAt \u211d 1 z.2 x) (s : \u2200 B : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d, (\u2200 I, ContDiff \u211d 2 (B I)) \u2192 Cint C B = Cint D B) (a : \u2200 I, ContinuousOn (A I) K) : Cint C A = Cint D A"
     },
     {
       "id": "support.ch10.helper_positive_faces",
@@ -237454,6 +237536,156 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Independence.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveBoundaryFaces",
       "purpose": "Positive Boundary Faces. Formal statement: theorem helper_positive_faces (t : \u2200 x \u2208 Q (k+1), ContDiffAt \u211d 2 T x) : \u2200 z \u2208 bd T, MapsTo z.2 (Q k) (T '' Q (k+1)) \u2227 \u2200 x \u2208 Q k, ContDiffAt \u211d 1 z.2 x"
+    },
+    {
+      "id": "support.ch10.helper_boundary_chain",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P279L003.definition_10_30_chain",
+        "P279L023.definition_10_30_regular",
+        "P279L025.definition_10_30_total"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_boundary_chain",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RegularTotalBoundary",
+      "purpose": "Regular Total Boundary. Formal statement: theorem helper_boundary_chain (h : chain E C) : chain E (bd C)"
+    },
+    {
+      "id": "support.ch10.helper_equal_integrals",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P265L003.definition_10_13",
+        "P279L003.definition_10_30_chain",
+        "P279L003.definition_10_30_integral"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_equal_integrals",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EqualFormsOnChain",
+      "purpose": "Equal Forms On Chain. Formal statement: theorem helper_equal_integrals {D : List (\u2124\u02e3 \u00d7 ((R k) \u2192 R n))} {H : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d} (h : chain E D) (e : eqf E A H) : Cint D A = Cint D H"
+    },
+    {
+      "id": "support.ch10.helper_zero_chain",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P279L003.definition_10_30_integral"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_zero_chain",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ZeroFormOnChain",
+      "purpose": "Zero Form On Chain. Formal statement: theorem helper_zero_chain (D : List (\u2124\u02e3 \u00d7 ((R k) \u2192 R n))) : Cint D 0 = 0"
+    },
+    {
+      "id": "support.ch10.helper_chain_compact",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "P256L019.example_10_4_compact",
+        "P279L003.definition_10_30_chain"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_chain_compact",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CompactChainCarrier",
+      "purpose": "Compact Chain Carrier. Formal statement: theorem helper_chain_compact {D : List (\u2124\u02e3 \u00d7 ((R k) \u2192 R n))} (h : chain E D) : \u2203 K : Set (R n), IsCompact K \u2227 K \u2286 E \u2227 \u2200 z \u2208 D, MapsTo z.2 (Q k) K"
+    },
+    {
+      "id": "support.ch10.helper_density",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_density",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Detection.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormOnLinearDirections",
+      "purpose": "Form On Linear Directions. Formal statement: def helper_density (A : (Fin k \u2192 Fin n) \u2192 (R n) \u2192 \u211d) (L : (R k) \u2192L[\u211d] (R n)) (x : R n)"
+    },
+    {
+      "id": "support.ch10.helper_density_detect",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "P256L019.example_10_4_closed",
+        "P256L019.example_10_4_compact",
+        "P263L026.definition_10_11_integral",
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P278L041.definition_10_30",
+        "support.ch10.helper_simplex_dense",
+        "support.ch10.helper_density"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_density_detect",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Detection.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineSimplexDetection",
+      "purpose": "Affine Simplex Detection. Formal statement: theorem helper_density_detect (o : IsOpen E) (a : \u2200 I, ContinuousOn (A I) E) (h : \u2200 \u03a6 : (R k) \u2192 R n, definition_10_30 E \u03a6 \u2192 F A (Q k) \u03a6 = 0) (L : (R k) \u2192L[\u211d] (R n)) {x : R n} (m : x \u2208 E) : helper_density A L x = 0"
+    },
+    {
+      "id": "support.ch10.helper_density_zero",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P256L019.example_10_4_simplex",
+        "P263L026.definition_10_11_integral",
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P265L003.definition_10_13",
+        "P265L004.definition_10_13_zero",
+        "P278L041.definition_10_30",
+        "support.ch10.helper_density",
+        "support.ch10.helper_density_detect"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_density_zero",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothSimplexTests",
+      "purpose": "Smooth Simplex Tests. Formal statement: theorem helper_density_zero (o : IsOpen E) (a : \u2200 I, ContinuousOn (A I) E) (h : \u2200 \u03a6 : (R k) \u2192 R n, definition_10_30 E \u03a6 \u2192 F A (Q k) \u03a6 = 0) : eqf E A 0"
+    },
+    {
+      "id": "support.ch10.helper_partial_pair",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P269L037.definition_10_18"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_partial_pair",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TwoIndexCoefficient",
+      "purpose": "Two Index Coefficient. Formal statement: theorem helper_partial_pair (i j : Fin n) (x : R n) : d \u03c9 ![i,j] x = fderiv \u211d (\u03c9 (fun _ => j)) x (vec i)"
+    },
+    {
+      "id": "support.ch10.helper_coordinate_pair",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P263L032.definition_10_11_jacobian",
+        "P263L032.definition_10_11_matrix",
+        "P269L037.definition_10_18",
+        "support.ch10.helper_density"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_coordinate_pair",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RecoverAntisymmetricPart",
+      "purpose": "Recover Antisymmetric Part. Formal statement: theorem helper_coordinate_pair (i j : Fin n) (x : R n) (h : \u2200 L : (R 2) \u2192L[\u211d] (R n), helper_density (d \u03c9) L x = 0) : d \u03c9 ![i,j] x = d \u03c9 ![j,i] x"
+    },
+    {
+      "id": "support.ch10.helper_one_coeff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P263L026.definition_10_11_integral",
+        "P265L003.definition_10_13",
+        "P265L004.definition_10_13_zero",
+        "P267L003.theorem_10_15",
+        "support.ch10.helper_form_integrable"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_one_coeff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OneFormCoefficients",
+      "purpose": "One Form Coefficients. Formal statement: theorem helper_one_coeff (o : IsOpen E) (c : \u2200 I, ContinuousOn (\u03c9 I) E) {\u03b7 : (Fin 1 \u2192 Fin n) \u2192 (R n) \u2192 \u211d} (b : \u2200 I, ContinuousOn (\u03b7 I) E) (e : eqf E \u03c9 \u03b7) (I : Fin 1 \u2192 Fin n) {x : R n} (m : x \u2208 E) : \u03c9 I x = \u03b7 I x"
     }
   ],
   "source_issues": [

@@ -59,7 +59,7 @@ theorem definition_10_31_invariance
   intro A c
   have y : definition_10_30 univ T := ⟨isOpen_univ,mapsTo_univ _ _,t⟩
   have z : definition_10_30 univ U := ⟨isOpen_univ,mapsTo_univ _ _,u⟩
-  have r (I) := (c I).contDiffOn (s := univ)
+  have r (I) := ((c I).of_le (show (1 : WithTop ℕ∞) ≤ 2 by decide)).contDiffOn (s := univ)
   rw [← theorem_10_33_simplex y r,← theorem_10_33_simplex z r,
     helper_top_substitution ht (fun x hx => (t x hx).differentiableAt (by simp)) (fun x hx => (pt x hx).le),
     helper_top_substitution hu (fun x hx => (u x hx).differentiableAt (by simp)) (fun x hx => (pu x hx).le),e]

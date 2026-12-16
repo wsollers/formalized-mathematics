@@ -7998,7 +7998,7 @@
     "status": "verified",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DenseSmoothRestrictions",
-    "purpose": "Dense Smooth Restrictions. Formal statement: theorem helper_smooth_dense [CompactSpace K] : Dense {g : C(↥K,ℝ) | ∃ f : (R n) → ℝ, ContDiff ℝ 1 f ∧ ∀ x : K, f x = g x}"
+    "purpose": "Dense Smooth Restrictions. Formal statement: theorem helper_smooth_dense [CompactSpace K] : Dense {g : C(↥K,ℝ) | ∃ f : (R n) → ℝ, ContDiff ℝ 2 f ∧ ∀ x : K, f x = g x}"
   },
   {
     "id": "support.ch10.helper_extend_coeff",
@@ -8087,7 +8087,7 @@
     "status": "verified",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SmoothDensity.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothTestsDetermineChains",
-    "purpose": "Smooth Tests Determine Chains. Formal statement: theorem helper_chain_dense [CompactSpace K] {D : List (ℤˣ × ((R k) → R n))} (c : ∀ z ∈ C, MapsTo z.2 (Q k) K ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x) (d' : ∀ z ∈ D, MapsTo z.2 (Q k) K ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x) (s : ∀ B : (Fin k → Fin n) → (R n) → ℝ, (∀ I, ContDiff ℝ 1 (B I)) → Cint C B = Cint D B) (a : ∀ I, ContinuousOn (A I) K) : Cint C A = Cint D A"
+    "purpose": "Smooth Tests Determine Chains. Formal statement: theorem helper_chain_dense [CompactSpace K] {D : List (ℤˣ × ((R k) → R n))} (c : ∀ z ∈ C, MapsTo z.2 (Q k) K ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x) (d' : ∀ z ∈ D, MapsTo z.2 (Q k) K ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x) (s : ∀ B : (Fin k → Fin n) → (R n) → ℝ, (∀ I, ContDiff ℝ 2 (B I)) → Cint C B = Cint D B) (a : ∀ I, ContinuousOn (A I) K) : Cint C A = Cint D A"
   },
   {
     "id": "support.ch10.helper_positive_faces",
@@ -8104,5 +8104,155 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Independence.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PositiveBoundaryFaces",
     "purpose": "Positive Boundary Faces. Formal statement: theorem helper_positive_faces (t : ∀ x ∈ Q (k+1), ContDiffAt ℝ 2 T x) : ∀ z ∈ bd T, MapsTo z.2 (Q k) (T '' Q (k+1)) ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x"
+  },
+  {
+    "id": "support.ch10.helper_boundary_chain",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P279L003.definition_10_30_chain",
+      "P279L023.definition_10_30_regular",
+      "P279L025.definition_10_30_total"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_boundary_chain",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RegularTotalBoundary",
+    "purpose": "Regular Total Boundary. Formal statement: theorem helper_boundary_chain (h : chain E C) : chain E (bd C)"
+  },
+  {
+    "id": "support.ch10.helper_equal_integrals",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P265L003.definition_10_13",
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_equal_integrals",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EqualFormsOnChain",
+    "purpose": "Equal Forms On Chain. Formal statement: theorem helper_equal_integrals {D : List (ℤˣ × ((R k) → R n))} {H : (Fin k → Fin n) → (R n) → ℝ} (h : chain E D) (e : eqf E A H) : Cint D A = Cint D H"
+  },
+  {
+    "id": "support.ch10.helper_zero_chain",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P279L003.definition_10_30_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_zero_chain",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ZeroFormOnChain",
+    "purpose": "Zero Form On Chain. Formal statement: theorem helper_zero_chain (D : List (ℤˣ × ((R k) → R n))) : Cint D 0 = 0"
+  },
+  {
+    "id": "support.ch10.helper_chain_compact",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_compact",
+      "P279L003.definition_10_30_chain"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_chain_compact",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CompactChainCarrier",
+    "purpose": "Compact Chain Carrier. Formal statement: theorem helper_chain_compact {D : List (ℤˣ × ((R k) → R n))} (h : chain E D) : ∃ K : Set (R n), IsCompact K ∧ K ⊆ E ∧ ∀ z ∈ D, MapsTo z.2 (Q k) K"
+  },
+  {
+    "id": "support.ch10.helper_density",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_density",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Detection.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormOnLinearDirections",
+    "purpose": "Form On Linear Directions. Formal statement: def helper_density (A : (Fin k → Fin n) → (R n) → ℝ) (L : (R k) →L[ℝ] (R n)) (x : R n)"
+  },
+  {
+    "id": "support.ch10.helper_density_detect",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P256L019.example_10_4_closed",
+      "P256L019.example_10_4_compact",
+      "P263L026.definition_10_11_integral",
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix",
+      "P278L041.definition_10_30",
+      "support.ch10.helper_simplex_dense",
+      "support.ch10.helper_density"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_density_detect",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Detection.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AffineSimplexDetection",
+    "purpose": "Affine Simplex Detection. Formal statement: theorem helper_density_detect (o : IsOpen E) (a : ∀ I, ContinuousOn (A I) E) (h : ∀ Φ : (R k) → R n, definition_10_30 E Φ → F A (Q k) Φ = 0) (L : (R k) →L[ℝ] (R n)) {x : R n} (m : x ∈ E) : helper_density A L x = 0"
+  },
+  {
+    "id": "support.ch10.helper_density_zero",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex",
+      "P263L026.definition_10_11_integral",
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix",
+      "P265L003.definition_10_13",
+      "P265L004.definition_10_13_zero",
+      "P278L041.definition_10_30",
+      "support.ch10.helper_density",
+      "support.ch10.helper_density_detect"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_density_zero",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothSimplexTests",
+    "purpose": "Smooth Simplex Tests. Formal statement: theorem helper_density_zero (o : IsOpen E) (a : ∀ I, ContinuousOn (A I) E) (h : ∀ Φ : (R k) → R n, definition_10_30 E Φ → F A (Q k) Φ = 0) : eqf E A 0"
+  },
+  {
+    "id": "support.ch10.helper_partial_pair",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P269L037.definition_10_18"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_partial_pair",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TwoIndexCoefficient",
+    "purpose": "Two Index Coefficient. Formal statement: theorem helper_partial_pair (i j : Fin n) (x : R n) : d ω ![i,j] x = fderiv ℝ (ω (fun _ => j)) x (vec i)"
+  },
+  {
+    "id": "support.ch10.helper_coordinate_pair",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix",
+      "P269L037.definition_10_18",
+      "support.ch10.helper_density"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_coordinate_pair",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RecoverAntisymmetricPart",
+    "purpose": "Recover Antisymmetric Part. Formal statement: theorem helper_coordinate_pair (i j : Fin n) (x : R n) (h : ∀ L : (R 2) →L[ℝ] (R n), helper_density (d ω) L x = 0) : d ω ![i,j] x = d ω ![j,i] x"
+  },
+  {
+    "id": "support.ch10.helper_one_coeff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P265L003.definition_10_13",
+      "P265L004.definition_10_13_zero",
+      "P267L003.theorem_10_15",
+      "support.ch10.helper_form_integrable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_one_coeff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OneFormCoefficients",
+    "purpose": "One Form Coefficients. Formal statement: theorem helper_one_coeff (o : IsOpen E) (c : ∀ I, ContinuousOn (ω I) E) {η : (Fin 1 → Fin n) → (R n) → ℝ} (b : ∀ I, ContinuousOn (η I) E) (e : eqf E ω η) (I : Fin 1 → Fin n) {x : R n} (m : x ∈ E) : ω I x = η I x"
   }
 ]

@@ -990,3 +990,5 @@ The two triangles meet on a null set. Opposite diagonal edges cancel in the chai
 Fubini and the fundamental theorem evaluate each coordinate slice. A cofactor expansion handles arbitrary index tuples, including repeated indices. Pullback reduces the smooth simplex to the standard one and list summation gives the chain identity. The proof also covers the zero-dimensional faces of an interval.
 
 Stokes and change of variables prove equality on smooth tests. Chapter 7's real Stone–Weierstrass theorem gives dense smooth restrictions on the compact image, and continuity of both boundary integrals extends equality to arbitrary continuous coefficients. This resolves the earlier pending item on PDF 280.
+
+Exactness uses a C¹ primitive and equality of forms by integrals. A C¹ exact form is closed even without assuming its primitive is C². Smooth tests give the double-boundary identity, density extends it to continuous tests, and integrals over arbitrarily small affine simplices detect the differential. The symmetry criterion, potential characterization and closed C¹ loop identity follow for one-forms.

@@ -28,9 +28,9 @@ open Chapter07
 variable (K : Set (R n))
 
 theorem helper_smooth_dense [CompactSpace K] :
-    Dense {g : C(↥K,ℝ) | ∃ f : (R n) → ℝ, ContDiff ℝ 1 f ∧ ∀ x : K, f x = g x} := by
+    Dense {g : C(↥K,ℝ) | ∃ f : (R n) → ℝ, ContDiff ℝ 2 f ∧ ∀ x : K, f x = g x} := by
   let B : NonUnitalSubalgebra ℝ C(↥K,ℝ) := {
-    carrier := {g | ∃ f : (R n) → ℝ, ContDiff ℝ 1 f ∧ ∀ x : K, f x = g x}
+    carrier := {g | ∃ f : (R n) → ℝ, ContDiff ℝ 2 f ∧ ∀ x : K, f x = g x}
     zero_mem' := ⟨fun _ => 0,contDiff_const,fun _ => rfl⟩
     add_mem' := by
       rintro g h ⟨f,c,b⟩ ⟨p,q,s⟩
@@ -132,14 +132,14 @@ noncomputable abbrev ChainIntegralCongruence := @helper_chain_congr
 theorem helper_chain_dense [CompactSpace K] {D : List (ℤˣ × ((R k) → R n))}
     (c : ∀ z ∈ C, MapsTo z.2 (Q k) K ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x)
     (d' : ∀ z ∈ D, MapsTo z.2 (Q k) K ∧ ∀ x ∈ Q k, ContDiffAt ℝ 1 z.2 x)
-    (s : ∀ B : (Fin k → Fin n) → (R n) → ℝ, (∀ I, ContDiff ℝ 1 (B I)) → Cint C B = Cint D B)
+    (s : ∀ B : (Fin k → Fin n) → (R n) → ℝ, (∀ I, ContDiff ℝ 2 (B I)) → Cint C B = Cint D B)
     (a : ∀ I, ContinuousOn (A I) K) : Cint C A = Cint D A := by
-  let Y := {g : C(↥K,ℝ) | ∃ f : (R n) → ℝ, ContDiff ℝ 1 f ∧ ∀ x : K, f x = g x}
+  let Y := {g : C(↥K,ℝ) | ∃ f : (R n) → ℝ, ContDiff ℝ 2 f ∧ ∀ x : K, f x = g x}
   let X := Set.pi (univ : Set (Fin k → Fin n)) (fun _ => Y)
   have h : Dense X := dense_pi _ (fun _ _ => helper_smooth_dense K)
   have e (B : (Fin k → Fin n) → C(↥K,ℝ)) (b : B ∈ X) :
       Cint C (extc K B) = Cint D (extc K B) := by
-    choose f u v using (fun I => show ∃ f : (R n) → ℝ, ContDiff ℝ 1 f ∧ ∀ x : K, f x = B I x
+    choose f u v using (fun I => show ∃ f : (R n) → ℝ, ContDiff ℝ 2 f ∧ ∀ x : K, f x = B I x
       from b I (mem_univ I))
     have r (I) : EqOn (extc K B I) (f I) K := by
       intro x hx

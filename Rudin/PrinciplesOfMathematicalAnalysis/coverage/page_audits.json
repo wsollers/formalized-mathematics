@@ -10153,5 +10153,41 @@
       "P284L040",
       "P284L047"
     ]
+  },
+  "285": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "9d30db4b51074fee55a56af52b0cfb2c76f7f0e1026a6d39297e3db871b3e242",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P285L006.remarks_10_35_primitive",
+      "P285L015.remarks_10_35_b",
+      "P285L021.remarks_10_35_same",
+      "P285L027.remarks_10_35_cycle",
+      "P285L030.remarks_10_35_loop",
+      "P285L033.remarks_10_35_c",
+      "P285L044.remarks_10_35_d",
+      "P285L049.remarks_10_35_boundary"
+    ],
+    "excluded_ids": [
+      "P285L001",
+      "P285L003",
+      "P285L006",
+      "P285L012",
+      "P285L015",
+      "P285L018",
+      "P285L020",
+      "P285L024",
+      "P285L027",
+      "P285L030",
+      "P285L033",
+      "P285L036",
+      "P285L039",
+      "P285L042",
+      "P285L044",
+      "P285L047",
+      "P285L049",
+      "P285L051"
+    ]
   }
 }

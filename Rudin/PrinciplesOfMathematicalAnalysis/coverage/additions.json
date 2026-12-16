@@ -57281,11 +57281,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "An exact form is the differential of a primitive on the open set.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P265L003.definition_10_13",
+      "P269L037.definition_10_18"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_34",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactForm",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "formal_statement": "def definition_10_34 (E : Set (R n)) (B : (Fin (k+1) → Fin n) → (R n) → ℝ)"
   },
   {
     "id": "P284L023.definition_10_34_closed",
@@ -57302,11 +57306,15 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "A C1 form is closed when its differential vanishes.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P265L003.definition_10_13",
+      "P269L037.definition_10_18"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_34_closed",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedForm",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "formal_statement": "def definition_10_34_closed (E : Set (R n)) (A : (Fin k → Fin n) → (R n) → ℝ)"
   },
   {
     "id": "P284L025.definition_10_34_implication",
@@ -57323,11 +57331,23 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Every exact C1 form is closed.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P269L029.definition_10_18_continuous",
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P281L039.theorem_10_33",
+      "P284L020.definition_10_34",
+      "P284L023.definition_10_34_closed",
+      "P285L015.remarks_10_35_b",
+      "P285L049.remarks_10_35_boundary",
+      "support.ch10.helper_boundary_chain",
+      "support.ch10.helper_density_zero"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_34_implication",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactIsClosed",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+    "formal_statement": "theorem definition_10_34_implication (e : definition_10_34 E B) (c : ∀ I, ContDiffOn ℝ 1 (B I) E) : definition_10_34_closed E B"
   },
   {
     "id": "P284L035.remarks_10_35_a",
@@ -57344,11 +57364,22 @@
     "synthetic_identifier": true,
     "source_review": "image-reviewed",
     "summary": "Symmetry of the partial derivatives characterizes closed one-forms.",
-    "status": "inventoried",
-    "dependencies": [],
+    "status": "verified",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P265L004.definition_10_13_zero",
+      "P265L020.definition_10_13_permute",
+      "P269L037.definition_10_18",
+      "P269L029.definition_10_18_continuous",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_density_detect",
+      "support.ch10.helper_partial_pair",
+      "support.ch10.helper_coordinate_pair"
+    ],
     "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_a",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedOneForm",
-    "lean_file": null
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+    "formal_statement": "theorem remarks_10_35_a (o : IsOpen E) (c : ∀ I, ContDiffOn ℝ 1 (ω I) E) : definition_10_34_closed E ω ↔ ∀ x ∈ E, ∀ i j : Fin n, fderiv ℝ (ω (fun _ => i)) x (vec j) = fderiv ℝ (ω (fun _ => j)) x (vec i)"
   },
   {
     "id": "P283L030.theorem_10_33_projection",
@@ -57379,5 +57410,239 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnitProjectionMinors",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Stokes.lean",
     "formal_statement": "theorem theorem_10_33_projection (r : Fin (k+1)) (v : R k) : J r.succAbove (face r.succ) v = 1 ∧ J r.succAbove (S (theorem_10_33_upper r)) v = 1"
+  },
+  {
+    "id": "P285L006.remarks_10_35_primitive",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 285,
+      "printed_page": "276",
+      "line_start": 6,
+      "line_end": 13
+    },
+    "original_identifier": "remarks 10 35 primitive",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Exactness of a one-form means having a global scalar potential with the given partials.",
+    "status": "verified",
+    "dependencies": [
+      "P263L003.definition_10_10_compact",
+      "P269L037.definition_10_18",
+      "P269L029.definition_10_18_continuous",
+      "P284L020.definition_10_34",
+      "support.ch10.helper_one_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_primitive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OneFormPotential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+    "formal_statement": "theorem remarks_10_35_primitive (o : IsOpen E) (c : ∀ I, ContinuousOn (ω I) E) : definition_10_34 E ω ↔ ∃ g : (R n) → ℝ, ContDiffOn ℝ 1 g E ∧ ∀ x ∈ E, ∀ i : Fin n, fderiv ℝ g x (vec i) = ω (fun _ => i) x"
+  },
+  {
+    "id": "P285L015.remarks_10_35_b",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 285,
+      "printed_page": "276",
+      "line_start": 15,
+      "line_end": 20
+    },
+    "original_identifier": "remarks 10 35 b",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integrate an exact form by integrating its primitive on the boundary.",
+    "status": "verified",
+    "dependencies": [
+      "P265L003.definition_10_13",
+      "P269L037.definition_10_18",
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P279L025.definition_10_30_total",
+      "P281L039.theorem_10_33",
+      "support.ch10.helper_equal_integrals"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_b",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactBoundaryFormula",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "formal_statement": "theorem remarks_10_35_b (h : chain E C) (a : ∀ I, ContDiffOn ℝ 1 (A I) E) (e : eqf E B (d A)) : Cint C B = Cint (bd C) A"
+  },
+  {
+    "id": "P285L021.remarks_10_35_same",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 285,
+      "printed_page": "276",
+      "line_start": 21,
+      "line_end": 25
+    },
+    "original_identifier": "remarks 10 35 same",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Chains with equal boundary functionals integrate exact forms equally.",
+    "status": "verified",
+    "dependencies": [
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P279L025.definition_10_30_total",
+      "P284L020.definition_10_34",
+      "P285L015.remarks_10_35_b"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_same",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SameBoundaryExactIntegrals",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "formal_statement": "theorem remarks_10_35_same {D : List (ℤˣ × ((R (k+1)) → R n))} (h : chain E C) (j : chain E D) (e : definition_10_34 E B) (p : ∀ A : (Fin k → Fin n) → (R n) → ℝ, (∀ I, ContinuousOn (A I) E) → Cint (bd C) A = Cint (bd D) A) : Cint C B = Cint D B"
+  },
+  {
+    "id": "P285L027.remarks_10_35_cycle",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 285,
+      "printed_page": "276",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "original_identifier": "remarks 10 35 cycle",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Exact forms have zero integral over cycles.",
+    "status": "verified",
+    "dependencies": [
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P279L025.definition_10_30_total",
+      "P284L020.definition_10_34",
+      "P285L015.remarks_10_35_b"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_cycle",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactVanishesOnCycles",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "formal_statement": "theorem remarks_10_35_cycle (h : chain E C) (e : definition_10_34 E B) (p : ∀ A : (Fin k → Fin n) → (R n) → ℝ, (∀ I, ContinuousOn (A I) E) → Cint (bd C) A = 0) : Cint C B = 0"
+  },
+  {
+    "id": "P285L030.remarks_10_35_loop",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 285,
+      "printed_page": "276",
+      "line_start": 30,
+      "line_end": 31
+    },
+    "original_identifier": "remarks 10 35 loop",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Exact one-forms integrate to zero on closed differentiable curves.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P263L026.definition_10_11_line",
+      "P269L046.example_10_19_chain",
+      "P284L020.definition_10_34",
+      "P285L006.remarks_10_35_primitive"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_loop",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PotentialOnLoop",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Exact.lean",
+    "formal_statement": "theorem remarks_10_35_loop {γ : ℝ → R n} {a b : ℝ} (ab : a ≤ b) (c : ∀ I, ContinuousOn (ω I) E) (e : definition_10_34 E ω) (v : MapsTo γ (Icc a b) E) (h : ∀ t ∈ Icc a b, ContDiffAt ℝ 1 γ t) (p : γ a = γ b) : F ω ((fun u : R 1 => u 0) ⁻¹' Icc a b) (fun u => γ (u 0)) = 0"
+  },
+  {
+    "id": "P285L033.remarks_10_35_c",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 285,
+      "printed_page": "276",
+      "line_start": 33,
+      "line_end": 42
+    },
+    "original_identifier": "remarks 10 35 c",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A closed form integrates to zero on any boundary inside its domain.",
+    "status": "verified",
+    "dependencies": [
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P279L025.definition_10_30_total",
+      "P281L039.theorem_10_33",
+      "P284L023.definition_10_34_closed",
+      "support.ch10.helper_equal_integrals",
+      "support.ch10.helper_zero_chain"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_c",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ClosedVanishesOnBoundaries",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "formal_statement": "theorem remarks_10_35_c (h : chain E C) (a : definition_10_34_closed E A) : Cint (bd C) A = 0"
+  },
+  {
+    "id": "P285L044.remarks_10_35_d",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 285,
+      "printed_page": "276",
+      "line_start": 44,
+      "line_end": 47
+    },
+    "original_identifier": "remarks 10 35 d",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Two applications of Stokes give zero on a double boundary for C2 tests.",
+    "status": "verified",
+    "dependencies": [
+      "P269L037.definition_10_18",
+      "P270L020.theorem_10_20_b",
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P279L025.definition_10_30_total",
+      "P281L039.theorem_10_33",
+      "support.ch10.helper_boundary_chain",
+      "support.ch10.helper_equal_integrals",
+      "support.ch10.helper_zero_chain"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_d",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoundarySquaredSmooth",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "formal_statement": "theorem remarks_10_35_d {D : List (ℤˣ × ((R (k+2)) → R n))} (h : chain E D) (o : IsOpen E) (a : ∀ I, ContDiffOn ℝ 2 (A I) E) : Cint (bd (bd D)) A = 0"
+  },
+  {
+    "id": "P285L049.remarks_10_35_boundary",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 285,
+      "printed_page": "276",
+      "line_start": 49,
+      "line_end": 52
+    },
+    "original_identifier": "remarks 10 35 boundary",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The double boundary vanishes on every continuous form.",
+    "status": "verified",
+    "dependencies": [
+      "P279L003.definition_10_30_chain",
+      "P279L003.definition_10_30_integral",
+      "P279L025.definition_10_30_total",
+      "P285L044.remarks_10_35_d",
+      "support.ch10.helper_chain_dense",
+      "support.ch10.helper_boundary_chain",
+      "support.ch10.helper_chain_compact"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.remarks_10_35_boundary",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BoundarySquared",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Closed.lean",
+    "formal_statement": "theorem remarks_10_35_boundary {D : List (ℤˣ × ((R (k+2)) → R n))} (h : chain E D) (a : ∀ I, ContinuousOn (A I) E) : Cint (bd (bd D)) A = 0"
   }
 ]

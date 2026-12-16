@@ -50,3 +50,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StokesFaces
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Stokes
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothDensity
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Independence
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Closed
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Detection
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Exact
