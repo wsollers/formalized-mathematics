@@ -1,0 +1,5 @@
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Powers
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Higher
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Abel
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Recenter
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exponential

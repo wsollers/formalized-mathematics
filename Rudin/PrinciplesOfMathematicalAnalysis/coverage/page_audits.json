@@ -6537,5 +6537,237 @@
       "P180L006",
       "P180L010"
     ]
+  },
+  "181": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "7c8e0992b32213ccccdd075f281af2626d90488a831fbf18b68eb20ac696696a",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P181L005.expansion"
+    ],
+    "excluded_ids": [
+      "P181L001",
+      "P181L003",
+      "P181L005",
+      "P181L007",
+      "P181L010",
+      "P181L014",
+      "P181L016",
+      "P181L020"
+    ]
+  },
+  "182": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "d2230c94757a622ebe67c612063d35ccb5d86bf71c13d602b704b6a8221d1c09",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P182L003.theorem_8_1",
+      "P182L011.theorem_8_1_uniform",
+      "P182L011.theorem_8_1_open",
+      "P182L042.theorem_8_1_higher",
+      "P182L049.theorem_8_1_center"
+    ],
+    "excluded_ids": [
+      "P182L001",
+      "P182L003",
+      "P182L005",
+      "P182L007",
+      "P182L009",
+      "P182L011",
+      "P182L014",
+      "P182L016",
+      "P182L021",
+      "P182L025",
+      "P182L027",
+      "P182L029",
+      "P182L031",
+      "P182L033",
+      "P182L037",
+      "P182L040",
+      "P182L042",
+      "P182L045",
+      "P182L047",
+      "P182L052"
+    ]
+  },
+  "183": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "d9964f653d08c39609cc4453ce9093315dc6cf2b12e0165aa95837b60e8bea82",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P182L042.theorem_8_1_higher",
+      "P182L049.theorem_8_1_center",
+      "P183L006.coefficient_recovery",
+      "P183L021.endpoint",
+      "P183L025.theorem_8_2",
+      "P183L025.theorem_8_2_real"
+    ],
+    "excluded_ids": [
+      "P183L001",
+      "P183L003",
+      "P183L006",
+      "P183L012",
+      "P183L017",
+      "P183L019",
+      "P183L021",
+      "P183L025",
+      "P183L027",
+      "P183L029",
+      "P183L031",
+      "P183L033",
+      "P183L035",
+      "P183L041",
+      "P183L043",
+      "P183L049"
+    ]
+  },
+  "184": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "ee6b0bb260fcdd2d14537b242d79a8725bd36ae21bb514208c4181ee3125b7ef",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P183L025.theorem_8_2",
+      "P184L012.abel_product",
+      "P184L029.theorem_8_3",
+      "P183L025.theorem_8_2_real"
+    ],
+    "excluded_ids": [
+      "P184L001",
+      "P184L003",
+      "P184L007",
+      "P184L010",
+      "P184L012",
+      "P184L015",
+      "P184L017",
+      "P184L021",
+      "P184L025",
+      "P184L029",
+      "P184L032",
+      "P184L035",
+      "P184L037"
+    ]
+  },
+  "185": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "0b3c379512f7ac86b3d52f6dbb613f1fbf31df196f10808a4035ef5b9c8fd762",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P184L029.theorem_8_3",
+      "P185L026.theorem_8_4",
+      "P185L026.theorem_8_4_open"
+    ],
+    "excluded_ids": [
+      "P185L001",
+      "P185L003",
+      "P185L009",
+      "P185L013",
+      "P185L015",
+      "P185L017",
+      "P185L019",
+      "P185L021",
+      "P185L024",
+      "P185L026",
+      "P185L029",
+      "P185L032",
+      "P185L035",
+      "P185L037",
+      "P185L039",
+      "P185L042",
+      "P185L044",
+      "P185L048",
+      "P185L050"
+    ]
+  },
+  "186": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "9a4804f78d82d55ac7d14ca6eada7c388661e84aad1a053d2a7495c959d352e6",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P185L026.theorem_8_4",
+      "P186L019.theorem_8_5",
+      "P185L026.theorem_8_4_open"
+    ],
+    "excluded_ids": [
+      "P186L001",
+      "P186L003",
+      "P186L007",
+      "P186L009",
+      "P186L011",
+      "P186L013",
+      "P186L016",
+      "P186L019",
+      "P186L023",
+      "P186L025",
+      "P186L028",
+      "P186L030",
+      "P186L033",
+      "P186L035",
+      "P186L037",
+      "P186L039"
+    ]
+  },
+  "187": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "689dad9177aa79bc43c1da5f1f423271c311f8c008f4baf2ac92a20034cd78fb",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P186L019.theorem_8_5",
+      "P187L028.exponential_series",
+      "P187L035.exponential_add",
+      "P187L044.exponential_inverse"
+    ],
+    "excluded_ids": [
+      "P187L001",
+      "P187L003",
+      "P187L006",
+      "P187L008",
+      "P187L011",
+      "P187L013",
+      "P187L016",
+      "P187L019",
+      "P187L023",
+      "P187L027",
+      "P187L030",
+      "P187L032",
+      "P187L034",
+      "P187L037",
+      "P187L039",
+      "P187L042"
+    ]
+  },
+  "188": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "3e985ba919b2e49785b34c144fbb99fa9e941e56f9884eb931c0f12550ae2219",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P187L044.exponential_inverse",
+      "P188L003.exponential_real",
+      "P188L009.exponential_deriv",
+      "P188L015.exponential_sum",
+      "P188L017.exponential_nat",
+      "P188L020.exponential_fraction",
+      "P188L022.exponential_rational",
+      "P188L027.power_supremum",
+      "P188L032.exponential_power"
+    ],
+    "excluded_ids": [
+      "P188L001",
+      "P188L003",
+      "P188L009",
+      "P188L011",
+      "P188L025",
+      "P188L029",
+      "P188L031",
+      "P188L034",
+      "P188L038"
+    ]
   }
 }

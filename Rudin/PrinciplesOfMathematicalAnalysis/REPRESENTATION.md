@@ -801,3 +801,18 @@ continuity on the compact strip cut out by the solution bound controls
 the residual. Extending the limiting right side constantly outside
 the time interval gives a primitive with ordinary endpoint derivatives.
 No Lipschitz condition on the field or uniqueness is assumed.
+
+## Chapter 8
+
+The real variable acts by scalar multiplication on coefficients in a
+complete real normed space. This includes real and complex coefficients.
+A positive convergent test point gives interior estimates. On an open
+interval choose such a point between the evaluation radius and the
+endpoint. This also handles infinite radius by arbitrary finite tests.
+The derivative series starts at index zero after shifting by the order
+of differentiation. Falling factorials are Nat.descFactorial.
+Mathlib's multilinear series changes the center and the center derivative
+formula recovers its coefficients. Abel limits use initial segment sums
+to include conditional convergence. Complex.exp is identified with the
+factorial series. The strict rational cut in (33) is proved separately
+from Chapter 1's non-strict cut.

@@ -1352,56 +1352,56 @@
       "printed_page": "172",
       "source_text_sha256": "7c8e0992b32213ccccdd075f281af2626d90488a831fbf18b68eb20ac696696a",
       "line_count": 24,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 182,
       "printed_page": "173",
       "source_text_sha256": "d2230c94757a622ebe67c612063d35ccb5d86bf71c13d602b704b6a8221d1c09",
       "line_count": 52,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 183,
       "printed_page": "174",
       "source_text_sha256": "d9964f653d08c39609cc4453ce9093315dc6cf2b12e0165aa95837b60e8bea82",
       "line_count": 49,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 184,
       "printed_page": "175",
       "source_text_sha256": "ee6b0bb260fcdd2d14537b242d79a8725bd36ae21bb514208c4181ee3125b7ef",
       "line_count": 39,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 185,
       "printed_page": "176",
       "source_text_sha256": "0b3c379512f7ac86b3d52f6dbb613f1fbf31df196f10808a4035ef5b9c8fd762",
       "line_count": 54,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 186,
       "printed_page": "177",
       "source_text_sha256": "9a4804f78d82d55ac7d14ca6eada7c388661e84aad1a053d2a7495c959d352e6",
       "line_count": 46,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 187,
       "printed_page": "178",
       "source_text_sha256": "689dad9177aa79bc43c1da5f1f423271c311f8c008f4baf2ac92a20034cd78fb",
       "line_count": 45,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 188,
       "printed_page": "179",
       "source_text_sha256": "3e985ba919b2e49785b34c144fbb99fa9e941e56f9884eb931c0f12550ae2219",
       "line_count": 44,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 189,
@@ -148148,2227 +148148,645 @@
       "formal_statement": "theorem exercise_7_26 {d : \u2115} {\u03c6 : \u211d \u00d7 EuclideanSpace \u211d (Fin d) \u2192 EuclideanSpace \u211d (Fin d)} (C : ContinuousOn \u03c6 (J \u00d7\u02e2 univ)) (B : \u2200 t \u2208 J, \u2200 y, \u2016\u03c6 (t,y)\u2016 \u2264 M) (c : EuclideanSpace \u211d (Fin d)) : \u2203 f : \u211d \u2192 EuclideanSpace \u211d (Fin d), f 0 = c \u2227 \u2200 t \u2208 J, HasDerivAt f (\u03c6 (t,f t)) t"
     },
     {
-      "id": "P181L001",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 181,
-        "printed_page": "172",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P181L003",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 181,
-        "printed_page": "172",
-        "line_start": 3,
-        "line_end": 3
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P181L005",
-      "kind": "source-candidate",
+      "id": "P181L005.expansion",
+      "kind": "definition",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 181,
         "printed_page": "172",
         "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P181L007",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 181,
-        "printed_page": "172",
-        "line_start": 7,
-        "line_end": 8
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P181L010",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 181,
-        "printed_page": "172",
-        "line_start": 10,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P181L014",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 181,
-        "printed_page": "172",
-        "line_start": 14,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P181L016",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 181,
-        "printed_page": "172",
-        "line_start": 16,
-        "line_end": 18
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P181L020",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 181,
-        "printed_page": "172",
-        "line_start": 20,
         "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "expansion",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Representation by a power series about a real center on an open interval.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.expansion",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerExpansion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+      "formal_statement": "def expansion (c : \u2115 \u2192 E) (a : \u211d) (f : \u211d \u2192 E) (R : \u211d)"
     },
     {
-      "id": "P182L001",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L003",
-      "kind": "source-candidate",
+      "id": "P182L003.theorem_8_1",
+      "kind": "theorem",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 182,
         "printed_page": "173",
         "line_start": 3,
-        "line_end": 3
+        "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 8 1",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Termwise first derivative inside the convergence interval.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch08.helper_sum",
+        "support.ch08.helper_diff",
+        "support.ch08.helper_majorants"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_1",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerSeriesDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+      "formal_statement": "theorem theorem_8_1 (h : Summable fun n => r^n \u2022 c n) (hx : |x| < r) : HasDerivAt (PowerValue c) (PowerValue (DerivedCoefficients c) x) x"
     },
     {
-      "id": "P182L005",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 5,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L007",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L009",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L011",
-      "kind": "source-candidate",
+      "id": "P182L011.theorem_8_1_open",
+      "kind": "claim",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 182,
         "printed_page": "173",
         "line_start": 11,
-        "line_end": 12
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L014",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 14,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L016",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 16,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L021",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 21,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L025",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 25,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L027",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 27,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L029",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 29,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L031",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 31,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L033",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 33,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L037",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 37,
-        "line_end": 38
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L040",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 40,
         "line_end": 40
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 8 1 open",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Continuity and differentiability from convergence on the open interval.",
+      "status": "verified",
+      "dependencies": [
+        "P182L003.theorem_8_1",
+        "support.ch08.helper_sum",
+        "support.ch08.helper_diff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_1_open",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerSeriesOnOpenInterval",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+      "formal_statement": "theorem theorem_8_1_open (C : \u2200 t : \u211d, |t| < r \u2192 Summable fun n => t^n \u2022 c n) (hx : |x| < r) : ContinuousAt (PowerValue c) x \u2227 HasDerivAt (PowerValue c) (PowerValue (DerivedCoefficients c) x) x"
     },
     {
-      "id": "P182L042",
-      "kind": "source-candidate",
+      "id": "P182L011.theorem_8_1_uniform",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 182,
+        "printed_page": "173",
+        "line_start": 11,
+        "line_end": 24
+      },
+      "original_identifier": "theorem 8 1 uniform",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Uniform convergence on every smaller closed interval.",
+      "status": "verified",
+      "dependencies": [
+        "P157L035.theorem_7_10",
+        "support.ch08.helper_majorants",
+        "support.ch08.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_1_uniform",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.UniformPowerSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+      "formal_statement": "theorem theorem_8_1_uniform (h : Summable fun n => r^n \u2022 c n) (p : 0 \u2264 s) (q : s < r) : Chapter07.UniformSeries (fun n (t : \u211d) => t^n \u2022 c n) (PowerValue c) (Icc (-s) s)"
+    },
+    {
+      "id": "P182L042.theorem_8_1_higher",
+      "kind": "claim",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 182,
         "printed_page": "173",
         "line_start": 42,
-        "line_end": 43
+        "line_end": 4,
+        "pdf_page_end": 183
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 8 1 higher",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "All successive derivatives and their convergent falling-factorial series.",
+      "status": "verified",
+      "dependencies": [
+        "P182L003.theorem_8_1",
+        "support.ch08.helper_sum",
+        "support.ch08.helper_interior",
+        "support.ch08.helper_iter",
+        "support.ch08.helper_succ"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_1_higher",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerSeriesHigherDerivatives",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Higher.lean",
+      "formal_statement": "theorem theorem_8_1_higher (h : Summable fun n => r^n \u2022 c n) (hx : |x| < r) (k : \u2115) : HasSum (fun n => x^n \u2022 HigherCoefficients c k n) (iteratedDeriv k (PowerValue c) x) \u2227 HasDerivAt (iteratedDeriv k (PowerValue c)) (PowerValue (HigherCoefficients c (k+1)) x) x"
     },
     {
-      "id": "P182L045",
-      "kind": "source-candidate",
+      "id": "P182L049.theorem_8_1_center",
+      "kind": "claim",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 182,
         "printed_page": "173",
-        "line_start": 45,
-        "line_end": 45
+        "line_start": 49,
+        "line_end": 4,
+        "pdf_page_end": 183
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 8 1 center",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Factorial multiple of each coefficient at zero.",
+      "status": "verified",
+      "dependencies": [
+        "P182L042.theorem_8_1_higher",
+        "support.ch08.helper_iter",
+        "support.ch08.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_1_center",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DerivativesAtCenter",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Higher.lean",
+      "formal_statement": "theorem theorem_8_1_center (h : Summable fun n => r^n \u2022 c n) (p : 0 < r) (k : \u2115) : iteratedDeriv k (PowerValue c) 0 = (k.factorial : \u211d) \u2022 c k"
     },
     {
-      "id": "P182L047",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 47,
-        "line_end": 50
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P182L052",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 182,
-        "printed_page": "173",
-        "line_start": 52,
-        "line_end": 52
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L001",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L003",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L006",
-      "kind": "source-candidate",
+      "id": "P183L006.coefficient_recovery",
+      "kind": "claim",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 183,
         "printed_page": "174",
         "line_start": 6,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L012",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 12,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L017",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 17,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L019",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 19,
         "line_end": 19
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "coefficient recovery",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The derivatives of any function represented near a center determine its coefficients. The smooth counterexample is deferred to Exercise 1.",
+      "status": "verified",
+      "dependencies": [
+        "P182L049.theorem_8_1_center",
+        "P181L005.expansion",
+        "support.ch08.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.coefficient_recovery",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CoefficientRecovery",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+      "formal_statement": "theorem coefficient_recovery {a : \u211d} {f : \u211d \u2192 E} (h : PowerExpansion c a f r) (p : 0 < r) (k : \u2115) : iteratedDeriv k f a = (k.factorial:\u211d) \u2022 c k"
     },
     {
-      "id": "P183L021",
-      "kind": "source-candidate",
+      "id": "P183L021.endpoint",
+      "kind": "claim",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 183,
         "printed_page": "174",
         "line_start": 21,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L025",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 25,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L027",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 27,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L029",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 29,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L031",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 31,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L033",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 33,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L035",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 35,
-        "line_end": 39
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L041",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 41,
-        "line_end": 41
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L043",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 43,
-        "line_end": 47
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P183L049",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 183,
-        "printed_page": "174",
-        "line_start": 49,
-        "line_end": 49
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L001",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L003",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 3,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L007",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 7,
-        "line_end": 8
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L010",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 10,
-        "line_end": 10
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L012",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 12,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L015",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 15,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L017",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 17,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L021",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 21,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L025",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 25,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L029",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 29,
-        "line_end": 30
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L032",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 32,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L035",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 35,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P184L037",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 184,
-        "printed_page": "175",
-        "line_start": 37,
-        "line_end": 39
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L001",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L003",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 3,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L009",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 9,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L013",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 13,
-        "line_end": 13
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L015",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 15,
-        "line_end": 15
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L017",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 17,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L019",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 19,
-        "line_end": 19
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L021",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 21,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L024",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 24,
         "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "endpoint",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "One-sided limiting value at a positive endpoint of convergence.",
+      "status": "verified",
+      "dependencies": [
+        "P183L025.theorem_8_2"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.endpoint",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AbelAtPositiveEndpoint",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Abel.lean",
+      "formal_statement": "theorem endpoint {c : \u2115 \u2192 \u2102} {s : \u2102} {R : \u211d} (p : 0 < R) (h : Tendsto (fun n => \u2211 i \u2208 range n, c i * (R:\u2102)^i) atTop (\ud835\udcdd s)) : Tendsto (fun x : \u211d => \u2211' n, c n * (x:\u2102)^n) (\ud835\udcdd[<] R) (\ud835\udcdd s)"
     },
     {
-      "id": "P185L026",
-      "kind": "source-candidate",
+      "id": "P183L025.theorem_8_2",
+      "kind": "theorem",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 183,
+        "printed_page": "174",
+        "line_start": 25,
+        "line_end": 10,
+        "pdf_page_end": 184
+      },
+      "original_identifier": "theorem 8 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Abel limit from the left for a convergent series of complex coefficients.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_2",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AbelLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Abel.lean",
+      "formal_statement": "theorem theorem_8_2 {c : \u2115 \u2192 \u2102} {s : \u2102} (h : Tendsto (fun n => \u2211 i \u2208 range n, c i) atTop (\ud835\udcdd s)) : Tendsto (fun x : \u211d => \u2211' n, c n * (x:\u2102)^n) (\ud835\udcdd[<] 1) (\ud835\udcdd s)"
+    },
+    {
+      "id": "P183L025.theorem_8_2_real",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 183,
+        "printed_page": "174",
+        "line_start": 25,
+        "line_end": 10,
+        "pdf_page_end": 184
+      },
+      "original_identifier": "theorem 8 2",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Abel limit from the left for a convergent series of complex coefficients.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_2_real",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealAbelLimit",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Abel.lean",
+      "formal_statement": "theorem theorem_8_2_real {c : \u2115 \u2192 \u211d} {s : \u211d} (h : Tendsto (fun n => \u2211 i \u2208 range n, c i) atTop (\ud835\udcdd s)) : Tendsto (fun x : \u211d => \u2211' n, c n * x^n) (\ud835\udcdd[<] 1) (\ud835\udcdd s)"
+    },
+    {
+      "id": "P184L012.abel_product",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 184,
+        "printed_page": "175",
+        "line_start": 12,
+        "line_end": 25
+      },
+      "original_identifier": "abel product",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The sum of a convergent Cauchy product is the product of the two series sums.",
+      "status": "verified",
+      "dependencies": [
+        "P068L003.definition_3_21",
+        "P082L009.definition_3_48",
+        "P084L027.theorem_3_51"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.abel_product",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AbelProductApplication",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Abel.lean",
+      "formal_statement": "theorem abel_product (a b : \u2115 \u2192 \u2102) (A B C : \u2102) (ha : definition_3_21 a A) (hb : definition_3_21 b B) (hc : definition_3_21 (definition_3_48 a b) C) : C = A*B"
+    },
+    {
+      "id": "P184L029.theorem_8_3",
+      "kind": "theorem",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 184,
+        "printed_page": "175",
+        "line_start": 29,
+        "line_end": 24,
+        "pdf_page_end": 185
+      },
+      "original_identifier": "theorem 8 3",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Summability of absolute row sums permits interchange of summation.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_3",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AbsoluteDoubleSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Abel.lean",
+      "formal_statement": "theorem theorem_8_3 {E : Type*} [NormedAddCommGroup E] [CompleteSpace E] {a : \u2115 \u2192 \u2115 \u2192 E} (h : \u2200 i, Summable fun j => \u2016a i j\u2016) (H : Summable fun i => \u2211' j, \u2016a i j\u2016) : Summable (Function.uncurry a) \u2227 (\u2211' i, \u2211' j, a i j) = \u2211' j, \u2211' i, a i j"
+    },
+    {
+      "id": "P185L026.theorem_8_4",
+      "kind": "theorem",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 185,
         "printed_page": "176",
         "line_start": 26,
-        "line_end": 27
+        "line_end": 17,
+        "pdf_page_end": 186
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 8 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Recentering with Taylor coefficients on the guaranteed smaller interval.",
+      "status": "verified",
+      "dependencies": [
+        "P183L006.coefficient_recovery",
+        "support.ch08.helper_translated",
+        "P181L005.expansion",
+        "support.ch08.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_4",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TaylorReexpansion",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+      "formal_statement": "theorem theorem_8_4 (h : Summable fun n => r^n \u2022 c n) {a : \u211d} (ha : |a| < r) : PowerExpansion (fun k => (k.factorial:\u211d)\u207b\u00b9 \u2022 iteratedDeriv k (PowerValue c) a) a (PowerValue c) (r-|a|)"
     },
     {
-      "id": "P185L029",
-      "kind": "source-candidate",
+      "id": "P185L026.theorem_8_4_open",
+      "kind": "claim",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 185,
         "printed_page": "176",
-        "line_start": 29,
-        "line_end": 30
+        "line_start": 26,
+        "line_end": 17,
+        "pdf_page_end": 186
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 8 4",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Recentering with Taylor coefficients on the guaranteed smaller interval.",
+      "status": "verified",
+      "dependencies": [
+        "P185L026.theorem_8_4",
+        "P181L005.expansion",
+        "support.ch08.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_4_open",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TaylorOnOpenInterval",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+      "formal_statement": "theorem theorem_8_4_open {a : \u211d} (ha : |a| < r) (C : \u2200 t : \u211d, |t| < r \u2192 Summable fun n => t^n \u2022 c n) : PowerExpansion (fun k => (k.factorial:\u211d)\u207b\u00b9 \u2022 iteratedDeriv k (PowerValue c) a) a (PowerValue c) (r-|a|)"
     },
     {
-      "id": "P185L032",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 32,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L035",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 35,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L037",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 37,
-        "line_end": 37
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L039",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 39,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L042",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 42,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L044",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 44,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L048",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 48,
-        "line_end": 48
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P185L050",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 185,
-        "printed_page": "176",
-        "line_start": 50,
-        "line_end": 54
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L001",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L003",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 3,
-        "line_end": 5
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L007",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 7,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L009",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L011",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 11,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L013",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 13,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L016",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 16,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L019",
-      "kind": "source-candidate",
+      "id": "P186L019.theorem_8_5",
+      "kind": "theorem",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 186,
         "printed_page": "177",
         "line_start": 19,
+        "line_end": 25,
+        "pdf_page_end": 187
+      },
+      "original_identifier": "theorem 8 5",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "An interior accumulation point of equality implies coefficient equality and equality throughout the interval.",
+      "status": "verified",
+      "dependencies": [
+        "P182L049.theorem_8_1_center",
+        "support.ch08.helper_ball",
+        "support.ch08.helper_sum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_5",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerSeriesIdentity",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+      "formal_statement": "theorem theorem_8_5 {d : \u2115 \u2192 E} (p : 0 < r) (C : \u2200 t : \u211d, |t| < r \u2192 Summable fun n => t^n \u2022 c n) (D : \u2200 t : \u211d, |t| < r \u2192 Summable fun n => t^n \u2022 d n) (hx : |x| < r) (H : \u2203\u1da0 t in \ud835\udcdd[\u2260] x, PowerValue c t = PowerValue d t) : c = d \u2227 EqOn (PowerValue c) (PowerValue d) (Ioo (-r) r)"
+    },
+    {
+      "id": "P187L028.exponential_series",
+      "kind": "definition",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 187,
+        "printed_page": "178",
+        "line_start": 28,
+        "line_end": 35
+      },
+      "original_identifier": "exponential series",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Factorial expansion of the complex exponential at every argument.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_series",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ComplexExponentialSeries",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem exponential_series (z : \u2102) : HasSum (fun n : \u2115 => z^n / n.factorial) (Complex.exp z)"
+    },
+    {
+      "id": "P187L035.exponential_add",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 187,
+        "printed_page": "178",
+        "line_start": 35,
+        "line_end": 43
+      },
+      "original_identifier": "exponential add",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Exponential maps addition to multiplication.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_add",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialAddition",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem exponential_add (z w : \u2102) : Complex.exp (z+w) = Complex.exp z * Complex.exp w"
+    },
+    {
+      "id": "P187L044.exponential_inverse",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 187,
+        "printed_page": "178",
+        "line_start": 44,
+        "line_end": 3,
+        "pdf_page_end": 188
+      },
+      "original_identifier": "exponential inverse",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Opposite arguments give inverse nonzero exponentials.",
+      "status": "verified",
+      "dependencies": [
+        "P187L035.exponential_add"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_inverse",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialInverse",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem exponential_inverse (z : \u2102) : Complex.exp z * Complex.exp (-z) = 1 \u2227 Complex.exp z \u2260 0"
+    },
+    {
+      "id": "P188L003.exponential_real",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 188,
+        "printed_page": "179",
+        "line_start": 3,
+        "line_end": 7
+      },
+      "original_identifier": "exponential real",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Positivity, strict increase and both infinite limits on the real line.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_real",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialOrderAndLimits",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem exponential_real : (\u2200 x, 0 < Real.exp x) \u2227 StrictMono Real.exp \u2227 Tendsto Real.exp atTop atTop \u2227 Tendsto Real.exp atBot (\ud835\udcdd 0)"
+    },
+    {
+      "id": "P188L009.exponential_deriv",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 188,
+        "printed_page": "179",
+        "line_start": 9,
+        "line_end": 14
+      },
+      "original_identifier": "exponential deriv",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The complex exponential is its own derivative.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_deriv",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialDerivative",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem exponential_deriv (z : \u2102) : HasDerivAt Complex.exp (Complex.exp z) z"
+    },
+    {
+      "id": "P188L015.exponential_sum",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 188,
+        "printed_page": "179",
+        "line_start": 15,
+        "line_end": 16
+      },
+      "original_identifier": "exponential sum",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "A finite sum in the exponent gives a finite product.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_sum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialFiniteSum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem exponential_sum {\u03b9 : Type*} (s : Finset \u03b9) (z : \u03b9 \u2192 \u2102) : Complex.exp (\u2211 i \u2208 s, z i) = \u220f i \u2208 s, Complex.exp (z i)"
+    },
+    {
+      "id": "P188L017.exponential_nat",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 188,
+        "printed_page": "179",
+        "line_start": 17,
+        "line_end": 19
+      },
+      "original_identifier": "exponential nat",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Natural argument gives a power of the factorial-series constant.",
+      "status": "verified",
+      "dependencies": [
+        "P072L045.definition_3_30",
+        "P072L045.definition_3_30_eq_exp"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_nat",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialNaturalPower",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem exponential_nat (n : \u2115) : Real.exp n = definition_3_30 ^ n"
+    },
+    {
+      "id": "P188L020.exponential_fraction",
+      "kind": "claim",
+      "chapter": 8,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 188,
+        "printed_page": "179",
+        "line_start": 20,
         "line_end": 21
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exponential fraction",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The denominator power at a positive fraction gives the numerator power of e.",
+      "status": "verified",
+      "dependencies": [
+        "P072L045.definition_3_30",
+        "P188L017.exponential_nat"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_fraction",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialRationalRoot",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem exponential_fraction {m n : \u2115} (hm : 0 < m) : Real.exp ((n:\u211d)/m)^m = definition_3_30^n"
     },
     {
-      "id": "P186L023",
-      "kind": "source-candidate",
+      "id": "P188L022.exponential_rational",
+      "kind": "claim",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 23,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L025",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 25,
+        "pdf_page": 188,
+        "printed_page": "179",
+        "line_start": 22,
         "line_end": 26
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exponential rational",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The exponential agrees with rational powers of e.",
+      "status": "verified",
+      "dependencies": [
+        "P072L045.definition_3_30",
+        "P072L045.definition_3_30_eq_exp"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_rational",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialRationalPower",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem exponential_rational (p : \u211a) : Real.exp p = definition_3_30 ^ (p:\u211d)"
     },
     {
-      "id": "P186L028",
-      "kind": "source-candidate",
+      "id": "P188L027.power_supremum",
+      "kind": "claim",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 28,
-        "line_end": 28
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L030",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 30,
-        "line_end": 31
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L033",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 33,
-        "line_end": 33
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L035",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 35,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L037",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 37,
-        "line_end": 37
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P186L039",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 186,
-        "printed_page": "177",
-        "line_start": 39,
-        "line_end": 46
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L001",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L003",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 3,
-        "line_end": 4
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L006",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 6,
-        "line_end": 6
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L008",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 8,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L011",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 11,
-        "line_end": 11
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L013",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 13,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L016",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 16,
-        "line_end": 17
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L019",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 19,
-        "line_end": 21
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L023",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 23,
-        "line_end": 25
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L027",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
+        "pdf_page": 188,
+        "printed_page": "179",
         "line_start": 27,
-        "line_end": 28
+        "line_end": 32
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "power supremum",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "For bases above one, strictly smaller rational exponents suffice for the supremum.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.power_supremum",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StrictRationalPowerSupremum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem power_supremum {b : \u211d} (hb : 1 < b) (x : \u211d) : IsLUB {y : \u211d | \u2203 t : \u211a, (t:\u211d) < x \u2227 y = b^(t:\u211d)} (b^x)"
     },
     {
-      "id": "P187L030",
-      "kind": "source-candidate",
+      "id": "P188L032.exponential_power",
+      "kind": "claim",
       "chapter": 8,
       "source": {
         "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 30,
-        "line_end": 30
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L032",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
+        "pdf_page": 188,
+        "printed_page": "179",
         "line_start": 32,
-        "line_end": 32
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L034",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 34,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L037",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 37,
-        "line_end": 37
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L039",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 39,
-        "line_end": 40
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P187L042",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 187,
-        "printed_page": "178",
-        "line_start": 42,
-        "line_end": 45
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P188L001",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 188,
-        "printed_page": "179",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P188L003",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 188,
-        "printed_page": "179",
-        "line_start": 3,
-        "line_end": 7
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P188L009",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 188,
-        "printed_page": "179",
-        "line_start": 9,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P188L011",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 188,
-        "printed_page": "179",
-        "line_start": 11,
-        "line_end": 23
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P188L025",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 188,
-        "printed_page": "179",
-        "line_start": 25,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P188L029",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 188,
-        "printed_page": "179",
-        "line_start": 29,
-        "line_end": 29
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P188L031",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 188,
-        "printed_page": "179",
-        "line_start": 31,
-        "line_end": 32
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P188L034",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 188,
-        "printed_page": "179",
-        "line_start": 34,
-        "line_end": 36
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P188L038",
-      "kind": "source-candidate",
-      "chapter": 8,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 188,
-        "printed_page": "179",
-        "line_start": 38,
         "line_end": 44
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "exponential power",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Exponential agrees with real powers of e and their defining supremum.",
+      "status": "verified",
+      "dependencies": [
+        "P072L045.definition_3_30",
+        "P072L045.definition_3_30_eq_exp",
+        "P188L027.power_supremum"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_power",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.EulerPowerSupremum",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+      "formal_statement": "theorem exponential_power (x : \u211d) : Real.exp x = definition_3_30 ^ x \u2227 IsLUB {y : \u211d | \u2203 t : \u211a, (t:\u211d) < x \u2227 y = definition_3_30^(t:\u211d)} (Real.exp x)"
     },
     {
       "id": "P189L001",
@@ -219728,6 +218146,847 @@
       "covered_by": [
         "P180L007.exercise_7_26"
       ]
+    },
+    "P181L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P181L003": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P181L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P181L005.expansion"
+      ]
+    },
+    "P181L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P181L005.expansion"
+      ]
+    },
+    "P181L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P181L005.expansion"
+      ]
+    },
+    "P181L014": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P181L005.expansion"
+      ]
+    },
+    "P181L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P181L005.expansion"
+      ]
+    },
+    "P181L020": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P181L005.expansion"
+      ]
+    },
+    "P182L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P182L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1"
+      ]
+    },
+    "P182L005": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1"
+      ]
+    },
+    "P182L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1"
+      ]
+    },
+    "P182L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1"
+      ]
+    },
+    "P182L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_uniform",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L014": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_uniform",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_uniform",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_uniform",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L040": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_open"
+      ]
+    },
+    "P182L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L042.theorem_8_1_higher"
+      ]
+    },
+    "P182L045": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L042.theorem_8_1_higher"
+      ]
+    },
+    "P182L047": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L042.theorem_8_1_higher",
+        "P182L049.theorem_8_1_center"
+      ]
+    },
+    "P182L052": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L042.theorem_8_1_higher",
+        "P182L049.theorem_8_1_center"
+      ]
+    },
+    "P183L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L042.theorem_8_1_higher",
+        "P182L049.theorem_8_1_center"
+      ]
+    },
+    "P183L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P182L042.theorem_8_1_higher",
+        "P182L049.theorem_8_1_center"
+      ]
+    },
+    "P183L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L006.coefficient_recovery"
+      ]
+    },
+    "P183L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L006.coefficient_recovery"
+      ]
+    },
+    "P183L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L006.coefficient_recovery"
+      ]
+    },
+    "P183L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L006.coefficient_recovery"
+      ]
+    },
+    "P183L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L021.endpoint"
+      ]
+    },
+    "P183L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P183L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P183L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P183L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P183L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P183L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P183L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P183L043": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P183L049": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P184L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P184L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P184L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P184L010": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P183L025.theorem_8_2"
+      ]
+    },
+    "P184L012": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L012.abel_product"
+      ]
+    },
+    "P184L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L012.abel_product"
+      ]
+    },
+    "P184L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L012.abel_product"
+      ]
+    },
+    "P184L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L012.abel_product"
+      ]
+    },
+    "P184L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L012.abel_product"
+      ]
+    },
+    "P184L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P184L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P184L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P184L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P185L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P185L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P185L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P185L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P185L015": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P185L017": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P185L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P185L021": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P185L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P184L029.theorem_8_3"
+      ]
+    },
+    "P185L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P185L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P185L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P185L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P185L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P185L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P185L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P185L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P185L048": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P185L050": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P186L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P186L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P186L007": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P186L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P186L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P186L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P186L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P185L026.theorem_8_4"
+      ]
+    },
+    "P186L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P186L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P186L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P186L028": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P186L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P186L033": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P186L035": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P186L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P186L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P187L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P187L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P187L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P187L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P187L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P187L013": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P187L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P187L019": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P187L023": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P186L019.theorem_8_5"
+      ]
+    },
+    "P187L027": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P187L028.exponential_series"
+      ]
+    },
+    "P187L030": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P187L028.exponential_series"
+      ]
+    },
+    "P187L032": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P187L028.exponential_series"
+      ]
+    },
+    "P187L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P187L028.exponential_series",
+        "P187L035.exponential_add"
+      ]
+    },
+    "P187L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P187L035.exponential_add"
+      ]
+    },
+    "P187L039": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P187L035.exponential_add"
+      ]
+    },
+    "P187L042": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P187L035.exponential_add",
+        "P187L044.exponential_inverse"
+      ]
+    },
+    "P188L001": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P187L044.exponential_inverse"
+      ]
+    },
+    "P188L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P187L044.exponential_inverse",
+        "P188L003.exponential_real"
+      ]
+    },
+    "P188L009": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P188L009.exponential_deriv"
+      ]
+    },
+    "P188L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P188L009.exponential_deriv",
+        "P188L015.exponential_sum",
+        "P188L017.exponential_nat",
+        "P188L020.exponential_fraction",
+        "P188L022.exponential_rational"
+      ]
+    },
+    "P188L025": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P188L022.exponential_rational",
+        "P188L027.power_supremum"
+      ]
+    },
+    "P188L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P188L027.power_supremum"
+      ]
+    },
+    "P188L031": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P188L027.power_supremum",
+        "P188L032.exponential_power"
+      ]
+    },
+    "P188L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P188L032.exponential_power"
+      ]
+    },
+    "P188L038": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P188L032.exponential_power"
+      ]
     }
   },
   "page_audits": {
@@ -226269,6 +225528,238 @@
         "P180L006",
         "P180L010"
       ]
+    },
+    "181": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "7c8e0992b32213ccccdd075f281af2626d90488a831fbf18b68eb20ac696696a",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P181L005.expansion"
+      ],
+      "excluded_ids": [
+        "P181L001",
+        "P181L003",
+        "P181L005",
+        "P181L007",
+        "P181L010",
+        "P181L014",
+        "P181L016",
+        "P181L020"
+      ]
+    },
+    "182": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "d2230c94757a622ebe67c612063d35ccb5d86bf71c13d602b704b6a8221d1c09",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P182L003.theorem_8_1",
+        "P182L011.theorem_8_1_uniform",
+        "P182L011.theorem_8_1_open",
+        "P182L042.theorem_8_1_higher",
+        "P182L049.theorem_8_1_center"
+      ],
+      "excluded_ids": [
+        "P182L001",
+        "P182L003",
+        "P182L005",
+        "P182L007",
+        "P182L009",
+        "P182L011",
+        "P182L014",
+        "P182L016",
+        "P182L021",
+        "P182L025",
+        "P182L027",
+        "P182L029",
+        "P182L031",
+        "P182L033",
+        "P182L037",
+        "P182L040",
+        "P182L042",
+        "P182L045",
+        "P182L047",
+        "P182L052"
+      ]
+    },
+    "183": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "d9964f653d08c39609cc4453ce9093315dc6cf2b12e0165aa95837b60e8bea82",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P182L042.theorem_8_1_higher",
+        "P182L049.theorem_8_1_center",
+        "P183L006.coefficient_recovery",
+        "P183L021.endpoint",
+        "P183L025.theorem_8_2",
+        "P183L025.theorem_8_2_real"
+      ],
+      "excluded_ids": [
+        "P183L001",
+        "P183L003",
+        "P183L006",
+        "P183L012",
+        "P183L017",
+        "P183L019",
+        "P183L021",
+        "P183L025",
+        "P183L027",
+        "P183L029",
+        "P183L031",
+        "P183L033",
+        "P183L035",
+        "P183L041",
+        "P183L043",
+        "P183L049"
+      ]
+    },
+    "184": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "ee6b0bb260fcdd2d14537b242d79a8725bd36ae21bb514208c4181ee3125b7ef",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P183L025.theorem_8_2",
+        "P184L012.abel_product",
+        "P184L029.theorem_8_3",
+        "P183L025.theorem_8_2_real"
+      ],
+      "excluded_ids": [
+        "P184L001",
+        "P184L003",
+        "P184L007",
+        "P184L010",
+        "P184L012",
+        "P184L015",
+        "P184L017",
+        "P184L021",
+        "P184L025",
+        "P184L029",
+        "P184L032",
+        "P184L035",
+        "P184L037"
+      ]
+    },
+    "185": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "0b3c379512f7ac86b3d52f6dbb613f1fbf31df196f10808a4035ef5b9c8fd762",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P184L029.theorem_8_3",
+        "P185L026.theorem_8_4",
+        "P185L026.theorem_8_4_open"
+      ],
+      "excluded_ids": [
+        "P185L001",
+        "P185L003",
+        "P185L009",
+        "P185L013",
+        "P185L015",
+        "P185L017",
+        "P185L019",
+        "P185L021",
+        "P185L024",
+        "P185L026",
+        "P185L029",
+        "P185L032",
+        "P185L035",
+        "P185L037",
+        "P185L039",
+        "P185L042",
+        "P185L044",
+        "P185L048",
+        "P185L050"
+      ]
+    },
+    "186": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "9a4804f78d82d55ac7d14ca6eada7c388661e84aad1a053d2a7495c959d352e6",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P185L026.theorem_8_4",
+        "P186L019.theorem_8_5",
+        "P185L026.theorem_8_4_open"
+      ],
+      "excluded_ids": [
+        "P186L001",
+        "P186L003",
+        "P186L007",
+        "P186L009",
+        "P186L011",
+        "P186L013",
+        "P186L016",
+        "P186L019",
+        "P186L023",
+        "P186L025",
+        "P186L028",
+        "P186L030",
+        "P186L033",
+        "P186L035",
+        "P186L037",
+        "P186L039"
+      ]
+    },
+    "187": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "689dad9177aa79bc43c1da5f1f423271c311f8c008f4baf2ac92a20034cd78fb",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P186L019.theorem_8_5",
+        "P187L028.exponential_series",
+        "P187L035.exponential_add",
+        "P187L044.exponential_inverse"
+      ],
+      "excluded_ids": [
+        "P187L001",
+        "P187L003",
+        "P187L006",
+        "P187L008",
+        "P187L011",
+        "P187L013",
+        "P187L016",
+        "P187L019",
+        "P187L023",
+        "P187L027",
+        "P187L030",
+        "P187L032",
+        "P187L034",
+        "P187L037",
+        "P187L039",
+        "P187L042"
+      ]
+    },
+    "188": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "3e985ba919b2e49785b34c144fbb99fa9e941e56f9884eb931c0f12550ae2219",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P187L044.exponential_inverse",
+        "P188L003.exponential_real",
+        "P188L009.exponential_deriv",
+        "P188L015.exponential_sum",
+        "P188L017.exponential_nat",
+        "P188L020.exponential_fraction",
+        "P188L022.exponential_rational",
+        "P188L027.power_supremum",
+        "P188L032.exponential_power"
+      ],
+      "excluded_ids": [
+        "P188L001",
+        "P188L003",
+        "P188L009",
+        "P188L011",
+        "P188L025",
+        "P188L029",
+        "P188L031",
+        "P188L034",
+        "P188L038"
+      ]
     }
   },
   "supporting_declarations": [
@@ -232039,6 +231530,115 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.PeanoExistence",
       "purpose": "Peano Existence. Formal statement: theorem helper_peano (C : ContinuousOn F (J \u00d7\u02e2 (univ : Set X))) (B : \u2200 t \u2208 J, \u2200 y, \u2016F (t,y)\u2016 \u2264 M) (c : X) : \u2203 f : \u211d \u2192 X, f 0 = c \u2227 \u2200 t \u2208 J, HasDerivAt f (F (t,f t)) t"
+    },
+    {
+      "id": "support.ch08.helper_sum",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sum",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerValue",
+      "purpose": "Power Value. Formal statement: def helper_sum (c : \u2115 \u2192 E) (t : \u211d) := \u2211' n, t^n \u2022 c n"
+    },
+    {
+      "id": "support.ch08.helper_diff",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_diff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DerivedCoefficients",
+      "purpose": "Derived Coefficients. Formal statement: def helper_diff (c : \u2115 \u2192 E) (n : \u2115) := (n+1:\u211d) \u2022 c (n+1)"
+    },
+    {
+      "id": "support.ch08.helper_majorants",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_diff"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_majorants",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.InteriorMajorants",
+      "purpose": "Interior Majorants. Formal statement: theorem helper_majorants (h : Summable fun n => r^n \u2022 c n) (p : 0 \u2264 s) (q : s < r) : Summable (fun n => s^n * \u2016c n\u2016) \u2227 Summable (fun n => s^n * \u2016DerivedCoefficients c n\u2016)"
+    },
+    {
+      "id": "support.ch08.helper_iter",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_iter",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Higher.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HigherCoefficients",
+      "purpose": "Higher Coefficients. Formal statement: def helper_iter (c : \u2115 \u2192 E) (k n : \u2115)"
+    },
+    {
+      "id": "support.ch08.helper_succ",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_diff",
+        "support.ch08.helper_iter"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_succ",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Higher.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HigherCoefficientStep",
+      "purpose": "Higher Coefficient Step. Formal statement: theorem helper_succ (c : \u2115 \u2192 E) (k : \u2115) : HigherCoefficients c (k+1) = DerivedCoefficients (HigherCoefficients c k)"
+    },
+    {
+      "id": "support.ch08.helper_interior",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_majorants",
+        "support.ch08.helper_iter",
+        "support.ch08.helper_succ"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_interior",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Higher.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HigherSeriesSummable",
+      "purpose": "Higher Series Summable. Formal statement: theorem helper_interior (h : Summable fun n => r^n \u2022 c n) (hx : |x| < r) (k : \u2115) : Summable (fun n => x^n \u2022 HigherCoefficients c k n)"
+    },
+    {
+      "id": "support.ch08.helper_formal",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_formal",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FormalSeries",
+      "purpose": "Formal Series. Formal statement: def helper_formal (c : \u2115 \u2192 E) : FormalMultilinearSeries \u211d \u211d E"
+    },
+    {
+      "id": "support.ch08.helper_ball",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_sum",
+        "support.ch08.helper_interior",
+        "support.ch08.helper_iter",
+        "support.ch08.helper_formal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_ball",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerSeriesOnBall",
+      "purpose": "Power Series On Ball. Formal statement: theorem helper_ball (h : Summable fun n => r^n \u2022 c n) (p : 0 < r) : HasFPowerSeriesOnBall (PowerValue c) (FormalSeries c) 0 (ENNReal.ofReal r)"
+    },
+    {
+      "id": "support.ch08.helper_translated",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch08.helper_ball",
+        "P181L005.expansion",
+        "support.ch08.helper_sum",
+        "support.ch08.helper_formal"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_translated",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TranslatedExpansion",
+      "purpose": "Translated Expansion. Formal statement: theorem helper_translated (h : Summable fun n => r^n \u2022 c n) {a : \u211d} (ha : |a| < r) : PowerExpansion ((FormalSeries c).changeOrigin a).coeff a (PowerValue c) (r-|a|)"
     }
   ],
   "source_issues": [

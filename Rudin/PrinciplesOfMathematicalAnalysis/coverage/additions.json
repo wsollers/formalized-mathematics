@@ -38209,5 +38209,646 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.EulerIntegralLimit",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
     "formal_statement": "theorem exercise_7_25_integral (C : ContinuousOn F (J ×ˢ (univ : Set X))) (H : ∀ n, EulerData F c M n (u n)) (K : StrictMono k) (G : Continuous g) (B : ∀ t, ‖g t‖ ≤ ‖c‖ + M) (T : TendstoUniformly (fun n (t : J) => EulerPath c (u (k n)) t) g atTop) (x : J) : g x = EulerPath c (ExtendedRightSide F g) x"
+  },
+  {
+    "id": "P181L005.expansion",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 181,
+      "printed_page": "172",
+      "line_start": 5,
+      "line_end": 24
+    },
+    "original_identifier": "expansion",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Representation by a power series about a real center on an open interval.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.expansion",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerExpansion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+    "formal_statement": "def expansion (c : ℕ → E) (a : ℝ) (f : ℝ → E) (R : ℝ)"
+  },
+  {
+    "id": "P182L003.theorem_8_1",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 182,
+      "printed_page": "173",
+      "line_start": 3,
+      "line_end": 40
+    },
+    "original_identifier": "theorem 8 1",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Termwise first derivative inside the convergence interval.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch08.helper_sum",
+      "support.ch08.helper_diff",
+      "support.ch08.helper_majorants"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_1",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerSeriesDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+    "formal_statement": "theorem theorem_8_1 (h : Summable fun n => r^n • c n) (hx : |x| < r) : HasDerivAt (PowerValue c) (PowerValue (DerivedCoefficients c) x) x"
+  },
+  {
+    "id": "P182L011.theorem_8_1_uniform",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 182,
+      "printed_page": "173",
+      "line_start": 11,
+      "line_end": 24
+    },
+    "original_identifier": "theorem 8 1 uniform",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Uniform convergence on every smaller closed interval.",
+    "status": "verified",
+    "dependencies": [
+      "P157L035.theorem_7_10",
+      "support.ch08.helper_majorants",
+      "support.ch08.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_1_uniform",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.UniformPowerSeries",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+    "formal_statement": "theorem theorem_8_1_uniform (h : Summable fun n => r^n • c n) (p : 0 ≤ s) (q : s < r) : Chapter07.UniformSeries (fun n (t : ℝ) => t^n • c n) (PowerValue c) (Icc (-s) s)"
+  },
+  {
+    "id": "P182L011.theorem_8_1_open",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 182,
+      "printed_page": "173",
+      "line_start": 11,
+      "line_end": 40
+    },
+    "original_identifier": "theorem 8 1 open",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuity and differentiability from convergence on the open interval.",
+    "status": "verified",
+    "dependencies": [
+      "P182L003.theorem_8_1",
+      "support.ch08.helper_sum",
+      "support.ch08.helper_diff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_1_open",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerSeriesOnOpenInterval",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+    "formal_statement": "theorem theorem_8_1_open (C : ∀ t : ℝ, |t| < r → Summable fun n => t^n • c n) (hx : |x| < r) : ContinuousAt (PowerValue c) x ∧ HasDerivAt (PowerValue c) (PowerValue (DerivedCoefficients c) x) x"
+  },
+  {
+    "id": "P182L042.theorem_8_1_higher",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 182,
+      "printed_page": "173",
+      "line_start": 42,
+      "line_end": 4,
+      "pdf_page_end": 183
+    },
+    "original_identifier": "theorem 8 1 higher",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "All successive derivatives and their convergent falling-factorial series.",
+    "status": "verified",
+    "dependencies": [
+      "P182L003.theorem_8_1",
+      "support.ch08.helper_sum",
+      "support.ch08.helper_interior",
+      "support.ch08.helper_iter",
+      "support.ch08.helper_succ"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_1_higher",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerSeriesHigherDerivatives",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Higher.lean",
+    "formal_statement": "theorem theorem_8_1_higher (h : Summable fun n => r^n • c n) (hx : |x| < r) (k : ℕ) : HasSum (fun n => x^n • HigherCoefficients c k n) (iteratedDeriv k (PowerValue c) x) ∧ HasDerivAt (iteratedDeriv k (PowerValue c)) (PowerValue (HigherCoefficients c (k+1)) x) x"
+  },
+  {
+    "id": "P182L049.theorem_8_1_center",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 182,
+      "printed_page": "173",
+      "line_start": 49,
+      "line_end": 4,
+      "pdf_page_end": 183
+    },
+    "original_identifier": "theorem 8 1 center",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Factorial multiple of each coefficient at zero.",
+    "status": "verified",
+    "dependencies": [
+      "P182L042.theorem_8_1_higher",
+      "support.ch08.helper_iter",
+      "support.ch08.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_1_center",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DerivativesAtCenter",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Higher.lean",
+    "formal_statement": "theorem theorem_8_1_center (h : Summable fun n => r^n • c n) (p : 0 < r) (k : ℕ) : iteratedDeriv k (PowerValue c) 0 = (k.factorial : ℝ) • c k"
+  },
+  {
+    "id": "P183L006.coefficient_recovery",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 183,
+      "printed_page": "174",
+      "line_start": 6,
+      "line_end": 19
+    },
+    "original_identifier": "coefficient recovery",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The derivatives of any function represented near a center determine its coefficients. The smooth counterexample is deferred to Exercise 1.",
+    "status": "verified",
+    "dependencies": [
+      "P182L049.theorem_8_1_center",
+      "P181L005.expansion",
+      "support.ch08.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.coefficient_recovery",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.CoefficientRecovery",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+    "formal_statement": "theorem coefficient_recovery {a : ℝ} {f : ℝ → E} (h : PowerExpansion c a f r) (p : 0 < r) (k : ℕ) : iteratedDeriv k f a = (k.factorial:ℝ) • c k"
+  },
+  {
+    "id": "P183L021.endpoint",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 183,
+      "printed_page": "174",
+      "line_start": 21,
+      "line_end": 24
+    },
+    "original_identifier": "endpoint",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "One-sided limiting value at a positive endpoint of convergence.",
+    "status": "verified",
+    "dependencies": [
+      "P183L025.theorem_8_2"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.endpoint",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AbelAtPositiveEndpoint",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Abel.lean",
+    "formal_statement": "theorem endpoint {c : ℕ → ℂ} {s : ℂ} {R : ℝ} (p : 0 < R) (h : Tendsto (fun n => ∑ i ∈ range n, c i * (R:ℂ)^i) atTop (𝓝 s)) : Tendsto (fun x : ℝ => ∑' n, c n * (x:ℂ)^n) (𝓝[<] R) (𝓝 s)"
+  },
+  {
+    "id": "P183L025.theorem_8_2",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 183,
+      "printed_page": "174",
+      "line_start": 25,
+      "line_end": 10,
+      "pdf_page_end": 184
+    },
+    "original_identifier": "theorem 8 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Abel limit from the left for a convergent series of complex coefficients.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_2",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AbelLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Abel.lean",
+    "formal_statement": "theorem theorem_8_2 {c : ℕ → ℂ} {s : ℂ} (h : Tendsto (fun n => ∑ i ∈ range n, c i) atTop (𝓝 s)) : Tendsto (fun x : ℝ => ∑' n, c n * (x:ℂ)^n) (𝓝[<] 1) (𝓝 s)"
+  },
+  {
+    "id": "P184L012.abel_product",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 184,
+      "printed_page": "175",
+      "line_start": 12,
+      "line_end": 25
+    },
+    "original_identifier": "abel product",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The sum of a convergent Cauchy product is the product of the two series sums.",
+    "status": "verified",
+    "dependencies": [
+      "P068L003.definition_3_21",
+      "P082L009.definition_3_48",
+      "P084L027.theorem_3_51"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.abel_product",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AbelProductApplication",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Abel.lean",
+    "formal_statement": "theorem abel_product (a b : ℕ → ℂ) (A B C : ℂ) (ha : definition_3_21 a A) (hb : definition_3_21 b B) (hc : definition_3_21 (definition_3_48 a b) C) : C = A*B"
+  },
+  {
+    "id": "P184L029.theorem_8_3",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 184,
+      "printed_page": "175",
+      "line_start": 29,
+      "line_end": 24,
+      "pdf_page_end": 185
+    },
+    "original_identifier": "theorem 8 3",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Summability of absolute row sums permits interchange of summation.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_3",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.AbsoluteDoubleSeries",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Abel.lean",
+    "formal_statement": "theorem theorem_8_3 {E : Type*} [NormedAddCommGroup E] [CompleteSpace E] {a : ℕ → ℕ → E} (h : ∀ i, Summable fun j => ‖a i j‖) (H : Summable fun i => ∑' j, ‖a i j‖) : Summable (Function.uncurry a) ∧ (∑' i, ∑' j, a i j) = ∑' j, ∑' i, a i j"
+  },
+  {
+    "id": "P185L026.theorem_8_4",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 185,
+      "printed_page": "176",
+      "line_start": 26,
+      "line_end": 17,
+      "pdf_page_end": 186
+    },
+    "original_identifier": "theorem 8 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Recentering with Taylor coefficients on the guaranteed smaller interval.",
+    "status": "verified",
+    "dependencies": [
+      "P183L006.coefficient_recovery",
+      "support.ch08.helper_translated",
+      "P181L005.expansion",
+      "support.ch08.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_4",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TaylorReexpansion",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+    "formal_statement": "theorem theorem_8_4 (h : Summable fun n => r^n • c n) {a : ℝ} (ha : |a| < r) : PowerExpansion (fun k => (k.factorial:ℝ)⁻¹ • iteratedDeriv k (PowerValue c) a) a (PowerValue c) (r-|a|)"
+  },
+  {
+    "id": "P186L019.theorem_8_5",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 186,
+      "printed_page": "177",
+      "line_start": 19,
+      "line_end": 25,
+      "pdf_page_end": 187
+    },
+    "original_identifier": "theorem 8 5",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "An interior accumulation point of equality implies coefficient equality and equality throughout the interval.",
+    "status": "verified",
+    "dependencies": [
+      "P182L049.theorem_8_1_center",
+      "support.ch08.helper_ball",
+      "support.ch08.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_5",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerSeriesIdentity",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+    "formal_statement": "theorem theorem_8_5 {d : ℕ → E} (p : 0 < r) (C : ∀ t : ℝ, |t| < r → Summable fun n => t^n • c n) (D : ∀ t : ℝ, |t| < r → Summable fun n => t^n • d n) (hx : |x| < r) (H : ∃ᶠ t in 𝓝[≠] x, PowerValue c t = PowerValue d t) : c = d ∧ EqOn (PowerValue c) (PowerValue d) (Ioo (-r) r)"
+  },
+  {
+    "id": "P187L028.exponential_series",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 187,
+      "printed_page": "178",
+      "line_start": 28,
+      "line_end": 35
+    },
+    "original_identifier": "exponential series",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Factorial expansion of the complex exponential at every argument.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_series",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ComplexExponentialSeries",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem exponential_series (z : ℂ) : HasSum (fun n : ℕ => z^n / n.factorial) (Complex.exp z)"
+  },
+  {
+    "id": "P187L035.exponential_add",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 187,
+      "printed_page": "178",
+      "line_start": 35,
+      "line_end": 43
+    },
+    "original_identifier": "exponential add",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Exponential maps addition to multiplication.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_add",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialAddition",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem exponential_add (z w : ℂ) : Complex.exp (z+w) = Complex.exp z * Complex.exp w"
+  },
+  {
+    "id": "P187L044.exponential_inverse",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 187,
+      "printed_page": "178",
+      "line_start": 44,
+      "line_end": 3,
+      "pdf_page_end": 188
+    },
+    "original_identifier": "exponential inverse",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Opposite arguments give inverse nonzero exponentials.",
+    "status": "verified",
+    "dependencies": [
+      "P187L035.exponential_add"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialInverse",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem exponential_inverse (z : ℂ) : Complex.exp z * Complex.exp (-z) = 1 ∧ Complex.exp z ≠ 0"
+  },
+  {
+    "id": "P188L003.exponential_real",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 188,
+      "printed_page": "179",
+      "line_start": 3,
+      "line_end": 7
+    },
+    "original_identifier": "exponential real",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Positivity, strict increase and both infinite limits on the real line.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_real",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialOrderAndLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem exponential_real : (∀ x, 0 < Real.exp x) ∧ StrictMono Real.exp ∧ Tendsto Real.exp atTop atTop ∧ Tendsto Real.exp atBot (𝓝 0)"
+  },
+  {
+    "id": "P188L009.exponential_deriv",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 188,
+      "printed_page": "179",
+      "line_start": 9,
+      "line_end": 14
+    },
+    "original_identifier": "exponential deriv",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The complex exponential is its own derivative.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_deriv",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialDerivative",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem exponential_deriv (z : ℂ) : HasDerivAt Complex.exp (Complex.exp z) z"
+  },
+  {
+    "id": "P188L015.exponential_sum",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 188,
+      "printed_page": "179",
+      "line_start": 15,
+      "line_end": 16
+    },
+    "original_identifier": "exponential sum",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A finite sum in the exponent gives a finite product.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_sum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialFiniteSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem exponential_sum {ι : Type*} (s : Finset ι) (z : ι → ℂ) : Complex.exp (∑ i ∈ s, z i) = ∏ i ∈ s, Complex.exp (z i)"
+  },
+  {
+    "id": "P188L017.exponential_nat",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 188,
+      "printed_page": "179",
+      "line_start": 17,
+      "line_end": 19
+    },
+    "original_identifier": "exponential nat",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Natural argument gives a power of the factorial-series constant.",
+    "status": "verified",
+    "dependencies": [
+      "P072L045.definition_3_30",
+      "P072L045.definition_3_30_eq_exp"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_nat",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialNaturalPower",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem exponential_nat (n : ℕ) : Real.exp n = definition_3_30 ^ n"
+  },
+  {
+    "id": "P188L020.exponential_fraction",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 188,
+      "printed_page": "179",
+      "line_start": 20,
+      "line_end": 21
+    },
+    "original_identifier": "exponential fraction",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The denominator power at a positive fraction gives the numerator power of e.",
+    "status": "verified",
+    "dependencies": [
+      "P072L045.definition_3_30",
+      "P188L017.exponential_nat"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_fraction",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialRationalRoot",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem exponential_fraction {m n : ℕ} (hm : 0 < m) : Real.exp ((n:ℝ)/m)^m = definition_3_30^n"
+  },
+  {
+    "id": "P188L022.exponential_rational",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 188,
+      "printed_page": "179",
+      "line_start": 22,
+      "line_end": 26
+    },
+    "original_identifier": "exponential rational",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The exponential agrees with rational powers of e.",
+    "status": "verified",
+    "dependencies": [
+      "P072L045.definition_3_30",
+      "P072L045.definition_3_30_eq_exp"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_rational",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialRationalPower",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem exponential_rational (p : ℚ) : Real.exp p = definition_3_30 ^ (p:ℝ)"
+  },
+  {
+    "id": "P188L027.power_supremum",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 188,
+      "printed_page": "179",
+      "line_start": 27,
+      "line_end": 32
+    },
+    "original_identifier": "power supremum",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "For bases above one, strictly smaller rational exponents suffice for the supremum.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.power_supremum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StrictRationalPowerSupremum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem power_supremum {b : ℝ} (hb : 1 < b) (x : ℝ) : IsLUB {y : ℝ | ∃ t : ℚ, (t:ℝ) < x ∧ y = b^(t:ℝ)} (b^x)"
+  },
+  {
+    "id": "P188L032.exponential_power",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 188,
+      "printed_page": "179",
+      "line_start": 32,
+      "line_end": 44
+    },
+    "original_identifier": "exponential power",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Exponential agrees with real powers of e and their defining supremum.",
+    "status": "verified",
+    "dependencies": [
+      "P072L045.definition_3_30",
+      "P072L045.definition_3_30_eq_exp",
+      "P188L027.power_supremum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.exponential_power",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.EulerPowerSupremum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Exponential.lean",
+    "formal_statement": "theorem exponential_power (x : ℝ) : Real.exp x = definition_3_30 ^ x ∧ IsLUB {y : ℝ | ∃ t : ℚ, (t:ℝ) < x ∧ y = definition_3_30^(t:ℝ)} (Real.exp x)"
+  },
+  {
+    "id": "P183L025.theorem_8_2_real",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 183,
+      "printed_page": "174",
+      "line_start": 25,
+      "line_end": 10,
+      "pdf_page_end": 184
+    },
+    "original_identifier": "theorem 8 2",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Abel limit from the left for a convergent series of complex coefficients.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_2_real",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealAbelLimit",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Abel.lean",
+    "formal_statement": "theorem theorem_8_2_real {c : ℕ → ℝ} {s : ℝ} (h : Tendsto (fun n => ∑ i ∈ range n, c i) atTop (𝓝 s)) : Tendsto (fun x : ℝ => ∑' n, c n * x^n) (𝓝[<] 1) (𝓝 s)"
+  },
+  {
+    "id": "P185L026.theorem_8_4_open",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 185,
+      "printed_page": "176",
+      "line_start": 26,
+      "line_end": 17,
+      "pdf_page_end": 186
+    },
+    "original_identifier": "theorem 8 4",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Recentering with Taylor coefficients on the guaranteed smaller interval.",
+    "status": "verified",
+    "dependencies": [
+      "P185L026.theorem_8_4",
+      "P181L005.expansion",
+      "support.ch08.helper_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_4_open",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TaylorOnOpenInterval",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+    "formal_statement": "theorem theorem_8_4_open {a : ℝ} (ha : |a| < r) (C : ∀ t : ℝ, |t| < r → Summable fun n => t^n • c n) : PowerExpansion (fun k => (k.factorial:ℝ)⁻¹ • iteratedDeriv k (PowerValue c) a) a (PowerValue c) (r-|a|)"
   }
 ]

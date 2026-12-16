@@ -116,3 +116,6 @@ Moments, CirclePolynomials, Quadratic, AbsoluteIteration and Distance
 cover Exercises 20–24.
 Euler, EulerLimit, GridResidual and Peano cover the polygon estimates,
 scalar residual and scalar and vector existence theorems of Exercises 25–26.
+
+Chapter 8 uses the same chapter scripts. Powers, Higher, Abel and Recenter
+cover 8.1–8.5. Exponential covers equations (25)–(35).

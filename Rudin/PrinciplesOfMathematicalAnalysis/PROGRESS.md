@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-13. Reviewed Chapter 7 on PDF pages 152–180.
-Verified through Chapter 7 Exercise 26. Sixteen disputed originals from earlier
+Updated 2026-12-16. Reviewed Chapter 8 through PDF 188.
+Verified through equation (35) of Chapter 8. Sixteen disputed originals from earlier
 chapters remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,13 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 180 (PDF 1–180) |
+| Fully image-audited pages | 188 (PDF 1–188) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,518 |
+| Verified source declarations | 1,544 |
 | Inventoried disputed source statements | 16 |
 | Total inventoried unverified source entries | 16 (all disputed in earlier chapters) |
-| Direct aliases checked | 1,964 |
-| Verified supporting declarations counted separately | 446 |
+| Direct aliases checked | 1,999 |
+| Verified supporting declarations counted separately | 455 |
+| Chapter 8 verified source / supporting declarations | 26 / 9 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
 | Chapter 5 verified source / supporting declarations | 119 / 24 |
@@ -30,14 +31,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 2,672 |
-| Reviewed candidate dispositions | 2,980 |
+| Remaining unreviewed OCR paragraph candidates | 2,555 |
+| Reviewed candidate dispositions | 3,097 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,518 verified entries include definitions, examples, identities, claims,
+1,544 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -400,17 +401,22 @@ continuous bounded scalar and Euclidean fields. The polygon construction,
 compactness argument, residual estimates and limiting integral equation
 are checked separately. All 26 exercises have verified entries.
 
+## Chapter 8
+
+The first checkpoint covers power series, Abel limits, double sums,
+Taylor reexpansion, uniqueness and the exponential through equation (35).
+
 ## Validation
 
-The Chapter 7 checkpoint passed the coverage checker with external source
-comparison and compiler audit for 1,964 declarations and 3,928 constants
-including aliases. PowerShell and Git Bash build cascades passed for
-Chapters 1–7, the book and author. All 17 checker regression tests passed.
-Strict whole-book acceptance remains blocked by the outstanding earlier
-disputes and unreviewed later material.
-Compiler dependencies are confined to propext, Classical.choice and Quot.sound.
+The shared compiler audit checked 1,999 declarations and 3,998 constants
+including aliases. Its only axiom dependencies were propext, Classical.choice
+and Quot.sound. The source comparison and manifest checks reported no
+errors. The Rudin checker still rejects the nonempty root README introduced
+by commit 514ac64. That document and the checker have been preserved.
+The earlier disputed statements and unreviewed pages still prevent
+whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Chapter 8, PDF 181 / printed 172.
+The next source position is Theorem 8.6, PDF 189 / printed 180.
 The PDF and OCR remain outside Git.

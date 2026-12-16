@@ -5766,5 +5766,114 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter07/Peano.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter07.PeanoExistence",
     "purpose": "Peano Existence. Formal statement: theorem helper_peano (C : ContinuousOn F (J ×ˢ (univ : Set X))) (B : ∀ t ∈ J, ∀ y, ‖F (t,y)‖ ≤ M) (c : X) : ∃ f : ℝ → X, f 0 = c ∧ ∀ t ∈ J, HasDerivAt f (F (t,f t)) t"
+  },
+  {
+    "id": "support.ch08.helper_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerValue",
+    "purpose": "Power Value. Formal statement: def helper_sum (c : ℕ → E) (t : ℝ) := ∑' n, t^n • c n"
+  },
+  {
+    "id": "support.ch08.helper_diff",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_diff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.DerivedCoefficients",
+    "purpose": "Derived Coefficients. Formal statement: def helper_diff (c : ℕ → E) (n : ℕ) := (n+1:ℝ) • c (n+1)"
+  },
+  {
+    "id": "support.ch08.helper_majorants",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_diff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_majorants",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Powers.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.InteriorMajorants",
+    "purpose": "Interior Majorants. Formal statement: theorem helper_majorants (h : Summable fun n => r^n • c n) (p : 0 ≤ s) (q : s < r) : Summable (fun n => s^n * ‖c n‖) ∧ Summable (fun n => s^n * ‖DerivedCoefficients c n‖)"
+  },
+  {
+    "id": "support.ch08.helper_iter",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_iter",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Higher.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HigherCoefficients",
+    "purpose": "Higher Coefficients. Formal statement: def helper_iter (c : ℕ → E) (k n : ℕ)"
+  },
+  {
+    "id": "support.ch08.helper_succ",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_diff",
+      "support.ch08.helper_iter"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_succ",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Higher.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HigherCoefficientStep",
+    "purpose": "Higher Coefficient Step. Formal statement: theorem helper_succ (c : ℕ → E) (k : ℕ) : HigherCoefficients c (k+1) = DerivedCoefficients (HigherCoefficients c k)"
+  },
+  {
+    "id": "support.ch08.helper_interior",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_majorants",
+      "support.ch08.helper_iter",
+      "support.ch08.helper_succ"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_interior",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Higher.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.HigherSeriesSummable",
+    "purpose": "Higher Series Summable. Formal statement: theorem helper_interior (h : Summable fun n => r^n • c n) (hx : |x| < r) (k : ℕ) : Summable (fun n => x^n • HigherCoefficients c k n)"
+  },
+  {
+    "id": "support.ch08.helper_formal",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_formal",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FormalSeries",
+    "purpose": "Formal Series. Formal statement: def helper_formal (c : ℕ → E) : FormalMultilinearSeries ℝ ℝ E"
+  },
+  {
+    "id": "support.ch08.helper_ball",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_sum",
+      "support.ch08.helper_interior",
+      "support.ch08.helper_iter",
+      "support.ch08.helper_formal"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_ball",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerSeriesOnBall",
+    "purpose": "Power Series On Ball. Formal statement: theorem helper_ball (h : Summable fun n => r^n • c n) (p : 0 < r) : HasFPowerSeriesOnBall (PowerValue c) (FormalSeries c) 0 (ENNReal.ofReal r)"
+  },
+  {
+    "id": "support.ch08.helper_translated",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch08.helper_ball",
+      "P181L005.expansion",
+      "support.ch08.helper_sum",
+      "support.ch08.helper_formal"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_translated",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TranslatedExpansion",
+    "purpose": "Translated Expansion. Formal statement: theorem helper_translated (h : Summable fun n => r^n • c n) {a : ℝ} (ha : |a| < r) : PowerExpansion ((FormalSeries c).changeOrigin a).coeff a (PowerValue c) (r-|a|)"
   }
 ]
