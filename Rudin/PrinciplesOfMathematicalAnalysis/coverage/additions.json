@@ -58007,5 +58007,241 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereDoesNotBound",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FluxObstruction.lean",
     "formal_statement": "theorem example_10_37_nonboundary {C : List (ℤˣ × ((R 3) → R 3))} (h : definition_10_30_chain E C) : ¬∀ A : (Fin 2 → Fin 3) → (R 3) → ℝ, (∀ I, ContinuousOn (A I) E) → F A D Z = definition_10_30_integral (definition_10_30_total C) A"
+  },
+  {
+    "id": "P287L003.theorem_10_38",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 287,
+      "printed_page": "278",
+      "line_start": 3,
+      "line_end": 13
+    },
+    "original_identifier": "theorem 10 38",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "On an open convex domain, integrate in coordinate p while preserving independence from later coordinates.",
+    "status": "verified",
+    "dependencies": [
+      "P287L026.theorem_10_38_section",
+      "P287L026.theorem_10_38_segment",
+      "P287L026.theorem_10_38_integrand",
+      "support.ch10.helper_integral_c1",
+      "support.ch10.helper_integrand_diff",
+      "support.ch10.helper_vertical_identity"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VerticalPrimitive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+    "formal_statement": "theorem theorem_10_38 (o : IsOpen E) (v : Convex ℝ E) (c : ContDiffOn ℝ 1 f E) (h : ∀ x ∈ E, ∀ j > p, fderiv ℝ f x (vec j) = 0) : ∃ F : (R n) → ℝ, ContDiffOn ℝ 1 F E ∧ ∀ x ∈ E, fderiv ℝ F x (vec p) = f x ∧ ∀ j > p, fderiv ℝ F x (vec j) = 0"
+  },
+  {
+    "id": "P287L017.theorem_10_38_projection",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 287,
+      "printed_page": "278",
+      "line_start": 17,
+      "line_end": 20
+    },
+    "original_identifier": "theorem 10 38 projection",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Projecting onto an initial block gives an open convex set.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_projection",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OpenConvexProjection",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+    "formal_statement": "theorem theorem_10_38_projection (o : IsOpen E) (v : Convex ℝ E) {l : ℕ} (a : l ≤ n) : let π : (R n) → R l := fun x i => x (Fin.castLE a i) IsOpen (π '' E) ∧ Convex ℝ (π '' E)"
+  },
+  {
+    "id": "P287L019.theorem_10_38_fiber",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 287,
+      "printed_page": "278",
+      "line_start": 19,
+      "line_end": 24
+    },
+    "original_identifier": "theorem 10 38 fiber",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The function is constant on fibers of the projection retaining coordinates through p.",
+    "status": "verified",
+    "dependencies": [
+      "P287L019.theorem_10_38_direction",
+      "P287L026.theorem_10_38_segment",
+      "support.ch10.helper_segment_maps",
+      "support.ch10.helper_segment_deriv"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_fiber",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConstantOnProjectionFibers",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Fibers.lean",
+    "formal_statement": "theorem theorem_10_38_fiber (o : IsOpen E) (v : Convex ℝ E) (c : ContDiffOn ℝ 1 f E) (h : ∀ x ∈ E, ∀ j > p, fderiv ℝ f x (vec j) = 0) {x y : R n} (hx : x ∈ E) (hy : y ∈ E) (e : ∀ i ≤ p, x i = y i) : f x = f y"
+  },
+  {
+    "id": "P287L019.theorem_10_38_direction",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 287,
+      "printed_page": "278",
+      "line_start": 19,
+      "line_end": 24
+    },
+    "original_identifier": "theorem 10 38 direction",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "In a direction supported from p onward the derivative reduces to its p component.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_direction",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VerticalDerivativeReduction",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Fibers.lean",
+    "formal_statement": "theorem theorem_10_38_direction (h : ∀ x ∈ E, ∀ j > p, fderiv ℝ f x (vec j) = 0) {z : R n} (hz : z ∈ E) (w : R n) (b : ∀ i < p, w i = 0) : fderiv ℝ f z w = w p * fderiv ℝ f z (vec p)"
+  },
+  {
+    "id": "P287L026.theorem_10_38_section",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 287,
+      "printed_page": "278",
+      "line_start": 26,
+      "line_end": 35
+    },
+    "original_identifier": "theorem 10 38 section",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Choose a smooth point over each tuple of coordinates preceding p, independent of the remaining coordinates.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch10.helper_smooth_selection"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_section",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothBaseSection",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Section.lean",
+    "formal_statement": "theorem theorem_10_38_section (o : IsOpen E) (v : Convex ℝ E) (p : Fin n) : ∃ g : (R n) → R n, ContDiffOn ℝ 1 g E ∧ MapsTo g E E ∧ (∀ x ∈ E, ∀ i < p, g x i = x i) ∧ ∀ x ∈ E, ∀ j ≥ p, fderiv ℝ g x (vec j) = 0"
+  },
+  {
+    "id": "P287L026.theorem_10_38_segment",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 287,
+      "printed_page": "278",
+      "line_start": 26,
+      "line_end": 37
+    },
+    "original_identifier": "theorem 10 38 segment",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Join the selected point to the argument inside the convex domain.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_segment",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LiftedIntegrationPath",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Fibers.lean",
+    "formal_statement": "def theorem_10_38_segment (g : (R n) → R n) (x : R n) (t : ℝ)"
+  },
+  {
+    "id": "P287L026.theorem_10_38_integrand",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 287,
+      "printed_page": "278",
+      "line_start": 26,
+      "line_end": 37
+    },
+    "original_identifier": "theorem 10 38 integrand",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Rescale the oriented vertical integral to the unit interval.",
+    "status": "verified",
+    "dependencies": [
+      "P287L026.theorem_10_38_segment"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_integrand",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VerticalIntegrand",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+    "formal_statement": "def theorem_10_38_integrand (p : Fin n) (g : (R n) → R n) (f : (R n) → ℝ) (x : R n) (t : ℝ) := (x p - g x p) * f (seg g x t)"
+  },
+  {
+    "id": "P287L041.theorem_10_39",
+    "kind": "theorem",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 287,
+      "printed_page": "278",
+      "line_start": 41,
+      "line_end": 46
+    },
+    "original_identifier": "theorem 10 39",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every closed positive-degree C1 form on a convex open set has a C1 primitive.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_39",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PoincareLemma",
+    "lean_file": null
+  },
+  {
+    "id": "P287L048.theorem_10_39_filtration",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 287,
+      "printed_page": "278",
+      "line_start": 48,
+      "line_end": 54
+    },
+    "original_identifier": "theorem 10 39 filtration",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Standard coefficients are supported on indices from the first p coordinates.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_39_filtration",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.InitialCoordinateForms",
+    "lean_file": null
+  },
+  {
+    "id": "P287L019.theorem_10_38_factor",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 287,
+      "printed_page": "278",
+      "line_start": 19,
+      "line_end": 24
+    },
+    "original_identifier": "theorem 10 38 factor",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The original function factors through the first p coordinates.",
+    "status": "verified",
+    "dependencies": [
+      "P287L019.theorem_10_38_fiber"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_factor",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProjectedCoefficient",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+    "formal_statement": "theorem theorem_10_38_factor (o : IsOpen E) (v : Convex ℝ E) (c : ContDiffOn ℝ 1 f E) (h : ∀ x ∈ E, ∀ j > p, fderiv ℝ f x (vec j) = 0) : ∃ φ : (R (p.val+1)) → ℝ, ∀ x ∈ E, f x = φ (fun i => x (Fin.castLE p.isLt i))"
   }
 ]

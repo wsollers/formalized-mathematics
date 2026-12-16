@@ -994,3 +994,5 @@ Stokes and change of variables prove equality on smooth tests. Chapter 7's real 
 Exactness uses a C¹ primitive and equality of forms by integrals. A C¹ exact form is closed even without assuming its primitive is C². Smooth tests give the double-boundary identity, density extends it to continuous tests, and integrals over arbitrarily small affine simplices detect the differential. The symmetry criterion, potential characterization and closed C¹ loop identity follow for one-forms.
 
 The angular and solid-angle forms are closed off the origin and have integrals 2π and 4π respectively. A global primitive would force zero, by the loop formula for the circle and by opposite-face cancellation on the sphere parameter rectangle. Stokes rules out a bounding chain in each punctured space.
+
+A smooth selection over the projection supplies a base point on each fiber. Convexity keeps the segment from that base point in the open set. Its integral over the unit interval incorporates the signed coordinate difference. Differentiation under the integral and the fundamental theorem give the prescribed partial and the vanishing higher-index partials.

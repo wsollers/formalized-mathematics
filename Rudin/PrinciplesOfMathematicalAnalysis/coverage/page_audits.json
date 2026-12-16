@@ -10230,5 +10230,43 @@
       "P286L048",
       "P286L050"
     ]
+  },
+  "287": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "22d15f687f59e7b4fa770995c61601c0e22f7c1d0236953309da3b83a9aca98d",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P287L003.theorem_10_38",
+      "P287L017.theorem_10_38_projection",
+      "P287L019.theorem_10_38_fiber",
+      "P287L019.theorem_10_38_direction",
+      "P287L026.theorem_10_38_section",
+      "P287L026.theorem_10_38_segment",
+      "P287L026.theorem_10_38_integrand",
+      "P287L041.theorem_10_39",
+      "P287L048.theorem_10_39_filtration",
+      "P287L019.theorem_10_38_factor"
+    ],
+    "excluded_ids": [
+      "P287L001",
+      "P287L003",
+      "P287L006",
+      "P287L008",
+      "P287L011",
+      "P287L016",
+      "P287L024",
+      "P287L026",
+      "P287L029",
+      "P287L034",
+      "P287L037",
+      "P287L039",
+      "P287L041",
+      "P287L044",
+      "P287L046",
+      "P287L048",
+      "P287L051",
+      "P287L053"
+    ]
   }
 }

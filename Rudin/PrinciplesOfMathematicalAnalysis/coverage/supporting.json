@@ -8443,5 +8443,79 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FluxObstruction.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactSphereIntegralZero",
     "purpose": "Exact Sphere Integral Zero. Formal statement: theorem helper_sphere_exact_zero (a : ∀ I, ContDiffOn ℝ 1 (A₁ I) E) : F (d A₁) D Z = 0"
+  },
+  {
+    "id": "support.ch10.helper_smooth_selection",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_smooth_selection",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Section.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothLiftOfConvexProjection",
+    "purpose": "Smooth Lift Of Convex Projection. Formal statement: theorem helper_smooth_selection (o : IsOpen E) (v : Convex ℝ E) (P : (R n) →L[ℝ] (R n)) : ∃ (U : Set (R n)) (g : (R n) → R n), IsOpen U ∧ (∀ x, x ∈ U ↔ ∃ y, P y = 0 ∧ x + y ∈ E) ∧ ContDiffOn ℝ 1 g U ∧ MapsTo g U E ∧ ∀ x ∈ U, P (g x) = P x"
+  },
+  {
+    "id": "support.ch10.helper_integral_c1",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_integral_c1",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/IntegralC1.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DifferentiateUnitIntegral",
+    "purpose": "Differentiate Unit Integral. Formal statement: theorem helper_integral_c1 (o : IsOpen E) (H : (R n) → ℝ → ℝ) (h : ∀ x ∈ E, ∀ t ∈ I, ContDiffAt ℝ 1 (uncurry H) (x,t)) : ContDiffOn ℝ 1 (fun x => ∫ t in I, H x t) E ∧ ∀ x ∈ E, ∀ w : R n, fderiv ℝ (fun x => ∫ t in I, H x t) x w = ∫ t in I, fderiv ℝ (fun y => H y t) x w"
+  },
+  {
+    "id": "support.ch10.helper_segment_maps",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P287L026.theorem_10_38_segment"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_segment_maps",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Fibers.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConvexLiftedPath",
+    "purpose": "Convex Lifted Path. Formal statement: theorem helper_segment_maps (v : Convex ℝ E) (m : MapsTo g E E) {x : R n} (hx : x ∈ E) {t : ℝ} (ht : t ∈ I) : seg g x t ∈ E"
+  },
+  {
+    "id": "support.ch10.helper_segment_deriv",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P287L026.theorem_10_38_segment"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_segment_deriv",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Fibers.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LiftedPathVelocity",
+    "purpose": "Lifted Path Velocity. Formal statement: theorem helper_segment_deriv (x : R n) (t : ℝ) : HasDerivAt (seg g x) (x - g x) t"
+  },
+  {
+    "id": "support.ch10.helper_integrand_diff",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P287L026.theorem_10_38_segment",
+      "P287L026.theorem_10_38_integrand",
+      "support.ch10.helper_segment_maps"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_integrand_diff",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothVerticalIntegrand",
+    "purpose": "Smooth Vertical Integrand. Formal statement: theorem helper_integrand_diff (o : IsOpen E) (v : Convex ℝ E) (p : Fin n) (c : ContDiffOn ℝ 1 f E) (b : ContDiffOn ℝ 1 g E) (m : MapsTo g E E) (x) (hx : x ∈ E) (t) (ht : t ∈ I) : ContDiffAt ℝ 1 (uncurry (H p g f)) (x,t)"
+  },
+  {
+    "id": "support.ch10.helper_vertical_identity",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P287L019.theorem_10_38_direction",
+      "P287L026.theorem_10_38_segment",
+      "P287L026.theorem_10_38_integrand",
+      "support.ch10.helper_segment_maps",
+      "support.ch10.helper_segment_deriv"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_vertical_identity",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VerticalProductRule",
+    "purpose": "Vertical Product Rule. Formal statement: theorem helper_vertical_identity (o : IsOpen E) (v : Convex ℝ E) (c : ContDiffOn ℝ 1 f E) (h : ∀ x ∈ E, ∀ j > p, fderiv ℝ f x (vec j) = 0) (b : ContDiffOn ℝ 1 g E) (m : MapsTo g E E) (r : ∀ x ∈ E, ∀ i < p, g x i = x i) (s : ∀ x ∈ E, ∀ j ≥ p, fderiv ℝ g x (vec j) = 0) {x} (hx : x ∈ E) {j} (hj : j ≥ p) {t} (ht : t ∈ I) : HasDerivAt (fun u => (vec j : R n) p * (u * f (seg g x u))) (fderiv ℝ (fun y => H p g f y t) x (vec j)) t"
   }
 ]

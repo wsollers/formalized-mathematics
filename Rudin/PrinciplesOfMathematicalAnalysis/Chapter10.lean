@@ -57,3 +57,7 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Angular
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Flux
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SphereFlux
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FluxObstruction
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Section
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.IntegralC1
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Fibers
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Vertical

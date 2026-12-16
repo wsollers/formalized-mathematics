@@ -2094,7 +2094,7 @@
       "printed_page": "278",
       "source_text_sha256": "22d15f687f59e7b4fa770995c61601c0e22f7c1d0236953309da3b83a9aca98d",
       "line_count": 54,
-      "unnumbered_review": "pending"
+      "unnumbered_review": "complete"
     },
     {
       "pdf_page": 288,
@@ -167946,345 +167946,239 @@
       "formal_statement": "theorem example_10_37_nonexact : \u00acdefinition_10_34 E \u03b6"
     },
     {
-      "id": "P287L001",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 1,
-        "line_end": 1
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L003",
-      "kind": "source-candidate",
+      "id": "P287L003.theorem_10_38",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 287,
         "printed_page": "278",
         "line_start": 3,
-        "line_end": 4
+        "line_end": 13
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 38",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "On an open convex domain, integrate in coordinate p while preserving independence from later coordinates.",
+      "status": "verified",
+      "dependencies": [
+        "P287L026.theorem_10_38_section",
+        "P287L026.theorem_10_38_segment",
+        "P287L026.theorem_10_38_integrand",
+        "support.ch10.helper_integral_c1",
+        "support.ch10.helper_integrand_diff",
+        "support.ch10.helper_vertical_identity"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VerticalPrimitive",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+      "formal_statement": "theorem theorem_10_38 (o : IsOpen E) (v : Convex \u211d E) (c : ContDiffOn \u211d 1 f E) (h : \u2200 x \u2208 E, \u2200 j > p, fderiv \u211d f x (vec j) = 0) : \u2203 F : (R n) \u2192 \u211d, ContDiffOn \u211d 1 F E \u2227 \u2200 x \u2208 E, fderiv \u211d F x (vec p) = f x \u2227 \u2200 j > p, fderiv \u211d F x (vec j) = 0"
     },
     {
-      "id": "P287L006",
-      "kind": "source-candidate",
+      "id": "P287L017.theorem_10_38_projection",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 287,
         "printed_page": "278",
-        "line_start": 6,
-        "line_end": 6
+        "line_start": 17,
+        "line_end": 20
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 38 projection",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Projecting onto an initial block gives an open convex set.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_projection",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.OpenConvexProjection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+      "formal_statement": "theorem theorem_10_38_projection (o : IsOpen E) (v : Convex \u211d E) {l : \u2115} (a : l \u2264 n) : let \u03c0 : (R n) \u2192 R l := fun x i => x (Fin.castLE a i) IsOpen (\u03c0 '' E) \u2227 Convex \u211d (\u03c0 '' E)"
     },
     {
-      "id": "P287L008",
-      "kind": "source-candidate",
+      "id": "P287L019.theorem_10_38_direction",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 287,
         "printed_page": "278",
-        "line_start": 8,
-        "line_end": 9
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L011",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 11,
-        "line_end": 14
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L016",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 16,
-        "line_end": 22
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L024",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 24,
+        "line_start": 19,
         "line_end": 24
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 38 direction",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "In a direction supported from p onward the derivative reduces to its p component.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_direction",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VerticalDerivativeReduction",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Fibers.lean",
+      "formal_statement": "theorem theorem_10_38_direction (h : \u2200 x \u2208 E, \u2200 j > p, fderiv \u211d f x (vec j) = 0) {z : R n} (hz : z \u2208 E) (w : R n) (b : \u2200 i < p, w i = 0) : fderiv \u211d f z w = w p * fderiv \u211d f z (vec p)"
     },
     {
-      "id": "P287L026",
-      "kind": "source-candidate",
+      "id": "P287L019.theorem_10_38_factor",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 287,
+        "printed_page": "278",
+        "line_start": 19,
+        "line_end": 24
+      },
+      "original_identifier": "theorem 10 38 factor",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The original function factors through the first p coordinates.",
+      "status": "verified",
+      "dependencies": [
+        "P287L019.theorem_10_38_fiber"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_factor",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ProjectedCoefficient",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+      "formal_statement": "theorem theorem_10_38_factor (o : IsOpen E) (v : Convex \u211d E) (c : ContDiffOn \u211d 1 f E) (h : \u2200 x \u2208 E, \u2200 j > p, fderiv \u211d f x (vec j) = 0) : \u2203 \u03c6 : (R (p.val+1)) \u2192 \u211d, \u2200 x \u2208 E, f x = \u03c6 (fun i => x (Fin.castLE p.isLt i))"
+    },
+    {
+      "id": "P287L019.theorem_10_38_fiber",
+      "kind": "claim",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 287,
+        "printed_page": "278",
+        "line_start": 19,
+        "line_end": 24
+      },
+      "original_identifier": "theorem 10 38 fiber",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "The function is constant on fibers of the projection retaining coordinates through p.",
+      "status": "verified",
+      "dependencies": [
+        "P287L019.theorem_10_38_direction",
+        "P287L026.theorem_10_38_segment",
+        "support.ch10.helper_segment_maps",
+        "support.ch10.helper_segment_deriv"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_fiber",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConstantOnProjectionFibers",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Fibers.lean",
+      "formal_statement": "theorem theorem_10_38_fiber (o : IsOpen E) (v : Convex \u211d E) (c : ContDiffOn \u211d 1 f E) (h : \u2200 x \u2208 E, \u2200 j > p, fderiv \u211d f x (vec j) = 0) {x y : R n} (hx : x \u2208 E) (hy : y \u2208 E) (e : \u2200 i \u2264 p, x i = y i) : f x = f y"
+    },
+    {
+      "id": "P287L026.theorem_10_38_integrand",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 287,
         "printed_page": "278",
         "line_start": 26,
-        "line_end": 27
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L029",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 29,
-        "line_end": 32
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L034",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 34,
-        "line_end": 35
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L037",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 37,
         "line_end": 37
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 38 integrand",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Rescale the oriented vertical integral to the unit interval.",
+      "status": "verified",
+      "dependencies": [
+        "P287L026.theorem_10_38_segment"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_integrand",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VerticalIntegrand",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+      "formal_statement": "def theorem_10_38_integrand (p : Fin n) (g : (R n) \u2192 R n) (f : (R n) \u2192 \u211d) (x : R n) (t : \u211d) := (x p - g x p) * f (seg g x t)"
     },
     {
-      "id": "P287L039",
-      "kind": "source-candidate",
+      "id": "P287L026.theorem_10_38_section",
+      "kind": "claim",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 287,
         "printed_page": "278",
-        "line_start": 39,
-        "line_end": 39
+        "line_start": 26,
+        "line_end": 35
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
+      "original_identifier": "theorem 10 38 section",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Choose a smooth point over each tuple of coordinates preceding p, independent of the remaining coordinates.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch10.helper_smooth_selection"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_section",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothBaseSection",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Section.lean",
+      "formal_statement": "theorem theorem_10_38_section (o : IsOpen E) (v : Convex \u211d E) (p : Fin n) : \u2203 g : (R n) \u2192 R n, ContDiffOn \u211d 1 g E \u2227 MapsTo g E E \u2227 (\u2200 x \u2208 E, \u2200 i < p, g x i = x i) \u2227 \u2200 x \u2208 E, \u2200 j \u2265 p, fderiv \u211d g x (vec j) = 0"
     },
     {
-      "id": "P287L041",
-      "kind": "source-candidate",
+      "id": "P287L026.theorem_10_38_segment",
+      "kind": "definition",
+      "chapter": 10,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 287,
+        "printed_page": "278",
+        "line_start": 26,
+        "line_end": 37
+      },
+      "original_identifier": "theorem 10 38 segment",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Join the selected point to the argument inside the convex domain.",
+      "status": "verified",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_38_segment",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LiftedIntegrationPath",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Fibers.lean",
+      "formal_statement": "def theorem_10_38_segment (g : (R n) \u2192 R n) (x : R n) (t : \u211d)"
+    },
+    {
+      "id": "P287L041.theorem_10_39",
+      "kind": "theorem",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 287,
         "printed_page": "278",
         "line_start": 41,
-        "line_end": 42
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L044",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 44,
-        "line_end": 44
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L046",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 46,
         "line_end": 46
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 10 39",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Every closed positive-degree C1 form on a convex open set has a C1 primitive.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_39",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PoincareLemma",
       "lean_file": null
     },
     {
-      "id": "P287L048",
-      "kind": "source-candidate",
+      "id": "P287L048.theorem_10_39_filtration",
+      "kind": "definition",
       "chapter": 10,
       "source": {
         "source_id": "SRC-000281",
         "pdf_page": 287,
         "printed_page": "278",
         "line_start": 48,
-        "line_end": 49
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L051",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 51,
-        "line_end": 51
-      },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
-      "lean_file": null
-    },
-    {
-      "id": "P287L053",
-      "kind": "source-candidate",
-      "chapter": 10,
-      "source": {
-        "source_id": "SRC-000281",
-        "pdf_page": 287,
-        "printed_page": "278",
-        "line_start": 53,
         "line_end": 54
       },
-      "status": "located",
-      "source_review": "pending",
-      "original_identifier": null,
-      "lean_declaration": null,
-      "readable_alias": null,
-      "dependencies": null,
+      "original_identifier": "theorem 10 39 filtration",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Standard coefficients are supported on indices from the first p coordinates.",
+      "status": "inventoried",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.theorem_10_39_filtration",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.InitialCoordinateForms",
       "lean_file": null
     },
     {
@@ -219387,6 +219281,140 @@
         "P286L050.example_10_37_nonexact",
         "P286L050.example_10_37_nonboundary"
       ]
+    },
+    "P287L001": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P287L003": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L003.theorem_10_38"
+      ]
+    },
+    "P287L006": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L003.theorem_10_38"
+      ]
+    },
+    "P287L008": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L003.theorem_10_38"
+      ]
+    },
+    "P287L011": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L003.theorem_10_38"
+      ]
+    },
+    "P287L016": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L017.theorem_10_38_projection",
+        "P287L019.theorem_10_38_fiber",
+        "P287L019.theorem_10_38_direction",
+        "P287L019.theorem_10_38_factor"
+      ]
+    },
+    "P287L024": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L019.theorem_10_38_fiber",
+        "P287L019.theorem_10_38_direction",
+        "P287L019.theorem_10_38_factor"
+      ]
+    },
+    "P287L026": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L026.theorem_10_38_section",
+        "P287L026.theorem_10_38_segment",
+        "P287L026.theorem_10_38_integrand"
+      ]
+    },
+    "P287L029": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L026.theorem_10_38_section",
+        "P287L026.theorem_10_38_segment",
+        "P287L026.theorem_10_38_integrand"
+      ]
+    },
+    "P287L034": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L026.theorem_10_38_section",
+        "P287L026.theorem_10_38_segment",
+        "P287L026.theorem_10_38_integrand"
+      ]
+    },
+    "P287L037": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L026.theorem_10_38_segment",
+        "P287L026.theorem_10_38_integrand"
+      ]
+    },
+    "P287L039": {
+      "source_review": "image-reviewed",
+      "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+      "covered_by": []
+    },
+    "P287L041": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L041.theorem_10_39"
+      ]
+    },
+    "P287L044": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L041.theorem_10_39"
+      ]
+    },
+    "P287L046": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L041.theorem_10_39"
+      ]
+    },
+    "P287L048": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L048.theorem_10_39_filtration"
+      ]
+    },
+    "P287L051": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L048.theorem_10_39_filtration"
+      ]
+    },
+    "P287L053": {
+      "source_review": "image-reviewed",
+      "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+      "covered_by": [
+        "P287L048.theorem_10_39_filtration"
+      ]
     }
   },
   "page_audits": {
@@ -229621,6 +229649,44 @@
         "P286L048",
         "P286L050"
       ]
+    },
+    "287": {
+      "status": "complete",
+      "method": "image-reviewed",
+      "source_text_sha256": "22d15f687f59e7b4fa770995c61601c0e22f7c1d0236953309da3b83a9aca98d",
+      "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+      "item_ids": [
+        "P287L003.theorem_10_38",
+        "P287L017.theorem_10_38_projection",
+        "P287L019.theorem_10_38_fiber",
+        "P287L019.theorem_10_38_direction",
+        "P287L026.theorem_10_38_section",
+        "P287L026.theorem_10_38_segment",
+        "P287L026.theorem_10_38_integrand",
+        "P287L041.theorem_10_39",
+        "P287L048.theorem_10_39_filtration",
+        "P287L019.theorem_10_38_factor"
+      ],
+      "excluded_ids": [
+        "P287L001",
+        "P287L003",
+        "P287L006",
+        "P287L008",
+        "P287L011",
+        "P287L016",
+        "P287L024",
+        "P287L026",
+        "P287L029",
+        "P287L034",
+        "P287L037",
+        "P287L039",
+        "P287L041",
+        "P287L044",
+        "P287L046",
+        "P287L048",
+        "P287L051",
+        "P287L053"
+      ]
     }
   },
   "supporting_declarations": [
@@ -238068,6 +238134,80 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FluxObstruction.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExactSphereIntegralZero",
       "purpose": "Exact Sphere Integral Zero. Formal statement: theorem helper_sphere_exact_zero (a : \u2200 I, ContDiffOn \u211d 1 (A\u2081 I) E) : F (d A\u2081) D Z = 0"
+    },
+    {
+      "id": "support.ch10.helper_smooth_selection",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_smooth_selection",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Section.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothLiftOfConvexProjection",
+      "purpose": "Smooth Lift Of Convex Projection. Formal statement: theorem helper_smooth_selection (o : IsOpen E) (v : Convex \u211d E) (P : (R n) \u2192L[\u211d] (R n)) : \u2203 (U : Set (R n)) (g : (R n) \u2192 R n), IsOpen U \u2227 (\u2200 x, x \u2208 U \u2194 \u2203 y, P y = 0 \u2227 x + y \u2208 E) \u2227 ContDiffOn \u211d 1 g U \u2227 MapsTo g U E \u2227 \u2200 x \u2208 U, P (g x) = P x"
+    },
+    {
+      "id": "support.ch10.helper_integral_c1",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_integral_c1",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/IntegralC1.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DifferentiateUnitIntegral",
+      "purpose": "Differentiate Unit Integral. Formal statement: theorem helper_integral_c1 (o : IsOpen E) (H : (R n) \u2192 \u211d \u2192 \u211d) (h : \u2200 x \u2208 E, \u2200 t \u2208 I, ContDiffAt \u211d 1 (uncurry H) (x,t)) : ContDiffOn \u211d 1 (fun x => \u222b t in I, H x t) E \u2227 \u2200 x \u2208 E, \u2200 w : R n, fderiv \u211d (fun x => \u222b t in I, H x t) x w = \u222b t in I, fderiv \u211d (fun y => H y t) x w"
+    },
+    {
+      "id": "support.ch10.helper_segment_maps",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P287L026.theorem_10_38_segment"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_segment_maps",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Fibers.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ConvexLiftedPath",
+      "purpose": "Convex Lifted Path. Formal statement: theorem helper_segment_maps (v : Convex \u211d E) (m : MapsTo g E E) {x : R n} (hx : x \u2208 E) {t : \u211d} (ht : t \u2208 I) : seg g x t \u2208 E"
+    },
+    {
+      "id": "support.ch10.helper_segment_deriv",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P287L026.theorem_10_38_segment"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_segment_deriv",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Fibers.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.LiftedPathVelocity",
+      "purpose": "Lifted Path Velocity. Formal statement: theorem helper_segment_deriv (x : R n) (t : \u211d) : HasDerivAt (seg g x) (x - g x) t"
+    },
+    {
+      "id": "support.ch10.helper_integrand_diff",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P287L026.theorem_10_38_segment",
+        "P287L026.theorem_10_38_integrand",
+        "support.ch10.helper_segment_maps"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_integrand_diff",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothVerticalIntegrand",
+      "purpose": "Smooth Vertical Integrand. Formal statement: theorem helper_integrand_diff (o : IsOpen E) (v : Convex \u211d E) (p : Fin n) (c : ContDiffOn \u211d 1 f E) (b : ContDiffOn \u211d 1 g E) (m : MapsTo g E E) (x) (hx : x \u2208 E) (t) (ht : t \u2208 I) : ContDiffAt \u211d 1 (uncurry (H p g f)) (x,t)"
+    },
+    {
+      "id": "support.ch10.helper_vertical_identity",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P287L019.theorem_10_38_direction",
+        "P287L026.theorem_10_38_segment",
+        "P287L026.theorem_10_38_integrand",
+        "support.ch10.helper_segment_maps",
+        "support.ch10.helper_segment_deriv"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_vertical_identity",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Vertical.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.VerticalProductRule",
+      "purpose": "Vertical Product Rule. Formal statement: theorem helper_vertical_identity (o : IsOpen E) (v : Convex \u211d E) (c : ContDiffOn \u211d 1 f E) (h : \u2200 x \u2208 E, \u2200 j > p, fderiv \u211d f x (vec j) = 0) (b : ContDiffOn \u211d 1 g E) (m : MapsTo g E E) (r : \u2200 x \u2208 E, \u2200 i < p, g x i = x i) (s : \u2200 x \u2208 E, \u2200 j \u2265 p, fderiv \u211d g x (vec j) = 0) {x} (hx : x \u2208 E) {j} (hj : j \u2265 p) {t} (ht : t \u2208 I) : HasDerivAt (fun u => (vec j : R n) p * (u * f (seg g x u))) (fderiv \u211d (fun y => H p g f y t) x (vec j)) t"
     }
   ],
   "source_issues": [
