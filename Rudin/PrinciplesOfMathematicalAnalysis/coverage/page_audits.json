@@ -6769,5 +6769,223 @@
       "P188L034",
       "P188L038"
     ]
+  },
+  "189": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "1e38c7cd723cadceafd95a7312ad9993775d294f9bbacf24d0ce50a3b71f903a",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P189L006.theorem_8_6",
+      "P189L034.log_inverse",
+      "P189L048.log_integral"
+    ],
+    "excluded_ids": [
+      "P189L001",
+      "P189L003",
+      "P189L006",
+      "P189L014",
+      "P189L016",
+      "P189L018",
+      "P189L020",
+      "P189L022",
+      "P189L024",
+      "P189L027",
+      "P189L030",
+      "P189L032",
+      "P189L034",
+      "P189L038",
+      "P189L042",
+      "P189L045",
+      "P189L050"
+    ]
+  },
+  "190": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "773a2df33e4b5997114c90800e108c1be5bfe691c4ea41108b5a2229ce811581",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P190L003.log_laws",
+      "P190L017.power_formula",
+      "P190L048.power_integral",
+      "P190L050.log_growth"
+    ],
+    "excluded_ids": [
+      "P190L001",
+      "P190L003",
+      "P190L006",
+      "P190L010",
+      "P190L016",
+      "P190L020",
+      "P190L023",
+      "P190L025",
+      "P190L027",
+      "P190L030",
+      "P190L032",
+      "P190L034",
+      "P190L039",
+      "P190L041",
+      "P190L043",
+      "P190L048",
+      "P190L050",
+      "P190L054"
+    ]
+  },
+  "191": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "a69e41ef262b09b8f87cd7064d9b6e9232522d65d6e723897eeaced5a67579ba",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P190L050.log_growth",
+      "P191L009.trig_definitions",
+      "P191L028.trig_derivatives",
+      "P191L031.first_zero"
+    ],
+    "excluded_ids": [
+      "P191L001",
+      "P191L003",
+      "P191L007",
+      "P191L009",
+      "P191L011",
+      "P191L014",
+      "P191L017",
+      "P191L020",
+      "P191L023",
+      "P191L025",
+      "P191L028",
+      "P191L031",
+      "P191L036",
+      "P191L038"
+    ]
+  },
+  "192": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "2d702336ea4319a9e5089c4ba2fe2d4d57313f540d89b1b00bbe0915e845e047",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P191L031.first_zero",
+      "P192L009.quarter_turns",
+      "P192L019.theorem_8_7"
+    ],
+    "excluded_ids": [
+      "P192L001",
+      "P192L003",
+      "P192L007",
+      "P192L009",
+      "P192L012",
+      "P192L014",
+      "P192L016",
+      "P192L019",
+      "P192L022",
+      "P192L024",
+      "P192L026",
+      "P192L028",
+      "P192L031",
+      "P192L035",
+      "P192L037",
+      "P192L041",
+      "P192L043",
+      "P192L045",
+      "P192L050"
+    ]
+  },
+  "193": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "de3205139f2dcd012b67e37343c21787991fa790d40b74548d43dacd2e7d7710",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P192L019.theorem_8_7",
+      "P193L006.simple_circle",
+      "P193L019.circle_arc",
+      "P193L036.theorem_8_8",
+      "P193L047.polynomial_minimum"
+    ],
+    "excluded_ids": [
+      "P193L001",
+      "P193L003",
+      "P193L006",
+      "P193L009",
+      "P193L012",
+      "P193L015",
+      "P193L019",
+      "P193L024",
+      "P193L026",
+      "P193L032",
+      "P193L034",
+      "P193L036",
+      "P193L040",
+      "P193L045"
+    ]
+  },
+  "194": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "410d1eb3369c69c44585981371b80f7e61eeb1401209b60d5870dd6a79cbf100",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P193L036.theorem_8_8",
+      "P193L047.polynomial_minimum",
+      "P194L015.opposing_phase",
+      "P194L031.definition_8_9",
+      "P194L038.definition_8_9_mode",
+      "P194L038.definition_8_9_convert",
+      "P194L043.definition_8_9_periodic",
+      "P194L046.definition_8_9_primitive",
+      "P194L046.definition_8_9_mean",
+      "P194L031.definition_8_9_period"
+    ],
+    "excluded_ids": [
+      "P194L001",
+      "P194L003",
+      "P194L008",
+      "P194L010",
+      "P194L014",
+      "P194L018",
+      "P194L023",
+      "P194L027",
+      "P194L029",
+      "P194L031",
+      "P194L034",
+      "P194L037",
+      "P194L040",
+      "P194L043",
+      "P194L046",
+      "P194L049"
+    ]
+  },
+  "195": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "92d7f1a63916b65c4d0c4da1bb8d546141880e327a0761367dd7a98f7656853c",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P195L003.definition_8_9_recover",
+      "P195L010.definition_8_9_real",
+      "P195L014.definition_8_9_partial",
+      "P195L021.definition_8_9_coeff",
+      "P195L021.definition_8_9_fourier",
+      "P195L048.definition_8_10"
+    ],
+    "excluded_ids": [
+      "P195L001",
+      "P195L003",
+      "P195L006",
+      "P195L008",
+      "P195L010",
+      "P195L014",
+      "P195L017",
+      "P195L019",
+      "P195L021",
+      "P195L025",
+      "P195L030",
+      "P195L040",
+      "P195L045",
+      "P195L048",
+      "P195L051"
+    ]
   }
 }

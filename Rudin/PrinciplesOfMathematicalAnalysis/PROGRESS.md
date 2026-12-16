@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
-Updated 2026-12-16. Reviewed Chapter 8 through PDF 188.
-Verified through equation (35) of Chapter 8. Sixteen disputed originals from earlier
+Updated 2026-12-16. Reviewed Chapter 8 through PDF 195.
+Verified through Definition 8.9. Sixteen disputed originals from earlier
 chapters remain open. Full-book completion is pending.
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
@@ -15,14 +15,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Measure | Count/status |
 |---|---:|
 | PDF pages registered | 351 |
-| Fully image-audited pages | 188 (PDF 1–188) |
+| Fully image-audited pages | 195 (PDF 1–195) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 1,544 |
+| Verified source declarations | 1,573 |
 | Inventoried disputed source statements | 16 |
-| Total inventoried unverified source entries | 16 (all disputed in earlier chapters) |
-| Direct aliases checked | 1,999 |
-| Verified supporting declarations counted separately | 455 |
-| Chapter 8 verified source / supporting declarations | 26 / 9 |
+| Total inventoried unverified source entries | 17 (16 disputed, 1 pending) |
+| Direct aliases checked | 2,032 |
+| Verified supporting declarations counted separately | 459 |
+| Chapter 8 verified source / supporting declarations | 55 / 13 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
 | Chapter 5 verified source / supporting declarations | 119 / 24 |
@@ -31,14 +31,14 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Chapter 4 disputed printed implications | 2 |
 | Chapter 3 verified source / supporting declarations | 352 / 142 |
 | Chapter 3 disputed printed originals | 5 |
-| Remaining unreviewed OCR paragraph candidates | 2,555 |
-| Reviewed candidate dispositions | 3,097 |
+| Remaining unreviewed OCR paragraph candidates | 2,442 |
+| Reviewed candidate dispositions | 3,210 |
 | Full source inventory complete | No |
 | Full book formalization complete | No |
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-1,544 verified entries include definitions, examples, identities, claims,
+1,573 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -405,10 +405,13 @@ are checked separately. All 26 exercises have verified entries.
 
 The first checkpoint covers power series, Abel limits, double sums,
 Taylor reexpansion, uniqueness and the exponential through equation (35).
+The second covers 8.6–8.9 including recovery of Fourier coefficients,
+conjugate symmetry and the unit circle length calculation.
 
 ## Validation
 
-The shared compiler audit checked 1,999 declarations and 3,998 constants
+PowerShell and Git Bash cascades and 17 regression tests passed.
+The shared compiler audit checked 2,032 declarations and 4,064 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -418,5 +421,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Theorem 8.6, PDF 189 / printed 180.
+The next source position is Definition 8.10, PDF 195 / printed 186.
 The PDF and OCR remain outside Git.

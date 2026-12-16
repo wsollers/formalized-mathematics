@@ -3,3 +3,8 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Higher
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Abel
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Recenter
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Exponential
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Logarithms
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Trigonometry
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Roots
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Modes
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigPolynomials

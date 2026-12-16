@@ -38850,5 +38850,725 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TaylorOnOpenInterval",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
     "formal_statement": "theorem theorem_8_4_open {a : ℝ} (ha : |a| < r) (C : ∀ t : ℝ, |t| < r → Summable fun n => t^n • c n) : PowerExpansion (fun k => (k.factorial:ℝ)⁻¹ • iteratedDeriv k (PowerValue c) a) a (PowerValue c) (r-|a|)"
+  },
+  {
+    "id": "P189L006.theorem_8_6",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 189,
+      "printed_page": "180",
+      "line_start": 6,
+      "line_end": 32
+    },
+    "original_identifier": "theorem 8 6",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Continuity, derivative, strict increase, positivity, addition, limits and polynomial domination.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_6",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealExponentialProperties",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Logarithms.lean",
+    "formal_statement": "theorem theorem_8_6 : Continuous exp ∧ (∀ x, HasDerivAt exp (exp x) x) ∧ StrictMono exp ∧ (∀ x, 0 < exp x) ∧ (∀ x y, exp (x+y) = exp x * exp y) ∧ Tendsto exp atTop atTop ∧ Tendsto exp atBot (𝓝 0) ∧ ∀ n : ℕ, Tendsto (fun x : ℝ => x^n * exp (-x)) atTop (𝓝 0)"
+  },
+  {
+    "id": "P189L034.log_inverse",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 189,
+      "printed_page": "180",
+      "line_start": 34,
+      "line_end": 48
+    },
+    "original_identifier": "log inverse",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Exponential inverse on the positive axis, strict increase, derivative and value at one.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.log_inverse",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NaturalLogarithm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Logarithms.lean",
+    "formal_statement": "theorem log_inverse : StrictMonoOn log (Ioi 0) ∧ (∀ y, 0 < y → exp (log y) = y) ∧ (∀ x, log (exp x) = x) ∧ (∀ y, 0 < y → HasDerivAt log (1/y) y) ∧ log 1 = 0"
+  },
+  {
+    "id": "P189L048.log_integral",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 189,
+      "printed_page": "180",
+      "line_start": 48,
+      "line_end": 50
+    },
+    "original_identifier": "log integral",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integral representation on the positive axis with oriented endpoints.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.log_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogarithmIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Logarithms.lean",
+    "formal_statement": "theorem log_integral {y : ℝ} (h : 0 < y) : log y = ∫ x : ℝ in 1..y, 1/x"
+  },
+  {
+    "id": "P190L003.log_laws",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 190,
+      "printed_page": "181",
+      "line_start": 3,
+      "line_end": 16
+    },
+    "original_identifier": "log laws",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Product rule and limits at infinity and zero from above.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.log_laws",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogarithmProductAndLimits",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Logarithms.lean",
+    "formal_statement": "theorem log_laws : (∀ u v : ℝ, 0 < u → 0 < v → log (u*v) = log u + log v) ∧ Tendsto log atTop atTop ∧ Tendsto log (𝓝[>] 0) atBot"
+  },
+  {
+    "id": "P190L017.power_formula",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 190,
+      "printed_page": "181",
+      "line_start": 17,
+      "line_end": 47
+    },
+    "original_identifier": "power formula",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integer and real powers via logarithms and their derivative on the positive axis.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.power_formula",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PowerViaLogarithm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Logarithms.lean",
+    "formal_statement": "theorem power_formula {x : ℝ} (p : 0 < x) : (∀ n : ℤ, x^n = exp (n*log x)) ∧ (∀ a : ℝ, x^a = exp (a*log x)) ∧ (∀ a : ℝ, HasDerivAt (fun t : ℝ => t^a) (a*x^(a-1)) x)"
+  },
+  {
+    "id": "P190L048.power_integral",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 190,
+      "printed_page": "181",
+      "line_start": 48,
+      "line_end": 49
+    },
+    "original_identifier": "power integral",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integral on a positive interval for exponent other than negative one. The logarithmic case is (39).",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.power_integral",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.IntegralOfRealPower",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Logarithms.lean",
+    "formal_statement": "theorem power_integral {a b r : ℝ} (p : 0 < a) (q : 0 < b) (h : r ≠ -1) : (∫ x : ℝ in a..b, x^r) = (b^(r+1)-a^(r+1))/(r+1)"
+  },
+  {
+    "id": "P190L050.log_growth",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 190,
+      "printed_page": "181",
+      "line_start": 50,
+      "line_end": 7,
+      "pdf_page_end": 191
+    },
+    "original_identifier": "log growth",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The logarithm grows more slowly than any positive real power.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.log_growth",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.LogSlowerThanPowers",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Logarithms.lean",
+    "formal_statement": "theorem log_growth {a : ℝ} (p : 0 < a) : Tendsto (fun x : ℝ => x^(-a)*log x) atTop (𝓝 0)"
+  },
+  {
+    "id": "P191L009.trig_definitions",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 191,
+      "printed_page": "182",
+      "line_start": 9,
+      "line_end": 26
+    },
+    "original_identifier": "trig definitions",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Real sine and cosine as exponential combinations, Euler formula and modulus.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch06.helper_circle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.trig_definitions",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialTrigonometry",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Trigonometry.lean",
+    "formal_statement": "theorem trig_definitions (t : ℝ) : (cos t : ℂ) = (CirclePoint t + CirclePoint (-t))/2 ∧ (sin t : ℂ) = (CirclePoint t - CirclePoint (-t))/(2*Complex.I) ∧ CirclePoint t = cos t + sin t * Complex.I ∧ ‖CirclePoint t‖ = 1"
+  },
+  {
+    "id": "P191L028.trig_derivatives",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 191,
+      "printed_page": "182",
+      "line_start": 28,
+      "line_end": 29
+    },
+    "original_identifier": "trig derivatives",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Initial values and derivatives of cosine and sine.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.trig_derivatives",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigonometricDerivatives",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Trigonometry.lean",
+    "formal_statement": "theorem trig_derivatives (t : ℝ) : cos 0 = 1 ∧ sin 0 = 0 ∧ HasDerivAt cos (-sin t) t ∧ HasDerivAt sin (cos t) t"
+  },
+  {
+    "id": "P191L031.first_zero",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 191,
+      "printed_page": "182",
+      "line_start": 31,
+      "line_end": 10,
+      "pdf_page_end": 192
+    },
+    "original_identifier": "first zero",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Half pi is the least positive cosine zero. Sine increases to one.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.first_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FirstPositiveCosineZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Trigonometry.lean",
+    "formal_statement": "theorem first_zero : IsLeast {t : ℝ | 0 < t ∧ cos t = 0} (π/2) ∧ sin (π/2) = 1 ∧ StrictMonoOn sin (Icc 0 (π/2))"
+  },
+  {
+    "id": "P192L009.quarter_turns",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 192,
+      "printed_page": "183",
+      "line_start": 9,
+      "line_end": 16
+    },
+    "original_identifier": "quarter turns",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Imaginary exponentials at the quarter, half and full turn.",
+    "status": "verified",
+    "dependencies": [
+      "P191L009.trig_definitions"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.quarter_turns",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.QuarterTurnValues",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Trigonometry.lean",
+    "formal_statement": "theorem quarter_turns : CirclePoint (π/2) = Complex.I ∧ CirclePoint π = -1 ∧ CirclePoint (2*π) = 1"
+  },
+  {
+    "id": "P192L019.theorem_8_7",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 192,
+      "printed_page": "183",
+      "line_start": 19,
+      "line_end": 4,
+      "pdf_page_end": 193
+    },
+    "original_identifier": "theorem 8 7",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Periods, absence of earlier returns, and unique argument in the half-open interval.",
+    "status": "verified",
+    "dependencies": [
+      "support.ch06.helper_circle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_7",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ExponentialPeriodAndArguments",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Trigonometry.lean",
+    "formal_statement": "theorem theorem_8_7 : Function.Periodic Complex.exp (2*π*Complex.I) ∧ Function.Periodic cos (2*π) ∧ Function.Periodic sin (2*π) ∧ (∀ t ∈ Ioo 0 (2*π), CirclePoint t ≠ 1) ∧ ∀ z : ℂ, ‖z‖ = 1 → ∃! t, t ∈ Ico 0 (2*π) ∧ CirclePoint t = z"
+  },
+  {
+    "id": "P193L006.simple_circle",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 193,
+      "printed_page": "184",
+      "line_start": 6,
+      "line_end": 17
+    },
+    "original_identifier": "simple circle",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Closed parametrization is injective before the final point, has the full unit circle as image and length twice pi.",
+    "status": "verified",
+    "dependencies": [
+      "P191L009.trig_definitions",
+      "P192L009.quarter_turns",
+      "P192L019.theorem_8_7",
+      "P193L019.circle_arc",
+      "support.ch06.helper_circle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.simple_circle",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.SimpleClosedUnitCircle",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Roots.lean",
+    "formal_statement": "theorem simple_circle : CirclePoint 0 = CirclePoint (2*π) ∧ InjOn CirclePoint (Ico 0 (2*π)) ∧ CirclePoint '' Icc 0 (2*π) = Metric.sphere 0 1 ∧ CurveLength CirclePoint 0 (2*π) = 2*π"
+  },
+  {
+    "id": "P193L019.circle_arc",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 193,
+      "printed_page": "184",
+      "line_start": 19,
+      "line_end": 25
+    },
+    "original_identifier": "circle arc",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The length from time zero to a nonnegative parameter is that parameter.",
+    "status": "verified",
+    "dependencies": [
+      "P146L003.theorem_6_27",
+      "P191L009.trig_definitions",
+      "support.ch06.helper_constant",
+      "support.ch06.helper_circle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.circle_arc",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.UnitCircleArcLength",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Trigonometry.lean",
+    "formal_statement": "theorem circle_arc {x : ℝ} (p : 0 ≤ x) : Rectifiable CirclePoint 0 x ∧ CurveLength CirclePoint 0 x = x"
+  },
+  {
+    "id": "P193L036.theorem_8_8",
+    "kind": "theorem",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 193,
+      "printed_page": "184",
+      "line_start": 36,
+      "line_end": 25,
+      "pdf_page_end": 194
+    },
+    "original_identifier": "theorem 8 8",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Every complex polynomial of positive degree has a complex root.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.theorem_8_8",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FundamentalTheoremOfAlgebra",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Roots.lean",
+    "formal_statement": "theorem theorem_8_8 (P : Polynomial ℂ) (h : 0 < P.natDegree) : ∃ z : ℂ, P.eval z = 0"
+  },
+  {
+    "id": "P193L047.polynomial_minimum",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 193,
+      "printed_page": "184",
+      "line_start": 47,
+      "line_end": 8,
+      "pdf_page_end": 194
+    },
+    "original_identifier": "polynomial minimum",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The minimum modulus is attained and zero.",
+    "status": "verified",
+    "dependencies": [
+      "P193L036.theorem_8_8"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.polynomial_minimum",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PolynomialMinimumModulus",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Roots.lean",
+    "formal_statement": "theorem polynomial_minimum (P : Polynomial ℂ) (h : 0 < P.natDegree) : ∃ z : ℂ, ‖P.eval z‖ = 0 ∧ IsMinOn (fun w => ‖P.eval w‖) univ z"
+  },
+  {
+    "id": "P194L015.opposing_phase",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 194,
+      "printed_page": "185",
+      "line_start": 15,
+      "line_end": 16
+    },
+    "original_identifier": "opposing phase",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Choose a phase sending a nonzero coefficient to its negative modulus.",
+    "status": "verified",
+    "dependencies": [
+      "P192L019.theorem_8_7"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.opposing_phase",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.NegativeLeadingDirection",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Roots.lean",
+    "formal_statement": "theorem opposing_phase {b : ℂ} (hb : b ≠ 0) {k : ℕ} (p : 0 < k) : ∃ θ : ℝ, CirclePoint (k*θ) * b = -(‖b‖:ℂ)"
+  },
+  {
+    "id": "P194L031.definition_8_9",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 194,
+      "printed_page": "185",
+      "line_start": 31,
+      "line_end": 37
+    },
+    "original_identifier": "definition 8 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Finite sums with complex sine and cosine coefficients.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigonometricPolynomial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "formal_statement": "def definition_8_9 (f : ℝ → ℂ)"
+  },
+  {
+    "id": "P194L038.definition_8_9_mode",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 194,
+      "printed_page": "185",
+      "line_start": 38,
+      "line_end": 43
+    },
+    "original_identifier": "definition 8 9 mode",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Complex exponential at integer frequency.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_mode",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Mode",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "formal_statement": "def definition_8_9_mode (n : ℤ) (x : ℝ) := Complex.exp ((n:ℂ)*Complex.I*x)"
+  },
+  {
+    "id": "P194L038.definition_8_9_convert",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 194,
+      "printed_page": "185",
+      "line_start": 38,
+      "line_end": 43
+    },
+    "original_identifier": "definition 8 9 convert",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Conversion to a symmetric finite sum by pairing frequencies.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P195L014.definition_8_9_partial",
+      "support.ch08.helper_pair",
+      "P194L031.definition_8_9"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_convert",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigonometricToExponential",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/TrigPolynomials.lean",
+    "formal_statement": "theorem definition_8_9_convert {f : ℝ → ℂ} (H : TrigonometricPolynomial f) : ∃ N c, f = TrigPartial c N"
+  },
+  {
+    "id": "P194L043.definition_8_9_periodic",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 194,
+      "printed_page": "185",
+      "line_start": 43,
+      "line_end": 44
+    },
+    "original_identifier": "definition 8 9 periodic",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Trigonometric polynomials have period two pi.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_convert",
+      "P194L031.definition_8_9_period",
+      "P194L031.definition_8_9"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_periodic",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigonometricPolynomialPeriod",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/TrigPolynomials.lean",
+    "formal_statement": "theorem definition_8_9_periodic {f : ℝ → ℂ} (H : TrigonometricPolynomial f) : Function.Periodic f (2*π)"
+  },
+  {
+    "id": "P194L046.definition_8_9_primitive",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 194,
+      "printed_page": "185",
+      "line_start": 46,
+      "line_end": 47
+    },
+    "original_identifier": "definition 8 9 primitive",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Antiderivative at nonzero frequency.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_primitive",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModePrimitive",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "formal_statement": "theorem definition_8_9_primitive {n : ℤ} (h : n ≠ 0) (x : ℝ) : HasDerivAt (fun t => Mode n t / (n*Complex.I)) (Mode n x) x"
+  },
+  {
+    "id": "P194L046.definition_8_9_mean",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 194,
+      "printed_page": "185",
+      "line_start": 46,
+      "line_end": 50
+    },
+    "original_identifier": "definition 8 9 mean",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integral over a full period vanishes except for the constant mode.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P194L031.definition_8_9_period"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_mean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModeIntegral",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "formal_statement": "theorem definition_8_9_mean (n : ℤ) : (∫ x : ℝ in -π..π, Mode n x) = if n = 0 then (2*π:ℂ) else 0"
+  },
+  {
+    "id": "P195L003.definition_8_9_recover",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 195,
+      "printed_page": "186",
+      "line_start": 3,
+      "line_end": 9
+    },
+    "original_identifier": "definition 8 9 recover",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Recover each coefficient by integration and get zero outside the frequency range.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "P194L046.definition_8_9_mean",
+      "P195L014.definition_8_9_partial",
+      "P195L021.definition_8_9_coeff",
+      "support.ch08.helper_modes"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_recover",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierCoefficientRecovery",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "formal_statement": "theorem definition_8_9_recover (c : ℤ → ℂ) (N : ℕ) (m : ℤ) : FourierCoefficient (TrigPartial c N) m = if m ∈ Finset.Icc (-(N:ℤ)) N then c m else 0"
+  },
+  {
+    "id": "P195L010.definition_8_9_real",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 195,
+      "printed_page": "186",
+      "line_start": 10,
+      "line_end": 13
+    },
+    "original_identifier": "definition 8 9 real",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Real values are equivalent to conjugate symmetry.",
+    "status": "verified",
+    "dependencies": [
+      "P195L003.definition_8_9_recover",
+      "P195L014.definition_8_9_partial",
+      "support.ch08.helper_conj_mode",
+      "P195L021.definition_8_9_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_real",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.RealPolynomialSymmetry",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/TrigPolynomials.lean",
+    "formal_statement": "theorem definition_8_9_real (c : ℤ → ℂ) (N : ℕ) : (∀ x, conj (TrigPartial c N x) = TrigPartial c N x) ↔ ∀ n ∈ Finset.Icc (-(N:ℤ)) N, c (-n) = conj (c n)"
+  },
+  {
+    "id": "P195L014.definition_8_9_partial",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 195,
+      "printed_page": "186",
+      "line_start": 14,
+      "line_end": 20
+    },
+    "original_identifier": "definition 8 9 partial",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Symmetric partial sums for two-sided trigonometric series.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_partial",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TrigPartial",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "formal_statement": "def definition_8_9_partial (c : ℤ → ℂ) (N : ℕ) (x : ℝ)"
+  },
+  {
+    "id": "P195L021.definition_8_9_coeff",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 195,
+      "printed_page": "186",
+      "line_start": 21,
+      "line_end": 24
+    },
+    "original_identifier": "definition 8 9 coeff",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Integral against the negative mode divided by the period.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_coeff",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierCoefficient",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "formal_statement": "def definition_8_9_coeff (f : ℝ → ℂ) (m : ℤ)"
+  },
+  {
+    "id": "P195L021.definition_8_9_fourier",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 195,
+      "printed_page": "186",
+      "line_start": 21,
+      "line_end": 24
+    },
+    "original_identifier": "definition 8 9 fourier",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Trigonometric series of a function represented by its symmetric partial sums.",
+    "status": "verified",
+    "dependencies": [
+      "P195L014.definition_8_9_partial",
+      "P195L021.definition_8_9_coeff"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_fourier",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.FourierPartialSum",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "formal_statement": "def definition_8_9_fourier (f : ℝ → ℂ) (N : ℕ) := TrigPartial (FourierCoefficient f) N"
+  },
+  {
+    "id": "P195L048.definition_8_10",
+    "kind": "definition",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 195,
+      "printed_page": "186",
+      "line_start": 48,
+      "line_end": 7,
+      "pdf_page_end": 196
+    },
+    "original_identifier": "definition 8 10",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Pairwise orthogonality on the interval and unit square integral for normalization.",
+    "status": "inventoried",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_10",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.OrthogonalSystem",
+    "lean_file": null
+  },
+  {
+    "id": "P194L031.definition_8_9_period",
+    "kind": "claim",
+    "chapter": 8,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 194,
+      "printed_page": "185",
+      "line_start": 31,
+      "line_end": 37
+    },
+    "original_identifier": "definition 8 9",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Finite sums with complex sine and cosine coefficients.",
+    "status": "verified",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.definition_8_9_period",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModePeriod",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "formal_statement": "theorem definition_8_9_period (n : ℤ) : Function.Periodic (Mode n) (2*π)"
   }
 ]

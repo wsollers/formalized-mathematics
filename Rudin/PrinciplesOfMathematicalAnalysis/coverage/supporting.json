@@ -5875,5 +5875,56 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Recenter.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.TranslatedExpansion",
     "purpose": "Translated Expansion. Formal statement: theorem helper_translated (h : Summable fun n => r^n • c n) {a : ℝ} (ha : |a| < r) : PowerExpansion ((FormalSeries c).changeOrigin a).coeff a (PowerValue c) (r-|a|)"
+  },
+  {
+    "id": "support.ch08.helper_mode_circle",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode",
+      "support.ch06.helper_circle"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_mode_circle",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModeAsCirclePoint",
+    "purpose": "Mode As Circle Point. Formal statement: theorem helper_mode_circle (n : ℤ) (x : ℝ) : Mode n x = CirclePoint (n*x)"
+  },
+  {
+    "id": "support.ch08.helper_modes",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_modes",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/Modes.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ModeDifference",
+    "purpose": "Mode Difference. Formal statement: theorem helper_modes (n m : ℤ) (x : ℝ) : Mode n x * Mode (-m) x = Mode (n-m) x"
+  },
+  {
+    "id": "support.ch08.helper_pair",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P191L009.trig_definitions",
+      "support.ch08.helper_mode_circle",
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_pair",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/TrigPolynomials.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.PairedModes",
+    "purpose": "Paired Modes. Formal statement: theorem helper_pair (a b : ℂ) (n : ℕ) (x : ℝ) : (a - b*Complex.I)/2 * Mode n x + (a + b*Complex.I)/2 * Mode (-(n:ℤ)) x = a*cos (n*x) + b*sin (n*x)"
+  },
+  {
+    "id": "support.ch08.helper_conj_mode",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P194L038.definition_8_9_mode"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_conj_mode",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/TrigPolynomials.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.ConjugateMode",
+    "purpose": "Conjugate Mode. Formal statement: theorem helper_conj_mode (n : ℤ) (x : ℝ) : conj (Mode n x) = Mode (-n) x"
   }
 ]

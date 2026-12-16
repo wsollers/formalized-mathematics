@@ -816,3 +816,12 @@ formula recovers its coefficients. Abel limits use initial segment sums
 to include conditional convergence. Complex.exp is identified with the
 factorial series. The strict rational cut in (33) is proved separately
 from Chapter 1's non-strict cut.
+
+The logarithm and real powers have positive arguments. The oriented
+interval integral covers both sides of one. Chapter 6's curve length
+gives arc length for the exponential parametrization. Theorem 8.8 uses
+Mathlib's algebraic closedness of the complex field. The minimum and
+phase claims are separate results, without reproducing the entire
+contradiction argument. Fourier frequencies are integers with symmetric
+finite cutoffs. The normalized coefficient uses the complex interval
+integral. The calculations in 8.9 apply to finite sums of continuous modes.
