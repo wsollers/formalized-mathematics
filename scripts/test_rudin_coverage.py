@@ -25,6 +25,44 @@ class RudinCoverageTests(unittest.TestCase):
     def test_valid_increment(self):
         self.assertEqual(checker.validate_manifest(self.m), [])
 
+    def test_corrections_preserve_originals(self):
+        originals = {i["id"]: i for i in self.m["items"] if i.get("statement_validity")}
+        self.assertEqual(len(originals), 24)
+        self.assertEqual(sum(i["statement_validity"] == "ambiguous" for i in originals.values()), 5)
+        self.assertEqual(checker.correction_errors(self.m), [])
+        for entry in self.m["corrections"]:
+            self.assertEqual(originals[entry["original_id"]]["status"], "inventoried")
+        self.assertTrue(checker.completion_errors(self.m))
+
+    def test_missing_correction(self):
+        self.m["corrections"].pop()
+        self.reject("one correction per disputed original")
+
+    def test_duplicate_correction(self):
+        self.m["corrections"].append(self.m["corrections"][0])
+        self.reject("one correction per disputed original")
+
+    def test_counterexample_cannot_replace_correction(self):
+        correction = next(c for c in self.m["corrections"] if "exercise_9_31" in c["id"])
+        correction["proof_ids"] = [next(i["id"] for i in self.m["items"]
+                                        if i["readable_alias"].endswith(".QuadraticClassification"))]
+        self.reject("differ from reviewed formulations")
+
+    def test_correction_requires_verified_helper(self):
+        proof = self.m["corrections"][0]["proof_ids"][0]
+        next(i for i in self.m["supporting_declarations"] if i["id"] == proof)["status"] = "implemented"
+        self.reject("invalid correction proof")
+
+    def test_incomplete_multipart_correction(self):
+        next(c for c in self.m["corrections"] if "exercise_5_13" in c["id"])["proof_ids"].pop()
+        self.reject("differ from reviewed formulations")
+
+    def test_correction_alias_must_be_in_compiler_report(self):
+        dependencies = {r["lean_declaration"]: [] for r in
+                        self.m["items"] + self.m["supporting_declarations"]}
+        errors = checker.corrected_audit_errors(self.m, dependencies)
+        self.assertTrue(any("alias absent" in e for e in errors))
+
     def test_wrong_pdf_identity(self):
         self.m["source_sha256"] = "0" * 64
         self.reject("source identity")

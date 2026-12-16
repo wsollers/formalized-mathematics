@@ -1,0 +1,235 @@
+[
+  {
+    "id": "P019L030.claim_P019L032_asPrinted.corrected",
+    "original_id": "P019L030.claim_P019L032_asPrinted",
+    "formulation": "For 0 < a < b and n ≥ 1, bound bⁿ − aⁿ by n(b − a)bⁿ⁻¹ from above. The inequality is strict for n > 1.",
+    "proof_ids": [
+      "support.helper_powerDifferenceBound",
+      "support.helper_powerDifferenceStrict"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P020L039.claim_P020L040_asPrinted.corrected",
+    "original_id": "P020L039.claim_P020L040_asPrinted",
+    "formulation": "Interpret a decimal string as a representation of the unique limit and supremum of its partial sums. All truncations agree with the greedy expansion exactly when there are arbitrarily late digits below nine.",
+    "proof_ids": [
+      "support.ch01.helper_decimal_value",
+      "support.ch01.helper_decimal_greedy"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P032L054.exercise_1_19_original.corrected",
+    "original_id": "P032L054.exercise_1_19_original",
+    "formulation": "The locus has center (4b − a)/3 and radius 2‖b − a‖/3. Allow radius zero, or require distinct centers for a positive radius.",
+    "proof_ids": [
+      "support.helper_exercise_1_19_nonnegative_radius",
+      "support.helper_exercise_1_19_distinct_centers"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P051L010.cantor_gap_containment_original.corrected",
+    "original_id": "P051L010.cantor_gap_containment_original",
+    "formulation": "For positive m with 3⁻ᵐ < (β − α)/6, some integer k gives a middle-third gap inside (α,β) disjoint from the Cantor set.",
+    "proof_ids": [
+      "support.ch02.helper_gap_containment"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P054L036.exercise_2_24.corrected",
+    "original_id": "P054L036.exercise_2_24",
+    "formulation": "If every infinite subset of a metric space has a limit point, the space has an at-most-countable dense subset, allowing finite spaces.",
+    "proof_ids": [
+      "support.ch02.helper_limit_point_separable_corrected"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P054L043.exercise_2_25.corrected",
+    "original_id": "P054L043.exercise_2_25",
+    "formulation": "Every compact metric space has an at-most-countable dense subset and an at-most-countable base.",
+    "proof_ids": [
+      "support.ch02.helper_compact_separable_corrected"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P054L067.exercise_2_29.corrected",
+    "original_id": "P054L067.exercise_2_29",
+    "formulation": "Every open subset of ℝ is a union of an at-most-countable pairwise disjoint family of nonempty open intervals. Allow unbounded intervals and ℝ itself.",
+    "proof_ids": [
+      "support.ch02.helper_open_real_decomposition_corrected"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P073L003.factorial_majorant_strict_original.corrected",
+    "original_id": "P073L003.factorial_majorant_strict_original",
+    "formulation": "The factorial partial sum is bounded above by the geometric majorant for every n. The inequality is strict from n = 3 onward.",
+    "proof_ids": [
+      "P073L003.factorial_series_bound_majorant",
+      "P073L003.factorial_series_bound_majorant_strict"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P076L003.ratio_majorant_strict_original.corrected",
+    "original_id": "P076L003.ratio_majorant_strict_original",
+    "formulation": "For positive β and strict one-step ratio estimates from N onward, the geometric upper bound is weak for n ≥ N and strict for n > N.",
+    "proof_ids": [
+      "P075L030.theorem_3_34_majorant"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P077L006.root_ratio_inconclusive_original.corrected",
+    "original_id": "P077L006.root_ratio_inconclusive_original",
+    "formulation": "For eventually nonzero terms, a ratio limsup below one forces a root limsup below one. A root limsup of one rules out ratio-test convergence, without ruling out ratio-test divergence.",
+    "proof_ids": [
+      "P077L003.remarks_3_36_convergence"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P089L049.tauber_strict_zero_bound_original.corrected",
+    "original_id": "P089L049.tauber_strict_zero_bound_original",
+    "formulation": "Choose a positive bound M on the weighted differences. For ε > 0 and n ≥ ε, the block in the Tauberian argument can be chosen with strict error below Mε.",
+    "proof_ids": [
+      "P089L012.exercise_3_14e_strict_corrected"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P107L014.printed_finite_agreement_original.corrected",
+    "original_id": "P107L014.printed_finite_agreement_original",
+    "formulation": "Require a nontrivial punctured approach. For finite arguments and values, the resulting extended limit agrees with the metric definition.",
+    "proof_ids": [
+      "P107L007.definition_4_33_finite"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P107L020.printed_unique_original.corrected",
+    "original_id": "P107L020.printed_unique_original",
+    "formulation": "Two extended limits along the same nontrivial punctured approach coincide.",
+    "proof_ids": [
+      "P107L020.theorem_4_34"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P124L033.exercise_5_13.corrected",
+    "original_id": "P124L033.exercise_5_13",
+    "formulation": "Use |x|ᵃ sin(|x|⁻ᶜ) off zero and value zero at zero, with c > 0. The seven thresholds in order are a > 0, a > 1, a ≥ 1+c, a > 1+c, a > 2+c, a ≥ 2+2c and a > 2+2c.",
+    "proof_ids": [
+      "P124L033.exercise_5_13_ab",
+      "P124L033.exercise_5_13_cde",
+      "P124L033.exercise_5_13_fg"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P127L016.exercise_5_25.corrected",
+    "original_id": "P127L016.exercise_5_25",
+    "formulation": "Retain the root, tangent, convergence, fixed-point and cube-root results. Require strict descent and an interior Taylor point only while above the root. With A = M/(2δ) ≥ 0 and e₀ the initial error, 0 ≤ eₙ ≤ A^(2ⁿ−1) e₀^(2ⁿ), including A = 0.",
+    "proof_ids": [
+      "P127L016.exercise_5_25_root",
+      "P127L016.exercise_5_25_a",
+      "P127L016.exercise_5_25_b",
+      "P127L016.exercise_5_25_c",
+      "support.ch05.helper_newton_all_bounds",
+      "P127L016.exercise_5_25_d",
+      "P127L016.exercise_5_25_e",
+      "P127L016.exercise_5_25_f"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P204L031.stirling_negative_asPrinted.corrected",
+    "original_id": "P204L031.stirling_negative_asPrinted",
+    "formulation": "For x > 0 and s < 0 the kernel is nonnegative and strictly below exp(−s²). It is positive exactly for s > −√(x/2).",
+    "proof_ids": [
+      "support.ch08.helper_stirling_sharp"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P229L030.contraction_asPrinted.corrected",
+    "original_id": "P229L030.contraction_asPrinted",
+    "formulation": "Every contraction of a nonempty complete metric space into itself has exactly one fixed point.",
+    "proof_ids": [
+      "P229L030.theorem_9_23"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P253L036.exercise_9_31_asPrinted.corrected",
+    "original_id": "P253L036.exercise_9_31_asPrinted",
+    "formulation": "At a critical point of a C³ real function on an open subset of ℝⁿ, assume an injective Hessian. A local minimum occurs exactly when the quadratic Taylor polynomial exceeds the constant term in every nonzero direction. Reverse the sign for a maximum. Both signs characterize the absence of an extremum.",
+    "proof_ids": [
+      "support.ch09.helper_corrected_9_31"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P256L042.simplex_strip_asPrinted.corrected",
+    "original_id": "P256L042.simplex_strip_asPrinted",
+    "formulation": "The discrepancy set lies in a strip of width δ in the sliced coordinate, so the absolute slice error is at most δ times a uniform bound on the function.",
+    "proof_ids": [
+      "P256L042.example_10_4_strip",
+      "P256L042.example_10_4_bound"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P290L041.theorem_10_43_b_converse.corrected",
+    "original_id": "P290L041.theorem_10_43_b_converse",
+    "formulation": "A C¹ divergence-free field on an open set C²-equivalent to a convex domain has a C¹ vector potential.",
+    "proof_ids": [
+      "P290L045.theorem_10_43_b_c1"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P312L041.open_interval_jump_asPrinted.corrected",
+    "original_id": "P312L041.open_interval_jump_asPrinted",
+    "formulation": "For a ≤ b the open interval content equals max(α(b−) − α(a+), 0). The other three endpoint formulas remain valid at equal endpoints.",
+    "proof_ids": [
+      "P312L041.example_11_6_b",
+      "support.ch11.helper_open_interval_content"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P315L035.measure_metric_asPrinted.corrected",
+    "original_id": "P315L035.measure_metric_asPrinted",
+    "formulation": "Quotient by zero symmetric-difference distance to obtain an extended metric. Each component at finite distance from a fixed class has an ordinary metric given by the same distances.",
+    "proof_ids": [
+      "P315L035.theorem_11_10_quotient",
+      "support.ch11.helper_finite_component"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P339L009.theorem_11_42_arbitrary_asPrinted.corrected",
+    "original_id": "P339L009.theorem_11_42_arbitrary_asPrinted",
+    "formulation": "A measurable modification of a square-integrable function on a null set preserves square integrability and has zero L² distance from the original. If the measure is complete, arbitrary null modifications qualify.",
+    "proof_ids": [
+      "P339L009.theorem_11_42_representative",
+      "support.ch11.helper_complete_representative"
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "P343L038.exercise_11_18_asPrinted.corrected",
+    "original_id": "P343L038.exercise_11_18_asPrinted",
+    "formulation": "Equality in integral Schwarz holds exactly when f vanishes almost everywhere or g is a scalar multiple of f almost everywhere.",
+    "proof_ids": [
+      "P343L038.exercise_11_18"
+    ],
+    "status": "verified"
+  }
+]

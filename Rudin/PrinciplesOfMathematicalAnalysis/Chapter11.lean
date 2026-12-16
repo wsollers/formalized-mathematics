@@ -46,3 +46,4 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Endpoint
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Moments
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SineLimits
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Equality
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CorrectedMeasures

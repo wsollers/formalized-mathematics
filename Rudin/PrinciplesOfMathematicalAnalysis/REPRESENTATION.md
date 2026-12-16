@@ -1044,3 +1044,11 @@ Exercise 7 uses the total Stieltjes weight of cells with large oscillation for a
 `PlanarDivergenceNecessary` specializes the proposed C² potential conclusion to all of ℝ³. Given a C¹ scalar f on the plane, lift it to (0,0,f(x,y)). The divergence is zero. If G is a C² potential, restricting (G₂,−G₁) to z = 0 gives a C² pair of divergence f. The proof uses linear projection and inclusion and the chain rule. The nested strip argument disproves this necessary condition and `PrintedVectorPotentialConverseRefuted` specializes the printed domain hypotheses to the identity equivalence.
 
 The corrected 3.2(c) uses the maximum of a nonempty finite set containing 1 and the initial distances, with sequences indexed from zero. The integer-indexed Cantor gap proof chooses the first integer above a·3^m/3 and checks both endpoints before applying the existing exclusion lemma.
+
+## Corrected formulations
+
+[CORRECTIONS.md](CORRECTIONS.md) follows the original page order. The convention for 1.22 permits every digit string as a representation of its supremum. Chapter 1 also characterizes agreement with every greedy truncation by the absence of an eventual tail of nines. In 5.13 the real amplitude is |x|ᵃ on both sides of zero. In 5.25 the error recurrence gives a formula with no division by the curvature constant. Zero curvature forces zero error after the first iteration.
+
+For 9.31 the Hessian is the Fréchet derivative of the first derivative. Injectivity of this linear map into the dual is nonsingularity in finite dimensions. At a critical point the degree-two polynomial from 9.30 is the function value plus half the diagonal Hessian. A semidefinite nonsingular form is definite, since any zero of a nonnegative quadratic form minimizes it and has zero derivative. Compactness of the unit sphere gives a uniform margin. The normalized remainder then gives the local sign, and testing along each ray gives the converse. Negating the function treats maxima. The earlier quartics still disprove the weaker printed hypothesis.
+
+For 11.10 the existing extended metric descends to the separation quotient. The finite-distance component of any base class inherits an ordinary metric by the triangle inequality. In 11.42 completeness of the measure suffices for measurability of arbitrary almost-everywhere modifications.

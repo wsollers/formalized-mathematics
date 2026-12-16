@@ -53,8 +53,59 @@ def resolution_errors(m):
     return errors
 
 
+def correction_errors(m):
+    """Check separate, source-linked corrections. Never promote their originals."""
+    errors = []
+    originals = {r["id"]: r for r in m["items"]
+                 if r.get("statement_validity") in {"false-as-stated", "ambiguous"}}
+    rows = {r["id"]: r for r in m["items"] + m["supporting_declarations"]}
+    entries = m.get("corrections", [])
+    if Counter(c.get("original_id") for c in entries) != Counter(originals.keys()):
+        errors.append("Expected one correction per disputed original")
+    for entry in entries:
+        key = entry.get("original_id")
+        if key not in originals:
+            continue
+        if entry.get("id") != key + ".corrected" or entry["id"] in rows:
+            errors.append(f"{key}: invalid correction ID")
+        if entry.get("status") != "verified" or not entry.get("formulation", "").strip():
+            errors.append(f"{key}: missing verified corrected formulation")
+        proofs = entry.get("proof_ids", [])
+        if not proofs or len(set(proofs)) != len(proofs):
+            errors.append(f"{key}: missing or repeated correction proof")
+        for proof in proofs:
+            row = rows.get(proof, {})
+            if (row.get("status") != "verified" or row.get("kind") == "definition"
+                    or not row.get("readable_alias") or not row.get("lean_declaration")
+                    or not row.get("lean_file", "")
+                    or f"/Chapter{originals[key]['chapter']:02}/" not in row["lean_file"]):
+                errors.append(f"{key}: invalid correction proof {proof}")
+    # Detect a swapped theorem, an omitted subpart or a changed formulation,
+    # including replacements by valid but unrelated theorems in the same chapter.
+    if entries != json.loads((DEST / "corrections.json").read_text(encoding="utf-8")):
+        errors.append("Corrections differ from reviewed formulations and proof IDs")
+    return errors
+
+
+def corrected_audit_errors(m, dependencies):
+    """Check the particular proof constants and aliases in the current compiler report."""
+    rows = {r["id"]: r for r in m["items"] + m["supporting_declarations"]}
+    errors = []
+    for entry in m["corrections"]:
+        for proof in entry["proof_ids"]:
+            row = rows[proof]
+            name = row["lean_declaration"]
+            if name not in dependencies or row["readable_alias"] not in dependencies:
+                errors.append(f"{proof}: correction theorem or alias absent from compiler audit")
+            code = shared.lean_code((shared.ROOT / row["lean_file"]).read_text(encoding="utf-8"))
+            short = re.escape(name.rsplit(".", 1)[-1])
+            if not re.search(rf"^\s*(?:theorem|lemma)\s+{short}\b", code, re.M):
+                errors.append(f"{proof}: expected a theorem proving the correction")
+    return errors
+
+
 def validate_manifest(m):
-    errors = resolution_errors(m)
+    errors = resolution_errors(m) + correction_errors(m)
     if m.get("source_id") != SOURCE_ID or m.get("source_sha256") != SOURCE_SHA:
         errors.append("Wrong Rudin source identity")
     pages = m["pages"]
@@ -261,6 +312,8 @@ def main():
     parser.add_argument("--require-complete", action="store_true")
     parser.add_argument("--require-resolved", action="store_true",
                         help="require reviewed evidence for every dispute and proofs for all other items")
+    parser.add_argument("--require-corrected", action="store_true",
+                        help="audit reviewed corrections as well as resolutions and ordinary proofs")
     parser.add_argument("--source", type=Path)
     args = parser.parse_args()
     m = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -272,7 +325,7 @@ def main():
         errors += completion_errors(m)
         if not args.build or not args.source:
             errors.append("Complete acceptance requires --build and --source")
-    if args.require_resolved:
+    if args.require_resolved or args.require_corrected:
         errors += resolved_errors(m)
         if not args.build or not args.source:
             errors.append("Resolution audit requires --build and --source")
@@ -284,6 +337,15 @@ def main():
     print("Declarations verified in this invocation:", checked if checked is not None else "not checked")
     if args.require_resolved:
         print("Resolution audit passed. Disputed originals are excluded from verified counts.")
+    if args.require_corrected:
+        report = shared.ROOT / ".lake" / "rudin-coverage" / "verification.json"
+        audit = json.loads(report.read_text(encoding="utf-8"))
+        errors = corrected_audit_errors(m, audit["axiom_dependencies"])
+        if errors:
+            print("\n".join(errors), file=sys.stderr)
+            return 1
+        print("Verified corrected formulations:", len(m["corrections"]))
+        print("Original disputes retained. Literal completion is checked separately.")
     print("Full book complete: NO" if completion_errors(m) else "Full book complete: YES" if args.build else "Full book complete: not checked")
     return 0
 

@@ -52,3 +52,4 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Degree
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Disk
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Ratio
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.Mass
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingCorrection

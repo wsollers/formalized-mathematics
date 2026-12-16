@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 11 through PDF 351, including the bibliography, symbols and index after Exercise 18.
-Source review runs through Chapter 11, Exercise 18. The [counterexample to 10.43(b′)](RegularityArgument.md) refutes the printed C² conclusion. The [24 earlier flags](RESOLUTIONS.md) yielded one transcription correction, 18 refutations and five convention issues. Every remaining source entry has a Lean proof or definition.
+Source review runs through Chapter 11, Exercise 18. The [counterexample to 10.43(b′)](RegularityArgument.md) refutes the printed C² conclusion. The [24 earlier flags](RESOLUTIONS.md) yielded one transcription correction, 18 refutations and five convention issues. Every remaining source entry has a Lean proof or definition. All 19 refuted and five ambiguous originals now have [verified corrected formulations](CORRECTIONS.md).
 
 The supplied PDF is the third edition, SRC-000281, with 351 pages. Identity
 matches the actual PDF hash, source manifest and read-only Librarian catalog.
@@ -19,18 +19,19 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | Verified source declarations | 2,732 |
 | Inventoried disputed source statements | 24 |
 | Total inventoried unverified source entries | 24 (19 refuted, 5 ambiguous, 0 pending) |
-| Direct aliases checked | 3,724 |
-| Verified supporting declarations counted separately | 992 |
-| Chapter 11 verified source / supporting declarations | 199 / 74 |
+| Verified corrections (separate from original claims) | 24 / 24 |
+| Direct aliases checked | 3,737 |
+| Verified supporting declarations counted separately | 1,005 |
+| Chapter 11 verified source / supporting declarations | 199 / 77 |
 | Chapter 11 disputed originals | 4 |
 | Chapter 10 verified source / supporting declarations | 515 / 338 |
 | Chapter 10 disputed originals | 2 |
-| Chapter 9 verified source / supporting declarations | 297 / 35 |
+| Chapter 9 verified source / supporting declarations | 297 / 40 |
 | Chapter 9 disputed originals | 2 |
-| Chapter 8 verified source / supporting declarations | 202 / 98 |
+| Chapter 8 verified source / supporting declarations | 202 / 99 |
 | Chapter 7 verified source / supporting declarations | 140 / 36 |
 | Chapter 6 verified source / supporting declarations | 150 / 105 |
-| Chapter 5 verified source / supporting declarations | 119 / 24 |
+| Chapter 5 verified source / supporting declarations | 119 / 25 |
 | Chapter 5 disputed printed originals | 2 |
 | Chapter 4 verified source / supporting declarations | 158 / 20 |
 | Chapter 4 disputed printed implications | 2 |
@@ -580,8 +581,12 @@ Exercise 7 uses the total Stieltjes weight of cells with large oscillation for a
 
 The [counterexample](RegularityArgument.md) uses the planar divergence condition. The nested strip construction forces a lower bound on second derivatives. Geometrically damped examples on disjoint windows give a single C¹ datum with no C² divergence representation. Its lift refutes the precise assertion on PDF 290, with both maps in the equivalence chosen to be the identity. The separate C¹ vector potential theorem remains verified.
 
+## Corrected formulations
+
+The correction register links 24 reviewed statements to 41 theorem declarations, including multipart results. Those theorems already count among the source and supporting declarations. The 13 new supporting results include the decimal convergence and greedy truncation criteria, the zero-curvature Newton estimate, the exact Stirling cutoff, the nonsingular second-derivative test, and three measure-theoretic corrections. All original items, verdicts and counterexamples retain their existing IDs and statuses.
+
 ## Validation
 
-PowerShell and Git Bash cascades passed through the book and author (4,027 jobs each). All 26 Rudin checker tests passed. The shared compiler audit checked 3,724 declarations and 7,448 constants including their direct aliases. Its only axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`. The Rudin README rule now checks the tracked navigation file at 514ac64 with normalized line endings. No shared document changed.
+PowerShell and Git Bash cascades passed through the book and author (4,032 jobs each). All 33 Rudin checker tests passed. The shared compiler audit checked 3,737 declarations and 7,474 constants including their direct aliases. Its only axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`. The Rudin README rule now checks the tracked navigation file at 514ac64 with normalized line endings. No shared document changed.
 
 The resolution audit requires all ordinary entries and helpers to be verified, with separate verified evidence for each disputed item. It covers 23 mathematical review issues plus the two inventory and OCR tasks. The strict literal-proof check still fails on the 24 disputed originals. No source entry is awaiting mathematical investigation. The PDF and OCR remain outside Git.

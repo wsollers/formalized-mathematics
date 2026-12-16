@@ -29,3 +29,4 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.CubeRoot
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.InitialValues
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DelayedSolutions
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.DifferentialSystems
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NewtonCorrection

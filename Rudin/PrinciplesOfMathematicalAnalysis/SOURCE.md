@@ -86,3 +86,5 @@ whose claims are not all verified; the statuses record that distinction.
 
 The PDF remains at its external source location. Do not commit source PDFs,
 extracted text, or page renders to this repository.
+
+The separate register `coverage/corrections.json` links each of the 24 disputed source IDs to a reviewed formulation and the IDs of the theorems proving it. It inherits the original PDF and line span by reference. The stable correction ID appends `.corrected` to the source ID. The generator includes this register in the manifest without changing any original status. See [the correction index](CORRECTIONS.md).

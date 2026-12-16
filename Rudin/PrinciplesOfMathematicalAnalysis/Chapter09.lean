@@ -65,3 +65,4 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TaylorSegment
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Multiplicity
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.TaylorGrouped
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.Degenerate
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.SecondDerivative

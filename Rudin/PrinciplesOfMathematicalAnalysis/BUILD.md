@@ -56,7 +56,14 @@ To require a complete inventory, verified supporting declarations and a verified
 python scripts/check_rudin_coverage.py --source <external-source-cache.json> --build --require-resolved
 ```
 
-Neither check counts a counterexample as verification of the source claim. Rudin checks the normalized SHA-256 of the navigation README tracked in 514ac64.
+For the [corrected formulations](CORRECTIONS.md) use either command below. This runs the resolution audit and checks each correction against the reviewed register and the new compiler report. Each proof must be a theorem or lemma with its direct alias audited.
+
+```powershell
+./scripts/check_rudin.ps1 -RequireCorrected -Source <external-source-cache.json>
+python scripts/check_rudin_coverage.py --source <external-source-cache.json> --build --require-corrected
+```
+
+No check counts a counterexample as verification of the source claim. Rudin checks the normalized SHA-256 of the navigation README tracked in 514ac64.
 
 The Chapter 2 cascade discovers all its Lean modules, including the exercise
 files through `ExercisesBaire`, and builds the chapter aggregate before the

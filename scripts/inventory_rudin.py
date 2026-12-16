@@ -139,7 +139,7 @@ def generate(source):
         "pages": pages, "candidate_register": candidates,
         "items": items, "excluded_candidates": exclusions, "page_audits": audits,
         "supporting_declarations": read("supporting.json", []),
-        "source_issues": issues}
+        "source_issues": issues, "corrections": read("corrections.json", [])}
 
 
 def main():

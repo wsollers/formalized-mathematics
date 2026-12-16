@@ -12941,5 +12941,170 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/StripConclusion.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrintedVectorPotentialConverseRefuted",
     "purpose": "Printed Vector Potential Converse Refuted. Formal statement: theorem helper_refute_10_43_b_converse : ¬ ∀ (E V : Set R) (T S F : R → R), IsOpen E → IsOpen V → Convex ℝ V → MapsTo T V E → MapsTo S E V → ContDiffOn ℝ 2 T V → ContDiffOn ℝ 2 S E → RightInvOn S T E → LeftInvOn S T V → ContDiffOn ℝ 1 F E → EqOn (definition_10_42_div F) 0 E → ∃ G, ContDiffOn ℝ 2 G E ∧ EqOn F (definition_10_42_curl G) E"
+  },
+  {
+    "id": "support.ch01.helper_decimal_step",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P020L039.definition_P020L039"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimal_step",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DecimalConvention.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalSumStep",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_decimal_step (a : ℕ) (d : ℕ → Fin 10) (k : ℕ) : S a d (k+1) = S a d k + (d k : ℝ)/10^(k+1)"
+  },
+  {
+    "id": "support.ch01.helper_decimal_value",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P020L039.definition_P020L039",
+      "support.helper_decimalValueExists",
+      "support.ch01.helper_decimal_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimal_value",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DecimalConvention.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.DecimalValueAndConvergence",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_decimal_value (a : ℕ) (d : ℕ → Fin 10) : ∃! x : ℝ, IsLUB (range (S a d)) x ∧ Tendsto (S a d) atTop (𝓝 x)"
+  },
+  {
+    "id": "support.ch01.helper_decimal_greedy",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P020L029.definition_1_22_truncation",
+      "P020L039.definition_P020L039",
+      "support.helper_decimalBounds",
+      "support.ch01.helper_decimal_step"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.helper_decimal_greedy",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter01/DecimalConvention.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter01.GreedyExactlyWithoutTrailingNines",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_decimal_greedy (a : ℕ) (d : ℕ → Fin 10) {x : ℝ} (h : IsLUB (range (S a d)) x) : (∀ k, DecimalTruncation x k = S a d k) ↔ ∀ k, ∃ j ≥ k, (d j : ℕ) < 9"
+  },
+  {
+    "id": "support.ch05.helper_newton_all_bounds",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.helper_newton_all_bounds",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter05/NewtonCorrection.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter05.NewtonErrorIncludingZeroCurvature",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_newton_all_bounds {z : ℕ → ℝ} {r A : ℝ} (ha : 0 ≤ A) (h : ∀ n, r ≤ z n) (k : ∀ n, z (n+1)-r ≤ A*(z n-r)^2) (n : ℕ) : 0 ≤ z n-r ∧ z n-r ≤ A^(2^n-1)*(z 0-r)^(2^n)"
+  },
+  {
+    "id": "support.ch08.helper_stirling_sharp",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P204L016.stirling_dominance",
+      "P204L021.theorem_8_22_kernel",
+      "P204L031.theorem_8_22_negative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.helper_stirling_sharp",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter08/StirlingCorrection.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter08.StirlingPositivityExactlyAboveCutoff",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_stirling_sharp {x s : ℝ} (hx : 0 < x) (hs : s < 0) : 0 ≤ StirlingDomination x s ∧ StirlingDomination x s < exp (-(s^2)) ∧ (0 < StirlingDomination x s ↔ -√(x/2) < s)"
+  },
+  {
+    "id": "support.ch09.helper_stationary_polynomial",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P252L032.exercise_9_30_expansion",
+      "P253L005.exercise_9_30_polynomial"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_stationary_polynomial",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/SecondDerivative.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.StationaryTaylorPolynomial",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_stationary_polynomial (o : IsOpen s) (h : x ∈ s) (c : ContDiffOn ℝ 3 g s) (z : fderiv ℝ g x = 0) (v : E n) : T g x v = g x + fderiv ℝ (fderiv ℝ g) x v v / 2"
+  },
+  {
+    "id": "support.ch09.helper_strict_form",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_strict_form",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/SecondDerivative.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.NonsingularSemidefiniteIsDefinite",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_strict_form (sym : ∀ v w, H v w = H w v) (inj : Function.Injective H) (nonneg : ∀ v, 0 ≤ H v v) (v : E n) (hv : v ≠ 0) : 0 < H v v"
+  },
+  {
+    "id": "support.ch09.helper_form_margin",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_form_margin",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/SecondDerivative.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.PositiveQuadraticMargin",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_form_margin (pos : ∀ v, v ≠ 0 → 0 < H v v) : ∃ b : ℝ, 0 < b ∧ ∀ v, b * ‖v‖^2 ≤ H v v"
+  },
+  {
+    "id": "support.ch09.helper_min_form",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch09.helper_strict_form",
+      "support.ch09.helper_form_margin"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_min_form",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/SecondDerivative.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.MinimumByNonsingularQuadratic",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_min_form (sym : ∀ v w, H v w = H w v) (inj : Function.Injective H) (lim : Tendsto (fun v => (g (x+v) - (g x + H v v / 2)) / ‖v‖^2) (𝓝[≠] (0:E n)) (𝓝 0)) : IsLocalMin g x ↔ ∀ v, v ≠ 0 → 0 < H v v"
+  },
+  {
+    "id": "support.ch09.helper_corrected_9_31",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P253L005.exercise_9_30_polynomial",
+      "P253L011.exercise_9_30_limit",
+      "support.ch09.helper_stationary_polynomial",
+      "support.ch09.helper_strict_form",
+      "support.ch09.helper_min_form"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.helper_corrected_9_31",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter09/SecondDerivative.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter09.ExtremaFromNonsingularTaylorPolynomial",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_corrected_9_31 (o : IsOpen s) (h : x ∈ s) (c : ContDiffOn ℝ 3 g s) (z : fderiv ℝ g x = 0) (inj : Function.Injective (fderiv ℝ (fderiv ℝ g) x)) : (IsLocalMin g x ↔ ∀ v, v ≠ 0 → g x < T g x v) ∧ (IsLocalMax g x ↔ ∀ v, v ≠ 0 → T g x v < g x) ∧ (¬ IsLocalExtr g x ↔ (∃ v, T g x v < g x) ∧ (∃ v, g x < T g x v))"
+  },
+  {
+    "id": "support.ch11.helper_finite_component",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_distance_space"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_finite_component",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/CorrectedMeasures.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MetricOnFiniteDistanceComponent",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_finite_component {n : ℕ} (m : OuterMeasure (R n)) (A : Set (R n)) : letI := helper_distance_space m let U := {q : SeparationQuotient (Set (R n)) | edist q (SeparationQuotient.mk A) ≠ ⊤} ∃ M : MetricSpace U, ∀ x y : U, M.dist x y = (edist x.val y.val).toReal"
+  },
+  {
+    "id": "support.ch11.helper_complete_representative",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P335L003.definition_11_34",
+      "P335L003.definition_11_34_norm",
+      "P339L009.theorem_11_42_representative"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_complete_representative",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/CorrectedMeasures.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ArbitraryNullModificationOnCompleteSpace",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_complete_representative {X : Type*} [MeasurableSpace X] {μ : Measure X} [μ.IsComplete] {f g : X → ℂ} (i : definition_11_34 μ f) (e : f =ᵐ[μ] g) : definition_11_34 μ g ∧ definition_11_34_norm μ (f-g) = 0"
+  },
+  {
+    "id": "support.ch11.helper_open_interval_content",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P312L041.example_11_6_b"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_open_interval_content",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/CorrectedMeasures.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OpenStieltjesContentIncludingEmptyInterval",
+    "purpose": "Corrected formulation or supporting step. Formal statement: theorem helper_open_interval_content {α : ℝ → ℝ} (h : Monotone α) {a b : ℝ} (hab : a ≤ b) : h.stieltjesFunction.measure.real (Ioo a b) = max (leftLim α b - rightLim α a) 0"
   }
 ]
