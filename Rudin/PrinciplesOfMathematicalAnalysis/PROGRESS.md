@@ -1,7 +1,7 @@
 # Walter Rudin: Principles of Mathematical Analysis
 
 Updated 2026-12-16. Reviewed Chapter 11 through PDF 326.
-Verified through Example 11.14 with the exceptions below. The C² assertion
+Verified through Theorem 11.20 with the exceptions below. The C² assertion
 of 10.43(b′) is pending. Twenty-two disputed originals
 remain open. Full-book completion is pending.
 
@@ -18,12 +18,12 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 | PDF pages registered | 351 |
 | Fully image-audited pages | 326 (PDF 1–326) |
 | Partially audited page | None at this checkpoint |
-| Verified source declarations | 2,601 |
+| Verified source declarations | 2,616 |
 | Inventoried disputed source statements | 22 |
-| Total inventoried unverified source entries | 56 (22 disputed, 34 pending) |
-| Direct aliases checked | 3,516 |
-| Verified supporting declarations counted separately | 915 |
-| Chapter 11 verified source / supporting declarations | 69 / 43 |
+| Total inventoried unverified source entries | 42 (22 disputed, 20 pending) |
+| Direct aliases checked | 3,539 |
+| Verified supporting declarations counted separately | 923 |
+| Chapter 11 verified source / supporting declarations | 84 / 51 |
 | Chapter 11 disputed originals | 2 |
 | Chapter 10 verified source / supporting declarations | 515 / 293 |
 | Chapter 10 disputed originals | 1 |
@@ -45,7 +45,7 @@ against PDF images. See `SOURCE.md` for exact provenance and limitations.
 
 The candidate counts are **not mathematical statement totals**. The original
 5,652 OCR paragraphs can split, merge, or contain no mathematical item. The
-2,601 verified entries include definitions, examples, identities, claims,
+2,616 verified entries include definitions, examples, identities, claims,
 theorem parts, field laws, notation, proposition parts, a corollary, and
 arithmetic conventions. Supporting lemmas and disputed statements are excluded
 from this source-verification count.
@@ -571,10 +571,12 @@ Outer content uses infinite cost outside the open elementary family. Compact sub
 
 Volume agrees on arbitrary subsets with the outer content from elementary boxes. Borel generation is proved for sigma-rings by first deriving membership of the whole open space. The Cantor calculation uses the Chapter 2 construction. Definition 11.12 retains the sigma-ring case separately from measurable spaces with a measurable universe.
 
+Strict and weak real tests recover Borel measurability into EReal by rational density. For 11.18 a rational-translation transversal inside a positive compact set of irrationals is not Lebesgue measurable. A continuous binary coding on that compact set embeds it into the null Cantor set. Tietze extension and the indicator of the coded transversal give the composite on the real line with the completed measure. Simple means finite range even without measurability. The signed dyadic truncations in (50) have error below 2⁻ⁿ once the cutoff covers the absolute value.
+
 ## Validation
 
 Both build cascades passed through Exercise 32 on PDF 308. All 17 checker regression tests passed.
-The shared compiler audit checked 3,516 declarations and 7,032 constants
+The shared compiler audit checked 3,539 declarations and 7,078 constants
 including aliases. Its only axiom dependencies were propext, Classical.choice
 and Quot.sound. The source comparison and manifest checks reported no
 errors. The Rudin checker still rejects the nonempty root README introduced
@@ -584,5 +586,5 @@ whole-book acceptance.
 
 ## Next source position and remaining work
 
-The next source position is Theorem 11.15.
+The next source position is Definition 11.21.
 The PDF and OCR remain outside Git.

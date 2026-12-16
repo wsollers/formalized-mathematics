@@ -175884,11 +175884,14 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Strict and weak upper and lower real threshold tests are equivalent for extended real functions.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P319L040.definition_11_13"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_15",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableThresholds",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Thresholds.lean",
+      "formal_statement": "theorem theorem_11_15 (f : X \u2192 EReal) : (definition_11_13 f \u2194 Measurable f) \u2227 ((\u2200 a : \u211d, MeasurableSet {x | (a:EReal) \u2264 f x}) \u2194 Measurable f) \u2227 ((\u2200 a : \u211d, MeasurableSet {x | f x < (a:EReal)}) \u2194 Measurable f) \u2227 ((\u2200 a : \u211d, MeasurableSet {x | f x \u2264 (a:EReal)}) \u2194 Measurable f)"
     },
     {
       "id": "P320L028.theorem_11_16",
@@ -175905,11 +175908,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Absolute value preserves measurability.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_16",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.AbsoluteMeasurable",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Thresholds.lean",
+      "formal_statement": "theorem theorem_11_16 {f : X \u2192 EReal} (h : Measurable f) : Measurable fun x => max (f x) (-f x) := h.max h.neg"
     },
     {
       "id": "P320L032.theorem_11_17",
@@ -175926,11 +175930,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Supremum, infimum and both limit extrema of measurable sequences are measurable.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_17",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableLimits",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Thresholds.lean",
+      "formal_statement": "theorem theorem_11_17 {f : \u2115 \u2192 X \u2192 EReal} (h : \u2200 i, Measurable (f i)) : (Measurable fun x => \u2a06 i, f i x) \u2227 (Measurable fun x => limsup (fun i => f i x) atTop) \u2227 (Measurable fun x => \u2a05 i, f i x) \u2227 (Measurable fun x => liminf (fun i => f i x) atTop)"
     },
     {
       "id": "P321L005.theorem_11_17_parts",
@@ -175947,11 +175952,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Maxima, minima and positive and negative parts are measurable.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_17_parts",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableParts",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Thresholds.lean",
+      "formal_statement": "theorem theorem_11_17_parts {f g : X \u2192 EReal} (h : Measurable f) (k : Measurable g) : (Measurable fun x => max (f x) (g x)) \u2227 (Measurable fun x => min (f x) (g x)) \u2227 (Measurable fun x => max (f x) 0) \u2227 (Measurable fun x => -min (f x) 0)"
     },
     {
       "id": "P321L010.theorem_11_17_limit",
@@ -175968,11 +175974,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A pointwise limit of measurable functions is measurable.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_17_limit",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurablePointwiseLimit",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Thresholds.lean",
+      "formal_statement": "theorem theorem_11_17_limit {f : \u2115 \u2192 X \u2192 EReal} (h : \u2200 i, Measurable (f i)) {g : X \u2192 EReal} (l : \u2200 x, Tendsto (fun i => f i x) atTop (\ud835\udcdd (g x))) : Measurable g"
     },
     {
       "id": "P321L012.theorem_11_18",
@@ -175989,11 +175996,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Continuous functions of a pair of real measurable functions are measurable, including sums and products.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_18",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ContinuousCombination",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Thresholds.lean",
+      "formal_statement": "theorem theorem_11_18 {f g : X \u2192 \u211d} (h : Measurable f) (k : Measurable g) {F : \u211d \u00d7 \u211d \u2192 \u211d} (c : Continuous F) : (Measurable fun x => F (f x,g x)) \u2227 Measurable (f + g) \u2227 Measurable (f * g)"
     },
     {
       "id": "P321L041.theorem_11_18_composition",
@@ -176010,11 +176018,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Measurability is preserved by postcomposition with a Borel measurable function.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_18_composition",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasurableComposition",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Thresholds.lean",
+      "formal_statement": "theorem theorem_11_18_composition {f : X \u2192 \u211d} {g : \u211d \u2192 \u211d} (h : Measurable f) (k : Measurable g) : Measurable (g \u2218 f) := k.comp h"
     },
     {
       "id": "P321L048.theorem_11_18_failure",
@@ -176032,11 +176041,17 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Lebesgue measurable outer function and continuous inner function can give a non-Lebesgue measurable composite.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P318L048.remarks_11_11_f",
+        "support.ch02.helper_cantor_eq",
+        "support.ch11.helper_vitali",
+        "support.ch11.helper_compact_code"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_18_failure",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CompositionFailure",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Vitali.lean",
+      "formal_statement": "theorem theorem_11_18_failure : \u2203 f g : \u211d \u2192 \u211d, Measurable (show NullMeasurableSpace \u211d volume \u2192 \u211d from f) \u2227 Continuous g \u2227 \u00ac Measurable (show NullMeasurableSpace \u211d volume \u2192 \u211d from f \u2218 g)"
     },
     {
       "id": "P322L006.theorem_11_18_borel",
@@ -176053,11 +176068,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Borel superlevel sets characterize real Borel functions independently of a measure.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_18_borel",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.BorelFunction",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Thresholds.lean",
+      "formal_statement": "theorem theorem_11_18_borel (f : \u211d \u2192 \u211d) : (\u2200 a, MeasurableSet {x | a < f x}) \u2194 Measurable f"
     },
     {
       "id": "P322L018.definition_11_19",
@@ -176074,11 +176090,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "A real function with finite range is simple.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_19",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleReal",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "formal_statement": "def definition_11_19 (f : X \u2192 \u211d) := (range f).Finite"
     },
     {
       "id": "P322L021.definition_11_19_indicator",
@@ -176095,11 +176112,12 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Characteristic functions have values one on a set and zero elsewhere.",
-      "status": "inventoried",
+      "status": "verified",
       "dependencies": [],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_19_indicator",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CharacteristicFunction",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "formal_statement": "def definition_11_19_indicator (E : Set X) := E.indicator (fun _ => (1:\u211d))"
     },
     {
       "id": "P322L026.definition_11_19_levels",
@@ -176116,11 +176134,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Decompose a simple function by disjoint level sets. Measurability is equivalent to measurable levels.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P322L018.definition_11_19",
+        "P322L021.definition_11_19_indicator"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.definition_11_19_levels",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleLevels",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "formal_statement": "theorem definition_11_19_levels [MeasurableSpace X] {f : X \u2192 \u211d} (h : definition_11_19 f) : (\u2200 x, f x = \u2211 a \u2208 (show (range f).Finite from h).toFinset, a * definition_11_19_indicator {y | f y = a} x) \u2227 (Measurable f \u2194 \u2200 a, MeasurableSet {x | f x = a}) \u2227 Pairwise (Disjoint on fun a => {x | f x = a})"
     },
     {
       "id": "P322L040.theorem_11_20",
@@ -176138,11 +176160,45 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Approximate finite real functions pointwise by simple functions preserving measurability, increasingly for nonnegative functions.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P322L018.definition_11_19",
+        "P323L011.theorem_11_20_uniform",
+        "P322L040.theorem_11_20_sequence",
+        "support.ch11.helper_dyadic",
+        "support.ch11.helper_dyadic_finite",
+        "support.ch11.helper_dyadic_zero",
+        "support.ch11.helper_dyadic_mono"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_20",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SimpleApproximation",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "formal_statement": "theorem theorem_11_20 [MeasurableSpace X] (f : X \u2192 \u211d) : (\u2200 n, definition_11_19 (theorem_11_20_sequence f n)) \u2227 (\u2200 x, Tendsto (fun n => theorem_11_20_sequence f n x) atTop (\ud835\udcdd (f x))) \u2227 (Measurable f \u2192 \u2200 n, Measurable (theorem_11_20_sequence f n)) \u2227 ((\u2200 x, 0 \u2264 f x) \u2192 Monotone (theorem_11_20_sequence f))"
+    },
+    {
+      "id": "P322L040.theorem_11_20_sequence",
+      "kind": "definition",
+      "chapter": 11,
+      "source": {
+        "source_id": "SRC-000281",
+        "pdf_page": 322,
+        "printed_page": "313",
+        "line_start": 40,
+        "line_end": 10,
+        "pdf_page_end": 323
+      },
+      "original_identifier": "theorem 11 20",
+      "synthetic_identifier": true,
+      "source_review": "image-reviewed",
+      "summary": "Approximate finite real functions pointwise by simple functions preserving measurability, increasingly for nonnegative functions.",
+      "status": "verified",
+      "dependencies": [
+        "support.ch11.helper_dyadic"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_20_sequence",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedDyadics",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "formal_statement": "def theorem_11_20_sequence (f : X \u2192 \u211d) (n : \u2115) (x : X)"
     },
     {
       "id": "P323L011.theorem_11_20_uniform",
@@ -176159,11 +176215,15 @@
       "synthetic_identifier": true,
       "source_review": "image-reviewed",
       "summary": "Bounded functions admit uniform simple approximation.",
-      "status": "inventoried",
-      "dependencies": [],
+      "status": "verified",
+      "dependencies": [
+        "P322L040.theorem_11_20_sequence",
+        "support.ch11.helper_signed_error"
+      ],
       "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.theorem_11_20_uniform",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.UniformSimpleApproximation",
-      "lean_file": null
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "formal_statement": "theorem theorem_11_20_uniform (f : X \u2192 \u211d) (b : \u2203 M, \u2200 x, |f x| \u2264 M) : TendstoUniformly (theorem_11_20_sequence f) f atTop"
     },
     {
       "id": "P323L023.definition_11_21",
@@ -231522,7 +231582,8 @@
         "P322L018.definition_11_19",
         "P322L021.definition_11_19_indicator",
         "P322L026.definition_11_19_levels",
-        "P322L040.theorem_11_20"
+        "P322L040.theorem_11_20",
+        "P322L040.theorem_11_20_sequence"
       ],
       "excluded_ids": [
         "P322L001",
@@ -231553,7 +231614,8 @@
         "P323L023.definition_11_21",
         "P323L027.definition_11_21_sup",
         "P323L035.definition_11_21_agree",
-        "P323L040.definition_11_22"
+        "P323L040.definition_11_22",
+        "P322L040.theorem_11_20_sequence"
       ],
       "excluded_ids": [
         "P323L001",
@@ -243650,6 +243712,99 @@
       "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
       "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MathlibMeasureOnSigmaRing",
       "purpose": "Mathlib Measure On Sigma Ring. Formal statement: theorem helper_rudin_measure [MeasurableSpace X] (\u03bc : Measure X) : definition_11_12 {S | MeasurableSet S} \u03bc"
+    },
+    {
+      "id": "support.ch11.helper_vitali",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_vitali",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Vitali.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.VitaliSubset",
+      "purpose": "Vitali Subset. Formal statement: theorem helper_vitali {K : Set \u211d} (b : K \u2286 Icc 0 1) (p : volume K \u2260 0) : \u2203 V \u2286 K, \u00ac NullMeasurableSet V volume"
+    },
+    {
+      "id": "support.ch11.helper_compact_code",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_compact_code",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Vitali.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CompactCantorCode",
+      "purpose": "Compact Cantor Code. Formal statement: theorem helper_compact_code : \u2203 K : Set \u211d, K \u2286 Icc 0 1 \u2227 IsCompact K \u2227 volume K \u2260 0 \u2227 \u2203 g : \u211d \u2192 \u211d, Continuous g \u2227 InjOn g K \u2227 MapsTo g K cantorSet"
+    },
+    {
+      "id": "support.ch11.helper_dyadic",
+      "kind": "supporting-lemma",
+      "dependencies": [],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_dyadic",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DyadicTruncation",
+      "purpose": "Dyadic Truncation. Formal statement: def helper_dyadic (n : \u2115) (x : \u211d)"
+    },
+    {
+      "id": "support.ch11.helper_dyadic_finite",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P322L018.definition_11_19",
+        "support.ch11.helper_dyadic"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_dyadic_finite",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteDyadics",
+      "purpose": "Finite Dyadics. Formal statement: theorem helper_dyadic_finite (n : \u2115) (f : X \u2192 \u211d) : definition_11_19 (helper_dyadic n \u2218 f)"
+    },
+    {
+      "id": "support.ch11.helper_dyadic_zero",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch11.helper_dyadic"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_dyadic_zero",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ZeroDyadic",
+      "purpose": "Zero Dyadic. Formal statement: theorem helper_dyadic_zero (n : \u2115) {x : \u211d} (h : x \u2264 0) : helper_dyadic n x = 0"
+    },
+    {
+      "id": "support.ch11.helper_dyadic_mono",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch11.helper_dyadic"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_dyadic_mono",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IncreasingDyadics",
+      "purpose": "Increasing Dyadics. Formal statement: theorem helper_dyadic_mono {x : \u211d} (h : 0 \u2264 x) : Monotone fun n => helper_dyadic n x"
+    },
+    {
+      "id": "support.ch11.helper_dyadic_error",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "support.ch11.helper_dyadic"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_dyadic_error",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DyadicError",
+      "purpose": "Dyadic Error. Formal statement: theorem helper_dyadic_error {x : \u211d} {n : \u2115} (h : x \u2264 n) (z : 0 \u2264 x) : dist (helper_dyadic n x) x < ((2:\u211d)^n)\u207b\u00b9"
+    },
+    {
+      "id": "support.ch11.helper_signed_error",
+      "kind": "supporting-lemma",
+      "dependencies": [
+        "P322L040.theorem_11_20_sequence",
+        "support.ch11.helper_dyadic_zero",
+        "support.ch11.helper_dyadic_error"
+      ],
+      "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_signed_error",
+      "status": "verified",
+      "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+      "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedDyadicError",
+      "purpose": "Signed Dyadic Error. Formal statement: theorem helper_signed_error {f : X \u2192 \u211d} {n : \u2115} {x : X} (l : |f x| \u2264 n) : dist (f x) (theorem_11_20_sequence f n x) < ((2:\u211d)^n)\u207b\u00b9"
     }
   ],
   "source_issues": [

@@ -11982,5 +11982,98 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/MeasureSpaces.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MathlibMeasureOnSigmaRing",
     "purpose": "Mathlib Measure On Sigma Ring. Formal statement: theorem helper_rudin_measure [MeasurableSpace X] (μ : Measure X) : definition_11_12 {S | MeasurableSet S} μ"
+  },
+  {
+    "id": "support.ch11.helper_vitali",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_vitali",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Vitali.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.VitaliSubset",
+    "purpose": "Vitali Subset. Formal statement: theorem helper_vitali {K : Set ℝ} (b : K ⊆ Icc 0 1) (p : volume K ≠ 0) : ∃ V ⊆ K, ¬ NullMeasurableSet V volume"
+  },
+  {
+    "id": "support.ch11.helper_compact_code",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_compact_code",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Vitali.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.CompactCantorCode",
+    "purpose": "Compact Cantor Code. Formal statement: theorem helper_compact_code : ∃ K : Set ℝ, K ⊆ Icc 0 1 ∧ IsCompact K ∧ volume K ≠ 0 ∧ ∃ g : ℝ → ℝ, Continuous g ∧ InjOn g K ∧ MapsTo g K cantorSet"
+  },
+  {
+    "id": "support.ch11.helper_dyadic",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_dyadic",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DyadicTruncation",
+    "purpose": "Dyadic Truncation. Formal statement: def helper_dyadic (n : ℕ) (x : ℝ)"
+  },
+  {
+    "id": "support.ch11.helper_dyadic_finite",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P322L018.definition_11_19",
+      "support.ch11.helper_dyadic"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_dyadic_finite",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.FiniteDyadics",
+    "purpose": "Finite Dyadics. Formal statement: theorem helper_dyadic_finite (n : ℕ) (f : X → ℝ) : definition_11_19 (helper_dyadic n ∘ f)"
+  },
+  {
+    "id": "support.ch11.helper_dyadic_zero",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_dyadic"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_dyadic_zero",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.ZeroDyadic",
+    "purpose": "Zero Dyadic. Formal statement: theorem helper_dyadic_zero (n : ℕ) {x : ℝ} (h : x ≤ 0) : helper_dyadic n x = 0"
+  },
+  {
+    "id": "support.ch11.helper_dyadic_mono",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_dyadic"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_dyadic_mono",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.IncreasingDyadics",
+    "purpose": "Increasing Dyadics. Formal statement: theorem helper_dyadic_mono {x : ℝ} (h : 0 ≤ x) : Monotone fun n => helper_dyadic n x"
+  },
+  {
+    "id": "support.ch11.helper_dyadic_error",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch11.helper_dyadic"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_dyadic_error",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.DyadicError",
+    "purpose": "Dyadic Error. Formal statement: theorem helper_dyadic_error {x : ℝ} {n : ℕ} (h : x ≤ n) (z : 0 ≤ x) : dist (helper_dyadic n x) x < ((2:ℝ)^n)⁻¹"
+  },
+  {
+    "id": "support.ch11.helper_signed_error",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P322L040.theorem_11_20_sequence",
+      "support.ch11.helper_dyadic_zero",
+      "support.ch11.helper_dyadic_error"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.helper_signed_error",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter11/Simple.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.SignedDyadicError",
+    "purpose": "Signed Dyadic Error. Formal statement: theorem helper_signed_error {f : X → ℝ} {n : ℕ} {x : X} (l : |f x| ≤ n) : dist (f x) (theorem_11_20_sequence f n x) < ((2:ℝ)^n)⁻¹"
   }
 ]

@@ -16,3 +16,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OpenBoxes
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.OuterRegular
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Borel
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.MeasureSpaces
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Thresholds
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Vitali
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter11.Simple

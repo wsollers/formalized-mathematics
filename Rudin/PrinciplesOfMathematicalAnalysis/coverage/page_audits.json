@@ -11507,7 +11507,8 @@
       "P322L018.definition_11_19",
       "P322L021.definition_11_19_indicator",
       "P322L026.definition_11_19_levels",
-      "P322L040.theorem_11_20"
+      "P322L040.theorem_11_20",
+      "P322L040.theorem_11_20_sequence"
     ],
     "excluded_ids": [
       "P322L001",
@@ -11538,7 +11539,8 @@
       "P323L023.definition_11_21",
       "P323L027.definition_11_21_sup",
       "P323L035.definition_11_21_agree",
-      "P323L040.definition_11_22"
+      "P323L040.definition_11_22",
+      "P322L040.theorem_11_20_sequence"
     ],
     "excluded_ids": [
       "P323L001",
