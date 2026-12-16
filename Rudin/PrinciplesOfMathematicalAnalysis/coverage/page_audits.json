@@ -9459,5 +9459,41 @@
       "P264L039",
       "P264L047"
     ]
+  },
+  "265": {
+    "status": "complete",
+    "method": "image-reviewed",
+    "source_text_sha256": "c85acb1370734395dd46beb804dd1b4162527727141d0dea19628287ad15814f",
+    "scope_note": "Full page image reviewed for source statements, definitions, all theorem and exercise subparts, proof estimates and unnumbered claims.",
+    "item_ids": [
+      "P265L003.definition_10_13",
+      "P265L004.definition_10_13_zero",
+      "P265L005.definition_10_13_scale",
+      "P265L009.definition_10_13_add",
+      "P265L012.definition_10_13_neg",
+      "P265L017.definition_10_13_term",
+      "P265L020.definition_10_13_permute",
+      "P265L020.definition_10_13_swap",
+      "P265L025.definition_10_13_anti",
+      "P265L027.definition_10_13_square",
+      "P265L030.definition_10_13_repeated",
+      "P265L037.definition_10_13_filter",
+      "P265L040.definition_10_13_dimension"
+    ],
+    "excluded_ids": [
+      "P265L001",
+      "P265L003",
+      "P265L008",
+      "P265L012",
+      "P265L015",
+      "P265L017",
+      "P265L020",
+      "P265L024",
+      "P265L030",
+      "P265L034",
+      "P265L037",
+      "P265L040",
+      "P265L042"
+    ]
   }
 }

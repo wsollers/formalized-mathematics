@@ -20,3 +20,5 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Ellipse
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DiskVolume
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Spherical
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BallForm
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormAlgebra
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Alternation

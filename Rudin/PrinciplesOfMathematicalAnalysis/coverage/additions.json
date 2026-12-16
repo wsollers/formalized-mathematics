@@ -53309,5 +53309,337 @@
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SmoothSphericalCoordinates",
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Spherical.lean",
     "formal_statement": "theorem example_10_12_smooth : ContDiff ℝ 1 example_10_12_c"
+  },
+  {
+    "id": "P265L003.definition_10_13",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 3,
+      "line_end": 5
+    },
+    "original_identifier": "definition 10 13",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Presentations agree if they give the same integral on every admissible surface.",
+    "status": "verified",
+    "dependencies": [
+      "P263L009.definition_10_10_domain",
+      "P263L026.definition_10_11_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.EqualForms",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormAlgebra.lean",
+    "formal_statement": "def definition_10_13 (E : Set (R n)) (A B : (Fin k → Fin n) → (R n) → ℝ) : Prop"
+  },
+  {
+    "id": "P265L004.definition_10_13_zero",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 4,
+      "line_end": 5
+    },
+    "original_identifier": "definition 10 13 zero",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Zero is characterized by vanishing on all surfaces.",
+    "status": "verified",
+    "dependencies": [
+      "P263L009.definition_10_10_domain",
+      "P263L026.definition_10_11_integral",
+      "P265L003.definition_10_13"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_zero",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ZeroFormTest",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormAlgebra.lean",
+    "formal_statement": "theorem definition_10_13_zero : definition_10_13 E A 0 ↔ ∀ (D : Set (R k)) (Φ : (R k) → R n), definition_10_10_domain D → MapsTo Φ D E → (∀ u ∈ D, ContDiffAt ℝ 1 Φ u) → F A D Φ = 0"
+  },
+  {
+    "id": "P265L005.definition_10_13_scale",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 5,
+      "line_end": 8
+    },
+    "original_identifier": "definition 10 13 scale",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Scalar multiplication gives (37).",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_scale",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ScaleForm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormAlgebra.lean",
+    "formal_statement": "theorem definition_10_13_scale (c : ℝ) (A : (Fin k → Fin n) → (R n) → ℝ) : F (c • A) D Φ = c * F A D Φ"
+  },
+  {
+    "id": "P265L009.definition_10_13_add",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 9,
+      "line_end": 12
+    },
+    "original_identifier": "definition 10 13 add",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Addition gives (38).",
+    "status": "verified",
+    "dependencies": [
+      "P263L009.definition_10_10_domain",
+      "P263L026.definition_10_11_integral",
+      "support.ch10.helper_form_integrable"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_add",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AddForms",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormAlgebra.lean",
+    "formal_statement": "theorem definition_10_13_add (d : definition_10_10_domain D) (m : MapsTo Φ D E) (p : ∀ u ∈ D, ContDiffAt ℝ 1 Φ u) (c : ∀ I, ContinuousOn (A I) E) (b : ∀ I, ContinuousOn (B I) E) : F (A + B) D Φ = F A D Φ + F B D Φ"
+  },
+  {
+    "id": "P265L012.definition_10_13_neg",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 12,
+      "line_end": 15
+    },
+    "original_identifier": "definition 10 13 neg",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Negating coefficients negates the value.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P265L005.definition_10_13_scale"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_neg",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.NegateForm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/FormAlgebra.lean",
+    "formal_statement": "theorem definition_10_13_neg (A : (Fin k → Fin n) → (R n) → ℝ) : F (-A) D Φ = -F A D Φ"
+  },
+  {
+    "id": "P265L017.definition_10_13_term",
+    "kind": "definition",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 17,
+      "line_end": 18
+    },
+    "original_identifier": "definition 10 13 term",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Present a single coefficient with its ordered tuple of indices.",
+    "status": "verified",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_term",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SingleFormTerm",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Alternation.lean",
+    "formal_statement": "def definition_10_13_term (I : Fin k → Fin n) (a : (R n) → ℝ) (L : Fin k → Fin n) (x : R n)"
+  },
+  {
+    "id": "P265L020.definition_10_13_permute",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 20,
+      "line_end": 24
+    },
+    "original_identifier": "definition 10 13 permute",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Permuting rows multiplies the Jacobian by the permutation sign.",
+    "status": "verified",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_permute",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PermuteCoordinates",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Alternation.lean",
+    "formal_statement": "theorem definition_10_13_permute (I : Fin k → Fin n) (σ : Equiv.Perm (Fin k)) {u : R k} (p : DifferentiableAt ℝ Φ u) : J (I ∘ σ) Φ u = (↑(Equiv.Perm.sign σ) : ℤ) * J I Φ u"
+  },
+  {
+    "id": "P265L020.definition_10_13_swap",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 20,
+      "line_end": 24
+    },
+    "original_identifier": "definition 10 13 swap",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Interchange of two index positions negates the form.",
+    "status": "verified",
+    "dependencies": [
+      "P263L003.definition_10_10_compact",
+      "P263L026.definition_10_11_integral",
+      "P265L003.definition_10_13",
+      "P265L012.definition_10_13_neg",
+      "P265L017.definition_10_13_term",
+      "P265L020.definition_10_13_permute"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_swap",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SwapFormIndices",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Alternation.lean",
+    "formal_statement": "theorem definition_10_13_swap (I : Fin k → Fin n) (a : (R n) → ℝ) {i j : Fin k} (h : i ≠ j) : definition_10_13 E (definition_10_13_term (I ∘ Equiv.swap i j) a) (-definition_10_13_term I a)"
+  },
+  {
+    "id": "P265L025.definition_10_13_anti",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 25,
+      "line_end": 27
+    },
+    "original_identifier": "definition 10 13 anti",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Interchanging two coordinate differentials negates their product.",
+    "status": "verified",
+    "dependencies": [
+      "P265L003.definition_10_13",
+      "P265L017.definition_10_13_term",
+      "P265L020.definition_10_13_swap"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_anti",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.AnticommutingDifferentials",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Alternation.lean",
+    "formal_statement": "theorem definition_10_13_anti (i j : Fin n) : definition_10_13 E (definition_10_13_term ![i,j] 1) (-definition_10_13_term ![j,i] 1)"
+  },
+  {
+    "id": "P265L027.definition_10_13_square",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 27,
+      "line_end": 28
+    },
+    "original_identifier": "definition 10 13 square",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "The square of a differential vanishes.",
+    "status": "verified",
+    "dependencies": [
+      "P263L026.definition_10_11_integral",
+      "P265L003.definition_10_13",
+      "P265L004.definition_10_13_zero",
+      "P265L017.definition_10_13_term",
+      "P265L030.definition_10_13_repeated"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_square",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DifferentialSquareZero",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Alternation.lean",
+    "formal_statement": "theorem definition_10_13_square (i : Fin n) : definition_10_13 E (definition_10_13_term ![i,i] 1) 0"
+  },
+  {
+    "id": "P265L030.definition_10_13_repeated",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 30,
+      "line_end": 35
+    },
+    "original_identifier": "definition 10 13 repeated",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "A repeated index makes the corresponding determinant vanish.",
+    "status": "verified",
+    "dependencies": [
+      "P263L032.definition_10_11_jacobian",
+      "P263L032.definition_10_11_matrix"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_repeated",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.RepeatedIndexVanishes",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Alternation.lean",
+    "formal_statement": "theorem definition_10_13_repeated (I : Fin k → Fin n) (h : ¬Injective I) {u : R k} (p : DifferentiableAt ℝ Φ u) : J I Φ u = 0"
+  },
+  {
+    "id": "P265L037.definition_10_13_filter",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 37,
+      "line_end": 38
+    },
+    "original_identifier": "definition 10 13 filter",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "Deleting all repeated-index terms preserves the form.",
+    "status": "verified",
+    "dependencies": [
+      "P263L003.definition_10_10_compact",
+      "P265L003.definition_10_13",
+      "P265L030.definition_10_13_repeated"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_filter",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.DiscardRepeatedIndices",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Alternation.lean",
+    "formal_statement": "theorem definition_10_13_filter (A : (Fin k → Fin n) → (R n) → ℝ) : definition_10_13 E A (fun I => if Injective I then A I else 0)"
+  },
+  {
+    "id": "P265L040.definition_10_13_dimension",
+    "kind": "claim",
+    "chapter": 10,
+    "source": {
+      "source_id": "SRC-000281",
+      "pdf_page": 265,
+      "printed_page": "256",
+      "line_start": 40,
+      "line_end": 40
+    },
+    "original_identifier": "definition 10 13 dimension",
+    "synthetic_identifier": true,
+    "source_review": "image-reviewed",
+    "summary": "All forms of degree above the ambient dimension vanish.",
+    "status": "verified",
+    "dependencies": [
+      "P265L003.definition_10_13",
+      "P265L037.definition_10_13_filter"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.definition_10_13_dimension",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.FormAboveDimension",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/Alternation.lean",
+    "formal_statement": "theorem definition_10_13_dimension (h : n < k) (A : (Fin k → Fin n) → (R n) → ℝ) : definition_10_13 E A 0"
   }
 ]

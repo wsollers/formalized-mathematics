@@ -30557,5 +30557,100 @@
       "P264L047.example_10_12_injective",
       "P264L047.example_10_12_volume"
     ]
+  },
+  "P265L001": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
+  },
+  "P265L003": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L003.definition_10_13",
+      "P265L004.definition_10_13_zero",
+      "P265L005.definition_10_13_scale"
+    ]
+  },
+  "P265L008": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L005.definition_10_13_scale",
+      "P265L009.definition_10_13_add"
+    ]
+  },
+  "P265L012": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L009.definition_10_13_add",
+      "P265L012.definition_10_13_neg"
+    ]
+  },
+  "P265L015": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L012.definition_10_13_neg"
+    ]
+  },
+  "P265L017": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L017.definition_10_13_term"
+    ]
+  },
+  "P265L020": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L020.definition_10_13_permute",
+      "P265L020.definition_10_13_swap"
+    ]
+  },
+  "P265L024": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L020.definition_10_13_permute",
+      "P265L020.definition_10_13_swap",
+      "P265L025.definition_10_13_anti",
+      "P265L027.definition_10_13_square"
+    ]
+  },
+  "P265L030": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L030.definition_10_13_repeated"
+    ]
+  },
+  "P265L034": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L030.definition_10_13_repeated"
+    ]
+  },
+  "P265L037": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L037.definition_10_13_filter"
+    ]
+  },
+  "P265L040": {
+    "source_review": "image-reviewed",
+    "reason": "Source statement, subparts, and proof claims accounted for in the reviewed section entries; OCR numbering/formulas checked against page image.",
+    "covered_by": [
+      "P265L040.definition_10_13_dimension"
+    ]
+  },
+  "P265L042": {
+    "source_review": "image-reviewed",
+    "reason": "Image-reviewed heading, introductory/transition prose, or proof continuation belonging to the surrounding source section; no additional independent result.",
+    "covered_by": []
   }
 }
