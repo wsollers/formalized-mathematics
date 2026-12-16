@@ -89,3 +89,6 @@ import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.Parallelogram
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarChange
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarGaussian
 import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.StripBeta
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeSimplex
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeJacobian
+import Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexMoment

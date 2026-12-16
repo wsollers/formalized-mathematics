@@ -9603,5 +9603,112 @@
     "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/PolarChange.lean",
     "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PolarChangeOfVariables",
     "purpose": "Polar Change Of Variables. Formal statement: theorem helper_polar_change {S : Set ℝ} (u : S ⊆ Ici 0) (v : Convex ℝ S) (m : MeasurableSet S) {f : ℝ × ℝ → ℝ} (h : IntegrableOn f {p | (r) p ∈ S}) : (∫ p in {p | (r) p ∈ S}, f p) = ∫ t in S, ∫ θ in A, t * f (T (t,θ))"
+  },
+  {
+    "id": "support.ch10.helper_prefix_sum",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P299L054.exercise_10_12"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_prefix_sum",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeSimplex.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.PrefixMassBalance",
+    "purpose": "Prefix Mass Balance. Formal statement: theorem helper_prefix_sum (u : R n) (s : Finset (Fin n)) (l : ∀ i ∈ s, Finset.Iio i ⊆ s) : ∑ i ∈ s, T u i = 1 - ∏ i ∈ s, (1-u i)"
+  },
+  {
+    "id": "support.ch10.helper_remaining",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P299L054.exercise_10_12",
+      "support.ch10.helper_prefix_sum"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_remaining",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeSimplex.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.UnallocatedMass",
+    "purpose": "Unallocated Mass. Formal statement: theorem helper_remaining (u : R n) (i : Fin n) : 1 - ∑ j ∈ Finset.Iio i, T u j = ∏ j ∈ Finset.Iio i, (1-u j)"
+  },
+  {
+    "id": "support.ch10.helper_mass_bound",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P256L019.example_10_4_simplex"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_mass_bound",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeSimplex.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SimplexCoordinateBound",
+    "purpose": "Simplex Coordinate Bound. Formal statement: theorem helper_mass_bound (h : x ∈ Q n) (i : Fin n) : x i ≤ 1 - ∑ j ∈ Finset.Iio i, x j"
+  },
+  {
+    "id": "support.ch10.helper_triangular_scaling",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_triangular_scaling",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeJacobian.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.TriangularScalingJacobian",
+    "purpose": "Triangular Scaling Jacobian. Formal statement: theorem helper_triangular_scaling {F : (R n) → R n} {b : R n} (h : DifferentiableAt ℝ F u) (e : ∀ i j : Fin n, i ≤ j → ∀ t : ℝ, F (u + t • v j) i = (u i + t * (v j : R n) i) * b i) : (fderiv ℝ F u).det = ∏ i, b i"
+  },
+  {
+    "id": "support.ch10.helper_exchange_products",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_exchange_products",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/CubeJacobian.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.ExchangeTriangularProducts",
+    "purpose": "Exchange Triangular Products. Formal statement: theorem helper_exchange_products {M : Type*} [CommMonoid M] (f : Fin n → Fin n → M) : (∏ i, ∏ j ∈ Finset.Iio i, f i j) = ∏ j, ∏ i ∈ Finset.Ioi j, f i j"
+  },
+  {
+    "id": "support.ch10.helper_beta_factor",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P202L042.theorem_8_20",
+      "support.ch08.helper_beta"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_beta_factor",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexMoment.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.BetaFactorialIntegral",
+    "purpose": "Beta Factorial Integral. Formal statement: theorem helper_beta_factor (a b : ℕ) : (∫ t in Set.Icc (0:ℝ) 1, t^a * (1-t)^b) = (a.factorial:ℝ) * b.factorial / (a+b+1).factorial"
+  },
+  {
+    "id": "support.ch10.helper_suffix_weight",
+    "kind": "supporting-lemma",
+    "dependencies": [],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_suffix_weight",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexMoment.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SuffixDegree",
+    "purpose": "Suffix Degree. Formal statement: def helper_suffix_weight (r : Fin n → ℕ) (i : Fin n)"
+  },
+  {
+    "id": "support.ch10.helper_suffix_cancel",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "support.ch10.helper_suffix_weight"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_suffix_cancel",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexMoment.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.SuffixFactorialCancellation",
+    "purpose": "Suffix Factorial Cancellation. Formal statement: theorem helper_suffix_cancel (r : Fin n → ℕ) (s : Finset (Fin n)) (l : ∀ i ∈ s, Finset.Ioi i ⊆ s) : (∏ i ∈ s, (((W r i).factorial:ℝ) / (r i + W r i + 1).factorial)) = (((∑ i ∈ s, (r i + 1)).factorial:ℝ))⁻¹"
+  },
+  {
+    "id": "support.ch10.helper_monomial_transform",
+    "kind": "supporting-lemma",
+    "dependencies": [
+      "P299L054.exercise_10_12",
+      "P299L054.exercise_10_12_det",
+      "support.ch10.helper_exchange_products",
+      "support.ch10.helper_suffix_weight"
+    ],
+    "lean_declaration": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.helper_monomial_transform",
+    "status": "verified",
+    "lean_file": "Rudin/PrinciplesOfMathematicalAnalysis/Chapter10/SimplexMoment.lean",
+    "readable_alias": "Rudin.PrinciplesOfMathematicalAnalysis.Chapter10.CubeMonomialDensity",
+    "purpose": "Cube Monomial Density. Formal statement: theorem helper_monomial_transform (r : Fin n → ℕ) (u : R n) : (fderiv ℝ T u).det * (∏ i, T u i ^ r i) = ∏ i, (u i ^ r i * (1-u i)^(W r i))"
   }
 ]
