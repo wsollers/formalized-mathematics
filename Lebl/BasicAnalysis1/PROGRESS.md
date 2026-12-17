@@ -12,7 +12,8 @@ as stated. Counts are source records, not distinct exercises.
 | 2 | Sequences and series, §§2.1–2.6, PDF/printed 51–112 | 333 | 6 | 5 |
 | 3 | Continuous functions, §§3.1–3.6, PDF/printed 113–154 | 245 | 24 | 6 |
 | 4 | The derivative, §§4.1–4.4, PDF/printed 155–180 | 169 | 19 | 3 |
-| **Total** | **329 of 539 exercise headings** | **1096** | **71** | **16** |
+| 5 | The Riemann integral, §§5.1–5.5, PDF/printed 181–226 | 237 | 5 | 4 |
+| **Total** | **400 of 539 exercise headings** | **1333** | **76** | **20** |
 
 Chapter 0 covers the 34 labeled results, definitions and examples
 0.3.1–0.3.34, all exercises 0.3.1–0.3.27 with subparts and the hint to
@@ -80,4 +81,19 @@ Page 177 needs the filled inverse slope at the center, not an ordinary
 quotient there. Each [issue](coverage/issues.json) links to a separate
 counterexample and correction. Lean was not run; all drafts are unverified.
 
-**Next:** Chapter 5, The Riemann integral, PDF/printed page 181.
+Chapter 5 covers 52 numbered items and all 71 exercise headings
+(15, 18, 13, 11, 14 by section), including 36 lettered parts in 93
+exercise records. The drafts use closed-cell Darboux sums, refinement,
+fine meshes and arbitrary tags. They compare values with Mathlib's
+interval integral only when both integrals exist. They also cover the
+fundamental theorems, logarithms and powers, improper integrals, the
+integral test, principal values and convolutions.
+
+Four [issues](coverage/issues.json) remain open. The width formula on
+page 183 needs a starting index of one, the exponential secant in
+Exercise 5.4.8 needs distinct endpoints, and Exercise 5.5.12 needs local
+integrability. Each has a separate refutation and correction. The
+non-elementarity of the Gaussian primitive on page 203 remains unproved.
+Lean was not run; all drafts are unverified.
+
+**Next:** Chapter 6, Sequences of functions, PDF/printed page 227.

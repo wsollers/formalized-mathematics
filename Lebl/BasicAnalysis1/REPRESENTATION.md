@@ -212,4 +212,45 @@ exercise parts have separate records. Helpers are not separate book items.
   inputs. `signedRoot` uses negation on the negative half-line for odd
   orders. The derivative formulas exclude zeros of the forward slope.
 
+- **Partitions.** `Part a b` concatenates adjacent closed cells with
+  strictly increasing endpoints; `point` has no cells. `Part.realization`
+  identifies the possible knot sets for `a < b` with finite subsets of
+  `[a,b]` containing both endpoints. Refinement means knot inclusion.
+  `Part.knotsDetermine` makes the lower and upper sums independent of
+  parenthesization. A cell uses the infimum and supremum of the image
+  of the **closed** interval, so a jump at a knot can affect both cells.
+  `Grid` counts positive-width cells; right samples run from 1 through n.
+- **Darboux and Riemann integrals.** `Bd` supplies actual two-sided
+  bounds. `RI f a b` requires `a ≤ b`, boundedness and equality of the
+  supremum of lower sums and infimum of upper sums. `Has f a b v` also
+  specifies the value. `area` uses the negative of the forward value
+  for reversed endpoints; on a singleton it is zero. On positive-length
+  intervals only use it as an integral with integrability established.
+  `MeshLimit` concerns bounded functions; `TaggedLimit` quantifies
+  over all sufficiently fine partitions and independent cell tags, and
+  forces boundedness. Exercises 5.1.12–13 relate both to `Has` at the
+  same value. `p185_l60` compares that number with Mathlib's interval
+  integral **when both exist**; `continuousBridge` discharges both
+  conditions for continuous functions. Measure integrability alone is
+  never a criterion for `RI`.
+- **Primitives and powers.** Derivatives at finite endpoints are relative
+  to the closed interval. `COne G g` includes a continuous derivative
+  witness, without a monotonicity requirement on the substitution.
+  Normalization and the reciprocal integral identify `Real.log` on
+  positive inputs; `Real.exp` is its inverse. Real exponentiation uses
+  positive bases, and changes of logarithm base exclude one. Power and
+  logarithm series use ordered finite prefixes. At zero `expNegInvGlue`
+  is the zero extension, not evaluation of the quotient there.
+- **Improper integrals.** `AtLeft`, `AtRight`, `HasHead` and `HasTail`
+  combine proper integrability on every truncation with a one-sided
+  or infinite limit. `Iterated` includes the local proper integrals;
+  `Whole` uses independent limits, not a symmetric exhaustion. Infinite
+  positive divergence is `Tendsto … atTop atTop`, not a finite value.
+  `SampleSum f k` starts at k, including negative integer starting
+  indices. `PrincipalValue` deletes equal distances at an interior
+  point. Eventual proper integrability of the pieces implies it for
+  every deletion fitting the interval (`p225_l46`). The convolution
+  notation puts the compact kernel first, while the auxiliary `conv`
+  takes the unrestricted function first.
+
 See [SOURCE.md](SOURCE.md) for the edition and location convention.
