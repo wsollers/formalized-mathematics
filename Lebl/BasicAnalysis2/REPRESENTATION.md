@@ -78,3 +78,57 @@ An open record has null declaration and alias. A counterexample and a
 corrected statement, when present, have separate source IDs and are linked
 in `coverage/issues.json`. The Jacobian conjecture is recorded as a
 proposition to be decided, not asserted as a theorem.
+
+## Chapter 9
+
+- **Integrals with parameters.** `SliceIntegral a b F y` uses Volume I's
+  oriented Riemann `area` on the first variable. The closed rectangle
+  theorem uses joint continuity and a continuous relative partial, not
+  just integrability of each section. At the two parameter endpoints
+  derivatives are taken within the interval. On an open rectangle the
+  function and its partial have a common finite bound; `trim` assigns
+  zero to missing endpoints. The draft establishes Riemann integrability
+  and the comparison with the restricted measure before using dominated
+  differentiation. Convolution uses the two-ended improper limit `Whole`.
+  The power quotient is filled by zero at the left edge and the exponent
+  at the right. Its partial is used only on positive exponent strips.
+- **Curves and clocks.** `Velocity` comprises relative derivatives and
+  their continuity. `Regular` requires a positive interval and nonzero
+  velocities at both endpoints too. `Pieces` uses a finite set of cuts;
+  every positive closed subinterval without an interior cut must be
+  regular. `MinimalPathCuts` removes differentiable joins. `Trace` is the
+  image, whereas `SimplePath` tests injectivity, allowing a closed path to
+  repeat its first point at the end. `SmoothChange` and `Change` are
+  bijections of whole closed intervals, not just surjections onto a trace.
+  On simple arcs, a nonstationary coordinate recovers the derivative of
+  the inverse clock. A closed trace with a different basepoint must first
+  be cut and rejoined.
+- **Work and length.** `Work` integrates coefficient–velocity pairings.
+  `Along` integrates a scalar times speed and `length` takes scalar one.
+  The total derivative used in the pullback is compared with the
+  continuous relative velocity on each piece via equality on its
+  interior. The endpoint values do not change the Riemann integral.
+  Additivity permits refinement at arbitrary cuts. Only `Work` changes
+  sign on reversal. `HasCurveLength` refers to a simple presentation;
+  a general parametrized integral retains traversal multiplicity.
+- **Stops and winding.** The oscillatory example indexes reciprocal
+  half-periods by `n + 1`; the zero parameter is separate. A `Corner` is
+  a nonzero axial point with the trace locally confined to a quadrant,
+  forcing both components of a differentiable interior traversal to have
+  zero derivative. At the origin a separate argument uses the level
+  curves `x² + D y = D²` for small positive `D`: a nonzero relative
+  derivative would confine a short traversal to a cone that misses
+  some of these levels on the trace. Winding is the signed integer
+  determined by angular work divided by `2π`. A parameter visit is a
+  member of the preimage of the cut in the closed parameter interval,
+  not just an image point.
+- **Primitives.** `Trip` records endpoints and work. `Joined` permits the
+  empty trip at equal endpoints. `EndpointWork` selects a cost; its value
+  has meaning under path independence and reachability. `ClosedForm`
+  requires C¹ coefficients with symmetric cross partials. The radial
+  primitive on a star domain has a C² conclusion. For a continuous loop
+  contraction the grid proof uses chord work inside local potential balls,
+  not derivatives of the homotopy. For a simple arc the local potentials
+  are normalized by accumulated work before gluing. Vector fields are
+  continuous Euclidean-valued maps, with dot-product work identified
+  with the corresponding coefficient integral.
