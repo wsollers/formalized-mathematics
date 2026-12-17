@@ -84,4 +84,44 @@ exercise parts have separate records. Helpers are not separate book items.
   at position `N + 1`. The square code rescales both inputs to `[1/2,1]`
   before interleaving, so neither input needs a special zero convention.
 
+## Chapter 2
+
+- **Sequences.** `Sequence` is `ℕ → ℝ`. A positive position `n` has
+  internal index `n - 1`; `idx i` is its real value `i + 1`. Thus `odds`
+  and `evens` select internal indices `2*i` and `2*i+1` respectively.
+  `Tail x k` drops exactly `k` terms. `Subsequence x y` uses a strictly
+  increasing index map. `Monotone` and `Antitone` allow equality.
+  `Lim x a` is `Tendsto x atTop (𝓝 a)`; Definitions 2.1.2 and 2.4.1
+  give the explicit tail conditions for this and `CauchySeq`.
+- **Extrema.** `upper` and `lower` take the supremum and infimum of the
+  image of an inclusive tail. The real `high` and `low` results use
+  bounded sequences. For unrestricted inputs, `eHigh` and `eLow` use
+  `EReal` after coercion; `p080_l20` relates the two conventions. Escape
+  to an infinity in the reals uses `atTop` or `atBot`, not a real limit.
+- **Series.** `prefixSum x k` adds exactly the first `k` terms.
+  `OrderedSum x a` is convergence of these prefixes to `a`, and
+  `seriesConv` quantifies over `a`. `p087_l38` removes the empty prefix.
+  `absolute` applies the ordered criterion to the magnitudes. For real
+  series, `nonnegBridge` identifies nonnegative convergence with
+  `Summable`, `absoluteBridge` identifies absolute convergence with
+  `Summable`, and `unconditional` upgrades an ordered sum to `HasSum`
+  only with an absolute convergence proof. `Conditional` retains the
+  ordered limit without that upgrade. Rearrangements precompose with
+  a permutation of indices. The `Walk` construction consumes terms of
+  each sign in order, assigning zero to the nonnegative side.
+- **Power series.** `Power u z` starts at exponent zero, with `z` the
+  displacement from the center. `Convolution` starts at diagonal zero.
+  The coefficient `rootRate` drops the constant term before taking
+  positive-index roots. `Radius` specifies a nonnegative finite radius
+  by strict interior and exterior tests, leaving both endpoints separate;
+  `entire` means absolute convergence everywhere. Ratio tests require
+  nonzero denominators on the relevant tail. At the center, evaluate
+  directly instead of using the totalized value of `0 / 0`.
+- **Other summation conventions.** Cesàro means average the nonempty
+  prefixes, beginning with the first term. Double arrays use `ℕ × ℕ`
+  with the positive-position shift on each coordinate. `IteratedSum`
+  requires all inner ordered sums and then the outer ordered sum of
+  their values. In the nonnegative case an infinite row and divergent
+  outer partial sums are distinct possibilities.
+
 See [SOURCE.md](SOURCE.md) for the edition and location convention.

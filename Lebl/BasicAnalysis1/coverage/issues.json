@@ -1,7 +1,12 @@
 {
   "open": [
     {"id":"exercise_0_3_26","pdf":[21,21],"lines":[45,55],"issue":"With no nonemptiness assumption on the index type, subtracting the empty union from A gives A but intersecting an empty family of differences gives the ambient universe. Take A empty in Unit. The equality holds for inhabited indices, including all infinite families; the second identity needs no restriction.","counterexample":"exercise_0_3_26_counterexample","correction":"exercise_0_3_26_corrected"},
-    {"id":"p034_l14","pdf":[34,34],"lines":[13,15],"issue":"The unqualified finite-set statement fails for the empty real set: no member can attain a bound. The cited Exercise 1.1.2 explicitly assumes nonemptiness. Both a counterexample and the corrected assertion are included.","counterexample":"p034_l14_counterexample","correction":"p034_l14_corrected"}
+    {"id":"p034_l14","pdf":[34,34],"lines":[13,15],"issue":"The unqualified finite-set statement fails for the empty real set: no member can attain a bound. The cited Exercise 1.1.2 explicitly assumes nonemptiness. Both a counterexample and the corrected assertion are included.","counterexample":"p034_l14_counterexample","correction":"p034_l14_corrected"},
+    {"id":"p069_l26","pdf":[69,69],"lines":[26,28],"issue":"Literally excluding eventual approach from below is false. Geometric decay scaled by 1/n has ratios strictly below their limit 1/2. The proof only needs eventual comparison with a strictly larger ceiling.","counterexample":"p069_l26_counterexample","correction":"p069_l26_corrected"},
+    {"id":"p075_l28","pdf":[75,75],"lines":[28,34],"issue":"If read as a universal negative, the claim fails for constant sequences, whose two envelopes are themselves. The valid reading is that neither envelope need be a subsequence; the two signs of the reciprocal sequence exhibit the failures.","counterexample":"p075_l28_counterexample","correction":"p075_l28_corrected"},
+    {"id":"exercise_2_5_13_b","pdf":[98,98],"lines":[107,110],"issue":"On the literal reading that the terms have a limit different from zero, no example exists: differences of consecutive even prefixes tend to twice that limit and also to zero. If the intent is only failure to tend to zero, alternating signs work.","refutation":"exercise_2_5_13_b_refutation","correction":"exercise_2_5_13_b_corrected"},
+    {"id":"p106_l82","pdf":[106,106],"lines":[82,90],"issue":"At zero the exponential terms vanish from index one, so the displayed successive quotient is eventually 0/0. Its ratio argument applies off the center; the example itself holds at zero by direct evaluation.","counterexample":"p106_l82_counterexample","correction":"p106_l82_corrected"},
+    {"id":"p107_l03","pdf":[107,107],"lines":[3,21],"issue":"At zero all positive-power terms vanish and the displayed absolute quotient is 0/0. Use the ratio limit only away from zero and the zero series at the center.","counterexample":"p107_l03_counterexample","correction":"p107_l03_corrected"}
   ],
   "exclusions": [
     {"pdf":[1,4],"reason":"Publication and contents material; not part of a numbered chapter."},
@@ -21,6 +26,18 @@
     {"pdf":[41,41],"lines":[40,43],"reason":"Editorial scope conventions incorporated into the definition of an interval."},
     {"pdf":[48,48],"lines":[50,51],"reason":"Historical anecdote only; the mathematical assertion about a square bijection is recorded."},
     {"pdf":[50,50],"reason":"Blank apart from the page number and header."},
+    {"pdf":[51,51],"lines":[43,46],"reason":"Sequence notation and references to other books."},
+    {"pdf":[52,52],"lines":[55,55],"reason":"Rendering convention for limits."},
+    {"pdf":[55,55],"lines":[51,51],"reason":"Alternative terminology for monotonicity."},
+    {"pdf":[67,67],"lines":[78,79],"reason":"Biographical attribution."},
+    {"pdf":[73,73],"lines":[63,66],"reason":"Biographical attributions."},
+    {"pdf":[79,79],"lines":[59,60],"reason":"Alternative terminology for an infinite limit."},
+    {"pdf":[84,84],"lines":[101,102],"reason":"Biographical attribution."},
+    {"pdf":[90,90],"lines":[111,113],"reason":"Historical attribution of the dyadic proof."},
+    {"pdf":[95,95],"lines":[112,113],"reason":"Historical and application context for the zeta function, not a new assertion about its values."},
+    {"pdf":[95,95],"lines":[130,131],"reason":"Historical attribution for the reciprocal-square evaluation."},
+    {"pdf":[104,104],"lines":[42,43],"reason":"Biographical attribution."},
+    {"pdf":[111,111],"lines":[71,72],"reason":"Biographical attribution."},
     {"pdf":[301,312],"reason":"Reading list, index and notation resources used for navigation."}
   ]
 }
