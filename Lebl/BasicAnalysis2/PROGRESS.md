@@ -10,7 +10,8 @@ and [issues and exclusions](coverage/issues.json).
 |---|---|---:|---:|---:|
 | 8 | Introduction and §§8.1–8.6, PDF/printed 5–64 | 327 | 35 | 9 |
 | 9 | §§9.1–9.3, PDF/printed 65–90 | 153 | 6 | 5 |
-| **Total** | **117 of 276 exercise headings** | **480** | **41** | **14** |
+| 10 | §§10.1–10.7, PDF/printed 91–138 | 322 | 19 | 10 |
+| **Total** | **190 of 276 exercise headings** | **802** | **60** | **24** |
 
 ## Chapter 8 — Several variables and partial derivatives
 
@@ -67,5 +68,42 @@ Five records remain open:
   A circle traversed twice meets the cut in only one point. The drafts
   give the integer period and a bound using parameter visits.
 
-**Next:** Chapter 10, PDF/printed p. 91. Chapters 10–11 remain. Lean was
-not run; all proofs are unverified.
+## Chapter 10 — Multivariable integral
+
+The 53 numbered non-exercise headings and 73 exercise headings are
+accounted for. Counting parts separately gives 100 exercise records:
+92 authored, six direct references and two open. Corrections and
+counterexamples are separate records, not extra exercise parts.
+
+| Section | Pages | Exercise headings | Exercise records | Implemented | Referenced | Open |
+|---|---:|---:|---:|---:|---:|---:|
+| 10.1 Rectangles and compact support | 91–102 | 13 | 16 | 60 | 3 | 0 |
+| 10.2 Fubini and iteration | 103–107 | 9 | 13 | 34 | 1 | 0 |
+| 10.3 Outer volume and nullity | 108–116 | 16 | 23 | 60 | 6 | 1 |
+| 10.4 Oscillation and integrability | 117–122 | 13 | 15 | 38 | 1 | 1 |
+| 10.5 Jordan regions | 123–127 | 9 | 15 | 39 | 5 | 2 |
+| 10.6 Green's theorem | 128–133 | 7 | 12 | 57 | 1 | 5 |
+| 10.7 Substitution | 134–138 | 6 | 6 | 34 | 2 | 1 |
+
+Ten records remain open:
+
+- Lemma 10.3.9 needs a positive derivative bound for an open target
+  ball. A constant map refutes the zero-bound case.
+- The note after 10.4.13 needs positive volume for strict positivity
+  of the integral. A point box is a counterexample.
+- Proposition 10.5.8 and 10.5.3(b) omit boundedness of the continuous
+  strip integrand. The drafts give the reciprocal counterexample, the
+  bounded case, and a separate formula with inner Darboux envelopes.
+- Five records concern Green's theorem: consistency of the side along
+  a component, the general outer/hole direction rule, Theorem 10.6.4,
+  the proposed geometric subdivision, and identification of arbitrary
+  type III boundary work with the signed graph expression. Rectangle
+  and graph formulas and the four-piece vortex calculation are not a
+  proof of the unrestricted theorem.
+- In 10.7.6 the square-root map has unbounded derivative on the open
+  unit interval. The unweighted composition remains proper. The drafts
+  separate a bounded weighted integrand from an improper exhaustion
+  interpretation of the identity.
+
+**Next:** Chapter 11, PDF/printed p. 139. Lean was not run; all proofs
+remain unverified.

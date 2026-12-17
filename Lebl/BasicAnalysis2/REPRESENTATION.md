@@ -132,3 +132,61 @@ proposition to be decided, not asserted as a theorem.
   are normalized by accumulated work before gluing. Vector fields are
   continuous Euclidean-valued maps, with dot-product work identified
   with the corresponding coefficient integral.
+
+## Chapter 10
+
+- **Coordinates and cuts.** `X ι` is a finite family of real coordinates.
+  `Fin n` starts at zero; a sum of two index types places the first block
+  before the second. Ordered boxes use coordinatewise order. The product
+  norm is the maximum norm; `WithLp.toLp 2` supplies Euclidean lengths in
+  the diagonal estimates. Scaling and small-ball lemmas are stated for
+  finite-dimensional normed spaces with Haar measure. The outer-volume
+  identification uses a nonempty axis type (positive dimension).
+- **Darboux integral.** `Grid` records the finite set of axis cuts, with
+  the ends supplied by the box. `Block` chooses a closed side of each cut.
+  Empty blocks have zero weight; shared walls are null, but both extrema
+  see their values. `Riemann` requires compactness, a bound and agreement
+  of the two Darboux envelopes. Its extension to compact subsets uses
+  intersections with the same blocks. `RInt` selects the lower value.
+  The declaration `p091_l07` in `Intervals.lean`
+  compares the ranges of sums with Volume I's interval partitions.
+  `Criterion.lean` uses the gap estimate in one direction and shrinking
+  rational cuts in the other. `integrable` and `bridge` supply existence
+  and the value of a set integral **after** proper Riemann integrability.
+- **Products.** `Joint` uses product-grid approximations. `p104_l29`
+  identifies these with the ordinary combined grid by splitting codes.
+  A section need not be integrable: `iterate` permits a choice between
+  its lower and upper integrals. `allOrders` quantifies over successive
+  choices of deleted coordinates. The improper values in 10.2.6 cut
+  off only the outer variable, keeping each inner integral proper.
+- **Nullity and oscillation.** `Outer` uses sequences of open rectangles
+  and extended sums, not a measurability assumption. `outerVolume`
+  compares that infimum with Haar outer volume via small open cube covers.
+  `Null` is its zero level. `Spread` uses extended diameter to allow
+  infinity; `Osc` takes the infimum over positive radii in the relative
+  domain. The Cantor stages start at stage zero; digit index zero has
+  weight `1/b` in base `b`. `StairIndependent` handles the choice of
+  ternary name before the function is used on real arguments.
+- **Regions.** Relative support intersects the ambient closure with the
+  original domain. `Boxed` supplies an integrating box for `Whole`.
+  `Jordan` tests the indicator; `OnRegion` tests the extension of the
+  integrand by zero, with `Jordan` imposed separately where needed.
+  `RegionInt` and `Content` use `Whole`. Box independence and
+  `regionBridge` justify later changes of domain. On open strips, graph
+  endpoints are filled with zero. `SlabDarbouxEnvelopes` works with a
+  finite-dimensional base and one varying coordinate.
+- **Orientation.** `Loop` uses Chapter 9 paths and `Work`. A positive
+  loop has inward left offsets wherever the interior derivative exists.
+  `TypeI`, `TypeII` and `TypeIII` express the graph descriptions alone;
+  `PiecewiseDomain` carries the topological and path hypotheses.
+  `GraphCirculation` uses oppositely directed traces, not an assertion
+  that a supplied family of loops is equivalent to these traces.
+  Discs use real pairs or complex coordinates; `HarmonicPlane` uses
+  `HarmonicOnNhd`. `ProperCircularMean` records the angular Darboux
+  integral, separate from the normalized circle average.
+- **Jacobian.** `Jac` is signed; volume transport uses its absolute
+  value. The compact rule proves proper integrability of both pullbacks
+  before the measure integral identity is used. The support variant
+  in 10.7.5 sets the weight to zero off the specified neighborhood.
+  For 10.7.6 the bounded-weighted-product correction and the improper
+  limit along compact Jordan exhaustions are distinct results.
