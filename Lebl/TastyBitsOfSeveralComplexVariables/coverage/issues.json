@@ -1,0 +1,11 @@
+{
+  "open": [
+    {"id":"theorem_0_1_1","pdf":[8,9],"lines":[108,9],"issue":"Missing the Green/Stokes or contour-deformation argument on arbitrary Jordan boundaries, including the passage to data only continuous on the closure. The circle result p011_l04 does not provide this step."}
+  ],
+  "exclusions": [
+    {"pdf":[1,4],"reason":"Publication details, license, acknowledgments and contents provide identification and navigation."},
+    {"pdf":[5,5],"reason":"Course history, prerequisites, chapter guidance and edition changes introduce no mathematical claims."},
+    {"pdf":[6,12],"reason":"Historical and pedagogical remarks, varying terminology, reading pointers and general assessments of the subject are not independent claims. The choice-of-root analogy is represented by p006_l18 and p006_l21. The informal independence of z and its conjugate refers to the operator identities and example, not to independent numerical coordinates. The Green/Stokes proof reference belongs to Theorem 0.1.1; the later Cauchy–Pompeiu theorem is a forward reference."},
+    {"pdf":[236,248],"reason":"Further reading, index and notation lists are navigation aids."}
+  ]
+}
