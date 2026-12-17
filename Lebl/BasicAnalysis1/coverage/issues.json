@@ -12,7 +12,10 @@
     {"id":"p129_l18","pdf":[129,129],"lines":[18,22],"issue":"The chord expression allows equal endpoints and then divides by zero. Use distinct endpoints for the quotient criterion; the convex combination definition also works on a degenerate interval.","counterexample":"p129_l18_counterexample","correction":"p129_l18_corrected"},
     {"id":"p141_l24","pdf":[141,141],"lines":[24,39],"issue":"The displayed radius ε/K need not be positive or even defined for an arbitrary real witness K: a constant function allows K = 0. First enlarge the witness to at least one. The uniform continuity theorem itself is unaffected.","counterexample":"p141_l24_counterexample","correction":"p141_l24_corrected"},
     {"id":"example_3_6_5","pdf":[151,151],"lines":[23,33],"issue":"At k = 1 the proposed discontinuity is the left endpoint 0. The floor is constant on [0,1/2), so the function is relatively continuous there. The other thresholds, strict increase, boundedness and countably infinite discontinuity set are retained.","counterexample":"p151_l30_counterexample","correction":"example_3_6_5_corrected"},
-    {"id":"exercise_3_6_4","pdf":[153,153],"lines":[12,13],"issue":"The requested verification includes the false first-threshold assertion in Example 3.6.5. Only k ≥ 2 gives a discontinuity of the stated form.","counterexample":"p151_l30_counterexample","correction":"exercise_3_6_4_corrected"}
+    {"id":"exercise_3_6_4","pdf":[153,153],"lines":[12,13],"issue":"The requested verification includes the false first-threshold assertion in Example 3.6.5. Only k ≥ 2 gives a discontinuity of the stated form.","counterexample":"p151_l30_counterexample","correction":"exercise_3_6_4_corrected"},
+    {"id":"exercise_4_1_8","pdf":[160,160],"lines":[33,34],"issue":"At exponent zero the displayed formula asks for the reciprocal of f(x) even at its zeros. The nonvanishing hypothesis only applies to negative exponents. Differentiate the constant one separately rather than use totalized inversion.","counterexample":"exercise_4_1_8_counterexample","correction":"exercise_4_1_8_corrected"},
+    {"id":"p171_l23","pdf":[171,171],"lines":[22,25],"issue":"If degree means exactly n, the assertion fails even at order one for the zero function. A linear approximant with error little-oh of the displacement would have zero linear coefficient. The corrected bound is degree at most n.","counterexample":"p171_l23_counterexample","correction":"p171_l23_corrected"},
+    {"id":"p177_l21","pdf":[177,177],"lines":[21,26],"issue":"The displayed quotient has zero denominator at the center, already for the identity. The composite with the filled slope is continuous and agrees with the quotient only off the center. The inverse derivative result does not require a quotient there.","counterexample":"p177_l21_counterexample","correction":"p177_l21_corrected"}
   ],
   "exclusions": [
     {"pdf":[1,4],"reason":"Publication and contents material; not part of a numbered chapter."},
@@ -48,6 +51,10 @@
     {"pdf":[126,126],"lines":[55,58],"reason":"Biographical notes on Dirichlet and Thomae."},
     {"pdf":[141,141],"lines":[79,80],"reason":"Biographical note on Lipschitz."},
     {"pdf":[146,146],"lines":[9,21],"reason":"Notation for separating integer and real sources; the differing limits are recorded."},
+    {"pdf":[158,158],"lines":[60,61],"reason":"Biographical note on Leibniz."},
+    {"pdf":[163,163],"lines":[41,42],"reason":"Biographical note on Rolle."},
+    {"pdf":[171,171],"lines":[53,57],"reason":"Historical attribution of Taylor expansions and the remainder formula."},
+    {"pdf":[180,180],"reason":"Running header and page number only."},
     {"pdf":[301,312],"reason":"Reading list, index and notation resources used for navigation."}
   ]
 }

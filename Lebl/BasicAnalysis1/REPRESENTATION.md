@@ -166,4 +166,50 @@ exercise parts have separate records. Helpers are not separate book items.
   the first interior threshold has index two. The rational jump series
   uses summable nonnegative masses and a separate endpoint value at zero.
 
+## Chapter 4
+
+- **Relative derivatives.** `HasDerivWithinAt f d I c` records the slope
+  together with its existence. `definition_4_1_1` identifies this with
+  Chapter 3's punctured quotient limit. `DerivativesOn f F I` gives the
+  derivative values at every member, including the inward derivative at
+  a closed end. `InteriorD f F a b` uses `HasDerivAt` only on `(a,b)`.
+  A `BookInterval` has no isolated points; `intervalCluster` supplies
+  uniqueness when needed. `filledSlope` assigns the derivative at the
+  center so a composite can return to that value. Ordinary quotients
+  are used off the center.
+- **Extrema and limits.** `IsLocalMinOn` and `IsLocalMaxOn` are relative
+  to the stated set. A `CriticalPoint` may lack a derivative. Strict
+  relative extrema use a deleted open interval about an interior point.
+  `Between` is strict and symmetric in the two outer arguments. This
+  keeps intermediate points off the center when transferring limits.
+  The quarter-phase sequences start at the book's index one. The
+  oscillating products at zero have value zero independently of any
+  assigned value of the bounded factor there.
+- **Higher orders.** `TimesDifferentiable n f I` requires existence of
+  the first `n` relative derivatives, not continuity of the last one.
+  `ContDiffOn ℝ n f I` expresses the continuous version. Order zero
+  gives `f`; `taylorWithinEval` includes exponent zero through order
+  `n`. `Remainder` is the function minus that polynomial. The Lagrange
+  formula requires the extra derivative only in the interior. The
+  smaller Peano error uses just the positive order in question.
+  Exercise 4.3.4 uses exact polynomial degree, including nonzero
+  constants at order zero. The unstated converse on page 174 is given
+  one sufficient interpretation using compatible local polynomials;
+  the pointwise approximation alone fails in Exercise 4.3.8.
+- **Series.** Taylor coefficients are evaluated on the original
+  domain. `TaylorSeriesTerm` is indexed from zero, and `p173_l35`
+  relates prefixes to the finite polynomials. Convergence, divergence
+  and local equality to the function use Chapter 2's ordered sums.
+  The auxiliary tent and cosine series use summable bounds, allowing
+  `tsum` for those constructions.
+- **Inverses and powers.** `RegularInverse f F g I J` bundles the
+  bijection, inverse identities, range restriction and continuous
+  reciprocal derivative. The local theorem uses `J = f '' I`, not
+  the whole codomain. Integer exponents below zero require a nonzero
+  base; the zeroth power is constant. Root orders are positive.
+  `root` denotes the nonnegative branch on nonnegative arguments;
+  `PowerViaChosenRoot` takes integer powers of that branch on positive
+  inputs. `signedRoot` uses negation on the negative half-line for odd
+  orders. The derivative formulas exclude zeros of the forward slope.
+
 See [SOURCE.md](SOURCE.md) for the edition and location convention.
