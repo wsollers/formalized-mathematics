@@ -299,4 +299,53 @@ exercise parts have separate records. Helpers are not separate book items.
   initial time and each evaluation point, with orientation restored in
   the equation. It need not give a derivative at a jump of the law.
 
+## Chapter 7
+
+- **Metrics.** `MetricLaws d` states the four laws for a proposed real
+  distance. `install` gives the corresponding `MetricSpace`; `laws`
+  goes back. For two metrics on one carrier, `Opens`, `LimBy`, `CauchyBy`
+  and `CompactBy` take the distance explicitly. A subspace is the subtype
+  of a set with the induced metric. A relative open is a preimage under
+  `Subtype.val`; its image in the ambient space is the corresponding
+  intersection. Neighborhoods in the book are open and contain their
+  centers. Both connected and disconnected sets must be nonempty.
+- **Bounds and covers.** `CenterBound` includes an ambient center even
+  when the subset is empty. `boundBridge` uses a nonempty ambient space
+  to compare this with `Bornology.IsBounded`. Use `Metric.ediam` before
+  establishing finiteness. The Hausdorff formulas use nonempty bounded
+  sets; restricting to compact members gives separation. `Covered` uses
+  indexed ambient opens and a finite subcover uses a `Finset` of indices.
+  `NumberFor` tests full ambient balls. Closedness and boundedness
+  characterize compactness in Euclidean space, not in arbitrary complete
+  spaces; the complete-space criterion uses total boundedness.
+- **Concrete models.** `E n` is `EuclideanSpace ℝ (Fin n)`; coordinate
+  rows with the sum and maximum distances are separate models. Pairs
+  use the maximum metric for product topology unless otherwise specified.
+  The sphere angle uses radius vectors, distinguishing antipodes. For
+  the shortest-route statement, a length bound majorizes all finite
+  ordered sums of Euclidean chords on a continuous path. `ChordSum`
+  allows repeated times and partial samples, which do not change the
+  least bound. The upper bound uses a circular arc; the lower samples
+  equally spaced angular levels and passes to the limit via `Real.sinc`.
+- **Sequences and functions.** Sequence index `n : ℕ` represents position
+  `n+1`, so `recip n = 1/(n+1)` and the strips in Example 7.4.8 begin
+  at denominator three. Counting spaces use the same shift, an isometry
+  onto the positive integers. Fixed-point iterations instead begin at
+  the given zeroth seed. `SeqLim` is convergence at `atTop`. The chart
+  for the extended reals takes the infinities to the two endpoints;
+  its restriction to finite inputs misses both. `LimitAtCluster` uses
+  a function on the subtype but an ambient center, which can be outside
+  its domain. Evaluation at that center separately requires membership.
+- **Operators.** `Segment a b` is the space of continuous real functions
+  on the closed interval with uniform distance. `Jet` records the value
+  and continuous relative derivative on a nondegenerate segment; the
+  first projection is injective. `stretch` clamps real arguments to the
+  segment. Integrals use Chapter 5's `area`; on open rectangles the
+  bounded integrands receive zero endpoint values and the proof trims
+  both ends before passing to a uniform limit. `Slope` permits a real
+  bound as in the book; contraction estimates can enlarge a negative
+  witness to zero. The Picard self-map acts on the closed subspace of
+  paths with values in the allowed interval, using Chapter 6's radius,
+  graph estimates and relative derivative convention.
+
 See [SOURCE.md](SOURCE.md) for the edition and location convention.

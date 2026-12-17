@@ -14,7 +14,8 @@ as stated. Counts are source records, not distinct exercises.
 | 4 | The derivative, §§4.1–4.4, PDF/printed 155–180 | 169 | 19 | 3 |
 | 5 | The Riemann integral, §§5.1–5.5, PDF/printed 181–226 | 237 | 5 | 4 |
 | 6 | Sequences of functions, §§6.1–6.3, PDF/printed 227–254 | 187 | 10 | 4 |
-| **Total** | **445 of 539 exercise headings** | **1520** | **86** | **24** |
+| 7 | Metric spaces, §§7.1–7.6, PDF/printed 255–300 | 276 | 54 | 8 |
+| **Total** | **539 of 539 exercise headings** | **1796** | **140** | **32** |
 
 Chapter 0 covers the 34 labeled results, definitions and examples
 0.3.1–0.3.34, all exercises 0.3.1–0.3.27 with subparts and the hint to
@@ -114,4 +115,27 @@ On page 246, dependence on time alone does not guarantee a primitive.
 The latter two claims have separate counterexamples and corrections.
 Lean was not run; all drafts are unverified.
 
-**Next:** Chapter 7, Metric spaces, PDF/printed page 255.
+Chapter 7 covers 89 numbered items and all 94 exercise headings
+(13, 18, 14, 20, 18, 11 by section), including 77 lettered parts in 140
+exercise records. The drafts cover real-valued metrics, sphere paths,
+subspaces, connectedness, sequence limits, completeness, compactness,
+function spaces, continuity and fixed points. They distinguish Euclidean
+closed-and-bounded compactness from the general complete-space criterion
+using finite nets. The Picard proof uses a contraction on constrained paths.
+
+Eight literal readings remain open. The centered definition of boundedness
+requires an ambient point on page 261, in Exercise 7.2.16 and in Proposition
+7.4.9. The negative-center ball on page 265 has a sign error. Page 293 and
+Exercise 7.5.16 need domain membership at the cluster point. Exercise
+7.5.10(c) requires two nonempty factors, and Exercise 7.6.10 needs a
+nonempty carrier to exhibit a constant value. Each [issue](coverage/issues.json)
+links to a counterexample and a separate correction.
+
+Volume I ends with further reading (301–302), the index (303–308) and
+notation (309–312). These are navigation resources, not additional
+exercises. The [manifest](coverage/manifest.json) contains 1,968 source
+records across Chapters 0–7. Heading coverage includes open statements;
+it does not mean that all statements were proved. **Lean was not run.
+All drafts are unverified.**
+
+**Next:** Basic Analysis II, PDF/printed pages 5–6, then Chapter 8 on page 7.
