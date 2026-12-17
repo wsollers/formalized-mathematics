@@ -1,0 +1,16 @@
+{
+  "open": [
+    {"id":"exercise_0_3_26","pdf":[21,21],"lines":[45,55],"issue":"With no nonemptiness assumption on the index type, subtracting the empty union from A gives A but intersecting an empty family of differences gives the ambient universe. Take A empty in Unit. The equality holds for inhabited indices, including all infinite families; the second identity needs no restriction.","counterexample":"exercise_0_3_26_counterexample","correction":"exercise_0_3_26_corrected"}
+  ],
+  "exclusions": [
+    {"pdf":[1,4],"reason":"Publication and contents material; not part of a numbered chapter."},
+    {"pdf":[5,6],"lines":[1,21],"reason":"Course recommendations, reading suggestions, style and previews without mathematical hypotheses; the local formula is recorded separately."},
+    {"pdf":[6,7],"lines":[26,31],"reason":"Acknowledgments, motivation, teaching analogies and previews of later chapters, not independent propositions."},
+    {"pdf":[7,8],"lines":[37,14],"reason":"Terminology and orientation to the elementary set-theory review."},
+    {"pdf":[11,11],"lines":[20,24],"reason":"Editorial convention for types of results."},
+    {"pdf":[18,18],"lines":[37,37],"reason":"Cultural aside about the notation for aleph zero."},
+    {"pdf":[19,19],"lines":[69,70],"reason":"Biographical footnote."},
+    {"pdf":[22,22],"lines":[1,2],"reason":"Blank page apart from running header."},
+    {"pdf":[301,312],"reason":"Reading list, index and notation resources used for navigation."}
+  ]
+}
