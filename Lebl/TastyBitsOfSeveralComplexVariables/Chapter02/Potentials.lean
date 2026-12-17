@@ -1,0 +1,294 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Hulls
+import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+noncomputable section
+namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
+open Set Metric InnerProductSpace Filter Chapter01
+open scoped RealInnerProductSpace Topology
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {U : Set E}
+
+private def tangentSquare (p x : E) : ℂ := 2 * innerSL ℂ p x - ↑(‖p‖^2)
+
+private lemma tangentSquare_le (p x : E) : (tangentSquare p x).re ≤ ‖x‖^2 := by
+  have h := sq_nonneg ‖p-x‖
+  rw [norm_sub_sq (𝕜 := ℂ)] at h
+  simp only [tangentSquare,Complex.sub_re,Complex.ofReal_re,Complex.mul_re,
+    Complex.re_ofNat,Complex.im_ofNat,zero_mul,sub_zero,innerSL_apply_apply]
+  change 2 * RCLike.re (inner ℂ p x) - ‖p‖^2 ≤ ‖x‖^2
+  linarith
+
+private lemma tangentSquare_eq (p : E) : (tangentSquare p p).re = ‖p‖^2 := by
+  simp [tangentSquare,inner_self_eq_norm_sq_to_K]; ring
+
+lemma square_psh (o : IsOpen U) : p084_l03 U (fun x => ↑(‖x‖^2)) :=
+  support_psh o (by fun_prop) fun p _ =>
+    ⟨tangentSquare p,by unfold tangentSquare; fun_prop,tangentSquare_eq _,fun x _ => tangentSquare_le p x⟩
+
+private lemma unit_gap {x : E} (hx : x ∈ ball (0:E) 1) : 0 < 1 - ‖x‖^2 := by
+  have h : ‖x‖ < 1 := by simpa using hx
+  nlinarith [norm_nonneg x]
+
+def logBarrier (x : E) := -Real.log (1 - ‖x‖^2)
+
+private lemma logBarrier_support (p : E) (hp : p ∈ ball (0:E) 1) :
+    ∃ F : E → ℂ, DifferentiableOn ℂ F (ball 0 1) ∧ (F p).re = logBarrier p ∧
+      ∀ x ∈ ball (0:E) 1, (F x).re ≤ logBarrier x := by
+  let d := 1 - ‖p‖^2
+  have hd : 0 < d := unit_gap hp
+  let F (x : E) := (logBarrier p : ℂ) + (↑(d⁻¹) : ℂ) * (tangentSquare p x - ↑(‖p‖^2))
+  have q (x : E) : (F x).re = logBarrier p + ((tangentSquare p x).re - ‖p‖^2)/d := by
+    simp [F,div_eq_inv_mul]
+  refine ⟨F,by unfold F tangentSquare; fun_prop,by rw [q,tangentSquare_eq]; simp,?_⟩
+  intro x hx
+  rw [q]
+  have ht := unit_gap hx
+  have j := Real.log_le_sub_one_of_pos (div_pos ht hd)
+  rw [Real.log_div ht.ne' hd.ne'] at j
+  have a : ((tangentSquare p x).re - ‖p‖^2)/d + (1-‖x‖^2)/d ≤ 1 := by
+    rw [← add_div,div_le_iff₀ hd,one_mul]
+    unfold d
+    linarith [tangentSquare_le p x]
+  change -Real.log d + _ ≤ -Real.log (1 - ‖x‖^2)
+  linarith
+
+lemma square_exhaustion [FiniteDimensional ℂ E] :
+    definition_2_5_3 (univ : Set E) (fun x => ‖x‖^2) := by
+  intro r
+  have s : {x : E | x ∈ univ ∧ ‖x‖^2 < r} ⊆ closedBall 0 (r+1) := by
+    intro x hx
+    rw [mem_closedBall,dist_zero_right]
+    nlinarith [hx.2,sq_nonneg (‖x‖-1)]
+  exact ⟨(isBounded_closedBall.subset s).isCompact_closure,subset_univ _⟩
+
+theorem example_2_5_4 [FiniteDimensional ℂ E] :
+    ContinuousOn logBarrier (ball (0:E) 1) ∧
+      p084_l03 (ball (0:E) 1) (fun x => logBarrier x) ∧
+      definition_2_5_3 (ball (0:E) 1) logBarrier ∧ p092_l09 (ball (0:E) 1) := by
+  have c : ContinuousOn logBarrier (ball (0:E) 1) := by
+    unfold logBarrier
+    exact (ContinuousOn.log (by fun_prop) (fun _ hx => (unit_gap hx).ne')).neg
+  have sh := support_psh isOpen_ball c logBarrier_support
+  have e : definition_2_5_3 (ball (0:E) 1) logBarrier := by
+    intro r
+    refine ⟨(isBounded_ball.subset (sep_subset _ _)).isCompact_closure,?_⟩
+    have k : IsClosed {x : E | Real.exp (-r) ≤ 1 - ‖x‖^2} :=
+      isClosed_le continuous_const (by fun_prop)
+    refine (closure_minimal ?_ k).trans ?_
+    · intro x hx
+      have t : -Real.log (1 - ‖x‖^2) < r := hx.2
+      exact (Real.le_log_iff_exp_le (unit_gap hx.1)).mp (by linarith)
+    · intro x hx
+      rw [mem_ball,dist_zero_right]
+      nlinarith [show Real.exp (-r) ≤ 1 - ‖x‖^2 from hx,Real.exp_pos (-r)]
+  exact ⟨c,sh,e,⟨⟨isOpen_ball,isConnected_ball one_pos⟩,logBarrier,c,sh,e⟩⟩
+abbrev BallLogExhaustion := @example_2_5_4
+
+theorem example_2_5_5 [FiniteDimensional ℂ E] :
+    p092_l09 (univ : Set E) ∧ p090_l22 (univ : Set E) {f | p084_l03 univ f} := by
+  have h : p092_l09 (univ : Set E) :=
+    ⟨⟨isOpen_univ,isConnected_univ⟩,fun x => ‖x‖^2,by fun_prop,
+      square_psh isOpen_univ,square_exhaustion⟩
+  exact ⟨h,theorem_2_5_6_ii_iii h⟩
+abbrev EntireSpaceExhaustion := @example_2_5_5
+
+theorem p092_l31 [FiniteDimensional ℂ E] (d : Chapter00.p006_l08 U)
+    (ne : Uᶜ.Nonempty) (h : p084_l03 U (fun z => ↑(-Real.log (infDist z Uᶜ)))) :
+    p092_l09 U := by
+  let g (z : E) := -Real.log (infDist z Uᶜ)
+  have p (x) (hx : x ∈ U) : 0 < infDist x Uᶜ :=
+    (d.1.isClosed_compl.notMem_iff_infDist_pos ne).mp (notMem_compl_iff.mpr hx)
+  have c : ContinuousOn g U := ((continuous_infDist_pt Uᶜ).continuousOn.log
+    (fun x hx => (p x hx).ne')).neg
+  refine ⟨d,fun z => max (g z) (‖z‖^2),c.max (by fun_prop),psh_max h (square_psh d.1),
+    fun r => ⟨((square_exhaustion (E := E) r).mono
+      (fun _ hz => ⟨mem_univ _,(max_lt_iff.mp hz.2).2⟩)).1,?_⟩⟩
+  have k : IsClosed {x : E | Real.exp (-r) ≤ infDist x Uᶜ} :=
+    isClosed_le continuous_const (continuous_infDist_pt Uᶜ)
+  refine (closure_minimal ?_ k).trans ?_
+  · intro x hx
+    have t : -Real.log (infDist x Uᶜ) < r := (max_lt_iff.mp hx.2).1
+    exact (Real.le_log_iff_exp_le (p x hx.1)).mp (by linarith)
+  · intro x hx
+    by_contra hn
+    exact (Real.exp_pos (-r)).not_ge
+      ((show Real.exp (-r) ≤ infDist x Uᶜ from hx).trans_eq
+        (infDist_zero_of_mem (show x ∈ Uᶜ from hn)))
+abbrev LogDistanceExhaustion := @p092_l31
+
+theorem theorem_2_5_6_i_ii [FiniteDimensional ℂ E] (d : Chapter00.p006_l08 U)
+    (u : U ≠ univ) (h : p084_l03 U (fun z => ↑(-Real.log (infDist z (frontier U))))) :
+    p092_l09 U := by
+  have e (x) (hx : x ∈ U) : infDist x Uᶜ = infDist x (frontier U) := by
+    obtain ⟨y,hy,a⟩ := exists_mem_frontier_infDist_compl_eq_dist hx u
+    obtain ⟨z,hz,b⟩ := isClosed_frontier.exists_infDist_eq_dist ⟨y,hy⟩ x
+    apply le_antisymm
+    · rw [b]
+      exact infDist_le_dist_of_mem (show z ∈ Uᶜ from fun k => hz.2 (d.1.interior_eq ▸ k))
+    · rw [a]; exact infDist_le_dist_of_mem hy
+  apply p092_l31 d (nonempty_compl.mpr u)
+  let f := fun z => (↑(-Real.log (infDist z Uᶜ)) : EReal)
+  let g := fun z => (↑(-Real.log (infDist z (frontier U))) : EReal)
+  have eq : EqOn f g U := fun x hx => by simp [f,g,e x hx]
+  have co : UpperSemicontinuousOn f U := by
+    intro x hx b hb
+    rw [eq hx] at hb
+    filter_upwards [self_mem_nhdsWithin,h.2.1 x hx b hb] with y hy he
+    rwa [eq hy]
+  refine ⟨fun _ _ => EReal.coe_ne_top _,co,fun a b =>
+    ⟨fun _ _ => EReal.coe_ne_top _,co.comp (line_diff a b).continuous.continuousOn
+      (fun _ hz => hz),?_⟩⟩
+  intro x r hr s v cv hv k y hy
+  change f (line a b y) ≤ _
+  rw [eq (s (ball_subset_closedBall hy))]
+  apply (h.2.2 a b).2.2 x r hr s v cv hv _ y hy
+  exact fun z hz => (eq (s (sphere_subset_closedBall hz))).symm.le.trans (k z hz)
+abbrev BoundaryDistanceExhaustion := @theorem_2_5_6_i_ii
+
+theorem exercise_2_5_8 {D : Set ℂ} (d : Chapter00.p006_l08 D) : p092_l09 D := by
+  by_cases e : D = univ
+  · subst D; exact example_2_5_5.1
+  have ne := nonempty_compl.mpr e
+  have p (x) (hx : x ∈ D) : 0 < infDist x Dᶜ :=
+    (d.1.isClosed_compl.notMem_iff_infDist_pos ne).mp (notMem_compl_iff.mpr hx)
+  let f (z : ℂ) := -Real.log (infDist z Dᶜ)
+  have c : ContinuousOn f D := ((continuous_infDist_pt Dᶜ).continuousOn.log
+    (fun x hx => (p x hx).ne')).neg
+  have co := (continuous_coe_real_ereal.comp_continuousOn c).upperSemicontinuousOn
+  apply p092_l31 d ne
+  refine ⟨fun _ _ => EReal.coe_ne_top _,co,fun a b =>
+    ⟨fun _ _ => EReal.coe_ne_top _,co.comp (line_diff a b).continuous.continuousOn
+      (fun _ hz => hz),?_⟩⟩
+  intro x r hr s h hc hh edge z hz
+  obtain ⟨y,hy,ey⟩ := d.1.isClosed_compl.exists_infDist_eq_dist ne (line a b z)
+  let g (w : ℂ) := -(Real.log ‖line a b w - y‖)
+  have hg : HarmonicOnNhd g (line a b ⁻¹' D) := by
+    apply HarmonicOnNhd.neg
+    apply (Chapter00.p010_l17 (d.1.preimage (line_diff a b).continuous)
+      ((line_diff a b).sub_const y).differentiableOn).mono
+    exact fun w hw => ⟨hw,sub_ne_zero.mpr fun e => hy (e ▸ (show line a b w ∈ D from hw))⟩
+  have boundary (w) (hw : w ∈ sphere x r) : g w ≤ h w := by
+    have q := Real.log_le_log (p _ (s (sphere_subset_closedBall hw)))
+      (infDist_le_dist_of_mem (x := line a b w) hy)
+    rw [dist_eq_norm] at q
+    exact (neg_le_neg q).trans (EReal.coe_le_coe_iff.mp (edge w hw))
+  change (↑(-Real.log (infDist (line a b z) Dᶜ)) : EReal) ≤ _
+  rw [ey,dist_eq_norm]
+  exact EReal.coe_le_coe (disc_comparison hr (hg.continuousOn.mono s) hc
+    (hg.mono (ball_subset_closedBall.trans s)) hh boundary z hz)
+abbrev PlaneHartogs := @exercise_2_5_8
+
+theorem exercise_2_5_3_counterexample :
+    ∃ D K : Set ℂ, Chapter00.p006_l08 D ∧ K.Nonempty ∧ IsCompact K ∧ p090_l48 K D ∧
+      p090_l22 (D \ K) {f | p084_l03 (D \ K) f} := by
+  refine ⟨univ,{0},⟨isOpen_univ,isConnected_univ⟩,singleton_nonempty _,isCompact_singleton,
+    ⟨by simpa using (isCompact_singleton (x := (0:ℂ))),subset_univ _⟩,?_⟩
+  rw [Set.univ_sdiff]
+  apply theorem_2_5_6_ii_iii
+  apply exercise_2_5_8
+  exact ⟨isOpen_compl_singleton,by
+    rw [← Complex.range_exp]; exact isConnected_range Complex.continuous_exp⟩
+abbrev PlanePunctureHull := exercise_2_5_3_counterexample
+
+theorem exercise_2_5_14 [FiniteDimensional ℂ E] (d : Chapter00.p006_l08 U)
+    {f : E → ℝ} (c : ContinuousOn f (closure U))
+    (sh : p084_l03 U (fun z => f z)) (neg : ∀ z ∈ U, f z < 0)
+    (zero : ∀ z ∈ frontier U, f z = 0) : p092_l09 U := by
+  let v (z) := -Real.log (-f z)
+  have p (z) (hz : z ∈ U) : 0 < -f z := neg_pos.mpr (neg z hz)
+  have cv : ContinuousOn v U := ((c.mono subset_closure).neg.log (fun z hz => (p z hz).ne')).neg
+  have co := (continuous_coe_real_ereal.comp_continuousOn cv).upperSemicontinuousOn
+  have sv : p084_l03 U (fun z => v z) := by
+    refine ⟨fun _ _ => EReal.coe_ne_top _,co,fun a b =>
+      ⟨fun _ _ => EReal.coe_ne_top _,co.comp (line_diff a b).continuous.continuousOn
+        (fun _ hz => hz),?_⟩⟩
+    intro x r hr s g cg hg edge z hz
+    let w := line a b z
+    let A := -f w
+    have hA : 0 < A := p _ (s (ball_subset_closedBall hz))
+    let h (y : ℂ) := f w + A * (g y - v w)
+    have hh : HarmonicOnNhd h (ball x r) :=
+      (harmonicOnNhd_const _).add ((hg.sub (harmonicOnNhd_const _)).const_smul (c := A))
+    have bound (y) (hy : y ∈ sphere x r) : (f (line a b y) : EReal) ≤ h y := by
+      let B := -f (line a b y)
+      have hB : 0 < B := p _ (s (sphere_subset_closedBall hy))
+      have t := Real.log_le_sub_one_of_pos (div_pos hB hA)
+      rw [Real.log_div hB.ne' hA.ne'] at t
+      have e : -Real.log B ≤ g y := EReal.coe_le_coe_iff.mp (edge y hy)
+      have q : 1 - (g y - v w) ≤ B / A := by
+        change 1 - (g y - -Real.log A) ≤ B / A
+        linarith
+      have j := (le_div_iff₀ hA).mp q
+      change (1 - (g y - v w)) * A ≤ -f (line a b y) at j
+      apply EReal.coe_le_coe
+      change f (line a b y) ≤ f w + A * (g y - v w)
+      linarith [show A = -f w from rfl]
+    have j : f w ≤ h z := EReal.coe_le_coe_iff.mp
+      ((sh.2.2 a b).2.2 x r hr s h (by unfold h; fun_prop) hh bound z hz)
+    change f w ≤ f w + A * (g z - v w) at j
+    exact EReal.coe_le_coe (sub_nonneg.mp (nonneg_of_mul_nonneg_right
+      (le_add_iff_nonneg_right.mp j) hA))
+  refine ⟨d,fun z => max (v z) (‖z‖^2),cv.max (by fun_prop),psh_max sv (square_psh d.1),
+    fun r => ?_⟩
+  let S := {z ∈ U | max (v z) (‖z‖^2) < r}
+  refine ⟨((square_exhaustion (E := E) r).mono (L := S)
+    (fun _ hz => ⟨mem_univ _,(max_lt_iff.mp hz.2).2⟩)).1,fun z hz => ?_⟩
+  have cz : z ∈ closure U := closure_mono (sep_subset _ _) hz
+  haveI : (𝓝[S] z).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hz
+  have b : Real.exp (-r) ≤ -f z := by
+    apply ge_of_tendsto ((c z cz).mono ((sep_subset _ _).trans subset_closure : S ⊆ closure U)).neg
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    have t : -Real.log (-f y) < r := (max_lt_iff.mp hy.2).1
+    exact (Real.le_log_iff_exp_le (p y hy.1)).mp (by linarith)
+  by_contra hn
+  have e := zero z (by rw [frontier,d.1.interior_eq]; exact ⟨cz,hn⟩)
+  linarith [Real.exp_pos (-r)]
+abbrev NegativeDefiningPotential := @exercise_2_5_14
+
+theorem exercise_2_5_11_nonzero {n : ℕ} {W : Set (Space n)} {F : Space n → ℂ}
+    (h : p092_l09 W) (d : DifferentiableOn ℂ F W) (ne : ¬ EqOn F 0 W) :
+    p092_l09 (regularSet W F) := by
+  obtain ⟨a,g,c,s,k⟩ := h
+  let V := regularSet W F
+  have i : V ⊆ W := inter_subset_left
+  have o := (p041_l37 a (of_joint a.1 d) ne).1
+  have nv : V.Nonempty := by
+    by_contra hn
+    exact ne fun x hx => Classical.byContradiction fun he => hn ⟨x,hx,he⟩
+  let u (z : Space n) := -Real.log ‖F z‖
+  have p (z) (hz : z ∈ V) : 0 < ‖F z‖ := norm_pos_iff.mpr hz.2
+  have cu : ContinuousOn u V := (((d.continuousOn.mono i).norm).log (fun z hz => (p z hz).ne')).neg
+  have sh : p084_l03 V (fun z => u z) := by
+    let f (z) := (F z)⁻¹
+    have df : DifferentiableOn ℂ f V := (d.mono i).inv (fun _ hz => hz.2)
+    have e (z) (hz : z ∈ V) : logValue (f z) = u z := by
+      simp [f,logValue,u,hz.2,Real.log_inv]
+    have b := log_modulus_psh o df
+    have co := (continuous_coe_real_ereal.comp_continuousOn cu).upperSemicontinuousOn
+    refine ⟨fun _ _ => EReal.coe_ne_top _,co,fun x y =>
+      ⟨fun _ _ => EReal.coe_ne_top _,co.comp (line_diff x y).continuous.continuousOn
+        (fun _ hz => hz),?_⟩⟩
+    intro a r hr t v cv hv edge z hz
+    change (u (line x y z) : EReal) ≤ _
+    rw [← e _ (t (ball_subset_closedBall hz))]
+    exact (b.2.2 x y).2.2 _ _ hr t v cv hv
+      (fun w hw => (e _ (t (sphere_subset_closedBall hw))).le.trans (edge w hw)) z hz
+  refine ⟨⟨o,nv,exercise_1_6_5 a (of_joint a.1 d)⟩,fun z => max (g z) (u z),
+    (c.mono i).max cu,psh_max (s.mono i) sh,fun r => ?_⟩
+  let A := {z ∈ V | max (g z) (u z) < r}
+  have b := (k r).mono (L := A) (fun z hz => ⟨i hz.1,(max_lt_iff.mp hz.2).1⟩)
+  refine ⟨b.1,fun z hz => ⟨b.2 hz,?_⟩⟩
+  have pos (w) (hw : w ∈ A) : Real.exp (-r) ≤ ‖F w‖ :=
+    (Real.le_log_iff_exp_le (p w hw.1)).mp
+      (by have q : -Real.log ‖F w‖ < r := (max_lt_iff.mp hw.2).2; linarith)
+  haveI := mem_closure_iff_nhdsWithin_neBot.mp hz
+  have q : Real.exp (-r) ≤ ‖F z‖ :=
+    ge_of_tendsto ((d.continuousOn z (b.2 hz)).mono (show A ⊆ W from fun _ hw => i hw.1)).norm
+      (eventually_mem_nhdsWithin.mono pos)
+  exact norm_pos_iff.mp ((Real.exp_pos _).trans_le q)
+abbrev HartogsDeleteProperZeros := @exercise_2_5_11_nonzero
+
+theorem exercise_2_5_16_sign {x y : ℝ} (hx : x < 0) (hy : y < 0) : -(y*x) < 0 :=
+  neg_neg_of_pos (mul_pos_of_neg_of_neg hy hx)
+abbrev ReversedLogArgument := @exercise_2_5_16_sign
+
+end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

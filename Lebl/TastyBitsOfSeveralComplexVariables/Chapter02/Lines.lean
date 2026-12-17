@@ -1,0 +1,276 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Local
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+noncomputable section
+namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
+open Complex InnerProductSpace Metric Set Filter Chapter01
+open scoped Topology ContDiff ComplexConjugate
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [NormedAddCommGroup F] [NormedSpace ℂ F]
+  {U V : Set E} {f g : E → EReal}
+
+def line (a b : E) (z : ℂ) := a + z • b
+
+lemma line_diff (a b : E) : Differentiable ℂ (line a b) := by
+  unfold line; fun_prop
+
+def definition_2_4_8 (U : Set E) (u : E → ℝ) :=
+  ContDiffOn ℝ 2 u U ∧ ∀ a b, HarmonicOnNhd (u ∘ line a b) (line a b ⁻¹' U)
+abbrev Pluriharmonic := @definition_2_4_8
+
+def p084_l03 (U : Set E) (f : E → EReal) :=
+  (∀ z ∈ U, f z ≠ ⊤) ∧ UpperSemicontinuousOn f U ∧
+    ∀ a b, p078_l30 (line a b ⁻¹' U) (f ∘ line a b)
+abbrev Plurisubharmonic := @p084_l03
+
+lemma p084_l03.mono (h : p084_l03 U f) (s : V ⊆ U) : p084_l03 V f :=
+  ⟨fun z hz => h.1 z (s hz),h.2.1.mono s,fun a b =>
+    (h.2.2 a b).mono (preimage_mono s)⟩
+
+lemma p084_l03.sup (h : p084_l03 U f) (k : p084_l03 U g) :
+    p084_l03 U (fun x => f x ⊔ g x) :=
+  ⟨fun x hx => (sup_lt_iff.mpr ⟨(h.1 x hx).lt_top,(k.1 x hx).lt_top⟩).ne,
+    h.2.1.sup k.2.1,fun a b => (h.2.2 a b).sup (k.2.2 a b)⟩
+
+lemma p084_l03.linear {W : Set F} (hf : p084_l03 U f) (L : F →L[ℂ] E)
+    (s : MapsTo L W U) : p084_l03 W (f ∘ L) := by
+  refine ⟨fun x hx => hf.1 _ (s hx),hf.2.1.comp L.continuous.continuousOn s,fun a b => ?_⟩
+  have eq : L ∘ line a b = line (L a) (L b) := by ext; simp [line]
+  rw [Function.comp_assoc,eq]
+  apply (hf.2.2 (L a) (L b)).mono
+  rw [← eq]
+  exact fun _ hz => s hz
+
+theorem p083_l43 {F : E → ℂ} (o : IsOpen U) (d : DifferentiableOn ℂ F U) (a b : E) :
+    HarmonicOnNhd (fun z => (F (line a b z)).re) (line a b ⁻¹' U) ∧
+    HarmonicOnNhd (fun z => (F (line a b z)).im) (line a b ⁻¹' U) :=
+  Chapter00.p010_l16 (o.preimage (line_diff a b).continuous)
+    (d.comp (line_diff a b).differentiableOn (fun _ hz => hz))
+abbrev HolomorphicLineParts := @p083_l43
+
+theorem exercise_2_4_22 (o : IsOpen U) :
+    p084_l03 U f ↔ ∀ x ∈ U, ∃ W, IsOpen W ∧ x ∈ W ∧ W ⊆ U ∧ p084_l03 W f := by
+  refine ⟨fun h x hx => ⟨U,o,hx,Subset.rfl,h⟩,fun l => ⟨?_,?_,?_⟩⟩
+  · intro x hx
+    obtain ⟨_,_,t,_,k⟩ := l x hx
+    exact k.1 x t
+  · intro x hx b hb
+    obtain ⟨W,w,t,_,k⟩ := l x hx
+    rw [o.nhdsWithin_eq hx,← w.nhdsWithin_eq t]
+    exact k.2.1 x t b hb
+  · intro a b
+    apply (p082_l11 (o.preimage (line_diff a b).continuous)).mpr
+    intro z hz
+    obtain ⟨W,w,t,s,k⟩ := l (line a b z) hz
+    exact ⟨_,w.preimage (line_diff a b).continuous,t,preimage_mono s,k.2.2 a b⟩
+abbrev PlurisubharmonicLocal := @exercise_2_4_22
+
+lemma support_psh {u : E → ℝ} (o : IsOpen U) (c : ContinuousOn u U)
+    (h : ∀ p ∈ U, ∃ F : E → ℂ, DifferentiableOn ℂ F U ∧ (F p).re = u p ∧
+      ∀ z ∈ U, (F z).re ≤ u z) : p084_l03 U (fun z => u z) := by
+  have co := (continuous_coe_real_ereal.comp_continuousOn c).upperSemicontinuousOn
+  refine ⟨fun _ _ => EReal.coe_ne_top _,co,fun a b =>
+    ⟨fun _ _ => EReal.coe_ne_top _,co.comp (line_diff a b).continuous.continuousOn
+      (fun _ hz => hz),?_⟩⟩
+  intro x r hr s v cv hv e y hy
+  obtain ⟨F,d,eq,bd⟩ := h (line a b y) (s (ball_subset_closedBall hy))
+  have k := (p083_l43 o d a b).1
+  have q := disc_comparison hr (k.continuousOn.mono s) cv
+    (k.mono (ball_subset_closedBall.trans s)) hv (fun z hz =>
+      (bd _ (s (sphere_subset_closedBall hz))).trans (EReal.coe_le_coe_iff.mp (e z hz))) y hy
+  exact EReal.coe_le_coe (eq ▸ q)
+
+theorem p086_l63 (o : IsOpen U) (hf : p084_l03 U f) (a : ℝ) :
+    p084_l03 U (fun x => f x ⊔ (a : EReal)) :=
+  hf.sup (support_psh o continuousOn_const
+    (fun _ _ => ⟨fun _ => ↑a,differentiableOn_const,rfl,fun _ _ => le_rfl⟩))
+abbrev LowerTruncation := @p086_l63
+
+def logValue (z : ℂ) : EReal := if z = 0 then ⊥ else ↑(Real.log ‖z‖)
+
+lemma logValue_lt (z : ℂ) (b : ℝ) : logValue z < b ↔ ‖z‖ < Real.exp b := by
+  by_cases hz : z = 0
+  · simp [hz,logValue,Real.exp_pos]
+  rw [logValue,if_neg hz,EReal.coe_lt_coe_iff,Real.log_lt_iff_lt_exp (norm_pos_iff.mpr hz)]
+
+lemma log_usc {F : E → ℂ} (h : ContinuousOn F U) :
+    UpperSemicontinuousOn (logValue ∘ F) U := by
+  intro z hz y hy
+  obtain ⟨b,hb,be⟩ := EReal.exists_between_coe_real hy
+  exact ((h z hz).norm.eventually (gt_mem_nhds ((logValue_lt _ _).mp hb))).mono
+    fun w hw => ((logValue_lt _ _).mpr hw).trans be
+
+lemma log_modulus_psh {F : E → ℂ} (o : IsOpen U) (d : DifferentiableOn ℂ F U) :
+    p084_l03 U (logValue ∘ F) := by
+  have nt (z : E) (_ : z ∈ U) : logValue (F z) ≠ ⊤ := by unfold logValue; split <;> simp
+  refine ⟨nt,log_usc d.continuousOn,fun a b => ?_⟩
+  let W := line a b ⁻¹' U
+  let H := F ∘ line a b
+  have w : IsOpen W := o.preimage (line_diff a b).continuous
+  have dh : DifferentiableOn ℂ H W :=
+    d.comp (line_diff a b).differentiableOn (fun _ hz => hz)
+  apply local_subharmonic (fun _ hz => nt _ hz) (log_usc dh.continuousOn)
+  intro x hx hn
+  have ne : H x ≠ 0 := fun e => hn (show logValue (H x) = ⊥ by simp [logValue,e])
+  have wo : IsOpen {z ∈ W | H z ≠ 0} := by
+    simpa only [mem_compl_iff,mem_singleton_iff] using
+      dh.continuousOn.isOpen_inter_preimage w (isClosed_singleton (x := (0:ℂ))).isOpen_compl
+  refine ⟨_,wo,⟨hx,ne⟩,sep_subset _ _,?_⟩
+  have k := Chapter00.p010_l17 w dh
+  have s := subharmonic_of_harmonic k
+  refine ⟨fun z hz => nt _ hz.1,(log_usc dh.continuousOn).mono (sep_subset _ _),?_⟩
+  intro c r hr t g cg hg e z hz
+  change logValue (H z) ≤ g z
+  rw [logValue,if_neg (t (ball_subset_closedBall hz)).2]
+  apply s.2.2 c r hr t g cg hg _ z hz
+  intro y hy
+  have q : logValue (H y) ≤ g y := e y hy
+  rwa [logValue,if_neg (t (sphere_subset_closedBall hy)).2] at q
+
+theorem exercise_2_4_23_a {n : ℕ} {U : Set (Space n)} {F : Space n → ℂ} (o : IsOpen U)
+    (d : DifferentiableOn ℂ F U) :
+    definition_2_4_8 {z ∈ U | F z ≠ 0} (fun z => Real.log ‖F z‖) ∧
+      p084_l03 U (logValue ∘ F) := by
+  refine ⟨⟨?_,fun a b => ?_⟩,log_modulus_psh o d⟩
+  · intro x hx
+    have da : ContDiffAt ℝ 2 F x :=
+      ((proposition_1_1_3 o (of_joint o d)).1.contDiffAt (o.mem_nhds hx.1)).of_le (by simp)
+    exact ((da.norm hx.2).log (norm_ne_zero_iff.mpr hx.2)).contDiffWithinAt
+  · exact Chapter00.p010_l17 (o.preimage (line_diff a b).continuous)
+      (d.comp (line_diff a b).differentiableOn (fun _ hz => hz))
+abbrev LogModulusPotential := @exercise_2_4_23_a
+
+theorem exercise_2_4_23_b {F : E → ℂ} (o : IsOpen U) (d : DifferentiableOn ℂ F U)
+    {η : ℝ} (e : 0 < η) : p084_l03 U (fun z => ↑(‖F z‖ ^ η)) := by
+  have c := (continuous_coe_real_ereal.comp_continuousOn
+    (d.continuousOn.norm.rpow_const (p := η) (fun _ _ => Or.inr e.le))).upperSemicontinuousOn
+  refine ⟨fun _ _ => EReal.coe_ne_top _,c,fun a b =>
+    ⟨fun _ _ => EReal.coe_ne_top _,c.comp (line_diff a b).continuous.continuousOn
+      (fun _ hz => hz),?_⟩⟩
+  intro x r hr s g cg hg edge z hz
+  let f := F ∘ line a b
+  have m (y) (hy : y ∈ sphere x r) : ‖f y‖ ^ η ≤ g y := EReal.coe_le_coe_iff.mp (edge y hy)
+  apply EReal.coe_le_coe
+  change ‖f z‖ ^ η ≤ g z
+  by_cases nz : f z = 0
+  · rw [nz,norm_zero,Real.zero_rpow e.ne']
+    exact disc_comparison hr continuousOn_const cg (harmonicOnNhd_const 0) hg
+      (fun y hy => (Real.rpow_nonneg (norm_nonneg _) η).trans (m y hy)) z hz
+  let A := ‖f z‖ ^ η
+  have p := norm_pos_iff.mpr nz
+  have hA : 0 < A := Real.rpow_pos_of_pos p η
+  let h (y : ℂ) := Real.log ‖f z‖ + η⁻¹ * (A⁻¹ * g y - 1)
+  have ch : ContinuousOn h (closedBall x r) := by unfold h; fun_prop
+  have hh : HarmonicOnNhd h (ball x r) :=
+    (harmonicOnNhd_const _).add (((hg.const_smul (c := A⁻¹)).sub
+      (harmonicOnNhd_const 1)).const_smul (c := η⁻¹))
+  have bd (y) (hy : y ∈ sphere x r) : logValue (f y) ≤ h y := by
+    by_cases n : f y = 0
+    · simp [logValue,n]
+    rw [logValue,if_neg n,EReal.coe_le_coe_iff,h,← sub_le_iff_le_add',le_inv_mul_iff₀ e]
+    have t := Real.log_le_sub_one_of_pos
+      (div_pos (Real.rpow_pos_of_pos (norm_pos_iff.mpr n) η) hA)
+    unfold A at t
+    rw [Real.log_div (Real.rpow_pos_of_pos (norm_pos_iff.mpr n) _).ne' hA.ne',
+      Real.log_rpow (norm_pos_iff.mpr n),Real.log_rpow p,div_eq_inv_mul] at t
+    rw [mul_sub]
+    exact t.trans (sub_le_sub (mul_le_mul_of_nonneg_left (m y hy) (inv_pos.mpr hA).le) le_rfl)
+  have t : logValue (f z) ≤ h z :=
+    ((log_modulus_psh o d).2.2 a b).2.2 x r hr s h ch hh bd z hz
+  rw [logValue,if_neg nz,EReal.coe_le_coe_iff,h] at t
+  have q : 0 ≤ η⁻¹ * (A⁻¹ * g z - 1) := by linarith
+  have b := sub_nonneg.mp (nonneg_of_mul_nonneg_right q (inv_pos.mpr e))
+  simpa using (le_inv_mul_iff₀ hA).mp b
+abbrev PositiveModulusPower := @exercise_2_4_23_b
+
+theorem exercise_2_4_7 :
+    ¬ ∃ u : ℂ → ℝ, HarmonicOnNhd u (ball 0 1 \ {0}) ∧
+      ContinuousOn u (closedBall 0 1) ∧ u 0 = 1 ∧ ∀ z ∈ sphere (0:ℂ) 1, u z = 0 := by
+  rintro ⟨u,hu,cu,e,b⟩
+  have c0 := cu.continuousAt (closedBall_mem_nhds _ one_pos)
+  obtain ⟨x,hx,hp,ne⟩ := ((show ∀ᶠ z in 𝓝[≠] (0:ℂ), z ∈ ball 0 1 from
+    mem_nhdsWithin_of_mem_nhds (ball_mem_nhds 0 one_pos)).and
+    (((c0.eventually (lt_mem_nhds (show 0 < u 0 by rw [e]; norm_num))).filter_mono
+      nhdsWithin_le_nhds).and self_mem_nhdsWithin)).exists
+  let t := (1 - Real.log ‖x‖) / u x
+  let f (z : ℂ) := logValue z + (↑(t * u z) : EReal)
+  have lc : UpperSemicontinuousOn f (closure (ball 0 1)) := by
+    rw [closure_ball _ one_ne_zero]
+    exact usc_translate (log_usc continuous_id.continuousOn) (continuousOn_const.mul cu)
+  have h : f x ≤ 0 := by
+    refine local_maximum isOpen_ball isBounded_ball lc ?_ ?_ x hx
+    · intro z hz pos
+      have nz : z ≠ 0 := by rintro rfl; simp [f,logValue] at pos
+      let V := ball (0:ℂ) 1 \ {0}
+      have hlog : p078_l30 V logValue := by
+        have sh := log_modulus_psh (U := ball (0:ℂ) 1) (F := id) isOpen_ball
+          differentiableOn_id
+        have l := sh.2.2 0 1
+        simp [line,Function.comp_def] at l
+        exact l.mono sdiff_subset
+      exact ⟨V,isOpen_ball.sdiff isClosed_singleton,⟨hz,nz⟩,sdiff_subset,
+        translate hlog (hu.const_smul (c := t))⟩
+    · rw [frontier_ball _ one_ne_zero]
+      intro z hz
+      have a : ‖z‖ = 1 := by simpa using mem_sphere.mp hz
+      simp [f,logValue,b z hz,a,norm_ne_zero_iff.mp (a.trans_ne one_ne_zero)]
+  have nx : x ≠ 0 := ne
+  have q : t * u x = 1 - Real.log ‖x‖ := div_mul_cancel₀ _ hp.ne'
+  rw [f,logValue,if_neg nx,q,← EReal.coe_add,
+    show Real.log ‖x‖ + (1 - Real.log ‖x‖) = 1 by ring] at h
+  norm_num at h
+abbrev PuncturedDirichletFailure := exercise_2_4_7
+
+section Smoothing
+variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+
+def p086_l04 (C : ℝ) (x : G) := C * expNegInvGlue (1 - ‖x‖^2)
+abbrev RadialBump := @p086_l04
+
+def p086_l11 [FiniteDimensional ℂ G] (C ε : ℝ) (x : G) :=
+  (ε ^ (2 * Module.finrank ℂ G))⁻¹ * p086_l04 C (ε⁻¹ • x)
+abbrev ScaledBump := @p086_l11
+
+theorem exercise_2_4_25 (C : ℝ) : ContDiff ℝ ∞ (p086_l04 (G := G) C) :=
+  contDiff_const.mul (expNegInvGlue.contDiff.comp (contDiff_const.sub contDiff_norm_sq))
+abbrev SmoothBump := @exercise_2_4_25
+
+theorem p086_l14 [FiniteDimensional ℂ G] {C ε : ℝ} (c : 0 < C) (e : 0 < ε) :
+    ContDiff ℝ ∞ (p086_l11 (G := G) C ε) ∧
+    (∀ x : G, 0 ≤ p086_l11 C ε x) ∧
+    Function.support (p086_l11 (G := G) C ε) = ball 0 ε ∧
+    HasCompactSupport (p086_l11 (G := G) C ε) := by
+  have s : Function.support (p086_l11 (G := G) C ε) = ball 0 ε := by
+    ext x
+    have q : ‖ε⁻¹ • x‖^2 < 1 ↔ ‖x‖ < ε := by
+      rw [sq_lt_one_iff_abs_lt_one,abs_norm,norm_smul,Real.norm_eq_abs,
+        abs_of_pos (inv_pos.mpr e),inv_mul_lt_iff₀ e,mul_one]
+    simp [Function.mem_support,p086_l11,p086_l04,e.ne',c.ne',sub_nonpos,q]
+  refine ⟨contDiff_const.mul ((exercise_2_4_25 C).comp (by fun_prop)),fun x =>
+    mul_nonneg (by positivity) (mul_nonneg c.le (expNegInvGlue.nonneg _)),s,?_⟩
+  rw [HasCompactSupport,tsupport,s,closure_ball _ e.ne']
+  exact isCompact_closedBall _ _
+
+abbrev BumpSupport := @p086_l14
+end Smoothing
+
+-- The exercise requests the dimension reduction; the planar assertion is
+-- deliberately separate from this implication.
+theorem exercise_2_4_31
+    (plane : ∀ (V : Set ℂ) (g : ℂ → ℂ), IsOpen V → ContinuousOn g V →
+      DifferentiableOn ℂ g {w ∈ V | g w ≠ 0} → DifferentiableOn ℂ g V)
+    {n : ℕ} {W : Set (Space n)} {F : Space n → ℂ} (o : IsOpen W)
+    (c : ContinuousOn F W) (d : definition_1_1_2 {z ∈ W | F z ≠ 0} F) :
+    definition_1_1_2 W F := by
+  refine ⟨local_of_continuous o c,fun x hx i => ?_⟩
+  let D := (fun w => Function.update x i w) ⁻¹' W
+  have u : IsOpen D := o.preimage (update_diff x i).continuous
+  have b : ContinuousOn (slice F x i) D :=
+    c.comp (update_diff x i).continuous.continuousOn (fun _ hz => hz)
+  have p := plane D (slice F x i) u b (fun _ hz => (slice_at d hz).differentiableWithinAt)
+  exact p.differentiableAt (u.mem_nhds (by simpa [D] using hx))
+abbrev RadoReduction := @exercise_2_4_31
+
+end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

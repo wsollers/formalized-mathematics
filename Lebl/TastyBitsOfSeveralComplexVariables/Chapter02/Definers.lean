@@ -1,0 +1,218 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Levi
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+
+noncomputable section
+namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
+open Set Filter
+open scoped Topology ContDiff
+
+section Real
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  {U M : Set E} {p u : E} {r s : E → ℝ}
+
+private lemma normal_slope {k : WithTop ℕ∞} (h : p054_l20 k M p r) (v : E) :
+    Tendsto (fun t : ℝ => t⁻¹ * r (p + t • v)) (𝓝[>] 0) (𝓝 (fderiv ℝ r p v)) := by
+  obtain ⟨m,V,nh,_,_,reg⟩ := h
+  obtain ⟨ne,eq⟩ := reg p (mem_of_mem_nhds nh)
+  have d : DifferentiableAt ℝ r p := by
+    by_contra bad
+    exact ne (fderiv_zero_of_not_differentiableAt bad)
+  have dl : HasDerivAt (fun t : ℝ => p + t • v) v 0 := by
+    simpa using ((hasDerivAt_id' (0 : ℝ)).smul_const v).const_add p
+  have a : DifferentiableAt ℝ r (p + (0 : ℝ) • v) := by simpa using d
+  simpa [Function.comp_def,eq.mp m,smul_eq_mul] using
+    (a.hasFDerivAt.comp_hasDerivAt 0 dl).tendsto_slope_zero_right
+
+private lemma regular_sides {k : WithTop ℕ∞} (h : p054_l20 k M p r) :
+    ∃ v : E, ∀ᶠ t in 𝓝[>] (0 : ℝ), r (p + t • (-v)) < 0 ∧ 0 < r (p + t • v) := by
+  obtain ⟨_,V,nh,_,_,reg⟩ := h
+  have ne := (reg p (mem_of_mem_nhds nh)).1
+  have hn : (fderiv ℝ r p).toLinearMap ≠ 0 :=
+    fun e => ne (ContinuousLinearMap.ext fun x => DFunLike.congr_fun e x)
+  obtain ⟨v,hv⟩ := LinearMap.surjective hn 1
+  change fderiv ℝ r p v = 1 at hv
+  have hi := normal_slope h v
+  have lo := normal_slope h (-v)
+  rw [hv] at hi
+  rw [map_neg,hv] at lo
+  refine ⟨v,?_⟩
+  filter_upwards [self_mem_nhdsWithin,hi.eventually (lt_mem_nhds zero_lt_one),
+    lo.eventually (gt_mem_nhds neg_one_lt_zero)] with t ht a b
+  have pos := inv_pos.mpr (show 0 < t from ht)
+  exact ⟨lt_of_not_ge fun he => b.not_ge (mul_nonneg pos.le he),
+    (mul_pos_iff_of_pos_left pos).mp a⟩
+
+theorem p054_l42 {k : WithTop ℕ∞} (h : p054_l20 k M p r) :
+    (∃ v : E, ∀ᶠ t in 𝓝[>] (0 : ℝ), r (p + t • (-v)) < 0 ∧ 0 < r (p + t • v)) ∧
+    ∃ V : Set ℝ, IsOpen V ∧ definition_2_2_1 ∞ (frontier V) ∧ ¬ p054_l25 V := by
+  let V : Set ℝ := {0}ᶜ
+  have o : IsOpen V := isClosed_singleton.isOpen_compl
+  have c : closure V = univ := closure_compl_singleton _
+  have f : frontier V = {0} := by rw [frontier,c,o.interior_eq]; simp [V]
+  refine ⟨regular_sides h,V,o,?_,?_⟩
+  · rw [f]
+    rintro x (hx : x = 0)
+    subst x
+    refine ⟨id,rfl,univ,univ_mem,isOpen_univ,contDiff_id.contDiffOn,fun y _ => ⟨?_,Iff.rfl⟩⟩
+    intro bad
+    have e := DFunLike.congr_fun bad 1
+    simp [fderiv_id] at e
+  · intro sm
+    obtain ⟨g,level,side⟩ := sm.2 0 (by rw [f]; rfl)
+    obtain ⟨v,s⟩ := regular_sides level
+    have l : Tendsto (fun t : ℝ => (0 : ℝ) + t • v) (𝓝[>] 0) (𝓝 0) := by
+      simpa using (show Continuous (fun t : ℝ => t • v) by fun_prop).continuousWithinAt
+        (x := 0) (s := Ioi 0) |>.tendsto
+    obtain ⟨t,ht,hs⟩ := (s.and (l.eventually side)).exists
+    exact hs.2.mpr ht.2 (by rw [c]; exact mem_univ _)
+abbrev RegularLevelSides := @p054_l42
+
+private lemma definer_near (h : p054_l20 ∞ M p r) :
+    ∀ᶠ x in 𝓝 p, x ∈ M → p054_l20 ∞ M x r := by
+  obtain ⟨_,V,hV,o,d,k⟩ := h
+  filter_upwards [hV] with x hx using fun m => ⟨m,V,o.mem_nhds hx,o,d,k⟩
+
+private lemma normal_factor (h : oriented ∞ U p r) (k : oriented ∞ U p s)
+    (hu : fderiv ℝ r p u = 1) : 0 < fderiv ℝ s p u := by
+  have ne : fderiv ℝ s p u ≠ 0 := by
+    intro e
+    have t : u ∈ definition_2_2_3 s p := e
+    rw [← exercise_2_2_3 h.1 k.1] at t
+    exact one_ne_zero (hu.symm.trans t)
+  let l (t : ℝ) := p + t • u
+  have lim : Tendsto l (𝓝[>] 0) (𝓝 p) := by
+    simpa [l] using (show Continuous l by unfold l; fun_prop).continuousWithinAt
+      (x := 0) (s := Ioi 0) |>.tendsto
+  have pos := normal_slope h.1 u
+  rw [hu] at pos
+  apply lt_of_le_of_ne _ ne.symm
+  apply ge_of_tendsto (normal_slope k.1 u)
+  filter_upwards [self_mem_nhdsWithin,pos.eventually (lt_mem_nhds zero_lt_one),
+    lim.eventually h.2,lim.eventually k.2] with t ht hr a b
+  have pt := inv_pos.mpr (show 0 < t from ht)
+  exact (mul_pos pt (b.2.mp (a.2.mpr ((mul_pos_iff_of_pos_left pt).mp hr)))).le
+
+-- The normal covectors are proportional along the boundary. Differentiate
+-- their two-by-two minors there, without dividing functions off the boundary.
+lemma tangent_hessian_factor (h : oriented ∞ U p r) (k : oriented ∞ U p s) :
+    ∃ a : ℝ, 0 < a ∧ ∀ v ∈ definition_2_2_3 r p, ∀ w ∈ definition_2_2_3 r p,
+      p058_l58 s p v w = a * p058_l58 r p v w := by
+  have ne := (local_data h.1).2.1
+  have hn : (fderiv ℝ r p).toLinearMap ≠ 0 :=
+    fun e => ne (ContinuousLinearMap.ext fun x => DFunLike.congr_fun e x)
+  obtain ⟨u,hu⟩ := LinearMap.surjective hn 1
+  change fderiv ℝ r p u = 1 at hu
+  refine ⟨_,normal_factor h k hu,fun v hv w hw => ?_⟩
+  let A (f : E → ℝ) (y : E) (x : E) := fderiv ℝ f x y
+  have d {f : E → ℝ} (hf : oriented ∞ U p f) (y : E) :
+      HasFDerivAt (A f y) ((p058_l58 f p).flip y) p := by
+    have c : ContDiffAt ℝ 1 (fderiv ℝ f) p := (local_data hf.1).1.fderiv_right (by simp)
+    simpa [A,p058_l58] using
+      (c.differentiableAt (by simp)).hasFDerivAt.clm_apply (hasFDerivAt_const p y)
+  have det := ((d h u).mul (d k w)).sub ((d h w).mul (d k u))
+  have t := tangent_of_vanish h.1 hv det.differentiableAt (by
+    filter_upwards [definer_near h.1,definer_near k.1] with x hx hy
+    intro m
+    have a : fderiv ℝ r x u • w - fderiv ℝ r x w • u ∈ definition_2_2_3 r x :=
+      p059_l60 _ w u
+    rw [exercise_2_2_3 (hx m) (hy m)] at a
+    change fderiv ℝ s x _ = 0 at a
+    simpa [A,smul_eq_mul] using a)
+  have sw := hw
+  rw [exercise_2_2_3 h.1 k.1] at sw
+  change fderiv ℝ s p w = 0 at sw
+  change fderiv ℝ r p w = 0 at hw
+  rw [det.fderiv] at t
+  simpa [A,hu,hw,sw,smul_eq_mul,sub_eq_zero] using t
+
+lemma scale_test {a b : ℝ} (ha : 0 < a) (strong : Bool) :
+    test strong (a*b) ↔ test strong b := by
+  cases strong <;> simp [test,mul_nonneg_iff_of_pos_left ha,mul_pos_iff_of_pos_left ha]
+
+theorem exercise_2_2_4 (h : oriented ∞ U p r) (k : oriented ∞ U p s) (strong : Bool) :
+    curvature strong r p ↔ curvature strong s p := by
+  obtain ⟨a,ha,e⟩ := tangent_hessian_factor h k
+  unfold curvature
+  rw [← exercise_2_2_3 h.1 k.1]
+  exact forall_congr' fun v => forall_congr' fun hv => forall_congr' fun _ => by
+    rw [e v hv v hv,scale_test ha]
+abbrev IntrinsicCurvature := @exercise_2_2_4
+end Real
+
+section Complex
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {U : Set E} {p : E} {r s : E → ℝ}
+
+-- Positive and negative indices are maximal dimensions of definite
+-- complex subspaces. The zero index measures the radical, not an
+-- arbitrary isotropic subspace of an indefinite form.
+private def indexSpace (r : E → ℝ) (p : E) (sign : Ordering) (W : Submodule ℂ E) :=
+  (W : Set E) ⊆ p064_l110 r p ∧
+    ∀ v ∈ W, v ≠ 0 → match sign with
+    | .lt => (p066_l90 r p v v).re < 0
+    | .eq => ∀ w ∈ p064_l110 r p, p066_l90 r p v w = 0
+    | .gt => 0 < (p066_l90 r p v v).re
+
+def leviIndex [FiniteDimensional ℂ E] (r : E → ℝ) (p : E) (sign : Ordering) :=
+  sSup {n : ℕ | ∃ W : Submodule ℂ E, indexSpace r p sign W ∧ Module.finrank ℂ W = n}
+
+theorem proposition_2_3_6 [FiniteDimensional ℂ E] (h : oriented ∞ U p r)
+    (k : oriented ∞ U p s) :
+    p064_l110 r p = p064_l110 s p ∧
+    (∃ a : ℝ, 0 < a ∧ ∀ v ∈ p064_l110 r p, ∀ w ∈ p064_l110 r p,
+      p066_l90 s p v w = a * p066_l90 r p v w) ∧
+    leviIndex r p = leviIndex s p ∧ ∀ strict, leviTest strict r p ↔ leviTest strict s p := by
+  have tg : p064_l110 r p = p064_l110 s p := by
+    ext v
+    change (v ∈ definition_2_2_3 r p ∧ Complex.I • v ∈ definition_2_2_3 r p) ↔
+      (v ∈ definition_2_2_3 s p ∧ Complex.I • v ∈ definition_2_2_3 s p)
+    rw [exercise_2_2_3 h.1 k.1]
+  obtain ⟨a,ha,e⟩ := tangent_hessian_factor h k
+  have eq (v) (hv : v ∈ p064_l110 r p) (w) (hw : w ∈ p064_l110 r p) :
+      p066_l90 s p v w = a * p066_l90 r p v w := by
+    simp [p066_l90,p067_l08,p063_l03,e v hv.1 w hw.1,e _ hv.2 w hw.1,
+      e v hv.1 _ hw.2,e _ hv.2 _ hw.2]
+    ring
+  have real (v) (hv : v ∈ p064_l110 r p) :
+      (p066_l90 s p v v).re = a * (p066_l90 r p v v).re := by
+    rw [eq v hv v hv]; simp
+  refine ⟨tg,⟨a,ha,eq⟩,?_,fun strict => ?_⟩
+  · have same (sign : Ordering) (W : Submodule ℂ E) :
+        indexSpace r p sign W ↔ indexSpace s p sign W := by
+      unfold indexSpace
+      rw [← tg]
+      apply and_congr_right
+      intro sub
+      refine forall_congr' fun v => forall_congr' fun hv => forall_congr' fun _ => ?_
+      cases sign with
+      | lt =>
+        change (p066_l90 r p v v).re < 0 ↔ (p066_l90 s p v v).re < 0
+        rw [real v (sub hv),← not_le,← not_le,mul_nonneg_iff_of_pos_left ha]
+      | gt =>
+        change 0 < (p066_l90 r p v v).re ↔ 0 < (p066_l90 s p v v).re
+        rw [real v (sub hv),mul_pos_iff_of_pos_left ha]
+      | eq =>
+        refine forall_congr' fun w => forall_congr' fun hw => ?_
+        rw [eq v (sub hv) w hw,mul_eq_zero]
+        simp [ha.ne']
+    funext sign
+    simp only [leviIndex,same]
+  · constructor
+    · intro t v ne
+      have hv := tg.symm.subset v.property
+      rw [p066_l71,real _ hv,scale_test ha]
+      exact t ⟨v,hv⟩ ne
+    · intro t v ne
+      have hv := tg.subset v.property
+      have u := t ⟨v,hv⟩ ne
+      change test strict (p066_l90 s p v.val v.val).re at u
+      rw [real _ v.property,scale_test ha] at u
+      exact u
+abbrev IntrinsicLeviInertia := @proposition_2_3_6
+
+abbrev exercise_2_3_8 := @proposition_2_3_6
+abbrev DefinerIndependentLeviTests := @exercise_2_3_8
+end Complex
+
+end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

@@ -9,7 +9,8 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 |---|---|---:|---:|---:|
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
-| **Total** | **66 of 371 exercise headings** | **318** | **13** | **5** |
+| Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 239 | 13 | 122 |
+| **Total** | **188 of 371 exercise headings** | **557** | **26** | **127** |
 
 ## Chapter00
 
@@ -53,4 +54,32 @@ and versions for Hausdorff spaces and bounded domains, respectively.
 Only source and coverage text were reviewed. **Lean was not run; all
 Chapter01 proofs are unverified.**
 
-**Next:** Chapter02, §2.1, PDF/printed page 47.
+## Chapter02
+
+The 374 records cover all 122 exercise headings, including 32 lettered
+parts under 13 headings. The 154 exercise records also distinguish separate
+claims, corrections and counterexamples. Of those records 95 have proof
+drafts, one reuses the corresponding proposition and 58 are open.
+
+The drafts distinguish continuation on a common patch from extension on
+the entire original set. They include Hartogs figures and the triangle,
+tangent spaces and curvature under changes of defining equation, harmonic
+comparison, holomorphic pullback, disc deformation and the four Hartogs
+criteria. The Cartan–Thullen argument uses directional Taylor estimates
+on a Euclidean ball instead of the rotated-box construction. For complete
+Reinhardt domains the drafts relate logarithmic convexity, a single power
+series, domains of holomorphy and Hartogs pseudoconvexity.
+
+**Open:** The general compact-hole extension argument, hypersurface normal
+forms, Levi invariance under nonlinear coordinate changes, the disc
+Dirichlet and submean criteria, smoothing, Radó's planar theorem and the
+rotated-box proof steps remain incomplete. The smooth-boundary Levi–Hartogs
+equivalence and the implication from a Hartogs exhaustion to holomorphic
+convexity remain open. The ledger also retains problematic assertions, including missing
+nontriviality and dimension hypotheses in Exercises 2.1.5, 2.3.24, 2.5.3
+and 2.5.11, separately from their counterexamples.
+
+Only text and source renders were reviewed. **Lean was not run; all
+Chapter02 proofs are unverified.**
+
+**Next:** Chapter03, CR functions, PDF/printed page 104.

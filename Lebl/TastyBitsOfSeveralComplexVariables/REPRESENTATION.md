@@ -123,3 +123,70 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter01`.
   iterates `4^k • F^[k] x` have a uniform quadratic remainder. Their
   limit provides local coordinates, extended to the union of all inverse
   images of a smaller polydisc. A second fixed point stays outside.
+
+## Chapter02
+
+Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
+
+### Extension and boundary geometry (§§2.1–2.3)
+
+- `patch U W V` uses one nonempty open `V ⊆ U ∩ W` common to all the
+  functions on `U`; each has its own holomorphic representative on the
+  domain `W`. `DomainOfHolomorphy` forces every such `W` to lie in `U`.
+  `ExtendsTo U W f` instead requires inclusion `U ⊆ W` and agreement on
+  **all** of `U`. No connectedness of an arbitrary overlap is presumed.
+- `HartogsFigure` splits the coordinates by a set of indices. The outer
+  arm imposes a lower bound on every selected modulus, the inner arm
+  an upper bound on every remaining one. Both arms lie in the unit
+  polydisc. Contour averages require the rim to be in the open set;
+  they do not by themselves imply agreement with the integrand.
+- `GeometricConvexity` uses ordinary real segments. Boundary curvature
+  is a separate test on the kernel of the real differential. `DefiningFunction`
+  is a regular local equation, not just a function vanishing on the set.
+  `BoundaryClass` also requires an open interior and the local signs
+  negative inside, positive off the closure. `SmoothBoundary` uses `∞`.
+  The strict real and Levi domain tests additionally require boundedness.
+- In `ComplexifiedFibre` a pair of real tangent vectors represents real
+  and formal imaginary parts. With `J v = I • v`, the two types are
+  `(v, -J v)` and `(v, J v)`; `anti = false` denotes the first. A complex
+  tangent requires both `v` and `J v` in the real kernel. The Hermitian
+  extension conjugates its first argument. The complex Hessian divides
+  the first-type pairing by four, so its diagonal is the sum of the real
+  Hessian on `v` and `J v`, divided by four. The Levi form restricts
+  that diagonal to complex tangents.
+- `false` tests nonnegativity, `true` strict positivity on nonzero
+  directions. A weak point passes only the former. `leviIndex` uses the
+  maximal complex dimensions of negative and positive definite subspaces
+  and of the radical (not the largest isotropic subspace). Differentiating
+  minors of the two normal covectors along the boundary gives a common
+  positive scale on tangent pairs without requiring smooth division.
+
+### Comparison, pseudoconvexity and hulls (§§2.4–2.6)
+
+- Harmonicity is real, with the orthonormal Hessian trace. `Subharmonic`
+  allows `⊥` but rules out `⊤` on the given set. It requires upper
+  semicontinuity and comparison on every closed ball contained there
+  against continuous data harmonic in its interior. `Plurisubharmonic`
+  uses the full preimage of the set on each parametrized complex line.
+  The log modulus at zero is `⊥`, not the totalized real logarithm.
+- `CompactlyInside K U` requires the ambient closure of `K` to be
+  compact and contained in `U`. `FunctionalHull` uses extended-real
+  suprema for an explicit test family. `HolomorphicHull` uses **all**
+  real upper bounds on each holomorphic modulus, so it does not rely on
+  a finite real supremum for the empty set or an unbounded image.
+- `HartogsPseudoconvex` asks for a continuous real-valued plurisubharmonic
+  exhaustion with relatively compact strict sublevels. This does not
+  require smooth boundary or encode the Levi condition. The disc criterion
+  compares the union of images of the rims with that of the closed discs.
+  Chapter01's nonconstant discs are used; auxiliary deformations handle
+  constant slices separately.
+- On a proper domain the boundary-distance test uses Euclidean coordinates
+  via `euclid`, not product-norm balls. A directional radius is in `ℝ≥0∞`
+  and controls an open parameter disc, not its rim. Its negative logarithm
+  is `⊥` at infinite radius. Whole space is handled separately from the
+  finite boundary-distance statements.
+- Log coordinates of a complete Reinhardt domain use only points with
+  no zero coordinate. Completeness still controls the axes. The weighted
+  product uses nonnegative real exponents, including `0 ^ (0 : ℝ) = 1`;
+  monomial approximations round exponents upward. Absolute convergence
+  is distinguished from the interior of the convergence set.

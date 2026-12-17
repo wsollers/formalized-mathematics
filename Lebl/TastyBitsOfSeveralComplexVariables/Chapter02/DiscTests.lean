@@ -1,0 +1,181 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.Local
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.Analysis.Convex.Deriv
+
+noncomputable section
+namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
+open Set Filter Metric Complex InnerProductSpace
+open scoped Topology
+
+theorem p079_l34 {r : ℝ} (hr : 0 ≤ r) (t : ℝ) :
+    p079_l30 r t = poissonKernel 0 (r : ℂ) (circleMap 0 1 t) / (2 * Real.pi) ∧
+    p079_l30 r t =
+      ((1 + (r : ℂ) * exp (t * I)) / (1 - (r : ℂ) * exp (t * I))).re / (2 * Real.pi) := by
+  have d : ‖circleMap 0 1 t - (r : ℂ)‖ ^ 2 = 1 + r^2 - 2*r*Real.cos t := by
+    rw [← normSq_eq_norm_sq,Complex.normSq_sub]
+    simp [normSq_eq_norm_sq,norm_circleMap_zero,show circleMap 0 1 t = exp (t * I) by
+      simp [circleMap],abs_of_nonneg hr]
+    <;> ring
+  have k : p079_l30 r t = poissonKernel 0 (r : ℂ) (circleMap 0 1 t) / (2 * Real.pi) := by
+    simp [p079_l30,poissonKernel,d,norm_circleMap_zero,abs_of_nonneg hr]
+  refine ⟨k,?_⟩
+  have den : ‖(1 : ℂ) - r * exp (t * I)‖ ^ 2 = 1 + r^2 - 2*r*Real.cos t := by
+    rw [← normSq_eq_norm_sq,Complex.normSq_sub]
+    simp [normSq_eq_norm_sq,norm_mul,abs_of_nonneg hr]
+    <;> ring
+  have e := congrFun (poissonKernel_eq_re_herglotzRieszKernel (c := 0)
+    (w := r * exp (t * I))) 1
+  simp only [poissonKernel,sub_zero,Function.comp_apply,herglotzRieszKernel] at e
+  rw [← e,den]
+  simp [p079_l30,norm_mul,abs_of_nonneg hr]
+abbrev AngularKernelIdentity := @p079_l34
+
+theorem exercise_2_4_4_b {r : ℝ} (hr : r ∈ Ico (0 : ℝ) 1) :
+    (∫ t in -Real.pi..Real.pi, p079_l30 r t) = 1 := by
+  have p : (r : ℂ) ∈ ball (0:ℂ) 1 := by simpa [abs_of_nonneg hr.1] using hr.2
+  have q := (harmonicOnNhd_const (1:ℝ) (s := closedBall (0:ℂ) 1)).circleAverage_poissonKernel_smul p
+  rw [Real.circleAverage_eq_integral_add (-Real.pi),
+    intervalIntegral.integral_comp_add_right
+      (fun t => (poissonKernel 0 (r:ℂ) • (fun _ => (1:ℝ))) (circleMap 0 1 t)),zero_add,
+    show 2 * Real.pi + -Real.pi = Real.pi by ring,smul_eq_mul,← div_eq_inv_mul,
+    ← intervalIntegral.integral_div] at q
+  convert q using 1
+  apply intervalIntegral.integral_congr
+  intro t _
+  simpa using (p079_l34 hr.1 t).1
+abbrev PoissonUnitMass := @exercise_2_4_4_b
+
+theorem exercise_2_4_4_c {δ : ℝ} (hδ : 0 < δ) :
+    ∀ ε > 0, ∀ᶠ r in 𝓝[<] (1:ℝ), ∀ t, δ ≤ |t| → |t| ≤ Real.pi → |p079_l30 r t| < ε := by
+  intro ε hε
+  have compact : IsCompact {t : ℝ | δ ≤ |t| ∧ |t| ≤ Real.pi} :=
+    (isCompact_Icc (-Real.pi) Real.pi).of_isClosed_subset
+      ((isClosed_le continuous_const continuous_abs).inter
+        (isClosed_le continuous_abs continuous_const)) (fun _ h => abs_le.mp h.2)
+  have k : ∀ᶠ r in 𝓝 (1:ℝ), ∀ t ∈ {t : ℝ | δ ≤ |t| ∧ |t| ≤ Real.pi}, |p079_l30 r t| < ε := by
+    apply compact.eventually_forall_of_forall_eventually
+    rintro t ⟨a,b⟩
+    have lt := Real.strictAntiOn_cos ⟨le_rfl,Real.pi_pos.le⟩ ⟨abs_nonneg _,b⟩ (hδ.trans_le a)
+    rw [Real.cos_abs,Real.cos_zero] at lt
+    have nz : 1 + (1:ℝ)^2 - 2*1*Real.cos t ≠ 0 := by linarith
+    have c : ContinuousAt (fun x : ℝ × ℝ => |p079_l30 x.1 x.2|) (1,t) := by
+      unfold p079_l30; fun_prop (disch := first | exact nz | positivity)
+    exact c.eventually (gt_mem_nhds (by simpa [p079_l30] using hε))
+  exact (k.filter_mono nhdsWithin_le_nhds).mono fun _ h t a b => h t ⟨a,b⟩
+abbrev PoissonAwayFromPole := @exercise_2_4_4_c
+
+theorem exercise_2_4_5_a_kernel {z : ℂ} (hz : z ∈ sphere (0:ℂ) 1) :
+    HarmonicOnNhd (fun w => poissonKernel 0 w z) (ball 0 1) := by
+  have d : DifferentiableOn ℂ (fun w => herglotzRieszKernel 0 w z) (ball 0 1) := by
+    simp only [herglotzRieszKernel,sub_zero]
+    refine DifferentiableOn.div (by fun_prop) (by fun_prop) (fun w hw => sub_ne_zero.mpr ?_)
+    rintro rfl
+    exact (mem_ball.mp hw).ne (mem_sphere.mp hz)
+  simp only [poissonKernel_eq_re_herglotzRieszKernel,Function.comp_apply]
+  exact (Chapter00.p010_l16 isOpen_ball d).1
+abbrev KernelHarmonicInPole := @exercise_2_4_5_a_kernel
+
+theorem exercise_2_4_13 {a : ℂ} {r ε : ℝ} {u : ℂ → ℝ}
+    (hr : 0 < r) (he : 0 < ε) (hu : HarmonicOnNhd u (ball a r))
+    (c : ContinuousOn u (closedBall a r)) :
+    ∃ V, IsOpen V ∧ closedBall a r ⊆ V ∧ ∃ v : ℂ → ℝ, HarmonicOnNhd v V ∧
+      ∀ z ∈ closedBall a r, u z ≤ v z ∧ v z ≤ u z + ε := by
+  obtain ⟨δ,hδ,b⟩ := Metric.uniformContinuousOn_iff.mp
+    ((isCompact_closedBall _ _).uniformContinuousOn_of_continuous c) (ε/2) (by linarith)
+  obtain ⟨t,ht,h⟩ := exists_between (show max 0 (1 - δ/r) < (1:ℝ) from
+    max_lt one_pos (sub_lt_self 1 (div_pos hδ hr)))
+  have p : 0 < t := (le_max_left _ _).trans_lt ht
+  let L (z : ℂ) := a + (t : ℂ) * (z - a)
+  have d : Differentiable ℂ L := by unfold L; fun_prop
+  let V := L ⁻¹' ball a r
+  have o : IsOpen V := isOpen_ball.preimage d.continuous
+  have s : closedBall a r ⊆ V := by
+    intro z hz
+    change dist (L z) a < r
+    rw [L,dist_eq_norm,add_sub_cancel_left,norm_mul,Complex.norm_real,
+      Real.norm_eq_abs,abs_of_pos p,← dist_eq_norm]
+    exact (mul_le_mul_of_nonneg_left (mem_closedBall.mp hz) p.le).trans_lt
+      (mul_lt_of_lt_one_left hr h)
+  obtain ⟨F,hF,e⟩ := hu.exists_analyticOnNhd_ball_re_eq
+  have k : HarmonicOnNhd (u ∘ L) V := by
+    intro z hz
+    have eq : (fun y => (F (L y)).re) =ᶠ[𝓝 z] u ∘ L :=
+      (o.mem_nhds hz : ∀ᶠ y in 𝓝 z, y ∈ V).mono fun _ hy => e hy
+    exact (harmonicAt_congr_nhds eq).mp ((hF _ hz).comp (d.analyticAt z)).harmonicAt_re
+  refine ⟨V,o,s,_,k.add (harmonicOnNhd_const (ε/2)),fun z hz => ?_⟩
+  have close : dist (L z) z < δ := by
+    have q : (1 - t) * r < δ := (lt_div_iff₀ hr).mp
+      (by linarith [(le_max_right _ _).trans_lt ht])
+    rw [dist_eq_norm,show L z - z = ((t-1 : ℝ) : ℂ) * (z-a) by
+      unfold L; push_cast; ring,norm_mul,Complex.norm_real,Real.norm_eq_abs,
+      abs_of_neg (sub_neg.mpr h),neg_sub,← dist_eq_norm]
+    exact (mul_le_mul_of_nonneg_left (mem_closedBall.mp hz) (sub_nonneg.mpr h.le)).trans_lt q
+  have le := b (ball_subset_closedBall (s hz)) hz close
+  rw [Real.dist_eq,abs_lt] at le
+  change u z ≤ u (L z) + ε/2 ∧ u (L z) + ε/2 ≤ u z + ε
+  constructor <;> linarith
+abbrev HarmonicDiscMajorants := @exercise_2_4_13
+
+theorem p082_l21 {U : Set ℂ} {f : ℂ → EReal}
+    (nt : ∀ z ∈ U, f z ≠ ⊤) (usc : UpperSemicontinuousOn f U)
+    (test : ∀ a r, 0 < r → closedBall a r ⊆ U →
+      ∀ V, IsOpen V → closedBall a r ⊆ V → ∀ g : ℂ → ℝ, HarmonicOnNhd g V →
+        (∀ z ∈ sphere a r, f z ≤ g z) → ∀ z ∈ ball a r, f z ≤ g z) :
+    p078_l30 U f := by
+  refine ⟨nt,usc,fun a r hr s g c h b z hz => ?_⟩
+  by_contra! bad
+  obtain ⟨y,hy,lt⟩ := EReal.exists_between_coe_real bad
+  have p := sub_pos.mpr (EReal.coe_lt_coe_iff.mp hy)
+  obtain ⟨V,o,t,v,d,e⟩ := exercise_2_4_13 hr p h c
+  have m := test a r hr s V o t v d
+    (fun x hx => (b x hx).trans (EReal.coe_le_coe (e x (sphere_subset_closedBall hx)).1)) z hz
+  exact lt.not_ge (m.trans (EReal.coe_le_coe (by
+    linarith [(e z (ball_subset_closedBall hz)).2])))
+abbrev ClosedDiscTests := @p082_l21
+
+private lemma supporting_slope {φ : ℝ → ℝ} (m : Monotone φ) (c : ConvexOn ℝ univ φ)
+    (x : ℝ) : ∃ k ≥ 0, ∀ y, φ x + k * (y - x) ≤ φ y := by
+  have hx : x ∈ interior (univ : Set ℝ) := by simp
+  refine ⟨derivWithin φ (Ioi x) x,(m.monotoneOn _).derivWithin_nonneg,fun y => ?_⟩
+  rcases lt_trichotomy x y with h|h|h
+  · have b := c.rightDeriv_le_slope_of_mem_interior hx (mem_univ _) h
+    rw [slope_def_field,le_div_iff₀ (sub_pos.mpr h)] at b
+    linarith
+  · simp [h]
+  · have b := (c.slope_le_leftDeriv_of_mem_interior (mem_univ _) hx h).trans
+      (c.leftDeriv_le_rightDeriv_of_mem_interior hx)
+    rw [slope_def_field,div_le_iff₀ (sub_pos.mpr h)] at b
+    linarith
+
+theorem exercise_2_4_15 {U : Set ℂ} {u : ℂ → ℝ} {φ : ℝ → ℝ}
+    (m : Monotone φ) (c : ConvexOn ℝ univ φ) (h : p078_l30 U (fun z => u z)) :
+    p078_l30 U (fun z => φ (u z)) := by
+  refine ⟨fun _ _ => EReal.coe_ne_top _,?_,?_⟩
+  · intro z hz b hb
+    have cp : ContinuousAt φ (u z) := (c.continuousOn isOpen_univ).continuousAt (univ_mem)
+    obtain ⟨x,hx,xb⟩ := ((show ∀ᶠ y in 𝓝[>] (u z), u z < y from self_mem_nhdsWithin).and
+      (((continuous_coe_real_ereal.continuousAt.comp cp).eventually
+        (gt_mem_nhds hb)).filter_mono nhdsWithin_le_nhds)).exists
+    exact (h.2.1 z hz x (EReal.coe_lt_coe hx)).mono fun w hw =>
+      (EReal.coe_le_coe (m (EReal.coe_lt_coe_iff.mp hw).le)).trans_lt xb
+  intro a r hr s g cg hg edge z hz
+  apply EReal.coe_le_coe
+  obtain ⟨k,p,supp⟩ := supporting_slope m c (u z)
+  let B := φ (u z) - k * u z
+  have b (y) (hy : y ∈ sphere a r) : B + k * u y ≤ g y := by
+    unfold B
+    linarith [supp (u y),EReal.coe_le_coe_iff.mp (edge y hy)]
+  rcases p.eq_or_lt with e|e
+  · exact disc_comparison hr continuousOn_const cg (harmonicOnNhd_const _) hg
+      (fun y hy => by simpa [B,← e] using b y hy) z hz
+  let v (y : ℂ) := k⁻¹ * (g y - B)
+  have hv : HarmonicOnNhd v (ball a r) := (hg.sub (harmonicOnNhd_const B)).const_smul
+  have bd (y) (hy : y ∈ sphere a r) : (u y : EReal) ≤ v y := by
+    exact EReal.coe_le_coe ((le_inv_mul_iff₀ e).mpr (by linarith [b y hy]))
+  have q := (le_inv_mul_iff₀ e).mp (EReal.coe_le_coe_iff.mp
+    (h.2.2 a r hr s v (continuousOn_const.mul (cg.sub continuousOn_const)) hv bd z hz))
+  unfold B at q
+  linarith
+abbrev ConvexReparametrization := @exercise_2_4_15
+
+end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02

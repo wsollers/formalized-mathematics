@@ -1,0 +1,317 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter02.CartanThullen
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Topology.Connected.Clopen
+
+noncomputable section
+namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
+open Chapter01 Complex Metric Set Filter InnerProductSpace
+open scoped Topology ComplexConjugate
+variable {n : ℕ} {U K : Set (Space n)}
+
+-- Choose the two-coordinate projection before maximizing. No change of
+-- norm on the ambient product, and no regularity of the hole, is needed.
+private lemma exterior_plane (hn : 2 ≤ n) (k : IsCompact K) (e : K.Nonempty) :
+    ∃ p ∈ K, ∃ w v : Space n, ∀ t : ℝ, 0 ≤ t → ∀ z : ℂ,
+      0 < t ∨ z ≠ 0 → line (p + t • w) v z ∉ K := by
+  let i : Fin n := ⟨0,by omega⟩
+  let j : Fin n := ⟨1,by omega⟩
+  have ne : i ≠ j := by simp [i,j]
+  let Q (x : Space n) := ‖x i‖^2 + ‖x j‖^2
+  obtain ⟨p,hp,m⟩ := k.exists_isMaxOn e (show ContinuousOn Q K by unfold Q; fun_prop)
+  refine ⟨p,hp,?_⟩
+  by_cases h : Q p = 0
+  · have a : p i = 0 := norm_eq_zero.mp (by unfold Q at h; nlinarith [sq_nonneg ‖p j‖])
+    have b : p j = 0 := norm_eq_zero.mp (by unfold Q at h; nlinarith [sq_nonneg ‖p i‖])
+    refine ⟨Pi.single i 1,Pi.single j 1,fun t ht z pos hz => ?_⟩
+    have r := (m hz).trans_eq h
+    simp [Q,line,a,b,Pi.single_apply,ne,ne.symm,Complex.real_smul] at r
+    rcases pos with l|l
+    · nlinarith [sq_nonneg ‖z‖]
+    · nlinarith [sq_pos_of_pos (norm_pos_iff.mpr l),sq_nonneg t]
+  · let v := Pi.single i (-conj (p j)) + Pi.single j (conj (p i))
+    have pp : 0 < Q p := lt_of_le_of_ne (by unfold Q; positivity) (Ne.symm h)
+    refine ⟨p,v,fun t ht z pos hz => ?_⟩
+    have eq : Q (line (p + t • p) v z) = ((1+t)^2 + ‖z‖^2) * Q p := by
+      simp only [Q,line,v,Pi.add_apply,Pi.smul_apply,Pi.single_apply,ne,ne.symm,
+        if_false,if_true,add_zero,zero_add,smul_eq_mul,Complex.real_smul,
+        ← normSq_eq_norm_sq,normSq_apply,add_re,add_im,mul_re,mul_im,
+        neg_re,neg_im,conj_re,conj_im,ofReal_re,ofReal_im]
+      ring
+    have a : 1 < (1+t)^2 + ‖z‖^2 := by
+      rcases pos with l|l
+      · nlinarith [sq_nonneg ‖z‖]
+      · nlinarith [sq_pos_of_pos (norm_pos_iff.mpr l)]
+    exact (lt_mul_of_one_lt_left pp a).not_ge (eq.symm.trans_le (m hz))
+
+private lemma affine_hull {p v : Space n} {r : ℝ} (hr : 0 < r)
+    (s : MapsTo (line p v) (closedBall 0 r) U) (edge : MapsTo (line p v) (sphere 0 r) K) :
+    p ∈ definition_2_5_1 U {f | p084_l03 U f} K := by
+  have p0 : line p v 0 = p := by simp [line]
+  refine ⟨p0 ▸ s (mem_closedBall_self hr.le),fun f hf => ?_⟩
+  by_contra! h
+  obtain ⟨a,b,c⟩ := EReal.exists_between_coe_real h
+  have t := ((show p084_l03 U f from hf).2.2 p v).2.2 0 r hr s (fun _ => a)
+    continuousOn_const (harmonicOnNhd_const a)
+    (fun z hz => (le_sSup (mem_image_of_mem f (edge hz))).trans b.le) 0 (mem_ball_self hr)
+  exact c.not_ge (by simpa only [Function.comp_apply,p0] using t)
+
+theorem exercise_2_5_3_higher (hn : 2 ≤ n) (o : IsOpen U)
+    (k : IsCompact K) (e : K.Nonempty) (s : K ⊆ U) :
+    ¬ p090_l22 (U \ K) {f | p084_l03 (U \ K) f} := by
+  intro h
+  obtain ⟨p,hp,w,v,avoid⟩ := exterior_plane hn k e
+  let F (q : ℝ × ℂ) := line (p + q.1 • w) v q.2
+  have c : Continuous F := by unfold F line; fun_prop
+  have h0 : F 0 ∈ U := by simpa [F,line] using s hp
+  obtain ⟨r,hr,b⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
+    ((o.preimage c).mem_nhds (show (0 : ℝ × ℂ) ∈ F ⁻¹' U from h0))
+  have sub (t) (ht : t ∈ Icc (0:ℝ) r) (z) (hz : z ∈ closedBall (0:ℂ) r) :
+      F (t,z) ∈ U := by
+    apply b
+    rw [mem_closedBall,dist_zero_right,Prod.norm_def,Real.norm_eq_abs,abs_of_nonneg ht.1]
+    exact max_le ht.2 (by simpa using hz)
+  let A := F '' (Icc (0:ℝ) r ×ˢ sphere (0:ℂ) r)
+  have ka : IsCompact A := (isCompact_Icc.prod (isCompact_sphere _ _)).image c
+  have a : p090_l48 A (U \ K) := by
+    rw [p090_l48,ka.isClosed.closure_eq]
+    refine ⟨ka,?_⟩
+    rintro _ ⟨⟨t,z⟩,⟨ht,hz⟩,rfl⟩
+    refine ⟨sub t ht z (sphere_subset_closedBall hz),avoid t ht.1 z (Or.inr ?_)⟩
+    rintro rfl
+    exact hr.ne (by simpa using mem_sphere.mp hz)
+  have lim : Tendsto (fun t : ℝ => p + t • w) (𝓝[>] 0) (𝓝 p) := by
+    simpa using (show Continuous (fun t : ℝ => p + t • w) by fun_prop).continuousWithinAt
+      (s := Ioi 0) (x := 0)
+  suffices m : p ∈ closure (definition_2_5_1 (U \ K) {f | p084_l03 (U \ K) f} A) from
+    ((h.2 _ a).2 m).2 hp
+  apply mem_closure_of_tendsto lim
+  filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds hr)] with t ht lt
+  have ti : t ∈ Icc (0:ℝ) r := ⟨(show 0 < t from ht).le,lt.le⟩
+  exact affine_hull (v := v) hr (fun z hz => ⟨sub t ti z hz,avoid t ti.1 z (Or.inl ht)⟩)
+    (fun z hz => ⟨(t,z),⟨ti,hz⟩,rfl⟩)
+abbrev CompactHoleObstructsPshHulls := @exercise_2_5_3_higher
+
+-- Shrink the parameter disc about its point of contact first. The same
+-- inward vector then decreases the definer throughout the resulting tube.
+private lemma inward_discs (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier U)
+    (nv : v ≠ 0) (hit : p ∈ line a v '' Chapter00.UnitDisc)
+    (sub : (line a v '' Chapter00.UnitDisc) \ {p} ⊆ U) :
+    ∃ w : Space n, ∃ r > 0, ∀ t ∈ Icc (0:ℝ) r, ∀ u ∈ closedBall (0:ℂ) r,
+      0 < t ∨ u ≠ 0 → line (p + t • w) v u ∈ U := by
+  obtain ⟨z,hz,eq⟩ := hit
+  obtain ⟨g,level,side⟩ := sm.2 p hp
+  obtain ⟨dg,ne,gp,_⟩ := local_data level
+  have hn : (fderiv ℝ g p).toLinearMap ≠ 0 :=
+    fun e => ne (ContinuousLinearMap.ext fun x => DFunLike.congr_fun e x)
+  obtain ⟨w,hw⟩ := LinearMap.surjective hn (-1)
+  change fderiv ℝ g p w = -1 at hw
+  have c : ContinuousAt (fun y => fderiv ℝ g y w) p :=
+    (dg.continuousAt_fderiv (by simp)).clm_apply continuousAt_const
+  have dec : ∀ᶠ y in 𝓝 p, fderiv ℝ g y w < 0 :=
+    c.eventually (gt_mem_nhds (by simpa [hw] : fderiv ℝ g p w < 0))
+  let F (q : ℝ × ℂ) := line (p + q.1 • w) v q.2
+  have cf : Continuous F := by unfold F line; fun_prop
+  have f0 : F 0 = p := by simp [F,line]
+  have tube : ∀ᶠ q in 𝓝 (0 : ℝ × ℂ), z + q.2 ∈ Chapter00.UnitDisc ∧
+      (F q ∈ U ↔ g (F q) < 0) ∧ DifferentiableAt ℝ g (F q) ∧ fderiv ℝ g (F q) w < 0 := by
+    have lim : Tendsto F (𝓝 0) (𝓝 p) := by simpa only [f0] using cf.tendsto 0
+    have zd : Continuous (fun q : ℝ × ℂ => z + q.2) := by fun_prop
+    obtain ⟨_,V,hV,o,d,_⟩ := level
+    filter_upwards [lim.eventually side,lim.eventually dec,lim.eventually hV,
+      zd.continuousAt.preimage_mem_nhds (isOpen_ball.mem_nhds
+        (show z + (0 : ℝ × ℂ).2 ∈ Chapter00.UnitDisc by simpa using hz))]
+      with q s l m t
+    exact ⟨t,s.1,(d.contDiffAt (o.mem_nhds m)).differentiableAt (by simp),l⟩
+  obtain ⟨r,hr,b⟩ := Metric.nhds_basis_closedBall.mem_iff.mp tube
+  have info (t) (ht : t ∈ Icc (0:ℝ) r) (u) (hu : u ∈ closedBall (0:ℂ) r) :=
+    b (show (t,u) ∈ closedBall (0 : ℝ × ℂ) r from by
+      rw [mem_closedBall,dist_zero_right,Prod.norm_def,Real.norm_eq_abs,abs_of_nonneg ht.1]
+      exact max_le ht.2 (by simpa using hu))
+  have inside (t) (ht : t ∈ Icc (0:ℝ) r) (u) (hu : u ∈ closedBall (0:ℂ) r)
+      (pos : 0 < t ∨ u ≠ 0) : F (t,u) ∈ U := by
+    have init := info 0 (left_mem_Icc.mpr hr.le) u hu
+    have off (nz : u ≠ 0) : F (0,u) ∈ U := by
+      apply sub
+      refine ⟨⟨z+u,init.1,?_⟩,?_⟩
+      · simp only [F,line,zero_smul,add_zero,add_smul,← add_assoc]
+        rw [show a + z • v = p from eq]
+      · simpa [F,line,nz,nv] using (smul_ne_zero nz nv)
+    rcases ht.1.eq_or_lt with e|h
+    · subst t; exact off (pos.resolve_left (lt_irrefl _))
+    have base : g (F (0,u)) ≤ 0 := by
+      by_cases nz : u = 0
+      · subst u; simp [F,line,gp]
+      exact (init.2.1.mp (off nz)).le
+    let f (x : ℝ) := g (F (x,u))
+    have deriv (x) (hx : x ∈ Icc (0:ℝ) r) : HasDerivAt f (fderiv ℝ g (F (x,u)) w) x := by
+      have path : HasDerivAt (fun y => F (y,u)) w x := by
+        simpa [F,line] using ((((hasDerivAt_id' x).smul_const w).const_add p).add_const (u • v))
+      exact (info x hx u hu).2.2.1.hasFDerivAt.comp_hasDerivAt x path
+    have decr : StrictAntiOn f (Icc 0 r) := by
+      apply strictAntiOn_of_deriv_neg (convex_Icc _ _) fun x hx =>
+        (deriv x hx).continuousAt.continuousWithinAt
+      intro x hx
+      rw [(deriv x (interior_subset hx)).deriv]
+      exact (info x (interior_subset hx) u hu).2.2.2
+    exact (info t ht u hu).2.1.mpr
+      ((decr (left_mem_Icc.mpr hr.le) ht h).trans_le base)
+  exact ⟨w,r,hr,inside⟩
+
+-- This is the continuity-principle finish in contact coordinates. It
+-- does not assert that a negative Levi direction is already such a line.
+theorem p077_l22 (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier U)
+    (nv : v ≠ 0) (hit : p ∈ line a v '' Chapter00.UnitDisc)
+    (sub : (line a v '' Chapter00.UnitDisc) \ {p} ⊆ U) :
+    (∃ s > 0, ∃ V, patch U (ball p s) V) ∧ ¬ definition_2_1_1 U := by
+  obtain ⟨w,r,hr,inside⟩ := inward_discs sm hp nv hit sub
+  let D := Chapter00.UnitDisc
+  let Φ (t : ℝ) (z : ℂ) := line (p + t • w) v ((r:ℂ)*z)
+  have disc (t) : p034_l04 (Φ t) := by
+    have d : Differentiable ℂ (Φ t) := by unfold Φ line; fun_prop
+    refine ⟨⟨d.differentiableOn,1/2,by norm_num [Chapter00.p009_l21.1],
+      0,mem_ball_self one_pos,?_⟩,d.continuous.continuousOn⟩
+    have nz : (r:ℂ) * (1/2) ≠ 0 := mul_ne_zero (by exact_mod_cast hr.ne') (by norm_num)
+    simpa only [Φ,line,mul_zero,zero_smul,ne_eq,add_right_inj] using smul_ne_zero nz nv
+  have fit (z) (hz : z ∈ closure D) : (r:ℂ)*z ∈ closedBall (0:ℂ) r := by
+    rw [mem_closedBall,dist_zero_right,norm_mul,Complex.norm_real,Real.norm_of_nonneg hr.le]
+    exact mul_le_of_le_one_right hr.le (by
+      simpa using (show z ∈ closedBall (0:ℂ) 1 from closure_ball_subset_closedBall hz))
+  let t (i : ℕ) := r * (1 / (i + 1 : ℝ))
+  have all (i) : MapsTo (Φ (t i)) (closure D) U := by
+    have b : 0 < t i := by unfold t; positivity
+    have u : t i ≤ r := mul_le_of_le_one_right hr.le
+      (div_le_self zero_le_one (by simp))
+    exact fun z hz => inside _ ⟨b.le,u⟩ _ (fit z hz) (.inl b)
+  have rim : MapsTo (Φ 0) (frontier D) U := by
+    intro z hz
+    apply inside 0 (left_mem_Icc.mpr hr.le) _ (fit _ (frontier_subset_closure hz))
+    have e : ‖z‖ = 1 := Chapter00.p009_l21.2 ▸ hz
+    exact .inr (mul_ne_zero (by exact_mod_cast hr.ne') (norm_pos_iff.mp (by rw [e]; norm_num)))
+  have lim : Tendsto (fun i => t i • w) atTop (𝓝 0) := by
+    simpa only [t,mul_zero,zero_smul] using
+      (tendsto_const_nhds (x := r) |>.mul
+        (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))).smul (tendsto_const_nhds (x := w))
+  have uni : TendstoUniformlyOn (fun i => Φ (t i)) (Φ 0) atTop (closure D) := by
+    rw [Metric.tendstoUniformlyOn_iff]
+    intro ε he
+    filter_upwards [lim.eventually (ball_mem_nhds _ he)] with i hi
+    intro z _
+    have e : Φ (t i) z - Φ 0 z = t i • w := by simp only [Φ,line,zero_smul]; abel
+    rw [dist_comm,dist_eq_norm,e]
+    exact mem_ball_zero_iff.mp hi
+  obtain ⟨s,hs,m⟩ := theorem_2_1_7 sm.1 (disc 0) (fun i => disc (t i)) all rim uni
+  obtain ⟨V,k⟩ := m p ⟨0,subset_closure (mem_ball_self one_pos),by simp [Φ,line]⟩
+  refine ⟨⟨s,hs,V,k⟩,fun h => hp.2 ?_⟩
+  rw [sm.1.interior_eq]
+  exact h.2 _ _ k (mem_ball_self hs)
+abbrev TranslatedDiscContinuation := @p077_l22
+
+theorem exercise_2_5_4 (sm : p054_l25 U) {p a v : Space n} (hp : p ∈ frontier U)
+    (nv : v ≠ 0) (hit : p ∈ line a v '' Chapter00.UnitDisc)
+    (sub : (line a v '' Chapter00.UnitDisc) \ {p} ⊆ U) :
+    ¬ p090_l22 U {f | p084_l03 U f} := by
+  obtain ⟨w,r,hr,inside⟩ := inward_discs sm hp nv hit sub
+  let F (q : ℝ × ℂ) := line (p + q.1 • w) v q.2
+  have cf : Continuous F := by unfold F line; fun_prop
+  let A := F '' (Icc (0:ℝ) r ×ˢ sphere (0:ℂ) r)
+  have k : IsCompact A := (isCompact_Icc.prod (isCompact_sphere _ _)).image cf
+  have rim : p090_l48 A U := by
+    rw [p090_l48,k.isClosed.closure_eq]
+    refine ⟨k,?_⟩
+    rintro _ ⟨⟨t,u⟩,⟨ht,hu⟩,rfl⟩
+    apply inside t ht u (sphere_subset_closedBall hu) (.inr ?_)
+    rintro rfl
+    exact hr.ne (by simpa using mem_sphere.mp hu)
+  have lim : Tendsto (fun t : ℝ => p + t • w) (𝓝[>] 0) (𝓝 p) := by
+    simpa using (show Continuous (fun t : ℝ => p + t • w) by fun_prop).continuousWithinAt
+      (s := Ioi 0) (x := 0)
+  intro convex
+  apply hp.2
+  rw [sm.1.interior_eq]
+  apply (convex.2 _ rim).2
+  apply mem_closure_of_tendsto lim
+  filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds hr)] with t ht lt
+  have ti : t ∈ Icc (0:ℝ) r := ⟨(show 0 < t from ht).le,lt.le⟩
+  exact affine_hull (v := v) hr (fun u hu => inside t ti u hu (.inl ht))
+    (fun u hu => ⟨(t,u),⟨ti,hu⟩,rfl⟩)
+abbrev SmoothDiscContact := @exercise_2_5_4
+
+private lemma compact_hole (hn : 2 ≤ n) (o : IsOpen U)
+    (k : IsCompact K) (e : K.Nonempty) (s : K ⊆ U) : ¬ p098_l96 (U \ K) := by
+  intro h
+  apply exercise_2_5_3_higher hn o k e s
+  refine ⟨h.1.1,fun A ha => (h.2 _ ha).mono ?_⟩
+  intro x hx
+  refine ⟨hx.1,fun f df M b => ?_⟩
+  have t : p084_l03 (U \ K) (fun z => ↑‖f z‖) := by
+    simpa only [Real.rpow_one] using exercise_2_4_23_b h.1.1 df (η := 1) one_pos
+  exact EReal.coe_le_coe_iff.mp (hull_bound hx (f := fun z => ↑‖f z‖) t
+    (fun y hy => EReal.coe_le_coe (b y hy)))
+
+theorem exercise_2_6_12_a (hn : 2 ≤ n) (d : Chapter00.p006_l08 U)
+    (k : IsCompact K) (e : K.Nonempty) (s : K ⊆ U) : ¬ p098_l96 (U \ K) :=
+  compact_hole hn d.1 k e s
+abbrev CompactHoleObstructsHolomorphicHulls := @exercise_2_6_12_a
+
+theorem exercise_2_6_12_b (hn : 2 ≤ n) (b : Bornology.IsBounded U) (h : p098_l96 U) :
+    IsConnected Uᶜ := by
+  obtain ⟨r,hr,s⟩ := b.subset_ball_lt 0 0
+  let E := {z : Space n | r < ‖z‖}
+  have sub : E ⊆ Uᶜ := fun z hz hu =>
+    (show r < ‖z‖ from hz).not_ge (mem_ball_zero_iff.mp (s hu)).le
+  have c : IsConnected E := by
+    have rank : 1 < Module.rank ℝ (Space n) := by
+      rw [← Module.finrank_eq_rank]
+      have : 1 < Module.finrank ℝ (Space n) := by
+        simp [Space,p013_l04,Module.finrank_pi_fintype,Complex.finrank_real_complex]
+        omega
+      exact_mod_cast this
+    let F (q : ℝ × Space n) := q.1 • q.2
+    have eq : F '' (Ioi r ×ˢ sphere (0 : Space n) 1) = E := by
+      ext z
+      constructor
+      · rintro ⟨⟨t,x⟩,⟨ht,hx⟩,rfl⟩
+        change r < ‖t • x‖
+        rw [norm_smul,Real.norm_of_nonneg (hr.trans ht).le,
+          show ‖x‖ = 1 by simpa using mem_sphere.mp hx,mul_one]
+        exact ht
+      · intro hz
+        have p := hr.trans (show r < ‖z‖ from hz)
+        refine ⟨(‖z‖,‖z‖⁻¹ • z),⟨hz,?_⟩,smul_inv_smul₀ p.ne' z⟩
+        simp [mem_sphere,norm_smul,abs_of_pos p,p.ne']
+    rw [← eq]
+    exact (isConnected_Ioi.prod (isConnected_sphere rank 0 zero_le_one)).image F
+      (by unfold F; fun_prop)
+  refine ⟨c.nonempty.mono sub,(isPreconnected_iff_subset_of_fully_disjoint_closed
+    h.1.1.isClosed_compl).mpr ?_⟩
+  intro A B ha hb cover dis
+  have aux (V W : Set (Space n)) (v : IsClosed V) (w : IsClosed W)
+      (cov : Uᶜ ⊆ V ∪ W) (sep : Disjoint V W) (far : E ⊆ V) : Uᶜ ⊆ V := by
+    by_contra miss
+    obtain ⟨x,hx,nx⟩ := not_subset.mp miss
+    let K := Uᶜ ∩ W
+    let D := (Uᶜ ∩ V)ᶜ
+    have k : IsCompact K := by
+      apply (isCompact_closedBall 0 r).of_isClosed_subset (h.1.1.isClosed_compl.inter w)
+      intro z hz
+      rw [mem_closedBall,dist_zero_right]
+      exact le_of_not_gt fun t => disjoint_left.mp sep (far t) hz.2
+    have dk : K ⊆ D := fun _ hz t => disjoint_left.mp sep t.2 hz.2
+    have ne : K.Nonempty := ⟨x,hx,(cov hx).resolve_left nx⟩
+    apply compact_hole hn (h.1.1.isClosed_compl.inter v).isOpen_compl k ne dk
+    have eq : D \ K = U := by
+      ext z
+      constructor
+      · intro hz
+        by_contra e
+        exact (cov e).elim (fun a => hz.1 ⟨e,a⟩) (fun a => hz.2 ⟨e,a⟩)
+      · exact fun u => ⟨fun t => t.1 u,fun t => t.1 u⟩
+    rwa [eq]
+  rcases isPreconnected_iff_subset_of_disjoint_closed.mp c.isPreconnected A B ha hb
+      (sub.trans cover) (by rw [dis.inter_eq,inter_empty]) with t|t
+  · exact .inl (aux A B ha hb cover dis t)
+  · exact .inr (aux B A hb ha (by rwa [union_comm]) dis.symm t)
+abbrev BoundedHolomorphicComplement := @exercise_2_6_12_b
+
+end Lebl.TastyBitsOfSeveralComplexVariables.Chapter02
