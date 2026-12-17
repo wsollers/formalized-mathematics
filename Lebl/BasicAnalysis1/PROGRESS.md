@@ -10,7 +10,8 @@ as stated. Counts are source records, not distinct exercises.
 | 0 | Introduction, §§0.1–0.3, PDF/printed 5–22 | 131 | 16 | 1 |
 | 1 | Real Numbers, §§1.1–1.5, PDF/printed 23–50 | 218 | 6 | 1 |
 | 2 | Sequences and series, §§2.1–2.6, PDF/printed 51–112 | 333 | 6 | 5 |
-| **Total** | **186 of 539 exercise headings** | **682** | **28** | **7** |
+| 3 | Continuous functions, §§3.1–3.6, PDF/printed 113–154 | 245 | 24 | 6 |
+| **Total** | **279 of 539 exercise headings** | **927** | **52** | **13** |
 
 Chapter 0 covers the 34 labeled results, definitions and examples
 0.3.1–0.3.34, all exercises 0.3.1–0.3.27 with subparts and the hint to
@@ -46,4 +47,20 @@ limit when the even partial sums converge; and both quotient arguments
 on pp. 106–107 require a nonzero argument. The power series themselves
 still converge at zero. See the [issue register](coverage/issues.json).
 
-**Next:** Chapter 3, Continuous functions, PDF/printed page 113.
+Chapter 3 covers 69 numbered items and all 93 exercise headings
+(16, 19, 17, 17, 9, 15 by section), with 31 lettered parts and 110
+exercise records. The drafts include relative and one-sided limits,
+continuity and discontinuity examples, nested bisection, odd-degree
+roots, uniform extension, sharp slope bounds, infinite limits, periodic
+coordinates and monotone maps with densely distributed jumps.
+
+Six records remain open as printed. The two approximation arguments on
+page 126 restrict samples to `(0,1)` without restricting the centers.
+The chord formula on page 129 allows equal endpoints, and the radius
+argument on page 141 allows a zero divisor. Example 3.6.5 and Exercise
+3.6.4 both include a proposed jump at zero, where the staircase is
+continuous relative to `[0,1]`. The [issue register](coverage/issues.json)
+links the refutations and corrections. Lean was not run; these drafts
+are unverified.
+
+**Next:** Chapter 4, The derivative, PDF/printed page 155.

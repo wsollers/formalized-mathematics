@@ -6,7 +6,13 @@
     {"id":"p075_l28","pdf":[75,75],"lines":[28,34],"issue":"If read as a universal negative, the claim fails for constant sequences, whose two envelopes are themselves. The valid reading is that neither envelope need be a subsequence; the two signs of the reciprocal sequence exhibit the failures.","counterexample":"p075_l28_counterexample","correction":"p075_l28_corrected"},
     {"id":"exercise_2_5_13_b","pdf":[98,98],"lines":[107,110],"issue":"On the literal reading that the terms have a limit different from zero, no example exists: differences of consecutive even prefixes tend to twice that limit and also to zero. If the intent is only failure to tend to zero, alternating signs work.","refutation":"exercise_2_5_13_b_refutation","correction":"exercise_2_5_13_b_corrected"},
     {"id":"p106_l82","pdf":[106,106],"lines":[82,90],"issue":"At zero the exponential terms vanish from index one, so the displayed successive quotient is eventually 0/0. Its ratio argument applies off the center; the example itself holds at zero by direct evaluation.","counterexample":"p106_l82_counterexample","correction":"p106_l82_corrected"},
-    {"id":"p107_l03","pdf":[107,107],"lines":[3,21],"issue":"At zero all positive-power terms vanish and the displayed absolute quotient is 0/0. Use the ratio limit only away from zero and the zero series at the center.","counterexample":"p107_l03_counterexample","correction":"p107_l03_corrected"}
+    {"id":"p107_l03","pdf":[107,107],"lines":[3,21],"issue":"At zero all positive-power terms vanish and the displayed absolute quotient is 0/0. Use the ratio limit only away from zero and the zero series at the center.","counterexample":"p107_l03_counterexample","correction":"p107_l03_corrected"},
+    {"id":"p126_l21","pdf":[126,126],"lines":[21,23],"issue":"Irrationals in (0,1) cannot approximate every rational center in the real domain: take 2. Allow irrational approximants from the whole real line.","counterexample":"p126_l21_counterexample","correction":"p126_l21_corrected"},
+    {"id":"p126_l24","pdf":[126,126],"lines":[24,26],"issue":"Rationals in (0,1) cannot approach an irrational center outside [0,1]. The corrected sequence uses unrestricted rational approximants.","counterexample":"p126_l24_counterexample","correction":"p126_l24_corrected"},
+    {"id":"p129_l18","pdf":[129,129],"lines":[18,22],"issue":"The chord expression allows equal endpoints and then divides by zero. Use distinct endpoints for the quotient criterion; the convex combination definition also works on a degenerate interval.","counterexample":"p129_l18_counterexample","correction":"p129_l18_corrected"},
+    {"id":"p141_l24","pdf":[141,141],"lines":[24,39],"issue":"The displayed radius ε/K need not be positive or even defined for an arbitrary real witness K: a constant function allows K = 0. First enlarge the witness to at least one. The uniform continuity theorem itself is unaffected.","counterexample":"p141_l24_counterexample","correction":"p141_l24_corrected"},
+    {"id":"example_3_6_5","pdf":[151,151],"lines":[23,33],"issue":"At k = 1 the proposed discontinuity is the left endpoint 0. The floor is constant on [0,1/2), so the function is relatively continuous there. The other thresholds, strict increase, boundedness and countably infinite discontinuity set are retained.","counterexample":"p151_l30_counterexample","correction":"example_3_6_5_corrected"},
+    {"id":"exercise_3_6_4","pdf":[153,153],"lines":[12,13],"issue":"The requested verification includes the false first-threshold assertion in Example 3.6.5. Only k ≥ 2 gives a discontinuity of the stated form.","counterexample":"p151_l30_counterexample","correction":"exercise_3_6_4_corrected"}
   ],
   "exclusions": [
     {"pdf":[1,4],"reason":"Publication and contents material; not part of a numbered chapter."},
@@ -38,6 +44,10 @@
     {"pdf":[95,95],"lines":[130,131],"reason":"Historical attribution for the reciprocal-square evaluation."},
     {"pdf":[104,104],"lines":[42,43],"reason":"Biographical attribution."},
     {"pdf":[111,111],"lines":[71,72],"reason":"Biographical attribution."},
+    {"pdf":[119,119],"lines":[78,84],"reason":"Alternate symbols for approaching from one side."},
+    {"pdf":[126,126],"lines":[55,58],"reason":"Biographical notes on Dirichlet and Thomae."},
+    {"pdf":[141,141],"lines":[79,80],"reason":"Biographical note on Lipschitz."},
+    {"pdf":[146,146],"lines":[9,21],"reason":"Notation for separating integer and real sources; the differing limits are recorded."},
     {"pdf":[301,312],"reason":"Reading list, index and notation resources used for navigation."}
   ]
 }

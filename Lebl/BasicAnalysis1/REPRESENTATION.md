@@ -124,4 +124,46 @@ exercise parts have separate records. Helpers are not separate book items.
   their values. In the nonnegative case an infinite row and divergent
   outer partial sums are distinct possibilities.
 
+## Chapter 3
+
+- **Domains and accumulation.** An ambient `ℝ → ℝ` represents a map on
+  `S : Set ℝ`; only values on the indicated domain matter. `MapsTo`,
+  `EqOn`, `BijOn` and `InvOn` express restrictions on inputs and outputs.
+  `Cluster S c` is `AccPt c (𝓟 S)` and does not require `c ∈ S`.
+  `Limit S f c L` is the `Tendsto` predicate on `𝓝[S \ {c}] c`.
+  Accumulation is a separate hypothesis so Exercise 3.1.15 can express
+  vacuity when it fails. `SideLimit` includes accumulation on the chosen
+  strict side, `S ∩ Iio c` or `S ∩ Ioi c`. Samples use Chapter 2's shift.
+- **Continuity.** `ContinuousWithinAt f S c` includes the assigned value
+  at a domain point. `AmbientOn f S A` tests points of `A` using neighbors
+  from `S`, unlike `ContinuousOn f A`. In the oscillation examples,
+  reciprocal sine at zero has the indicated zero extension when needed;
+  punctured limits never use that value. Thomae's function uses the
+  denominator of the reduced rational on the whole line, restricted to
+  `(0,1)` for Example 3.2.12. Chord quotients require distinct
+  endpoints; `ConvexOn` also handles the coincident case.
+- **Extrema and uniform control.** `MinimumAt` and `MaximumAt` include
+  membership. The initial bisection bracket has index zero; a midpoint
+  with value zero becomes the right endpoint. A continuous extension
+  agrees on the open interval and has the two finite limits as endpoint
+  values. `SlopeBound` keeps the source's real witness; `slopeNN` relates
+  nonnegative witnesses to `LipschitzOnWith`. A positive witness can be
+  chosen before dividing by it.
+- **Infinite limits.** `EndPoint` selects a finite center or one of the
+  two infinities. `approach` punctures only a finite source; `TailTop S`
+  and `TailBot S` intersect `atTop` and `atBot` respectively with `𝓟 S`.
+  `active` means this source filter is nontrivial. `target` uses ordinary
+  neighborhoods for finite values and the appropriate tail for escape.
+  Composition requires compatibility at an intermediate point in the
+  domain. The periodic change of variables uses the rationalized formula
+  `x / (√(x² + 1) + 1)` so its value at zero is explicit.
+- **Monotone maps.** Weak increase and decrease use `MonotoneOn` and
+  `AntitoneOn`; strict directions use `StrictMonoOn` and `StrictAntiOn`.
+  `supAlong` and `infAlong` separate finite bounds from infinite escape.
+  Images that qualify as Chapter 1 intervals are nontrivial and order
+  connected. Inverse continuity refers to the actual image, even with
+  gaps. The staircase includes exponent zero through the floor cutoff;
+  the first interior threshold has index two. The rational jump series
+  uses summable nonnegative masses and a separate endpoint value at zero.
+
 See [SOURCE.md](SOURCE.md) for the edition and location convention.

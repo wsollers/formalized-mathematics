@@ -38,3 +38,17 @@ import Lebl.BasicAnalysis1.Chapter02.MoreSeries
 import Lebl.BasicAnalysis1.Chapter02.PowerSeries
 import Lebl.BasicAnalysis1.Chapter02.PowerExercises
 import Lebl.BasicAnalysis1.Chapter02.Averages
+import Lebl.BasicAnalysis1.Chapter03.Limits
+import Lebl.BasicAnalysis1.Chapter03.LimitExercises
+import Lebl.BasicAnalysis1.Chapter03.Continuity
+import Lebl.BasicAnalysis1.Chapter03.ContinuityExercises
+import Lebl.BasicAnalysis1.Chapter03.Extrema
+import Lebl.BasicAnalysis1.Chapter03.PolynomialValues
+import Lebl.BasicAnalysis1.Chapter03.IntermediateValues
+import Lebl.BasicAnalysis1.Chapter03.Uniform
+import Lebl.BasicAnalysis1.Chapter03.UniformExercises
+import Lebl.BasicAnalysis1.Chapter03.Infinity
+import Lebl.BasicAnalysis1.Chapter03.PeriodicLimits
+import Lebl.BasicAnalysis1.Chapter03.Monotone
+import Lebl.BasicAnalysis1.Chapter03.Jumps
+import Lebl.BasicAnalysis1.Chapter03.MonotoneExercises
