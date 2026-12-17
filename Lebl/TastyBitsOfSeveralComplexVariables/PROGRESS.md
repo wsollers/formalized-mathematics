@@ -10,7 +10,8 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 | Chapter00 | Introduction and §0.1, PDF/printed 5–12 | 65 | 5 | 1 |
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 239 | 13 | 122 |
-| **Total** | **188 of 371 exercise headings** | **557** | **26** | **127** |
+| Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
+| **Total** | **230 of 371 exercise headings** | **702** | **31** | **158** |
 
 ## Chapter00
 
@@ -82,4 +83,36 @@ and 2.5.11, separately from their counterexamples.
 Only text and source renders were reviewed. **Lean was not run; all
 Chapter02 proofs are unverified.**
 
-**Next:** Chapter03, CR functions, PDF/printed page 104.
+## Chapter03
+
+The 181 records cover 42 exercise headings (10, 13, 10 and 9 by section),
+including both parts of 3.2.9, 3.2.11 and 3.4.6. The 65 exercise records
+include separate implications, constructions and counterexamples: 52
+proof drafts, two direct references and 11 open records.
+
+The drafts develop complexification on real and conjugate slices, analytic
+regular levels, intrinsic CR derivatives, local and global Severi extension
+and uniqueness from a boundary patch. Separate arguments cover flat
+traces, a smooth nonextendible sphere trace, matrix Gaussian integrals,
+uniform limits on moving slices, uniform decay on parameter cylinders,
+extension by filling discs and continuous removability across a smooth
+hypersurface.
+
+**Open:** The general unitary graph normalization and explicit tangent
+frame are incomplete. Baouendi–Trèves still needs the chart and Stokes
+comparison for a fixed patch independent of the trace. The Lewy transfers
+for approximable data do not prove one- or two-sided extension for every
+smooth CR function. The strongly convex filling, arbitrary compact saddle
+approximation and related existence questions remain open. No unresolved
+Chapter02 extension or normal-form claim is used as a theorem.
+
+The ledger distinguishes local from arbitrary fixed neighborhoods in
+3.2.2, missing connectedness in 3.2.4 and 3.2.11(a), the centering
+condition in 3.2.9(a), and global versus germ nonconstancy in 3.4.4.
+For 3.4.8 the proposed converse fails: the circle tests miss non-CR
+functions that are constant on each Hopf orbit.
+
+Only source, renders and coverage text were reviewed. **Lean was not run;
+all Chapter03 proofs are unverified.**
+
+**Next:** Chapter04, the ∂̄ problem, PDF/printed page 130.

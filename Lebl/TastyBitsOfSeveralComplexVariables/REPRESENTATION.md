@@ -190,3 +190,69 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   product uses nonnegative real exponents, including `0 ^ (0 : ℝ) = 1`;
   monomial approximations round exponents upward. Absolute convergence
   is distinguished from the interior of the convergence set.
+
+## Chapter03
+
+### Real forms, polarization and traces (§§3.1–3.2)
+
+- `AnalyticOnNhd ℝ` uses a convergent multilinear expansion at every
+  point. Its degree `m` term is evaluated on `m` copies of the displacement.
+  A `Frame` expands each term into ordered words before extending the
+  scalar coordinates complex-linearly. The two `RealForm` instances use
+  the usual real inclusion and `z ↦ (z, bar z)`. A contractive projection
+  keeps the center of an overlap test on the common real slice. Uniqueness
+  is `EqOn` on the chosen domain, not equality of ambient functions outside
+  it. The extension domain need not contain a uniform tube or a product.
+- A pointwise differential relation tests the base point and the full jet
+  of a smooth real function, including its value. It must work on every
+  open set. This includes finite-order systems but not uniform derivative
+  bounds across a neighborhood.
+- `AnalyticGraphHypersurface` singles out a coordinate of `RealSpace (n+1)`.
+  `AnalyticRegularLevel` instead uses a real defining equation of class
+  `ω`, regular throughout its chart. A polarized graph has coordinates
+  `((z, ζ), w)` and a separate dependent height `ω`; `ζ` is independent
+  until restriction to the diagonal. Reflection conjugates inputs and
+  output; the inverse law also swaps the blocks. All identities near the
+  base point are germ statements, with centering made explicit.
+- `RegularOnSubset` requires local ambient representatives, not just
+  within-set differentiability. With `J v = I • v`, the pair `(v, J v)`
+  represents an antiholomorphic tangent up to normalization. Its action
+  is `D v + I * D (J v)`. Smoothness of a closed-domain trace is stronger
+  than `DiffContOnCl ℂ`, which asks for interior holomorphy and continuity
+  on the closure. Boundary patch equality is relative to the frontier.
+  The Severi argument uses a holomorphic retraction of the polarized
+  level along a transverse vertical line, not a presumed normal form.
+
+### Approximation and extension (§§3.3–3.4)
+
+- `Space n` has the product norm; real Gaussian integration instead uses
+  `Column n`, a Euclidean space with its volume measure. The complex square
+  is bilinear, not the squared norm. A complex matrix acts on real columns
+  by its two real blocks. Positivity of the real block is tested by its
+  quadratic form without requiring symmetry. The determinant in the
+  integrand is complex, with no absolute value. The scalar sector uses
+  the Lebesgue integral, not a regularized oscillatory integral.
+- Alternating forms are evaluated as determinants. The slice amplitude
+  includes the cutoff, trace and complex Jacobian. A positive index `j`
+  rescales the real displacement by `√j`; the limit uses `atTop`, so
+  the value at zero is immaterial. Moving both the base point and the
+  displacement requires a strict derivative. The cylinder density takes
+  the time column first, with transverse displacement `y` rather than its
+  normalization. The uniform decay estimate includes `y = 0`; the Stokes
+  comparison with the two oriented faces is still missing.
+  Polynomial approximation uses finite sums of complex monomials;
+  adjoining conjugates is a different approximation problem.
+- A positive value of the Levi quadratic form on a complex tangent
+  gives the negative side `r < 0`, with continuity on `r ≤ 0` in the
+  chosen neighborhood. Negating the equation reverses the sides. When
+  both signs occur the same approximating sequence can fill both sides.
+  The transfer arguments quantify over all sequences **after** choosing
+  the open patch; they do not assert polynomial density there.
+- Sphere examples use the Euclidean norm. The Hopf test takes `k+1`
+  for `k : ℕ`, never the constant coefficient. The radial Cauchy formula
+  recovers an existing extension; joint holomorphy for arbitrary smooth
+  CR data is a separate question. For removability we use ambient complex
+  differentiability at every point off the hypersurface. A transverse
+  slice has a local slope bound, so horizontal bisection and Cauchy's
+  theorem leave only thin rectangles with small oscillation. Two such
+  directions suffice to recover a possibly tangent line by composition.
