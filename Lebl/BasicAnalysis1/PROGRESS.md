@@ -13,7 +13,8 @@ as stated. Counts are source records, not distinct exercises.
 | 3 | Continuous functions, §§3.1–3.6, PDF/printed 113–154 | 245 | 24 | 6 |
 | 4 | The derivative, §§4.1–4.4, PDF/printed 155–180 | 169 | 19 | 3 |
 | 5 | The Riemann integral, §§5.1–5.5, PDF/printed 181–226 | 237 | 5 | 4 |
-| **Total** | **400 of 539 exercise headings** | **1333** | **76** | **20** |
+| 6 | Sequences of functions, §§6.1–6.3, PDF/printed 227–254 | 187 | 10 | 4 |
+| **Total** | **445 of 539 exercise headings** | **1520** | **86** | **24** |
 
 Chapter 0 covers the 34 labeled results, definitions and examples
 0.3.1–0.3.34, all exercises 0.3.1–0.3.27 with subparts and the hint to
@@ -96,4 +97,21 @@ integrability. Each has a separate refutation and correction. The
 non-elementarity of the Gaussian primitive on page 203 remains unproved.
 Lean was not run; all drafts are unverified.
 
-**Next:** Chapter 6, Sequences of functions, PDF/printed page 227.
+Chapter 6 covers 35 numbered items and all 45 exercise headings
+(14, 22, 9 by section), with 28 lettered parts in 62 exercise records.
+The drafts distinguish pointwise, uniform and compact convergence, and
+cover interchange of limits, Riemann integrals, derivatives and power
+series. They include the two levels of pointwise approximation of the
+rational indicator, Picard iteration at arbitrary initial times, Peano
+existence, finite-time blowup and an integral but not classical solution.
+
+Four [issues](coverage/issues.json) remain open as printed. Page 237
+asserts both non-elementarity of a primitive and impossibility of a
+fixed-index definite integral evaluation. The limit calculation needs
+neither assertion. On page 239, dropping derivative continuity preserves
+differentiability but not the full continuous-derivative conclusion.
+On page 246, dependence on time alone does not guarantee a primitive.
+The latter two claims have separate counterexamples and corrections.
+Lean was not run; all drafts are unverified.
+
+**Next:** Chapter 7, Metric spaces, PDF/printed page 255.

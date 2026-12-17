@@ -253,4 +253,50 @@ exercise parts have separate records. Helpers are not separate book items.
   notation puts the compact kernel first, while the auxiliary `conv`
   takes the unrestricted function first.
 
+## Chapter 6
+
+- **Domains and limits.** `PW F f S` means convergence of the scalar
+  sequence at each point of `S`; `UC F f S` uses `TendstoUniformlyOn`
+  with one common tail. Values outside `S` are irrelevant. Uniqueness is
+  `EqOn`, not equality of extensions. `JointLimit` has a single lower
+  bound on both indices, while `CompactConvergence` tests every closed
+  symmetric interval of positive integer radius. Positive indices use
+  `idx n = n + 1`; coefficients and the Picard seed start at zero.
+- **Bounds.** `Bound S f` is a real bound for the absolute values.
+  `supN S f` inserts zero before taking the supremum, giving zero on the
+  empty domain and the usual supremum on every nonempty bounded image.
+  The norm criterion includes boundedness of the limit: a totalized
+  supremum on an unbounded image is not a norm. Uniform convergence
+  itself does not require bounded functions.
+- **Interchange.** `RI`, `Has`, `area` and `Whole` retain Chapter 5's
+  proper and improper conventions. The bounded pointwise result applies
+  dominated convergence to measurable lower rectangles for absolute
+  differences, not to an assumed identification of the two integrals.
+  The L¹ quantity is an integral of absolute values, not a separation
+  axiom for pointwise functions. `DerivativesOn` uses relative derivatives
+  throughout, including at included endpoints. A bounded interval need
+  not be closed; `OrdConnected` and an enclosing `Icc` suffice. Without
+  continuity of the individual derivatives we prove differentiability of
+  the limit, not continuous differentiability.
+- **Series.** `poly u a n` sums the first `n` terms, so a polynomial
+  through degree `n` uses `n+1`. `OrderedSum` records the value in the
+  original order. The auxiliary `value` uses `tsum` only with absolute
+  convergence in the interior. `inside` accepts any smaller working
+  radius, including for an entire series; `Radius` and `entire` express
+  exact finite and infinite radii separately. `dc` shifts coefficients
+  down and `ic` shifts up with constant term zero. Uniformity is on
+  closed subintervals strictly inside the radius, not at the boundary.
+- **Initial values.** `Solves F I J c y f` packages the range constraint,
+  initial value and relative derivative along the graph. The initial
+  time belongs to the interval in each application. `UniqueIVP` compares
+  solutions only on `I`. `PicardBox` stores the two common bounds, the
+  available rectangle and a nonnegative vertical Lipschitz constant.
+  `win c h` is the closed interval of radius `h` about `c`. The proof
+  uses arbitrary centers and the book's explicit radius and contraction
+  factor. The continuous-only result uses delayed approximations with
+  a common slope bound and a uniformly convergent subsequence.
+  `IntegralSolution` requires integrability along the graph between the
+  initial time and each evaluation point, with orientation restored in
+  the equation. It need not give a derivative at a jump of the law.
+
 See [SOURCE.md](SOURCE.md) for the edition and location convention.
