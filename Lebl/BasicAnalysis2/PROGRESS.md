@@ -11,7 +11,8 @@ and [issues and exclusions](coverage/issues.json).
 | 8 | Introduction and §§8.1–8.6, PDF/printed 5–64 | 327 | 35 | 9 |
 | 9 | §§9.1–9.3, PDF/printed 65–90 | 153 | 6 | 5 |
 | 10 | §§10.1–10.7, PDF/printed 91–138 | 322 | 19 | 10 |
-| **Total** | **190 of 276 exercise headings** | **802** | **60** | **24** |
+| 11 | §§11.1–11.8, PDF/printed 139–208 | 423 | 32 | 14 |
+| **Total** | **276 of 276 exercise headings** | **1225** | **92** | **38** |
 
 ## Chapter 8 — Several variables and partial derivatives
 
@@ -105,5 +106,51 @@ Ten records remain open:
   separate a bounded weighted integrand from an improper exhaustion
   interpretation of the identity.
 
-**Next:** Chapter 11, PDF/printed p. 139. Lean was not run; all proofs
-remain unverified.
+## Chapter 11 — Functions as limits
+
+The 77 numbered non-exercise headings and 86 exercise headings are
+accounted for. The exercises give 118 records after splitting parts:
+100 authored, 13 direct references and five open as stated. The citation
+at 157:7 points to Volume I, Exercise 5.4.11. It is not another exercise.
+Corrections, counterexamples and independent hints have their own records.
+
+| Section | Pages | Exercise headings | Exercise records | Implemented | Referenced | Open |
+|---|---|---:|---:|---:|---:|---:|
+| 11.1 Complex numbers | 139–143 | 9 | 12 | 34 | 4 | 0 |
+| 11.2 Interchanging limits | 144–152 | 10 | 11 | 44 | 9 | 0 |
+| 11.3 Power series and analyticity | 153–162 | 11 | 17 | 58 | 5 | 1 |
+| 11.4 Exponentials and trigonometry | 163–168 | 11 | 17 | 50 | 3 | 1 |
+| 11.5 Maximum principle and polynomial roots | 169–171 | 7 | 7 | 24 | 2 | 1 |
+| 11.6 Equicontinuity and compactness | 172–178 | 11 | 15 | 42 | 2 | 0 |
+| 11.7 Polynomial and algebra approximation | 179–191 | 14 | 23 | 86 | 4 | 9 |
+| 11.8 Fourier series | 192–208 | 13 | 16 | 85 | 3 | 2 |
+
+Fourteen original claims remain open. The ledger links each to a
+counterexample and, where applicable, a separate correction:
+
+- Exercise 11.3.3 needs a nonzero entire function. The angle argument
+  on p. 167 must allow angle zero. In Exercise 11.5.3 the puncture must be at
+  the specified zero, not necessarily the origin.
+- The convolution remark on p. 182 fails for variable coefficients.
+  The cardinality comparison in 11.7.3 and the reflection obstruction
+  on p. 184 require nondegenerate intervals.
+- The closure laws in Definition 11.7.5 permit an empty family. This affects
+  Theorems 11.7.12 and 11.7.16 on the empty space and Exercise 11.7.10
+  on a singleton.
+  The corrected results require a nonempty family, not a unit.
+- Both parts of 11.7.13 need continuity. The hint to 11.7.14 needs
+  distinct nodes; the construction itself works after deduplication.
+- On p. 197 the integral defines a seminorm before quotienting by
+  almost-everywhere equality. The p. 205 footnote gives sine amplitudes
+  rather than the complex coefficients at the two signed frequencies.
+
+## Volume II endpoint
+
+Chapters 8–11 account for 83 + 34 + 73 + 86 = 276 exercise headings,
+or 398 exercise records with subparts. The volume has 1,355 source
+records in all, including the 38 open originals. Page 208 has only a
+running header; pp. 209–217 contain further reading, index and notation,
+not additional exercises or solutions.
+
+**Next:** Lebl, *Tasty Bits of Several Complex Variables*, Chapter 00,
+PDF p. 5. Lean was not run; all drafts remain unverified.

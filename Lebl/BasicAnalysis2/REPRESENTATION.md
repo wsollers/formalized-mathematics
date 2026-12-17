@@ -190,3 +190,57 @@ proposition to be decided, not asserted as a theorem.
   in 10.7.5 sets the weight to zero off the specified neighborhood.
   For 10.7.6 the bounded-weighted-product correction and the improper
   limit along compact Jordan exhaustions are distinct results.
+
+## Chapter 11
+
+- **Complex values and limits.** `ℂ` has the usual field operations,
+  Euclidean norm and conjugation. Real-variable velocities use relative
+  derivatives at endpoints. `CRI` and `CArea` use the two Volume I
+  Darboux integrals; `ProperComplexIntegral` uses Chapter 10's one-axis
+  bridge to relate them to interval integrals. `OrderedSum` and `prefix`
+  use `Finset.range` limits so no rearrangement is implicit. Positive
+  frequencies in one-sided series start at `n+1` when indexed by `ℕ`.
+  `UniformSize` is extended-valued for unrestricted functions; on
+  compact domains continuous maps use the ordinary sup norm.
+- **Analyticity.** `PowerTerm` uses the displacement from the center.
+  `Radius` is the extended nonnegative radius of the scalar multilinear
+  series. Interior convergence and the exterior term obstruction leave
+  the boundary undecided. `AnalyticOnNhd` is taken over the domain
+  scalar field, including real expansions with complex coefficients.
+  A flat smooth germ and a smooth jet of radius zero are different
+  obstructions. `RationalPresentation` keeps the original denominator:
+  cancellation may give a removable value without adding it to the
+  original domain. Escape at infinity uses the cobounded filter.
+- **Families and paths.** `CommonBound` has one bound for the entire
+  family, whereas `BoundedAtEachPoint` allows dependence on the point.
+  `CommonContinuity` uses one modulus. `CompactOnBall` takes the
+  closure of the image of the open unit ball. For 11.6.6, the compact
+  parameter and integration spaces can be the closed disk and circle.
+  The circle is included in the Euclidean plane, the parameter map is
+  extended continuously outside the unit interval, and Chapter 9's
+  piecewise path supplies the speed for the pushed-forward measure.
+  The Peano construction uses `n+1` mesh intervals, then rescales and
+  reverses time to cover both sides of the initial point.
+- **Approximation.** The even polynomial kernel is normalized on the
+  symmetric unit interval. `WeightedAverage` uses the padded remainder
+  after subtracting a chord. `AlgebraLaws` does not assume a constant
+  function or even a member. `FamilyAlgebra` packages a nonempty family
+  as a multiplicatively closed submodule of continuous maps. Multipliers
+  give a unital auxiliary algebra without assuming the original one
+  contains one. Finite interpolation uses the set of distinct nodes and
+  corrects each approximant by the Lagrange interpolant of its errors.
+  `DerivativeChain` requires continuity through the endpoints at every
+  order. `UniformJet` gives one polynomial sequence for all orders,
+  and summing `jetError` over those orders gives convergence in the
+  stated norm.
+- **Fourier analysis.** `Turn` is `2π`; `Torus` is its additive quotient.
+  The signed modes use the positive exponential for synthesis and the
+  negative one for analysis. `SymmetricSum` includes both endpoints
+  and zero. `AngularData` records the period, interval integrability
+  and a bound, all supplied by a proper periodic function. The general
+  pairing is linear in the first entry, so Hilbert-space arguments are
+  reversed. `MeanSquareSize` uses length measure; `PeriodL2` uses
+  probability Haar measure. `ProperPeriodParseval` transfers the mixed
+  pairing and error limit back to angular integrals. The delta notation
+  describes action on test functions, not pointwise convergence to a
+  density. The dyadic sine amplitudes are split between opposite modes.
