@@ -1,0 +1,20 @@
+{
+  "open": [
+    {"id":"p011_l48","pdf":[11,11],"lines":[41,49],"issue":"The final term divides by its own coefficient rather than the pivot. The relation 1·2 + (−2)·1 = 0 would give 2 = −1. Divide all other coefficients by the nonzero pivot.","counterexample":"p011_l48_counterexample","correction":"p011_l48_corrected"},
+    {"id":"p022_l05","pdf":[22,22],"lines":[4,14],"issue":"The identity on the zero space is the zero map. Its sphere is empty and the nonnegative supremum is zero. The unit-norm conclusion requires a nontrivial space.","counterexample":"p022_l05_counterexample","correction":"p022_l05_corrected"},
+    {"id":"p030_l55","pdf":[30,30],"lines":[48,56],"issue":"Changing basis column j by adding a multiple of axis k puts the extra entry in position (k,j). Left multiplication changes row k, not row j. The two-dimensional identity distinguishes the claims.","counterexample":"p030_l55_counterexample","correction":"p030_l55_corrected"},
+    {"id":"p031_l50","pdf":[31,31],"lines":[49,50],"issue":"A finite hull is compact; even in dimension one the open interval is not closed. The strict sublevel in 8.2.4(b) answers the exercise itself. The corrected one-dimensional hull uses the closed ball.","counterexample":"p031_l50_counterexample","correction":"p031_l50_corrected"},
+    {"id":"p042_l69","pdf":[42,42],"lines":[68,70],"issue":"Exercise 8.5.7 gives a differentiable fold with invertible differential at the origin. Reading this anticipation with the continuous differentiability assumption of Theorem 8.5.1 restores local invertibility.","counterexample":"p042_l69_counterexample","correction":"p042_l69_corrected"},
+    {"id":"lemma_8_4_1","pdf":[46,46],"lines":[8,73],"issue":"If a = b, the interior is empty even for the constant zero curve. The projection argument uses the usual nondegenerate interval convention a < b.","counterexample":"lemma_8_4_1_counterexample","correction":"lemma_8_4_1_corrected"},
+    {"id":"p051_l38","pdf":[51,51],"lines":[38,40],"issue":"The empty closed subspace of the real line is complete, but its identity has no fixed point. Restore the nonemptiness hypothesis of Volume I, Theorem 7.6.2.","counterexample":"p051_l38_counterexample","correction":"p051_l38_corrected"},
+    {"id":"p054_l47","pdf":[54,54],"lines":[46,49],"issue":"The source raises the Jacobian conjecture as an unsolved question. The proposition is formulated at p054_l45, and the local result at p054_l48 gives neither a global inverse nor polynomiality."},
+    {"id":"exercise_8_6_7_b","pdf":[63,63],"lines":[25,34],"issue":"At zero the right side is zero and the absolute error cannot be strictly smaller. Delete the center and subtract the base value before comparing. The punctured estimate suffices for the strict local minimum.","counterexample":"exercise_8_6_7_b_counterexample","correction":"exercise_8_6_7_b_corrected"}
+  ],
+  "exclusions": [
+    {"pdf":[1,4],"reason":"Title, publication and licensing information and contents. Edition and attribution are recorded in SOURCE.md."},
+    {"pdf":[5,6],"reason":"Course background, prerequisites, reading sequences and introductory running header. No independent mathematical assertion or exercise."},
+    {"pdf":[7,64],"reason":"Lecture durations, names, historical attributions and cross-references are not separate claims. Graphs and diagrams are treated through their defining equations and mathematical properties."},
+    {"pdf":[64,64],"reason":"Running header and page number only."},
+    {"pdf":[209,217],"reason":"Further reading, index and notation lists are navigation resources."}
+  ]
+}
