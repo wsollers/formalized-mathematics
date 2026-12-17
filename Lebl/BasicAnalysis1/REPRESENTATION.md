@@ -43,4 +43,45 @@ exercise parts have separate records. Helpers are not separate book items.
   The two copies of these ranks index positive and negative fractions,
   and `none` indexes zero.
 
+## Chapter 1
+
+- **Order and arithmetic.** Use `LinearOrder`, `Field` and
+  `IsStrictOrderedRing` together. Closure is part of the types of the
+  operations. `LeastUpperBoundProperty` requires a witness only for
+  nonempty sets bounded above. Theorem 1.2.1 expresses uniqueness as an
+  order-preserving field isomorphism fixing the rational embedding.
+  Comparing areas means pulling back a strict order along an injective
+  measurement, not asserting geographic facts. The three labels in the
+  field-table problem are in `ZMod 3`; `Word` uses `Fin 26` from a to z.
+  In the reordered naturals, completed naturals, two chains and countable
+  lists, index zero stands for the book's first element.
+- **Bounds.** `IsLUB` and `IsGLB` express actual bounds; real `sSup` and
+  `sInf` are used with the needed existence hypotheses. Empty and unbounded
+  cases use images in `EReal`. The three predicates in `p034_l06` mark
+  the specified indeterminate forms rather than adopting Mathlib's total
+  arithmetic at those inputs. A real supremum of a rational set takes the
+  image under the rational cast. The Dedekind-cut construction uses that
+  convention. Rational powers and the cut construction are related to
+  Mathlib real powers by explicit equalities; the latter bridge uses
+  continuity. Bounded functions have an absolute bound on their domain.
+- **Intervals and size.** The nine shapes require distinct ordered finite
+  endpoints when there are two; order-connected singletons and the empty
+  set are not book intervals. `BijOn` expresses a bijection on a restricted
+  domain. The dyadic rearrangement assigns internal boundaries to the
+  block on their left. The nested-gap argument uses the least enumeration
+  index in each gap, then takes the supremum of the left endpoints.
+- **Positional fractions.** `d i : Fin b` is the book's digit in position
+  `i + 1`. A prefix of length zero is allowed and equals zero, so adjoining
+  it does not affect the supremum. `p045_l29` identifies the truncation
+  supremum with `Real.ofDigits`. `residual d n` is the value of the shifted
+  stream, not the unscaled error. `regular` excludes zero residuals:
+  complementing the usual floor digits of `1 - x` implements the book's
+  strict lower bound. `ordinary` excludes residuals of one. Thus a
+  terminating interior value has two streams, while zero and one each have
+  only one with fixed integer part zero. Finite decimals use a nonnegative
+  numerator and natural exponent; `p048_l34` relates this to signed integer
+  data. In a period witness `N` counts skipped digits, so repetition begins
+  at position `N + 1`. The square code rescales both inputs to `[1/2,1]`
+  before interleaving, so neither input needs a special zero convention.
+
 See [SOURCE.md](SOURCE.md) for the edition and location convention.

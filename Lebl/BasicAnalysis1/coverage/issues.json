@@ -1,6 +1,7 @@
 {
   "open": [
-    {"id":"exercise_0_3_26","pdf":[21,21],"lines":[45,55],"issue":"With no nonemptiness assumption on the index type, subtracting the empty union from A gives A but intersecting an empty family of differences gives the ambient universe. Take A empty in Unit. The equality holds for inhabited indices, including all infinite families; the second identity needs no restriction.","counterexample":"exercise_0_3_26_counterexample","correction":"exercise_0_3_26_corrected"}
+    {"id":"exercise_0_3_26","pdf":[21,21],"lines":[45,55],"issue":"With no nonemptiness assumption on the index type, subtracting the empty union from A gives A but intersecting an empty family of differences gives the ambient universe. Take A empty in Unit. The equality holds for inhabited indices, including all infinite families; the second identity needs no restriction.","counterexample":"exercise_0_3_26_counterexample","correction":"exercise_0_3_26_corrected"},
+    {"id":"p034_l14","pdf":[34,34],"lines":[13,15],"issue":"The unqualified finite-set statement fails for the empty real set: no member can attain a bound. The cited Exercise 1.1.2 explicitly assumes nonemptiness. Both a counterexample and the corrected assertion are included.","counterexample":"p034_l14_counterexample","correction":"p034_l14_corrected"}
   ],
   "exclusions": [
     {"pdf":[1,4],"reason":"Publication and contents material; not part of a numbered chapter."},
@@ -11,6 +12,15 @@
     {"pdf":[18,18],"lines":[37,37],"reason":"Cultural aside about the notation for aleph zero."},
     {"pdf":[19,19],"lines":[69,70],"reason":"Biographical footnote."},
     {"pdf":[22,22],"lines":[1,2],"reason":"Blank page apart from running header."},
+    {"pdf":[23,23],"lines":[6,8],"reason":"Motivation for assuming the real system; the structural properties and uniqueness up to isomorphism have separate records."},
+    {"pdf":[24,24],"lines":[35,36],"reason":"Biographical attribution only."},
+    {"pdf":[25,25],"lines":[42,43],"reason":"Music analogy and external link, not a specified mathematical tuning model; the irrationality claim is included."},
+    {"pdf":[30,30],"lines":[9,12],"reason":"Advice about discovering and writing a proof."},
+    {"pdf":[31,31],"lines":[53,55],"reason":"Historical attribution of the Archimedean property."},
+    {"pdf":[35,35],"lines":[48,49],"reason":"Biographical attribution only."},
+    {"pdf":[41,41],"lines":[40,43],"reason":"Editorial scope conventions incorporated into the definition of an interval."},
+    {"pdf":[48,48],"lines":[50,51],"reason":"Historical anecdote only; the mathematical assertion about a square bijection is recorded."},
+    {"pdf":[50,50],"reason":"Blank apart from the page number and header."},
     {"pdf":[301,312],"reason":"Reading list, index and notation resources used for navigation."}
   ]
 }
