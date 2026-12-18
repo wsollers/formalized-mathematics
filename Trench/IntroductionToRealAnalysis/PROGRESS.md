@@ -10,7 +10,8 @@ totals include separate records for corrections and counterexamples.
 | 1 | The Real Numbers, §§1.1–1.3, PDF 10–38, printed 1–29 | 59 | 256 | 7 | 8 |
 | 2 | Differential Calculus of Functions of One Variable, §§2.1–2.5, PDF 39–121, printed 30–112 | 173 | 524 | 58 | 34 |
 | 3 | Integral Calculus of Functions of One Variable, §§3.1–3.5, PDF 122–187, printed 113–178 | 88 | 300 | 30 | 17 |
-| **Total** | **1,234 records** | **320** | **1,080** | **95** | **59** |
+| 4 | Infinite Sequences and Series, §§4.1–4.5, PDF 188–290, printed 178–280 | 156 | 495 | 134 | 30 |
+| **Total** | **1,893 records** | **476** | **1,575** | **229** | **89** |
 
 ## Chapter 1
 
@@ -110,5 +111,47 @@ The [17 open originals](coverage/issues.json) comprise:
 
 These are uncompiled proof drafts, not verified results.
 
-**Next:** Chapter 4, PDF 188 (printed 178 again). Selected answers resume
-on PDF 564 at line 88.
+## Chapter 4
+
+The 41 modules cover PDF 188–290 and the selected answers from 564:88
+through 567:70. The [659 records](coverage/manifest.json) include 146
+links to selected answers and 23 hint links. The exercise counts exclude
+independent answer claims, corrections and counterexamples.
+
+| Section | Headings | Exercise records | Implemented | Referenced | Open |
+|---|---:|---:|---:|---:|---:|
+| 4.1 Real sequences | 35 | 64 | 51 | 13 | 0 |
+| 4.2 Subsequences and sequential criteria | 13 | 19 | 16 | 3 | 0 |
+| 4.3 Numerical series | 43 | 89 | 78 | 8 | 3 |
+| 4.4 Function sequences and series | 31 | 65 | 54 | 9 | 2 |
+| 4.5 Power series | 34 | 58 | 52 | 4 | 2 |
+| **Total** | **156** | **295** | **251** | **37** | **7** |
+
+The [30 open originals](coverage/issues.json) comprise:
+
+- **Seven exercises.** 4.3.28 and 4.5.4 need nonzero rational functions.
+  In 4.3.34 one residue class is unspecified; 4.3.41(b) uses negative
+  indices in a one-sided sequence. The correction uses the absolute
+  index difference. In 4.4.13(a) the approach must stay inside the
+  uniformity set. In 4.4.19(b) even uniform convergence of absolute
+  values cannot justify comparing separate suprema. In 4.5.8(f) zero
+  parameters can terminate the series or make the quotient undefined.
+- **Theorem 4.3.23 and fourteen supporting claims.** Summing at the cut
+  indices instead of consecutive block indices can omit mass. Other
+  issues include strict estimates at equality, offsets, a phase exclusion,
+  domains and endpoint values, and incorrect exponents or signs. One
+  proof gap remains distinct from the printing issues: in Example 4.4.9
+  the derivative formula and uniform convergence on compact subsets
+  are drafted, but divergence of the derivatives is shown only at 1/2.
+  The doubling argument does not cover every interior point.
+- **Eight selected answers.** The two disputed limits in 4.1.4(b,c)
+  are 1 and 0. The series in 4.3.17(d) diverges. The answers for
+  4.4.19(b) and 4.5.8(f) inherit the exercise defects. The arctangent
+  derivatives alternate in 4.5.17, the degree-five coefficient in
+  4.5.24(a) is −1/30, and the stated recurrence in 4.5.28 has complex
+  conjugate roots, not the two real roots of the opposite-sign recurrence.
+
+**Lean was not run; the proof drafts remain unverified.**
+
+**Next:** Chapter 5, PDF 291 (printed 281). Selected answers resume
+on PDF 567 at line 71.

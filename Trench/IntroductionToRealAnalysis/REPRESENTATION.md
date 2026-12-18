@@ -169,3 +169,46 @@ interpretations.
 Open originals have no Lean declaration; `coverage/issues.json` links them
 to witnesses and corrected statements. See `SOURCE.md` for attribution,
 license and page conventions.
+
+## Chapter 4
+
+- **Indices and limits.** A sequence has type `ℕ → ℝ`. `p189_l04` shifts
+  an integer origin to zero; `idx n` is the positive index `n+1`.
+  Convergence and tail tests are invariant under dropping a finite
+  prefix. A value at a pole before the regular tail is never used to
+  determine the value of an ordered sum. `Lim` and `conv` are finite
+  limits; `liftSeq`, `eHigh`, `eLow` and `ClusterValue` use `EReal`
+  when escape or unbounded envelopes matter. A subsequence is given by
+  a strictly increasing selector. For 4.1.22 the reciprocal limit is
+  zero for either escaping denominator, not for a denominator tending
+  to zero. Approach filters in 4.4.13 can be one-sided.
+- **Series of numbers.** `Lebl.BasicAnalysis1.Chapter02.OrderedSum`
+  takes the limit of `prefixSum` over `Finset.range n`, excluding index
+  `n`. A tail starting at `m` and ending before `n` uses `Ico m n`.
+  `p211_l03` permits extended limits. `absolute` asks for convergence
+  of the absolute terms; `absoluteBridge` connects this to `Summable`
+  over the reals. Conditional series retain enumeration order through
+  grouping, rearrangement and `Convolution`. The forward Raabe expression
+  uses the next term divided by the current one, so the threshold is −1.
+  Polynomial degrees in a rational weight are compared only after the
+  zero-polynomial cases have been separated.
+- **Function sequences and series.** `PW` and `UC` distinguish pointwise
+  and uniform convergence on a specified set. `p246_l35` is the supremum
+  of extended norms, so unbounded functions can have infinite magnitude.
+  `FunctionPartialSum`, `PointwiseSeriesOn` and `UniformSeriesOn` come
+  from Bruckner Chapter 9. `strongAbs` means uniform convergence of the
+  series of absolute values, not summability of the individual suprema.
+  `p265_l102` separates it from uniform convergence plus absolute
+  convergence at every point. The direct integral estimates in 4.4.15–16
+  do not use the bounded convergence theorem.
+- **Power series.** `Power u z` uses displacement `z = x−a`; a radius
+  belongs to the coefficient sequence, not the numerical center.
+  `inside` gives absolute convergence strictly within a radius; `Radius`
+  also records divergence outside. Neither settles the endpoints.
+  `entire` handles infinite radius. Abel limits use the inward filter
+  and an ordered sum at the relevant endpoint. `row` retains zero
+  coefficients as well as nonzero ones. The product and division
+  calculations use `Convolution` and `LongDivision` with local function
+  representations, and `sinc` removes the origin singularity in 4.5.27.
+  The two geometric sequences in 4.5.28 use complex coefficients; the
+  recovered real sum is still an ordered limit.

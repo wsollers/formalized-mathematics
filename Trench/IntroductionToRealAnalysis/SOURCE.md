@@ -38,5 +38,8 @@ the unlabeled classifications on 563 lines 27–35 belong to 2.5.13.
 Chapter 3's rendered pages confirm 88 exercise headings, split 17/10/23/30/8. Its selected
 answers run from PDF 563 line 59 through PDF 564 line 87 (printed 553–554);
 the next section on 564 begins Chapter 4. The Chapter 3–4 boundary repeats
-printed page 178. Counts after Chapter 3 are navigation estimates pending
-chapter review.
+printed page 178. Chapter 4's rendered pages confirm 156 exercise headings,
+split 35/13/43/31/34. Its selected answers occupy PDF 564 line 88 through
+567 line 70 (printed 554–557). The last extrema pair for 4.1.25 belongs
+to part (d) despite a repeated (c) label. Counts after Chapter 4 are
+navigation estimates pending chapter review.
