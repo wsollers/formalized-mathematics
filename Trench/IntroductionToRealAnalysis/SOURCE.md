@@ -1,0 +1,35 @@
+# Introduction to Real Analysis
+
+William F. Trench, free hyperlinked edition 2.04 (December 2013).
+The [requested Trinity download](https://digitalcommons.trinity.edu/cgi/viewcontent.cgi?article=1006&context=mono)
+returned HTTP 403. The [copy used here](https://upload.wikimedia.org/wikipedia/commons/0/07/Introduction_to_Real_Analysis.pdf)
+identifies the [Trinity record](https://digitalcommons.trinity.edu/mono/7/) on PDF 1.
+Its 587 pages have SHA-256
+`05d6b589b0d28181ef484984c90f4301515ccfbc4d082caa8f40470d985ae472`.
+No byte identity with the requested download is assumed.
+
+Attribution: William F. Trench, *Introduction to Real Analysis*, edition above.
+Adapted source material is licensed under
+[CC BY-NC-SA 3.0 Unported](https://creativecommons.org/licenses/by-nc-sa/3.0/)
+as specified on PDF 2–3, not under a generic hosting-site license. Changes here
+are independent Lean formulations, new proof drafts, summaries and corrections;
+no textbook, page images, extracted text or solution manual are included.
+
+PDF references are one-based, inclusive. Subtract 9 from PDF 10–187 and 10
+from PDF 188 onward: printed 178 occurs twice. Line endpoints use PyMuPDF
+2.2 `get_text("text").splitlines()` counted from 1, including headers, on
+the first and last pages. Renderings govern ambiguous symbols.
+
+| Chapter | PDF | Exercise headings by section | Selected answers (PDF) |
+|---|---:|---|---|
+| 1 Real numbers | 10–38 | 12/23/24 | 560–561 |
+| 2 Differentiation | 39–121 | 41/34/28/46/24 | 561–563 |
+| 3 Integration | 122–187 | 17/10/23/30/8 | 563–564 |
+| 4 Sequences and series | 188–290 | 35/13/43/31/34 | 564–567 |
+| 5 Several variables | 291–370 | 33/15/25/25 | 567–569 |
+| 6 Vector differentiation | 371–444 | 22/23/23/20 | 569–574 |
+| 7 Multiple integration | 445–527 | 31/24/25 | 575 |
+| 8 Metric spaces | 528–559 | 30/12/8 | — |
+
+PDF 1–9 includes the preface (7–9); the index starts at 576, not 575.
+Counts after Chapter 1 are navigation estimates pending chapter review.

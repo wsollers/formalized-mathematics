@@ -1,0 +1,17 @@
+{
+  "open": [
+    {"id":"exercise_1_2_8","pdf":[25,25],"lines":[5,24],"issue":"Starting at the exact positive root is stationary. The weak inequalities and the stated error estimate still hold; exclude that initial value for strictness.","counterexample":"exercise_1_2_8_counterexample","correction":"exercise_1_2_8_corrected"},
+    {"id":"exercise_1_2_19_b","pdf":[27,27],"lines":[30,49],"issue":"The preceding definition permits row zero, with alternating sum one. The unsigned identity still holds; restrict cancellation to positive rows.","counterexample":"exercise_1_2_19_b_counterexample","correction":"exercise_1_2_19_b_corrected"},
+    {"id":"p027_l73","pdf":[27,27],"lines":[73,76],"issue":"At zero the quotient has form 0/0, excluded by the source convention. Exercise 1.2.22 proves the formula on its domain and a global identity without division.","counterexample":"p027_l73_counterexample","correction":"exercise_1_2_22"},
+    {"id":"p035_l47","pdf":[35,35],"lines":[47,48],"issue":"Index zero selects zero, not an interior point. Midpoint centers give a permitted finite cover of the same size. This does not dispute compactness.","counterexample":"example_1_3_11_counterexample","correction":"example_1_3_11_corrected"},
+    {"id":"exercise_1_3_17","pdf":[37,37],"lines":[55,56],"issue":"The empty set satisfies both hypotheses. Specify nonemptiness as in the definition of finite extrema. The cover theorem itself includes the empty case.","counterexample":"exercise_1_3_17_counterexample","correction":"exercise_1_3_17_corrected"},
+    {"id":"answer_1_3_1_a","pdf":[560,560],"lines":[45,52],"issue":"The left half-endpoint belongs to both inputs and hence to neither complement; it must be excluded from their union.","counterexample":"answer_1_3_1_a_counterexample","correction":"exercise_1_3_1_a"},
+    {"id":"answer_1_3_2_b","pdf":[560,560],"lines":[57,57],"issue":"The proposed zero endpoint is already excluded at index one. The lower endpoints tend to one, which belongs to every band.","counterexample":"answer_1_3_2_b_counterexample","correction":"exercise_1_3_2_b"},
+    {"id":"answer_1_3_5_a","pdf":[561,561],"lines":[3,4],"issue":"Four set expressions are supplied for three sets. The extra candidate lacks the two boundary points of the gap, including 2; the final expression is the valid interior complement.","counterexample":"answer_1_3_5_a_counterexample","correction":"exercise_1_3_5_a"}
+  ],
+  "exclusions": [
+    {"pdf":[1,9],"reason":"Bibliography, terms, contents and preface; no Chapter 1 result. No external manual or supplement used."},
+    {"pdf":[10,38],"reason":"Navigation, pedagogical remarks and figures duplicating the mathematical declarations. The geometric interpretation of the real line and foundational construction from Peano data are background, not constructions assigned here."},
+    {"pdf":[560,561],"reason":"Repeated answers are cross-linked at their exercises, not counted twice. Distinct assertions and erroneous candidates have separate records. Chapter 2 starts at PDF 561 line 13 in this answer section."}
+  ]
+}
