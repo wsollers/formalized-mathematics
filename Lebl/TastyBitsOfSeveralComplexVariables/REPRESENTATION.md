@@ -551,3 +551,46 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   retains repetitions and forgets order. Nonzero nonunits have a nonempty
   product equal to the element itself. For the converse, a unit is
   associated to the empty product and zero is never factored.
+
+## Appendix E
+
+- In §E.1, simple functions have measurable fibers, finite range and a
+  nonzero locus of **finite measure**, not necessarily finite cardinality.
+  `FiniteSupportLowerIntegral` retains this restriction. On σ-finite
+  spaces the draft identifies it with `lintegral` by truncating simple
+  approximants on a finite-mass exhaustion. The infinite atom explains
+  why this is not the definition used for general integration below.
+- `ℝ≥0∞` allows infinite values and masses. `HasSignedIntegral` uses
+  `EReal` and requires at least one finite sign mass. The Bochner integral
+  represents finite integrals; Jensen does not presume integrability of
+  the composition. The L² pairing conjugates the second factor, hence
+  the reversed order of the Mathlib inner product. Counting integrals
+  use unordered sums; `n + 1` preserves the first index in the example
+  on `[0,1]`. Riemann integrability uses `BoxIntegral` on coordinate boxes.
+- Almost-everywhere limits have measurable representatives. In E.1.4
+  both differentiability and the uniform derivative bound hold off a
+  common null set for all parameters. The derivative is measurable up
+  to null sets by taking a limit of slopes.
+- `p231_l68_general` gives existence on the product σ-algebra by charging
+  measurable rectangles and taking the infimum over countable covers.
+  It does not assert uniqueness. The section-based `Measure.prod` gives
+  the rectangle formula for an s-finite second factor. The two-order
+  formulas use s-finite factors, which include the σ-finite case.
+  For integration on a measurable subset of `Fin n → ℝ`, `iterated`
+  takes one real coordinate at a time after extending by zero.
+  `Integrable` allows representatives changed on product-null sets;
+  the witnesses for E.1.6 distinguish these from an everywhere measurable
+  diagonal. The completed line uses `NullMeasurableSpace` and `completion`.
+- In §E.2 the real inner product places the normal first. A hyperplane
+  needs a nonzero normal, whereas an affine function may be constant.
+  The half-space intersection and singleton-contact formulations use
+  positive ambient dimension. The extreme-point hull in E.2.5 has **no**
+  closure. `intrinsicInterior` is relative to the affine span; an affine
+  retraction reduces relative support to the ambient interior statement.
+  The supremum of minorant values is attained at the contact point.
+- In §E.3 `tsupport` closes the nonzero locus. `ContDiffOn` expresses
+  smoothness on the open set in the relative Urysohn lemma; partition
+  functions are smooth on the entire ambient space. A countable subcover
+  of unit plateaus gives successive weights by multiplying each bump by
+  the unused factors of its predecessors. Local finiteness and `HasSum`
+  are required only on the covered set. The empty set uses an empty family.

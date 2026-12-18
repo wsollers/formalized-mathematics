@@ -327,7 +327,14 @@
     {"id":"p224_l15_original","pdf":[224,224],"lines":[15,17],"issue":"With k the form degree, k = 2 calls for a three-dimensional integration region and divergence. Circulation around a surface needs k = 1. The general surface integral identity still requires C.6."},
     {"id":"p224_l20_domain","pdf":[224,224],"lines":[20,25],"issue":"Each attained upper endpoint rules out openness. The corrected calculation uses a compact region and smooth data up to its edges. An open version needs strict fibers, endpoint traces and integrability."},
     {"id":"p224_l54_boundary","pdf":[224,224],"lines":[53,59],"issue":"The graph and side minor computations do not give a boundary decomposition into admissible patches or account for singular rims, coincidences and their multiplicities. A compact band alone need not have a smooth boundary."},
-    {"id":"p226_l28_original","pdf":[226,226],"lines":[27,29],"issue":"The open set can be empty. Its function ring has equal zero and one, contrary to D.2 (M4). Nonemptiness is necessary and sufficient; the pointwise CommRing structure and unit characterization do not need it."}
+    {"id":"p226_l28_original","pdf":[226,226],"lines":[27,29],"issue":"The open set can be empty. Its function ring has equal zero and one, contrary to D.2 (M4). Nonemptiness is necessary and sufficient; the pointwise CommRing structure and unit characterization do not need it."},
+    {"id":"p230_l03_general","pdf":[230,230],"lines":[3,14],"issue":"An infinite atom admits no nonzero finite-support minorant. The two integrals differ in p230_l03_atom; p230_l03_corrected assumes σ-finiteness."},
+    {"id":"p230_l72","pdf":[230,230],"lines":[72,73],"issue":"Finite-measure support forces every approximant to vanish on an infinite atom. See p230_l72_atom and the σ-finite repair p230_l72_corrected."},
+    {"id":"theorem_E_1_6_i","pdf":[232,232],"lines":[37,40],"issue":"Completeness and rectangle masses alone do not control sections of completed-product null sets. See p232_l39_failure; the s-finite theorem is separate."},
+    {"id":"theorem_E_1_6_ii","pdf":[232,232],"lines":[37,45],"issue":"One order on the section-based product can recover a nonmeasurable indicator from a product-null function; see p232_l41_failure."},
+    {"id":"theorem_E_1_6_iii","pdf":[232,232],"lines":[37,64],"issue":"Outside σ-finiteness the rectangle rule does not select a unique product. In p232_l46_failure a measurable diagonal gives product integral zero and reverse integral one."},
+    {"id":"p234_l12","pdf":[234,234],"lines":[12,13],"issue":"The empty set is compact and convex but has no exposed point. See p234_l12_empty and p234_l12_corrected."},
+    {"id":"p234_l13","pdf":[234,234],"lines":[13,13],"issue":"The hull of the empty compact set is empty. The witness is p234_l12_empty; the nonempty version is p234_l13_corrected."}
   ],
   "exclusions": [
     {"pdf":[1,4],"reason":"Publication details, license, acknowledgments and contents provide identification and navigation."},
@@ -343,6 +350,7 @@
     {"pdf":[204,215],"reason":"Headings, cross-references, names, pedagogical comparisons and the closing reading note have no separate mathematical content. Repeated informal previews are grouped with their precise results. The logarithm-to-Riemann-map proof pointer refers to the Chapter01 square-root construction; the Green approximation step is recorded separately. No exercise headings or solutions occur."},
     {"pdf":[216,224],"reason":"Historical attribution, reading guidance, informal comparisons and the invitation to justify transition regularity have no additional numbered exercises. Figure C.1 is represented by the patch and boundary conditions. The planar Green generalization points back to theorem_B_2. Repeated formulas share records with the corresponding definitions or computations; printed convention conflicts are recorded separately."},
     {"pdf":[225,228],"reason":"The reading pointer and comments on proof length, difficulty and subject classification are not separate mathematical claims. The informal polynomial preservation claim is grouped with D.6. No exercise headings, hints or solutions occur."},
+    {"pdf":[229,235],"reason":"Reading advice, credits, comments on typical applications and repeated descriptions of the same estimates are not separate claims. The series exchange is retained with its absolute-integrability condition. No exercise headings, hints or solutions occur."},
     {"pdf":[236,248],"reason":"Further reading, index and notation lists are navigation aids."}
   ]
 }

@@ -18,7 +18,8 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
-| **Total** | **371 of 371 exercise headings** | **1504** | **81** | **328** |
+| AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
+| **Total** | **371 of 371 exercise headings** | **1593** | **98** | **335** |
 
 ## Chapter00
 
@@ -295,4 +296,40 @@ and prove that nonemptiness is exactly what is needed for `1 ≠ 0`.
 
 **Lean was not run. All AppendixD drafts remain unverified.**
 
-**Next:** Appendix E, real analysis, PDF/printed page 229.
+## AppendixE
+
+Pages 229–235 cover §§E.1–E.3, including E.1.1–E.1.8, E.2.1–E.2.6
+and E.3.1–E.3.3. There are no exercise headings or subparts. The drafts
+include finite-support approximation, convergence and differentiation,
+construction by rectangle covers, Tonelli and Fubini, the integral
+inequalities, separation, density of exposed points, the ordinary hull
+of extreme points, relative affine support and smooth partitions of unity.
+
+**Open:** Two unrestricted simple-function claims fail on an infinite
+atom. The three clauses of E.1.6 need more than completeness and the
+rectangle rule to hold for every choice of product. The examples use
+a section-based product; they do not refute a theorem specific to the
+rectangle-cover construction. Two existence claims for exposed points
+miss nonemptiness. The seven original records remain open; the witnesses
+and qualified results have separate drafts.
+
+## End of book
+
+The source pass covers pages 5–235. Pages 236–248 are further reading,
+index and notation, not another unit. The 2,026 ledger records include
+corrections and counterexamples. Exercise headings count once across
+parts (66 + 122 + 42 + 57 + 18 + 66). Neither count measures proved results.
+
+Earlier open records retain their original status. The later Chapter04
+drafts for `p050_l45`, `p050_l49` and Exercise 2.1.8 are listed above.
+Appendix E supplies exposed points for nonempty compact convex sets, not
+the suggested successive extension argument. Its partition theorem
+does not show that the patched defining function in `p055_l08` has a
+nonvanishing oriented normal. Compact-hole filling alone does not give
+the one-sided CR extension and collar gluing needed in `corollary_3_4_2`.
+Likewise, ambient partitions do not settle the manifold steps of C.6.
+
+**Lean was not run. All drafts, including AppendixE, remain unverified.**
+
+**Next book (not started here):** Lebl, *Guide to Cultivating Complex
+Analysis*, introduction on PDF page 6, Chapter01 on PDF page 8.
