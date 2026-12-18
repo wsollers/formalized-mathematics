@@ -14,7 +14,8 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 200 | 15 | 70 |
-| **Total** | **371 of 371 exercise headings** | **1187** | **51** | **285** |
+| AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
+| **Total** | **371 of 371 exercise headings** | **1190** | **62** | **285** |
 
 ## Chapter00
 
@@ -215,4 +216,14 @@ The relative topology and principal-ideal cases do not supply these results.
 
 **Lean was not run. All Chapter06 proof scripts remain unverified.**
 
-**Next:** Appendix A, basic notation and terminology, PDF/printed page 203.
+## AppendixA
+
+Page 203 has no exercises. The drafts relate positive and zero-based
+indices, identify the fiber of a bijection with the singleton of its
+inverse value, and express compact support using closure in the domain.
+The other records reuse standard facts and definitions. Purely typographic
+conventions are noted in the exclusions. No new gaps were identified.
+
+**Lean was not run. The AppendixA drafts remain unverified.**
+
+**Next:** Appendix B, one-variable results, PDF/printed page 204.

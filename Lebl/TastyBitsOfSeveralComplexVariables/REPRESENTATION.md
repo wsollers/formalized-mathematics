@@ -418,3 +418,20 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   fiber at `q` freezes the second at `bar q`. Restricting the fiber germ,
   changing the defining function on a connected regular complexification,
   and choosing a common smaller patch for regularity are distinct steps.
+
+## Appendix A
+
+- The default dimension of either real or complex coordinate space comes
+  from `Chapter00.PositiveIndex` (`ℕ+`). Its values in the zero-based
+  index type `ℕ` are exactly the numbers at least one. Explicit exceptions
+  still use `Fin n` with unrestricted `n : ℕ`.
+- The ambient type fixes a complement. The standard operators `closure`,
+  `frontier` and `interior` likewise use its topology. In particular, for
+  `f : U → ℂ` the nonzero locus and `tsupport f` are sets of the subtype
+  `U`. Compact support means relative compactness of the former in `U`,
+  not just compactness of its closure in a larger space.
+- `f '' S` and `f ⁻¹' T` require no inverse. A point fiber is the preimage
+  of a singleton. For a bijection, `Equiv.ofBijective` supplies the inverse
+  point and the fiber is exactly its singleton. Restriction uses
+  `S.restrict f`; pointwise agreement on the entire domain is equality
+  of functions, not equality of their defining expressions.

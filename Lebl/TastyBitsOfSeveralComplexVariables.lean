@@ -185,3 +185,4 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Components
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Decomposition
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Segre
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter06.Smooth
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixA.Notation
