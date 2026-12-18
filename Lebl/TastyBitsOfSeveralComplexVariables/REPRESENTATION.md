@@ -484,3 +484,40 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   product of `1 + ‖a k‖`. Primary factors use exponents `1,…,m`,
   with an empty sum at `m = 0`; prescribed principal parts start at
   inverse power one and have a nonzero coefficient at the specified order.
+
+## Appendix C
+
+- `R k` is `Fin k → ℝ`, with the product topology and product Lebesgue
+  measure, not a choice of inner product. A `Patch` carries an ambient
+  open window, a relative source and continuous inverse, a parametrization
+  smooth in ambient coordinates up to the face, and an injective differential.
+  Full charts are the interior model; the last coordinate is nonnegative
+  for upper charts. Curves also admit terminal charts on the other ray.
+  `Boundary M k` uses failure of the source to be a neighborhood in the
+  full coordinate space. It is **not** the ambient frontier.
+- `Orientation` is a covering family with positive transition determinants,
+  not necessarily maximal. For an inward last coordinate on an `m`-patch
+  the outward-first convention gives the restricted coordinates sign
+  `(-1)^m`. For curves the initial endpoint has weight `-1`, the final
+  endpoint `+1`. A signed boundary comparison is not an existence theorem.
+- Tangent arguments are real; the coefficient algebra is the exterior
+  algebra of the dual of their complexification. `Smooth U k` uses finite
+  sums of homogeneous constants multiplied by smooth scalar functions.
+  `Index n k` is a size-`k` subset, read in increasing order. `D` takes
+  real coordinate derivatives and multiplies by the corresponding generator
+  on the **left**. `sections U k` selects representatives zero outside `U`;
+  its differential takes derivatives only inside the open set. The quotient
+  construction uses real linear maps; the singular comparison for real forms
+  is distinct from cohomology with complex coefficients.
+- Chart integration uses **signed** row minors, never absolute values.
+  `HasAtlasIntegral` requires integrable local densities and an unordered
+  sum; subordination uses support closed relative to the manifold. Explicit
+  circle and hemisphere formulas are parametrized integrals. The spherical
+  columns are polar angle then azimuth, with polar angle integrated from
+  zero to `π/2` and azimuth from `-π` to `π`.
+- For `j : Fin (n+1)` the increasing blade omitting `j` acquires the
+  factor `(-1)^j.val` in its differential. `Band` describes **closed**
+  coordinate fibers. `GraphFlux` takes upper minus lower with that factor.
+  The compact-band formula assumes smooth extensions to a neighborhood;
+  the local half-space result uses compactly supported smooth coefficients.
+  Neither definition identifies a general manifold integral by fiat.

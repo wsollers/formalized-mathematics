@@ -16,7 +16,8 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 200 | 15 | 70 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
-| **Total** | **371 of 371 exercise headings** | **1318** | **75** | **308** |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
+| **Total** | **371 of 371 exercise headings** | **1449** | **78** | **327** |
 
 ## Chapter00
 
@@ -255,4 +256,27 @@ the corrections and counterexamples have their own drafts.
 
 **Lean was not run. All AppendixB drafts remain unverified.**
 
-**Next:** Appendix C, differential forms and Stokes, PDF/printed page 216.
+## AppendixC
+
+Pages 216–224 cover C.1–C.6 and their surrounding claims. There are no
+exercise headings or subparts. Drafts include full-rank charts, boundary
+restriction, orientation signs, exterior algebra and coordinate calculus,
+compact-support partitions and integrability, and the circle, domain and
+hemisphere computations. The Stokes work includes a full-space cancellation,
+an outward-first upper-half-space formula, a lower-regularity box reference,
+and the compact coordinate-band calculation via Fubini and the fundamental
+theorem. The last calculation gives a signed sum of graph integrals.
+
+**Open:** Theorem C.6 for general compact oriented manifolds with boundary
+is not proved. The missing steps include compatible boundary orientations,
+pullback and localization on overlaps, and the identification of graph
+integrals with actual boundary integrals. Other gaps include the abstract
+manifold construction, general curve and Möbius orientability arguments,
+ambient extension, arbitrary-support partitions, transfer of null sets,
+the intrinsic de Rham complex and the singular cohomology comparison.
+Separate records distinguish the printed domain, orientation, dimension
+and integration-variable conventions from the corrections or obstructions.
+
+**Lean was not run. All AppendixC drafts remain unverified.**
+
+**Next:** Appendix D, algebra, PDF/printed page 225.
