@@ -1,0 +1,214 @@
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter04.Patching
+import Mathlib.Data.Fin.Embedding
+
+noncomputable section
+namespace Lebl.TastyBitsOfSeveralComplexVariables.Chapter04
+open Chapter01 Set Function Filter Complex
+open scoped ContDiff Topology
+variable {n p q : ℕ} {U : Set (Space (n+1))} {V : Set (Space n)} {c : ℂ}
+
+def face (c : ℂ) (x : Space n) : Space (n+1) := Fin.cons c x
+def drop (z : Space (n+1)) : Space n := fun i => z i.succ
+def liftSet (s : Block n) := s.map (Fin.succEmb n)
+
+lemma face_diff (c : ℂ) : Differentiable ℂ (face (n := n) c) := by
+  apply differentiable_pi.mpr
+  intro i; cases i using Fin.cases <;> simp [face] <;> fun_prop
+
+lemma face_smooth (c : ℂ) : ContDiff ℝ ∞ (face (n := n) c) := by
+  apply contDiff_pi.mpr
+  intro i; cases i using Fin.cases <;> simp [face] <;> fun_prop
+
+lemma face_open (o : IsOpen U) (c : ℂ) : IsOpen (face c ⁻¹' U) := o.preimage (face_diff c).continuous
+
+lemma liftSet_inj : Injective (liftSet (n := n)) := Finset.map_injective _
+lemma liftSet_card (S : Block n) : (liftSet S).card = S.card := Finset.card_map _
+lemma liftSet_sign (S : Block n) (i : Fin n) : signAt (liftSet S) i.succ = signAt S i := by
+  simp [liftSet,signAt,Finset.filter_map,comp_def]
+
+lemma bar_slice {m} {f : Space m → ℂ} {x} (d : DifferentiableAt ℝ f x) (i) :
+    B i f x = Chapter00.Dbar (slice f x i) (x i) := by
+  unfold Chapter00.Dbar Chapter00.p007_l61
+  rw [slice_diff d]
+  rfl
+
+lemma bar_face {f : Space (n+1) → ℂ} {x : Space n} (d : DifferentiableAt ℝ f (face c x)) (i) :
+    B i (f ∘ face c) x = B i.succ f (face c x) := by
+  have e : slice (f ∘ face c) x i = slice f (face c x) i.succ := by
+    funext w
+    apply congrArg f
+    funext j
+    cases j using Fin.cases with
+    | zero => simp [face]
+    | succ j => by_cases t : j = i <;> simp [face,t,update_of_ne]
+  rw [bar_slice (d.comp x ((face_diff c x).restrictScalars ℝ)),e,bar_slice d]
+  simp [face]
+
+def p147_l34 (c : ℂ) (a : Column (n+1)) : Column n :=
+  fun S => a (liftSet S) ∘ face c
+abbrev TangentialTrace := @p147_l34
+
+lemma trace_db {a : Column (n+1)} (o : IsOpen U) (h : degree U q a) (c : ℂ) :
+    degree (face c ⁻¹' U) q (p147_l34 c a) ∧
+      ∀ S, EqOn (db (p147_l34 c a) S) (p147_l34 c (db a) S) (face c ⁻¹' U) := by
+  refine ⟨⟨fun S => (h.1 _).comp (face_smooth c).contDiffOn (mapsTo_preimage _ _),
+    fun S t x hx => h.2 _ (by rwa [liftSet_card]) hx⟩,fun S x hx => ?_⟩
+  change _ = db a (S.map (Fin.succEmb n)) (face c x)
+  unfold db p138_l30
+  rw [Finset.sum_map]
+  apply Finset.sum_congr rfl
+  intro i _
+  change signAt S i * B i (a (liftSet (S.erase i)) ∘ face c) x =
+    signAt (liftSet S) i.succ * B i.succ (a ((S.map (Fin.succEmb n)).erase (Fin.succEmb n i)))
+      (face c x)
+  rw [liftSet_sign,bar_face (der_at o h hx _),← Finset.map_erase]
+  rfl
+
+def liftSlot (S : Slot n p) : Slot (n+1) p := ⟨liftSet S.val,(liftSet_card _).trans S.property⟩
+
+theorem exercise_4_5_6 (o : IsOpen U) (a : Biform U p q) (c : ℂ) (T : Slot n p) :
+    degree (face c ⁻¹' U) q (p147_l34 c (a.val (liftSlot T))) ∧
+      ∀ S, EqOn (db (p147_l34 c (a.val (liftSlot T))) S)
+        (p147_l34 c (db (a.val (liftSlot T))) S) (face c ⁻¹' U) :=
+  trace_db o (a.property _) c
+abbrev TraceCommutesWithBar := @exercise_4_5_6
+
+open Classical in
+def liftColumn (a : Column n) : Column (n+1) :=
+  fun T => if e : ∃ S, liftSet S = T then a e.choose ∘ drop else 0
+
+lemma lift_coeff (a : Column n) (S) : liftColumn a (liftSet S) = a S ∘ drop := by
+  have e : ∃ T, liftSet T = liftSet S := ⟨S,rfl⟩
+  simp [liftColumn,e,liftSet_inj e.choose_spec]
+
+lemma no_normal (a : Column n) {T} (h : (0 : Fin (n+1)) ∈ T) : liftColumn a T = 0 := by
+  have e : ¬ ∃ S, liftSet S = T := by
+    rintro ⟨S,rfl⟩
+    simp [liftSet] at h
+  simp [liftColumn,e]
+
+lemma tangent {T : Block (n+1)} (h : (0 : Fin (n+1)) ∉ T) : ∃ S, liftSet S = T := by
+  refine ⟨Finset.univ.filter (fun i : Fin n => i.succ ∈ T),?_⟩
+  ext i
+  cases i using Fin.cases <;> simp [liftSet,h]
+
+lemma face_drop (x : Space (n+1)) : face (x 0) (drop x) = x := by
+  funext i; cases i using Fin.cases <;> simp [face,drop]
+
+lemma lift_closed (o : IsOpen V) {a : Column n} (h : Cycle V q a) :
+    Cycle (drop ⁻¹' V) q (liftColumn a) := by
+  have w : IsOpen (drop ⁻¹' V) := o.preimage (by unfold drop; fun_prop)
+  have d : degree (drop ⁻¹' V) q (liftColumn a) := by
+    constructor
+    · intro T
+      by_cases m : 0 ∈ T
+      · rw [no_normal _ m]; exact contDiffOn_const
+      obtain ⟨S,rfl⟩ := tangent m
+      rw [lift_coeff]
+      exact (h.1.1 S).comp (by unfold drop; fun_prop) (mapsTo_preimage _ _)
+    intro T t
+    by_cases m : 0 ∈ T
+    · rw [no_normal _ m]; exact EqOn.refl _ _
+    obtain ⟨S,rfl⟩ := tangent m
+    rw [lift_coeff]
+    exact fun x hx => h.1.2 S (by rwa [liftSet_card] at t) hx
+  refine ⟨d,fun T x hx => ?_⟩
+  by_cases m : 0 ∈ T
+  · apply Finset.sum_eq_zero
+    intro i hi
+    by_cases t : i = 0
+    · subst i
+      obtain ⟨S,e⟩ := tangent (Finset.notMem_erase 0 T)
+      rw [bar_slice (der_at w d hx _),← e,lift_coeff]
+      have eq : slice (a S ∘ drop) x 0 = fun _ => a S (drop x) := by
+        funext z; apply congrArg (a S); funext j; simp [drop]
+      simp [eq,Chapter00.Dbar,Chapter00.p007_l61]
+    rw [no_normal a (Finset.mem_erase.mpr ⟨t.symm,m⟩)]
+    simp [B,p132_l37,barred]
+  obtain ⟨S,rfl⟩ := tangent m
+  have id : p147_l34 (x 0) (liftColumn a) = a := by
+    funext T y; simp [p147_l34,lift_coeff,drop,face]
+  have r := (trace_db w d (x 0)).2 S (show drop x ∈ face (x 0) ⁻¹' (drop ⁻¹' V) by
+    rw [mem_preimage,face_drop]; exact hx)
+  rw [id,h.2 S hx,p147_l34,comp_apply,face_drop] at r
+  exact r.symm
+
+lemma extend_column (o : IsOpen U) (c : ℂ)
+    (van : Subsingleton (Dolbeault o 0 (q+1))) {a : Column n}
+    (h : Cycle (face c ⁻¹' U) q a) :
+    ∃ b, Cycle U q b ∧ ∀ S, EqOn (p147_l34 c b S) (a S) (face c ⁻¹' U) := by
+  let W := U ∩ drop ⁻¹' (face c ⁻¹' U)
+  have w : IsOpen W := o.inter ((face_open o c).preimage (by unfold drop; fun_prop))
+  have hit (x) (hx : x ∈ U) (t : x 0 - c = 0) : x ∈ W :=
+    ⟨hx,by rw [mem_preimage,mem_preimage,← sub_eq_zero.mp t,face_drop]; exact hx⟩
+  obtain ⟨b,d,e⟩ := p148_l26 o w inter_subset_left
+    (f := fun x => x 0 - c) (by fun_prop) hit van
+    (cycle_restrict (lift_closed (face_open o c) h) inter_subset_right)
+  refine ⟨b,d,fun S x hx => ?_⟩
+  rw [p147_l34,comp_apply,e _ _ hx (by simp [face]),lift_coeff]
+  simp [drop,face]
+
+theorem theorem_4_5_3_coordinate (o : IsOpen U) (c : ℂ)
+    (van : Subsingleton (Dolbeault o p (q+1))) (a : Slot n p → Column n)
+    (h : ∀ T, Cycle (face c ⁻¹' U) q (a T)) :
+    ∃ b : Slot (n+1) p → Column (n+1), (∀ T, Cycle U q (b T)) ∧
+      ∀ T S, EqOn (p147_l34 c (b (liftSlot T)) S) (a T S) (face c ⁻¹' U) := by
+  classical
+  choose u d e using fun T => extend_column o c
+    ((vanish_at_slot o (liftSlot T)).mp van) (h T)
+  let b (R : Slot (n+1) p) := if s : ∃ T, liftSlot T = R then u s.choose else 0
+  refine ⟨b,fun R => ?_,fun T S => ?_⟩
+  · unfold b; split
+    · exact d _
+    exact ⟨grade_zero,fun S _ _ => db_zero S⟩
+  have l : ∃ R, liftSlot R = liftSlot T := ⟨T,rfl⟩
+  have v : l.choose = T := Subtype.ext (liftSet_inj (congrArg Subtype.val l.choose_spec))
+  simpa only [b,dif_pos l,v] using e T S
+abbrev CoordinateClosedExtension := @theorem_4_5_3_coordinate
+
+lemma descend_column (o : IsOpen U) (c : ℂ)
+    (low : Subsingleton (Dolbeault o 0 (q+1))) (high : Subsingleton (Dolbeault o 0 (q+2))) :
+    Subsingleton (Dolbeault (face_open o c) 0 (q+1)) := by
+  apply (p139_l07 _).mpr
+  intro a h
+  obtain ⟨b,d,t⟩ := extend_column o c high h
+  obtain ⟨v,u,e⟩ := (p139_l07 _).mp low _ d
+  obtain ⟨g,w⟩ := trace_db o u c
+  refine ⟨_,g,fun S x hx => (w S hx).trans ?_⟩
+  exact (e (liftSet S) hx).trans (t S hx)
+
+theorem corollary_4_5_4_coordinate (o : IsOpen U) (c : ℂ)
+    (low : Subsingleton (Dolbeault o p (q+1))) (high : Subsingleton (Dolbeault o p (q+2))) :
+    Subsingleton (Dolbeault (face_open o c) p (q+1)) := by
+  cases isEmpty_or_nonempty (Slot n p) with
+  | inl h => exact ⟨fun _ _ => funext fun i => isEmptyElim i⟩
+  | inr h =>
+    obtain ⟨T⟩ := h
+    exact (vanish_at_slot _ T).mpr (descend_column o c
+      ((vanish_at_slot _ (liftSlot T)).mp low) ((vanish_at_slot _ (liftSlot T)).mp high))
+abbrev ConsecutiveVanishingDescends := @corollary_4_5_4_coordinate
+
+theorem corollary_4_5_5_coordinate (o : IsOpen U) (c : ℂ)
+    (h : ∀ q, 1 ≤ q → q ≤ n → Subsingleton (Dolbeault o 0 q)) :
+    ∀ j, 1 ≤ j → j < n → Subsingleton (Dolbeault (face_open o c) 0 j) := by
+  rintro (_|j) p t
+  · omega
+  exact corollary_4_5_4_coordinate o c (h _ p (by omega)) (h _ (by omega) (by omega))
+abbrev IntermediateVanishingDescends := @corollary_4_5_5_coordinate
+
+theorem p148_l03 (o : IsOpen U) (c : ℂ) (van : Subsingleton (Dolbeault o 0 1))
+    {f : Space n → ℂ} (h : DifferentiableOn ℂ f (face c ⁻¹' U)) :
+    ∃ F, DifferentiableOn ℂ F U ∧ EqOn (F ∘ face c) f (face c ⁻¹' U) := by
+  let a : Column n := fun T => if T = ∅ then f else 0
+  have d : degree (face c ⁻¹' U) 0 a := by
+    refine ⟨fun T => ?_,fun T t => ?_⟩
+    · unfold a; split
+      · exact holo_smooth (face_open o c) h
+      exact contDiffOn_const
+    simp [a,show T ≠ ∅ by simpa using t,EqOn]
+  have t := (p139_l13 (face_open o c) d).mpr (by simpa [a] using h)
+  obtain ⟨b,g,e⟩ := extend_column o c van t
+  exact ⟨b ∅,(p139_l13 o g.1).mp g,by simpa [p147_l34,liftSet,a] using e ∅⟩
+abbrev CoordinateFunctionExtension := @p148_l03
+
+end Lebl.TastyBitsOfSeveralComplexVariables.Chapter04

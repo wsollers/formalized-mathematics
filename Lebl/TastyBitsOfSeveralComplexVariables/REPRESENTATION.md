@@ -256,3 +256,74 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   slice has a local slope bound, so horizontal bisection and Cauchy's
   theorem leave only thin rectangles with small oscillation. Two such
   directions suffice to recover a possibly tangent line by composition.
+
+## Chapter04
+
+### Plane integrals and compact support (§§4.1–4.3)
+
+- `volume` on ℂ is positive real area. The ordered wedge `dz ∧ d z̄`
+  is −2i times that area. Consequently `areaTerm U g z` integrates
+  `g w / (w-z)` against area and multiplies by −1/π. A value assigned to
+  the integrand at the pole does not remove the need for integrability.
+  The centered circle average uses the angular interval [−π,π] and
+  normalization 1/(2π). The centered formula uses globally C¹ data,
+  not the weaker boundary regularity of the general open theorem.
+- `potential L` integrates the translated density against a fixed inverse
+  variable. Compact support supplies a local common bound for the
+  parameter derivatives. Smooth means `ContDiff ℝ ∞`; the bounded-domain
+  solver assumes a smooth representative on an open neighborhood of the
+  closure. Differentiability over ℂ means joint holomorphy on open sets.
+- `Solves` includes smoothness and all coefficient identities. The
+  closed support of a form is the union of the `tsupport`s of its
+  coefficients. A second coordinate is essential for transverse
+  vanishing, not for existence of the plane integral. For compact-hole
+  filling we subtract a single entire-space solution from two cutoff
+  potentials. Their difference gives the original data; the exterior
+  correction vanishes on unbounded components. Uniqueness is `EqOn`
+  on the domain, not global equality of arbitrary representatives.
+
+### Forms and extension (§§4.4–4.5)
+
+- `Block n` is a finite set of `Fin n` indices, read in increasing order.
+  `Slot n p` fixes its cardinality. A `Column n` uses all barred blocks
+  with off-degree coefficients required to vanish on the relevant open
+  set. `Biform` indexes these columns by the unbarred slots. Barred
+  differentials come **first**; converting from unbarred-first order
+  multiplies a bidegree by (−1)^(pq). Each insertion counts the strictly
+  smaller indices. `Leibniz` uses finite sums of constant covector words
+  in the exterior algebra of pairs of real-coordinate coefficient lists
+  over ℂ, without imposing sorted order on intermediate wedge products.
+- `Dolbeault` is a product of quotient spaces. All representatives are
+  ambient functions but equalities of coefficients and primitives are
+  restricted to the open set. Changes outside it represent the same
+  class. At barred degree zero only a zero restriction is exact.
+  Vanishing is `Subsingleton`; a nonzero class disproves it. In
+  degree one `firstExact` is the scalar system. At higher degrees
+  local primitives stabilize after exact cutoff corrections; degree
+  one instead uses finite Taylor sums and geometric error bounds.
+- An `AffineChart k n` has a split injection and a chosen left inverse.
+  Its intrinsic dimension is k, not n−k. The adapted face has coordinate
+  zero fixed to a complex constant; `Fin.succEmb` inserts the remaining
+  indices without changing their order. `embedTail` iterates this
+  construction. Results marked `coordinate` do not assume that a general
+  biholomorphism acts on the quotient. The proof of Theorem 4.5.6 needs
+  only coordinate faces: lift a Bézout identity on one slice, then
+  divide its vanishing discrepancy by the remaining linear coordinate.
+
+### Cousin data (§4.6)
+
+- `Cover` allows arbitrary index types, empty overlaps and repeated
+  indices. Additive transitions use `f i - f j`; multiplicative ones use
+  `f i / f j` with nowhere-zero factors. Meromorphic representatives keep
+  their dense regular loci and local fraction equations from Chapter01.
+  Smooth partitions use a closed graph over the open set so the support
+  conditions are relative to the domain, not to its closure.
+- `ReducedEquation` tests the differential on the zero locus. Ratios are
+  expressed by product identities across zeros, not by evaluating division
+  at zero. A refinement by balls has convex overlaps. Choose a branch
+  for one orientation of each pair and negate it for the reverse pair.
+  The logarithmic defect on triple overlaps is an integral multiple of 2πi. A
+  continuous splitting yields local logarithms whose differences have
+  holomorphic exponentials. For prescribed orders, each zero carries a
+  positive integer power and a local nonvanishing factor; no enumeration
+  of the discrete set or convergence of an infinite product is assumed.

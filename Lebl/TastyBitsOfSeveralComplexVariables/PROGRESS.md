@@ -11,7 +11,8 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 253 | 8 | 4 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 239 | 13 | 122 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
-| **Total** | **230 of 371 exercise headings** | **702** | **31** | **158** |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
+| **Total** | **287 of 371 exercise headings** | **874** | **34** | **206** |
 
 ## Chapter00
 
@@ -115,4 +116,40 @@ functions that are constant on each Hopf orbit.
 Only source, renders and coverage text were reviewed. **Lean was not run;
 all Chapter03 proofs are unverified.**
 
-**Next:** Chapter04, the ∂̄ problem, PDF/printed page 130.
+## Chapter04
+
+The 223 records account for 57 exercise headings (4, 4, 8, 23, 12 and 6
+by section), including both parts of 4.1.3, 4.2.3, 4.3.7 and 4.6.1.
+The 76 exercise records include 57 drafts, one direct reference and 18
+open records. They distinguish individual conclusions, restricted versions
+and counterexamples from the unqualified claims.
+
+The drafts derive compact plane reproduction by polar integration and
+use a fixed singularity for parameter differentiation. They cover compact
+support and uniqueness in higher dimension, Hartogs filling, analytic
+boundary data, the local and global polydisc arguments, first cohomology
+obstructions, coordinate hyperplane extension, a Bézout proof of the
+intermediate-vanishing criterion, and the two Cousin problems.
+
+**Chapter02 cross-references:** `Chapter04/Hartogs.lean` now supplies
+`theorem_4_3_1` for `p050_l45` and `p135_l11_shell` for `p050_l49`.
+The latter uses `p135_l11_convex`, which also addresses Exercise 2.1.8
+on general open sets without the suggested exposed-point argument.
+These are later unverified drafts; the earlier chapter's original
+ledger and counts have been left intact.
+
+**Open:** Arbitrary piecewise smooth boundary integration, smooth
+Hartogs–Bochner filling, extension with varying two-dimensional fibers,
+invariance under general coordinate changes, Cartan and Malgrange
+vanishing, the ball and punctured-product cases, localization at Levi
+boundary points, and the topological classification of multiplicative
+obstructions remain incomplete. No proof uses these as axioms.
+
+The ledger flags the omitted dimension bound in 4.3.2, the empty compact
+set in 4.4.8, the overlarge section dimension in 4.5.11 and the need to
+control the continuous definer away from the hypersurface in 4.6.5.
+
+Only source, renders and coverage text were reviewed. **Lean was not run;
+all Chapter04 proofs are unverified.**
+
+**Next:** Chapter05, integral kernels, PDF/printed page 157.
