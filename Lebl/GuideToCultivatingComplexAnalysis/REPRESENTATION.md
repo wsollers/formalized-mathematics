@@ -317,3 +317,64 @@ All Chapter 5 declarations are unverified drafts. Lean was not run.
   enlargement, which absorbs a tail into the same piece as the limit.
   `UnitCycle`, `NullIn`, `Filled` and the multiplicity count are the
   earlier chapter notions, not new topological or area conventions.
+
+## Chapter 7
+
+- `Harmonic u U` specializes `InnerProductSpace.HarmonicOnNhd` to
+  `u : ℂ → ℝ`. On an open set it is equivalent to real `C²` regularity
+  and vanishing Laplacian. On a closed disc it asks for harmonicity
+  in a neighborhood, **not** merely continuous boundary values.
+  `Dirichlet U f u` separately states continuity of the trace on the
+  frontier, continuity of `u` on the closure, harmonicity in `U` and
+  pointwise boundary agreement. Equality of solutions is `EqOn`.
+- `slope` is twice the Wirtinger derivative. Real-part lifts are
+  holomorphic maps to `ℂ`; `HarmonicConjugate` is a relation between
+  two real functions. The series stores the coefficients of half a
+  normalized lift. `paired` adds a term and its conjugate even at
+  index zero, so the book’s single constant is `2*c 0 = u p`. Higher
+  positive frequencies are unchanged. For the wave-equation remark,
+  `z.re` is position and `z.im` is time.
+- `Density` includes `1/(2π)` and integrates against `dt`. Mathlib’s
+  `poissonKernel` is instead integrated with `Real.circleAverage`,
+  which supplies the normalization. `symmetricAverage` moves the
+  angular interval to `[-π,π]`. For the tail bound the empty angular
+  set has supremum zero in the nonnegative convention. `extension`
+  uses the given data on the rim; `ComplexPoisson` treats the two
+  real coordinates separately. The area mean divides by `π*r²`.
+  `HalfPlaneIntegral` uses the whole real line and the Cauchy density
+  with factor `1/π`, and returns the actual trace at height zero.
+- The integrable trace remark uses `CircleIntegrable` on an actual
+  representative so continuity at a specified point makes sense.
+  A local bound on the derivative of the complex kernel controls
+  differentiation against the trace. The boundary estimate uses the
+  full angular L¹ mean of the oscillation to control the far arc.
+- Jump and log series use index `n : ℕ` for the book’s `n+1`; the
+  first geometric weight is `1/2`. The jump primitive agrees with
+  `Lebl.BasicAnalysis1.Chapter05.area` on each initial subinterval.
+  Compact convergence and compact escape are quantified over every
+  compact subset of the open domain. For Harnack comparison the class
+  is nonnegative, whereas `Martin` requires strict interior positivity.
+- The punctured-domain formula is `u = g - C*log ‖z-p‖` with `C ≥ 0`;
+  its flux uses the *negative* radius times the normalized mean of
+  the outward derivative. Odd reflection uses continuous zero trace.
+  The finite-exception results impose continuity only off the listed
+  boundary set; uniqueness only needs boundedness of the difference.
+- `Value = WithBot ℝ` includes minus infinity, not plus infinity.
+  Upper semicontinuity is relative; the limsup criterion includes
+  local boundedness above because `Value` is only conditionally
+  complete. `Superharmonic` encodes the negative in the dual order.
+  `UpperMean` takes the infimum of normalized real continuous
+  majorants. `StepUpperIntegral` and `angularSteps` use bounded
+  step functions with finitely many exceptional points. The angular
+  comparison tapers near both the jumps and the argument cut. No
+  real-valued default integral stands for a divergent negative part.
+  For bounded-above traces `lebesgueMean` takes the infimum over
+  Lebesgue means of `max(f,-n)` for natural `n`, with bottom treated
+  as `-n` before integration. Lipschitz upper approximants give both
+  integrability of each truncation and agreement with `UpperMean`.
+- `WeightedSum` uses the summable finite branch or bottom under the
+  compact upper bounds of 7.4.12. `LogPotential` returns bottom at
+  every listed atom before using `Real.log`. The dense-null hint
+  uses summable areas of shrinking balls. Perron competitors are
+  upper semicontinuous on the closure and subharmonic inside, with
+  the prescribed boundary inequality.

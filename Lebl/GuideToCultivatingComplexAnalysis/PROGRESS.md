@@ -13,7 +13,8 @@ results of proof checking.
 | Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 177 | 6 | 19 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
-| Cumulative | 6–164 | 358 | 1151 | 74 | 37 | 1262 |
+| Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
+| Cumulative | 6–194 | 423 | 1348 | 87 | 42 | 1477 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -93,5 +94,21 @@ at `p113_l04` and `p102_l66` respectively; the Chapter 4 inventory
 retains its original chapter-local status. **Lean was not run; Chapter 6
 and all previous drafts remain unverified.**
 
-**Next:** Chapter 7, Harmonic Functions, PDF page 165. The source
+Chapter 7 covers §§7.1–7.4, including subharmonic functions and Radó’s
+theorem. All 65 exercise headings (13, 26, 11 and 15) are accounted for
+in 83 exercise records (18, 33, 14 and 18). Three literal assertions
+remain open, each with a counterexample and a corrected draft. In
+7.2.7(c) and 7.4.2 one must exclude the empty set. In 7.4.13(c) the
+potential is continuous at its poles in the specified order topology.
+With dense atoms it is discontinuous at every finite value; the
+minus-infinity set is dense but has area zero.
+
+Two additional gaps remain: general-domain Poisson densities and
+general existence by Perron’s method. There are separate drafts of
+transport by a given boundary chart and the Perron formula when a
+solution already exists. The submean criterion has drafts for both
+the upper Darboux and extended Lebesgue conventions.
+**Lean was not run; Chapter 7 and all earlier drafts remain unverified.**
+
+**Next:** Chapter 8, Weierstrass Factorization, PDF page 195. The source
 inventory has 607 exercise headings in total.
