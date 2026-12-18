@@ -15,7 +15,8 @@ results of proof checking.
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
-| Cumulative | 6–207 | 442 | 1449 | 92 | 44 | 1585 |
+| Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
+| Cumulative | 6–219 | 467 | 1554 | 95 | 46 | 1695 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -125,5 +126,19 @@ outside, and the limit uses only sufficiently large rectangles. On page
 common zeros; the quotient statement needs isolated denominator zeros.
 **Lean was not run; Chapter 8 and all earlier drafts remain unverified.**
 
-**Next:** Chapter 9, Rational Approximation, PDF page 208. The source
+Chapter 9 covers §§9.1–9.4: polynomial approximation, Runge approximation
+with prescribed poles, polynomial hulls and Mittag-Leffler synthesis.
+All 25 exercise headings (4, 7, 8 and 6) are represented by 31 exercise
+records (4, 12, 8 and 7), separating 9.2.1(a–c), 9.2.4(a–b),
+9.2.7(a–c) and 9.4.6(a–b). There are drafts for 29 parts.
+
+Two literal statements remain open, each with a counterexample and a
+corrected draft. In 9.2.7(a), one large disc can reach the exterior
+without detecting an isolated puncture. The correction asks for an
+exterior point in every plane complementary component. In 9.4.3, a
+zero principal part cannot prescribe a genuine pole; the construction
+uses a nonzero leading coefficient at the actual order.
+**Lean was not run; Chapter 9 and all earlier drafts remain unverified.**
+
+**Next:** Chapter 10, Analytic Continuation, PDF page 220. The source
 inventory has 607 exercise headings in total.
