@@ -103,3 +103,60 @@ All Chapter 2 declarations are unverified drafts. Lean was not run.
   closure of the nonzero set with the domain. Vanishing at all orders
   includes order zero. The affine equation exercise asserts uniqueness,
   not existence.
+
+## Chapter 3
+
+All Chapter 3 declarations are unverified drafts. Lean was not run.
+
+- `Pieces true γ a b` is a finite subdivision by strictly increasing
+  endpoints. Each arc has a continuous velocity on its closed interval,
+  nowhere zero there, agreeing with the derivative on the interior.
+  `p052_l25` recovers the one-sided derivatives. Adjacent arcs share a
+  position, not necessarily a velocity. `Pieces false` permits stationary
+  points, in particular after holomorphic composition. It does not supply
+  the regular reparametrization left open on page 57.
+- `SimpleLoop` tests injectivity on `(a,b]` and identifies the endpoints.
+  `Change` allows a continuous strictly increasing or decreasing surjection
+  between closed parameter intervals. It need not have a derivative. For
+  tangent circles, slot `n : ℕ` represents the book's radius numbered `n+1`.
+  Its tile runs from `T (n+1)` to `T n`, with angular sign `(-1)^(n+1)`.
+  Velocity at the accumulation end is tested from the right.
+- `Line` pulls back the density and multiplies it by complex velocity.
+  `RiemannLineBridge` compares this interval integral to Chapter 1's two
+  Riemann integrals for continuous trace data, ignoring endpoint changes
+  separately on each piece. `GaugePieces` instead applies the gauge
+  fundamental theorem to every real linear projection on each closed arc.
+  It does not assert Lebesgue integrability of arbitrary derivatives.
+- `Track U` includes the interval, regularity and image constraint.
+  `Chain U` is a list of integer-weighted tracks. `SameChain` compares
+  signed integrals for every continuous test on `U`; `Cycle` means
+  equivalence to a list of closed tracks. `UnsignedChain` uses absolute
+  multiplicities **in the presentation**, not a quotient by `SameChain`.
+  `PolygonSum` records a finite succession of segments in `U` with the
+  specified endpoints and integral, allowing an empty join at a point.
+- `Triangle` is a real convex hull. Containment tests include the filled
+  triangle; `Around` follows the three vertices in order. Degenerate
+  triples reduce to segment identities. `Rectangle` includes the interior;
+  the positive rectangular Morera tests start at the lower left and use
+  two complementary `wedgeIntegral`s. Circles use increasing angle for
+  positive orientation. A clockwise circle negates the integral.
+- `transform` divides the circle integral of the Cauchy kernel by `2πi`.
+  Its evaluation points lie strictly inside the circle. The closed-disc
+  continuity version needs holomorphy only in the open disc. The disc mean
+  uses iterated polar integrals with the radial Jacobian. Taylor coefficients
+  divide iterated derivatives by factorials, starting at order zero.
+  The domain gives a lower bound on the convergence radius. For any smaller
+  positive radius `r`, the derivative norm is eventually below `n! / r^n`,
+  with a starting order depending on the function. Estimates at a fixed
+  order also use a size bound on the function.
+- Compact convergence means uniform convergence on every compact subset,
+  not necessarily on the entire open domain. The Laplace truncation uses
+  a real upper endpoint tending to infinity. Boundary data of a Cauchy
+  transform need not be its interior limits: conjugation gives the wrong
+  limits, and the uniform boundedness argument gives failure of a limit.
+- `Shift a z = (z-a)/(1-conj a*z)` sends `a` to zero; its inverse on the
+  disc is `Shift (-a)`. The finite product formula first clears denominators,
+  then rules out denominator zeros throughout the domain. A list retains
+  multiplicities. The distinct-zero estimate uses a finite set. Schwarz–Pick rigidity
+  requires two distinct points in the distance equality, but only one
+  point in the derivative equality.
