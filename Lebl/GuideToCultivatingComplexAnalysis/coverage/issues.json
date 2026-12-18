@@ -1,0 +1,8 @@
+{
+  "open": [],
+  "exclusions": [
+    {"pdf":[1,5],"reason":"Publication information and contents identify the source and its structure."},
+    {"pdf":[6,7],"reason":"Course planning, prerequisite lists, reading suggestions, dependency arrows and pointers to results of later chapters are navigation. The two derivative conventions are recorded; the matrix viewpoint is treated at its precise Chapter 1 statements."},
+    {"pdf":[8,25],"reason":"Epigraphs, historical asides, terminology jokes and pedagogy are not mathematical items. Diagrams and repeated previews share records with the corresponding equations, actions and image descriptions. The comments on differentiating and flatness refer to holomorphic functions on an open set and a domain respectively. The limiting line illustration uses normalized defining equations. There is no separate solution section in these pages."}
+  ]
+}
