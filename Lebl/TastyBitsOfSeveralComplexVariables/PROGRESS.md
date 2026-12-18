@@ -12,7 +12,8 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 239 | 13 | 122 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
-| **Total** | **287 of 371 exercise headings** | **874** | **34** | **206** |
+| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
+| **Total** | **305 of 371 exercise headings** | **987** | **36** | **215** |
 
 ## Chapter00
 
@@ -152,4 +153,31 @@ control the continuous definer away from the hypersurface in 4.6.5.
 Only source, renders and coverage text were reviewed. **Lean was not run;
 all Chapter04 proofs are unverified.**
 
-**Next:** Chapter05, integral kernels, PDF/printed page 157.
+## Chapter05
+
+The 124 records cover 18 exercise headings (5, 10 and 3 by section).
+The 30 exercise records include alternatives and intermediate results;
+28 are drafts and two are open. Separate part records cover 5.1.4,
+5.2.2, 5.2.3 and 5.2.4. The three requirements of 5.2.5 are conjuncts
+of a single characterization.
+
+The drafts derive compact Martinelli reproduction by regularization,
+then use a smooth radial cutoff for the ball mean and maximum principle.
+They distinguish the boundary current from the surface formula under a
+regular Gauss law. A conjugate coordinate on the sphere gives a transform
+that is not holomorphic. Further drafts cover Bergman completeness and kernel
+expansion, biholomorphic change of variables, the polydisc and punctured
+disc, and the Hardy trace closure. The ball computations use Gaussian
+moments, degree regrouping and unnormalized sphere measure.
+
+Open: the general geometric Martinelli formula and its holomorphic and
+exterior cases (including 5.1.3), two dimension assertions, and removal
+across arbitrary analytic zero sets (5.2.3b). General smooth-boundary
+measure and Dirichlet theory are missing; the general Szegő expansion
+requires continuity of the supplied densities. The ball evaluation
+argument does not assume them.
+
+Source pages, drafts and records were reviewed as text and images only.
+**Lean was not run; the Chapter05 proofs remain unverified.**
+
+**Next:** Chapter06, complex analytic varieties, PDF/printed page 167.

@@ -205,7 +205,16 @@
     {"id":"exercise_4_6_5","pdf":[155,155],"lines":[36,43],"issue":"The stated hypothesis only controls the function near the hypersurface; it may vanish elsewhere, so the ratios do not supply a continuous unit splitting over the complement."},
     {"id":"p155_l44","pdf":[155,155],"lines":[44,44],"issue":"The regular division lemma does not cover singular or multiple components; compatible orders or reduced local equations are needed."},
     {"id":"p155_l45","pdf":[155,155],"lines":[45,45],"issue":"No comparison of the logarithmic defect cocycle with singular cohomology or coboundary correction on refinements."},
-    {"id":"p156_l03","pdf":[156,156],"lines":[3,4],"issue":"No unconditional splitting construction or cohomology comparison on the plane; the prescribed-order theorem explicitly assumes solvability."}
+    {"id":"p156_l03","pdf":[156,156],"lines":[3,4],"issue":"No unconditional splitting construction or cohomology comparison on the plane; the prescribed-order theorem explicitly assumes solvability."},
+    {"id":"theorem_5_1_1","pdf":[157,157],"lines":[19,27],"issue":"The regularized proof gives a boundary current. Passing to the geometric surface integral needs the nonsingular divergence theorem, area and outward unit normal for arbitrary smooth boundaries; FluxData supplies rather than constructs them."},
+    {"id":"p157_l28","pdf":[157,157],"lines":[28,32],"issue":"The geometric surface identification in Theorem 5.1.1 remains necessary even when all barred derivatives vanish."},
+    {"id":"exercise_5_1_3","pdf":[160,160],"lines":[5,11],"issue":"For arbitrary smooth boundaries the passage from the derivative integral to geometric flux still requires a constructed Gauss law."},
+    {"id":"p161_l60","pdf":[161,161],"lines":[60,61],"issue":"No higher-dimensional domain with both a positive lower bound and a finite upper bound on the dimension has been constructed."},
+    {"id":"p161_l61","pdf":[161,161],"lines":[61,62],"issue":"The cylinder and bounded-domain arguments do not exclude a finite positive dimension on every unbounded plane domain."},
+    {"id":"exercise_5_2_3_b","pdf":[161,161],"lines":[74,76],"issue":"The isolated disc calculation does not yet give almost-everywhere transverse slice extensions, holomorphic dependence across singular fibers, or the null-set and gluing argument on arbitrary domains."},
+    {"id":"p165_l18_area","pdf":[165,165],"lines":[17,19],"issue":"The ball carries polar surface measure explicitly; no atlas-to-surface-measure construction or full-support proof is supplied for all smooth domains."},
+    {"id":"p165_l35","pdf":[165,165],"lines":[35,36],"issue":"Constructing the Dirichlet kernel, proving reproduction for harmonic boundary data and continuity of the density in L² remain inputs, not consequences of the Riesz construction."},
+    {"id":"equation_5_2_general","pdf":[166,166],"lines":[17,24],"issue":"The analytic hypotheses on the geometric Poisson densities are not yet derived from boundary smoothness."}
   ],
   "exclusions": [
     {"pdf":[1,4],"reason":"Publication details, license, acknowledgments and contents provide identification and navigation."},
@@ -215,6 +224,7 @@
     {"pdf":[47,103],"reason":"History, suggested reading and purely pictorial captions are not separate mathematical items. Diagrams are accounted for through the corresponding inequalities, coordinate changes and disc families. Repeated proof displays share records with their arguments. The informal reference to complex manifolds on page 101 is motivational, not a separate manifold theorem."},
     {"pdf":[104,129],"reason":"Historical credits, suggestions for further reading and figure labels have no independent mathematical obligations. The diagonal diagram is reflected in the extension identities. Repeated displays, optional proof suggestions and geometric sketches are grouped with their claims; the later strongly pseudoconvex exercise is a forward reference."},
     {"pdf":[130,156],"reason":"Historical credits, reading directions and decorative figure labels have no independent assertions. Diagrams are represented by the corresponding support, collar, exhaustion, section and contact conditions. Repeated displays, proof suggestions and restatements share their source records. The Cartan, Malgrange and topological assertions stated without proof are retained, not excluded."},
+    {"pdf":[157,166],"reason":"Historical credits, reading pointers and qualitative comments about difficulty are not additional mathematical items. Repeated formulas, proof suggestions and the forward reference to the disc Szegő kernel share records with the corresponding computations."},
     {"pdf":[236,248],"reason":"Further reading, index and notation lists are navigation aids."}
   ]
 }

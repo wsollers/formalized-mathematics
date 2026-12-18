@@ -327,3 +327,52 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   holomorphic exponentials. For prescribed orders, each zero carries a
   positive integer power and a local nonvanishing factor; no enumeration
   of the discrete set or convergence of an infinite product is assumed.
+
+## Chapter05
+
+### Martinelli coefficients and integration (§5.1)
+
+- `E n` is complex Euclidean space with real dimension `2*n`. Slot `i` of
+  `BochnerMartinelli` deletes just the barred letter at index `i` from the
+  alternating barred/unbarred word. In real order `x₁,y₁,…,xₙ,yₙ` each
+  barred-first block contributes `2i`. Reinsertion crosses `2*i.val`
+  letters, so `(n−1)!/(2πi)ⁿ` becomes `(n−1)!/πⁿ` in the volume integral.
+  Values assigned at the pole by field division have no integral effect.
+- `boundaryAction` is a current: integrate the derivative of a regular
+  extension after subtracting a compactly supported copy near the pole.
+  It is not defined as a surface integral. `boundaryFlux` instead uses
+  `FluxData.area` and the outward complex normal with the factor `1/2`.
+  Their identification uses `FluxData.gauss`, a hypothesis about
+  nonsingular fields. Constructing it for smooth domains remains open.
+  In contrast the compact formula, radial-cutoff mean and compact
+  solution use no such data.
+- `sphereTransform` uses polar surface area and the unit sphere's
+  outward normal `x`. For the trace `conj (x i)`, its barred derivative
+  at zero in slot `i` is `scale n * (n−1)/2` times the surface integral
+  of `‖x i‖²`. This shows noncancellation after integration when `n ≥ 2`.
+
+### Bergman and Hardy kernels (§§5.2–5.3)
+
+- `Space n` uses product coordinates and `bulk U` is ordinary product
+  volume restricted to `U`. `euclid` changes the norm, not the volume;
+  `euclid_volume` compares Gaussians to fix the Haar scalar. The Bergman
+  subspace lives in `Lp ℂ 2`; evaluations use the unique holomorphic
+  representative on an open set, not an arbitrary a.e. representative.
+- Mathlib's inner product is linear in its second argument. Book
+  `⟨f,g⟩` is `⟪g,f⟫_ℂ`. Kernel functions take the original points `z,w`
+  and represent the book value at `z,conj w`. The jointly holomorphic
+  version uses an explicit reflection on the second domain. The basis
+  sum is a net of finite sums; uniform convergence uses Dini on diagonal
+  tails, not just a bound on the complete absolute sum.
+- `Surface U` is the frontier subtype. `Hardy` closes the submodule of
+  genuine continuous traces in boundary L². The input `P z` represents
+  the conjugate of a Poisson density. `DirichletData` records its
+  continuity and harmonic reproduction separately from the abstract
+  Riesz calculation. Boundary values are a.e.; the two boundary faces
+  do not prescribe a value when both arguments are on the boundary.
+- For the ball, `surfaceArea` is transported from `volume.toSphere`, not
+  normalized to probability. The squared bulk and boundary monomial norms
+  are `πⁿα!/(n+|α|)!` and `2πⁿα!/(n−1+|α|)!`. The pairing in the closed
+  formulas is `∑ zᵢ conj(wᵢ)`. The Bergman denominator has exponent `n+1`
+  with factor `n!/πⁿ`; the Szegő denominator has exponent `n` with
+  factor `(n−1)!/(2πⁿ)`. At `n=1` the boundary measure is arc length.
