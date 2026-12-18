@@ -32,4 +32,7 @@ the first and last pages. Renderings govern ambiguous symbols.
 | 8 Metric spaces | 528–559 | 30/12/8 | — |
 
 PDF 1–9 includes the preface (7–9); the index starts at 576, not 575.
-Counts after Chapter 1 are navigation estimates pending chapter review.
+Chapter 2's rendered pages confirm all 173 headings, split 41/34/28/46/24.
+Its selected answers run from PDF 561 line 13 through PDF 563 line 58;
+the unlabeled classifications on 563 lines 27–35 belong to 2.5.13.
+Counts after Chapter 2 are navigation estimates pending chapter review.

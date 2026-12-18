@@ -50,8 +50,56 @@ source records. A conjunction can express several outputs of one part.
   the equivalence with closedness and boundedness is proved separately for
   the line and `EuclideanSpace ℝ (Fin n)`.
 
-The `answer` field links exercises to the selected answers. A separate
-answer record denotes an independent generalization or a disputed claim.
+## Chapter 2
+
+- **Domains and limits.** Real-valued expressions use total Lean functions
+  with separate natural domains. Domain membership, not the total value of
+  a quotient, logarithm or root, controls admissibility. `Approaches D f F G`
+  requires `D ∈ F` as well as `Tendsto f F G`: a full deleted neighborhood,
+  side or tail is needed, not just some points of the domain. Use `𝓝[≠]`,
+  `𝓝[<]`, `𝓝[>]`, `atBot` and `atTop` for the five approaches. Escape as
+  an output is distinct from existence of a finite trace. Extended
+  arithmetic uses `EReal` with the indeterminate cases excluded.
+- **Envelopes and continuity.** `Bounds` gives both eventual bounds when
+  using real `Filter.liminf` and `Filter.limsup`. The half-closed tail
+  retains the moving endpoint. A family of intervals in `definition_2_2_3`
+  uses `ContinuousOn` on each member. Included ends therefore test the
+  inward trace. Continuity across a join and the existence of two finite
+  traces are different requirements. The compact interval, uniformity,
+  monotonicity and inverse arguments reuse Lebl’s `BasicAnalysis1`
+  results when the domains and hypotheses agree.
+- **Derivatives.** `HasDerivAt` records a finite derivative; extended
+  derivatives use limits of `slope` instead. `segmentSlopes` and
+  `segmentSlopeTraces` separate the two inward endpoint conditions from
+  ordinary interior derivatives and continuity. `p082_l40` recursively
+  requires lower orders in a neighborhood and the final derivative at the
+  point itself. This avoids equating a value of `iteratedDeriv` with proof
+  that the derivative exists. For 2.3.5 the positive degree is `n+1` in
+  `corner n`. Multiplicities are positive counts on a finite set of roots.
+- **Derivative ratios and powers.** `Side` allows a one-sided finite
+  approach or either infinite tail. The ratio rule also permits an escaping
+  denominator without assuming numerator escape. Its proof compares
+  secant ratios at distinct arguments. The exponent computations use real
+  powers with positive bases near the limit. In 2.4.45 the derivative ratio
+  has a finite limit; the vanishing and growing alternatives are separate.
+- **Taylor expansions.** `shiftedPolynomial` evaluates in powers of the
+  displacement; `Polynomial.degree` gives bottom to zero. `jet` divides
+  the derivative by its factorial, whereas `Four` stores the value and
+  four unscaled derivatives. Substitution truncates by projecting again
+  with `taylorWithinEval`. The endpoint version uses a tower `F k` on
+  `uIoo a b` with traces through order `n` at `a`, and continuity of `F 0`
+  on `uIcc a b`. Strictly intermediate witnesses require `a ≠ b`.
+  Interpolation uses `n+1` distinct nodes in a `Finset`; evaluation at a
+  node does not involve division by the vanishing product.
+- **Differences.** Iterate `fwdDiff h`, starting with the identity at order
+  zero. Quantitative estimates take `h > 0`. A pointwise majorant suffices
+  for the interior derivatives; the supremum formulation for a positive
+  number of steps uses nonemptiness and boundedness. The sampled endpoint
+  values in central differences require continuity through both ends.
+
+The `answer` and `hint` fields link exercises to the corresponding source
+locations. A separate answer record denotes an independent generalization
+or a disputed claim.
 Open originals have no Lean declaration; `coverage/issues.json` links them
 to witnesses and corrected statements. See `SOURCE.md` for attribution,
 license and page conventions.

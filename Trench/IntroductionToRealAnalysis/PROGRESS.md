@@ -8,7 +8,8 @@ totals include separate records for corrections and counterexamples.
 | Chapter | Scope | Exercise headings | Implemented | Referenced | Open |
 |---|---|---:|---:|---:|---:|
 | 1 | The Real Numbers, §§1.1–1.3, PDF 10–38, printed 1–29 | 59 | 256 | 7 | 8 |
-| **Total** | **271 records** | **59** | **256** | **7** | **8** |
+| 2 | Differential Calculus of Functions of One Variable, §§2.1–2.5, PDF 39–121, printed 30–112 | 173 | 524 | 58 | 34 |
+| **Total** | **887 records** | **232** | **780** | **65** | **42** |
 
 ## Chapter 1
 
@@ -34,5 +35,42 @@ corrections:
   independent answers. In 1.3.5(c) the missing separator in the printed
   negative ray is read as punctuation, with endpoint −3.
 
-**Next:** Chapter 2, PDF 39 (printed 30). Its selected answers begin on
-PDF 561 at line 13.
+## Chapter 2
+
+Reviewed the chapter and the selected answers from PDF 561 line 13 through
+PDF 563 line 58. The 616 records include 322 exercise records, counting
+subparts and shared questions separately. There are 163 answer links and
+21 hint links. The drafts in the 34 modules have not been compiled.
+
+| Section | Headings | Exercise records | Implemented | Referenced | Open |
+|---|---:|---:|---:|---:|---:|
+| 2.1 Limits | 41 | 102 | 87 | 15 | 0 |
+| 2.2 Continuity | 34 | 75 | 68 | 7 | 0 |
+| 2.3 Derivatives | 28 | 42 | 38 | 3 | 1 |
+| 2.4 L’Hôpital’s rule | 46 | 52 | 51 | 1 | 0 |
+| 2.5 Taylor’s theorem | 24 | 51 | 43 | 1 | 7 |
+
+The [34 open originals](coverage/issues.json) have separate witnesses and
+correction links. They comprise:
+
+- **One theorem and eight exercise parts.** The subtraction rule in
+  2.3.4(b) also affects 2.3.10. In 2.5.3(a), affine contact gives one
+  derivative, not two. The remaining corrections address the missing
+  constant in 2.5.12(a), the overlapping degree cases in 2.5.19,
+  unrestricted endpoint samples in 2.5.20(a,b), the empty supremum in
+  2.5.21 and repeated nodes in 2.5.23.
+- **Fifteen supporting claims.** These include changes of endpoint in
+  envelope arguments, strict inequalities on plateaus, a missing chain
+  factor, coincident secant arguments, the first logarithm threshold,
+  derivative orders and coefficients in remainders, and degenerate or
+  order-zero cases. The partition weights on PDF 118 fail at order two.
+  The drafts give the second-order identity and the all-order substitution
+  procedure of 2.5.11(a), not an all-order corrected partition formula.
+- **Ten selected answers.** The discrepancies concern 2.2.3(g), the
+  exceptional sets in 2.2.23(c,f,g), the coefficient in 2.3.5, the sign
+  in 2.4.12, the factorials in 2.4.38, the growing case of 2.4.45, and the
+  estimates in 2.5.16(b,c). The reciprocal expression and the tangent line
+  in the last part have separate bounds.
+
+**Next:** Chapter 3, PDF 122 (printed 113). Its selected answers start on
+PDF 563 at line 59.
