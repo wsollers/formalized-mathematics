@@ -160,3 +160,64 @@ All Chapter 3 declarations are unverified drafts. Lean was not run.
   multiplicities. The distinct-zero estimate uses a finite set. Schwarz–Pick rigidity
   requires two distinct points in the distance equality, but only one
   point in the derivative equality.
+
+## Chapter 4
+
+All Chapter 4 declarations are unverified drafts. Lean was not run.
+
+- `Slit` omits the closed nonpositive real ray. The principal logarithm
+  is normalized at one. `Logs z` is a set, not a selected branch: it is
+  the exponential fiber over `z`, empty at zero. For a nonzero direction
+  `a`, the branch with cut along the ray through `a` uses
+  `log (-a) + log (z / -a)`. `LogBranch p U L` requires both the translated
+  reciprocal derivative and `exp (L z) = z-p` on `U`. A continuous lift
+  along a curve retains its chosen initial value, not necessarily the
+  principal value on returning to the start.
+- `Winding A p` normalizes the integral of `1 / (z-p)` by `τ = 2πi`.
+  Its value is used off the trace. It lives in `ℂ`; the integrality
+  argument for cycles interpolates endpoint sheets by a polynomial.
+  This avoids requiring a different closed representative to miss the
+  pole. Positive circles contribute one on the inside;
+  an annular boundary subtracts the inner circle. At a downward crossing
+  of the negative real axis the principal argument jumps from `π` to
+  `-π`, adding one turn to the lift. The ordered crossing times include
+  both ends of the path, so `k+1` visits give `k` turns.
+- `NullIn` and `Homologous` compare indices outside the designated set.
+  `H1 U` is the additive subgroup of profiles on `Uᶜ` realized by cycles,
+  with a surjection and an equality criterion for the classes. `Simply`
+  includes the nonempty connected open domain condition. Its spherical
+  complement test uses the one-point compactification, with index zero
+  at infinity. `ContractsLoops` is a distinct condition on continuous
+  loops; the draft only derives `Simply` from it, not the converse.
+- `Ann p r R` uses strict inequalities, a real inner radius and an outer
+  radius in `WithTop ℝ`. `Bilateral` takes independent ordered limits
+  with indices `n` and `-n-1` for `n : ℕ`. `Normal` gives summable bounds
+  on each compact set for each tail. Only after absolute convergence
+  is the integer sum interpreted as an unordered sum. Circle moments
+  divide by `τ` and use the power `-n-1` to extract mode `n`. The
+  primitive series needs `c (-1) = 0`, not a chosen logarithm on the
+  annulus. That mode contributes zero.
+- `FreeHomotopy` uses `ContinuousMap.HomotopicWith` on a fixed interval.
+  Endpoints coincide on each slice but the base point can move. For a
+  continuous loop, `AngleIndex` measures net lifted argument in turns;
+  for an open regular path the normalized integral also includes the
+  imaginary correction from the change of log modulus. `RegularSlice`
+  additionally requires Chapter 3 regularity. The construction translates
+  nearby loops to align base points, then sweeps a bent bridge across
+  them. A retracing pair of arcs realizes zero turns without a constant
+  regular path.
+- `Filled A` consists of off-trace points of index one. `UnitCycle`
+  allows only zero and one off the trace. `ShortGreen` denotes the
+  scalar `dz` identity with factor `2i` and barred derivative; the mixed
+  formula uses `-2i` times `Dz G - Dbar F`. Area is planar volume.
+  `areaKernel f z w` divides by `w-z`; the pole is negligible, and
+  excision removes a closed disc and subtracts its positive circle.
+  Reductions taking `ShortGreen` as a hypothesis do not establish it.
+- `PiecewiseBoundary` requires a bounded open set with a finite disjoint
+  family of simple regular loops as frontier, and approach to each
+  frontier point from outside the closure. This excludes a disc with
+  an interior circle removed. `GraphPiece` permits either coordinate
+  as parameter, using separate endpoint velocities at corners.
+  `OrientedBoundary` specifies the trace and the index conditions, not
+  a construction of the signed loops. The local two-sided hypothesis
+  used in the component arguments remains separate from the graph charts.
