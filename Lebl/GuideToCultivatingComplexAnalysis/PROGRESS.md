@@ -14,7 +14,8 @@ results of proof checking.
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
 | Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
-| Cumulative | 6–194 | 423 | 1348 | 87 | 42 | 1477 |
+| Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
+| Cumulative | 6–207 | 442 | 1449 | 92 | 44 | 1585 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -110,5 +111,19 @@ solution already exists. The submean criterion has drafts for both
 the upper Darboux and extended Lebesgue conventions.
 **Lean was not run; Chapter 7 and all earlier drafts remain unverified.**
 
-**Next:** Chapter 8, Weierstrass Factorization, PDF page 195. The source
+Chapter 8 covers §§8.1–8.2: ordered and absolute products, compact
+convergence, differentiation, Weierstrass products for plane and open-set
+divisors, the sine product and meromorphic quotients. All 19 exercise
+headings (5 and 14) are accounted for in 23 exercise records (7 and 16),
+separating 8.1.1(a–c) and 8.2.6(a–c). There are drafts for 22 parts.
+
+Two literal statements remain open, both with counterexamples and
+corrected drafts. In 8.2.6(a), a noninteger parameter can place a pole on
+the rectangle; the residue formula covers parameters strictly inside or
+outside, and the limit uses only sufficiently large rectangles. On page
+206 a denominator can vanish identically on a component even without
+common zeros; the quotient statement needs isolated denominator zeros.
+**Lean was not run; Chapter 8 and all earlier drafts remain unverified.**
+
+**Next:** Chapter 9, Rational Approximation, PDF page 208. The source
 inventory has 607 exercise headings in total.

@@ -378,3 +378,40 @@ All Chapter 5 declarations are unverified drafts. Lean was not run.
   uses summable areas of shrinking balls. Perron competitors are
   upper semicontinuous on the closure and subharmonic inside, with
   the prescribed boundary inequality.
+
+## Chapter 8
+
+- Source index `n = 1, 2, …` is `i + 1` for `i : ℕ`. `prefixProd`
+  uses `Finset.range N`, including the empty prefix. `orderedProd`
+  uses the limit of those prefixes and permits zero. The alternate
+  nonzero-limit and nonzero-tail conventions are separate. The log
+  criterion in 8.1.4 also uses ordered prefixes, not `Summable`.
+- Absolute products use real factors `1 + ‖a i‖`. `normalProduct F U`
+  applies uniform convergence of this majorant on **each** compact
+  subset to `a i = F i - 1`. `prodValue` is the unordered `tprod`;
+  `prodExists` and `prodLimit` justify that use. Replacing an omitted
+  factor by one preserves the indexing and avoids division at zeros.
+- A divisor assigns a natural order to every point; zero means absent,
+  positive means a zero of that order. `sparse` uses punctured
+  neighborhoods at **every** point of the open set. `enumCopies`
+  indexes one slot per copy and pads unused slots. In the plane the
+  pad is zero, represented by the constant unit factor, and the
+  origin gets its own power. In a proper open set the pad lies outside
+  the set. The collar and escaping factors are interleaved; the
+  collar uses the ratio to a nearest exterior point. No convergence
+  or order statement is inferred from a default value of `ncard`.
+- The two signs of a nonzero integer have separate summable families
+  of deviations. Pairing cancels the exponential corrections. The
+  cosine product uses translation by half a period of the zero lattice;
+  the hyperbolic sine product uses an imaginary argument. The rectangle
+  is counterclockwise starting at the lower right. Its contour identity
+  distinguishes the two positions of the moving poles. For fixed
+  nonintegral `z` all sufficiently large rectangles surround them,
+  so finitely many exceptional contours do not affect the limit.
+- `WithPoles` and `SphereExtension` separate finite values from infinity.
+  A fraction represents a continuous sphere-valued map where the
+  denominator is nonzero, and hence determines its extension. The
+  fraction-field description uses pairs modulo equality of cross
+  products on the domain, not pointwise division with zero denominators.
+  The natural boundary construction uses finite nets inside shrinking
+  collars of the unit circle and simple zeros on their union.
