@@ -18,7 +18,8 @@ results of proof checking.
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 93 | 9 | 5 | 107 |
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
-| Cumulative | 6–265 | 569 | 1689 | 349 | 57 | 2095 |
+| Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
+| Cumulative | 6–293 | 607 | 1746 | 482 | 63 | 2291 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -172,5 +173,22 @@ claim on page 265 and A.5.22 need the cluster point in the domain
 before the function can be evaluated there.
 **Lean was not run; Appendix A and all earlier drafts remain unverified.**
 
-**Next:** Appendix B, Results From Basic Analysis, PDF page 266. The source
-inventory has 607 exercise headings in total.
+Appendix B covers §§B.1–B.3: convergence and interchange of limits,
+parameter integrals, and real multivariable differentiation through
+the inverse function theorem. Its 38 exercise headings (15, 10, 13)
+give 67 exercise records (18, 16, 33). All have drafts or direct
+references. The Basic Analysis scripts reused here are also unverified.
+
+Six source items remain open. The continuous-map extension on page 268
+needs a domain qualification; a metric domain works, an indiscrete one
+does not. Page 272 cannot retain a C¹ conclusion after dropping
+derivative continuity. Lemma B.3.8 needs distinct ordered endpoints.
+These three have corrections and counterexamples. B.3.18 has two open
+global polynomial inverse questions (real and complex) and an unsupported
+claim of counterexamples from dimension three onward under the **constant**
+nonzero Jacobian condition. Local inverse germs and the scalar polynomial
+case are separate drafts.
+**Lean was not run; Appendix B and all earlier drafts remain unverified.**
+
+**Next:** Appendix C, Basic Notation and Terminology, PDF page 294.
+All 607 exercise headings in the source inventory are accounted for.

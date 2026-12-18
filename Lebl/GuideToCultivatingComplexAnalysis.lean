@@ -219,3 +219,12 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Sequences
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Compact
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Continuity
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Lipschitz
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Uniform
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Pointwise
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Integrals
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Differentiation
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Rectangles
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Leibniz
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Total
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Inverse
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Polynomial

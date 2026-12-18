@@ -538,3 +538,42 @@ All Chapter 5 declarations are unverified drafts. Lean was not run.
   and endpoint restriction as Basic Analysis I; A.5.17 bounds each
   kernel row before integrating. Real Lipschitz constants may be
   enlarged to a positive one before dividing by the bound.
+
+## Appendix B
+
+- Source-numbered aliases reuse Basic Analysis I, Chapters 5–7, and
+  Basic Analysis II, Chapters 8–10. These references are to **unverified**
+  drafts. In particular B.3.13(e) is II.8.5.8(f), not its openness part.
+  Sequences starting at one use `n + 1` (`idx n` in real arithmetic).
+  Mesh sizes use `n` itself with `0 < n` or an eventual positive tail.
+- `PW` and `UC` retain the subset. The extended uniform norm uses
+  `ℝ≥0∞`, including for differences of unbounded functions. For bounded
+  maps a discrete topology on the domain imposes no continuity
+  restriction. On continuous maps we use the actual domain topology.
+  `DetectsAtZero` allows any countably generated filter, including
+  the image of a metric neighborhood filter under inclusion. The
+  continuous peak argument needs a metric on the domain, unlike the
+  single-point indicators. One evaluation suffices on an indiscrete
+  domain, which explains the qualification in the coverage ledger.
+- `Step` records a finite concatenation with arbitrary cut values. For
+  bounded functions the envelopes agree with the closed-cell Darboux
+  extrema. `RI`, `Has` and `area` are the proper Riemann conventions;
+  bounded open slices extend by zero at the endpoints. The continuous
+  Fubini proof bridges both iterated integrals before using product
+  integration. B.2.2 transposes the exceptional slice; B.2.3 cuts off
+  only the outer variable. B.1.13 uses Lebesgue integration instead.
+- Derivatives on closed intervals are relative at the endpoints. `Jet`
+  uses the sum of the two uniform distances on a nondegenerate interval.
+  Without continuity of the derivatives B.1.15 still yields a derivative
+  of the limit, but not necessarily a continuous one.
+- Real coordinate vectors carry the Euclidean norm. On open sets total
+  derivatives are ambient continuous linear maps; the matrix entries
+  are scalar line derivatives along standard axes. The closed-ball
+  correction estimate is written after multiplying by the inverse
+  operator norm. The signed polar radius is unrestricted until the
+  sector bijection, which takes positive radius and angle in `[0,2π)`.
+- B.3.18 formulates separate real and complex polynomial inverse
+  questions using finite monomial sums and a **constant** nonzero
+  determinant. The inverse germs and one-variable polynomial argument
+  are distinct from both global questions and the unsupported claim
+  about higher-dimensional counterexamples.
