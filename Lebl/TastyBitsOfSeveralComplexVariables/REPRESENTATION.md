@@ -376,3 +376,45 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   formulas is `∑ zᵢ conj(wᵢ)`. The Bergman denominator has exponent `n+1`
   with factor `n!/πⁿ`; the Szegő denominator has exponent `n` with
   factor `(n−1)!/(2πⁿ)`. At `n=1` the boundary measure is arc length.
+
+## Chapter 6
+
+- Function germs use `Filter.Germ (𝓝 p)`; set germs are germs of predicates.
+  Containment means implication on one neighborhood, not containment of
+  arbitrary representatives. `O p` restricts to germs holomorphic near the
+  center. `VanishingIdeal p X` is an ideal there, whereas the local ring of
+  functions on `X` is the quotient. `Presentation` fixes finitely many
+  representatives for a generating family; the common zero set is invariant
+  only as a germ. The initial family in `EquationsAt` need not be finite.
+- In `Space n × ℂ` the last factor is the distinguished coordinate. A
+  Weierstrass polynomial has holomorphic coefficients, fixed monic degree
+  `k` and central specialization `X^k`. The division remainder has polynomial
+  degree strictly below `k`, including the zero polynomial for `k = 0`.
+  A finite vertical order is a hypothesis on the line restriction, not an
+  assertion about the order of the full Taylor expansion.
+- `FiberPolynomial` keeps the root multiset and identifies multiplicity
+  with the analytic order at each zero. `zerosAt` and its `ncard` forget
+  repetitions. The bounded-fiber condition excludes points of the **closure**
+  of the zero set on the vertical frontier over the open base. The geometric
+  discriminant uses ordered pairs of distinct labels, not a product over
+  all positions in a multiset. At generic count zero the product is one.
+  The corrected count is in `ℕ`, positive precisely for nonempty zero set.
+- `Subvariety U X` requires local equations at **every** point of the open
+  ambient `U`; `LocalVariety` asks only at points of `X`. Closedness in `U`
+  does not assert closedness in the whole space. `GraphAt X p k` chooses
+  `k` free coordinates and a holomorphic section, inverse to the projection
+  locally on `X`. The singular locus is `X \ Reg X`. Local dimension takes
+  the largest chart dimension accumulating at a member point, global
+  dimension the largest attained chart dimension. Neither assigns a
+  spurious dimension to the empty set. Purity asks for the same dimension
+  at every regular point; purity of a germ uses a representative.
+- Germ reducibility uses two incomparable analytic subgerms. Global
+  reducibility requires a union of two incomparable subvarieties in the
+  same ambient open set. A finite irredundant decomposition identifies
+  components up to germ equality, not equality of representatives or an
+  automatic correspondence with irreducible equation factors.
+- The reflected domain is the preimage under coordinatewise conjugation.
+  Polarization treats the two variable blocks as independent; the Segre
+  fiber at `q` freezes the second at `bar q`. Restricting the fiber germ,
+  changing the defining function on a connected regular complexification,
+  and choosing a common smaller patch for regularity are distinct steps.

@@ -13,7 +13,8 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 145 | 5 | 31 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 172 | 3 | 48 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
-| **Total** | **305 of 371 exercise headings** | **987** | **36** | **215** |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 200 | 15 | 70 |
+| **Total** | **371 of 371 exercise headings** | **1187** | **51** | **285** |
 
 ## Chapter00
 
@@ -180,4 +181,38 @@ argument does not assume them.
 Source pages, drafts and records were reviewed as text and images only.
 **Lean was not run; the Chapter05 proofs remain unverified.**
 
-**Next:** Chapter06, complex analytic varieties, PDF/printed page 167.
+## Chapter06
+
+The 285 records cover 66 exercise headings (9, 11, 4, 7, 9, 8, 11 and 7
+by section). The 87 exercise records include subparts, alternatives,
+counterexamples and intermediate claims: 59 drafts, 28 open. The distinct
+exercise labels across Chapters 1–6 match the source: 66, 122, 42, 57, 18
+and 66. This is an inventory, not a count of solved exercises.
+
+The drafts cover germs and convergent series, preparation by an implicit
+coefficient system, analytic division, root confinement and local sheets.
+For the discriminant, translated monic factors record all multiplicities.
+A symmetric sum over choices of root positions gives the geometric difference
+product up to a constant on the maximum-count locus. This argument does not
+use the open Radó theorem. The source's positive-index convention excludes
+zero-free families; a corrected version allows count zero.
+
+Further drafts treat local Noetherianity, finite equations, homogeneous
+cone ideals, the principal-ideal Nullstellensatz, regular-locus density
+and dimension, irredundant decompositions of analytic germs, the cusp,
+crossings, quadrics and a globally irreducible nodal curve with reducible
+germ. Segre results include independence of regular connected
+complexifications, local fiber regularity, reciprocity and extension of
+regular germs. The ledger separates the empty-set exception in 6.5.10,
+the bounded-set obstruction to fixed-parameter interpolation in 6.7.8
+and the counterexample to the converse in 6.7.9.
+
+Open work includes the logarithmic-derivative contour argument, lifting
+through collisions, factoriality, the general analytic Nullstellensatz,
+singular-locus analyticity and dimension bounds, component factors,
+local parametrization, Puiseux branches and extension of singular germs.
+The relative topology and principal-ideal cases do not supply these results.
+
+**Lean was not run. All Chapter06 proof scripts remain unverified.**
+
+**Next:** Appendix A, basic notation and terminology, PDF/printed page 203.
