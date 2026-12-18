@@ -459,3 +459,44 @@ All Chapter 5 declarations are unverified drafts. Lean was not run.
   sparse set. Integral periods on closed tracks make the exponential
   of a path integral independent of the track; the resulting function
   is extended by zero at each specified point.
+
+## Chapter 10
+
+- `Mirror` keeps the closed upper side of a conjugation-invariant open
+  set. A rectangular Morera argument cancels the common edge. The
+  triangle subdivision and small vertical translation are separate
+  claims. `Chart` includes the whole real slice and injectivity on its
+  **complex** domain. A regular real parametrization alone can return
+  to an interior point at an excluded endpoint. For circle reflection
+  a rotated Cayley coordinate straightens the seam. The outer formula
+  uses inversion in both source and target, with reflected zeros tracked
+  by `WithPoles` and sent to infinity by `SphereExtension`.
+- Smoothness up to a boundary means `ContDiffOn ℝ ∞` on the closed
+  set, not extension as an analytic germ across it. The half-plane
+  example uses the root normalized at one. Negative exponential decay
+  dominates every power of the reciprocal root. The general convex
+  extension criterion uses local bounds on iterated real Fréchet
+  derivatives, in operator norm, separately for each order.
+- A `Trace` is a continuous complex-valued map on `unitInterval`.
+  `Continues` records discs centered at the moving point; `GermPath`
+  records equality on neighborhoods via `EventuallyEq`. The two
+  descriptions agree for an initial neighborhood. `Chain` stores
+  finite, strictly advancing closed time intervals newest first.
+  A `BrokenLine` uses affine pieces with nonzero velocity; coinciding
+  endpoints can be joined by two short pieces.
+- Uniqueness on **one path** compares representatives at the same
+  time. `Everywhere` requires existence on **every** path in the
+  target from the chosen point. `Unrestricted` also includes both
+  domains, inclusion and initial holomorphy. The reciprocal-root
+  example separates this from reaching each point on some path.
+  `FixedHomotopy` keeps both endpoints fixed throughout a jointly
+  continuous square. Monodromy first identifies terminal germs,
+  then glues them; global uniqueness is `EqOn` the larger domain.
+- `Cover` requires a common inverse neighborhood for all preimages,
+  not just a separate local inverse at each point. The sheet
+  descriptions are related in both directions. `Universal` adds
+  Chapter 4's homological simple connectedness of the source.
+  Factorization and uniqueness concern **given** covers. Picard
+  excludes a plane source when two values are missing; Riemann
+  mapping normalizes an existing proper simply connected source.
+  Neither constructs a cover of an arbitrary domain.

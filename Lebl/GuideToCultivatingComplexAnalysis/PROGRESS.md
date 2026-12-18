@@ -16,7 +16,8 @@ results of proof checking.
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 197 | 13 | 5 | 215 |
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
-| Cumulative | 6–219 | 467 | 1554 | 95 | 46 | 1695 |
+| Chapter 10, Analytic Continuation | 220–230 | 23 | 93 | 9 | 5 | 107 |
+| Cumulative | 6–230 | 490 | 1647 | 104 | 51 | 1802 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -140,5 +141,21 @@ zero principal part cannot prescribe a genuine pole; the construction
 uses a nonzero leading coefficient at the actual order.
 **Lean was not run; Chapter 9 and all earlier drafts remain unverified.**
 
-**Next:** Chapter 10, Analytic Continuation, PDF page 220. The source
+Chapter 10 covers §§10.1–10.2: Schwarz reflection, continuation of
+function elements along paths, monodromy and holomorphic covers. All
+23 exercise headings (6 and 17) have drafts in 26 exercise records
+(9 and 17), separating 10.1.6(a–d). The derivative-bound hints are
+recorded separately.
+
+Five items remain open. A returning endpoint obstructs the suggested
+passage from a regular injective analytic parametrization to a single
+univalent chart; the counterexample has a separate draft. The general
+existence of a universal covering domain, its plane-or-disc form and
+the disc case for targets omitting two values need a construction.
+Normalization given an existing cover, uniqueness, and the explicit
+examples are separate from existence. The general topological aside
+also remains open.
+**Lean was not run; Chapter 10 and all earlier drafts remain unverified.**
+
+**Next:** Appendix A, Metric Spaces, PDF page 231. The source
 inventory has 607 exercise headings in total.
