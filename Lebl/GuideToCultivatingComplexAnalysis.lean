@@ -228,3 +228,4 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Leibniz
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Total
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Inverse
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Polynomial
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixC.Notation

@@ -19,7 +19,8 @@ results of proof checking.
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 93 | 9 | 5 | 107 |
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
-| Cumulative | 6–293 | 607 | 1746 | 482 | 63 | 2291 |
+| Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
+| Cumulative | 6–294 | 607 | 1747 | 503 | 63 | 2313 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -190,5 +191,19 @@ nonzero Jacobian condition. Local inverse germs and the scalar polynomial
 case are separate drafts.
 **Lean was not run; Appendix B and all earlier drafts remain unverified.**
 
-**Next:** Appendix C, Basic Notation and Terminology, PDF page 294.
-All 607 exercise headings in the source inventory are accounted for.
+Appendix C records the scalar, set, map and limit conventions on page
+294. It distinguishes a frontier from its positive traversal, a fibre
+from an inverse value, and restriction from point evaluation. The
+sequence limit draft relates positive indices to the shift used in
+Appendix A. There are no exercises or open records in this appendix.
+
+**Book coverage:** All 607 source exercise headings match the manifest.
+Their 771 exercise records comprise 575 implemented, 179 referenced
+and 17 open. Those 17 affect distinct headings; 590 headings have no
+open exercise part. The remaining 46 open records concern other items,
+including the boundary and covering results and the global inverse
+questions described above. Corrections do not close the original items.
+
+The source pass ends here. Page 295 is further reading, pages 296–300
+the index and pages 301–304 the notation list. There is no further
+chapter or appendix. **Lean was not run; all drafts remain unverified.**

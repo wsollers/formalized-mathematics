@@ -2,7 +2,7 @@
 
 The import list is `Lebl/GuideToCultivatingComplexAnalysis.lean`. Manifest
 names are relative to `Lebl.GuideToCultivatingComplexAnalysis.ChapterNN`
-or the corresponding `AppendixA` namespace.
+or the corresponding `AppendixA`, `AppendixB` or `AppendixC` namespace.
 Numbered items keep the book's numbers; `pNNN_lNN` identifies an unnumbered
 item by page and line, with a suffix for distinct claims sharing a line.
 Each item has a direct PascalCase `abbrev`. Dependencies are source items
@@ -577,3 +577,27 @@ All Chapter 5 declarations are unverified drafts. Lean was not run.
   determinant. The inverse germs and one-variable polynomial argument
   are distinct from both global questions and the unsupported claim
   about higher-dimensional counterexamples.
+
+## Appendix C
+
+- The scalar conventions use Chapter 1's real embedding and `Complex.I`,
+  `ℕ+` for counting, `ℤ` for signed integers and the range of the cast
+  `ℚ → ℝ` for the rational points of the real line.
+- Complements are relative to the argument type. `BoundarySet` is
+  `frontier`; `PositiveBoundaryPath U γ` tests the singleton chain
+  `[(1, γ)]` against Chapter 4's oriented boundary of the open region
+  `U`. This distinguishes a counterclockwise traversal from its trace
+  without claiming every frontier has such a path.
+- For `f : X → Y`, images and preimages use sets, including `f ⁻¹' {y}`
+  for a fibre. Only a bijection supplies the inverse function `Y → X`.
+  Restriction uses the subtype `S` and the anonymous map `fun x ↦ f x`.
+  A bar at a point on a partial instead evaluates Chapter 2's `X f p`,
+  the real line derivative in direction `1`. This is notation, not an
+  assertion that the derivative exists.
+- The upward and downward arrows use `𝓝[<] a` and `𝓝[>] a` respectively;
+  neither admits the endpoint or requires a monotone sequence.
+  `OneBasedLimitByShift` transports `atTop` along `j ↦ j.succPNat`,
+  relating the positive indices to Appendix A's zero-based storage.
+- The definition mark introduces a name using `:=` in a `def` or
+  `abbrev`. It is not a new relation. By contrast, identical functions
+  are equal by `funext_iff`.
