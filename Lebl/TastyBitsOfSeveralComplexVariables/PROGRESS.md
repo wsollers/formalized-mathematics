@@ -17,7 +17,8 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 131 | 3 | 19 |
-| **Total** | **371 of 371 exercise headings** | **1449** | **78** | **327** |
+| AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
+| **Total** | **371 of 371 exercise headings** | **1504** | **81** | **328** |
 
 ## Chapter00
 
@@ -279,4 +280,19 @@ and integration-variable conventions from the corrections or obstructions.
 
 **Lean was not run. All AppendixC drafts remain unverified.**
 
-**Next:** Appendix D, algebra, PDF/printed page 225.
+## AppendixD
+
+Pages 225–228 cover D.1–D.6 and the intervening claims, with no exercise
+headings or subparts. The drafts include the group and ring constructions,
+the noncommuting plane automorphisms, holomorphic units, polynomial degrees,
+ideal generators, the minimum-degree proof of the Hilbert basis theorem,
+unique factorization up to units and permutation, and polynomial inheritance
+of the UFD property. The Hilbert proof allows zero divisors.
+
+**Open:** The unrestricted holomorphic ring example on page 226 conflicts
+with D.2 on the empty open set. Separate drafts give the counterexample
+and prove that nonemptiness is exactly what is needed for `1 ≠ 0`.
+
+**Lean was not run. All AppendixD drafts remain unverified.**
+
+**Next:** Appendix E, real analysis, PDF/printed page 229.

@@ -521,3 +521,33 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   The compact-band formula assumes smooth extensions to a neighborhood;
   the local half-space result uses compactly supported smooth coefficients.
   Neither definition identifies a general manifold integral by fiat.
+
+## Appendix D
+
+- Closure is typed by binary operations on the carrier. D.1 and D.2
+  include constructions from those operations as well as the laws of the
+  bundled structures. D.2 uses `CommRing R` **and** `Nontrivial R`; the
+  latter expresses `1 ≠ 0`. The domain and field predicates concern that
+  fixed ring. A homomorphism of rings is unital. The nonunital convention
+  is recorded separately, not used for ideals or polynomial extensions.
+- Plane automorphisms form a subgroup of `Equiv.Perm U`. Total maps are
+  representatives only; permutation equality ignores values off `U`.
+  Membership agrees with Appendix B's inverse-on-the-set definition.
+  The pointwise ring is Chapter01's subring on `U → ℂ`, with `U` open in
+  `Fin n → ℂ`. Its unit criterion needs no connectedness or nonemptiness.
+  Only the nontriviality condition fails on the empty set.
+- `Ideal.span` is the intersection over containing ideals. Finite spans
+  use `Fin k`, including `k = 0`. A PID requires `IsDomain` in addition
+  to `IsPrincipalIdealRing`. Noetherianity quantifies over **all** ideals.
+- In D.4, `f i` denotes the term numbered `i + 1`. `initial f k` uses
+  precisely the first `k` terms. Zero pads a finished sequence; the
+  nondecreasing degree assertion stops before padding. Degree minimization
+  uses `natDegree` on nonzero choices. Cancellation uses `degree` and
+  converts back only after excluding a zero difference. The shifted sum
+  uses a degree **upper bound** and coefficient extraction, not additivity
+  of degrees over rings with zero divisors.
+- D.5 and D.6 pair `IsDomain` with `UniqueFactorizationMonoid`.
+  `Multiset.Rel Associated` compares individual factors up to units,
+  retains repetitions and forgets order. Nonzero nonunits have a nonempty
+  product equal to the element itself. For the converse, a unit is
+  associated to the empty product and zero is never factored.

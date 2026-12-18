@@ -211,3 +211,10 @@ import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.HalfSpace
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.VectorCalculus
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.Hemisphere
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.Examples
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixD.Groups
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixD.Rings
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixD.Holomorphic
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixD.Polynomials
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixD.Ideals
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixD.Basis
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixD.Factorization
