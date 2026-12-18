@@ -53,3 +53,53 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   diagonal limit for two infinite entries uses only an eventually valid
   tail. The normalizing map sends the **second, third, fourth** entries
   to **one, zero, infinity**, respectively.
+
+## Chapter 2
+
+All Chapter 2 declarations are unverified drafts. Lean was not run.
+
+- `Holomorphic f U` tests `DifferentiableAt ℂ f z` at every member of
+  the open set `U`. Maps are total extensions; only values on the indicated
+  set or in the relevant neighborhood matter. The derivative at a single
+  point need not extend to any neighborhood. A value of Mathlib's total
+  `deriv` alone is not an existence assertion.
+- The real differential is `fderiv ℝ`, evaluated on `1` and `I` to form
+  `Jacobian`. Coordinate derivatives `X` and `Y` use real line derivatives.
+  Their existence is explicit when no real differential is assumed, notably
+  for the discontinuous exponential and its conjugate. `Dz` and `Dbar`
+  are the two linear combinations, not derivatives in independent variables.
+  The polar classification uses connected open radius and angle intervals
+  with positive radius. This describes local solutions, not a single-valued
+  logarithm on a punctured plane.
+- `Biholomorphism` uses `BijOn` and a holomorphic `InvOn` witness.
+  Automorphisms form a subgroup of permutations of the subtype: changing
+  an extension off the domain does not change the group element. The
+  Joukowski branches use strict exterior and punctured interior and both
+  exclude the **closed** real segment `[-2,2]`. The two quarter-disc
+  images are the right half-plane minus `(0,1]` and the right half-plane.
+- A signed angle is its unit phase, in the order first argument minus
+  second. `KeepsAngles` compares cosines for nonzero vectors, together
+  with the required strict determinant sign in the similarity criteria.
+  Zero determinants do not count as regular orientation preservation or
+  reversal.
+- `OrderedSum` takes the limit of prefixes `range N`. This matters at
+  boundary points: ordinary convergence is **not** replaced by `HasSum`
+  or absolute summability. `Absolute` and `UniformAbsolute` concern sums
+  of norms. A scalar `Radius` lives in `ℝ≥0∞`; the root formula uses its
+  extended reciprocal conventions. `Disk` uses strict inequality even at
+  zero and infinity. Closed-subdisc estimates, absolute convergence on
+  the unit circle and conditional convergence at one are separate claims.
+  The inverse-square sequence has zero constant term; `jump n` enumerates
+  the sparse exponents starting with the original positive index `n+1`.
+- `Expands` uses ordered sums. Inside a positive-radius disc the absolute
+  convergence bounds justify passing to `HasFPowerSeriesOnBall` with
+  `FormalMultilinearSeries.ofScalars`. `Analytic` requires such an
+  expansion locally at every point; `scalarAnalytic` compares this with
+  `AnalyticOnNhd ℂ` on open sets. Iterated coefficients use descending
+  factorials, and the primitive has zero constant term. The Airy series
+  advances by three indices with initial coefficients `a`, `b`, `0`.
+- Accumulation in the identity theorem is required **in** the domain.
+  `Zeros` is restricted to it and `RelativeSupport` intersects the ambient
+  closure of the nonzero set with the domain. Vanishing at all orders
+  includes order zero. The affine equation exercise asserts uniqueness,
+  not existence.
