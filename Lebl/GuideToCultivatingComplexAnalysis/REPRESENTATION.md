@@ -221,3 +221,57 @@ All Chapter 4 declarations are unverified drafts. Lean was not run.
   `OrientedBoundary` specifies the trace and the index conditions, not
   a construction of the signed loops. The local two-sided hypothesis
   used in the component arguments remains separate from the graph charts.
+
+## Chapter 5
+
+All Chapter 5 declarations are unverified drafts. Lean was not run.
+
+- `ZeroOfOrder f p k` requires a positive natural order and an analytic
+  germ with `analyticOrderAt f p = k`. An identically zero germ has
+  infinite order and is not a zero of any specified finite order.
+  The local power coordinate is restricted to a neighborhood where it
+  is biholomorphic. `SimpleZero` and `SimplePole` mean order one.
+- `Isolated` uses differentiability on a punctured neighborhood, with no
+  condition on the assigned value at the puncture. `Removable` is agreement
+  there with an analytic germ, `Pole` requires escape to the cobounded
+  filter, and `Essential` excludes both alternatives. `PoleOfOrder`
+  uses the least exponent that makes the cleared germ bounded.
+  `InfinityGerm` uses inversion of the variable; `ResidueAtInfinity`
+  also includes the differential factor `-1/z²`.
+- `WithPoles f U S` keeps the relatively closed discrete pole set `S`
+  explicit. `SphereExtension` assigns infinity at its points. The source
+  and target charts in `SphereHolomorphicAt` independently allow infinity.
+  The rational representation uses polynomial pairs without a common
+  finite zero, evaluated projectively. The constant infinity map uses
+  `[1:0]`; the value at infinity is specified by a limit.
+- The two Picard statements say that the complement of the relevant
+  image is a subsingleton. The omitted-pair argument lifts the normalized
+  map first through the exponential, then through hyperbolic cosine.
+  `omissionBound` controls its derivative using an image-disc estimate.
+  At a puncture the lift is taken on discs in a logarithmic parameter,
+  not on the whole punctured disc. The resulting bounds on arbitrarily
+  small circles extend across intervening annuli by the maximum principle.
+- `coeff` takes the right-hand limit of the Chapter 4 circle moments.
+  Stability on small positive radii identifies it with the Laurent
+  coefficients. `Res` selects mode `-1`. The residue formula requires
+  a cycle homologous to zero in the specified open set and excludes
+  every listed singularity from its trace. `BromwichValue` records the
+  symmetric vertical limit divided by `τ`, nonnegative time and
+  analyticity on and to the right of the line. It asserts convergence
+  for the specified value, not a general inversion theorem. The
+  real-line exercises take independent lower and upper endpoint limits.
+- `Good f` consists of analytic, nonzero points. `core A` contains the
+  trace and the off-trace points of nonzero winding. The argument principle
+  assumes the trace lies in `Good f` and proves finiteness on the core,
+  without a global finiteness assumption. `support` converts the finite
+  exceptional set to a `Finset`; its fallback on an infinite set is not
+  a divisor count. `multiplicity` uses the signed meromorphic order,
+  positive at zeros and negative at poles. Weighted sums retain both the
+  order and winding number. Unit-index counts use `Filled A`.
+- The translated-root criterion quantifies over **every** omitted center.
+  One branch eliminates winding about its own center by contracting the
+  antipode-free lifted loop. The inverse-limit argument uses `invFunOn`
+  only on the target domain and does not require bounded domains.
+  `twoSheets` allows the two labels to coincide exactly at a double
+  root; holomorphy is asserted for their symmetric functions, not for
+  an arbitrary ordering.

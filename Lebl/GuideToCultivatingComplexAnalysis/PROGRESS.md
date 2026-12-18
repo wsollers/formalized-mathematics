@@ -11,7 +11,8 @@ results of proof checking.
 | Chapter 2, Holomorphic and Analytic Functions | 26–51 | 61 | 200 | 19 | 4 | 223 |
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 265 | 15 | 2 | 282 |
 | Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 177 | 6 | 19 | 202 |
-| Cumulative | 6–121 | 243 | 828 | 53 | 25 | 906 |
+| Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
+| Cumulative | 6–147 | 319 | 1033 | 61 | 29 | 1123 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -57,5 +58,23 @@ the oriented boundary. Reductions from Green's formula and from local
 separation are separate from those missing proofs. Lean was not run;
 all scripts, including the regular-slice homotopy, are unverified.
 
-**Next:** Chapter 5, Counting Zeros and Singularities, PDF page 122. The source
+Chapter 5 covers §§5.1–5.6: zeros, isolated singularities, residues,
+counting via contours, open mappings and holomorphic inverses. The sections
+have 7, 28, 10, 20, 6 and 5 exercise headings, represented by 9, 31, 14,
+25, 7 and 10 exercise records. All 76 headings are accounted for. Of these,
+74 have direct drafts or references. Exercises 5.2.24 and 5.2.25 remain
+open as printed: a singleton segment may be omitted, and a constant
+sphere map can have an infinite zero fiber. Both have counterexamples
+and separately stated corrections.
+
+Two other literal assertions remain open, with counterexamples. Placing
+the integration line beyond the singularities alone does not guarantee
+Bromwich convergence (page 135). A function may vanish on a component
+without vanishing globally (pages 136–137); the countability correction
+excludes such components. Both requested inversion examples and the
+finite support needed for contour counts have independent drafts.
+The two Picard remarks and the square-root criterion also have drafts.
+**Lean was not run; all of Chapter 5 remains unverified.**
+
+**Next:** Chapter 6, Montel and Riemann, PDF page 148. The source
 inventory has 607 exercise headings in total.
