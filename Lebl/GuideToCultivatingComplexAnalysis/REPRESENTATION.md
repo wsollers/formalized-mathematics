@@ -1,7 +1,8 @@
 # Guide to Cultivating Complex Analysis: representation
 
 The import list is `Lebl/GuideToCultivatingComplexAnalysis.lean`. Manifest
-names are relative to `Lebl.GuideToCultivatingComplexAnalysis.ChapterNN`.
+names are relative to `Lebl.GuideToCultivatingComplexAnalysis.ChapterNN`
+or the corresponding `AppendixA` namespace.
 Numbered items keep the book's numbers; `pNNN_lNN` identifies an unnumbered
 item by page and line, with a suffix for distinct claims sharing a line.
 Each item has a direct PascalCase `abbrev`. Dependencies are source items
@@ -500,3 +501,40 @@ All Chapter 5 declarations are unverified drafts. Lean was not run.
   excludes a plane source when two values are missing; Riemann
   mapping normalizes an existing proper simply connected source.
   Neither constructs a cover of an arbitrary domain.
+
+## Appendix A
+
+- Appendix A has its own numbering, source spans and exercise order.
+  Direct references point to the corresponding declarations in
+  `Lebl.BasicAnalysis1.Chapter07`, not to the whole chapter. The manifest
+  lists local mathematical dependencies; the right-hand sides in the
+  appendix modules identify the external declarations. Reuse does not
+  imply verification.
+- A metric under construction is a real distance satisfying the four
+  laws in `definition_A_1_1`. With a fixed metric we use `MetricSpace`,
+  subtype metrics, `Metric.ball`, `Metric.closedBall`, `closure`,
+  `interior` and `frontier`. A bound needs an actual center in the
+  ambient type. Diameters use `Metric.ediam`; Hausdorff separation
+  is asserted for **nonempty compact** sets, not arbitrary bounded sets.
+- Euclidean coordinates use `EuclideanSpace ℝ (Fin n)` and `WithLp.toLp`.
+  The product metric in A.5.3 is the maximum. Plane examples expressed
+  on `ℝ × ℝ` use the same coordinate topology as the Euclidean plane
+  (A.3.10). Connected and disconnected both require nonemptiness.
+  Path connectedness is used as a sufficient condition, not a converse.
+- Index `j : ℕ` denotes term `j + 1`; in particular `recip j` starts
+  at one and the seventh-term tail begins at index six. Subsequence
+  indices are strictly increasing. An ambient cluster point need not
+  be a member of the set. Limits use punctured sequences of subtype
+  elements; continuity at a point of that subtype needs membership.
+- Compactness uses finite subcovers. Cover radii refer to **ambient**
+  balls, including in A.4.12 on the positive integers inside `ℝ`.
+  A.4.16 allows every radius strictly between zero and one. Cauchy
+  behavior is distinguished from the topology by comparing two
+  real-line distances.
+- Continuous real functions on closed intervals carry uniform distance.
+  The noncompact unit-ball and derivative examples use `a < b`.
+  `Jet` retains the continuous derivative with one-sided endpoint
+  derivatives. The kernel operator uses the same Riemann integral
+  and endpoint restriction as Basic Analysis I; A.5.17 bounds each
+  kernel row before integrating. Real Lipschitz constants may be
+  enlarged to a positive one before dividing by the bound.

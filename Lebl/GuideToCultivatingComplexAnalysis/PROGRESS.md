@@ -17,7 +17,8 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 93 | 9 | 5 | 107 |
-| Cumulative | 6–230 | 490 | 1647 | 104 | 51 | 1802 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
+| Cumulative | 6–265 | 569 | 1689 | 349 | 57 | 2095 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -157,5 +158,19 @@ examples are separate from existence. The general topological aside
 also remains open.
 **Lean was not run; Chapter 10 and all earlier drafts remain unverified.**
 
-**Next:** Appendix A, Metric Spaces, PDF page 231. The source
+Appendix A covers §§A.1–A.5: distances, topology, convergence,
+completeness and compactness, and continuous functions. The 79 exercise
+headings (9, 17, 14, 17, 22) give 108 exercise records (16, 21, 19,
+20, 32). Of these, 105 have direct drafts or matching references to
+Basic Analysis I, Chapter 7. The remaining three have corrected versions
+and counterexamples, counted separately from the exercise records.
+
+Six literal items remain open. The claim on page 235, A.2.9 and
+Proposition A.4.9 need a nonempty ambient space for a center bound.
+A.5.6 needs two nonempty factors to obtain a minimizing pair. The
+claim on page 265 and A.5.22 need the cluster point in the domain
+before the function can be evaluated there.
+**Lean was not run; Appendix A and all earlier drafts remain unverified.**
+
+**Next:** Appendix B, Results From Basic Analysis, PDF page 266. The source
 inventory has 607 exercise headings in total.
