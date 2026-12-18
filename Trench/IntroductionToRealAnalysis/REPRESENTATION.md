@@ -97,9 +97,75 @@ source records. A conjunction can express several outputs of one part.
   number of steps uses nonemptiness and boundedness. The sampled endpoint
   values in central differences require continuity through both ends.
 
+## Chapter 3
+
+- **Riemann integrals.** `Lebl.BasicAnalysis1.Chapter05.Part` represents
+  a positive-width cell, a point, or adjacent subdivisions joined at a
+  common knot. `Part.tag` is a relation on all possible numerical sums,
+  not a choice of one privileged tagging. Tags may hit either endpoint.
+  `width_lt` relates the maximum width to `Part.fine`. `TaggedLimit`
+  quantifies over every sufficiently fine partition and every tagging.
+  The bridge `exercise_5_1_13` in Lebl relates this to `Has`, which
+  includes `RI` (boundedness and equal Darboux envelopes on an ordered
+  interval) and the signed `area` value. Envelope arguments use ordinary
+  real suprema and infima with bounds; no Lebesgue integral substitutes
+  for the tagged criterion. Reflection, mean-value samples for monomials,
+  geometric sums and central trigonometric differences work directly
+  with samples.
+- **Stieltjes integrals.** `rsTag` uses the same closed cells and mesh,
+  but weights tags by signed integrator increments. `Plateau` carries
+  endpoint continuity and constant values on the *open* cells; the value
+  assigned at an interior knot cancels. `FiniteVariation` bounds sums of
+  absolute increments over all subdivisions, and `TotalVariation` is
+  their least upper bound when finite. Splitting cells at tags proves
+  the dual-sum rule without requiring distinct interior tags. For 3.3.23,
+  `linear_remainder` uses the endpoint version of the Taylor formula
+  (2.5.5) at each tag so no extension past the endpoints is required.
+- **Differentiation and substitution.** Primitives require continuity
+  through both ends and derivatives in the interior; `DerivativesOn`
+  includes relative derivatives at included endpoints. Ratios for means
+  are used only at nonzero mass. For monotone substitutions the image
+  endpoints are ordered by `min` and `max`. Both Darboux envelopes are
+  transported before assuming integrability. Constant shifts reduce
+  signed functions to the nonnegative case, and reflection handles
+  decreasing maps. The unsigned Jacobian gives the value on the ordered
+  image; the signed derivative gives the oriented integral.
+- **Improper integrals.** `LocalOn` requires proper integrability on
+  compact subintervals. Missing finite ends use `𝓝[>]` or `𝓝[<]`;
+  unbounded ends use `atBot` or `atTop`. `Conv` records a finite limit
+  of the primitive and is used with local hypotheses or explicit regular
+  data. `RightEnd` packages the ordered terminal segments. `SplitLimit`
+  requires independent left and right limits, unlike `PrincipalValue`.
+  `EndsAt` expresses the same two-cutoff construction with ordered
+  tails, including evaluation at closed ends. Substitution imposes
+  regularity on the parameter domain, not the image. The power kernels
+  use positive arguments. `ProperAfterFillingEnds` asks for one proper
+  extension agreeing on the interior. `StrictlyImproperAtLeft` requires
+  a finite cutoff limit and rules out such an extension. In 3.4.4 the
+  exercise results give the full cutoff ranges; the answer comparisons
+  separately identify the strictly improper ranges for (a), the corrected
+  (b), and (d).
+- **Convergence questions.** The `parts` field lists the common roman
+  questions answered together for each integrand. On rays there is no
+  finite proper interval (`p176_l11_unbounded`). In 3.4.12 a zero
+  numerator is separated before comparing natural degrees. `Solves`
+  carries both the function and its derivative; `BasisPair` retains
+  positivity on the open ray, normalized Wronskian, ratio derivative
+  and limiting ratio. The forcing terms and coefficient limits use
+  independent endpoint estimates, not absolute convergence assumptions.
+- **Oscillation and null sets.** `array_bridge` connects the subdivision
+  model to the tagged-array definition in `Bruckner.ElementaryRealAnalysis`
+  Chapter 8. Chapter 6 supplies relative oscillation, expressed using
+  extended nonnegative diameters. Closed windows shrink within the domain,
+  so endpoint continuity is one-sided. `NullByPrefixes` uses open covers
+  with each finite prefix below budget; `prefix_iff` relates this to
+  summable lengths by first halving the budget. The discontinuity set is
+  the union of superlevels at thresholds `1/(n+1)`. The resulting
+  Riemann criterion applies to bounded data on nontrivial intervals.
+
 The `answer` and `hint` fields link exercises to the corresponding source
-locations. A separate answer record denotes an independent generalization
-or a disputed claim.
+locations. Separate answer records cover independent claims and disputed
+interpretations.
 Open originals have no Lean declaration; `coverage/issues.json` links them
 to witnesses and corrected statements. See `SOURCE.md` for attribution,
 license and page conventions.

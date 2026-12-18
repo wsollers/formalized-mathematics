@@ -9,7 +9,8 @@ totals include separate records for corrections and counterexamples.
 |---|---|---:|---:|---:|---:|
 | 1 | The Real Numbers, §§1.1–1.3, PDF 10–38, printed 1–29 | 59 | 256 | 7 | 8 |
 | 2 | Differential Calculus of Functions of One Variable, §§2.1–2.5, PDF 39–121, printed 30–112 | 173 | 524 | 58 | 34 |
-| **Total** | **887 records** | **232** | **780** | **65** | **42** |
+| 3 | Integral Calculus of Functions of One Variable, §§3.1–3.5, PDF 122–187, printed 113–178 | 88 | 300 | 30 | 17 |
+| **Total** | **1,234 records** | **320** | **1,080** | **95** | **59** |
 
 ## Chapter 1
 
@@ -72,5 +73,42 @@ correction links. They comprise:
   estimates in 2.5.16(b,c). The reciprocal expression and the tangent line
   in the last part have separate bounds.
 
-**Next:** Chapter 3, PDF 122 (printed 113). Its selected answers start on
-PDF 563 at line 59.
+## Chapter 3
+
+The 39 modules and 347 records cover the chapter and its selected answers
+(PDF 563 line 59 through PDF 564 line 87). There are 55 answer links and
+31 hint links. The table below counts only the exercises, not supplemental
+claims, corrections or refutations. Each lettered integrand in 3.4.4,
+3.4.18 and 3.4.25 carries all its shared roman questions.
+
+| Section | Headings | Exercise records | Implemented | Referenced | Open |
+|---|---:|---:|---:|---:|---:|
+| 3.1 Tagged sums and Stieltjes integrals | 17 | 22 | 21 | 1 | 0 |
+| 3.2 Existence and variation | 10 | 15 | 15 | 0 | 0 |
+| 3.3 Integral calculus | 23 | 27 | 23 | 4 | 0 |
+| 3.4 Improper integrals | 30 | 73 | 71 | 1 | 1 |
+| 3.5 Oscillation and nullity | 8 | 8 | 8 | 0 | 0 |
+| **Total** | **88** | **145** | **138** | **6** | **1** |
+
+The [17 open originals](coverage/issues.json) comprise:
+
+- **Exercise 3.4.4(b).** The typeset cosine has no unambiguous argument.
+  The correction uses the reciprocal phase and gives the proper range,
+  truncation range and integral value independently of the answer table.
+- **Eleven supporting claims.** These concern reversed tag bounds, the
+  distinction between tag choices and numerical values, double-counted
+  spikes, an unrelated bound on a step location, a reversed prefix,
+  mismatched summand indices, the end used for a reciprocal limit,
+  regularity on the wrong interval, a singular square-root derivative,
+  and two uses of closed-cell hits in the oscillation criterion.
+- **Five selected answers.** The lower and upper values in 3.1.9(a) are
+  reversed. The value in 3.1.14 needs an interior cut; the exercise also
+  handles exterior cuts. The ranges in 3.4.4(a,b) describe finite cutoff
+  limits, not strict improperness as in (d): both derivatives already
+  admit proper extensions at order two. The beta exponents in 3.4.11(b)
+  must both exceed −1.
+
+These are uncompiled proof drafts, not verified results.
+
+**Next:** Chapter 4, PDF 188 (printed 178 again). Selected answers resume
+on PDF 564 at line 88.

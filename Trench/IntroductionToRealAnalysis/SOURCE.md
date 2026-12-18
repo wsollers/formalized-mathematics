@@ -35,4 +35,8 @@ PDF 1–9 includes the preface (7–9); the index starts at 576, not 575.
 Chapter 2's rendered pages confirm all 173 headings, split 41/34/28/46/24.
 Its selected answers run from PDF 561 line 13 through PDF 563 line 58;
 the unlabeled classifications on 563 lines 27–35 belong to 2.5.13.
-Counts after Chapter 2 are navigation estimates pending chapter review.
+Chapter 3's rendered pages confirm 88 exercise headings, split 17/10/23/30/8. Its selected
+answers run from PDF 563 line 59 through PDF 564 line 87 (printed 553–554);
+the next section on 564 begins Chapter 4. The Chapter 3–4 boundary repeats
+printed page 178. Counts after Chapter 3 are navigation estimates pending
+chapter review.
