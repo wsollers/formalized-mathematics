@@ -12,7 +12,8 @@ results of proof checking.
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 265 | 15 | 2 | 282 |
 | Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 177 | 6 | 19 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
-| Cumulative | 6–147 | 319 | 1033 | 61 | 29 | 1123 |
+| Chapter 6, Montel and Riemann | 148–164 | 39 | 118 | 13 | 8 | 139 |
+| Cumulative | 6–164 | 358 | 1151 | 74 | 37 | 1262 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -76,5 +77,21 @@ finite support needed for contour counts have independent drafts.
 The two Picard remarks and the square-root criterion also have drafts.
 **Lean was not run; all of Chapter 5 remains unverified.**
 
-**Next:** Chapter 6, Montel and Riemann, PDF page 148. The source
+Chapter 6 covers §§6.1–6.3, including the optional topology sections.
+All 39 headings (13, 10 and 16) are accounted for in 49 exercise records
+(14, 14 and 21). There are drafts or references for 47 of the 49 parts.
+For 6.1.4 the no-subsequence argument needs positive interval length;
+for 6.2.6(c) the real infimum needs a nonempty interpolation class.
+Both literal readings have separate counterexamples and corrected drafts.
+
+The six other open records are the polygon formula, the Jordan, smooth
+and analytic boundary extensions, the general-space distinction between
+homology and homotopy, and the alternative square-grid construction.
+The surrounding-cycle lemma has its own inverted-chart proof draft.
+Corollary 6.3.5 and Theorem 6.3.8 supply drafts of the converses deferred
+at `p113_l04` and `p102_l66` respectively; the Chapter 4 inventory
+retains its original chapter-local status. **Lean was not run; Chapter 6
+and all previous drafts remain unverified.**
+
+**Next:** Chapter 7, Harmonic Functions, PDF page 165. The source
 inventory has 607 exercise headings in total.

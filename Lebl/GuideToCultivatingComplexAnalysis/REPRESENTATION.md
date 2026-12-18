@@ -275,3 +275,45 @@ All Chapter 5 declarations are unverified drafts. Lean was not run.
   `twoSheets` allows the two labels to coincide exactly at a double
   root; holomorphy is asserted for their symmetric functions, not for
   an arbitrary ordering.
+
+## Chapter 6
+
+- `PointBound` and `JointBound` reuse the orbit and family predicates in
+  `Lebl.BasicAnalysis2.Chapter11`. The countable selection, compact
+  Ascoli, shrinking peak and phase arguments also use that chapter.
+  Positive indices use `n+1` or a strictly increasing selection of positive
+  frequencies; the sine obstruction even permits an initial zero frequency.
+  `layer U n` uses radius `n+1` and boundary clearance `1/(n+1)`. The
+  full plane uses closed balls, not distance to the empty frontier.
+- `NormalFamily S U` includes openness and holomorphy. Sequences in `S`
+  have a single subsequence with `CompactLimit` from Chapter 3; the limit
+  need not belong to `S`. Compact-open closure uses restrictions in
+  `C(U,ℂ)` and its elements have holomorphic representatives. Local
+  bounds use open discs; a separate shrinking result controls the closed
+  discs used for contour estimates. The area class requires integrability
+  as well as a strict bound, since a total integral alone can be zero
+  for nonintegrable data.
+- `Candidates U p` need not be onto. `RiemannMap U p f` requires a
+  biholomorphism, `f p = 0` and `deriv f p` equal to a strictly positive
+  real number embedded in `ℂ`. Uniqueness means `EqOn` on `U`, not
+  equality of arbitrary extensions. `align` is the explicit disc shift
+  and unit complex multiplier determined by the original derivative.
+  Exercise 6.3.2 gives closed formulas: the final multipliers for the
+  strip, quadrant and upper half-disc are `1`, `(1+I)/√2` and `-1`.
+  The existence proof uses the universal square-root condition before
+  specializing it to `Simply`. Properness is explicit in the mapping
+  theorem, not in the topological disc result.
+- `pieces` lists connected components by their points. `outside p K`
+  uses the sphere chart with pole `p ∈ K`; the original infinity becomes
+  zero. The finite disc-union and simultaneous translated chart results
+  are separate from the cycle argument, which needs only those components
+  meeting the transformed compact obstacle. Clockwise pullbacks use
+  negative chain coefficients. Their indices are differences of inclusion
+  indicators, including when the query is the pole of the inversion.
+  `surrounds U K W` records the actual trace in `U \ K` and permits a
+  containing path domain `W`; take `W = U \ K` for the lemma itself.
+  In 6.3.13, no neighborhood of the limiting singleton excludes the
+  other points. The lemma separates components only after the finite
+  enlargement, which absorbs a tail into the same piece as the limit.
+  `UnitCycle`, `NullIn`, `Filled` and the multiplicity count are the
+  earlier chapter notions, not new topological or area conventions.
