@@ -435,3 +435,52 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   point and the fiber is exactly its singleton. Restriction uses
   `S.restrict f`; pointwise agreement on the entire domain is equality
   of functions, not equality of their defining expressions.
+
+## Appendix B
+
+- A `RegularPath` has one continuous parametrization on a nondegenerate
+  closed interval. Its finite subdivision `Pieces` carries a continuous
+  nonzero velocity on each closed piece, agreeing with the derivative
+  inside. The two velocity traces at a corner can differ. Integration
+  uses `intervalIntegral`; changing values at the cuts has no effect.
+  The trace is the entire image, whereas simplicity tests `(a,b]`.
+- `loop` and `Contour.ofCycle` realize a closed path and a finite sum of
+  closed paths as integration functionals with compact trace. The
+  fundamental theorem on the pieces gives vanishing on exact forms.
+  Subtraction retains both traces. Indices are normalized by `2πi` and
+  used off the trace; integrality for a loop is a theorem, not a field
+  of the functional. `Inside` means off-trace with nonzero index.
+  `Admissible` imposes indices zero or one and zero outside the open set.
+- `ringPath` has positive radius and the usual counterclockwise
+  `circleIntegral`. Cauchy on a disc uses `DiffContOnCl` and no extension
+  past its circle. The index formulas instead require the entire trace
+  inside the open holomorphy set. Neither identifies an arbitrary
+  piecewise regular boundary with a cycle. The left normal condition is
+  local and distinct from index positivity for a simple closed curve.
+  Triangle tests use the filled convex hull and correct the sign of the
+  edge integral when the vertices were supplied in clockwise order.
+- Maps on open subsets are ambient functions with `DifferentiableOn`,
+  `MapsTo`, `BijOn` and `EqOn` conditions. Inverse values use `invFunOn`.
+  Simply connected domains use `IsSimplyConnected`, not just a test on
+  simple paths. Monodromy specializes Chapter01 to one coordinate with
+  the initial disc centered at the path start. Normal convergence means
+  uniform convergence separately on every compact subset.
+- Taylor orders start at zero. Laurent powers use `ℤ`, with a summable
+  majorant on each compact subset of the deleted disc. Residues use the
+  normalized small-circle limit, identified with coefficient `-1` and
+  with the integral on any index-one contour there. A pole has **nonempty**
+  finite negative support. `PoleOrder` requires a positive clearing
+  exponent and a nonzero analytic unit; the reciprocal has that same
+  zero order. A sphere value uses `OnePoint ℂ`; the finite representative
+  has no prescribed value at points assigned infinity.
+- `Counts` records the exact finite set of enclosed zeros and poles
+  with positive multiplicities, not a global finiteness condition.
+  Weights multiply those multiplicities, with a minus sign for poles.
+  A vanishing weight can remove the singularity. Circle moments and
+  local stability use an open neighborhood of the closed disc so that
+  `deriv` on the circle is the holomorphic derivative.
+- Ordered products take the first `n` entries (`0` denotes the first),
+  allowing a zero limit. Absolute convergence tests the corresponding
+  product of `1 + ‖a k‖`. Primary factors use exponents `1,…,m`,
+  with an empty sum at `m = 0`; prescribed principal parts start at
+  inverse power one and have a nonzero coefficient at the specified order.

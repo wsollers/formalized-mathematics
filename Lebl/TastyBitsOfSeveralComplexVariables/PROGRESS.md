@@ -15,7 +15,8 @@ aliases. See [issues and exclusions](coverage/issues.json) for gaps.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 113 | 2 | 9 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 200 | 15 | 70 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| **Total** | **371 of 371 exercise headings** | **1190** | **62** | **285** |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 128 | 13 | 23 |
+| **Total** | **371 of 371 exercise headings** | **1318** | **75** | **308** |
 
 ## Chapter00
 
@@ -226,4 +227,32 @@ conventions are noted in the exclusions. No new gaps were identified.
 
 **Lean was not run. The AppendixA drafts remain unverified.**
 
-**Next:** Appendix B, one-variable results, PDF/printed page 204.
+## AppendixB
+
+Pages 204–215 cover B.1–B.38 and the surrounding definitions, claims and
+examples, with no exercise headings. The drafts include winding numbers
+and Cauchy integrals on cycles, Morera, Taylor and Laurent expansions,
+maximum principles, normalized Riemann maps and disc automorphisms,
+normal families, poles and residues, the weighted argument principle,
+Rouché and Hurwitz, holomorphic reflection, and infinite product criteria.
+
+`circle_count_near` supplies the local count and logarithmic-derivative
+integral needed in `p170_l34` when the fibers are holomorphic around the
+closed disc. `circle_moment` gives the weighted integral in that setting,
+including the power weights of `p171_l52`. These are not a reconstruction
+of the full preparation argument or a definition of the derivative on
+the circle for merely continuous boundary data. Chapter06 counts are
+unchanged.
+
+**Open:** Jordan separation and the interior index, boundary decomposition
+and approximation, the general boundary forms of Cauchy and Green, the
+simple-loop characterization, Picard, Runge, Mergelyan, odd harmonic
+reflection, the universal Koebe bound, prescribed divisors, Weierstrass
+factorization and Mittag-Leffler. The Koebe sharpness example is separate.
+Five other records flag the constant-function case in B.18, ambiguous
+pole order, empty principal part, and two vanishing-weight exceptions;
+the corrections and counterexamples have their own drafts.
+
+**Lean was not run. All AppendixB drafts remain unverified.**
+
+**Next:** Appendix C, differential forms and Stokes, PDF/printed page 216.
