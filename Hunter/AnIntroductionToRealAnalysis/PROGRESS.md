@@ -11,9 +11,10 @@ remain unverified.** No tests, builds or CI were requested for this pass.
 | Chapter03 · Continuous functions | 25–42 | 21–38 | 52 | 0 | 106 | 9 | 3 | 118 |
 | Chapter04 · Differentiable functions | 43–60 | 39–56 | 42 | 0 | 105 | 7 | 6 | 118 |
 | Chapter05 · Sequences and series of functions | 61–76 | 57–72 | 36 | 0 | 107 | 2 | 4 | 113 |
-| Cumulative | 5–76 | 1–72 | 201 | 0 | 450 | 25 | 21 | 496 |
+| Chapter06 · Power series | 77–96 | 73–92 | 35 | 0 | 136 | 4 | 9 | 149 |
+| Cumulative | 5–96 | 1–92 | 236 | 0 | 586 | 29 | 30 | 645 |
 
-The [manifest](coverage/manifest.json) includes all labels 1.1–1.46, 2.1–2.25, 3.1–3.52, 4.1–4.42 and 5.1–5.36,
+The [manifest](coverage/manifest.json) includes all labels 1.1–1.46, 2.1–2.25, 3.1–3.52, 4.1–4.42, 5.1–5.36 and 6.1–6.35,
 unnumbered mathematics, and separate refutations and corrected statements.
 The five Chapter 1 [open records](coverage/issues.json) are unrestricted readings of
 finite and compact extrema, arbitrary open families, the initial reciprocal
@@ -49,4 +50,19 @@ correction: the log threshold at zero, the geometric quotient at one, the
 majorant sum in 5.23 and the signed scalar in the proof of 5.33. The drafts
 are uncompiled and unverified.
 
-Next: **Chapter06, PDF 77, printed 73**.
+Chapter 6 covers §§6.1–6.7, including the series appendix and all three
+cases of 6.34. There are no separate exercise headings. The count includes
+6.14 on PDF 84 once, not its citation on PDF 85. The drafts distinguish
+conditional endpoint limits from absolute convergence, derive the derivative
+series on the interior, and contrast finite Taylor estimates with convergence
+at a fixed argument. Both smooth Taylor failure modes have explicit examples.
+
+Eight open readings have separate refutations and corrections: two missing
+squares, the inverse quotient and left-endpoint sign in 6.12, missing dyadic
+signs, strict positivity of a scaling factor at zero, the missing coefficient
+in the higher derivative formula and the compact-support assertion for the
+zero function. The ninth is the general lacunary Tauberian implication, whose
+gap hypotheses are unspecified. The specific oscillation and radial limit
+in 6.13 have independent drafts. **Lean was not run; all drafts are unverified.**
+
+Next: **Chapter07, PDF 97, printed 93**.

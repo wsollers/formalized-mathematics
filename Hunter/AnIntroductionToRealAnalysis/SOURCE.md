@@ -21,8 +21,9 @@ notation governs where glyphs are lost in extraction.
 | 3 | 25–42 | 52 |
 | 4 | 43–60 | 42 |
 | 5 | 61–76 | 36 |
-| 6 | 77–96 | 34 |
+| 6 | 77–96 | 35 |
 | 7 | 97–108 | 55 |
 
 There are no separate exercise lists. The last two chapters include §§6.7
-and 7.6 respectively; cross-references do not count as new labels.
+and 7.6 respectively; cross-references do not count as new labels. Theorem
+6.14 appears on PDF 84, line 46; PDF 85, line 32 refers back to it.

@@ -42,3 +42,15 @@ import Hunter.AnIntroductionToRealAnalysis.Chapter05.Nowhere
 import Hunter.AnIntroductionToRealAnalysis.Chapter05.Absolute
 import Hunter.AnIntroductionToRealAnalysis.Chapter05.Supremum
 import Hunter.AnIntroductionToRealAnalysis.Chapter05.ContinuousSpace
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.Ordered
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.UpperLimits
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.Radius
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.Boundary
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.Factorials
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.Lacunary
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.Differentiation
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.Exponential
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.Taylor
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.ZeroRadius
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.Flat
+import Hunter.AnIntroductionToRealAnalysis.Chapter06.Support

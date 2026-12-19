@@ -163,3 +163,44 @@ alias. Helpers and bridges are not counted twice.
   `CompactSpace K`; `p075_l21` and `p075_l23` identify its finite real norm
   with the extended supremum. `definition_5_32` states the laws for an
   arbitrary real-valued candidate on a real vector space.
+
+## Chapter 6
+
+- `Ordered` and `UpperLimits` supply §6.7 before the results that use it.
+  `Ordered u s` is convergence of the first `n` terms to `s`. In a sequence
+  indexed from one, slot `i` stores term `i+1`; hence the tail after `m`
+  through `n` is `Finset.Ico m n`. For the root test `a k` keeps its actual
+  positive index `k` in the exponent, ignoring slot zero in the limit and
+  using `a (i+1)` in the series. Signed upper limits use `EReal`; ratios,
+  root rates and radii use `ℝ≥0∞`. No decision is made at test value one.
+- `Radius` maps real coefficients to `FormalMultilinearSeries.ofScalars`.
+  The radius also equals the supremum of the distances giving ordered
+  convergence. `value` uses `tsum` for the absolutely convergent interior;
+  its totalized value is not used to define convergence or conditional
+  boundary sums. Subradii are finite nonnegative reals. The radius itself
+  can be zero or infinite. `Boundary` uses a zero constant term to embed the
+  two reciprocal series; their convergent endpoints use ordered limits.
+- `Factorials` uses zero insertion for missing powers. The sine summation
+  marker on PDF 81 is malformed; the odd-degree pattern and initial linear
+  term fix the starting index at zero. `Lacunary` uses the sign indexed by
+  the dyadic exponent, not the degree. Its radial argument iterates square
+  roots from 3/4 and compares the sum to a cubic with a controlled fourth
+  order error, without assuming a general Tauberian theorem.
+- `Represents a c R f` means ordered agreement throughout an open ball.
+  It need not assert maximal radius; it implies `R ≤ radius a`. Derivative
+  coefficients use index `n+1`, so an original prefix of length `n+1` has
+  derivative prefix of length `n`. The result follows from uniform derivative
+  convergence on interior subintervals, with no endpoint differentiation.
+  For 6.17 the neighborhood of zero is retained even at nonzero center:
+  the analytic identity principle transports equality to the center.
+- `Exponential` uses absolute series products and binomial convolution.
+  `Taylor` reuses Chapter 4's jets and separates fixed-degree local error
+  from fixed-argument convergence. Real analyticity is compared with local
+  ordered representations. `ZeroRadius` sums cosine modes of frequency
+  `n²` and amplitude `2⁻ⁿ`: each derivative order has a summable bound, yet
+  a single mode at each even order forces divergence away from zero.
+- `Flat` uses `expNegInvGlue` with explicit polynomials for all derivatives.
+  Its Taylor series has infinite radius but disagrees with the function
+  arbitrarily close to zero. `Support` relates `HasCompactSupport` to a
+  closed cutoff, constructs finite-order piecewise polynomials and a smooth
+  bump, and distinguishes analytic uniqueness from smooth jet freedom.
