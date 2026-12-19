@@ -14,7 +14,8 @@ totals include separate records for corrections and counterexamples.
 | 5 | Real-Valued Functions of Several Variables, §§5.1–5.4, PDF 291–370, printed 281–360 | 98 | 430 | 52 | 38 |
 | 6 | Vector-Valued Functions of Several Variables, §§6.1–6.4, PDF 371–444, printed 361–434 | 88 | 333 | 34 | 29 |
 | 7 | Integrals of Functions of Several Variables, §§7.1–7.3, PDF 445–527, printed 435–517 | 80 | 271 | 45 | 22 |
-| **Total** | **3,147 records** | **742** | **2,609** | **360** | **178** |
+| 8 | Metric Spaces, §§8.1–8.3, PDF 528–559, printed 518–549 | 50 | 198 | 52 | 24 |
+| **Total** | **3,421 records** | **792** | **2,807** | **412** | **202** |
 
 ## Chapter 1
 
@@ -270,5 +271,38 @@ examples and supporting claims, with 61 answer links to PDF 575.
 
 **Lean was not run; the proof drafts remain unverified.**
 
-**Next:** Chapter 8, PDF 528 (printed 518). There is no Chapter 8
-section in the selected answers.
+## Chapter 8
+
+The 30, 12 and 8 headings give 62, 16 and 11 exercise records. Of these
+89 records, 64 have proof drafts, 20 directly reuse results and five
+remain open as printed. The three conditions in 8.3.1 form a single
+equivalence. The sequence of requests in 8.1.20 is recorded as (i)–(iii);
+the scalar bound is used in the vector inequality. The self-reference
+in 8.1.22(b) is read as a request to use (a).
+
+All 24 open originals have distinct witness records and links to
+corrections or applicable results in [the issue ledger](coverage/issues.json).
+
+- **§8.1 (13).** The real triangle display repeats a leg. Power formulas
+  have dimension-one exceptions, zero normalizers and a false assertion
+  of homogeneity for an unrooted fractional power. The bisection argument
+  needs a decaying width. In the nested-set proof, diameter can be attained,
+  a sequence limit need not be an accumulation point, and the final
+  triangle estimate must include both radii. Open balls need strict
+  cutoffs. Exercises 8.1.6(b) and 8.1.10 need, respectively, a second
+  point and a nonisolated ambient point.
+- **§8.2 (7).** The number of centers must vary with the net, and the
+  countable-cover argument needs a subsequence. The strict separation
+  and zero-tail net estimates have endpoint failures. The polygonal
+  estimate uses an inequality, not equality. The empty family in 8.2.2(c)
+  and the empty compact set in 8.2.5 require nonemptiness qualifications.
+- **§8.3 (4).** Theorem 8.3.3 must omit the basepoint in the sequence
+  test. The iteration estimate needs the first displacement and permits
+  equality at a fixed start. The Fredholm estimate must compare the two
+  inputs. In 8.3.3(b) both extrema belong in the nonempty compact domain,
+  not an unrelated real interval.
+
+**End of Trench.** All eight chapter lists are accounted for: 792 headings
+and 1,440 exercise records. PDF 560–575 has 674 answer links to Chapters
+1–7 and no Chapter 8 section. PDF 576–587 is the index. There is no next
+chapter in this edition. **Lean was not run; all drafts remain unverified.**

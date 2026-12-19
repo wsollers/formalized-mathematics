@@ -358,3 +358,48 @@ license and page conventions.
   upper vector's second coordinate in slot zero. For 7.3.24 use the constant lower
   vector for the literal display and the separate endpoints for the
   corrected moment formula.
+
+## Chapter 8
+
+- **Metrics and norms.** `MetricLaws` includes nonemptiness. `asMetric`
+  gives a Mathlib structure for a raw distance. `NormLaws` tests a proposed
+  real norm without choosing it as the ambient norm. `Comparable` means
+  two-sided positive constant bounds, not just identical open sets.
+  `OpenFor`, `Goes`, `CauchyFor`, `CompleteFor` and `CompactFor` keep
+  competing distances explicit. The Cauchy filter uses both indices at
+  infinity. Sequential compactness agrees with compactness on the metric
+  factors and countable products used here.
+- **Coordinates.** Shift the first positive index to zero, including the
+  exponent `n + 1` in 8.1.25(b), the first `n + 1` summands in 8.1.24,
+  and window `[0,n+1]` with weight `(1/2)^n` in 8.1.18. `PiLp` and `lp`
+  distinguish finite vectors from summable or bounded families. Real
+  exponents in `powerSize` are used under explicit summability hypotheses.
+  The endpoint pair one and infinity is separate. `increments` inverts
+  `prefixSum`, giving bounded partial sums as linear coordinates, not
+  replacing bounded partial sums by bounded summands.
+- **Completeness and compactness.** `Shrinks` uses uniform control of
+  pairs in a stage. On decreasing families this is equivalent to
+  convergence of `Metric.ediam` to zero, even if early sets are unbounded.
+  Real `diam` is used with boundedness. Read both dummy set names in
+  Definition 8.2.1 as the same set. Nets use open balls with centers in
+  the ambient space. Internal centers are supplied separately. For the
+  polygonal net, `Mesh` stores ordered knots and a closed cell cover.
+  `join` pastes affine pieces; lattice spacing `d` with height bound `p*d`
+  specializes to the book's vertical grid. A common modulus bounds the
+  oscillation on each sufficiently short cell.
+- **Functions.** A partial function is a total map plus a specified
+  domain. `DeletedLimit` tests the domain minus the basepoint, while
+  `ContinuousFromDomain` tests the full domain at every indicated point.
+  Uniform convergence on the half-line means uniform convergence on
+  each bounded interval, not convergence for one global supremum norm.
+  Bounded functions on an arbitrary set use `lp` at infinity, without
+  imposing continuity or measurability on that set.
+- **Integration.** `SegmentMap` uses the closed interval subtype;
+  `extendAlong` clamps real arguments to the interval. Lebl's Chapter 5
+  `RI`, `area` and `continuousBridge` give the Riemann interpretation.
+  A positive interval length is required for the integral norm. The
+  powers of 8.1.25(b) alone do not witness incompleteness; (c) uses
+  continuous ramps at an interior point. The Fredholm estimate uses a
+  positive kernel bound and `|λ| M (b − a) < 1`. In 8.3.8 the distance
+  ignores values off the interval, and the integral is independent of
+  the integrable representative chosen there.

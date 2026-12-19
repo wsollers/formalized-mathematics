@@ -30,6 +30,7 @@ the first and last pages. Renderings govern ambiguous symbols.
 | 6 Vector differentiation | 371–444 | 22/23/23/20 | 569–574 |
 | 7 Multiple integration | 445–527 | 31/24/25 | 575 |
 | 8 Metric spaces | 528–559 | 30/12/8 | — |
+| **All eight chapters** | **10–559** | **792 headings** | **560–575** |
 
 PDF 1–9 includes the preface (7–9); the index starts at 576, not 575.
 Chapter 2's rendered pages confirm all 173 headings, split 41/34/28/46/24.
@@ -68,5 +69,17 @@ The sections begin on PDF 445, 472 and 494; the exercise lists occupy
 but lines 3–134 give the Chapter 7 selected answers. In 7.2.19 the first
 two intervals share an upper endpoint in the question. In 7.3.24 every
 row has the same lower endpoint there. The answer formulas instead use
-an endpoint for each coordinate. The remaining Chapter 8 counts are
-navigation estimates pending review.
+an endpoint for each coordinate.
+
+Chapter 8's rendered pages confirm 50 exercise headings, split 30/12/8.
+The sections start on PDF 528, 546 and 555 (printed 518, 536 and 545).
+The lists occupy PDF 542–546, 553–555 and 559. The subparts of 8.1.16,
+8.1.18 and 8.2.11 continue across page breaks. In 8.1.24 the partial sums
+stop at the variable index as in the norm formula. In 8.3.4 the marked
+argument is a fixed point of the domain, not a second moving variable.
+
+PDF 560–575 contains selected answers for Chapters 1–7 only. The manifest
+links 42, 163, 55, 146, 113, 94 and 61 exercise records respectively
+(674 links); the links for 4.5.17, 6.2.12(a) and 6.4.7(a) include a
+continuation. Independent or disputed answers retain their own records.
+PDF 576–587 is the alphabetical index, not another exercise or answer set.
