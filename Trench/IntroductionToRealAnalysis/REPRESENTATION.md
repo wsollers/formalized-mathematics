@@ -212,3 +212,60 @@ license and page conventions.
   representations, and `sinc` removes the origin singularity in 4.5.27.
   The two geometric sequences in 4.5.28 use complex coefficients; the
   recovered real sum is still an ordered limit.
+
+## Chapter 5
+
+- **Geometry.** `E n` is `EuclideanSpace ℝ (Fin n)`, with coordinate zero
+  for the first entry. Real inner products, `dist` and `‖·‖` use the
+  Euclidean metric. `line` uses all real parameters; `segment` includes
+  both endpoints. `Metric.ediam` allows infinite diameter. The book
+  defines diameter and point-to-set distance only for nonempty sets.
+  Thus 5.1.19(d) has a nonnegative coordinate bound; `p310_l98` handles
+  the empty case separately. In 5.1.25 use the infimum of the pairwise
+  distance values `p311_l43`. The punctured ball and the unbounded
+  hyperbola isolate the failures of closedness and boundedness.
+- **Topology and sequences.** Connectedness is `IsPreconnected`, including
+  the empty set. A region contains an open connected core and lies in
+  its closure. A polygonal path is a finite chain of segments, not just
+  a continuous path. Sequence limits use `atTop`; indices in shrinking
+  tolerances are shifted by one. Exercise 5.1.22 uses coordinate
+  subsequence selection on nested closed sets with the first bounded.
+  Exercise 5.1.23 uses closedness and boundedness directly on decreasing
+  uncovered remainders, without passing through `IsCompact` or invoking
+  the finite subcover theorem.
+- **Limits.** `puncture D x` is `𝓝[D \ {x}] x`. The finite and infinite
+  limits of §5.2 require a nontrivial approach. For continuity the point
+  also belongs to the domain; `p319_l20` relates this convention to
+  `ContinuousWithinAt`. Limits at infinity use the cobounded filter
+  restricted to an unbounded domain. Real powers of absolute coordinates
+  with exponent zero contribute one. In 5.2.3(c) the last symbol refers
+  back to the earlier function; the separate corrected version tests
+  the new function on a cubic path. The six 5.2.1 arguments give radius
+  estimates on the original domains, using continuous extensions where
+  appropriate.
+- **Derivatives.** `definition_5_3_1` imposes unit length and a two-sided
+  `HasLineDerivAt`; `p327_l15` gives the deleted scalar quotient. A
+  partial is a line derivative on a coordinate axis. Existence is
+  expressed by `HasPartial`, not by a value of `lineDeriv` alone.
+  Total differentiability at a domain interior point uses the Fréchet
+  derivative. `p333_l50` and `p335_l14` identify the coordinate and
+  scalar-error descriptions. In 5.3.16 direct quadratic error estimates
+  give the derivative. `Mixed f j i` differentiates first in `i`, then
+  in `j`; lists of derivatives are in order of application. The
+  rectangle and square arguments use different regularity hypotheses.
+  Order independence uses the plane reduction and induction in 5.3.11,
+  and differentiability of the previous layer in 5.3.22.
+- **Compositions and Taylor order.** The two routes in 5.4.2 compare
+  the differential obtained by composition with differentiation along
+  lines after substitution. The integral in 5.4.7 is oriented Riemann
+  area. `through k` asks for differentiability through order `k`,
+  including the function. `leaves P k` inspects exactly layer `k`.
+  `definition_5_4_7` contracts ordered partials with the displacement,
+  starting at the function value; grouping by multiplicities uses
+  `Nat.multinomial`. The chord formula retains orders zero through `k`
+  and evaluates order `k+1` at an interior parameter. The Peano theorem
+  uses source order `k+1` with differentiability only through `k` nearby
+  and continuity of the next partials at the base. The sign test starts
+  at order two. Homogeneous polynomials in the displacement have positive
+  degree and a nonzero coefficient, whereas Euler scaling on an open
+  domain uses real exponents and positive dilations staying in the domain.

@@ -41,5 +41,14 @@ the next section on 564 begins Chapter 4. The Chapter 3–4 boundary repeats
 printed page 178. Chapter 4's rendered pages confirm 156 exercise headings,
 split 35/13/43/31/34. Its selected answers occupy PDF 564 line 88 through
 567 line 70 (printed 554–557). The last extrema pair for 4.1.25 belongs
-to part (d) despite a repeated (c) label. Counts after Chapter 4 are
-navigation estimates pending chapter review.
+to part (d) despite a repeated (c) label.
+
+Chapter 5's rendered pages confirm 98 exercise headings, split 33/15/25/25.
+The sections begin on PDF 291, 312, 326 and 349. The selected answers
+run from PDF 567 line 71 through PDF 569 line 74 (printed 557–559).
+The exercise lists on PDF 309 and 324 also request Euclidean variants
+of earlier problems; those transfers are not new numbered headings.
+The five-entry starting tuple in the answer to 5.1.9(b) resolves a
+missing separator. The radius in 5.1.10(c) is read as `1/(2√5)`,
+and the denominator of 5.2.7 as a power of the norm. Counts after
+Chapter 5 are navigation estimates pending chapter review.

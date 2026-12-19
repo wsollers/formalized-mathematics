@@ -11,7 +11,8 @@ totals include separate records for corrections and counterexamples.
 | 2 | Differential Calculus of Functions of One Variable, §§2.1–2.5, PDF 39–121, printed 30–112 | 173 | 524 | 58 | 34 |
 | 3 | Integral Calculus of Functions of One Variable, §§3.1–3.5, PDF 122–187, printed 113–178 | 88 | 300 | 30 | 17 |
 | 4 | Infinite Sequences and Series, §§4.1–4.5, PDF 188–290, printed 178–280 | 156 | 495 | 134 | 30 |
-| **Total** | **1,893 records** | **476** | **1,575** | **229** | **89** |
+| 5 | Real-Valued Functions of Several Variables, §§5.1–5.4, PDF 291–370, printed 281–360 | 98 | 430 | 52 | 38 |
+| **Total** | **2,413 records** | **574** | **2,005** | **281** | **127** |
 
 ## Chapter 1
 
@@ -151,7 +152,52 @@ The [30 open originals](coverage/issues.json) comprise:
   4.5.24(a) is −1/30, and the stated recurrence in 4.5.28 has complex
   conjugate roots, not the two real roots of the opposite-sign recurrence.
 
+## Chapter 5
+
+The 39 modules cover PDF 291–370 and selected answers 567:71–569:74.
+The 520 records include 191 exercise records and 52 transfers of earlier
+questions to Euclidean space. The exercises have 113 answer links and
+18 hint links. Counts by section below exclude the transfers, separate
+corrections and supporting witnesses.
+
+| Section | Headings | Exercise records | Implemented | Referenced | Open |
+|---|---:|---:|---:|---:|---:|
+| 5.1 Euclidean space | 33 | 62 | 51 | 9 | 2 |
+| 5.2 Limits and continuity | 15 | 40 | 35 | 3 | 2 |
+| 5.3 Partial derivatives and the differential | 25 | 52 | 46 | 3 | 3 |
+| 5.4 Chain rule and Taylor expansion | 25 | 37 | 35 | 0 | 2 |
+| **Total** | **98** | **191** | **167** | **15** | **9** |
+
+The [38 open originals](coverage/issues.json) are distinct from the
+drafted corrections:
+
+- **Nine exercise parts.** The endpoints of 5.1.9(b) have different
+  dimensions as printed; 5.1.19(a) repeats a coordinate and leaves
+  another unbound. In 5.2.3(a) the graph must approach through the
+  domain; 5.2.13 needs nonemptiness. In 5.3.12(b) word length is the
+  total multiplicity. In 5.3.21(a,b) use the same step on both axes
+  and take it small enough to include the edges. In 5.4.17 exclude
+  the center; in 5.4.21(b) the printed discriminant gives −8, not zero.
+- **Five theorems and two corollary parts.** 5.2.8–9 require accumulation
+  in the domain used for the limit, and 5.2.12 requires a nonempty
+  compact set. 5.4.5 needs distinct endpoints; 5.4.8 needs the actual
+  displacement and a nondegenerate chord for a distinct remainder point.
+  Both signs of the discriminant in 5.4.11 fail as printed. The
+  correction uses the product of the diagonal entries minus the square
+  of the mixed entry.
+- **Sixteen supporting claims, one equation and one hint.** These
+  include the ball and segment conventions, weak diameter bounds,
+  repeated coordinates, radial distance estimates, the missing norm
+  bar in 5.2.7, existence of partials at extrema, the unspecified
+  direction base, strict inequalities at zero, one-sided signs on rays
+  and the range of a principal inverse angle.
+- **Four selected answers.** The exponent classification in 5.2.7
+  needs the single-coordinate case and the all-zero case. In 5.2.9(e)
+  a continuous extension exists beyond the domain closure. The mixed
+  derivative in 5.3.6(c) lacks a product-rule term. The proposed family
+  in 5.3.8 allows cancellation, though one choice gives a valid example.
+
 **Lean was not run; the proof drafts remain unverified.**
 
-**Next:** Chapter 5, PDF 291 (printed 281). Selected answers resume
-on PDF 567 at line 71.
+**Next:** Chapter 6, PDF 371 (printed 361). Selected answers resume
+on PDF 569 at line 75.
