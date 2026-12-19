@@ -12,7 +12,8 @@ totals include separate records for corrections and counterexamples.
 | 3 | Integral Calculus of Functions of One Variable, §§3.1–3.5, PDF 122–187, printed 113–178 | 88 | 300 | 30 | 17 |
 | 4 | Infinite Sequences and Series, §§4.1–4.5, PDF 188–290, printed 178–280 | 156 | 495 | 134 | 30 |
 | 5 | Real-Valued Functions of Several Variables, §§5.1–5.4, PDF 291–370, printed 281–360 | 98 | 430 | 52 | 38 |
-| **Total** | **2,413 records** | **574** | **2,005** | **281** | **127** |
+| 6 | Vector-Valued Functions of Several Variables, §§6.1–6.4, PDF 371–444, printed 361–434 | 88 | 333 | 34 | 29 |
+| **Total** | **2,809 records** | **662** | **2,338** | **315** | **156** |
 
 ## Chapter 1
 
@@ -199,5 +200,45 @@ drafted corrections:
 
 **Lean was not run; the proof drafts remain unverified.**
 
-**Next:** Chapter 6, PDF 371 (printed 361). Selected answers resume
-on PDF 569 at line 75.
+## Chapter 6
+
+Reviewed the chapter and the selected answers from PDF 569 line 75 through
+574 line 115. The 33 modules have 396 source records. The exercise records
+include 94 links to selected answers and 10 to hints. Part counts include
+the three identities requested by 6.1.11 and the two sets of transformations
+in 6.1.14. The two descriptions in 6.2.1 form one equivalence.
+
+| Section | Headings | Exercise records | Implemented | Referenced | Open |
+|---|---:|---:|---:|---:|---:|
+| 6.1 Linear transformations and matrices | 22 | 42 | 35 | 6 | 1 |
+| 6.2 Continuity and differentiability | 23 | 39 | 26 | 7 | 6 |
+| 6.3 Inverse functions | 23 | 43 | 40 | 1 | 2 |
+| 6.4 Implicit functions | 20 | 29 | 27 | 0 | 2 |
+| **Total** | **88** | **153** | **128** | **14** | **11** |
+
+The [29 open originals](coverage/issues.json) are separate from their
+corrections and witnesses:
+
+- **Eleven exercise records.** The constant in 6.1.3(a) prevents linearity.
+  The extremum in 6.2.7 and the noninjectivity in 6.3.3 require nonempty
+  domains. The conclusion in 6.2.11 names a different map. The limits in
+  6.2.12(a–c) and 6.2.15 have an unbound argument, with a vector divisor
+  in 6.2.12. In 6.3.18 both derivatives are needed. Exercise 6.4.13 starts
+  one coordinate at the wrong value. In 6.4.17 mere existence of iterated
+  partials does not justify differentiation along the graph. The issue
+  explains the second-order obstruction; the Lean draft treats the
+  continuous-derivative version, not that counterexample.
+- **One lemma, one example, seven claims and six equations.** These include
+  strict estimates at equal points, the radical scale, the inverse
+  equation, the square map's determinant, the forward error and where
+  to evaluate the inverse derivative. Distinct argument translates need
+  a nonempty domain; a single sign relating two root branches needs a
+  connected domain. Other corrections address inverse component names,
+  implicit indices, higher regularity and a mixed derivative denominator.
+- **Three selected answers.** The matrix in 6.1.12(a) has a wrong entry,
+  the differential in 6.1.15(a) interchanges two powers, and 6.4.6(c)
+  changes the input to a point where the equation has no solution.
+
+**Lean was not run; the proof drafts remain unverified.**
+
+**Next:** Chapter 7, PDF 445 (printed 435). Selected answers resume on PDF 575.

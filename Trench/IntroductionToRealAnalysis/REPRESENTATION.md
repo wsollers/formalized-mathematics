@@ -269,3 +269,46 @@ license and page conventions.
   at order two. Homogeneous polynomials in the displacement have positive
   degree and a nonzero coefficient, whereas Euler scaling on an open
   domain uses real exponents and positive dilations staying in the domain.
+
+## Chapter 6
+
+- **Columns and matrices.** Retain Chapter 5's `E n = EuclideanSpace ℝ (Fin n)`.
+  A printed index `i` corresponds to `i − 1` in `Fin n`. `Mat m n` has
+  `m` rows and `n` columns. `act A` sends an input column in `E n` to one
+  in `E m`. A scalar differential is a single row. `‖act A‖` is the
+  Euclidean operator norm, not a default norm on an array. `p379_l27`
+  gives its infimum description; the stretch extrema use the unit sphere
+  in positive dimension. Cramer's rule replaces columns in place, and
+  the inverse computations in 6.1.21 use the scaled adjugate. `IsUnit`
+  is equivalent to a nonzero determinant over the reals.
+- **Derivatives.** `D F x` lists component partials by output row and input
+  column. `p392_l03` relates its action to the Fréchet derivative at a
+  differentiable point. `J F x` is its signed determinant for square maps.
+  `Approx` uses a deleted limit with reciprocal displacement length;
+  `fit` records the base value, matrix and centered affine approximation.
+  In 6.2.20 `checked` gives both the product of the two derivative
+  matrices and the derivative after substitution. `p395_l32` requires
+  a continuously differentiable extension to an open superset.
+- **Inverses.** `Regular` on an open set includes injectivity and a
+  nowhere-zero Jacobian. `p415_l05` uses a regular open enlargement of
+  an arbitrary set. The inverse function theorem gives an open restriction
+  around the chosen point, not global injectivity. `p419_l32` records the
+  regular restriction, its exact image and the inverse there. Inverses
+  are compared on this image, not on arbitrary values outside it. Positive
+  radii and half-open turns select polar representatives; open wedges
+  give differentiable charts. The latitude angle is measured from the
+  horizontal plane in 6.2.14(b), unlike the colatitude in 6.2.20(a).
+  Integer offsets and root signs are pointwise unless connectedness is
+  given. The planar notion of analytic in 6.3.17 means the two
+  Cauchy–Riemann equations with continuous differentiability.
+- **Implicit graphs.** Use `E n × E m` for the parameter and unknown blocks,
+  with product neighborhoods. `DX` and `DU` hold the other block fixed;
+  `pack` permits a permutation before choosing the unknown columns.
+  Theorem 6.4.1 keeps `DU` invertible on the whole local rectangle and
+  characterizes every zero there by the graph. Its derivative is
+  `−(DU)⁻¹ DX`, evaluated on the graph. `graphFit` records a local graph,
+  its affine data and uniqueness nearby; `graphFit.unique` transfers the
+  derivative to any continuous solution through that point. In 6.4.18–19
+  the requested functions are these continuous local branches, not
+  arbitrary discontinuous choices from the fibers. `H g x i j k`
+  differentiates component `i` first in `j` and then in `k`.

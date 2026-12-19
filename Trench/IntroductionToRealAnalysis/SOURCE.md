@@ -50,5 +50,15 @@ The exercise lists on PDF 309 and 324 also request Euclidean variants
 of earlier problems; those transfers are not new numbered headings.
 The five-entry starting tuple in the answer to 5.1.9(b) resolves a
 missing separator. The radius in 5.1.10(c) is read as `1/(2√5)`,
-and the denominator of 5.2.7 as a power of the norm. Counts after
-Chapter 5 are navigation estimates pending chapter review.
+and the denominator of 5.2.7 as a power of the norm.
+
+Chapter 6's rendered pages confirm 88 exercise headings, split 22/23/23/20.
+The four sections start on PDF 371, 388, 404 and 427. The selected answers
+run from PDF 569 line 75 through 574 line 115 (printed 559–564); 6.2.12(a)
+and 6.4.7(a) each cross a page break. In 6.2.13(c) the entries and the
+question determine the three arguments despite the two-variable answer
+label. The second display for 6.3.16 is the requested derivative matrix,
+not a second formula for the vector. The answer's middle coefficient
+in 6.1.3(a) suggests a repair of the printed constant; the original and
+the repair have separate records. Counts after Chapter 6 are navigation
+estimates pending chapter review.
