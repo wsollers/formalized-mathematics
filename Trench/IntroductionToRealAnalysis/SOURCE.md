@@ -60,5 +60,13 @@ question determine the three arguments despite the two-variable answer
 label. The second display for 6.3.16 is the requested derivative matrix,
 not a second formula for the vector. The answer's middle coefficient
 in 6.1.3(a) suggests a repair of the printed constant; the original and
-the repair have separate records. Counts after Chapter 6 are navigation
-estimates pending chapter review.
+the repair have separate records.
+
+Chapter 7's rendered pages confirm 80 exercise headings, split 31/24/25.
+The sections begin on PDF 445, 472 and 494; the exercise lists occupy
+469–472, 490–494 and 524–527. PDF 575 (printed 565) has an Index header
+but lines 3–134 give the Chapter 7 selected answers. In 7.2.19 the first
+two intervals share an upper endpoint in the question. In 7.3.24 every
+row has the same lower endpoint there. The answer formulas instead use
+an endpoint for each coordinate. The remaining Chapter 8 counts are
+navigation estimates pending review.

@@ -312,3 +312,49 @@ license and page conventions.
   the requested functions are these continuous local branches, not
   arbitrary discontinuous choices from the fibers. `H g x i j k`
   differentiates component `i` first in `j` and then in `k`.
+
+## Chapter 7
+
+- **Boxes and samples.** `Lebl.BasicAnalysis2.Chapter10.X ι` is a finite
+  family of real coordinates. Its maximum metric measures the largest
+  edge of a box, not Euclidean distance. `Grid` stores cuts and `Block`
+  keeps both faces at each cut. Empty codes contribute zero. `Tags`
+  chooses one point per nonempty cell independently; `Fine` tests every
+  cell diameter against a strict bound. `Tagged` quantifies over every
+  such grid and tagging. Theorem 7.1.11 connects this limit to the
+  existing Darboux `Riemann` and `RInt` on positive-edge boxes. Exercise
+  7.1.1 treats collapsed boxes separately, without assuming boundedness,
+  as required before the convention on PDF 448 takes effect.
+- **Content.** `Small` requires finite covers of arbitrarily small total
+  box volume. The equivalent test is boundedness and measure zero of the
+  **closure**, not just measure zero. `OnRegion` and `RegionInt` use
+  zero extension to a containing box. `Jordan` tests the indicator,
+  and `Content` is its integral. The measure integral is a calculation
+  tool: `bridge` and `regionBridge` require the corresponding proper
+  integrability facts. A lower-dimensional parametric image is represented
+  by its exact compact parameter set and a smooth map there.
+- **Iteration.** `twice` and `triple` list arguments from outer to inner.
+  One-coordinate integrals use the proper `RI`, `Has` and `area` of
+  Lebl, volume I, Chapter 5. `double` includes the joint integral as
+  well as the two stages. Sum types group coordinate blocks. `PrefixData`
+  requires each prefix integral for every fixed suffix; `Nested` records
+  the successive integrals. `SectionData` similarly keeps the variable
+  bounds at every level. An almost-everywhere section result does not
+  replace an endpoint hypothesis. The sine quotient in 7.2.24 uses a
+  continuous value at zero and a limit of bounded intervals at infinity.
+- **Substitution.** `chart` records an open neighborhood, continuous
+  differentiability, injectivity and nonzero determinant. In 7.3.15 only
+  the interior needs this regularity. The map remains smooth on the
+  enclosing bounded open set and the image and cube-image Jordan
+  hypotheses are explicit. `substituteInterior` discards the null boundary
+  and its image, so an angular seam or zero radius need not be injective.
+  `plain` transports the Chapter 6 formulas from Euclidean space; radii
+  use sums of squares. The density is the absolute Jacobian, with
+  latitude measured from the horizontal. In Example 7.3.7 squaring
+  is restricted to `x + y > 0`, which contains the entire closed first
+  quadrant of the annulus when the inner radius is positive. Its regular
+  inverse is defined on the upper half-ring, including both boundary rays.
+  Matrix rows and coordinates are zero-based. For 7.2.19 repeat the
+  upper vector's second coordinate in slot zero. For 7.3.24 use the constant lower
+  vector for the literal display and the separate endpoints for the
+  corrected moment formula.

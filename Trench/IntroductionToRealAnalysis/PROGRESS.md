@@ -13,7 +13,8 @@ totals include separate records for corrections and counterexamples.
 | 4 | Infinite Sequences and Series, §§4.1–4.5, PDF 188–290, printed 178–280 | 156 | 495 | 134 | 30 |
 | 5 | Real-Valued Functions of Several Variables, §§5.1–5.4, PDF 291–370, printed 281–360 | 98 | 430 | 52 | 38 |
 | 6 | Vector-Valued Functions of Several Variables, §§6.1–6.4, PDF 371–444, printed 361–434 | 88 | 333 | 34 | 29 |
-| **Total** | **2,809 records** | **662** | **2,338** | **315** | **156** |
+| 7 | Integrals of Functions of Several Variables, §§7.1–7.3, PDF 445–527, printed 435–517 | 80 | 271 | 45 | 22 |
+| **Total** | **3,147 records** | **742** | **2,609** | **360** | **178** |
 
 ## Chapter 1
 
@@ -241,4 +242,33 @@ corrections and witnesses:
 
 **Lean was not run; the proof drafts remain unverified.**
 
-**Next:** Chapter 7, PDF 445 (printed 435). Selected answers resume on PDF 575.
+## Chapter 7
+
+The 31, 24 and 25 headings give 41, 52 and 34 exercise records. Of these
+127 cases, 106 have proof drafts, 17 refer to earlier results and four
+are open as printed. The 43 modules also cover the numbered results,
+examples and supporting claims, with 61 answer links to PDF 575.
+
+- **Nine claims and one example.** The disputed claims concern distinct
+  sums versus distinct taggings, a cell count, the difference between
+  an arc and a half-disc, three indices in iterated integrals, frontier
+  coverage at a box edge, a neighborhood mistaken for the null set,
+  and the choice of center for normalizing a derivative. Example 7.3.7
+  needs ordered radii; positive radii alone allow the empty annulus.
+- **Four exercise cases.** The integrand in 7.2.5(c) needs a value at
+  the origin. In 7.2.10 the first section has the wrong interval.
+  In 7.2.22 the inner integral at zero diverges; the continuously
+  extended weighted section has integral 1/2. In 7.3.24(b) the moment
+  formula needs row-specific lower endpoints.
+- **Eight selected answers.** Fixing the third coordinate in 7.2.8(b)
+  gives `z + 3/8` and `z + 5/8`. The negative intersection in 7.2.14(d)
+  changes the area. Three formulas for 7.2.19 and the volume in
+  7.3.24(a) assume different endpoints from the questions. The wedge
+  in 7.3.14(a) has area 2/3, and all four components in 7.3.21 give
+  zero by reflection. The original candidates and the calculations
+  distinguishing them have separate records.
+
+**Lean was not run; the proof drafts remain unverified.**
+
+**Next:** Chapter 8, PDF 528 (printed 518). There is no Chapter 8
+section in the selected answers.
