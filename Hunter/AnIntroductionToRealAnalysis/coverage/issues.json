@@ -1,0 +1,12 @@
+{
+  "open": [
+    {"id":"example_1_4","pdf":[6,6],"lines":[11,17],"issue":"The empty finite set has no extrema. Attainment requires a nonempty list; boundedness does not.","counterexample":"example_1_4_counterexample","correction":"example_1_4_corrected"},
+    {"id":"p007_l21","pdf":[7,7],"lines":[21,22],"issue":"An arbitrary family of opens need not contain the universe. The full open family determines the topology.","counterexample":"p007_l21_counterexample","correction":"p007_l21_corrected"},
+    {"id":"p011_l39","pdf":[11,11],"lines":[38,40],"issue":"The first positive reciprocal equals 1, outside (0,1). Start the witness at denominator 2.","counterexample":"p011_l39_counterexample","correction":"p011_l39_corrected"},
+    {"id":"proposition_1_41","pdf":[12,12],"lines":[22,32],"issue":"The empty set is sequentially compact but has neither extremum. Require nonemptiness.","counterexample":"proposition_1_41_counterexample","correction":"proposition_1_41_corrected"},
+    {"id":"p013_l68","pdf":[13,13],"lines":[68,77],"issue":"For radius d > 3/2 the union extends beyond 3/2. The upper endpoint is max(3/2,d); coverage still holds.","counterexample":"p013_l68_counterexample","correction":"p013_l68_corrected"}
+  ],
+  "exclusions": [
+    {"pdf":[1,4],"reason":"Publication details and navigation only."}
+  ]
+}
