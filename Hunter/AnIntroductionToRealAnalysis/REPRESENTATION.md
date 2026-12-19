@@ -204,3 +204,41 @@ alias. Helpers and bridges are not counted twice.
   arbitrarily close to zero. `Support` relates `HasCompactSupport` to a
   closed cutoff, constructs finite-order piecewise polynomials and a smooth
   bump, and distinguishes analytic uniqueness from smooth jet freedom.
+
+## Chapter 7
+
+- `Metrics` relates the corrected distance laws to `MetricSpace` without
+  requiring an inhabited carrier. Subsets inherit the metric on subtypes.
+  For `C(K, ℝ)` the domain can be any compact space. A positive strict
+  tolerance works pointwise; attainment requires `Nonempty K`.
+- `Radial` uses `spoke x y` for an actual real scalar multiple. This relation
+  need not reverse at zero, but the two distance formulas agree there.
+  The radial ball is the union of the portion on the center line and an
+  origin ball with the center norm subtracted from its radius. A nonpositive
+  remaining radius contributes the empty set.
+- `Norms` reuses the real norm laws of 5.32. `V p n` is `PiLp` on `Fin n`
+  with real coordinates, and `E n` is its Euclidean specialization. For
+  metric and norm laws, `p : ℝ≥0∞` satisfies `1 ≤ p`; real powers use
+  `p.toReal` only at finite exponents. At infinity use a supremum, with
+  an attaining index only in positive dimension. The discrete distance
+  obstruction assumes a nontrivial space.
+- `Balls` compares coordinate regions on the same underlying tuples by
+  pulling back along `coords`. The map `remeasure` changes the exponent
+  without changing a coordinate. `Sets` distinguishes a bound with a center
+  from `Bornology.IsBounded`: only the former requires an ambient point.
+  `Metric.ediam` retains unbounded diameter and is zero on the empty set.
+  The example separating closed bounded sets from compact ones uses the
+  discrete metric on any infinite type.
+- `Sequences` stores term one at index zero; positive strict cutoffs compare
+  against `i + 1`. `IsSeqCompact` uses a strictly increasing subsequence
+  and a limit in the set. `CompleteSpace` on a real normed space gives the
+  Banach property. Uniform Cauchy convergence uses the whole compact domain.
+- `Continuity` uses total representatives on `𝓝[≠] c`, where the value at
+  `c` is immaterial and accumulation ensures a nontrivial filter. Continuity
+  uses the full `𝓝 c`. Compact images and uniform continuity are stated for
+  whole domains and for restrictions to compact subsets.
+- `Minkowski` uses finite real tuples, with the sum over `Fin n`. The
+  absolute dot-product bound includes zero vectors. Only the auxiliary
+  normalization by the two lengths needs both vectors nonzero. Applying
+  the coordinate inequality to consecutive differences gives the triangle
+  inequality in `E n`.

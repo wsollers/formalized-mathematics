@@ -12,9 +12,11 @@ remain unverified.** No tests, builds or CI were requested for this pass.
 | Chapter04 · Differentiable functions | 43–60 | 39–56 | 42 | 0 | 105 | 7 | 6 | 118 |
 | Chapter05 · Sequences and series of functions | 61–76 | 57–72 | 36 | 0 | 107 | 2 | 4 | 113 |
 | Chapter06 · Power series | 77–96 | 73–92 | 35 | 0 | 136 | 4 | 9 | 149 |
-| Cumulative | 5–96 | 1–92 | 236 | 0 | 586 | 29 | 30 | 645 |
+| Chapter07 · Metric spaces | 97–108 | 93–104 | 55 | 0 | 114 | 5 | 12 | 131 |
+| Book total | 5–108 | 1–104 | 291 | 0 | 700 | 34 | 42 | 776 |
 
-The [manifest](coverage/manifest.json) includes all labels 1.1–1.46, 2.1–2.25, 3.1–3.52, 4.1–4.42, 5.1–5.36 and 6.1–6.35,
+The [manifest](coverage/manifest.json) includes all labels 1.1–1.46, 2.1–2.25,
+3.1–3.52, 4.1–4.42, 5.1–5.36, 6.1–6.35 and 7.1–7.55,
 unnumbered mathematics, and separate refutations and corrected statements.
 The five Chapter 1 [open records](coverage/issues.json) are unrestricted readings of
 finite and compact extrema, arbitrary open families, the initial reciprocal
@@ -65,4 +67,18 @@ zero function. The ninth is the general lacunary Tauberian implication, whose
 gap hypotheses are unspecified. The specific oscillation and radial limit
 in 6.13 have independent drafts. **Lean was not run; all drafts are unverified.**
 
-Next: **Chapter07, PDF 97, printed 93**.
+Chapter 7 covers §§7.1–7.6, including the radial ball question on PDF 102,
+all four parts of 7.30, and the Cauchy–Schwarz and Minkowski appendix.
+There are no separate exercise headings. The mention of 7.3 on PDF 101
+is a citation, not a new example.
+
+The twelve open readings concern the endpoint in 7.1, attainment on an
+empty domain, the symmetry argument for 7.12, powers in the maximum norm,
+the zero vector space in 7.17, a plane-only ball inclusion, the discrete
+ball endpoints in 7.22 and 7.27, the fixed bounding radius, the empty
+ambient space in the diameter criterion, and the coordinate inconsistencies
+in 7.45 and 7.46. All have correction drafts. Eleven also have counterexample
+drafts; the mismatched codomain in 7.45 is not a well-typed assertion.
+
+End of the seven-chapter source at PDF 108, printed 104. There is no next
+chapter. **Lean was not run; all proof drafts remain unverified.**

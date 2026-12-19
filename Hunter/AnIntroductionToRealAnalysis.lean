@@ -54,3 +54,11 @@ import Hunter.AnIntroductionToRealAnalysis.Chapter06.Taylor
 import Hunter.AnIntroductionToRealAnalysis.Chapter06.ZeroRadius
 import Hunter.AnIntroductionToRealAnalysis.Chapter06.Flat
 import Hunter.AnIntroductionToRealAnalysis.Chapter06.Support
+import Hunter.AnIntroductionToRealAnalysis.Chapter07.Metrics
+import Hunter.AnIntroductionToRealAnalysis.Chapter07.Radial
+import Hunter.AnIntroductionToRealAnalysis.Chapter07.Norms
+import Hunter.AnIntroductionToRealAnalysis.Chapter07.Balls
+import Hunter.AnIntroductionToRealAnalysis.Chapter07.Sets
+import Hunter.AnIntroductionToRealAnalysis.Chapter07.Sequences
+import Hunter.AnIntroductionToRealAnalysis.Chapter07.Continuity
+import Hunter.AnIntroductionToRealAnalysis.Chapter07.Minkowski
