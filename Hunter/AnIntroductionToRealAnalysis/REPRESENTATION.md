@@ -99,3 +99,35 @@ alias. Helpers and bridges are not counted twice.
   side limits are ordinary one-sided filters where the domain is a
   neighborhood on that side. The countable exceptional set includes
   endpoints and tests continuity within the original domain.
+
+## Chapter 4
+
+- `Derivative` uses `HasDerivAt` on total real representatives, with
+  `InteriorDerivativeDomain` restricting the ordinary derivative to interior
+  points of the specified set. `p043_l32` explains why this is independent
+  of extension. `Sides` uses `HasDerivWithinAt` on strict half-lines, including
+  only the inward test at an endpoint. The base value still enters the slope.
+- `Oscillation` constructs the signed real cube root by inverting the order
+  isomorphism given by cubing. `ripple` is the quadratic damping of Chapter 2's
+  `wave`; `tilt` adds the linear term in 4.33. `Approximation` measures interval
+  images by diameter, without assuming that an image is an interval or that
+  its extrema occur at the endpoints. `Orientation` separates these questions.
+- `Rules` compares ordinary and relative derivatives on open intervals.
+  Remainders are actual differences from the affine approximation, zero
+  at zero. The linearized substitution in `p051_l58` compares normalized
+  errors by subtraction, without assuming a nonzero leading coefficient.
+  `Inverse` uses `LeftInvOn` on the source, with inverse domain the image.
+  A local inverse satisfies the two inverse identities on neighborhoods.
+- `Extrema` pairs `IsLocalExtrOn` or `IsExtrOn` with domain membership.
+  Critical points must be interior; stationarity uses `HasDerivAt f 0`,
+  not a zero obtained by totalizing `deriv`. `MeanValue` assumes `a < b`
+  for a witness in `(a,b)`, continuity on `[a,b]`, and differentiability
+  only on `(a,b)`. The rational counterexample uses derivatives over `ℚ`.
+- `Taylor` counts orders by `HasOrders f n s`: each iterate with index
+  strictly below `n` must be differentiable at every point of `s`. `jet`
+  evaluates terms 0 through `n` inclusive; `p057_l35` identifies the
+  sum with `taylorWithinEval` on `univ`. Differentiating in the center
+  and applying Rolle uses only `n + 1` orders on the open interval.
+  The witness lies in `uIoo c x` for distinct points; at coincidence
+  choose `c` and the remainder is zero. `TaylorExamples` indexes positive
+  logarithm powers by `k + 1`, with the factor `1/(k + 1)`.

@@ -10,7 +10,13 @@
     {"id":"p022_l40","pdf":[22,22],"lines":[39,41],"issue":"With half the gap as tolerance, the residual lower bound is zero, not strictly positive. The preceding strict inequality suffices.","counterexample":"p022_l40_counterexample","correction":"p022_l40_corrected"},
     {"id":"theorem_3_33","pdf":[35,35],"lines":[10,17],"issue":"The empty compact domain has no point of attainment. Boundedness is unconditional; require nonemptiness for both extrema.","counterexample":"theorem_3_33_counterexample","correction":"theorem_3_33_corrected"},
     {"id":"example_3_37","pdf":[35,35],"lines":[42,58],"issue":"At 2/π the value is 4/π, exceeding the proposed 1/π. The sharp upper bound and maximum are both 4/π.","counterexample":"example_3_37_counterexample","correction":"example_3_37_corrected"},
-    {"id":"p039_l13","pdf":[39,39],"lines":[13,13],"issue":"Endpoint image equality does not force increase: x(2x²−1) maps [−1,1] onto itself with fixed endpoints but decreases near zero. Increase is sufficient.","counterexample":"p039_l13_counterexample","correction":"p039_l13_corrected"}
+    {"id":"p039_l13","pdf":[39,39],"lines":[13,13],"issue":"Endpoint image equality does not force increase: x(2x²−1) maps [−1,1] onto itself with fixed endpoints but decreases near zero. Increase is sufficient.","counterexample":"p039_l13_counterexample","correction":"p039_l13_corrected"},
+    {"id":"p047_l53","pdf":[47,47],"lines":[53,57],"issue":"A nonzero derivative at one point need not put image extrema at the endpoints, even on arbitrarily small centered intervals. Continuity of the derivative at the center suffices.","counterexample":"p047_l53_counterexample","correction":"p047_l53_corrected"},
+    {"id":"example_4_14","pdf":[49,49],"lines":[3,21],"issue":"At 1 the extension has value 1, but immediately to the right it is zero. The outward quotient tends to −∞, not zero.","counterexample":"example_4_14_counterexample","correction":"example_4_14_corrected"},
+    {"id":"p051_l34","pdf":[51,51],"lines":[29,35],"issue":"The inner remainder needs the outer derivative as multiplier. Squaring followed by doubling at zero detects the missing factor.","counterexample":"p051_l34_counterexample","correction":"p051_l34_corrected"},
+    {"id":"p052_l37","pdf":[52,52],"lines":[34,37],"issue":"The last regrouping is equality, not strict inequality. The preceding strict estimate gives the required bound.","counterexample":"p052_l37_counterexample","correction":"p052_l37_corrected"},
+    {"id":"p052_l45","pdf":[52,52],"lines":[44,48],"issue":"For a constant inner map, the first comparison is 0 < 0 even at nonzero steps. Use ≤ there and retain the strict final bound.","counterexample":"p052_l45_counterexample","correction":"p052_l45_corrected"},
+    {"id":"example_4_40","pdf":[58,58],"lines":[5,8],"issue":"The final positive-degree logarithm term needs division by its exponent. At order four the coefficient is −1/4, not −1.","counterexample":"example_4_40_counterexample","correction":"example_4_40_corrected"}
   ],
   "exclusions": [
     {"pdf":[1,4],"reason":"Publication details and navigation only."},
@@ -19,6 +25,9 @@
     {"pdf":[28,28],"lines":[3,37],"reason":"Figure 1 and plot labels; the envelope is included in 3.12."},
     {"pdf":[29,29],"lines":[3,3],"reason":"Figure 2; the continuity locus is included in 3.14."},
     {"pdf":[36,36],"lines":[3,32],"reason":"Figure 3 and plot labels; the corrected extrema and interior zeros are included under 3.37."},
-    {"pdf":[42,42],"reason":"Blank page."}
+    {"pdf":[42,42],"reason":"Blank page."},
+    {"pdf":[46,46],"lines":[3,36],"reason":"Plot and axis labels omitted; p046_l35 and 4.9 cover the envelope and function."},
+    {"pdf":[49,49],"lines":[56,57],"reason":"Forward reference to 5.24, not a separate construction in Chapter 4."},
+    {"pdf":[60,60],"reason":"Blank page."}
   ]
 }

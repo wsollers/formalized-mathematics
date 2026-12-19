@@ -21,3 +21,14 @@ import Hunter.AnIntroductionToRealAnalysis.Chapter03.Compact
 import Hunter.AnIntroductionToRealAnalysis.Chapter03.Intermediate
 import Hunter.AnIntroductionToRealAnalysis.Chapter03.IntervalImages
 import Hunter.AnIntroductionToRealAnalysis.Chapter03.Monotone
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.Derivative
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.Oscillation
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.Approximation
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.Sides
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.Rules
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.Inverse
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.Extrema
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.MeanValue
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.Orientation
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.Taylor
+import Hunter.AnIntroductionToRealAnalysis.Chapter04.TaylorExamples
