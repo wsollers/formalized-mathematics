@@ -16,7 +16,11 @@
     {"id":"p051_l34","pdf":[51,51],"lines":[29,35],"issue":"The inner remainder needs the outer derivative as multiplier. Squaring followed by doubling at zero detects the missing factor.","counterexample":"p051_l34_counterexample","correction":"p051_l34_corrected"},
     {"id":"p052_l37","pdf":[52,52],"lines":[34,37],"issue":"The last regrouping is equality, not strict inequality. The preceding strict estimate gives the required bound.","counterexample":"p052_l37_counterexample","correction":"p052_l37_corrected"},
     {"id":"p052_l45","pdf":[52,52],"lines":[44,48],"issue":"For a constant inner map, the first comparison is 0 < 0 even at nonzero steps. Use ≤ there and retain the strict final bound.","counterexample":"p052_l45_counterexample","correction":"p052_l45_corrected"},
-    {"id":"example_4_40","pdf":[58,58],"lines":[5,8],"issue":"The final positive-degree logarithm term needs division by its exponent. At order four the coefficient is −1/4, not −1.","counterexample":"example_4_40_counterexample","correction":"example_4_40_corrected"}
+    {"id":"example_4_40","pdf":[58,58],"lines":[5,8],"issue":"The final positive-degree logarithm term needs division by its exponent. At order four the coefficient is −1/4, not −1.","counterexample":"example_4_40_counterexample","correction":"example_4_40_corrected"},
+    {"id":"p063_l36","pdf":[63,63],"lines":[35,36],"issue":"The real logarithm of b does not exist at b = 0. Use the log threshold only for positive b and zero error on the singleton.","counterexample":"p063_l36_counterexample","correction":"p063_l36_corrected"},
+    {"id":"p069_l54","pdf":[69,69],"lines":[54,61],"issue":"At x = 1 the quotient is undefined, and its totalized Lean value is zero rather than n+1. Split off this input.","counterexample":"p069_l54_counterexample","correction":"p069_l54_corrected"},
+    {"id":"example_5_23","pdf":[71,71],"lines":[62,73],"issue":"The majorant starts with 1. Its sum is 1/(1−ρ) ≥ 1, not less than 1. Finiteness suffices.","counterexample":"example_5_23_counterexample","correction":"example_5_23_corrected"},
+    {"id":"p075_l25","pdf":[75,75],"lines":[25,30],"issue":"The last equality drops the absolute value on the scalar. Scaling the constant one by −1 disproves it.","counterexample":"p075_l25_counterexample","correction":"p075_l25_corrected"}
   ],
   "exclusions": [
     {"pdf":[1,4],"reason":"Publication details and navigation only."},
@@ -28,6 +32,9 @@
     {"pdf":[42,42],"reason":"Blank page."},
     {"pdf":[46,46],"lines":[3,36],"reason":"Plot and axis labels omitted; p046_l35 and 4.9 cover the envelope and function."},
     {"pdf":[49,49],"lines":[56,57],"reason":"Forward reference to 5.24, not a separate construction in Chapter 4."},
-    {"pdf":[60,60],"reason":"Blank page."}
+    {"pdf":[60,60],"reason":"Blank page."},
+    {"pdf":[72,72],"lines":[3,23],"reason":"Plot and labels omitted. The exponent-zero series, periodicity and differentiability claim are covered by p072_l21 and p072_l21_nowhere."},
+    {"pdf":[72,72],"lines":[63,69],"reason":"Historical attribution and reception only. The actual nowhere-differentiability claim is p072_l63."},
+    {"pdf":[73,73],"lines":[3,35],"reason":"Plot and labels omitted. The exact rescaling identity is p073_l34."}
   ]
 }

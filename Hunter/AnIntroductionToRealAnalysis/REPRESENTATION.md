@@ -131,3 +131,35 @@ alias. Helpers and bridges are not counted twice.
   The witness lies in `uIoo c x` for distinct points; at coincidence
   choose `c` and the remainder is zero. `TaylorExamples` indexes positive
   logarithm powers by `k + 1`, with the factor `1/(k + 1)`.
+
+## Chapter 5
+
+- `Pointwise` and `Uniform` use total real representatives restricted to `A`.
+  `PointwiseOn` permits an argument-dependent cutoff. `TendstoUniformlyOn`
+  and `UniformCauchySeqOn` impose a common one. The strict positive-index
+  tests compare `N` to `i + 1`, as in Chapter 1. Real thresholds suffice
+  because `counting` tends to infinity. The logarithmic threshold requires
+  positive radius; the zero-radius interval is handled separately.
+- `Preservation` distinguishes a separate bound for each term from a shared
+  bound. `Differentiation` uses `HasDerivAt` throughout the open interval.
+  The secant argument does not require continuous derivatives. The separate
+  FTC argument uses oriented interval integrals only on compact segments
+  of continuity, where these represent the ordinary Riemann integrals.
+- `Series` stores the first summand at index zero. `Prefix F n` includes
+  exactly `n` terms. The optional empty prefix has no effect on either
+  limit; source terms `m+1` through `n` use `Finset.Ico m n`. For powers
+  starting at exponent zero the prefix through exponent `n` has length
+  `n+1`. All series tests use ordered prefixes, including the majorant.
+  `Absolute` computes the alternating limit from even prefixes and harmonic
+  asymptotics, without assuming unconditional summability.
+- `CosineSeries` distinguishes `tailWave` (first exponent one) from
+  `fullWave` (first exponent zero). `Nowhere` compares symmetric second
+  differences on a shrinking grid against the local linear bound required
+  by differentiability. The omitted cosine mode is smooth. Formal derivatives
+  of individual modes are not identified with the derivative of a sum.
+- `Supremum` takes `iSup` in `ℝ≥0∞`, giving zero on an empty domain and
+  infinity for unbounded functions. The uniform tests do not require bounded
+  terms, limits or initial errors. `ContinuousSpace` uses `C(↥K, ℝ)` with
+  `CompactSpace K`; `p075_l21` and `p075_l23` identify its finite real norm
+  with the extended supremum. `definition_5_32` states the laws for an
+  arbitrary real-valued candidate on a real vector space.

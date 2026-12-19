@@ -32,3 +32,13 @@ import Hunter.AnIntroductionToRealAnalysis.Chapter04.MeanValue
 import Hunter.AnIntroductionToRealAnalysis.Chapter04.Orientation
 import Hunter.AnIntroductionToRealAnalysis.Chapter04.Taylor
 import Hunter.AnIntroductionToRealAnalysis.Chapter04.TaylorExamples
+import Hunter.AnIntroductionToRealAnalysis.Chapter05.Pointwise
+import Hunter.AnIntroductionToRealAnalysis.Chapter05.Uniform
+import Hunter.AnIntroductionToRealAnalysis.Chapter05.Preservation
+import Hunter.AnIntroductionToRealAnalysis.Chapter05.Differentiation
+import Hunter.AnIntroductionToRealAnalysis.Chapter05.Series
+import Hunter.AnIntroductionToRealAnalysis.Chapter05.CosineSeries
+import Hunter.AnIntroductionToRealAnalysis.Chapter05.Nowhere
+import Hunter.AnIntroductionToRealAnalysis.Chapter05.Absolute
+import Hunter.AnIntroductionToRealAnalysis.Chapter05.Supremum
+import Hunter.AnIntroductionToRealAnalysis.Chapter05.ContinuousSpace

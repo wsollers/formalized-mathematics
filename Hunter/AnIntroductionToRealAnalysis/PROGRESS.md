@@ -10,9 +10,10 @@ remain unverified.** No tests, builds or CI were requested for this pass.
 | Chapter02 · Limits of functions | 15–24 | 11–20 | 25 | 0 | 52 | 2 | 3 | 57 |
 | Chapter03 · Continuous functions | 25–42 | 21–38 | 52 | 0 | 106 | 9 | 3 | 118 |
 | Chapter04 · Differentiable functions | 43–60 | 39–56 | 42 | 0 | 105 | 7 | 6 | 118 |
-| Cumulative | 5–60 | 1–56 | 165 | 0 | 343 | 23 | 17 | 383 |
+| Chapter05 · Sequences and series of functions | 61–76 | 57–72 | 36 | 0 | 107 | 2 | 4 | 113 |
+| Cumulative | 5–76 | 1–72 | 201 | 0 | 450 | 25 | 21 | 496 |
 
-The [manifest](coverage/manifest.json) includes all labels 1.1–1.46, 2.1–2.25, 3.1–3.52 and 4.1–4.42,
+The [manifest](coverage/manifest.json) includes all labels 1.1–1.46, 2.1–2.25, 3.1–3.52, 4.1–4.42 and 5.1–5.36,
 unnumbered mathematics, and separate refutations and corrected statements.
 The five Chapter 1 [open records](coverage/issues.json) are unrestricted readings of
 finite and compact extrema, arbitrary open families, the initial reciprocal
@@ -40,4 +41,12 @@ last coefficient in 4.40. Rolle's theorem and the mean value theorem use
 nondegenerate intervals; `p055_l06` records why. The Taylor proof uses
 successive derivatives, not continuity of the highest one. PDF 60 is blank.
 
-Next: **Chapter05, PDF 61, printed 57**.
+Chapter 5 covers §§5.1–5.8, including the two index conventions in 5.24,
+nowhere differentiability for both sums, the ordered conditional series in
+5.25 and the full extended sup-error criteria. There are no separate exercise
+headings. Four source readings remain open, each with a counterexample and
+correction: the log threshold at zero, the geometric quotient at one, the
+majorant sum in 5.23 and the signed scalar in the proof of 5.33. The drafts
+are uncompiled and unverified.
+
+Next: **Chapter06, PDF 77, printed 73**.
