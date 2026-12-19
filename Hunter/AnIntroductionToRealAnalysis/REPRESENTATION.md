@@ -33,3 +33,33 @@ alias. Helpers and bridges are not counted twice.
   have centers `1` through `n + 1`; the dyadic index really starts at zero.
   `window_formula` identifies the window with the centered radius convention.
   The exact enlarged union distinguishes large radii from the coverage claim.
+
+## Chapter 2
+
+- `Limits` uses total representatives `f : ℝ → ℝ`, but the input filter
+  `approach A c = 𝓝[A \ {c}] c` ignores values off the domain and at `c`
+  (`p015_l14`). The standing assumption `c ∈ derivedSet A` is equivalent to
+  this filter being nontrivial. The neighborhood test permits supersets of
+  deleted intervals; exact deletion additionally excludes `c`.
+- `approachesIn` requires every term to lie in the deleted domain. The bad
+  sequence and the samples in `Counterexamples` use Chapter 1's indexing:
+  `counting i = i + 1`. `sample θ` takes reciprocals of arguments spaced by
+  `2π` starting at `θ + 2π`. The sign function is `Real.sign`.
+- `Directions` restricts `𝓝[>] c`, `𝓝[<] c`, `atTop` and `atBot` by
+  intersecting with `𝓟 A`. Definition 2.9 retains accumulation in `A` as
+  stated; the side test itself is vacuous on an absent side. `side_neBot`
+  gives the exact side-specific conditions, and `tails_neBot` gives the
+  corresponding unboundedness conditions. `p018_l19` works for any target
+  filter and any countably generated source filter with a domain restriction;
+  for all-term one-sided samples use `𝓝 c` with `A ∩ Ioi c` or `A ∩ Iio c`.
+  Reciprocal substitutions pull back the domain and preserve nontriviality.
+- `InfiniteExamples` treats infinities as filters, never real values.
+  `swings` expresses excursions beyond every upper and lower threshold in
+  every filter neighborhood. The reciprocal and its product with the sine
+  wave have different one-sided behavior.
+- `Bounds` uses a nonnegative uniform bound on the specified set, with the
+  image criterion also valid for the empty set. `Laws` gives direct error
+  estimates for sums and products. A nonzero denominator limit makes zeros
+  eventually absent; the quotient limit holds on its natural domain, whose
+  deleted filter equals the original one. Order and squeeze require the
+  comparisons only on the specified domain.
