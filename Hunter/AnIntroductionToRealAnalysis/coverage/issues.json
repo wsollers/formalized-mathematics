@@ -7,11 +7,18 @@
     {"id":"p013_l68","pdf":[13,13],"lines":[68,77],"issue":"For radius d > 3/2 the union extends beyond 3/2. The upper endpoint is max(3/2,d); coverage still holds.","counterexample":"p013_l68_counterexample","correction":"p013_l68_corrected"},
     {"id":"p016_l08","pdf":[16,16],"lines":[8,9],"issue":"A superset of a deleted interval may still contain the center. Exact deletion requires excluding the center.","counterexample":"p016_l08_counterexample","correction":"p016_l08_corrected"},
     {"id":"p022_l38","pdf":[22,22],"lines":[37,38],"issue":"Accumulation at c gives no point near an unrelated a. Use c as the center.","counterexample":"p022_l38_counterexample","correction":"p022_l38_corrected"},
-    {"id":"p022_l40","pdf":[22,22],"lines":[39,41],"issue":"With half the gap as tolerance, the residual lower bound is zero, not strictly positive. The preceding strict inequality suffices.","counterexample":"p022_l40_counterexample","correction":"p022_l40_corrected"}
+    {"id":"p022_l40","pdf":[22,22],"lines":[39,41],"issue":"With half the gap as tolerance, the residual lower bound is zero, not strictly positive. The preceding strict inequality suffices.","counterexample":"p022_l40_counterexample","correction":"p022_l40_corrected"},
+    {"id":"theorem_3_33","pdf":[35,35],"lines":[10,17],"issue":"The empty compact domain has no point of attainment. Boundedness is unconditional; require nonemptiness for both extrema.","counterexample":"theorem_3_33_counterexample","correction":"theorem_3_33_corrected"},
+    {"id":"example_3_37","pdf":[35,35],"lines":[42,58],"issue":"At 2/π the value is 4/π, exceeding the proposed 1/π. The sharp upper bound and maximum are both 4/π.","counterexample":"example_3_37_counterexample","correction":"example_3_37_corrected"},
+    {"id":"p039_l13","pdf":[39,39],"lines":[13,13],"issue":"Endpoint image equality does not force increase: x(2x²−1) maps [−1,1] onto itself with fixed endpoints but decreases near zero. Increase is sufficient.","counterexample":"p039_l13_counterexample","correction":"p039_l13_corrected"}
   ],
   "exclusions": [
     {"pdf":[1,4],"reason":"Publication details and navigation only."},
     {"pdf":[17,17],"lines":[3,34],"reason":"Figure and axis labels omitted; the functions and oscillation are treated in Examples 2.7 and 2.8."},
-    {"pdf":[24,24],"reason":"Blank page."}
+    {"pdf":[24,24],"reason":"Blank page."},
+    {"pdf":[28,28],"lines":[3,37],"reason":"Figure 1 and plot labels; the envelope is included in 3.12."},
+    {"pdf":[29,29],"lines":[3,3],"reason":"Figure 2; the continuity locus is included in 3.14."},
+    {"pdf":[36,36],"lines":[3,32],"reason":"Figure 3 and plot labels; the corrected extrema and interior zeros are included under 3.37."},
+    {"pdf":[42,42],"reason":"Blank page."}
   ]
 }

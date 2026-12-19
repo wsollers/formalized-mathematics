@@ -11,3 +11,13 @@ import Hunter.AnIntroductionToRealAnalysis.Chapter02.Directions
 import Hunter.AnIntroductionToRealAnalysis.Chapter02.InfiniteExamples
 import Hunter.AnIntroductionToRealAnalysis.Chapter02.Bounds
 import Hunter.AnIntroductionToRealAnalysis.Chapter02.Laws
+import Hunter.AnIntroductionToRealAnalysis.Chapter03.Continuity
+import Hunter.AnIntroductionToRealAnalysis.Chapter03.Discontinuities
+import Hunter.AnIntroductionToRealAnalysis.Chapter03.DenseExamples
+import Hunter.AnIntroductionToRealAnalysis.Chapter03.Operations
+import Hunter.AnIntroductionToRealAnalysis.Chapter03.Uniform
+import Hunter.AnIntroductionToRealAnalysis.Chapter03.OpenSets
+import Hunter.AnIntroductionToRealAnalysis.Chapter03.Compact
+import Hunter.AnIntroductionToRealAnalysis.Chapter03.Intermediate
+import Hunter.AnIntroductionToRealAnalysis.Chapter03.IntervalImages
+import Hunter.AnIntroductionToRealAnalysis.Chapter03.Monotone

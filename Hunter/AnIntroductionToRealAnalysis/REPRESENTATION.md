@@ -63,3 +63,39 @@ alias. Helpers and bridges are not counted twice.
   eventually absent; the quotient limit holds on its natural domain, whose
   deleted filter equals the original one. Order and squeeze require the
   comparisons only on the specified domain.
+
+## Chapter 3
+
+- `Continuity` keeps the original domain in `ContinuousWithinAt f A c`,
+  even when testing only points of `B ⊆ A`. `ContinuousAtPointsOf f A B`
+  records this distinction from restricting the function to `B`. For
+  `a < b` the two endpoint tests on `[a,b]` use `𝓝[>] a` and `𝓝[<] b`.
+  The convergent domain consists of zero and the Chapter 1 reciprocals.
+- `Discontinuities` uses real (finite) side limits. The predicates are for
+  points of the domain in its derived set. Side filters intersect the
+  indicated half-line with the domain. A jump or essential discontinuity
+  also requires failure of a deleted limit, avoiding spurious jumps from
+  a vacuous side. Division at zero in Lean realizes the specified zero
+  extensions of the reciprocal and the oscillating examples.
+- `DenseExamples` uses `Irrational` and reduced `Rat.den`. For 3.14 the
+  explicit zero case takes precedence, the denominator is positive, and
+  a nonzero numerator can have either sign. `Operations` uses
+  `Polynomial.eval` and pairs a quotient with its nonvanishing domain.
+- `Uniform` uses `UniformContinuousOn`, with a single modulus for all
+  ordered pairs in the set. The separation criterion quantifies over
+  every index. `radii` describes all admissible local choices for one
+  tolerance; `IsGLB` avoids treating `sInf ∅` as an actual lower endpoint.
+- `OpenSets` uses `A ∩ f ⁻¹' V` and the Chapter 1 `RelativeOpen` predicate.
+  `Compact` treats both sequences and finite subcovers, separating
+  boundedness from attainment on nonempty domains. The ripple has
+  maximum `4/π`; `trough` starts at index zero, not at one.
+- `Intermediate` assumes `a ≤ b` for ordered closed segments and requires
+  strict crossings for interior witnesses. `bisect` keeps the nonpositive
+  endpoint on the left, allowing a root at either end. `IntervalImages`
+  uses derivative tests for the cubic, and `Set.OrdConnected` for arbitrary
+  intervals. Endpoint image equality alone does not imply monotonicity.
+- `Monotone` uses `MonotoneOn` and `AntitoneOn` for the two weak directions,
+  `StrictMonoOn` and `StrictAntiOn` for strict ones. Interior and inward
+  side limits are ordinary one-sided filters where the domain is a
+  neighborhood on that side. The countable exceptional set includes
+  endpoints and tests continuity within the original domain.
