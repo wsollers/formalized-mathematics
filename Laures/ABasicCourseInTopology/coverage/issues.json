@@ -1,0 +1,14 @@
+{
+  "open": [
+    {"id":"exercise_1_1_4_circle","pdf":[16,16],"lines":[39,40],"issue":"The unit discrete metric from 1.1.2 has off-diagonal distance one. Distinct unit vectors have railway distance two, even for antipodes. This induces the discrete topology but is not that normalized metric.","counterexample":"exercise_1_1_4_circle_counterexample","correction":"exercise_1_1_4_circle_corrected"},
+    {"id":"exercise_1_2_12","pdf":[20,21],"lines":[38,5],"issue":"The listed intervals and endpoint rays are all empty on a singleton, so their unions omit the whole space. The correction uses all open rays as a subbasis, allowing the empty intersection.","counterexample":"exercise_1_2_12_counterexample","correction":"exercise_1_2_12_corrected"}
+  ],
+  "exclusions": [
+    {"pdf":[12,12],"lines":[3,9],"reason":"Introduction and notation; the limit criterion is inventoried with the sequence supplement."},
+    {"pdf":[18,19],"lines":[33,4],"reason":"No reproduction of Figure 1.3. Its mathematical classification belongs to example_1_2_3."},
+    {"pdf":[20,20],"lines":[24,25],"reason":"Historical attribution and bibliographical pointer only; no metrization criterion is stated here beyond the preceding claims."},
+    {"pdf":[26,26],"lines":[25,29],"reason":"Terminological previews of later dual constructions, not definitions of those constructions."},
+    {"pdf":[27,28],"lines":[43,5],"reason":"Geometric motivation for the finite ordinal; its order and cardinality are recorded separately."},
+    {"pdf":[28,28],"lines":[11,15],"reason":"Research-history note on arbitrary finite cardinalities. The actual two-point classification is exercise_1_4_22."}
+  ]
+}
